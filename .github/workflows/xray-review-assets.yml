@@ -1,0 +1,29 @@
+name: X-ray clinical image review (not a release)
+on:
+  pull_request:
+    paths:
+      - 'docs/slashview-xray-source-candidates.json'
+      - 'scripts/fetch-xray-review-assets.mjs'
+      - '.github/workflows/xray-review-assets.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Acquire original clinical radiographs and metadata
+        run: node scripts/fetch-xray-review-assets.mjs
+      - name: Upload review evidence (even if some sources failed)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xray-clinical-review-only
+          path: xray-review/
+          if-no-files-found: error
+          retention-days: 7
