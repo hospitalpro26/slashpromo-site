@@ -1,6 +1,6 @@
 {
   "releaseReady": false,
-  "notes": "Candidate references only. Verify author, exact license, original image bytes, de-identification, clinical findings and image quality before packaging. No network dependency in released app. Corrected abdominal station IDs to match the draft bank. Lateral effusion, hilar adenopathy, aspiration and focal OA candidates require answer adaptation after visual review. Missing IDs 013, 016, 019.",
+  "notes": "Candidate references only. Verify author, exact license, original image bytes, de-identification, clinical findings and image quality before packaging. No network dependency in released app. Corrected abdominal station IDs to match the draft bank. Lateral effusion, hilar adenopathy, aspiration and focal OA candidates require answer adaptation after visual review. Missing IDs 013, 016, 019. Replaced failed candidates 011, 017 and 024 with located Commons file pages. Remaining collapse candidates: https://link.springer.com/article/10.1007/s44326-024-00024-z (CC BY 4.0 article; individual figure rights and extraction require review).",
   "sources": [
     {
       "stationId": "SV-TOACS-XR-001",
@@ -54,7 +54,7 @@
     },
     {
       "stationId": "SV-TOACS-XR-011",
-      "source": "https://commons.wikimedia.org/wiki/File:Chest_x-ray_of_bronchiectasis_post-primary_pulmonary_tuberculosis.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Bronchiektasen_links_basal_51M_-_CR_pa_-_001.jpg",
       "status": "pending_image_and_license_review"
     },
     {
@@ -74,7 +74,7 @@
     },
     {
       "stationId": "SV-TOACS-XR-017",
-      "source": "https://commons.wikimedia.org/wiki/File:Chest_x-ray_of_bilateral_hilar_adenopathy_of_primary_pulmonary_tuberculosis.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Sarcoidosis_-_Bilateral_hilar_lymphadenoathy.jpg",
       "status": "pending_image_and_license_review"
     },
     {
@@ -104,7 +104,7 @@
     },
     {
       "stationId": "SV-TOACS-XR-024",
-      "source": "https://commons.wikimedia.org/wiki/File:Sigmoidvolvulus_Roentgen_Abdomen_pa.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Sigmavolvulus_-_Coffee-bean-sign_-_LSL_002.jpg",
       "status": "pending_image_and_license_review"
     },
     {
