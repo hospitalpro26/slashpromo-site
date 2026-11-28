@@ -556,6 +556,7 @@ public final class LibraryActivity extends Activity {
 
     private String stationSectionTitle(String section) {
         if (section.equals("ecg")) return "ECG";
+        if (section.equals("xray")) return "X-ray";
         if (section.equals("gastroenterology")) return "Gastroenterology";
         if (section.equals("endocrinology")) return "Endocrinology";
         if (section.equals("rheumatology")) return "Rheumatology";
@@ -577,6 +578,7 @@ public final class LibraryActivity extends Activity {
         menuScreen("TOACS Part-II");
         button("Back to Exam", this::examMenu);
         menuCard("ECG", "30 clinical ECG stations · offline tracings", () -> examPractice("ecg"), true);
+        if (hasCompleteXrayPack()) menuCard("X-ray", "30 clinical X-ray stations · offline radiographs", () -> examPractice("xray"), true);
         menuCard("Gastroenterology", "13 practice stations", () -> examPractice("gastroenterology"), true);
         menuCard("Endocrinology", "9 practice stations", () -> examPractice("endocrinology"), true);
         menuCard("Rheumatology", "10 practice stations", () -> examPractice("rheumatology"), true);
@@ -588,6 +590,27 @@ public final class LibraryActivity extends Activity {
         menuCard("Miscellaneous", "5 practice stations", () -> examPractice("miscellaneous"), true);
         menuCard("Mixed Medicine", "10 practice stations", () -> examPractice("mixed"), true);
     }
+    private boolean hasCompleteXrayPack() {
+        try (InputStream in = getAssets().open("toacs-xray.json");
+             ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+            byte[] buffer = new byte[4096]; int count;
+            while ((count = in.read(buffer)) != -1) out.write(buffer, 0, count);
+            org.json.JSONArray pack = new org.json.JSONArray(out.toString("UTF-8"));
+            if (pack.length() != 30) return false;
+            java.util.Set<String> ids = new java.util.HashSet<>();
+            for (int i = 0; i < pack.length(); i++) {
+                org.json.JSONObject station = pack.getJSONObject(i);
+                String image = station.optString("xrayImage");
+                if (!"clinical_review_complete".equals(station.optString("status"))
+                        || !ids.add(station.getString("id"))
+                        || station.optString("xrayCredit").trim().isEmpty()
+                        || !image.matches("xray/[a-zA-Z0-9_-]+[.](png|jpg|webp)")) return false;
+                try (InputStream asset = getAssets().open(image)) { if (asset.read() == -1) return false; }
+            }
+            return true;
+        } catch (IOException | org.json.JSONException error) { return false; }
+    }
+
     private static final String TOACS_SAVED = "offlineStudy.toacsSaved";
 
     private void examPractice(String section) {
@@ -640,12 +663,43 @@ public final class LibraryActivity extends Activity {
         body.addView(bookmark);
         body.addView(label(station.optString("scenario"), 18));
         if (station.has("ecgImage")) button("Open ECG · pinch to zoom", () -> openEcg(station));
+        if (station.has("xrayImage")) button("Open X-ray · pinch to zoom", () -> openXray(station));
         if (!section.equals("mixed")) {
             org.json.JSONArray findings = station.optJSONArray("findings");
             for (int i = 0; i < findings.length(); i++) body.addView(label(findings.optString(i), 16));
             body.addView(label(station.optInt("totalMarks") + " marks", 15));
         }
         stationPrompt(section, number, station, 0);
+    }
+
+    private void openXray(org.json.JSONObject station) {
+        String path = station.optString("xrayImage");
+        if (!path.matches("xray/[a-zA-Z0-9_-]+[.](png|jpg|webp)")) return;
+        android.graphics.BitmapFactory.Options options = new android.graphics.BitmapFactory.Options();
+        options.inJustDecodeBounds = true;
+        try (InputStream in = getAssets().open(path)) {
+            android.graphics.BitmapFactory.decodeStream(in, null, options);
+        } catch (IOException error) { return; }
+        if (options.outWidth <= 0 || options.outHeight <= 0) return;
+        options.inSampleSize = 1;
+        while ((long)(options.outWidth/options.inSampleSize)*(options.outHeight/options.inSampleSize)>8000000L) options.inSampleSize *= 2;
+        options.inJustDecodeBounds = false;
+        try (InputStream in = getAssets().open(path)) {
+            Bitmap bitmap = android.graphics.BitmapFactory.decodeStream(in, null, options);
+            if (bitmap == null) throw new IOException("Invalid radiograph");
+            LinearLayout content = new LinearLayout(this);
+            content.setOrientation(LinearLayout.VERTICAL);
+            content.addView(label("Pinch to zoom • drag to inspect • check projection and side markers", 14));
+            content.addView(new EcgView(this, bitmap), new LinearLayout.LayoutParams(-1,0,1));
+            AlertDialog dialog = new AlertDialog.Builder(this).setTitle("Clinical X-ray").setView(content)
+                    .setPositiveButton("Close", null).create();
+            dialog.setOnDismissListener(d -> bitmap.recycle());
+            dialog.show();
+            dialog.getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
+            dialog.getWindow().setLayout(-1,-1);
+        } catch (IOException error) {
+            new AlertDialog.Builder(this).setMessage("The offline radiograph could not be opened.").setPositiveButton("Close", null).show();
+        }
     }
 
     private void openEcg(org.json.JSONObject station) {
@@ -695,8 +749,8 @@ public final class LibraryActivity extends Activity {
             } else {
                 if (!section.equals("mixed")) {
                     org.json.JSONArray points = station.optJSONArray("learningPoints");
-                    if (station.has("ecgCredit")) {
-                        TextView credit=label(station.optString("ecgCredit"),14);
+                    if (station.has("ecgCredit") || station.has("xrayCredit")) {
+                        TextView credit=label(station.optString(station.has("xrayCredit") ? "xrayCredit" : "ecgCredit"),14);
                         android.text.util.Linkify.addLinks(credit,android.text.util.Linkify.WEB_URLS);
                         body.addView(credit);
                     }
