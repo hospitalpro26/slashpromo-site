@@ -1,6 +1,6 @@
 {
   "releaseReady": false,
-  "notes": "All 30 candidate sources listed. Not release approved; verify actual image bytes, clinical match, privacy, attribution and quality. Station 013 composite needs panel extraction at sufficient resolution and disclosed adaptation; station 019 CDC preview needs resolution review.",
+  "notes": "All 30 candidate sources listed. Not release approved; verify actual image bytes, clinical match, privacy, attribution and quality. Station 013 composite needs panel extraction at sufficient resolution and disclosed adaptation; station 019 CDC preview needs resolution review. Station 017 replaces the gross pathology specimen with a documented radiograph showing left-predominant hilar adenopathy. Station 013 still requires higher-resolution original figure.",
   "sources": [
     {
       "stationId": "SV-TOACS-XR-001",
@@ -85,7 +85,7 @@
     },
     {
       "stationId": "SV-TOACS-XR-017",
-      "source": "https://commons.wikimedia.org/wiki/File:Sarcoidosis_-_Bilateral_hilar_lymphadenoathy.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:HilarAdenopathy.png",
       "status": "pending_image_and_license_review"
     },
     {
