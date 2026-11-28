@@ -49,6 +49,12 @@ jobs:
       - name: Verify bundled offline clinical ECG assets
         run: |
           node scripts/test-ecg-pack.mjs
+      - name: Verify offline X-ray assets when bundled
+        shell: bash
+        run: |
+          if [[ -e android/app/src/main/assets/toacs-xray.json || -e android/app/src/main/assets/xray || -e android/xray-sources.json ]]; then
+            node scripts/test-xray-pack.mjs
+          fi
       - name: Build unsigned release
         working-directory: android
         run: gradle --no-daemon :app:assembleRelease
