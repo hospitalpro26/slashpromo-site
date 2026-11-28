@@ -11,6 +11,22 @@ const hash=b=>createHash('sha256').update(b).digest('hex');
 for(const candidate of manifest.sources){
   try{
     if(!/^SV-TOACS-XR-\d{3}$/.test(candidate.stationId))throw Error('Invalid station ID');
+    if(candidate.directImage){
+      const approved={
+        'SV-TOACS-XR-013':{url:'https://media.springernature.com/lw685/springer-static/image/art%3A10.1007%2Fs44326-024-00024-z/MediaObjects/44326_2024_24_Fig1_HTML.jpg',source:'https://link.springer.com/article/10.1007/s44326-024-00024-z',author:'Giovanni Mancò et al.',license:'CC BY 4.0',licenseUrl:'https://creativecommons.org/licenses/by/4.0/',note:'Figure 1 composite; extract panel B at adequate resolution and disclose crop before release.'},
+        'SV-TOACS-XR-019':{url:'https://wwwn.cdc.gov/phil///PHIL_Images/15916/15916_lores.jpg',source:'https://wwwn.cdc.gov/phil/Details.aspx?pid=15916',author:'CDC / Dr. Thomas Hooten',license:'Public domain',licenseUrl:'https://wwwn.cdc.gov/phil/Details.aspx?pid=15916',note:'CDC PHIL 15916; AP postoperative film. Credit CDC as free source.'}
+      }[candidate.stationId];
+      if(!approved || candidate.source!==approved.source || candidate.directImage!==approved.url)throw Error('Unapproved direct source');
+      const response=await fetch(approved.url,{headers,signal:AbortSignal.timeout(60000),redirect:'error'});
+      if(!response.ok)throw Error('Direct image HTTP '+response.status);
+      const bytes=Buffer.from(await response.arrayBuffer());
+      if(bytes.length<1024||bytes.length>25000000||bytes[0]!==255||bytes[1]!==216)throw Error('Invalid JPEG');
+      const file=candidate.stationId+'.jpg';
+      await writeFile(new URL(file+'.part',dir),bytes);
+      await rename(new URL(file+'.part',dir),new URL(file,dir));
+      report.push({...candidate,file,authorHtml:approved.author,license:approved.license,licenseUrl:approved.licenseUrl,originalUrl:approved.url,bytes:bytes.length,sha256:hash(bytes),note:approved.note,status:'downloaded_pending_visual_and_clinical_review'});
+      continue;
+    }
     const page=new URL(candidate.source);
     if(page.origin!=='https://commons.wikimedia.org'||!page.pathname.startsWith('/wiki/File:'))throw Error('Invalid source page');
     const api=new URL('https://commons.wikimedia.org/w/api.php');
