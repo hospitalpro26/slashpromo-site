@@ -3,3 +3,6 @@
 *.private.sql
 *.d1.sql
 *.backup-plain.json
+
+# Incomplete source downloads must never be committed
+android/app/src/main/assets/ecg/*.part
