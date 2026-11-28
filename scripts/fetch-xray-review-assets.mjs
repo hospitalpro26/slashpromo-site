@@ -13,7 +13,7 @@ for(const candidate of manifest.sources){
     if(!/^SV-TOACS-XR-\d{3}$/.test(candidate.stationId))throw Error('Invalid station ID');
     if(candidate.directImage){
       const approved={
-        'SV-TOACS-XR-013':{url:'https://media.springernature.com/lw685/springer-static/image/art%3A10.1007%2Fs44326-024-00024-z/MediaObjects/44326_2024_24_Fig1_HTML.jpg',source:'https://link.springer.com/article/10.1007/s44326-024-00024-z',author:'Giovanni Mancò et al.',license:'CC BY 4.0',licenseUrl:'https://creativecommons.org/licenses/by/4.0/',note:'Figure 1 composite; extract panel B at adequate resolution and disclose crop before release.'},
+        'SV-TOACS-XR-013':{url:'https://media.springernature.com/full/springer-static/image/art%3A10.1007%2Fs44326-024-00024-z/MediaObjects/44326_2024_24_Fig1_HTML.jpg',source:'https://link.springer.com/article/10.1007/s44326-024-00024-z',author:'Giovanni Mancò et al.',license:'CC BY 4.0',licenseUrl:'https://creativecommons.org/licenses/by/4.0/',note:'Figure 1 composite; extract panel B at adequate resolution and disclose crop before release.'},
         'SV-TOACS-XR-019':{url:'https://wwwn.cdc.gov/phil///PHIL_Images/15916/15916_lores.jpg',source:'https://wwwn.cdc.gov/phil/Details.aspx?pid=15916',author:'CDC / Dr. Thomas Hooten',license:'Public domain',licenseUrl:'https://wwwn.cdc.gov/phil/Details.aspx?pid=15916',note:'CDC PHIL 15916; AP postoperative film. Credit CDC as free source.'}
       }[candidate.stationId];
       if(!approved || candidate.source!==approved.source || candidate.directImage!==approved.url)throw Error('Unapproved direct source');
