@@ -1,0 +1,158 @@
+{
+  "releaseReady": false,
+  "notes": "All 30 candidate sources listed. Not release approved; verify actual image bytes, clinical match, privacy, attribution and quality. Station 013 composite needs panel extraction at sufficient resolution and disclosed adaptation; station 019 CDC preview needs resolution review. Station 017 replaces the gross pathology specimen with a documented radiograph showing left-predominant hilar adenopathy. Station 013 still requires higher-resolution original figure.",
+  "sources": [
+    {
+      "stationId": "SV-TOACS-XR-001",
+      "source": "https://commons.wikimedia.org/wiki/File:LargePleuralEffusionLatPlain.png",
+      "status": "pending_image_and_license_review"
+    },
+    {
+      "stationId": "SV-TOACS-XR-002",
+      "source": "https://commons.wikimedia.org/wiki/File:09-01-Pneumothorax.png",
+      "status": "pending_image_and_license_review"
+    },
+    {
+      "stationId": "SV-TOACS-XR-003",
+      "source": "https://commons.wikimedia.org/wiki/File:LLL_pneumonia_with_effusionM.jpg",
+      "status": "pending_image_and_license_review"
+    },
+    {
+      "stationId": "SV-TOACS-XR-004",
+      "source": "https://commons.wikimedia.org/wiki/File:Chest_radiograph_of_miliary_tuberculosis_1.jpg",
+      "status": "pending_image_and_license_review"
+    },
+    {
+      "stationId": "SV-TOACS-XR-005",
+      "source": "https://commons.wikimedia.org/wiki/File:PulmonaryabsCXRNo.png",
+      "status": "pending_image_and_license_review"
+    },
+    {
+      "stationId": "SV-TOACS-XR-006",
+      "source": "https://commons.wikimedia.org/wiki/File:PulmonaryTBCXR.png",
+      "status": "pending_image_and_license_review"
+    },
+    {
+      "stationId": "SV-TOACS-XR-007",
+      "source": "https://commons.wikimedia.org/wiki/File:Chest_X-ray.jpg",
+      "status": "pending_image_and_license_review"
+    },
+    {
+      "stationId": "SV-TOACS-XR-008",
+      "source": "https://commons.wikimedia.org/wiki/File:Pulmonary_oedema.jpg",
+      "status": "pending_image_and_license_review"
+    },
+    {
+      "stationId": "SV-TOACS-XR-009",
+      "source": "https://commons.wikimedia.org/wiki/File:Rx_Torax_Cardiomegalia.jpg",
+      "status": "pending_image_and_license_review"
+    },
+    {
+      "stationId": "SV-TOACS-XR-010",
+      "source": "https://commons.wikimedia.org/wiki/File:COPD.JPG",
+      "status": "pending_image_and_license_review"
+    },
+    {
+      "stationId": "SV-TOACS-XR-011",
+      "source": "https://commons.wikimedia.org/wiki/File:Bronchiektasen_links_basal_51M_-_CR_pa_-_001.jpg",
+      "status": "pending_image_and_license_review"
+    },
+    {
+      "stationId": "SV-TOACS-XR-012",
+      "source": "https://commons.wikimedia.org/wiki/File:Hydropneumo.jpg",
+      "status": "pending_image_and_license_review"
+    },
+    {
+      "stationId": "SV-TOACS-XR-013",
+      "source": "https://link.springer.com/article/10.1007/s44326-024-00024-z",
+      "directImage": "https://media.springernature.com/full/springer-static/image/art%3A10.1007%2Fs44326-024-00024-z/MediaObjects/44326_2024_24_Fig1_HTML.jpg",
+      "status": "pending_image_and_license_review"
+    },
+    {
+      "stationId": "SV-TOACS-XR-014",
+      "source": "https://commons.wikimedia.org/wiki/File:IPF_amiodarone.JPG",
+      "status": "pending_image_and_license_review"
+    },
+    {
+      "stationId": "SV-TOACS-XR-015",
+      "source": "https://commons.wikimedia.org/wiki/File:Massive_Effusion2008.jpg",
+      "status": "pending_image_and_license_review"
+    },
+    {
+      "stationId": "SV-TOACS-XR-016",
+      "source": "https://commons.wikimedia.org/wiki/File:Pulmonary_adenocarcinoma,_left_lung_Case_239_(7603361812).jpg",
+      "status": "pending_image_and_license_review"
+    },
+    {
+      "stationId": "SV-TOACS-XR-017",
+      "source": "https://commons.wikimedia.org/wiki/File:HilarAdenopathy.png",
+      "status": "pending_image_and_license_review"
+    },
+    {
+      "stationId": "SV-TOACS-XR-018",
+      "source": "https://commons.wikimedia.org/wiki/File:Pulmonary_metastases_shown_on_Chest_X-Ray_.jpg",
+      "status": "pending_image_and_license_review"
+    },
+    {
+      "stationId": "SV-TOACS-XR-019",
+      "source": "https://wwwn.cdc.gov/phil/Details.aspx?pid=15916",
+      "directImage": "https://wwwn.cdc.gov/phil///PHIL_Images/15916/15916_lores.jpg",
+      "status": "pending_image_and_license_review"
+    },
+    {
+      "stationId": "SV-TOACS-XR-020",
+      "source": "https://commons.wikimedia.org/wiki/File:AspirationPneumonia.png",
+      "status": "pending_image_and_license_review"
+    },
+    {
+      "stationId": "SV-TOACS-XR-021",
+      "source": "https://commons.wikimedia.org/wiki/File:Pneumoperitoneum_chest_X-ray.jpg",
+      "status": "pending_image_and_license_review"
+    },
+    {
+      "stationId": "SV-TOACS-XR-022",
+      "source": "https://commons.wikimedia.org/wiki/File:Upright_X-ray_demonstrating_small_bowel_obstruction.jpg",
+      "status": "pending_image_and_license_review"
+    },
+    {
+      "stationId": "SV-TOACS-XR-023",
+      "source": "https://commons.wikimedia.org/wiki/File:LargeBowelObsUp2008.jpg",
+      "status": "pending_image_and_license_review"
+    },
+    {
+      "stationId": "SV-TOACS-XR-024",
+      "source": "https://commons.wikimedia.org/wiki/File:Sigmavolvulus_-_Coffee-bean-sign_-_LSL_002.jpg",
+      "status": "pending_image_and_license_review"
+    },
+    {
+      "stationId": "SV-TOACS-XR-025",
+      "source": "https://commons.wikimedia.org/wiki/File:Toxisches_Megacolon_bei_Colitis_ulcerosa.jpg",
+      "status": "pending_image_and_license_review"
+    },
+    {
+      "stationId": "SV-TOACS-XR-026",
+      "source": "https://commons.wikimedia.org/wiki/File:Reumatoidalne_zapalenie_stawow_01.jpg",
+      "status": "pending_image_and_license_review"
+    },
+    {
+      "stationId": "SV-TOACS-XR-027",
+      "source": "https://commons.wikimedia.org/wiki/File:Trapeziometacarpal_osteoarthritis_with_subluxation.jpg",
+      "status": "pending_image_and_license_review"
+    },
+    {
+      "stationId": "SV-TOACS-XR-028",
+      "source": "https://commons.wikimedia.org/wiki/File:Bamboo_spine_ankylosing_spondylitis.jpg",
+      "status": "pending_image_and_license_review"
+    },
+    {
+      "stationId": "SV-TOACS-XR-029",
+      "source": "https://commons.wikimedia.org/wiki/File:Hand_radiography_gout.jpg",
+      "status": "pending_image_and_license_review"
+    },
+    {
+      "stationId": "SV-TOACS-XR-030",
+      "source": "https://commons.wikimedia.org/wiki/File:MMPlainSkull.png",
+      "status": "pending_image_and_license_review"
+    }
+  ]
+}

@@ -1,0 +1,948 @@
+[
+  {
+    "id": "SV-TOACS-XR-001",
+    "topic": "Pleural effusion",
+    "status": "draft_pending_image_and_clinical_review",
+    "scenario": "Progressive dyspnoea and unilateral chest heaviness.",
+    "findings": [
+      "Review the matched radiograph before answering. Image not yet attached."
+    ],
+    "questions": [
+      {
+        "question": "Describe the radiograph and interpret the findings.",
+        "answer": "Lateral chest radiograph shows posterior basal pleural opacity and blunting of the posterior costophrenic recess, consistent with pleural fluid. The lateral view alone does not reliably establish the side. The arrow is a source teaching annotation.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations are appropriate?",
+        "answer": "Thoracic ultrasound; ultrasound-guided sampling for protein, LDH, pH, microbiology and cytology as indicated.",
+        "marks": 3
+      },
+      {
+        "question": "Outline management.",
+        "answer": "Treat cause; therapeutic aspiration for symptoms; drain pleural infection when indicated.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [
+      "Expected findings are provisional until matched to a verified clinical radiograph.",
+      "Image-specific draft wording; final full-resolution review and privacy clearance remain required."
+    ],
+    "sourceNote": "Original fictional educational scenario; not a source patient history."
+  },
+  {
+    "id": "SV-TOACS-XR-002",
+    "topic": "Pneumothorax",
+    "status": "draft_pending_image_and_clinical_review",
+    "scenario": "Sudden pleuritic pain and breathlessness.",
+    "findings": [
+      "Review the matched radiograph before answering. Image not yet attached."
+    ],
+    "questions": [
+      {
+        "question": "Describe the radiograph and interpret the findings.",
+        "answer": "Large right pneumothorax with visible pleural line, peripheral absence of vascular markings and partial right lung collapse. Assess for tension clinically rather than diagnosing it from size alone.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations are appropriate?",
+        "answer": "Assess haemodynamic status and oxygen saturation; imaging only if stable.",
+        "marks": 3
+      },
+      {
+        "question": "Outline management.",
+        "answer": "Suspected tension requires immediate decompression without waiting for imaging; stable cases require symptom- and risk-based observation, aspiration or drainage.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [
+      "Expected findings are provisional until matched to a verified clinical radiograph.",
+      "Image-specific draft wording; final full-resolution review and privacy clearance remain required."
+    ],
+    "sourceNote": "Original fictional educational scenario; not a source patient history."
+  },
+  {
+    "id": "SV-TOACS-XR-003",
+    "topic": "Lobar pneumonia",
+    "status": "draft_pending_image_and_clinical_review",
+    "scenario": "Fever, productive cough and pleuritic pain.",
+    "findings": [
+      "Review the matched radiograph before answering. Image not yet attached."
+    ],
+    "questions": [
+      {
+        "question": "Describe the radiograph and interpret the findings.",
+        "answer": "Left basal airspace opacity with obscuration of the left hemidiaphragm, consistent with left lower lobe consolidation in this clinical setting. Associated pleural fluid is possible. The source circle is a teaching annotation.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations are appropriate?",
+        "answer": "Assess oxygenation and severity; microbiology in selected cases.",
+        "marks": 3
+      },
+      {
+        "question": "Outline management.",
+        "answer": "Prompt appropriate antibiotics; oxygen for hypoxaemia; assess sepsis and complications.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [
+      "Expected findings are provisional until matched to a verified clinical radiograph.",
+      "Image-specific draft wording; final full-resolution review and privacy clearance remain required."
+    ],
+    "sourceNote": "Original fictional educational scenario; not a source patient history."
+  },
+  {
+    "id": "SV-TOACS-XR-004",
+    "topic": "Miliary tuberculosis",
+    "status": "draft_pending_image_and_clinical_review",
+    "scenario": "Weeks of fever, weight loss and night sweats.",
+    "findings": [
+      "Review the matched radiograph before answering. Image not yet attached."
+    ],
+    "questions": [
+      {
+        "question": "Describe the radiograph and interpret the findings.",
+        "answer": "Diffuse tiny bilateral nodules suggest a miliary pattern; differential includes fungal infection and metastases.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations are appropriate?",
+        "answer": "Respiratory samples for molecular TB testing and culture; assess HIV and extrapulmonary disease.",
+        "marks": 3
+      },
+      {
+        "question": "Outline management.",
+        "answer": "Airborne precautions, TB specialist review and susceptibility-guided treatment.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [
+      "Expected findings are provisional until matched to a verified clinical radiograph."
+    ],
+    "sourceNote": "Original fictional educational scenario; not a source patient history."
+  },
+  {
+    "id": "SV-TOACS-XR-005",
+    "topic": "Lung abscess",
+    "status": "draft_pending_image_and_clinical_review",
+    "scenario": "Fever and foul-smelling sputum after aspiration risk.",
+    "findings": [
+      "Review the matched radiograph before answering. Image not yet attached."
+    ],
+    "questions": [
+      {
+        "question": "Describe the radiograph and interpret the findings.",
+        "answer": "Right lower-zone thick-walled cavity containing an air-fluid level, consistent with lung abscess in this clinical context. Consider cavitating malignancy and localized pleural infection.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations are appropriate?",
+        "answer": "CT chest, microbiology and evaluation for obstruction or aspiration.",
+        "marks": 3
+      },
+      {
+        "question": "Outline management.",
+        "answer": "Antibiotics covering likely organisms including anaerobes when appropriate; investigate nonresponse and consider drainage selectively.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [
+      "Expected findings are provisional until matched to a verified clinical radiograph.",
+      "Image-specific draft wording; final full-resolution review and privacy clearance remain required."
+    ],
+    "sourceNote": "Original fictional educational scenario; not a source patient history."
+  },
+  {
+    "id": "SV-TOACS-XR-006",
+    "topic": "Pulmonary tuberculosis",
+    "status": "draft_pending_image_and_clinical_review",
+    "scenario": "Chronic cough, weight loss and haemoptysis.",
+    "findings": [
+      "Review the matched radiograph before answering. Image not yet attached."
+    ],
+    "questions": [
+      {
+        "question": "Describe the radiograph and interpret the findings.",
+        "answer": "Bilateral heterogeneous pulmonary opacities in a patient with suspected pulmonary tuberculosis. The radiograph cannot establish microbiological diagnosis; do not assert cavitation unless demonstrated.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations are appropriate?",
+        "answer": "Sputum molecular testing and culture with drug susceptibility; HIV testing with consent.",
+        "marks": 3
+      },
+      {
+        "question": "Outline management.",
+        "answer": "Airborne precautions and national TB programme referral; susceptibility-guided therapy.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [
+      "Expected findings are provisional until matched to a verified clinical radiograph.",
+      "Image-specific draft wording; final full-resolution review and privacy clearance remain required."
+    ],
+    "sourceNote": "Original fictional educational scenario; not a source patient history."
+  },
+  {
+    "id": "SV-TOACS-XR-007",
+    "topic": "Normal chest radiograph",
+    "status": "draft_pending_image_and_clinical_review",
+    "scenario": "Intermittent breathlessness with normal observations.",
+    "findings": [
+      "Review the matched radiograph before answering. Image not yet attached."
+    ],
+    "questions": [
+      {
+        "question": "Describe the radiograph and interpret the findings.",
+        "answer": "Assess projection, rotation, inspiration and exposure; systematically inspect lungs, pleura, heart and bones.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations are appropriate?",
+        "answer": "Further testing guided by clinical probability; normal radiograph does not exclude pulmonary embolism or asthma.",
+        "marks": 3
+      },
+      {
+        "question": "Outline management.",
+        "answer": "Treat the clinical cause rather than the radiograph.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [
+      "Expected findings are provisional until matched to a verified clinical radiograph."
+    ],
+    "sourceNote": "Original fictional educational scenario; not a source patient history."
+  },
+  {
+    "id": "SV-TOACS-XR-008",
+    "topic": "Cardiogenic pulmonary oedema",
+    "status": "draft_pending_image_and_clinical_review",
+    "scenario": "Acute orthopnoea with hypertension and bilateral crackles.",
+    "findings": [
+      "Review the matched radiograph before answering. Image not yet attached."
+    ],
+    "questions": [
+      {
+        "question": "Describe the radiograph and interpret the findings.",
+        "answer": "Diffuse bilateral airspace and interstitial opacities. Pulmonary oedema is plausible with acute orthopnoea, but a cardiogenic cause requires clinical and cardiac assessment.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations are appropriate?",
+        "answer": "ECG, troponin as indicated, renal function, natriuretic peptide and echocardiography.",
+        "marks": 3
+      },
+      {
+        "question": "Outline management.",
+        "answer": "Upright position, oxygen if hypoxaemic, noninvasive ventilation if appropriate, IV diuretic for congestion and nitrates if blood pressure permits.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [
+      "Expected findings are provisional until matched to a verified clinical radiograph.",
+      "Image-specific draft wording; final full-resolution review and privacy clearance remain required."
+    ],
+    "sourceNote": "Original fictional educational scenario; not a source patient history."
+  },
+  {
+    "id": "SV-TOACS-XR-009",
+    "topic": "Cardiomegaly",
+    "status": "draft_pending_image_and_clinical_review",
+    "scenario": "Exertional dyspnoea with ankle swelling.",
+    "findings": [
+      "Review the matched radiograph before answering. Image not yet attached."
+    ],
+    "questions": [
+      {
+        "question": "Describe the radiograph and interpret the findings.",
+        "answer": "Increased cardiothoracic ratio on adequately inspired upright PA film; AP magnification may mimic enlargement.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations are appropriate?",
+        "answer": "ECG, echocardiography, renal function and natriuretic peptide.",
+        "marks": 3
+      },
+      {
+        "question": "Outline management.",
+        "answer": "Treat confirmed cause and congestion; disease-modifying therapy according to heart failure phenotype.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [
+      "Expected findings are provisional until matched to a verified clinical radiograph."
+    ],
+    "sourceNote": "Original fictional educational scenario; not a source patient history."
+  },
+  {
+    "id": "SV-TOACS-XR-010",
+    "topic": "Hyperinflation",
+    "status": "draft_pending_image_and_clinical_review",
+    "scenario": "Long smoking history with progressive exertional breathlessness.",
+    "findings": [
+      "Review the matched radiograph before answering. Image not yet attached."
+    ],
+    "questions": [
+      {
+        "question": "Describe the radiograph and interpret the findings.",
+        "answer": "Flattened diaphragms, increased lucency and increased lung volumes; radiograph alone does not diagnose COPD.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations are appropriate?",
+        "answer": "Post-bronchodilator spirometry when stable; oxygenation and exacerbation assessment.",
+        "marks": 3
+      },
+      {
+        "question": "Outline management.",
+        "answer": "Smoking cessation, inhaled bronchodilators, vaccination and pulmonary rehabilitation; acute care according to severity.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [
+      "Expected findings are provisional until matched to a verified clinical radiograph."
+    ],
+    "sourceNote": "Original fictional educational scenario; not a source patient history."
+  },
+  {
+    "id": "SV-TOACS-XR-011",
+    "topic": "Bronchiectasis",
+    "status": "draft_pending_image_and_clinical_review",
+    "scenario": "Recurrent purulent sputum and respiratory infections.",
+    "findings": [
+      "Review the matched radiograph before answering. Image not yet attached."
+    ],
+    "questions": [
+      {
+        "question": "Describe the radiograph and interpret the findings.",
+        "answer": "Tram-track or ring shadows may occur; a normal film does not exclude bronchiectasis.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations are appropriate?",
+        "answer": "Thin-section CT, sputum cultures including mycobacteria when indicated, immunoglobulins and cause assessment.",
+        "marks": 3
+      },
+      {
+        "question": "Outline management.",
+        "answer": "Airway clearance and culture-directed antibiotics for exacerbations; specialist prevention plan.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [
+      "Expected findings are provisional until matched to a verified clinical radiograph."
+    ],
+    "sourceNote": "Original fictional educational scenario; not a source patient history."
+  },
+  {
+    "id": "SV-TOACS-XR-012",
+    "topic": "Hydropneumothorax",
+    "status": "draft_pending_image_and_clinical_review",
+    "scenario": "Dyspnoea after a prolonged febrile respiratory illness.",
+    "findings": [
+      "Review the matched radiograph before answering. Image not yet attached."
+    ],
+    "questions": [
+      {
+        "question": "Describe the radiograph and interpret the findings.",
+        "answer": "Horizontal pleural air-fluid interface rather than a meniscus.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations are appropriate?",
+        "answer": "Assess stability, ultrasound or CT as appropriate, pleural sampling and investigate fistula or infection.",
+        "marks": 3
+      },
+      {
+        "question": "Outline management.",
+        "answer": "Urgent pleural specialist assessment; drainage when indicated and treatment of underlying cause.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [
+      "Expected findings are provisional until matched to a verified clinical radiograph."
+    ],
+    "sourceNote": "Original fictional educational scenario; not a source patient history."
+  },
+  {
+    "id": "SV-TOACS-XR-013",
+    "topic": "Right upper lobe collapse",
+    "status": "draft_pending_image_and_clinical_review",
+    "scenario": "Persistent cough in an older smoker.",
+    "findings": [
+      "Review the matched radiograph before answering. Image not yet attached."
+    ],
+    "questions": [
+      {
+        "question": "Describe the radiograph and interpret the findings.",
+        "answer": "Upper-zone opacity with elevated horizontal fissure and ipsilateral volume loss.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations are appropriate?",
+        "answer": "CT chest and bronchoscopy if obstructing lesion suspected.",
+        "marks": 3
+      },
+      {
+        "question": "Outline management.",
+        "answer": "Treat obstruction or mucus plugging; urgent cancer pathway if indicated.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [
+      "Expected findings are provisional until matched to a verified clinical radiograph."
+    ],
+    "sourceNote": "Original fictional educational scenario; not a source patient history."
+  },
+  {
+    "id": "SV-TOACS-XR-014",
+    "topic": "Fibrotic interstitial lung disease",
+    "status": "draft_pending_image_and_clinical_review",
+    "scenario": "Progressive dry cough and fine inspiratory crackles.",
+    "findings": [
+      "Review the matched radiograph before answering. Image not yet attached."
+    ],
+    "questions": [
+      {
+        "question": "Describe the radiograph and interpret the findings.",
+        "answer": "Reticular opacities with reduced lung volumes; pattern and extent require CT.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations are appropriate?",
+        "answer": "HRCT, lung function including DLCO, exposure and autoimmune assessment.",
+        "marks": 3
+      },
+      {
+        "question": "Outline management.",
+        "answer": "Multidisciplinary ILD diagnosis, rehabilitation and oxygen if indicated; disease-specific therapy.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [
+      "Expected findings are provisional until matched to a verified clinical radiograph."
+    ],
+    "sourceNote": "Original fictional educational scenario; not a source patient history."
+  },
+  {
+    "id": "SV-TOACS-XR-015",
+    "topic": "Large pleural effusion",
+    "status": "draft_pending_image_and_clinical_review",
+    "scenario": "Marked breathlessness with reduced unilateral breath sounds.",
+    "findings": [
+      "Review the matched radiograph before answering. Image not yet attached."
+    ],
+    "questions": [
+      {
+        "question": "Describe the radiograph and interpret the findings.",
+        "answer": "Near-complete left hemithorax opacification with displacement of the mediastinum toward the right, consistent with a large left pleural effusion. Confirm fluid by ultrasound before intervention.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations are appropriate?",
+        "answer": "Ultrasound, oxygenation and pleural fluid evaluation.",
+        "marks": 3
+      },
+      {
+        "question": "Outline management.",
+        "answer": "Controlled ultrasound-guided drainage if indicated, monitor symptoms and treat cause.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [
+      "Expected findings are provisional until matched to a verified clinical radiograph.",
+      "Image-specific draft wording; final full-resolution review and privacy clearance remain required."
+    ],
+    "sourceNote": "Original fictional educational scenario; not a source patient history."
+  },
+  {
+    "id": "SV-TOACS-XR-016",
+    "topic": "Hilar mass",
+    "status": "draft_pending_image_and_clinical_review",
+    "scenario": "Persistent cough, weight loss and smoking history.",
+    "findings": [
+      "Review the matched radiograph before answering. Image not yet attached."
+    ],
+    "questions": [
+      {
+        "question": "Describe the radiograph and interpret the findings.",
+        "answer": "Left hilar mass or asymmetric hilar enlargement. Consider bronchogenic carcinoma, lymphadenopathy and vascular causes; contrast CT is needed for characterization.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations are appropriate?",
+        "answer": "Contrast CT chest, tissue diagnosis and staging if malignancy suspected.",
+        "marks": 3
+      },
+      {
+        "question": "Outline management.",
+        "answer": "Urgent respiratory cancer referral; treatment after histology and staging.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [
+      "Expected findings are provisional until matched to a verified clinical radiograph.",
+      "Image-specific draft wording; final full-resolution review and privacy clearance remain required."
+    ],
+    "sourceNote": "Original fictional educational scenario; not a source patient history."
+  },
+  {
+    "id": "SV-TOACS-XR-017",
+    "topic": "Hilar lymphadenopathy",
+    "status": "draft_pending_image_and_clinical_review",
+    "scenario": "Dry cough and erythema nodosum.",
+    "findings": [
+      "Review the matched radiograph before answering. Image not yet attached."
+    ],
+    "questions": [
+      {
+        "question": "Describe the radiograph and interpret the findings.",
+        "answer": "Hilar enlargement, more conspicuous on the left in the replacement source description. Sarcoidosis is a possibility, but infection including TB and malignancy must be considered; confirm actual image before release.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations are appropriate?",
+        "answer": "CT if needed, calcium, organ assessment and exclude TB; biopsy when necessary.",
+        "marks": 3
+      },
+      {
+        "question": "Outline management.",
+        "answer": "Observation for mild disease; specialist-directed therapy for organ-threatening sarcoidosis.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [
+      "Expected findings are provisional until matched to a verified clinical radiograph.",
+      "Image-specific draft wording; final full-resolution review and privacy clearance remain required."
+    ],
+    "sourceNote": "Original fictional educational scenario; not a source patient history."
+  },
+  {
+    "id": "SV-TOACS-XR-018",
+    "topic": "Lung metastases",
+    "status": "draft_pending_image_and_clinical_review",
+    "scenario": "Previous malignancy with new respiratory symptoms.",
+    "findings": [
+      "Review the matched radiograph before answering. Image not yet attached."
+    ],
+    "questions": [
+      {
+        "question": "Describe the radiograph and interpret the findings.",
+        "answer": "Multiple rounded bilateral pulmonary opacities in a patient with prior malignancy suggest pulmonary metastases. Source annotations highlight some lesions; infection remains a differential.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations are appropriate?",
+        "answer": "CT chest, compare prior imaging and obtain tissue when appropriate.",
+        "marks": 3
+      },
+      {
+        "question": "Outline management.",
+        "answer": "Oncology multidisciplinary review and treatment according to primary tumour and goals.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [
+      "Expected findings are provisional until matched to a verified clinical radiograph.",
+      "Image-specific draft wording; final full-resolution review and privacy clearance remain required."
+    ],
+    "sourceNote": "Original fictional educational scenario; not a source patient history."
+  },
+  {
+    "id": "SV-TOACS-XR-019",
+    "topic": "Left lower lobe collapse",
+    "status": "draft_pending_image_and_clinical_review",
+    "scenario": "Postoperative patient with new hypoxaemia.",
+    "findings": [
+      "Review the matched radiograph before answering. Image not yet attached."
+    ],
+    "questions": [
+      {
+        "question": "Describe the radiograph and interpret the findings.",
+        "answer": "Left basal or retrocardiac opacity with ipsilateral volume loss in a postoperative patient supports left lower lobe atelectasis. Interpret the AP projection and associated displacement in context.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations are appropriate?",
+        "answer": "Assess oxygenation; evaluate mucus plugging, aspiration and other postoperative complications.",
+        "marks": 3
+      },
+      {
+        "question": "Outline management.",
+        "answer": "Analgesia, mobilisation, airway clearance; bronchoscopy in selected persistent obstruction.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [
+      "Expected findings are provisional until matched to a verified clinical radiograph.",
+      "Image-specific draft wording; final full-resolution review and privacy clearance remain required."
+    ],
+    "sourceNote": "Original fictional educational scenario; not a source patient history."
+  },
+  {
+    "id": "SV-TOACS-XR-020",
+    "topic": "Aspiration pneumonitis",
+    "status": "draft_pending_image_and_clinical_review",
+    "scenario": "Acute hypoxaemia after witnessed vomiting.",
+    "findings": [
+      "Review the matched radiograph before answering. Image not yet attached."
+    ],
+    "questions": [
+      {
+        "question": "Describe the radiograph and interpret the findings.",
+        "answer": "Right basal airspace opacity in a patient with witnessed aspiration. Imaging alone cannot distinguish chemical pneumonitis from bacterial aspiration pneumonia. Source arrow is a teaching annotation.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations are appropriate?",
+        "answer": "Oxygenation, clinical course and assessment for infection or airway compromise.",
+        "marks": 3
+      },
+      {
+        "question": "Outline management.",
+        "answer": "Supportive care and airway protection; antibiotics only when bacterial infection is suspected.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [
+      "Expected findings are provisional until matched to a verified clinical radiograph.",
+      "Image-specific draft wording; final full-resolution review and privacy clearance remain required."
+    ],
+    "sourceNote": "Original fictional educational scenario; not a source patient history."
+  },
+  {
+    "id": "SV-TOACS-XR-021",
+    "topic": "Pneumoperitoneum",
+    "status": "draft_pending_image_and_clinical_review",
+    "scenario": "Sudden severe abdominal pain with guarding.",
+    "findings": [
+      "Review the matched radiograph before answering. Image not yet attached."
+    ],
+    "questions": [
+      {
+        "question": "Describe the radiograph and interpret the findings.",
+        "answer": "Free subdiaphragmatic gas on upright film suggests perforation in appropriate context.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations are appropriate?",
+        "answer": "Urgent surgical assessment, lactate and CT if stable and appropriate.",
+        "marks": 3
+      },
+      {
+        "question": "Outline management.",
+        "answer": "Resuscitation, nil by mouth, IV antibiotics and urgent source control.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [
+      "Expected findings are provisional until matched to a verified clinical radiograph."
+    ],
+    "sourceNote": "Original fictional educational scenario; not a source patient history."
+  },
+  {
+    "id": "SV-TOACS-XR-022",
+    "topic": "Small bowel obstruction",
+    "status": "draft_pending_image_and_clinical_review",
+    "scenario": "Colicky pain, vomiting and abdominal distension after prior surgery.",
+    "findings": [
+      "Review the matched radiograph before answering. Image not yet attached."
+    ],
+    "questions": [
+      {
+        "question": "Describe the radiograph and interpret the findings.",
+        "answer": "Central dilated loops with valvulae crossing the lumen; air-fluid levels may occur.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations are appropriate?",
+        "answer": "CT abdomen with contrast when appropriate, electrolytes and lactate; assess strangulation.",
+        "marks": 3
+      },
+      {
+        "question": "Outline management.",
+        "answer": "Nil by mouth, IV fluids, decompression as indicated and surgical review; urgent operation for ischemia or perforation.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [
+      "Expected findings are provisional until matched to a verified clinical radiograph."
+    ],
+    "sourceNote": "Original fictional educational scenario; not a source patient history."
+  },
+  {
+    "id": "SV-TOACS-XR-023",
+    "topic": "Large bowel obstruction",
+    "status": "draft_pending_image_and_clinical_review",
+    "scenario": "Progressive distension and obstipation.",
+    "findings": [
+      "Review the matched radiograph before answering. Image not yet attached."
+    ],
+    "questions": [
+      {
+        "question": "Describe the radiograph and interpret the findings.",
+        "answer": "Peripheral colonic dilatation with haustra; evaluate transition on CT.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations are appropriate?",
+        "answer": "CT abdomen, renal function, electrolytes and assessment for ischemia.",
+        "marks": 3
+      },
+      {
+        "question": "Outline management.",
+        "answer": "Resuscitation and urgent surgical review; cause-specific decompression or surgery.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [
+      "Expected findings are provisional until matched to a verified clinical radiograph."
+    ],
+    "sourceNote": "Original fictional educational scenario; not a source patient history."
+  },
+  {
+    "id": "SV-TOACS-XR-024",
+    "topic": "Sigmoid volvulus",
+    "status": "draft_pending_image_and_clinical_review",
+    "scenario": "Older patient with distension and constipation.",
+    "findings": [
+      "Review the matched radiograph before answering. Image not yet attached."
+    ],
+    "questions": [
+      {
+        "question": "Describe the radiograph and interpret the findings.",
+        "answer": "Markedly dilated colonic loop on a left lateral decubitus view, compatible with sigmoid volvulus in the clinical context. Do not infer upright projection; CT can clarify uncertain anatomy or complications.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations are appropriate?",
+        "answer": "Assess for peritonitis and ischemia; CT if appropriate.",
+        "marks": 3
+      },
+      {
+        "question": "Outline management.",
+        "answer": "Urgent endoscopic detorsion if uncomplicated; surgery for ischemia, perforation or failed detorsion; definitive recurrence prevention.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [
+      "Expected findings are provisional until matched to a verified clinical radiograph.",
+      "Image-specific draft wording; final full-resolution review and privacy clearance remain required."
+    ],
+    "sourceNote": "Original fictional educational scenario; not a source patient history."
+  },
+  {
+    "id": "SV-TOACS-XR-025",
+    "topic": "Toxic megacolon",
+    "status": "draft_pending_image_and_clinical_review",
+    "scenario": "Bloody diarrhoea, fever and systemic toxicity in colitis.",
+    "findings": [
+      "Review the matched radiograph before answering. Image not yet attached."
+    ],
+    "questions": [
+      {
+        "question": "Describe the radiograph and interpret the findings.",
+        "answer": "Nonobstructive colonic dilatation, often transverse colon; diagnosis also requires systemic toxicity.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations are appropriate?",
+        "answer": "CBC, electrolytes, inflammatory markers, stool infection testing and serial clinical assessment.",
+        "marks": 3
+      },
+      {
+        "question": "Outline management.",
+        "answer": "Urgent gastroenterology and surgical care, resuscitation, cause-specific therapy; avoid antimotility drugs and full colonoscopy.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [
+      "Expected findings are provisional until matched to a verified clinical radiograph."
+    ],
+    "sourceNote": "Original fictional educational scenario; not a source patient history."
+  },
+  {
+    "id": "SV-TOACS-XR-026",
+    "topic": "Rheumatoid arthritis hands",
+    "status": "draft_pending_image_and_clinical_review",
+    "scenario": "Symmetrical inflammatory small-joint pain and prolonged morning stiffness.",
+    "findings": [
+      "Review the matched radiograph before answering. Image not yet attached."
+    ],
+    "questions": [
+      {
+        "question": "Describe the radiograph and interpret the findings.",
+        "answer": "Marginal erosions, periarticular osteopenia and uniform joint-space loss may occur.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations are appropriate?",
+        "answer": "Clinical joint assessment, RF, anti-CCP, inflammatory markers and baseline safety tests.",
+        "marks": 3
+      },
+      {
+        "question": "Outline management.",
+        "answer": "Early rheumatology referral and DMARD strategy; symptom control and monitoring.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [
+      "Expected findings are provisional until matched to a verified clinical radiograph."
+    ],
+    "sourceNote": "Original fictional educational scenario; not a source patient history."
+  },
+  {
+    "id": "SV-TOACS-XR-027",
+    "topic": "Thumb-base osteoarthritis",
+    "status": "draft_pending_image_and_clinical_review",
+    "scenario": "A patient reports mechanical pain at the base of the thumb, worse with gripping and opening jars.",
+    "findings": [
+      "Review the matched radiograph before answering. Image not yet attached."
+    ],
+    "questions": [
+      {
+        "question": "Describe the radiograph and interpret the findings.",
+        "answer": "First carpometacarpal joint-space narrowing, osteophytes and subluxation at the thumb base, consistent with trapeziometacarpal osteoarthritis.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations are appropriate?",
+        "answer": "Usually clinical diagnosis; assess inflammatory mimics if atypical.",
+        "marks": 3
+      },
+      {
+        "question": "Outline management.",
+        "answer": "Exercise, hand therapy and topical NSAID when appropriate; individualised analgesia.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [
+      "Expected findings are provisional until matched to a verified clinical radiograph.",
+      "Image-specific draft wording; final full-resolution review and privacy clearance remain required."
+    ],
+    "sourceNote": "Original fictional educational scenario; not a source patient history."
+  },
+  {
+    "id": "SV-TOACS-XR-028",
+    "topic": "Ankylosing spondylitis",
+    "status": "draft_pending_image_and_clinical_review",
+    "scenario": "Young adult with inflammatory back pain and morning stiffness.",
+    "findings": [
+      "Review the matched radiograph before answering. Image not yet attached."
+    ],
+    "questions": [
+      {
+        "question": "Describe the radiograph and interpret the findings.",
+        "answer": "Bridging marginal syndesmophytes and a bamboo-spine appearance support advanced axial spondyloarthritis. Evaluate sacroiliac joints separately if not adequately shown.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations are appropriate?",
+        "answer": "MRI if plain films inconclusive, clinical assessment and inflammatory markers.",
+        "marks": 3
+      },
+      {
+        "question": "Outline management.",
+        "answer": "Exercise and physiotherapy, NSAIDs if appropriate, specialist-directed biologic therapy if indicated.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [
+      "Expected findings are provisional until matched to a verified clinical radiograph.",
+      "Image-specific draft wording; final full-resolution review and privacy clearance remain required."
+    ],
+    "sourceNote": "Original fictional educational scenario; not a source patient history."
+  },
+  {
+    "id": "SV-TOACS-XR-029",
+    "topic": "Gouty arthropathy",
+    "status": "draft_pending_image_and_clinical_review",
+    "scenario": "Recurrent painful swollen joints and tophi.",
+    "findings": [
+      "Review the matched radiograph before answering. Image not yet attached."
+    ],
+    "questions": [
+      {
+        "question": "Describe the radiograph and interpret the findings.",
+        "answer": "Juxta-articular punched-out erosions with overhanging edges; joint space may remain preserved until late.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations are appropriate?",
+        "answer": "Synovial fluid crystal analysis when feasible; exclude septic arthritis, assess urate and renal function.",
+        "marks": 3
+      },
+      {
+        "question": "Outline management.",
+        "answer": "Treat acute flare with appropriate anti-inflammatory therapy; long-term urate lowering and prophylaxis when indicated.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [
+      "Expected findings are provisional until matched to a verified clinical radiograph."
+    ],
+    "sourceNote": "Original fictional educational scenario; not a source patient history."
+  },
+  {
+    "id": "SV-TOACS-XR-030",
+    "topic": "Multiple myeloma skeletal lesions",
+    "status": "draft_pending_image_and_clinical_review",
+    "scenario": "Bone pain, fatigue and anaemia.",
+    "findings": [
+      "Review the matched radiograph before answering. Image not yet attached."
+    ],
+    "questions": [
+      {
+        "question": "Describe the radiograph and interpret the findings.",
+        "answer": "Lateral skull radiograph shows multiple lucent lesions compatible with myeloma in the appropriate clinical context; confirmation requires laboratory and marrow assessment.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations are appropriate?",
+        "answer": "CBC, calcium, creatinine, serum electrophoresis/immunofixation, free light chains and specialist imaging/marrow assessment.",
+        "marks": 3
+      },
+      {
+        "question": "Outline management.",
+        "answer": "Urgent haematology referral; address hypercalcaemia, renal injury, fractures and cord compression promptly.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [
+      "Expected findings are provisional until matched to a verified clinical radiograph.",
+      "Image-specific draft wording; final full-resolution review and privacy clearance remain required."
+    ],
+    "sourceNote": "Original fictional educational scenario; not a source patient history."
+  }
+]

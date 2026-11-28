@@ -49,6 +49,7 @@ jobs:
       - name: Verify bundled offline clinical ECG assets
         run: |
           node scripts/test-ecg-pack.mjs
+      - uses: ./.github/actions/bundle-xray
       - name: Build unsigned release
         working-directory: android
         run: gradle --no-daemon :app:assembleRelease

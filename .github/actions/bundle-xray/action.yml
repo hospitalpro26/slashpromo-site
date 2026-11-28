@@ -1,0 +1,20 @@
+name: Bundle approved X-ray stations
+description: Reproduce and verify the approved 30-station offline pack.
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+    - shell: bash
+      run: |
+        set -euo pipefail
+        python -m pip install Pillow==11.3.0
+        node scripts/fetch-xray-review-assets.mjs
+        python scripts/prepare-xray-collapse.py
+        python scripts/stage-xray-pack.py
+        python scripts/install-approved-xray-pack.py xray-staging
+        node scripts/test-xray-pack.mjs
