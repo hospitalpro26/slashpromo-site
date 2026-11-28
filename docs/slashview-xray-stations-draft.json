@@ -10,7 +10,7 @@
     "questions": [
       {
         "question": "Describe the radiograph and interpret the findings.",
-        "answer": "Basal homogeneous opacity with meniscus and obscured costophrenic angle; consider pleural effusion.",
+        "answer": "Lateral chest radiograph shows posterior basal pleural opacity and blunting of the posterior costophrenic recess, consistent with pleural fluid. The lateral view alone does not reliably establish the side. The arrow is a source teaching annotation.",
         "marks": 4
       },
       {
@@ -26,7 +26,8 @@
     ],
     "totalMarks": 10,
     "learningPoints": [
-      "Expected findings are provisional until matched to a verified clinical radiograph."
+      "Expected findings are provisional until matched to a verified clinical radiograph.",
+      "Image-specific draft wording; final full-resolution review and privacy clearance remain required."
     ],
     "sourceNote": "Original fictional educational scenario; not a source patient history."
   },
@@ -41,7 +42,7 @@
     "questions": [
       {
         "question": "Describe the radiograph and interpret the findings.",
-        "answer": "Visceral pleural line with absent peripheral vascular markings.",
+        "answer": "Large right pneumothorax with visible pleural line, peripheral absence of vascular markings and partial right lung collapse. Assess for tension clinically rather than diagnosing it from size alone.",
         "marks": 4
       },
       {
@@ -57,7 +58,8 @@
     ],
     "totalMarks": 10,
     "learningPoints": [
-      "Expected findings are provisional until matched to a verified clinical radiograph."
+      "Expected findings are provisional until matched to a verified clinical radiograph.",
+      "Image-specific draft wording; final full-resolution review and privacy clearance remain required."
     ],
     "sourceNote": "Original fictional educational scenario; not a source patient history."
   },
@@ -72,7 +74,7 @@
     "questions": [
       {
         "question": "Describe the radiograph and interpret the findings.",
-        "answer": "Lobar airspace opacity, potentially with air bronchograms and little volume loss.",
+        "answer": "Left basal airspace opacity with obscuration of the left hemidiaphragm, consistent with left lower lobe consolidation in this clinical setting. Associated pleural fluid is possible. The source circle is a teaching annotation.",
         "marks": 4
       },
       {
@@ -88,7 +90,8 @@
     ],
     "totalMarks": 10,
     "learningPoints": [
-      "Expected findings are provisional until matched to a verified clinical radiograph."
+      "Expected findings are provisional until matched to a verified clinical radiograph.",
+      "Image-specific draft wording; final full-resolution review and privacy clearance remain required."
     ],
     "sourceNote": "Original fictional educational scenario; not a source patient history."
   },
@@ -134,7 +137,7 @@
     "questions": [
       {
         "question": "Describe the radiograph and interpret the findings.",
-        "answer": "Thick-walled cavity with air-fluid level; distinguish empyema and cavitating malignancy.",
+        "answer": "Right lower-zone thick-walled cavity containing an air-fluid level, consistent with lung abscess in this clinical context. Consider cavitating malignancy and localized pleural infection.",
         "marks": 4
       },
       {
@@ -150,7 +153,8 @@
     ],
     "totalMarks": 10,
     "learningPoints": [
-      "Expected findings are provisional until matched to a verified clinical radiograph."
+      "Expected findings are provisional until matched to a verified clinical radiograph.",
+      "Image-specific draft wording; final full-resolution review and privacy clearance remain required."
     ],
     "sourceNote": "Original fictional educational scenario; not a source patient history."
   },
@@ -165,7 +169,7 @@
     "questions": [
       {
         "question": "Describe the radiograph and interpret the findings.",
-        "answer": "Upper-zone infiltrates or cavitation may suggest TB but are not diagnostic.",
+        "answer": "Bilateral heterogeneous pulmonary opacities in a patient with suspected pulmonary tuberculosis. The radiograph cannot establish microbiological diagnosis; do not assert cavitation unless demonstrated.",
         "marks": 4
       },
       {
@@ -181,7 +185,8 @@
     ],
     "totalMarks": 10,
     "learningPoints": [
-      "Expected findings are provisional until matched to a verified clinical radiograph."
+      "Expected findings are provisional until matched to a verified clinical radiograph.",
+      "Image-specific draft wording; final full-resolution review and privacy clearance remain required."
     ],
     "sourceNote": "Original fictional educational scenario; not a source patient history."
   },
@@ -227,7 +232,7 @@
     "questions": [
       {
         "question": "Describe the radiograph and interpret the findings.",
-        "answer": "Bilateral perihilar airspace opacity, septal lines, possible effusions and enlarged heart.",
+        "answer": "Diffuse bilateral airspace and interstitial opacities. Pulmonary oedema is plausible with acute orthopnoea, but a cardiogenic cause requires clinical and cardiac assessment.",
         "marks": 4
       },
       {
@@ -243,7 +248,8 @@
     ],
     "totalMarks": 10,
     "learningPoints": [
-      "Expected findings are provisional until matched to a verified clinical radiograph."
+      "Expected findings are provisional until matched to a verified clinical radiograph.",
+      "Image-specific draft wording; final full-resolution review and privacy clearance remain required."
     ],
     "sourceNote": "Original fictional educational scenario; not a source patient history."
   },
@@ -444,7 +450,7 @@
     "questions": [
       {
         "question": "Describe the radiograph and interpret the findings.",
-        "answer": "Extensive unilateral opacity with possible contralateral shift; distinguish collapse by volume loss.",
+        "answer": "Near-complete left hemithorax opacification with displacement of the mediastinum toward the right, consistent with a large left pleural effusion. Confirm fluid by ultrasound before intervention.",
         "marks": 4
       },
       {
@@ -460,7 +466,8 @@
     ],
     "totalMarks": 10,
     "learningPoints": [
-      "Expected findings are provisional until matched to a verified clinical radiograph."
+      "Expected findings are provisional until matched to a verified clinical radiograph.",
+      "Image-specific draft wording; final full-resolution review and privacy clearance remain required."
     ],
     "sourceNote": "Original fictional educational scenario; not a source patient history."
   },
@@ -475,7 +482,7 @@
     "questions": [
       {
         "question": "Describe the radiograph and interpret the findings.",
-        "answer": "Asymmetric hilar enlargement or mass; vascular prominence and adenopathy are alternatives.",
+        "answer": "Left hilar mass or asymmetric hilar enlargement. Consider bronchogenic carcinoma, lymphadenopathy and vascular causes; contrast CT is needed for characterization.",
         "marks": 4
       },
       {
@@ -491,13 +498,14 @@
     ],
     "totalMarks": 10,
     "learningPoints": [
-      "Expected findings are provisional until matched to a verified clinical radiograph."
+      "Expected findings are provisional until matched to a verified clinical radiograph.",
+      "Image-specific draft wording; final full-resolution review and privacy clearance remain required."
     ],
     "sourceNote": "Original fictional educational scenario; not a source patient history."
   },
   {
     "id": "SV-TOACS-XR-017",
-    "topic": "Bilateral hilar lymphadenopathy",
+    "topic": "Hilar lymphadenopathy",
     "status": "draft_pending_image_and_clinical_review",
     "scenario": "Dry cough and erythema nodosum.",
     "findings": [
@@ -506,7 +514,7 @@
     "questions": [
       {
         "question": "Describe the radiograph and interpret the findings.",
-        "answer": "Symmetric hilar enlargement suggests lymphadenopathy; sarcoidosis is one possibility.",
+        "answer": "Hilar enlargement, more conspicuous on the left in the replacement source description. Sarcoidosis is a possibility, but infection including TB and malignancy must be considered; confirm actual image before release.",
         "marks": 4
       },
       {
@@ -522,7 +530,8 @@
     ],
     "totalMarks": 10,
     "learningPoints": [
-      "Expected findings are provisional until matched to a verified clinical radiograph."
+      "Expected findings are provisional until matched to a verified clinical radiograph.",
+      "Image-specific draft wording; final full-resolution review and privacy clearance remain required."
     ],
     "sourceNote": "Original fictional educational scenario; not a source patient history."
   },
@@ -537,7 +546,7 @@
     "questions": [
       {
         "question": "Describe the radiograph and interpret the findings.",
-        "answer": "Multiple rounded pulmonary opacities; infection and other nodules remain alternatives.",
+        "answer": "Multiple rounded bilateral pulmonary opacities in a patient with prior malignancy suggest pulmonary metastases. Source annotations highlight some lesions; infection remains a differential.",
         "marks": 4
       },
       {
@@ -553,7 +562,8 @@
     ],
     "totalMarks": 10,
     "learningPoints": [
-      "Expected findings are provisional until matched to a verified clinical radiograph."
+      "Expected findings are provisional until matched to a verified clinical radiograph.",
+      "Image-specific draft wording; final full-resolution review and privacy clearance remain required."
     ],
     "sourceNote": "Original fictional educational scenario; not a source patient history."
   },
@@ -568,7 +578,7 @@
     "questions": [
       {
         "question": "Describe the radiograph and interpret the findings.",
-        "answer": "Retrocardiac opacity with volume loss and displaced fissure.",
+        "answer": "Left basal or retrocardiac opacity with ipsilateral volume loss in a postoperative patient supports left lower lobe atelectasis. Interpret the AP projection and associated displacement in context.",
         "marks": 4
       },
       {
@@ -584,7 +594,8 @@
     ],
     "totalMarks": 10,
     "learningPoints": [
-      "Expected findings are provisional until matched to a verified clinical radiograph."
+      "Expected findings are provisional until matched to a verified clinical radiograph.",
+      "Image-specific draft wording; final full-resolution review and privacy clearance remain required."
     ],
     "sourceNote": "Original fictional educational scenario; not a source patient history."
   },
@@ -599,7 +610,7 @@
     "questions": [
       {
         "question": "Describe the radiograph and interpret the findings.",
-        "answer": "Dependent airspace opacities may be present; distribution depends on position.",
+        "answer": "Right basal airspace opacity in a patient with witnessed aspiration. Imaging alone cannot distinguish chemical pneumonitis from bacterial aspiration pneumonia. Source arrow is a teaching annotation.",
         "marks": 4
       },
       {
@@ -615,7 +626,8 @@
     ],
     "totalMarks": 10,
     "learningPoints": [
-      "Expected findings are provisional until matched to a verified clinical radiograph."
+      "Expected findings are provisional until matched to a verified clinical radiograph.",
+      "Image-specific draft wording; final full-resolution review and privacy clearance remain required."
     ],
     "sourceNote": "Original fictional educational scenario; not a source patient history."
   },
@@ -723,7 +735,7 @@
     "questions": [
       {
         "question": "Describe the radiograph and interpret the findings.",
-        "answer": "Large coffee-bean shaped loop arising from pelvis; CT clarifies uncertain cases.",
+        "answer": "Markedly dilated colonic loop on a left lateral decubitus view, compatible with sigmoid volvulus in the clinical context. Do not infer upright projection; CT can clarify uncertain anatomy or complications.",
         "marks": 4
       },
       {
@@ -739,7 +751,8 @@
     ],
     "totalMarks": 10,
     "learningPoints": [
-      "Expected findings are provisional until matched to a verified clinical radiograph."
+      "Expected findings are provisional until matched to a verified clinical radiograph.",
+      "Image-specific draft wording; final full-resolution review and privacy clearance remain required."
     ],
     "sourceNote": "Original fictional educational scenario; not a source patient history."
   },
@@ -807,16 +820,16 @@
   },
   {
     "id": "SV-TOACS-XR-027",
-    "topic": "Hand osteoarthritis",
+    "topic": "Thumb-base osteoarthritis",
     "status": "draft_pending_image_and_clinical_review",
-    "scenario": "Mechanical hand pain with bony enlargement.",
+    "scenario": "A patient reports mechanical pain at the base of the thumb, worse with gripping and opening jars.",
     "findings": [
       "Review the matched radiograph before answering. Image not yet attached."
     ],
     "questions": [
       {
         "question": "Describe the radiograph and interpret the findings.",
-        "answer": "Nonuniform joint-space narrowing, osteophytes and subchondral sclerosis.",
+        "answer": "First carpometacarpal joint-space narrowing, osteophytes and subluxation at the thumb base, consistent with trapeziometacarpal osteoarthritis.",
         "marks": 4
       },
       {
@@ -832,7 +845,8 @@
     ],
     "totalMarks": 10,
     "learningPoints": [
-      "Expected findings are provisional until matched to a verified clinical radiograph."
+      "Expected findings are provisional until matched to a verified clinical radiograph.",
+      "Image-specific draft wording; final full-resolution review and privacy clearance remain required."
     ],
     "sourceNote": "Original fictional educational scenario; not a source patient history."
   },
@@ -847,7 +861,7 @@
     "questions": [
       {
         "question": "Describe the radiograph and interpret the findings.",
-        "answer": "Sacroiliac erosions, sclerosis or ankylosis; spinal syndesmophytes in advanced disease.",
+        "answer": "Bridging marginal syndesmophytes and a bamboo-spine appearance support advanced axial spondyloarthritis. Evaluate sacroiliac joints separately if not adequately shown.",
         "marks": 4
       },
       {
@@ -863,7 +877,8 @@
     ],
     "totalMarks": 10,
     "learningPoints": [
-      "Expected findings are provisional until matched to a verified clinical radiograph."
+      "Expected findings are provisional until matched to a verified clinical radiograph.",
+      "Image-specific draft wording; final full-resolution review and privacy clearance remain required."
     ],
     "sourceNote": "Original fictional educational scenario; not a source patient history."
   },
@@ -909,7 +924,7 @@
     "questions": [
       {
         "question": "Describe the radiograph and interpret the findings.",
-        "answer": "Discrete lytic lesions may appear; plain films are less sensitive than modern whole-body imaging.",
+        "answer": "Lateral skull radiograph shows multiple lucent lesions compatible with myeloma in the appropriate clinical context; confirmation requires laboratory and marrow assessment.",
         "marks": 4
       },
       {
@@ -925,7 +940,8 @@
     ],
     "totalMarks": 10,
     "learningPoints": [
-      "Expected findings are provisional until matched to a verified clinical radiograph."
+      "Expected findings are provisional until matched to a verified clinical radiograph.",
+      "Image-specific draft wording; final full-resolution review and privacy clearance remain required."
     ],
     "sourceNote": "Original fictional educational scenario; not a source patient history."
   }
