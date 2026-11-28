@@ -1,6 +1,6 @@
 {
   "releaseReady": false,
-  "notes": "Candidate references only. Verify author, exact license, original image bytes, de-identification, clinical findings and image quality before packaging. No network dependency in released app. Corrected abdominal station IDs to match the draft bank. Lateral effusion, hilar adenopathy, aspiration and focal OA candidates require answer adaptation after visual review. Missing IDs 013, 016, 019. Replaced failed candidates 011, 017 and 024 with located Commons file pages. Remaining collapse candidates: https://link.springer.com/article/10.1007/s44326-024-00024-z (CC BY 4.0 article; individual figure rights and extraction require review).",
+  "notes": "All 30 candidate sources listed. Not release approved; verify actual image bytes, clinical match, privacy, attribution and quality. Station 013 composite needs panel extraction at sufficient resolution and disclosed adaptation; station 019 CDC preview needs resolution review.",
   "sources": [
     {
       "stationId": "SV-TOACS-XR-001",
@@ -63,6 +63,12 @@
       "status": "pending_image_and_license_review"
     },
     {
+      "stationId": "SV-TOACS-XR-013",
+      "source": "https://link.springer.com/article/10.1007/s44326-024-00024-z",
+      "directImage": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1007%2Fs44326-024-00024-z/MediaObjects/44326_2024_24_Fig1_HTML.jpg",
+      "status": "pending_image_and_license_review"
+    },
+    {
       "stationId": "SV-TOACS-XR-014",
       "source": "https://commons.wikimedia.org/wiki/File:IPF_amiodarone.JPG",
       "status": "pending_image_and_license_review"
@@ -85,6 +91,12 @@
     {
       "stationId": "SV-TOACS-XR-018",
       "source": "https://commons.wikimedia.org/wiki/File:Pulmonary_metastases_shown_on_Chest_X-Ray_.jpg",
+      "status": "pending_image_and_license_review"
+    },
+    {
+      "stationId": "SV-TOACS-XR-019",
+      "source": "https://wwwn.cdc.gov/phil/Details.aspx?pid=15916",
+      "directImage": "https://wwwn.cdc.gov/phil///PHIL_Images/15916/15916_lores.jpg",
       "status": "pending_image_and_license_review"
     },
     {
