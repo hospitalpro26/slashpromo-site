@@ -4,6 +4,7 @@ on:
     paths:
       - 'docs/slashview-xray-source-candidates.json'
       - 'scripts/fetch-xray-review-assets.mjs'
+      - 'scripts/prepare-xray-collapse.py'
       - '.github/workflows/xray-review-assets.yml'
   workflow_dispatch:
 permissions:
@@ -19,6 +20,13 @@ jobs:
           node-version: '22'
       - name: Acquire original clinical radiographs and metadata
         run: node scripts/fetch-xray-review-assets.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare clinical collapse panel
+        run: |
+          python -m pip install Pillow==11.3.0
+          python scripts/prepare-xray-collapse.py
       - name: Upload review evidence (even if some sources failed)
         if: always()
         uses: actions/upload-artifact@v4
