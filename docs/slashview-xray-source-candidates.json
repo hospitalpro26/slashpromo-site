@@ -73,6 +73,11 @@
       "status": "pending_image_and_license_review"
     },
     {
+      "stationId": "SV-TOACS-XR-016",
+      "source": "https://commons.wikimedia.org/wiki/File:Pulmonary_adenocarcinoma,_left_lung_Case_239_(7603361812).jpg",
+      "status": "pending_image_and_license_review"
+    },
+    {
       "stationId": "SV-TOACS-XR-017",
       "source": "https://commons.wikimedia.org/wiki/File:Sarcoidosis_-_Bilateral_hilar_lymphadenoathy.jpg",
       "status": "pending_image_and_license_review"
