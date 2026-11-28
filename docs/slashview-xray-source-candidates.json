@@ -1,0 +1,61 @@
+{
+  "releaseReady": false,
+  "notes": "Candidate references only. Verify author, exact license, original image bytes, de-identification, clinical findings and image quality before packaging. No network dependency in released app.",
+  "sources": [
+    {
+      "stationId": "SV-TOACS-XR-001",
+      "source": "https://commons.wikimedia.org/wiki/File:Effusionhalf.PNG",
+      "status": "pending_image_and_license_review"
+    },
+    {
+      "stationId": "SV-TOACS-XR-002",
+      "source": "https://commons.wikimedia.org/wiki/File:09-01-Pneumothorax.png",
+      "status": "pending_image_and_license_review"
+    },
+    {
+      "stationId": "SV-TOACS-XR-003",
+      "source": "https://commons.wikimedia.org/wiki/File:Chest_X-ray_images_showing_normal_and_pneumonia.jpg",
+      "status": "pending_image_and_license_review"
+    },
+    {
+      "stationId": "SV-TOACS-XR-004",
+      "source": "https://commons.wikimedia.org/wiki/File:Chest_radiograph_of_miliary_tuberculosis_1.jpg",
+      "status": "pending_image_and_license_review"
+    },
+    {
+      "stationId": "SV-TOACS-XR-005",
+      "source": "https://commons.wikimedia.org/wiki/File:PulmonaryabsCXRNo.png",
+      "status": "pending_image_and_license_review"
+    },
+    {
+      "stationId": "SV-TOACS-XR-006",
+      "source": "https://commons.wikimedia.org/wiki/File:PulmonaryTBCXR.png",
+      "status": "pending_image_and_license_review"
+    },
+    {
+      "stationId": "SV-TOACS-XR-007",
+      "source": "https://commons.wikimedia.org/wiki/File:Chest_X-ray.jpg",
+      "status": "pending_image_and_license_review"
+    },
+    {
+      "stationId": "SV-TOACS-XR-008",
+      "source": "https://commons.wikimedia.org/wiki/File:Pulmonary_oedema.jpg",
+      "status": "pending_image_and_license_review"
+    },
+    {
+      "stationId": "SV-TOACS-XR-021",
+      "source": "https://commons.wikimedia.org/wiki/File:Upright_X-ray_demonstrating_small_bowel_obstruction.jpg",
+      "status": "pending_image_and_license_review"
+    },
+    {
+      "stationId": "SV-TOACS-XR-022",
+      "source": "https://commons.wikimedia.org/wiki/File:LargeBowelObsUp2008.jpg",
+      "status": "pending_image_and_license_review"
+    },
+    {
+      "stationId": "SV-TOACS-XR-023",
+      "source": "https://commons.wikimedia.org/wiki/File:Sigmavolvulus_Roentgen_Abdomen_LSL.jpg",
+      "status": "pending_image_and_license_review"
+    }
+  ]
+}
