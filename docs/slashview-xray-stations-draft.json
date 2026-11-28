@@ -1,0 +1,219 @@
+[
+  {
+    "id": "SV-TOACS-XR-001",
+    "topic": "Pleural effusion",
+    "status": "draft_pending_image_and_clinical_review",
+    "scenario": "Progressive dyspnoea and unilateral chest heaviness.",
+    "findings": [
+      "Review the matched radiograph before answering. Image not yet attached."
+    ],
+    "questions": [
+      {
+        "question": "Describe the radiograph and interpret the findings.",
+        "answer": "Basal homogeneous opacity with meniscus and obscured costophrenic angle; consider pleural effusion.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations are appropriate?",
+        "answer": "Thoracic ultrasound; ultrasound-guided sampling for protein, LDH, pH, microbiology and cytology as indicated.",
+        "marks": 3
+      },
+      {
+        "question": "Outline management.",
+        "answer": "Treat cause; therapeutic aspiration for symptoms; drain pleural infection when indicated.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [
+      "Expected findings are provisional until matched to a verified clinical radiograph."
+    ],
+    "sourceNote": "Original fictional educational scenario; not a source patient history."
+  },
+  {
+    "id": "SV-TOACS-XR-002",
+    "topic": "Pneumothorax",
+    "status": "draft_pending_image_and_clinical_review",
+    "scenario": "Sudden pleuritic pain and breathlessness.",
+    "findings": [
+      "Review the matched radiograph before answering. Image not yet attached."
+    ],
+    "questions": [
+      {
+        "question": "Describe the radiograph and interpret the findings.",
+        "answer": "Visceral pleural line with absent peripheral vascular markings.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations are appropriate?",
+        "answer": "Assess haemodynamic status and oxygen saturation; imaging only if stable.",
+        "marks": 3
+      },
+      {
+        "question": "Outline management.",
+        "answer": "Suspected tension requires immediate decompression without waiting for imaging; stable cases require symptom- and risk-based observation, aspiration or drainage.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [
+      "Expected findings are provisional until matched to a verified clinical radiograph."
+    ],
+    "sourceNote": "Original fictional educational scenario; not a source patient history."
+  },
+  {
+    "id": "SV-TOACS-XR-003",
+    "topic": "Lobar pneumonia",
+    "status": "draft_pending_image_and_clinical_review",
+    "scenario": "Fever, productive cough and pleuritic pain.",
+    "findings": [
+      "Review the matched radiograph before answering. Image not yet attached."
+    ],
+    "questions": [
+      {
+        "question": "Describe the radiograph and interpret the findings.",
+        "answer": "Lobar airspace opacity, potentially with air bronchograms and little volume loss.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations are appropriate?",
+        "answer": "Assess oxygenation and severity; microbiology in selected cases.",
+        "marks": 3
+      },
+      {
+        "question": "Outline management.",
+        "answer": "Prompt appropriate antibiotics; oxygen for hypoxaemia; assess sepsis and complications.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [
+      "Expected findings are provisional until matched to a verified clinical radiograph."
+    ],
+    "sourceNote": "Original fictional educational scenario; not a source patient history."
+  },
+  {
+    "id": "SV-TOACS-XR-004",
+    "topic": "Miliary tuberculosis",
+    "status": "draft_pending_image_and_clinical_review",
+    "scenario": "Weeks of fever, weight loss and night sweats.",
+    "findings": [
+      "Review the matched radiograph before answering. Image not yet attached."
+    ],
+    "questions": [
+      {
+        "question": "Describe the radiograph and interpret the findings.",
+        "answer": "Diffuse tiny bilateral nodules suggest a miliary pattern; differential includes fungal infection and metastases.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations are appropriate?",
+        "answer": "Respiratory samples for molecular TB testing and culture; assess HIV and extrapulmonary disease.",
+        "marks": 3
+      },
+      {
+        "question": "Outline management.",
+        "answer": "Airborne precautions, TB specialist review and susceptibility-guided treatment.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [
+      "Expected findings are provisional until matched to a verified clinical radiograph."
+    ],
+    "sourceNote": "Original fictional educational scenario; not a source patient history."
+  },
+  {
+    "id": "SV-TOACS-XR-005",
+    "topic": "Lung abscess",
+    "status": "draft_pending_image_and_clinical_review",
+    "scenario": "Fever and foul-smelling sputum after aspiration risk.",
+    "findings": [
+      "Review the matched radiograph before answering. Image not yet attached."
+    ],
+    "questions": [
+      {
+        "question": "Describe the radiograph and interpret the findings.",
+        "answer": "Thick-walled cavity with air-fluid level; distinguish empyema and cavitating malignancy.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations are appropriate?",
+        "answer": "CT chest, microbiology and evaluation for obstruction or aspiration.",
+        "marks": 3
+      },
+      {
+        "question": "Outline management.",
+        "answer": "Antibiotics covering likely organisms including anaerobes when appropriate; investigate nonresponse and consider drainage selectively.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [
+      "Expected findings are provisional until matched to a verified clinical radiograph."
+    ],
+    "sourceNote": "Original fictional educational scenario; not a source patient history."
+  },
+  {
+    "id": "SV-TOACS-XR-006",
+    "topic": "Pulmonary tuberculosis",
+    "status": "draft_pending_image_and_clinical_review",
+    "scenario": "Chronic cough, weight loss and haemoptysis.",
+    "findings": [
+      "Review the matched radiograph before answering. Image not yet attached."
+    ],
+    "questions": [
+      {
+        "question": "Describe the radiograph and interpret the findings.",
+        "answer": "Upper-zone infiltrates or cavitation may suggest TB but are not diagnostic.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations are appropriate?",
+        "answer": "Sputum molecular testing and culture with drug susceptibility; HIV testing with consent.",
+        "marks": 3
+      },
+      {
+        "question": "Outline management.",
+        "answer": "Airborne precautions and national TB programme referral; susceptibility-guided therapy.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [
+      "Expected findings are provisional until matched to a verified clinical radiograph."
+    ],
+    "sourceNote": "Original fictional educational scenario; not a source patient history."
+  },
+  {
+    "id": "SV-TOACS-XR-007",
+    "topic": "Normal chest radiograph",
+    "status": "draft_pending_image_and_clinical_review",
+    "scenario": "Intermittent breathlessness with normal observations.",
+    "findings": [
+      "Review the matched radiograph before answering. Image not yet attached."
+    ],
+    "questions": [
+      {
+        "question": "Describe the radiograph and interpret the findings.",
+        "answer": "Assess projection, rotation, inspiration and exposure; systematically inspect lungs, pleura, heart and bones.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations are appropriate?",
+        "answer": "Further testing guided by clinical probability; normal radiograph does not exclude pulmonary embolism or asthma.",
+        "marks": 3
+      },
+      {
+        "question": "Outline management.",
+        "answer": "Treat the clinical cause rather than the radiograph.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [
+      "Expected findings are provisional until matched to a verified clinical radiograph."
+    ],
+    "sourceNote": "Original fictional educational scenario; not a source patient history."
+  }
+]
