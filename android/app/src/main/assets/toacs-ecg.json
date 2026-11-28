@@ -205,35 +205,35 @@
   },
   {
     "id": "SV-TOACS-ECG-022",
-    "topic": "Pericarditis: a second clinical example",
+    "topic": "Hypertrophic obstructive cardiomyopathy",
     "status": "draft_pending_clinical_review",
-    "scenario": "A young adult has positional chest pain and a pericardial rub. Interpret the distribution of ST changes and discuss key alternatives.",
+    "scenario": "An adolescent with exertional symptoms and unexplained syncope has an abnormal ECG. A relative has a history of sudden cardiac death. Describe the tracing and the structural disease you would investigate.",
     "findings": [
       "Open the clinical ECG before revealing the answer. Some source tracings contain teaching annotations."
     ],
     "ecgImage": "ecg/tracing-22.jpg",
-    "ecgCredit": "ECG: Pericarditis2016.jpg. Credit: James Heilman, MD. License: CC BY-SA 4.0. https://creativecommons.org/licenses/by-sa/4.0\nSource: https://commons.wikimedia.org/wiki/File:Pericarditis2016.jpg\nImage reproduced unchanged. Fictional scenario; it is not the history of the source patient.",
+    "ecgCredit": "ECG: Extreme Left Ventricular Hypertrophy in Pediatric Hypertrophic Obstructive Cardiomyopathy, Figure 4. Credit: Elma Smajlović and Alma Bolic Alic (2026). License: CC BY 4.0 https://creativecommons.org/licenses/by/4.0/\nSource: https://doi.org/10.7759/cureus.106450\nOriginal figure extracted unchanged from the published PDF; fictional clinical stem, not the source patient history.",
     "questions": [
       {
         "question": "Describe the ECG and give the most likely interpretation.",
-        "answer": "A widespread ST-elevation pattern is compatible with pericarditis in this clinical setting. Compare with early repolarization and STEMI. Symptoms, examination, biomarkers and echocardiography help establish the diagnosis.",
+        "answer": "Voltage and repolarization abnormalities, with abnormal conduction, can occur in hypertrophic cardiomyopathy. The source patient had echo-confirmed HOCM, but the ECG alone cannot establish hypertrophy or outflow obstruction. The supplied image is a pediatric clinical example.",
         "marks": 4
       },
       {
         "question": "Which assessments and investigations are required?",
-        "answer": "Assess hemodynamics, inflammatory markers, troponin, renal function and echocardiography for effusion and ventricular dysfunction. Evaluate infectious and systemic causes according to history. Exclude ACS where appropriate.",
+        "answer": "Request echocardiography with assessment of wall thickness, systolic anterior motion and resting/provoked LVOT gradient; consider cardiac MRI. Obtain ambulatory rhythm monitoring, a three-generation family history and specialist genetic assessment when indicated.",
         "marks": 3
       },
       {
         "question": "How would you manage this clinical presentation?",
-        "answer": "Treat confirmed uncomplicated inflammatory pericarditis with an appropriate anti-inflammatory regimen and colchicine when suitable, with gastroprotection and activity advice. Admit high-risk patients, including those with fever, a large effusion, tamponade or myocardial involvement. A compatible ECG alone is insufficient to diagnose pericarditis.",
+        "answer": "Arrange specialist cardiomyopathy care and sudden-death risk assessment. Symptom treatment, exercise counseling and ICD decisions must be individualized. Symptomatic obstructive disease often requires a nonvasodilating beta-blocker; advanced therapy is specialist-led. Avoid dehydration and indiscriminate preload reduction.",
         "marks": 3
       }
     ],
     "totalMarks": 10,
     "learningPoints": [
-      "Interpret the tracing using its printed speed and gain; not all source images use 25 mm/s. A tracing illustrates a pattern and may not establish the clinical cause.",
-      "Source and image-specific discussion: https://commons.wikimedia.org/wiki/File:Pericarditis2016.jpg"
+      "Interpret findings in the clinical context; an ECG alone cannot establish every underlying disease.",
+      "Clinical figure source: https://doi.org/10.7759/cureus.106450"
     ],
     "sourceNote": "Original fictional replacement station aligned to this actual clinical tracing. Not a transcription or a one-to-one reproduction of the uploaded book cases."
   },
@@ -647,35 +647,35 @@
   },
   {
     "id": "SV-TOACS-ECG-023",
-    "topic": "Type 1 Brugada pattern: a second example",
+    "topic": "Tricyclic antidepressant cardiotoxicity",
     "status": "draft_pending_clinical_review",
-    "scenario": "A patient is assessed after a family member died unexpectedly at a young age. Interpret the right-precordial leads.",
+    "scenario": "An unconscious patient has seizures, hypotension and suspected amitriptyline ingestion. Interpret the ECG and prioritize treatment.",
     "findings": [
       "Open the clinical ECG before revealing the answer. Some source tracings contain teaching annotations."
     ],
-    "ecgImage": "ecg/tracing-23.png",
-    "ecgCredit": "ECG: Brugada syndrome type1 example4 (CardioNetworks ECGpedia).png. Credit: CardioNetworks: [ ]. License: CC BY-SA 3.0. https://creativecommons.org/licenses/by-sa/3.0\nSource: https://commons.wikimedia.org/wiki/File:Brugada_syndrome_type1_example4_(CardioNetworks_ECGpedia).png\nImage reproduced unchanged. Fictional scenario; it is not the history of the source patient.",
+    "ecgImage": "ecg/tracing-23.jpg",
+    "ecgCredit": "ECG: Novel Presentation of Cardiotoxicity and Other Complications in Tricyclic Antidepressant Poisoning, Figure 1. Credit: Hiep Nguyen and colleagues (2021). License: CC BY 4.0 https://creativecommons.org/licenses/by/4.0/\nSource: https://doi.org/10.7759/cureus.17181\nOriginal figure extracted unchanged from the published PDF; fictional clinical stem, not the source patient history.",
     "questions": [
       {
         "question": "Describe the ECG and give the most likely interpretation.",
-        "answer": "The tracing shows a type 1 Brugada morphology. Distinguish the ECG pattern from a diagnosis of Brugada syndrome and exclude reversible phenocopies such as fever-associated electrolyte or drug effects.",
+        "answer": "Broad QRS complexes with a prominent terminal R in aVR support sodium-channel blockade from TCA toxicity in this setting. Repolarization can also be prolonged. These findings are not unique to TCAs.",
         "marks": 4
       },
       {
         "question": "Which assessments and investigations are required?",
-        "answer": "Confirm lead placement and repeat right-precordial leads at standard and higher intercostal positions when indicated. Review fever, drugs, electrolytes, syncope and family history. Obtain specialist electrophysiology assessment; distinguish a Brugada ECG pattern from the clinical syndrome.",
+        "answer": "Immediate ABC assessment, continuous rhythm monitoring and serial ECGs; check glucose, blood gas/pH, potassium, magnesium, renal function and likely co-ingestants. Involve toxicology and critical care early.",
         "marks": 3
       },
       {
         "question": "How would you manage this clinical presentation?",
-        "answer": "Treat fever promptly and avoid recognized provoking drugs. Arrange monitored urgent care for arrhythmic syncope or ventricular arrhythmia. ICD decisions depend on clinical risk, not the tracing alone. Counsel regarding family assessment and specialist follow-up.",
+        "answer": "Secure the airway when necessary, treat seizures with benzodiazepines and give IV sodium bicarbonate for cardiotoxicity according to a monitored toxicology protocol. Follow pH, sodium, potassium and QRS response; support circulation and escalate refractory shock. Do not copy the extreme bicarbonate dose printed in the source report. Activated charcoal requires careful timing and airway assessment.",
         "marks": 3
       }
     ],
     "totalMarks": 10,
     "learningPoints": [
-      "Interpret the tracing using its printed speed and gain; not all source images use 25 mm/s. A tracing illustrates a pattern and may not establish the clinical cause.",
-      "Source and image-specific discussion: https://commons.wikimedia.org/wiki/File:Brugada_syndrome_type1_example4_(CardioNetworks_ECGpedia).png"
+      "Interpret findings in the clinical context; an ECG alone cannot establish every underlying disease.",
+      "Clinical figure source: https://doi.org/10.7759/cureus.17181"
     ],
     "sourceNote": "Original fictional replacement station aligned to this actual clinical tracing. Not a transcription or a one-to-one reproduction of the uploaded book cases."
   },
@@ -749,35 +749,35 @@
   },
   {
     "id": "SV-TOACS-ECG-026",
-    "topic": "Severe hypokalemia: another clinical tracing",
+    "topic": "Cerebral T-wave changes",
     "status": "draft_pending_clinical_review",
-    "scenario": "A patient with prolonged gastrointestinal losses develops generalized weakness. Potassium is markedly reduced. Interpret the ECG.",
+    "scenario": "A patient with acute neurological symptoms has deep precordial T-wave changes and breathlessness. Interpret the ECG without assuming a primary coronary cause.",
     "findings": [
       "Open the clinical ECG before revealing the answer. Some source tracings contain teaching annotations."
     ],
     "ecgImage": "ecg/tracing-26.jpg",
-    "ecgCredit": "ECG: HypoK2.4.jpg. Credit: James Heilman, MD. License: CC BY-SA 3.0. https://creativecommons.org/licenses/by-sa/3.0\nSource: https://commons.wikimedia.org/wiki/File:HypoK2.4.jpg\nImage reproduced unchanged. Fictional scenario; it is not the history of the source patient.",
+    "ecgCredit": "ECG: Transient Cardiac Dysfunction Following a Cerebrovascular Accident, Figure 1. Credit: Steven Hamilton, Rana A. Tauseen, Sara L. Wallach and Adam C. Kaplan (2021). License: CC BY 4.0 https://creativecommons.org/licenses/by/4.0/\nSource: https://doi.org/10.7759/cureus.16023\nOriginal figure extracted unchanged from the published PDF; fictional clinical stem, not the source patient history.",
     "questions": [
       {
         "question": "Describe the ECG and give the most likely interpretation.",
-        "answer": "The tracing is a clinical example of hypokalemia with flattened T waves and prominent U waves. The source reports potassium 2.4 mmol/L. Evaluate rhythm and distinguish QT prolongation from an apparent long QU interval.",
+        "answer": "Anterior T-wave inversion can accompany an acute cerebral event and neurogenic cardiac dysfunction. The image is from a stroke-associated case. ECG appearances are nonspecific: ACS, stress cardiomyopathy and other causes must remain in the differential.",
         "marks": 4
       },
       {
         "question": "Which assessments and investigations are required?",
-        "answer": "Measure potassium, magnesium, renal function and acid-base status. Review GI losses, diuretics and other drugs. Monitor rhythm; repeat ECG and electrolytes during replacement. Distinguish a prominent U wave from the end of the T wave.",
+        "answer": "Perform urgent neurological examination and appropriate brain imaging alongside serial ECGs, troponin and echocardiography. Assess glucose, electrolytes, oxygenation and hemodynamics. A normal early CT does not exclude every acute cerebral event.",
         "marks": 3
       },
       {
         "question": "How would you manage this clinical presentation?",
-        "answer": "Replace potassium with a route and rate appropriate to severity, symptoms, renal function and ECG findings. Severe or symptomatic cases require monitored IV replacement using local safety protocols; never give IV potassium as a bolus. Correct magnesium deficiency and ongoing losses. QT/QU prolongation increases arrhythmic risk.",
+        "answer": "Activate the appropriate stroke or neurocritical-care pathway and support oxygenation and circulation. Determine whether the cerebral event is ischemic or hemorrhagic before condition-specific treatment. Do not give thrombolysis or antithrombotics solely for an ECG pattern when intracranial bleeding is possible; coordinate neurological and cardiac assessment.",
         "marks": 3
       }
     ],
     "totalMarks": 10,
     "learningPoints": [
-      "Interpret the tracing using its printed speed and gain; not all source images use 25 mm/s. A tracing illustrates a pattern and may not establish the clinical cause.",
-      "Source and image-specific discussion: https://commons.wikimedia.org/wiki/File:HypoK2.4.jpg"
+      "Interpret findings in the clinical context; an ECG alone cannot establish every underlying disease.",
+      "Clinical figure source: https://doi.org/10.7759/cureus.16023"
     ],
     "sourceNote": "Original fictional replacement station aligned to this actual clinical tracing. Not a transcription or a one-to-one reproduction of the uploaded book cases."
   },

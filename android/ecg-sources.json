@@ -232,25 +232,27 @@
   },
   {
     "file": "tracing-22.jpg",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Pericarditis2016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "source": "https://commons.wikimedia.org/wiki/File:Pericarditis2016.jpg",
-    "title": "Pericarditis2016.jpg",
-    "author": "James Heilman, MD",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "sha256": "e6ed0dd720517b7f413a6ac2dd880331ba89ab813de41ec08694ed93b969a8a0",
-    "bytes": 4174810
+    "url": "https://assets.cureus.com/uploads/case_report/pdf/463666/20260405-157666-nou6rp.pdf",
+    "source": "https://doi.org/10.7759/cureus.106450",
+    "title": "Extreme Left Ventricular Hypertrophy in Pediatric Hypertrophic Obstructive Cardiomyopathy, Figure 4",
+    "author": "Elma Smajlović and Alma Bolic Alic (2026)",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "2e67a46d5bdde9feea3ffad6e8594b4979287420e4d9eb48e3c8fbf48d76acea",
+    "bytes": 568732,
+    "extraction": "Original embedded JPEG extracted unchanged from PDF figure."
   },
   {
-    "file": "tracing-23.png",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Brugada_syndrome_type1_example4_%28CardioNetworks_ECGpedia%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "source": "https://commons.wikimedia.org/wiki/File:Brugada_syndrome_type1_example4_(CardioNetworks_ECGpedia).png",
-    "title": "Brugada syndrome type1 example4 (CardioNetworks ECGpedia).png",
-    "author": "CardioNetworks: [ ]",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "sha256": "a567f6c3fe1e2b2d8a77b264aade329e47619cf5ec13cae8eb4ae142c31c28dc",
-    "bytes": 372752
+    "file": "tracing-23.jpg",
+    "url": "https://assets.cureus.com/uploads/case_report/pdf/66168/20210815-27660-173wia8.pdf",
+    "source": "https://doi.org/10.7759/cureus.17181",
+    "title": "Novel Presentation of Cardiotoxicity and Other Complications in Tricyclic Antidepressant Poisoning, Figure 1",
+    "author": "Hiep Nguyen and colleagues (2021)",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "202df50a3cc16b36d3ebffeb097cb909a37bb925082bbb9a185418a95a7af987",
+    "bytes": 187525,
+    "extraction": "Original embedded JPEG extracted unchanged from PDF figure."
   },
   {
     "file": "tracing-24.png",
@@ -276,14 +278,15 @@
   },
   {
     "file": "tracing-26.jpg",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/HypoK2.4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "source": "https://commons.wikimedia.org/wiki/File:HypoK2.4.jpg",
-    "title": "HypoK2.4.jpg",
-    "author": "James Heilman, MD",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "sha256": "c16ee948d8aef0decab2db92354ffb7216452b26300e82438cf34d1f5377b4e4",
-    "bytes": 3819513
+    "url": "https://www.cureus.com/articles/58566-transient-cardiac-dysfunction-following-a-cerebrovascular-accident.pdf",
+    "source": "https://doi.org/10.7759/cureus.16023",
+    "title": "Transient Cardiac Dysfunction Following a Cerebrovascular Accident, Figure 1",
+    "author": "Steven Hamilton, Rana A. Tauseen, Sara L. Wallach and Adam C. Kaplan (2021)",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "ed9e03551d316cbbd1d306d682d97e6977b80a9134a8e14798a7500b5fdd8de3",
+    "bytes": 270706,
+    "extraction": "Original embedded JPEG extracted unchanged from PDF figure."
   },
   {
     "file": "tracing-27.jpg",

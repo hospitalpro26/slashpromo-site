@@ -4,5 +4,5 @@
 *.d1.sql
 *.backup-plain.json
 
-# Reproducible clinical assets fetched with pinned checksums before APK builds
-android/app/src/main/assets/ecg/
+# Incomplete source downloads must never be committed
+android/app/src/main/assets/ecg/*.part
