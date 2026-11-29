@@ -23,6 +23,8 @@ enum ToacsCategory {
     TOX("toxicology", "Toxicology", 13),
     INFECTIOUS("infectious", "Infectious Diseases", 6),
     MISC("miscellaneous", "Miscellaneous", 5),
+    CLINICAL_CARDIO("clinicalcardio", "Cardiology", 1),
+    CLINICAL_RESP("clinicalresp", "Respiratory Medicine", 1),
     MIXED("mixed", "Mixed Medicine", 10);
 
     final String id;
@@ -37,6 +39,10 @@ enum ToacsCategory {
 
     String stationFileName() {
         return this == MIXED ? "toacs.json" : "toacs-" + id + ".json";
+    }
+
+    boolean isLongCase() {
+        return this == CLINICAL_CARDIO || this == CLINICAL_RESP;
     }
 
     boolean isRadiograph() {
