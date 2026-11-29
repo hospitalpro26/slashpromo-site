@@ -616,8 +616,10 @@ public final class LibraryActivity extends Activity {
             ToacsCatalog bundled = new ToacsCatalog(this);
             ToacsCatalog catalog = bundled;
             boolean online = false;
+            boolean newerAppRequired = false;
             try {
                 ToacsCatalog published = ToacsCatalog.fetchLatest();
+                newerAppRequired = published.hasUnsupportedPacks();
                 if (published.newestRevision() >= bundled.newestRevision()
                         && published.includesSupportedPacksFrom(bundled)) {
                     catalog = published;
@@ -627,6 +629,14 @@ public final class LibraryActivity extends Activity {
                 android.util.Log.w("Slashview", "Live study catalog unavailable", error);
             }
             boolean catalogFallback = !online;
+            boolean newerAppAvailable = false;
+            if (catalogFallback && !newerAppRequired) {
+                try {
+                    newerAppAvailable = UpdateActivity.hasNewerVerifiedRelease(studyAppVersion());
+                } catch (Exception error) {
+                    android.util.Log.w("Slashview", "App release check unavailable", error);
+                }
+            }
             ToacsPackStore store = new ToacsPackStore(this);
             java.util.Map<ToacsCategory, ToacsCatalog.Entry> plan = new java.util.LinkedHashMap<>();
             long bytes = 0;
@@ -640,7 +650,8 @@ public final class LibraryActivity extends Activity {
                 bytes += entry.bytes;
             }
             long size = bytes;
-            boolean updateRequired = catalog.hasUnsupportedPacks();
+            boolean updateRequired = newerAppRequired;
+            boolean suggestUpdate = newerAppAvailable;
             ToacsCatalog verifiedCatalog = catalog;
             runOnUiThread(() -> {
                 if (isDestroyed() || generation != screen) return;
@@ -649,13 +660,18 @@ public final class LibraryActivity extends Activity {
                     body.addView(label("Showing packs from this app release. The live catalog could not be verified.", 15));
                     button("Refresh published packs", () -> bulkToacsMenu(latestOnly));
                 }
-                if (updateRequired) {
-                    body.addView(label("Some published packs need a newer Slashview version. Update the app, then reopen Slashview to resume this screen.", 15));
-                    button("Update app for new material", this::updateForStudyPacks);
+                if (updateRequired || suggestUpdate) {
+                    body.addView(label(updateRequired
+                            ? "Update Slashview first to download the newest study packs. Reopen the app after installing the update to return here."
+                            : "A newer Slashview version is available. Update the app first, then retry Download Latest.", 15));
+                    button("Update app now", this::updateForStudyPacks);
+                } else if (catalogFallback) {
+                    button("Check for an app update", this::updateForStudyPacks);
                 }
                 if (plan.isEmpty()) {
                     status.setText(updateRequired ? "App update required for additional packs."
-                            : catalogFallback ? "Available packs from this app release are installed."
+                            : suggestUpdate ? "App update available."
+                            : catalogFallback ? "Newest material could not be checked."
                             : latestOnly ? "Your latest material is up to date." : "All study packs are installed.");
                     return;
                 }
@@ -942,7 +958,7 @@ public final class LibraryActivity extends Activity {
             return;
         }
         body.addView(label(stations.length() + " offline practice stations. Answer each prompt before tapping Reveal.", 16));
-        if (category != ToacsCategory.MIXED && !category.isCt() && !category.isMri() && (!category.isRadiograph() || category == ToacsCategory.XRAY))
+        if (category != ToacsCategory.MIXED && category != ToacsCategory.INSTRUMENTS && !category.isCt() && !category.isMri() && (!category.isRadiograph() || category == ToacsCategory.XRAY))
             body.addView(label("Draft stations for clinical review.", 15));
         java.util.Set<String> saved = prefs().getStringSet(TOACS_SAVED, java.util.Collections.emptySet());
         for (int i = 0; i < stations.length(); i++) {
@@ -981,7 +997,7 @@ public final class LibraryActivity extends Activity {
         body.addView(label(station.optString("scenario"), 18));
         if (station.has("ecgImage")) button("Open ECG · pinch to zoom", () -> openEcg(station));
         if (category.hasImages() && category != ToacsCategory.ECG) {
-            String title = category.isRadiograph() ? "X-ray" : category.title;
+            String title = category.isRadiograph() ? "X-ray" : category == ToacsCategory.INSTRUMENTS ? "instrument image" : category.title;
             button("Open " + title + " · pinch to zoom", () -> openClinicalImage(category, station, title));
         }
         if (!section.equals("mixed")) {
@@ -1006,10 +1022,11 @@ public final class LibraryActivity extends Activity {
         options.inJustDecodeBounds = false;
         try (InputStream in = openToacsImage(category, path)) {
             Bitmap bitmap = android.graphics.BitmapFactory.decodeStream(in, null, options);
-            if (bitmap == null) throw new IOException("Invalid radiograph");
+            if (bitmap == null) throw new IOException("Invalid study image");
             LinearLayout content = new LinearLayout(this);
             content.setOrientation(LinearLayout.VERTICAL);
-            content.addView(label("Pinch to zoom • drag to inspect • check projection and side markers", 14));
+            content.addView(label(category == ToacsCategory.INSTRUMENTS ? "Pinch to zoom • drag to inspect"
+                    : "Pinch to zoom • drag to inspect • check projection and side markers", 14));
             content.addView(new EcgView(this, bitmap), new LinearLayout.LayoutParams(-1,0,1));
             AlertDialog dialog = new AlertDialog.Builder(this).setTitle(title).setView(content)
                     .setPositiveButton("Close", null).create();
@@ -1061,7 +1078,9 @@ public final class LibraryActivity extends Activity {
         reveal.setAllCaps(false);
         ToacsCategory category = ToacsCategory.fromId(section);
         boolean stagedImaging = category.isCt() || category.isMri();
-        if (stagedImaging && stage == 1) {
+        if (category == ToacsCategory.INSTRUMENTS && stage == 3) {
+            reveal.setText("Reveal safety points");
+        } else if (stagedImaging && stage == 1) {
             reveal.setText("Reveal differential diagnosis");
         } else if (stagedImaging && stage == 3) {
             reveal.setText("Reveal brief treatment");

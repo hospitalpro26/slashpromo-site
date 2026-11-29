@@ -49,6 +49,20 @@ public final class UpdateActivity extends Activity {
         HttpURLConnection c=connect(API,false);try(InputStream in=c.getInputStream();ByteArrayOutputStream out=new ByteArrayOutputStream()){byte[] b=new byte[4096];int n;while((n=in.read(b))!=-1){if(out.size()+n>1000000)throw new IOException("Response too large");out.write(b,0,n);}return new JSONObject(out.toString("UTF-8"));}finally{c.disconnect();}
     }
     static long releaseCode(JSONObject j)throws Exception{String tag=j.getString("tag_name");if(!tag.matches("android-[0-9]+"))throw new IOException("Unknown release tag");return Long.parseLong(tag.substring(8));}
+    static boolean hasNewerVerifiedRelease(long currentVersion) throws Exception {
+        JSONObject release = latest();
+        if (release.optBoolean("draft") || release.optBoolean("prerelease")
+                || releaseCode(release) <= currentVersion) return false;
+        JSONArray assets = release.getJSONArray("assets");
+        for (int i = 0; i < assets.length(); i++) {
+            JSONObject asset = assets.getJSONObject(i);
+            if ("slashpromo-release.apk".equals(asset.optString("name"))
+                    && "uploaded".equals(asset.optString("state"))
+                    && asset.optString("digest").matches("sha256:[a-f0-9]{64}")) return true;
+        }
+        return false;
+    }
+
     @Override public void onCreate(Bundle b){super.onCreate(b);LinearLayout l=new LinearLayout(this);l.setOrientation(1);l.setPadding(32,32,32,32);setContentView(l);l.setOnApplyWindowInsetsListener((view,insets)->{view.setPadding(32+insets.getSystemWindowInsetLeft(),32+insets.getSystemWindowInsetTop(),32+insets.getSystemWindowInsetRight(),32+insets.getSystemWindowInsetBottom());return insets;});l.requestApplyInsets();TextView title=new TextView(this);title.setText("Slashview • App updates");title.setTextSize(25);l.addView(title);status=new TextView(this);status.setTextSize(17);l.addView(status);Button check=new Button(this);check.setText("Check for updates");check.setOnClickListener(v->check());l.addView(check);download=new Button(this);download.setText("Download verified update");download.setEnabled(false);download.setOnClickListener(v->{if(pendingInstall!=null)install(pendingInstall);else fetch();});l.addView(download);Button browser=new Button(this);browser.setText("Open official download in browser");browser.setOnClickListener(v->{try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("https://github.com/hospitalpro26/slashpromo-site/releases/latest")));}catch(Exception e){status.setText("No browser available. Open the official GitHub release page in Chrome.");}});l.addView(browser);Button home=new Button(this);home.setText("Back");home.setOnClickListener(v->finish());l.addView(home);check();}
     private void check(){if(downloading.get()){refresh.removeCallbacks(refreshDownload);refresh.post(refreshDownload);return;}if(busy||awaitingPermission)return;pendingInstall=null;awaitingPermission=false;busy=true;download.setEnabled(false);status.setText("Checking official release…");new Thread(()->{try{
         File retained=savedApk();if(retained.isFile()){
