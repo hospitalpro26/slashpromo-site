@@ -23,7 +23,7 @@ enum ToacsCategory {
     TOX("toxicology", "Toxicology", 13),
     INFECTIOUS("infectious", "Infectious Diseases", 6),
     MISC("miscellaneous", "Miscellaneous", 5),
-    CLINICAL_CARDIO("clinicalcardio", "Cardiology", 1),
+    CLINICAL_CARDIO("clinicalcardio", "Cardiology", 17),
     CLINICAL_RESP("clinicalresp", "Respiratory Medicine", 1),
     MIXED("mixed", "Mixed Medicine", 10);
 
