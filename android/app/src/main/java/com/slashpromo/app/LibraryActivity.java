@@ -1058,7 +1058,33 @@ public final class LibraryActivity extends Activity {
             for (int i = 0; i < findings.length(); i++) body.addView(label(findings.optString(i), 16));
             if (!category.isLongCase()) body.addView(label(station.optInt("totalMarks") + " marks", 15));
         }
+        if (category.isLongCase()) {
+            org.json.JSONArray stages = station.optJSONArray("questions");
+            if (stages != null && stages.length() > 0) {
+                button("Jump to history, examination or viva", () -> showLongCaseSections(stages));
+            }
+        }
         stationPrompt(section, number, station, 0);
+    }
+
+    private void showLongCaseSections(org.json.JSONArray stages) {
+        String[] titles = new String[stages.length()];
+        for (int i = 0; i < titles.length; i++) {
+            titles[i] = stages.optJSONObject(i).optString("question");
+        }
+        new AlertDialog.Builder(this)
+                .setTitle("Case sections")
+                .setItems(titles, (dialog, index) -> {
+                    TextView answer = label(stages.optJSONObject(index).optString("answer"), 16);
+                    answer.setPadding(dp(24), dp(12), dp(24), dp(12));
+                    android.text.util.Linkify.addLinks(answer, android.text.util.Linkify.WEB_URLS);
+                    ScrollView scroll = new ScrollView(this);
+                    scroll.addView(answer);
+                    new AlertDialog.Builder(this).setTitle(titles[index]).setView(scroll)
+                            .setNegativeButton("Case sections", (closed, which) -> showLongCaseSections(stages))
+                            .setPositiveButton("Close", null).show();
+                })
+                .setNegativeButton("Close", null).show();
     }
 
     private void showStudyImageError(ToacsCategory category) {
