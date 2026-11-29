@@ -578,7 +578,10 @@ public final class LibraryActivity extends Activity {
         layout();
         studyBack = parent;
         button("← " + backLabel, parent);
-        body.addView(label(title, 24));
+        TextView heading = label(title, 26);
+        heading.setTypeface(null, android.graphics.Typeface.BOLD);
+        heading.setPadding(0, dp(16), 0, dp(10));
+        body.addView(heading);
     }
 
     private void backToPackSection(ToacsCategory category) {
@@ -603,12 +606,10 @@ public final class LibraryActivity extends Activity {
     private void examMenu() {
         studyScreen("Exam", "Library menu", this::home);
         button("FCPS II TOACS", this::toacsMenu);
-        button("Download all FCPS Part II material", () -> bulkToacsMenu(false));
-        button("Download latest material", () -> bulkToacsMenu(true));
     }
 
     private void bulkToacsMenu(boolean latestOnly) {
-        studyScreen(latestOnly ? "Latest FCPS Part II material" : "All FCPS Part II material", "Back to Exam", this::examMenu);
+        studyScreen(latestOnly ? "Latest FCPS Part II material" : "All FCPS Part II material", "Back to FCPS II TOACS", this::toacsMenu);
         int screen = generation;
         TextView status = label("Checking published study packs…", 16);
         body.addView(status);
@@ -630,7 +631,7 @@ public final class LibraryActivity extends Activity {
             }
             boolean catalogFallback = !online;
             boolean newerAppAvailable = false;
-            if (catalogFallback && !newerAppRequired) {
+            if (!newerAppRequired) {
                 try {
                     newerAppAvailable = UpdateActivity.hasNewerVerifiedRelease(studyAppVersion());
                 } catch (Exception error) {
@@ -663,8 +664,8 @@ public final class LibraryActivity extends Activity {
                 if (updateRequired || suggestUpdate) {
                     body.addView(label(updateRequired
                             ? "Update Slashview first to download the newest study packs. Reopen the app after installing the update to return here."
-                            : "A newer Slashview version is available. Update the app first, then retry Download Latest.", 15));
-                    button("Update app now", this::updateForStudyPacks);
+                            : "A newer Slashview version is available. You can still download compatible study packs.", 15));
+                    button(updateRequired ? "Update app to unlock new packs" : "Update app now", this::updateForStudyPacks);
                 } else if (catalogFallback) {
                     button("Check for an app update", this::updateForStudyPacks);
                 }
@@ -758,8 +759,33 @@ public final class LibraryActivity extends Activity {
         });
     }
 
+    private void toacsDownloadAction(String title, boolean latestOnly) {
+        int blue = 0xff1744b6;
+        android.graphics.drawable.GradientDrawable background =
+                dashboardShape(latestOnly ? blue : Color.WHITE, 10);
+        if (!latestOnly) background.setStroke(dp(1), blue);
+        Button action = new Button(this);
+        action.setText(title);
+        action.setAllCaps(false);
+        action.setTextColor(latestOnly ? Color.WHITE : blue);
+        action.setMinHeight(dp(48));
+        action.setPadding(dp(12), dp(8), dp(12), dp(8));
+        action.setBackground(new android.graphics.drawable.RippleDrawable(
+                android.content.res.ColorStateList.valueOf(latestOnly ? 0x33ffffff : 0x221744b6),
+                background, null));
+        action.setOnClickListener(view -> bulkToacsMenu(latestOnly));
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2);
+        params.bottomMargin = dp(8);
+        body.addView(action, params);
+    }
+
     private void toacsMenu() {
         studyScreen("FCPS II TOACS", "Back to Exam", this::examMenu);
+        toacsDownloadAction("Download latest Part II material", true);
+        toacsDownloadAction("Download all FCPS-II TOACS material", false);
+        TextView categories = label("Categories", 20);
+        categories.setTypeface(null, android.graphics.Typeface.BOLD);
+        body.addView(categories);
         ToacsPackStore store = new ToacsPackStore(this);
         for (ToacsCategory category : ToacsCategory.values()) {
             if (category.isRadiograph() && category != ToacsCategory.XRAY) continue;
@@ -1008,15 +1034,32 @@ public final class LibraryActivity extends Activity {
         stationPrompt(section, number, station, 0);
     }
 
+    private void showStudyImageError(ToacsCategory category) {
+        new AlertDialog.Builder(this)
+                .setMessage("The offline image could not be opened.")
+                .setPositiveButton("Manage download", (dialog, which) -> toacsCategory(category))
+                .setNegativeButton("Close", null)
+                .show();
+    }
+
     private void openClinicalImage(ToacsCategory category, org.json.JSONObject station, String title) {
         String path = station.optString(category.imageKey());
-        if (!category.acceptsImage(path)) return;
+        if (!category.acceptsImage(path)) {
+            showStudyImageError(category);
+            return;
+        }
         android.graphics.BitmapFactory.Options options = new android.graphics.BitmapFactory.Options();
         options.inJustDecodeBounds = true;
         try (InputStream in = openToacsImage(category, path)) {
             android.graphics.BitmapFactory.decodeStream(in, null, options);
-        } catch (IOException error) { return; }
-        if (options.outWidth <= 0 || options.outHeight <= 0) return;
+        } catch (IOException error) {
+            showStudyImageError(category);
+            return;
+        }
+        if (options.outWidth <= 0 || options.outHeight <= 0) {
+            showStudyImageError(category);
+            return;
+        }
         options.inSampleSize = 1;
         while ((long)(options.outWidth/options.inSampleSize)*(options.outHeight/options.inSampleSize)>8000000L) options.inSampleSize *= 2;
         options.inJustDecodeBounds = false;
@@ -1035,17 +1078,27 @@ public final class LibraryActivity extends Activity {
             dialog.getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
             dialog.getWindow().setLayout(-1,-1);
         } catch (IOException error) {
-            new AlertDialog.Builder(this).setMessage("The offline image could not be opened.").setPositiveButton("Close", null).show();
+            showStudyImageError(category);
         }
     }
 
     private void openEcg(org.json.JSONObject station) {
         String path=station.optString("ecgImage");
-        if(!path.matches("ecg/[a-zA-Z0-9_-]+\\.(png|jpg|webp)"))return;
+        if (!ToacsCategory.ECG.acceptsImage(path)) {
+            showStudyImageError(ToacsCategory.ECG);
+            return;
+        }
         android.graphics.BitmapFactory.Options options=new android.graphics.BitmapFactory.Options();
         options.inJustDecodeBounds=true;
         try(InputStream bounds=openToacsImage(ToacsCategory.ECG, path)){android.graphics.BitmapFactory.decodeStream(bounds,null,options);}
-        catch(IOException error){return;}
+        catch (IOException error) {
+            showStudyImageError(ToacsCategory.ECG);
+            return;
+        }
+        if (options.outWidth <= 0 || options.outHeight <= 0) {
+            showStudyImageError(ToacsCategory.ECG);
+            return;
+        }
         options.inSampleSize=1;
         while((long)(options.outWidth/options.inSampleSize)*(options.outHeight/options.inSampleSize)>8000000L)options.inSampleSize*=2;
         options.inJustDecodeBounds=false;
@@ -1061,7 +1114,9 @@ public final class LibraryActivity extends Activity {
             dialog.show();
             dialog.getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
             dialog.getWindow().setLayout(-1,-1);
-        } catch(IOException error) {new AlertDialog.Builder(this).setMessage("The offline ECG could not be opened.").setPositiveButton("Close",null).show();}
+        } catch (IOException error) {
+            showStudyImageError(ToacsCategory.ECG);
+        }
     }
 
     private void stationPrompt(String section, int number, org.json.JSONObject station, int stage) {
@@ -1309,7 +1364,11 @@ public final class LibraryActivity extends Activity {
         endReading();generation++;applyReaderBrightness(false);setFullscreen(false);releaseBitmap();
         LinearLayout root=new LinearLayout(this);root.setOrientation(1);root.setBackgroundColor(0xffeef2f8);ScrollView sc=new ScrollView(this);sc.setFillViewport(true);body=new LinearLayout(this);body.setOrientation(1);body.setPadding(dp(16),dp(18),dp(16),dp(12));sc.addView(body);root.addView(sc,new LinearLayout.LayoutParams(-1,0,1));setContentView(root);applySafeArea(root);
         LinearLayout header=dashboardRow();ImageView logo=new ImageView(this);logo.setImageResource(R.drawable.ic_launcher);header.addView(logo,new LinearLayout.LayoutParams(dp(48),dp(48)));TextView brand=dashboardText("Slashview",30,0xff1744b6,true);brand.setGravity(Gravity.CENTER_VERTICAL);header.addView(brand,new LinearLayout.LayoutParams(0,dp(48),1));TextView update=dashboardText("↑ Update",14,0xff1744b6,true);update.setGravity(Gravity.CENTER);header.addView(update,new LinearLayout.LayoutParams(dp(76),dp(48)));update.setOnClickListener(v->startActivity(new Intent(this,UpdateActivity.class)));update.setFocusable(true);
-        body.addView(dashboardText("Read. Learn. Explore.",15,0xff53647d,false));status=dashboardText(busy?"Preparing library…":"YOUR PERSONAL STUDY SPACE",12,0xff53647d,true);status.setPadding(0,dp(16),0,dp(8));body.addView(status);if(busy)return;
+        status = dashboardText(busy ? "Preparing library…" : "", 14, 0xff53647d, false);
+        body.addView(status);
+        status.setVisibility(busy ? View.VISIBLE : View.GONE);
+        if (busy) return;
+        header.setPadding(0, 0, 0, dp(16));
         boolean ready=book.isFile()&&index.isFile();LinearLayout hero=new LinearLayout(this);hero.setOrientation(1);hero.setPadding(dp(20),dp(18),dp(20),dp(18));hero.setBackground(dashboardShape(0xff142d58,24));body.addView(hero,new LinearLayout.LayoutParams(-1,-2));hero.addView(dashboardText(ready?"CONTINUE READING":"START YOUR LIBRARY",12,0xffa8c8ef,true));
         LinearLayout bookRow=new LinearLayout(this);bookRow.setGravity(Gravity.CENTER_VERTICAL);hero.addView(bookRow);TextView cover=dashboardText("✚\nMEDICAL\nLIBRARY",14,0xffffffff,true);cover.setGravity(Gravity.CENTER);cover.setBackground(dashboardShape(0xff287c82,12));LinearLayout.LayoutParams cp=new LinearLayout.LayoutParams(dp(84),dp(112));cp.setMargins(0,dp(12),dp(14),dp(12));bookRow.addView(cover,cp);LinearLayout details=new LinearLayout(this);details.setOrientation(1);bookRow.addView(details,new LinearLayout.LayoutParams(0,-2,1));details.addView(dashboardText(ready?displayBookTitle(bookId):"Your books, one place",20,0xffffffff,true));int last=prefs().getInt(key("lastPage"),0),total=prefs().getInt(key("readerTotal"),0);details.addView(dashboardText(ready?"Page "+(last+1)+(total>0?" of "+total:""):"Import a PDF to begin",13,0xffc4d8ee,false));if(ready&&total>0){ProgressBar progress=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);progress.setMax(total);progress.setProgress(Math.min(total,last+1));details.addView(progress,new LinearLayout.LayoutParams(-1,dp(12)));}
         TextView resume=dashboardText(ready?"Continue reading  →":"Add your first book  +",16,0xff142d58,true);resume.setGravity(Gravity.CENTER);resume.setBackground(dashboardShape(0xffffffff,12));hero.addView(resume,new LinearLayout.LayoutParams(-1,dp(46)));resume.setOnClickListener(v->{if(ready)page(last);else pickBook();});resume.setFocusable(true);
@@ -1317,21 +1376,24 @@ public final class LibraryActivity extends Activity {
             prefs().edit().putBoolean("onlineAccount.promptSeen",true).apply();
             new AlertDialog.Builder(this).setTitle("Welcome to Slashview").setMessage("Register with Google for three months free, then $1 per month. Your existing books and notes remain on this device.").setPositiveButton("Register with Google",(d,w)->startActivity(new Intent(this,AccountPreviewActivity.class))).setNegativeButton("Later",null).show();
         }
+        TextView studyHeading = dashboardText("Study", 22, 0xff142d58, true);
+        studyHeading.setPadding(0, dp(20), 0, dp(8));
+        body.addView(studyHeading);
+        menuCard("Exam", "FCPS II TOACS practice and downloads", this::examMenu, true);
         menuCard("Backup & restore","Password-protected local study archive",this::backupMenu,true);
         menuCard("My account",prefs().getBoolean("localAccount.saved",false)?"Local profile • not synced":"Register your local profile",this::localAccount,true);
         menuCard("Daily study progress",todayPages().size()+" / "+prefs().getInt("offlineStudy.goal",10)+" distinct pages opened today • stored on this device",this::studyProgress,true);
-        menuCard("Exam","FCPS II TOACS practice",this::examMenu,true);
         menuCard("Offline flashcards","Create questions and reveal answers without internet",this::offlineFlashcards,true);
         menuCard("Study timer","Set a focused offline session",this::studyTimer,true);
         menuCard("Recent activity","Search history, explored pages and recently read books",this::recentActivity,true);
         menuCard("Study analytics","Daily, weekly and monthly reading history",this::analytics,true);
         TextView section=dashboardText("Your study tools",22,0xff142d58,true);section.setPadding(0,dp(20),0,dp(6));body.addView(section);
         LinearLayout row=dashboardRow();dashboardTile(row,"▤","My library",availableBooks().size()+" saved books",0xff1744b6,this::smartLibrary,true);dashboardTile(row,"＋","Import PDF","Add a new book",0xff17866e,this::pickBook,true);
-        row=dashboardRow();dashboardTile(row,"▣","Scan book","Camera & OCR",0xff17866e,this::batchScanner,true);dashboardTile(row,"✦","AI assistant","Learn & explore",0xff7949bb,this::aiStudyMenu,ready);
+        row=dashboardRow();dashboardTile(row,"▣","Scan book","Camera & OCR",0xff17866e,this::batchScanner,true);
         row=dashboardRow();dashboardTile(row,"⌕","Read & search","Topics & chapters",0xff1744b6,this::readingMenu,ready);dashboardTile(row,"★","Revision","Notes & highlights",0xffb67524,this::revisionMenu,ready);
         row=dashboardRow();dashboardTile(row,"▥","Manage books","Details & rename",0xff1744b6,this::booksMenu,true);dashboardTile(row,"↻","Updates","Check new version",0xff17866e,()->startActivity(new Intent(this,UpdateActivity.class)),true);
         row=dashboardRow();dashboardTile(row,"?","Help & Support","Contact and privacy",0xff1744b6,()->startActivity(new Intent(this,SupportActivity.class)),true);dashboardTile(row,"◎","Online account","Google registration • 3 months free",0xff7949bb,()->startActivity(new Intent(this,AccountPreviewActivity.class)),true);
-        LinearLayout nav=new LinearLayout(this);nav.setBackgroundColor(0xffffffff);nav.setElevation(dp(6));nav.setPadding(0,0,0,dp(8));root.addView(nav,new LinearLayout.LayoutParams(-1,-2));dashboardNav(nav,"⌂","Home",this::home,true);dashboardNav(nav,"▤","Library",this::smartLibrary,true);dashboardNav(nav,"★","Study",this::revisionMenu,ready);dashboardNav(nav,"✦","AI",this::aiStudyMenu,ready);
+        LinearLayout nav=new LinearLayout(this);nav.setBackgroundColor(0xffffffff);nav.setElevation(dp(6));nav.setPadding(0,0,0,dp(8));root.addView(nav,new LinearLayout.LayoutParams(-1,-2));dashboardNav(nav,"⌂","Home",this::home,true);dashboardNav(nav,"▤","Library",this::smartLibrary,true);dashboardNav(nav,"★","Study",this::revisionMenu,ready);
     }
     private void readerSettings(int number){
         LinearLayout panel=new LinearLayout(this);panel.setOrientation(1);panel.setPadding(dp(16),dp(8),dp(16),dp(8));
