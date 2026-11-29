@@ -56,6 +56,8 @@ public final class PersonalSpaceActivity extends Activity {
     private boolean vaultScreen;
     private boolean vaultPickerActive;
     private Uri pendingVaultPhoto;
+    private File pendingVaultEntry;
+    private AlertDialog passphraseDialog;
     private Editor editor;
     private Runnable back;
     private int generation;
@@ -232,6 +234,10 @@ public final class PersonalSpaceActivity extends Activity {
                 entry.optString("text"), 20000);
         draft.text.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
         draft.text.setMinLines(4);
+        if (vaultScreen) {
+            draft.title.setImeOptions(android.view.inputmethod.EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING);
+            draft.text.setImeOptions(android.view.inputmethod.EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING);
+        }
         body.addView(draft.text);
         draft.photos = entry.optJSONArray("photos");
         if (draft.photos == null) draft.photos = new JSONArray();
@@ -284,6 +290,17 @@ public final class PersonalSpaceActivity extends Activity {
         }
         Intent picker = new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
                 .setType("image/*");
+        if (vaultScreen) {
+            try {
+                if (draft.file != null || draft.title.length() > 0 || draft.text.length() > 0
+                        || draft.photos.length() > 0)
+                    draft.file = writeEntry(draft);
+                pendingVaultEntry = draft.file;
+            } catch (Exception error) {
+                notice("Save the private entry before adding another photo.");
+                return;
+            }
+        }
         vaultPickerActive = vaultScreen;
         try {
             startActivityForResult(picker, PICK_PHOTO);
@@ -297,6 +314,7 @@ public final class PersonalSpaceActivity extends Activity {
         super.onActivityResult(request, result, data);
         if (request == DEVICE_AUTH) {
             if (result == RESULT_OK) requestPassphrase();
+            else clearPendingVaultPhoto();
         } else if (request == PICK_PHOTO) {
             boolean privatePhoto = vaultPickerActive;
             vaultPickerActive = false;
@@ -304,6 +322,8 @@ public final class PersonalSpaceActivity extends Activity {
             if (privatePhoto && photo != null) {
                 pendingVaultPhoto = photo;
                 authenticateDevice();
+            } else if (privatePhoto) {
+                pendingVaultEntry = null;
             } else if (photo != null && editor != null) {
                 importPhoto(editor, photo);
             }
@@ -371,17 +391,22 @@ public final class PersonalSpaceActivity extends Activity {
             return;
         }
         try {
-            JSONObject entry = new JSONObject().put("title", title).put("text", value)
-                    .put("photos", draft.photos);
-            byte[] bytes = entry.toString().getBytes(StandardCharsets.UTF_8);
-            File file = draft.file == null
-                    ? new File(currentFolder, UUID.randomUUID() + ".entry") : draft.file;
-            if (vaultScreen) bytes = crypt(Cipher.ENCRYPT_MODE, vaultKey, bytes, file.getName());
-            write(file, bytes);
+            writeEntry(draft);
             refreshFolder();
         } catch (Exception error) {
             notice("Entry could not be saved.");
         }
+    }
+
+    private File writeEntry(Editor draft) throws Exception {
+        JSONObject entry = new JSONObject().put("title", draft.title.getText().toString().trim())
+                .put("text", draft.text.getText().toString().trim()).put("photos", draft.photos);
+        byte[] bytes = entry.toString().getBytes(StandardCharsets.UTF_8);
+        File file = draft.file == null
+                ? new File(currentFolder, UUID.randomUUID() + ".entry") : draft.file;
+        if (vaultScreen) bytes = crypt(Cipher.ENCRYPT_MODE, vaultKey, bytes, file.getName());
+        write(file, bytes);
+        return file;
     }
 
     private JSONObject read(File file) throws Exception {
@@ -421,6 +446,11 @@ public final class PersonalSpaceActivity extends Activity {
         startActivityForResult(authentication, DEVICE_AUTH);
     }
 
+    private void clearPendingVaultPhoto() {
+        pendingVaultPhoto = null;
+        pendingVaultEntry = null;
+    }
+
     private void requestPassphrase() {
         File keyFile = new File(new File(root, VAULT), "access");
         boolean existing = keyFile.isFile();
@@ -435,9 +465,15 @@ public final class PersonalSpaceActivity extends Activity {
         AlertDialog dialog = new AlertDialog.Builder(this).setTitle(existing ? "Private album" : "Create private album")
                 .setMessage(existing ? "Enter your separate album passphrase." :
                         "Use at least 12 characters. This passphrase cannot be recovered.")
-                .setView(fields).setNegativeButton("Cancel", (box, which) -> pendingVaultPhoto = null)
+                .setView(fields).setNegativeButton("Cancel", (box, which) -> clearPendingVaultPhoto())
                 .setPositiveButton(existing ? "Unlock" : "Create", null).create();
-        dialog.setOnCancelListener(box -> pendingVaultPhoto = null);
+        passphraseDialog = dialog;
+        dialog.setOnCancelListener(box -> clearPendingVaultPhoto());
+        dialog.setOnDismissListener(box -> {
+            password.getText().clear();
+            confirm.getText().clear();
+            passphraseDialog = null;
+        });
         dialog.setOnShowListener(box -> dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(view -> {
             String value = password.getText().toString();
             if (value.length() < 12 || (!existing && !value.equals(confirm.getText().toString()))) {
@@ -475,8 +511,15 @@ public final class PersonalSpaceActivity extends Activity {
                     vaultScreen = true;
                     showFolder(new File(root, VAULT), "Private album", this::openHome);
                     Uri photo = pendingVaultPhoto;
-                    pendingVaultPhoto = null;
-                    if (photo != null) edit(null, new JSONObject(), photo);
+                    File entry = pendingVaultEntry;
+                    clearPendingVaultPhoto();
+                    if (photo != null) {
+                        try {
+                            edit(entry, entry == null ? new JSONObject() : read(entry), photo);
+                        } catch (Exception error) {
+                            notice("Private entry could not be reopened.");
+                        }
+                    }
                 });
             });
         }));
@@ -548,6 +591,10 @@ public final class PersonalSpaceActivity extends Activity {
     @Override protected void onStop() {
         if (vaultScreen) openHome();
         else if (GALLERY.equals(mode)) generation++;
+        if (passphraseDialog != null) {
+            passphraseDialog.dismiss();
+            clearPendingVaultPhoto();
+        }
         super.onStop();
     }
 
