@@ -1,0 +1,422 @@
+[
+  {
+    "id": "SV-TOACS-CT-001",
+    "topic": "Acute epidural haematoma",
+    "specialty": "CT Brain",
+    "scenario": "A young adult becomes drowsy after blunt head trauma. Review the axial noncontrast CT.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the CT and give the most likely diagnosis.",
+        "answer": "A biconvex hyperattenuating extra-axial collection lies against the right frontotemporal inner table. This is an acute epidural haematoma.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "Acute subdural blood is usually crescentic. A scalp haematoma lies outside the skull, while haemorrhagic contusion is intra-axial.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or bedside assessments would you request?",
+        "answer": "Repeat GCS and pupil assessments, review bone windows for fracture and assess haematoma volume and midline shift. Check blood count, coagulation and type and screen.",
+        "marks": 2
+      },
+      {
+        "question": "Summarise the initial treatment and referral priorities.",
+        "answer": "Stabilise airway and circulation and call neurosurgery urgently. An EDH greater than 30 mL generally requires evacuation. Only selected stable smaller EDHs qualify for close observation and serial CT at a neurosurgical centre.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "ctImage": "brainct/01.jpg",
+    "ctCredit": "Jpogi \nSource: https://commons.wikimedia.org/wiki/File:Traumatic_acute_epidual_hematoma.jpg\nLicense: https://creativecommons.org/licenses/by-sa/3.0/\nAdaptation: Re-encoded, source interpretation markers retained.",
+    "guideline": "Brain Trauma Foundation surgical TBI guidance and ACS TBI Best Practices (2024)\nhttps://braintrauma.org/coma/guidelines/surgical\nhttps://www.facs.org/quality-programs/trauma/quality/best-practices-guidelines/"
+  },
+  {
+    "id": "SV-TOACS-CT-002",
+    "topic": "Acute subdural haematoma",
+    "specialty": "CT Brain",
+    "scenario": "An older adult becomes confused after a fall. Review the axial noncontrast CT.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the CT and give the most likely diagnosis.",
+        "answer": "A hyperdense crescentic extra-axial collection overlies a cerebral convexity, consistent with acute subdural blood.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "Epidural haematoma is typically lens-shaped. A subdural hygroma is near CSF density, while chronic subdural blood is often low or mixed density.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or bedside assessments would you request?",
+        "answer": "Check serial GCS and pupils, medication and anticoagulant history, CBC and coagulation. Assess the full CT for maximal thickness, shift and associated injury.",
+        "marks": 2
+      },
+      {
+        "question": "Summarise the initial treatment and referral priorities.",
+        "answer": "Stabilise and urgently involve neurosurgery. Reverse clinically relevant anticoagulation when indicated. An acute SDH thicker than 10 mm or with shift greater than 5 mm generally requires evacuation regardless of GCS. Deterioration can justify surgery at smaller measurements.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "ctImage": "brainct/02.jpg",
+    "ctCredit": "Lucien Monfils (Commons crop by Doc James) \nSource: https://commons.wikimedia.org/wiki/File:Ct-scan_of_the_brain_with_an_subdural_hematoma.jpg\nLicense: https://creativecommons.org/licenses/by-sa/3.0/\nAdaptation: Re-encoded, source interpretation markers retained.",
+    "guideline": "Brain Trauma Foundation surgical TBI guidance and ACS TBI Best Practices (2024)\nhttps://braintrauma.org/coma/guidelines/surgical\nhttps://www.facs.org/quality-programs/trauma/quality/best-practices-guidelines/"
+  },
+  {
+    "id": "SV-TOACS-CT-003",
+    "topic": "Subarachnoid haemorrhage",
+    "specialty": "CT Brain",
+    "scenario": "A patient reports abrupt thunderclap headache with vomiting and neck stiffness. Review the noncontrast CT.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the CT and give the most likely diagnosis.",
+        "answer": "Hyperattenuating blood in the basal subarachnoid spaces indicates subarachnoid haemorrhage. An aneurysm is a leading concern in this scenario.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "Consider traumatic SAH, a perimesencephalic nonaneurysmal source and, in severe diffuse cerebral oedema, pseudo-SAH. Distribution and the clinical history are important.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or bedside assessments would you request?",
+        "answer": "Obtain urgent CTA and specialist assessment. Catheter angiography may be needed if CTA is negative or inconclusive and the pattern still suggests an aneurysm.",
+        "marks": 2
+      },
+      {
+        "question": "Summarise the initial treatment and referral priorities.",
+        "answer": "Arrange urgent neurovascular care, start enteral nimodipine when appropriate, and secure the ruptured aneurysm promptly, preferably within 24 hours. Treat symptomatic hydrocephalus urgently with specialist CSF diversion.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "ctImage": "brainct/03.jpg",
+    "ctCredit": "George Jallo (Commons adaptation) \nSource: https://commons.wikimedia.org/wiki/File:Subarachnoid_hemorrhage_CT.jpg\nLicense: https://creativecommons.org/licenses/by-sa/3.0/\nAdaptation: Re-encoded, source interpretation markers retained.",
+    "guideline": "ESO/EANS/ESMINT aneurysmal SAH guideline (2026) and AHA/ASA (2023)\nhttps://doi.org/10.1093/esj/aakag043\nhttps://doi.org/10.1161/STR.0000000000000436"
+  },
+  {
+    "id": "SV-TOACS-CT-004",
+    "topic": "Cerebral venous sinus thrombosis",
+    "specialty": "CT Brain",
+    "scenario": "A postpartum patient develops worsening headache and a focal seizure. Review the sagittal postcontrast CT.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the CT and give the most likely diagnosis.",
+        "answer": "A filling defect in the posterior superior sagittal sinus, outlined by enhancement, is consistent with dural venous sinus thrombosis.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "Consider contrast timing or flow artefact and arachnoid granulations. Arterial infarction, eclampsia/PRES and intracranial haemorrhage may mimic the presentation.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or bedside assessments would you request?",
+        "answer": "Confirm with CT venography or MRI/MR venography. Assess venous infarction, haemorrhage, intracranial pressure and provoking factors.",
+        "marks": 2
+      },
+      {
+        "question": "Summarise the initial treatment and referral priorities.",
+        "answer": "Start therapeutic heparin once symptomatic CVST is confirmed, usually LMWH. Venous haemorrhage alone generally does not preclude anticoagulation. Expanding bleeding or imminent surgery needs individual specialist assessment.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "ctImage": "brainct/04.jpg",
+    "ctCredit": "Sana Alshurafa et al. figure 4\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC6196570/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded, source interpretation markers retained.",
+    "guideline": "AHA cerebral venous thrombosis statement and Canadian Stroke Best Practices (2024)\nhttps://doi.org/10.1161/STR.0000000000000456\nhttps://www.strokebestpractices.ca/recommendations/cerebral-venous-thrombosis"
+  },
+  {
+    "id": "SV-TOACS-CT-005",
+    "topic": "Meningioma",
+    "specialty": "CT Brain",
+    "scenario": "A patient has progressive headaches and a new focal seizure. Review the contrast-enhanced CT.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the CT and give the most likely diagnosis.",
+        "answer": "A well-defined left frontal, broad-based extra-axial mass with enhancement and mass effect supports meningioma.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "Dural metastasis, solitary fibrous tumour and dural lymphoma can look similar. Adjacent bone changes and history may help, but imaging alone cannot establish histology.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or bedside assessments would you request?",
+        "answer": "Obtain contrast-enhanced brain MRI to define dural, venous sinus and brain involvement. Seek neurosurgical review and tissue diagnosis when indicated.",
+        "marks": 2
+      },
+      {
+        "question": "Summarise the initial treatment and referral priorities.",
+        "answer": "Observe selected incidental asymptomatic lesions with imaging. For a symptomatic or growing lesion, surgery is usually the first treatment when feasible. Consider radiosurgery or fractionated radiotherapy in selected cases.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "ctImage": "brainct/05.jpg",
+    "ctCredit": "Mohammedelfateh Adam et al. figure 1\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC12277926/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded, source interpretation markers retained.",
+    "guideline": "EANO meningioma guideline (2021)\nhttps://doi.org/10.1093/neuonc/noab150"
+  },
+  {
+    "id": "SV-TOACS-CT-006",
+    "topic": "Hyperdense MCA sign and large MCA infarction",
+    "specialty": "CT Brain",
+    "scenario": "An adult develops sudden hemiplegia and gaze deviation. The two noncontrast CT panels are teaching examples from different patients.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the CT and give the most likely diagnosis.",
+        "answer": "Left panel: a hyperdense right MCA suggests acute arterial thrombus. Right panel: extensive right MCA territory hypoattenuation and mass effect demonstrate a large established infarct.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "Arterial calcification, high haematocrit and partial-volume artefact can mimic a dense artery. Intracranial haemorrhage, hypoglycaemia and postictal paresis can present with acute focal deficits.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or bedside assessments would you request?",
+        "answer": "Activate the stroke pathway, establish last known well, check bedside glucose and NIHSS, and obtain urgent CTA for large vessel occlusion. Assess imaging eligibility for reperfusion, including late-window imaging as indicated.",
+        "marks": 2
+      },
+      {
+        "question": "Summarise the initial treatment and referral priorities.",
+        "answer": "Assess eligible patients promptly for IV thrombolysis and thrombectomy. Selected large-core patients may still benefit from thrombectomy. Monitor large infarcts for swelling and discuss early decompression if deterioration occurs.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "ctImage": "brainct/06.jpg",
+    "ctCredit": "Permesh Singh Dhillon et al. figure 1\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC7934891/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Panels D and F from two different patients isolated and placed side by side.",
+    "guideline": "AHA/ASA acute ischaemic stroke guideline (2026)\nhttps://doi.org/10.1161/STR.0000000000000513"
+  },
+  {
+    "id": "SV-TOACS-CT-007",
+    "topic": "Cerebral toxoplasmosis",
+    "specialty": "CT Brain",
+    "scenario": "A patient with advanced HIV has headache, seizures and focal weakness. Review the contrast-enhanced CT examples.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the CT and give the most likely diagnosis.",
+        "answer": "Ring-enhancing intracerebral lesions, including temporal and parietal lesions in these panels, raise cerebral toxoplasmosis in this clinical setting.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "Primary CNS lymphoma, pyogenic abscess, tuberculoma and metastatic disease. Multiplicity and location guide the differential but are not diagnostic.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or bedside assessments would you request?",
+        "answer": "Obtain contrast MRI, CD4 count, HIV viral load and Toxoplasma IgG. Assess whether CSF testing is safe. Reassess for biopsy if imaging is atypical or there is no expected response.",
+        "marks": 2
+      },
+      {
+        "question": "Summarise the initial treatment and referral priorities.",
+        "answer": "For typical HIV-associated disease use pyrimethamine, sulfadiazine and leucovorin or TMP–SMX. Treat for at least six weeks, then give maintenance therapy and coordinate ART. Reconsider the diagnosis if early clinical response is absent.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "ctImage": "brainct/07.jpg",
+    "ctCredit": "Saad Khalid et al. figure 1\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC10134001/\nLicense: https://creativecommons.org/licenses/by/3.0/\nAdaptation: Re-encoded, source interpretation markers retained.",
+    "guideline": "NIH adult and adolescent HIV opportunistic infection guideline\nhttps://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-opportunistic-infections/toxoplasmosis"
+  },
+  {
+    "id": "SV-TOACS-CT-008",
+    "topic": "Primary CNS lymphoma",
+    "specialty": "CT Brain",
+    "scenario": "An adult has progressive ataxia and cognitive symptoms. Review the noncontrast CT.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the CT and give the most likely diagnosis.",
+        "answer": "The cerebellar mass is hyperattenuating on noncontrast CT. A hypercellular tumour such as primary CNS lymphoma is an important consideration. CT alone is insufficient for diagnosis.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "Consider metastasis, high-grade glioma, abscess and, in advanced HIV, toxoplasmosis. Haemorrhage can also be hyperdense.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or bedside assessments would you request?",
+        "answer": "Obtain contrast-enhanced brain MRI with diffusion and arrange stereotactic biopsy. Perform systemic staging and specialist-directed ocular and CSF assessment where safe.",
+        "marks": 2
+      },
+      {
+        "question": "Summarise the initial treatment and referral priorities.",
+        "answer": "Avoid corticosteroids before biopsy when clinically safe because they can obscure histology. Refer to neuro-oncology and haematology. High-dose methotrexate-based induction is the backbone for suitable patients.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "ctImage": "brainct/08.jpg",
+    "ctCredit": "Florian Scheichel et al. figure 1\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC9065338/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Plain CT panel A isolated from MRI panels and re-encoded.",
+    "guideline": "EHA–ESMO primary CNS lymphoma guideline (2024)\nhttps://www.sciencedirect.com/science/article/pii/S0923753423050743"
+  },
+  {
+    "id": "SV-TOACS-CT-009",
+    "topic": "Multiple pyogenic brain abscesses",
+    "specialty": "CT Brain",
+    "scenario": "A febrile adult has new focal deficits and a possible dental source. Review the contrast-enhanced CT.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the CT and give the most likely diagnosis.",
+        "answer": "Multiple ring-enhancing lesions with low-attenuation centres suggest abscesses given the febrile presentation and possible source.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "Ring-enhancing metastases, necrotic glioma, toxoplasmosis and tuberculomas. Central diffusion restriction supports pus but must be interpreted with the clinical picture.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or bedside assessments would you request?",
+        "answer": "Obtain contrast-enhanced MRI with diffusion, blood cultures and a search for the source. Discuss aspiration or excision for microbiology. Avoid lumbar puncture where a mass lesion or raised pressure makes it unsafe.",
+        "marks": 2
+      },
+      {
+        "question": "Summarise the initial treatment and referral priorities.",
+        "answer": "Involve neurosurgery and infectious diseases. Drain when feasible and give appropriate IV empiric antibiotics promptly in severe disease, then tailor to cultures. For community-acquired disease in an immunocompetent adult, a third-generation cephalosporin plus metronidazole is a usual initial regimen.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "ctImage": "brainct/09.jpg",
+    "ctCredit": "Natsuki Shibamura et al. figure 1\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC9803862/\nLicense: https://creativecommons.org/licenses/by/3.0/\nAdaptation: Contrast CT row A isolated from MRI rows and re-encoded.",
+    "guideline": "ESCMID brain abscess guideline (2024)\nhttps://pubmed.ncbi.nlm.nih.gov/37648062/"
+  },
+  {
+    "id": "SV-TOACS-CT-010",
+    "topic": "Multiple brain metastases",
+    "specialty": "CT Brain",
+    "scenario": "An adult with suspected lung malignancy develops headache and focal weakness. Review the contrast-enhanced CT.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the CT and give the most likely diagnosis.",
+        "answer": "Multiple enhancing lesions, some ring-like, involve separate brain regions with surrounding vasogenic oedema. A dominant frontal lesion has mass effect. Brain metastases are likely in this context.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "Consider abscesses, multifocal glioma, lymphoma and toxoplasmosis. Known malignancy raises the probability but does not prove the diagnosis.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or bedside assessments would you request?",
+        "answer": "Obtain contrast-enhanced brain MRI and systemic staging. Discuss tissue diagnosis when the primary is unknown or findings are atypical.",
+        "marks": 2
+      },
+      {
+        "question": "Summarise the initial treatment and referral priorities.",
+        "answer": "Arrange multidisciplinary assessment for surgery or radiotherapy for symptomatic disease. Use dexamethasone for symptomatic oedema when indicated, with a plan to taper. Select systemic treatment according to the primary and molecular findings.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "ctImage": "brainct/10.jpg",
+    "ctCredit": "Athanasios E Evangeliou et al. figure 1\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC9435310/\nLicense: https://creativecommons.org/licenses/by/3.0/\nAdaptation: Re-encoded, source interpretation markers retained.",
+    "guideline": "ASCO–SNO–ASTRO brain metastases guideline (2021/2022)\nhttps://doi.org/10.1093/neuonc/noab262"
+  },
+  {
+    "id": "SV-TOACS-CT-011",
+    "topic": "Deep intracerebral haemorrhage",
+    "specialty": "CT Brain",
+    "scenario": "A patient with longstanding hypertension has abrupt hemiparesis. Review the axial noncontrast CT.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the CT and give the most likely diagnosis.",
+        "answer": "A hyperattenuating deep intraparenchymal haematoma is centred in the left basal ganglia region.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "Hypertensive small-vessel disease is a leading cause in this setting. Consider anticoagulation, vascular malformation, haemorrhagic tumour and haemorrhagic transformation depending on age, location and history.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or bedside assessments would you request?",
+        "answer": "Assess neurological severity, blood pressure, anticoagulant use, CBC and coagulation. Obtain repeat CT and vascular imaging when indicated by deterioration, age or an atypical pattern.",
+        "marks": 2
+      },
+      {
+        "question": "Summarise the initial treatment and referral priorities.",
+        "answer": "Activate the ICH pathway. Use smooth protocol-based blood-pressure control in appropriate patients and reverse relevant anticoagulation urgently. Seek neurocritical and neurosurgical input for deterioration, hydrocephalus or mass effect.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "ctImage": "brainct/11.jpg",
+    "ctCredit": "Mats B Dahlqvist et al. \nSource: https://commons.wikimedia.org/wiki/File:CT_Scan_BGH.png\nLicense: https://creativecommons.org/licenses/by/2.0/\nAdaptation: Re-encoded, source interpretation markers retained.",
+    "guideline": "ESO/EANS spontaneous ICH guideline (2025) and ESO blood-pressure update (published 2026)\nhttps://academic.oup.com/esj/article/10/4/1007/8377192\nhttps://doi.org/10.1093/esj/aakag004"
+  },
+  {
+    "id": "SV-TOACS-CT-012",
+    "topic": "Normal-pressure hydrocephalus",
+    "specialty": "CT Brain",
+    "scenario": "An adult develops progressive gait impairment, urinary urgency and cognitive slowing. Review the noncontrast CT.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the CT and give the most likely diagnosis.",
+        "answer": "Lateral ventricles are enlarged disproportionately to the cortical sulci. With the symptom pattern this suggests possible normal-pressure hydrocephalus.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "Consider hydrocephalus ex vacuo, vascular cognitive impairment and parkinsonian syndromes. Ventricular enlargement alone does not establish normal-pressure hydrocephalus.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or bedside assessments would you request?",
+        "answer": "Assess gait objectively and obtain MRI to assess the pattern and exclude obstruction. Arrange specialist assessment and a CSF tap test when appropriate.",
+        "marks": 2
+      },
+      {
+        "question": "Summarise the initial treatment and referral priorities.",
+        "answer": "Refer to neurology or neurosurgery. Selected patients benefit from CSF shunting after assessment of reversibility, comorbidity and procedural risk.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "ctImage": "brainct/12.jpg",
+    "ctCredit": "Chukwuemeka E Ogbu et al. figure 1\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC12422828/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded, source interpretation markers retained.",
+    "guideline": "Japanese Society of Normal Pressure Hydrocephalus guideline, third edition (2021)\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC7905302/"
+  }
+]

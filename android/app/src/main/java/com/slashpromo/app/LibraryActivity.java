@@ -555,6 +555,40 @@ public final class LibraryActivity extends Activity {
     private final java.util.Map<String, org.json.JSONArray> stationPacks = new java.util.HashMap<>();
 
     private ToacsCatalog toacsCatalog;
+    private Runnable studyBack;
+    private static final String STUDY_UPDATE_RESUME = "offlineStudy.resumeAfterUpdate";
+
+    private long studyAppVersion() {
+        try {
+            android.content.pm.PackageInfo info = getPackageManager().getPackageInfo(getPackageName(), 0);
+            return android.os.Build.VERSION.SDK_INT >= 28 ? info.getLongVersionCode() : info.versionCode;
+        } catch (android.content.pm.PackageManager.NameNotFoundException error) {
+            return 0;
+        }
+    }
+
+    private void updateForStudyPacks() {
+        prefs().edit().putLong(STUDY_UPDATE_RESUME, studyAppVersion()).apply();
+        startActivity(new Intent(this, UpdateActivity.class));
+    }
+
+    private void studyScreen(String title, String backLabel, Runnable parent) {
+        endReading();
+        generation++;
+        layout();
+        studyBack = parent;
+        button("← " + backLabel, parent);
+        body.addView(label(title, 24));
+    }
+
+    private void backToPackSection(ToacsCategory category) {
+        if (category.isRadiograph()) xrayMenu();
+        else toacsMenu();
+    }
+
+    private String packSectionLabel(ToacsCategory category) {
+        return category.isRadiograph() ? "Back to X-rays" : "Back to TOACS Part-II";
+    }
     private final android.os.Handler toacsHandler = new android.os.Handler(android.os.Looper.getMainLooper());
 
     private ToacsCatalog.Entry toacsEntry(ToacsCategory category) {
@@ -563,15 +597,14 @@ public final class LibraryActivity extends Activity {
     }
 
     private void examMenu() {
-        menuScreen("Exam");
+        studyScreen("Exam", "Library menu", this::home);
         button("TOACS Part-II", this::toacsMenu);
         button("Download all FCPS Part II material", () -> bulkToacsMenu(false));
         button("Download latest material", () -> bulkToacsMenu(true));
     }
 
     private void bulkToacsMenu(boolean latestOnly) {
-        menuScreen(latestOnly ? "Latest FCPS Part II material" : "All FCPS Part II material");
-        button("Back to Exam", this::examMenu);
+        studyScreen(latestOnly ? "Latest FCPS Part II material" : "All FCPS Part II material", "Back to Exam", this::examMenu);
         int screen = generation;
         TextView status = label("Checking published study packs…", 16);
         body.addView(status);
@@ -585,6 +618,7 @@ public final class LibraryActivity extends Activity {
                         if (!isDestroyed() && generation == screen) {
                             status.setText("Could not check for new material. Connect to the internet and try again.");
                             button("Try again", () -> bulkToacsMenu(true));
+                            button("Check for app update", this::updateForStudyPacks);
                         }
                     });
                     return;
@@ -604,10 +638,18 @@ public final class LibraryActivity extends Activity {
                 bytes += entry.bytes;
             }
             long size = bytes;
+            boolean updateRequired = catalog.hasUnsupportedPacks();
+            ToacsCatalog verifiedCatalog = catalog;
             runOnUiThread(() -> {
                 if (isDestroyed() || generation != screen) return;
+                toacsCatalog = verifiedCatalog;
+                if (updateRequired) {
+                    body.addView(label("Some published packs need a newer Slashview version. Update the app, then reopen Slashview to resume this screen.", 15));
+                    button("Update app for new material", this::updateForStudyPacks);
+                }
                 if (plan.isEmpty()) {
-                    status.setText(latestOnly ? "Your latest material is up to date." : "All study packs are installed.");
+                    status.setText(updateRequired ? "App update required for additional packs."
+                            : latestOnly ? "Your latest material is up to date." : "All study packs are installed.");
                     return;
                 }
                 status.setText(plan.size() + " packs · up to "
@@ -694,8 +736,7 @@ public final class LibraryActivity extends Activity {
     }
 
     private void toacsMenu() {
-        menuScreen("TOACS Part-II");
-        button("Back to Exam", this::examMenu);
+        studyScreen("TOACS Part-II", "Back to Exam", this::examMenu);
         ToacsPackStore store = new ToacsPackStore(this);
         for (ToacsCategory category : ToacsCategory.values()) {
             if (category.isRadiograph() && category != ToacsCategory.XRAY) continue;
@@ -708,8 +749,7 @@ public final class LibraryActivity extends Activity {
     }
 
     private void xrayMenu() {
-        menuScreen("X-rays");
-        button("Back to TOACS Part-II", this::toacsMenu);
+        studyScreen("X-rays", "Back to TOACS Part-II", this::toacsMenu);
         ToacsPackStore store = new ToacsPackStore(this);
         addToacsCard(store, ToacsCategory.XRAY);
         addToacsCard(store, ToacsCategory.SKULL);
@@ -728,9 +768,7 @@ public final class LibraryActivity extends Activity {
     }
 
     private void toacsCategory(ToacsCategory category) {
-        menuScreen(category.title);
-        if (category.isRadiograph()) button("Back to X-rays", this::xrayMenu);
-        else button("Back to TOACS Part-II", this::toacsMenu);
+        studyScreen(category.title, packSectionLabel(category), () -> backToPackSection(category));
         int screen = generation;
         TextView status = label("", 16);
         body.addView(status);
@@ -861,8 +899,8 @@ public final class LibraryActivity extends Activity {
 
     private void examPractice(String section) {
         ToacsCategory category = ToacsCategory.fromId(section);
-        menuScreen(category.title);
-        button("Back to " + category.title, () -> toacsCategory(category));
+        studyScreen(category.title, packSectionLabel(category), () -> backToPackSection(category));
+        button("Manage " + category.title + " download", () -> toacsCategory(category));
         // Refresh on entry so newly installed packs are visible without restarting.
         stationPacks.remove(section);
         org.json.JSONArray stations;
@@ -878,7 +916,7 @@ public final class LibraryActivity extends Activity {
             return;
         }
         body.addView(label(stations.length() + " offline practice stations. Answer each prompt before tapping Reveal.", 16));
-        if (category != ToacsCategory.MIXED && (!category.isRadiograph() || category == ToacsCategory.XRAY))
+        if (category != ToacsCategory.MIXED && category != ToacsCategory.BRAINCT && (!category.isRadiograph() || category == ToacsCategory.XRAY))
             body.addView(label("Draft stations for clinical review.", 15));
         java.util.Set<String> saved = prefs().getStringSet(TOACS_SAVED, java.util.Collections.emptySet());
         for (int i = 0; i < stations.length(); i++) {
@@ -893,7 +931,9 @@ public final class LibraryActivity extends Activity {
     private void openStation(String section, int number) {
         org.json.JSONArray stations = stationPacks.get(section);
         org.json.JSONObject station = stations.optJSONObject(number);
-        menuScreen("Station " + (number + 1) + " of " + stations.length());
+        ToacsCategory category = ToacsCategory.fromId(section);
+        studyScreen("Station " + (number + 1) + " of " + stations.length(),
+                packSectionLabel(category), () -> backToPackSection(category));
         button("All stations", () -> examPractice(section));
         String id = station.optString("id");
         Button bookmark = new Button(this);
@@ -911,9 +951,9 @@ public final class LibraryActivity extends Activity {
         body.addView(bookmark);
         body.addView(label(station.optString("scenario"), 18));
         if (station.has("ecgImage")) button("Open ECG · pinch to zoom", () -> openEcg(station));
-        if (station.has("xrayImage")) {
-            ToacsCategory category = ToacsCategory.fromId(section);
-            button("Open X-ray · pinch to zoom", () -> openXray(category, station));
+        if (category.isRadiograph() || category == ToacsCategory.BRAINCT) {
+            String title = category == ToacsCategory.BRAINCT ? "CT brain" : "X-ray";
+            button("Open " + title + " · pinch to zoom", () -> openClinicalImage(category, station, title));
         }
         if (!section.equals("mixed")) {
             org.json.JSONArray findings = station.optJSONArray("findings");
@@ -923,8 +963,8 @@ public final class LibraryActivity extends Activity {
         stationPrompt(section, number, station, 0);
     }
 
-    private void openXray(ToacsCategory category, org.json.JSONObject station) {
-        String path = station.optString("xrayImage");
+    private void openClinicalImage(ToacsCategory category, org.json.JSONObject station, String title) {
+        String path = station.optString(category.imageKey());
         if (!category.acceptsImage(path)) return;
         android.graphics.BitmapFactory.Options options = new android.graphics.BitmapFactory.Options();
         options.inJustDecodeBounds = true;
@@ -942,14 +982,14 @@ public final class LibraryActivity extends Activity {
             content.setOrientation(LinearLayout.VERTICAL);
             content.addView(label("Pinch to zoom • drag to inspect • check projection and side markers", 14));
             content.addView(new EcgView(this, bitmap), new LinearLayout.LayoutParams(-1,0,1));
-            AlertDialog dialog = new AlertDialog.Builder(this).setTitle("Clinical X-ray").setView(content)
+            AlertDialog dialog = new AlertDialog.Builder(this).setTitle(title).setView(content)
                     .setPositiveButton("Close", null).create();
             dialog.setOnDismissListener(d -> bitmap.recycle());
             dialog.show();
             dialog.getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
             dialog.getWindow().setLayout(-1,-1);
         } catch (IOException error) {
-            new AlertDialog.Builder(this).setMessage("The offline radiograph could not be opened.").setPositiveButton("Close", null).show();
+            new AlertDialog.Builder(this).setMessage("The offline image could not be opened.").setPositiveButton("Close", null).show();
         }
     }
 
@@ -990,7 +1030,13 @@ public final class LibraryActivity extends Activity {
                 : prompts[stage], 18));
         Button reveal = new Button(this);
         reveal.setAllCaps(false);
-        reveal.setText(!section.equals("mixed") ? "Reveal answer" : "Reveal " + keys[stage]);
+        if (section.equals(ToacsCategory.BRAINCT.id) && stage == 1) {
+            reveal.setText("Reveal differential diagnosis");
+        } else if (section.equals(ToacsCategory.BRAINCT.id) && stage == 3) {
+            reveal.setText("Reveal brief treatment");
+        } else {
+            reveal.setText(!section.equals("mixed") ? "Reveal answer" : "Reveal " + keys[stage]);
+        }
         body.addView(reveal);
         reveal.setOnClickListener(view -> {
             body.removeView(reveal);
@@ -1000,10 +1046,17 @@ public final class LibraryActivity extends Activity {
             } else {
                 if (!section.equals("mixed")) {
                     org.json.JSONArray points = station.optJSONArray("learningPoints");
-                    if (station.has("ecgCredit") || station.has("xrayCredit")) {
-                        TextView credit=label(station.optString(station.has("xrayCredit") ? "xrayCredit" : "ecgCredit"),14);
+                    String creditKey = station.has("ctCredit") ? "ctCredit"
+                            : station.has("xrayCredit") ? "xrayCredit" : "ecgCredit";
+                    if (station.has(creditKey)) {
+                        TextView credit=label(station.optString(creditKey),14);
                         android.text.util.Linkify.addLinks(credit,android.text.util.Linkify.WEB_URLS);
                         body.addView(credit);
+                    }
+                    if (station.has("guideline")) {
+                        TextView guideline = label(station.optString("guideline"), 14);
+                        android.text.util.Linkify.addLinks(guideline, android.text.util.Linkify.WEB_URLS);
+                        body.addView(guideline);
                     }
                     if (points.length() > 0) body.addView(label("Learning points", 18));
                     for (int i = 0; i < points.length(); i++) body.addView(label("• " + points.optString(i), 16));
@@ -1159,7 +1212,7 @@ public final class LibraryActivity extends Activity {
         });
         root.requestApplyInsets();
     }
-    private void layout(){applyReaderBrightness(false);setFullscreen(false);releaseBitmap();ScrollView sc=new ScrollView(this);body=new LinearLayout(this);body.setOrientation(1);body.setPadding(dp(16),dp(16),dp(16),dp(16));sc.addView(body);setContentView(sc);applySafeArea(sc);}
+    private void layout(){studyBack=null;applyReaderBrightness(false);setFullscreen(false);releaseBitmap();ScrollView sc=new ScrollView(this);body=new LinearLayout(this);body.setOrientation(1);body.setPadding(dp(16),dp(16),dp(16),dp(16));sc.addView(body);setContentView(sc);applySafeArea(sc);}
     private void brandHeader(){
         ImageView logo=new ImageView(this);logo.setImageResource(R.drawable.ic_launcher);logo.setContentDescription("Slashview open book logo");body.addView(logo,new LinearLayout.LayoutParams(-1,dp(96)));
         TextView brand=label("Slashview",32);brand.setGravity(Gravity.CENTER);brand.setTypeface(null,android.graphics.Typeface.BOLD);
@@ -1197,6 +1250,13 @@ public final class LibraryActivity extends Activity {
         body.addView(label("Support: slashviewofficial@gmail.com",14));
     }
     private void home(){
+        studyBack = null;
+        long resumeVersion = prefs().getLong(STUDY_UPDATE_RESUME, 0);
+        if (!busy && resumeVersion > 0 && studyAppVersion() > resumeVersion) {
+            prefs().edit().remove(STUDY_UPDATE_RESUME).apply();
+            bulkToacsMenu(true);
+            return;
+        }
         endReading();generation++;applyReaderBrightness(false);setFullscreen(false);releaseBitmap();
         LinearLayout root=new LinearLayout(this);root.setOrientation(1);root.setBackgroundColor(0xffeef2f8);ScrollView sc=new ScrollView(this);sc.setFillViewport(true);body=new LinearLayout(this);body.setOrientation(1);body.setPadding(dp(16),dp(18),dp(16),dp(12));sc.addView(body);root.addView(sc,new LinearLayout.LayoutParams(-1,0,1));setContentView(root);applySafeArea(root);
         LinearLayout header=dashboardRow();ImageView logo=new ImageView(this);logo.setImageResource(R.drawable.ic_launcher);header.addView(logo,new LinearLayout.LayoutParams(dp(48),dp(48)));TextView brand=dashboardText("Slashview",30,0xff1744b6,true);brand.setGravity(Gravity.CENTER_VERTICAL);header.addView(brand,new LinearLayout.LayoutParams(0,dp(48),1));TextView update=dashboardText("↑ Update",14,0xff1744b6,true);update.setGravity(Gravity.CENTER);header.addView(update,new LinearLayout.LayoutParams(dp(76),dp(48)));update.setOnClickListener(v->startActivity(new Intent(this,UpdateActivity.class)));update.setFocusable(true);
@@ -1468,6 +1528,6 @@ public final class LibraryActivity extends Activity {
             });
         }catch(Exception e){runOnUiThread(()->{if(!isDestroyed()&&generation==token)body.addView(label("Unable to open page",16));});}});
     }
-    @Override public void onBackPressed(){if(fullscreen){setFullscreen(false);page(currentPage);return;}if(!busy&&book!=null)home();else super.onBackPressed();}
+    @Override public void onBackPressed(){if(fullscreen){setFullscreen(false);page(currentPage);return;}if(studyBack!=null){studyBack.run();return;}if(!busy&&book!=null)home();else super.onBackPressed();}
     @Override protected void onDestroy(){toacsHandler.removeCallbacksAndMessages(null);endReading();generation++;releaseBitmap();worker.shutdown();super.onDestroy();}
 }
