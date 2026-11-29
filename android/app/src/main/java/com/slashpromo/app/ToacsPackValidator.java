@@ -1,0 +1,94 @@
+package com.slashpromo.app;
+
+import android.graphics.BitmapFactory;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.util.HashSet;
+import java.util.Set;
+
+/** Validates unpacked content against metadata obtained from a trusted catalog.
+ * Archive extraction must separately enforce size limits and reject unsafe paths.
+ */
+final class ToacsPackValidator {
+    private static final long MAX_FILE = 32L * 1024 * 1024;
+    private static final int MAX_JSON = 4 * 1024 * 1024;
+    private ToacsPackValidator() {}
+
+    static void validate(File directory, ToacsCategory category, JSONObject trustedManifest) throws Exception {
+        if (!category.id.equals(trustedManifest.getString("category"))
+                || trustedManifest.getInt("schemaVersion") != 1
+                || trustedManifest.getLong("version") < 1) throw new IOException("Invalid pack metadata");
+        int expected = trustedManifest.getInt("stationCount");
+        if (expected < 1 || expected > 1000) throw new IOException("Invalid station count");
+        JSONObject hashes = trustedManifest.getJSONObject("sha256");
+        Set<String> required = new HashSet<>();
+        String stationPath = category.stationFileName();
+        required.add(stationPath);
+        File stationFile = verifiedFile(directory, stationPath, hashes);
+        if (stationFile.length() > MAX_JSON) throw new IOException("Station JSON too large");
+        JSONArray stations;
+        try (FileInputStream in = new FileInputStream(stationFile);
+             ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+            byte[] buffer = new byte[8192]; int count;
+            while ((count = in.read(buffer)) != -1) {
+                if (out.size() + count > MAX_JSON) throw new IOException("Station JSON too large");
+                out.write(buffer, 0, count);
+            }
+            stations = new JSONArray(new String(out.toByteArray(), StandardCharsets.UTF_8));
+        }
+        if (stations.length() != expected) throw new IOException("Station count mismatch");
+        Set<String> ids = new HashSet<>();
+        for (int i = 0; i < stations.length(); i++) {
+            JSONObject station = stations.getJSONObject(i);
+            String id = station.getString("id");
+            if (id.trim().isEmpty() || !ids.add(id) || station.getString("scenario").trim().isEmpty())
+                throw new IOException("Invalid station identity or scenario");
+            if (category != ToacsCategory.MIXED) {
+                if (station.getJSONArray("questions").length() == 0) throw new IOException("Missing questions");
+                station.getJSONArray("findings");
+            }
+            if (category == ToacsCategory.ECG || category == ToacsCategory.XRAY) {
+                boolean xray = category == ToacsCategory.XRAY;
+                String image = station.getString(xray ? "xrayImage" : "ecgImage");
+                if (!image.matches(category.id + "/[a-zA-Z0-9_-]+[.](png|jpg|webp)"))
+                    throw new IOException("Invalid clinical image path");
+                if (xray && (!"clinical_review_complete".equals(station.optString("status"))
+                        || station.optString("xrayCredit").trim().isEmpty()))
+                    throw new IOException("Unapproved radiograph");
+                if (required.add(image)) {
+                    File file = verifiedFile(directory, image, hashes);
+                    BitmapFactory.Options options = new BitmapFactory.Options();
+                    options.inJustDecodeBounds = true;
+                    BitmapFactory.decodeFile(file.getPath(), options);
+                    if (options.outWidth <= 0 || options.outHeight <= 0)
+                        throw new IOException("Invalid image");
+                }
+            }
+        }
+        if (hashes.length() != required.size()) throw new IOException("Unexpected manifest entries");
+    }
+
+    private static File verifiedFile(File directory, String path, JSONObject hashes) throws Exception {
+        File root = directory.getCanonicalFile();
+        File file = new File(root, path).getCanonicalFile();
+        if (!file.getPath().startsWith(root.getPath() + File.separator) || !file.isFile()
+                || file.length() <= 0 || file.length() > MAX_FILE) throw new IOException("Invalid pack file");
+        String expected = hashes.getString(path);
+        if (!expected.matches("[a-fA-F0-9]{64}")) throw new IOException("Invalid checksum");
+        MessageDigest digest = MessageDigest.getInstance("SHA-256");
+        try (FileInputStream in = new FileInputStream(file)) {
+            byte[] buffer = new byte[8192]; int count;
+            while ((count = in.read(buffer)) != -1) digest.update(buffer, 0, count);
+        }
+        StringBuilder actual = new StringBuilder();
+        for (byte b : digest.digest()) actual.append(String.format(java.util.Locale.ROOT, "%02x", b & 255));
+        if (!expected.equalsIgnoreCase(actual.toString())) throw new IOException("Pack checksum mismatch");
+        return file;
+    }
+}
