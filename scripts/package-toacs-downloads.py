@@ -1,0 +1,55 @@
+"""Build independently downloadable packs from the validated Android study sources."""
+import hashlib
+import json
+from pathlib import Path
+import re
+import sys
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+
+assets = Path("android/app/src/main/assets")
+category_source = Path("android/app/src/main/java/com/slashpromo/app/ToacsCategory.java")
+catalog_path = Path("android/app/src/main/res/raw/toacs_catalog.json")
+output = Path(sys.argv[1])
+output.mkdir(parents=True, exist_ok=True)
+
+def sha256(data):
+    return hashlib.sha256(data).hexdigest()
+
+catalog = {}
+for category, count in re.findall(r'\("([a-z]+)", "[^"]+", (\d+)\)', category_source.read_text()):
+    station_path = "toacs.json" if category == "mixed" else f"toacs-{category}.json"
+    stations_data = (assets / station_path).read_bytes()
+    stations = json.loads(stations_data)
+    assert len(stations) == int(count), station_path
+    files = {station_path: stations_data}
+    if category in {"ecg", "xray"}:
+        for station in stations:
+            path = station[f"{category}Image"]
+            assert re.fullmatch(rf"{category}/[\w-]+\.(png|jpg|webp)", path), path
+            files[path] = (assets / path).read_bytes()
+    assert all(0 < len(data) <= 32 * 1024 * 1024 for data in files.values())
+    assert sum(map(len, files.values())) <= 256 * 1024 * 1024
+    temporary = output / f"{category}.zip"
+    with ZipFile(temporary, "w") as archive:
+        for name, data in sorted(files.items()):
+            archive.writestr(ZipInfo(name), data, compress_type=ZIP_DEFLATED)
+    archive_data = temporary.read_bytes()
+    digest = sha256(archive_data)
+    filename = f"toacs-{category}-{digest}.zip"
+    temporary.rename(output / filename)
+    catalog[category] = {
+        "filename": filename,
+        "archiveBytes": len(archive_data),
+        "archiveSha256": digest,
+        "manifest": {
+            "schemaVersion": 1, "category": category, "version": 1,
+            "stationCount": len(stations),
+            "sha256": {name: sha256(data) for name, data in sorted(files.items())},
+        },
+    }
+assert len(catalog) == 12
+catalog_json = json.dumps(catalog, sort_keys=True, separators=(",", ":"))
+tag = "study-packs-" + sha256(catalog_json.encode())[:24]
+catalog_path.parent.mkdir(parents=True, exist_ok=True)
+catalog_path.write_text(json.dumps({"tag": tag, "packs": catalog}) + "\n")
+print(tag)

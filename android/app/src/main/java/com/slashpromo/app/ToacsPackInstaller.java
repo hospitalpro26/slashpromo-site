@@ -61,6 +61,20 @@ final class ToacsPackInstaller {
         // No user notes, bookmarks, preferences or book files are touched.
     }
 
+    void remove(ToacsCategory category) throws IOException {
+        synchronized (ToacsDownloadController.class) {
+            File installed = store.installedDirectory(category);
+            File removed = new File(installed.getParentFile(), "removed");
+            deleteTree(removed);
+            deleteTree(backup(category));
+            deleteTree(store.stagingDirectory(category));
+            deleteTree(store.partialArchive(category));
+            if (installed.exists() && !installed.renameTo(removed))
+                throw new IOException("Cannot remove installed pack");
+            deleteTree(removed);
+        }
+    }
+
     private static void deleteTree(File file) throws IOException {
         if (!file.exists()) return;
         if (file.isDirectory()) {

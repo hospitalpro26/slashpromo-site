@@ -10,8 +10,13 @@ android {
         applicationId 'com.slashpromo.app'
         minSdk 24
         targetSdk 35
-        versionCode 42
-        versionName '0.12.11'
+        versionCode 43
+        versionName '0.12.12'
+    }
+
+    // Study sources feed separate ZIPs and must never enter an APK.
+    sourceSets {
+        main.assets.setSrcDirs([])
     }
 
     // Stable signing is opt-in and must use a securely provisioned keystore.

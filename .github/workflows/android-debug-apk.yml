@@ -5,6 +5,8 @@ on:
     paths:
       - 'android/**'
       - 'scripts/test-ecg-pack.mjs'
+      - 'scripts/package-toacs-downloads.py'
+      - 'scripts/check-study-free-apk.py'
       - 'scripts/install-approved-xray-pack.py'
       - '.github/actions/bundle-xray/action.yml'
       - '.github/workflows/android-debug-apk.yml'
@@ -45,10 +47,16 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.13'
-      - name: Verify bundled offline clinical ECG assets
+      - name: Verify clinical ECG study sources
         run: |
           node scripts/test-ecg-pack.mjs
       - uses: ./.github/actions/bundle-xray
+      - name: Build separate ZIP downloads and signed-APK catalog
+        id: study-packs
+        run: |
+          set -euo pipefail
+          tag="$(python scripts/package-toacs-downloads.py study-packs)"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
       - name: Build isolated debug APK
         working-directory: android
         run: gradle --no-daemon :app:assembleDebug
@@ -57,5 +65,11 @@ jobs:
         with:
           name: slashpromo-android-debug-test-only
           path: android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: slashview-study-packs-test-only
+          path: study-packs/*.zip
           if-no-files-found: error
           retention-days: 7

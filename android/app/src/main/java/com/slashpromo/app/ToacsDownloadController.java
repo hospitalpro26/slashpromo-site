@@ -31,9 +31,10 @@ final class ToacsDownloadController {
         }
     }
 
-    long enqueueSelected(Context context, ToacsCategory category, Uri archive,
+    long enqueueSelected(Context context, ToacsCategory category, ToacsCatalog.Entry entry,
                          boolean wifiOnly) throws IOException {
         synchronized (ToacsDownloadController.class) {
+            Uri archive = entry.url;
             if (archive == null || !"https".equalsIgnoreCase(archive.getScheme())
                     || archive.getHost() == null || archive.getUserInfo() != null)
                 throw new IOException("Invalid HTTPS archive URL");
@@ -49,7 +50,7 @@ final class ToacsDownloadController {
                     "toacs-" + category.id + "-" + java.util.UUID.randomUUID() + ".zip");
             long id = manager.enqueue(request);
             if (id < 0) throw new IOException("Download could not be queued");
-            if (!state.recordJob(category, id)) {
+            if (!state.recordJob(category, id, entry)) {
                 manager.remove(id);
                 throw new IOException("Cannot save download reference");
             }
