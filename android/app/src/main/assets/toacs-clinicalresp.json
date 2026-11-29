@@ -1,0 +1,48 @@
+[
+  {
+    "id": "SV-LONG-RESP-001",
+    "specialty": "Respiratory Medicine",
+    "scenario": "A 55-year-old shopkeeper has daily sputum production and repeated episodes of worsening cough that interrupt work. Take a focused history and outline how you would establish the diagnosis and review long-term care.",
+    "findings": [],
+    "totalMarks": 0,
+    "status": "draft_pending_clinical_review",
+    "questions": [
+      {
+        "question": "Focused history",
+        "answer": "Ask about sputum volume and colour, exacerbations, antibiotic use, haemoptysis, prior tuberculosis or recurrent infections, smoking and associated sinus symptoms.",
+        "marks": 0
+      },
+      {
+        "question": "Examination findings",
+        "answer": "There are coarse inspiratory crackles at both bases, persisting after coughing. There is no peripheral oedema.",
+        "marks": 0
+      },
+      {
+        "question": "Case summary",
+        "answer": "Chronic productive cough with recurrent infective exacerbations suggests bronchiectasis. Determine the underlying cause and whether there is a current exacerbation.",
+        "marks": 0
+      },
+      {
+        "question": "Differential diagnosis",
+        "answer": "Consider chronic bronchitis or COPD, active or previous pulmonary tuberculosis, chronic aspiration and other causes of chronic sputum production.",
+        "marks": 0
+      },
+      {
+        "question": "Investigations",
+        "answer": "Use thin-section chest CT to confirm bronchiectasis, spirometry to assess airflow limitation, and sputum microbiology. Investigate underlying causes and include mycobacterial testing when clinically indicated.",
+        "marks": 0
+      },
+      {
+        "question": "Management discussion",
+        "answer": "Discuss respiratory physiotherapy and individualized airway clearance. Review immunizations and exacerbation frequency. Use microbiology and specialist assessment to guide antibiotic and longer-term treatment decisions.",
+        "marks": 0
+      },
+      {
+        "question": "Viva question",
+        "answer": "What would prompt urgent reassessment? Significant haemoptysis, respiratory distress, hypoxaemia, or signs of sepsis warrant urgent evaluation.",
+        "marks": 0
+      }
+    ],
+    "guideline": "https://publications.ersnet.org/content/erj/66/6/2501126"
+  }
+]
