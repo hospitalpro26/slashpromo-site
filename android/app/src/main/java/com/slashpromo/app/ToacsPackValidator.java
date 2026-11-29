@@ -54,15 +54,13 @@ final class ToacsPackValidator {
                 station.getJSONArray("findings");
             }
             if (category.hasImages()) {
-                boolean xray = category.isRadiograph();
-                boolean ct = category == ToacsCategory.BRAINCT;
                 String image = station.getString(category.imageKey());
                 if (!category.acceptsImage(image))
                     throw new IOException("Invalid clinical image path");
                 String requiredStatus = category == ToacsCategory.XRAY ? "clinical_review_complete" : "source_review_complete";
-                if ((xray || ct) && (!requiredStatus.equals(station.optString("status"))
-                        || station.optString(ct ? "ctCredit" : "xrayCredit").trim().isEmpty()))
-                    throw new IOException("Unapproved radiograph");
+                if (category != ToacsCategory.ECG && (!requiredStatus.equals(station.optString("status"))
+                        || station.optString(category.imageCreditKey()).trim().isEmpty()))
+                    throw new IOException("Unapproved clinical image");
                 if (required.add(image)) {
                     File file = verifiedFile(directory, image, hashes);
                     BitmapFactory.Options options = new BitmapFactory.Options();

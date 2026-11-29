@@ -1,0 +1,352 @@
+[
+  {
+    "id": "SV-TOACS-SPINEMRI-001",
+    "topic": "Tuberculous spondylodiscitis (Pott disease)",
+    "specialty": "Spine MRI",
+    "scenario": "Six weeks of thoracic pain, night sweats and weight loss are followed by progressive leg weakness. Review the sagittal and coronal studies.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the MRI and give the leading diagnosis.",
+        "answer": "There is T11–T12 vertebral and disc disease with subligamentous extension, a paravertebral collection and spinal cord compression. The clinical course favours spinal tuberculosis.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "Pyogenic spondylodiscitis, brucellosis where relevant, and malignancy. Extensive subligamentous spread and a paravertebral abscess favour TB but need microbiological confirmation.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or clinical assessments would you request?",
+        "answer": "Assess neurological level and bladder function. Obtain image-guided material for histology, mycobacterial NAAT and culture with susceptibility testing, as well as routine cultures. Evaluate for pulmonary TB and other sites.",
+        "marks": 2
+      },
+      {
+        "question": "Give a brief treatment and referral plan.",
+        "answer": "Treat with susceptibility-guided multidrug TB therapy through the national programme. Progressive weakness, instability or marked compression requires urgent spine consultation about drainage, decompression and stabilisation.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "mriImage": "spinemri/01.jpg",
+    "mriCredit": "Yogesh Kumar et al., figure 3.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC5460517/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded to JPEG with source annotations retained.",
+    "guideline": "WHO consolidated TB treatment and care (2026)\nhttps://www.who.int/publications/i/item/9789240125124\nAO Spine spinal TB recommendations (2026)\nhttps://doi.org/10.1177/21925682261474130"
+  },
+  {
+    "id": "SV-TOACS-SPINEMRI-002",
+    "topic": "Pyogenic lumbar spondylodiscitis",
+    "specialty": "Spine MRI",
+    "scenario": "An adult with diabetes develops fever and new focal lumbar pain. The MRI includes fluid-sensitive and postcontrast sequences.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the MRI and give the leading diagnosis.",
+        "answer": "L2–L3 endplate oedema, abnormal disc fluid signal and enhancing epidural soft tissue indicate discitis–osteomyelitis with epidural phlegmon.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "Modic type I change, TB and malignancy. Disc involvement plus enhancing epidural tissue support infection over uncomplicated degeneration.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or clinical assessments would you request?",
+        "answer": "Obtain two sets of blood cultures, CRP/ESR and a full neurological examination. Discuss image-guided biopsy if blood cultures do not establish the organism.",
+        "marks": 2
+      },
+      {
+        "question": "Give a brief treatment and referral plan.",
+        "answer": "In a stable patient, obtain microbiological samples before antibiotics where possible. With sepsis or neurological deterioration, start empiric IV therapy promptly and obtain urgent spine review. Tailor treatment to cultures.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "mriImage": "spinemri/02.jpg",
+    "mriCredit": "Yogesh Kumar et al., figure 1.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC5460517/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded to JPEG with source annotations retained.",
+    "guideline": "IDSA native vertebral osteomyelitis guideline\nhttps://www.idsociety.org/practice-guideline/vertebral-osteomyelitis/"
+  },
+  {
+    "id": "SV-TOACS-SPINEMRI-003",
+    "topic": "Spinal epidural abscess",
+    "specialty": "Spine MRI",
+    "scenario": "A febrile adult has severe back pain and rapidly progressive paraparesis. Review the sagittal and axial MRI.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the MRI and give the leading diagnosis.",
+        "answer": "The rim-enhancing epidural collection displaces the thecal sac and cord. This is a compressive spinal epidural abscess.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "Epidural phlegmon, haematoma and tumour. A drainable abscess is more likely with fluid signal and peripheral enhancement in a septic presentation.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or clinical assessments would you request?",
+        "answer": "Document motor, sensory and sphincter function, obtain blood cultures without delaying care, and review contrast MRI for extent. Send drainage material for culture.",
+        "marks": 2
+      },
+      {
+        "question": "Give a brief treatment and referral plan.",
+        "answer": "Seek emergency spine surgery and infectious-disease input. With deficits or sepsis, start broad IV antibiotics promptly and assess for urgent decompression and drainage.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "mriImage": "spinemri/03.jpg",
+    "mriCredit": "Yogesh Kumar et al., figure 4.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC5460517/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded to JPEG with source annotations retained.",
+    "guideline": "IDSA native vertebral osteomyelitis guideline\nhttps://www.idsociety.org/practice-guideline/vertebral-osteomyelitis/"
+  },
+  {
+    "id": "SV-TOACS-SPINEMRI-004",
+    "topic": "Degenerative cervical cord compression",
+    "specialty": "Spine MRI",
+    "scenario": "An adult has hand clumsiness, gait imbalance and brisk leg reflexes. Review the cervical T2-weighted images.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the MRI and give the leading diagnosis.",
+        "answer": "Multilevel cervical spondylosis causes severe canal narrowing and cord compression. The long-segment cord signal warrants assessment for a concurrent intrinsic cord process.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "Inflammatory myelitis, tumour and vitamin B12 deficiency. Cord signal extending beyond the compressed level warrants additional investigation.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or clinical assessments would you request?",
+        "answer": "Document myelopathic signs and progression. Review contrast MRI and pursue directed investigations for myelitis or other intrinsic pathology when the findings are disproportionate.",
+        "marks": 2
+      },
+      {
+        "question": "Give a brief treatment and referral plan.",
+        "answer": "Refer promptly to a spine service. Progressive or moderate-to-severe compressive myelopathy generally warrants decompression assessment. Seek parallel neurological review if intrinsic cord disease is suspected.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "mriImage": "spinemri/04.jpg",
+    "mriCredit": "Michael Bridges et al., figure 1.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC13395253/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded to JPEG with source annotations retained.",
+    "guideline": "AO Spine practice recommendations (2025)\nhttps://doi.org/10.1177/21925682251331050"
+  },
+  {
+    "id": "SV-TOACS-SPINEMRI-005",
+    "topic": "Sequestered lumbar disc herniation",
+    "specialty": "Spine MRI",
+    "scenario": "An adult has new unilateral radicular pain without saddle numbness or bladder symptoms. Review the lumbar sagittal images.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the MRI and give the leading diagnosis.",
+        "answer": "A left L4–L5 extruded disc fragment has migrated superiorly. The source describes a sequestered herniation.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "Nerve-sheath tumour, epidural haematoma or abscess may mimic a migrated fragment. Correlate its location with the disc and clinical course.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or clinical assessments would you request?",
+        "answer": "Check dermatomal sensation, power and reflexes. Screen for cauda equina syndrome and correlate symptoms with axial images.",
+        "marks": 2
+      },
+      {
+        "question": "Give a brief treatment and referral plan.",
+        "answer": "Treat uncomplicated radiculopathy with activity advice and appropriate symptom control. Consider decompression for persistent disabling concordant sciatica. Progressive weakness or sphincter symptoms require urgent assessment.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "mriImage": "spinemri/05.jpg",
+    "mriCredit": "Sergiy V. Kushchayev et al., figure 14.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC5893484/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded to JPEG with source annotations retained.",
+    "guideline": "NICE NG59: low back pain and sciatica\nhttps://www.nice.org.uk/guidance/ng59/chapter/recommendations"
+  },
+  {
+    "id": "SV-TOACS-SPINEMRI-006",
+    "topic": "Degenerative lumbar spinal stenosis",
+    "specialty": "Spine MRI",
+    "scenario": "An older adult has bilateral leg heaviness on walking that improves with sitting or leaning forward. Review the axial T2 study.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the MRI and give the leading diagnosis.",
+        "answer": "Severe L2–L3 central stenosis results from degenerative changes including disc bulging and thickened ligamentum flavum. The history suggests neurogenic claudication.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "Peripheral arterial disease, hip arthritis and neuropathy. Check the pulse examination and whether posture changes symptoms.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or clinical assessments would you request?",
+        "answer": "Assess walking tolerance, neurology and distal pulses. Use vascular testing when indicated and correlate the MRI level with symptoms.",
+        "marks": 2
+      },
+      {
+        "question": "Give a brief treatment and referral plan.",
+        "answer": "Start exercise-based rehabilitation and address functional limitation. Refer for decompression assessment if disabling symptoms persist. New cauda equina signs require an emergency pathway.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "mriImage": "spinemri/06.jpg",
+    "mriCredit": "Marc Moisi et al., figure 1.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC4934793/\nLicense: https://creativecommons.org/licenses/by/3.0/\nAdaptation: Re-encoded to JPEG with source annotations retained.",
+    "guideline": "NICE NG59: low back pain and sciatica\nhttps://www.nice.org.uk/guidance/ng59/chapter/recommendations"
+  },
+  {
+    "id": "SV-TOACS-SPINEMRI-007",
+    "topic": "Cauda equina syndrome due to disc herniation",
+    "specialty": "Spine MRI",
+    "scenario": "An adult with bilateral leg pain develops saddle sensory loss and difficulty initiating urination. Review the L4–L5 MRI.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the MRI and give the leading diagnosis.",
+        "answer": "A large central L4–L5 disc herniation critically narrows the canal, with loss of CSF around the cauda equina roots. The symptoms indicate cauda equina syndrome.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "Tumour, epidural abscess, haematoma and conus lesions. A low post-void residual cannot by itself exclude incomplete cauda equina syndrome.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or clinical assessments would you request?",
+        "answer": "Arrange emergency MRI and spine review when suspected. Record perineal sensation, leg neurology and bladder findings without delaying imaging.",
+        "marks": 2
+      },
+      {
+        "question": "Give a brief treatment and referral plan.",
+        "answer": "Notify the spine surgical team immediately for urgent decompression assessment. Manage retention and document deficits while definitive care is arranged.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "mriImage": "spinemri/07.jpg",
+    "mriCredit": "Pallavi Priya et al., figure 2.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC12579900/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded to JPEG with source annotations retained.",
+    "guideline": "WFNS cauda equina recommendations (2024)\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC10943478/"
+  },
+  {
+    "id": "SV-TOACS-SPINEMRI-008",
+    "topic": "Metastatic epidural spinal cord compression",
+    "specialty": "Spine MRI",
+    "scenario": "An adult with cancer develops severe thoracic pain and progressive leg weakness. Review the spine images.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the MRI and give the leading diagnosis.",
+        "answer": "Marrow-replacing lesions and epidural tumour obliterate the CSF space around the cord at T9. This is high-grade metastatic cord compression.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "Myeloma, lymphoma, primary bone tumour and infection. A cancer history increases probability but tissue may be needed if the cause is uncertain.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or clinical assessments would you request?",
+        "answer": "Assess neurological level, bladder function and spine stability. Obtain urgent whole-spine MRI and coordinate oncological staging.",
+        "marks": 2
+      },
+      {
+        "question": "Give a brief treatment and referral plan.",
+        "answer": "Treat as an emergency. Give dexamethasone when indicated for neurological signs, and involve spine surgery and oncology urgently for decompression, stabilisation and/or radiotherapy.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "mriImage": "spinemri/08.jpg",
+    "mriCredit": "James Bai et al., figure 4.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC10365281/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded to JPEG with source annotations retained.",
+    "guideline": "NICE NG234: spinal metastases and cord compression\nhttps://www.nice.org.uk/guidance/ng234/chapter/Recommendations"
+  },
+  {
+    "id": "SV-TOACS-SPINEMRI-009",
+    "topic": "Thoracic fracture in ankylosing spondylitis",
+    "specialty": "Spine MRI",
+    "scenario": "A patient with an ankylosed spine develops focal thoracic pain after a minor fall. Review the sagittal sequences.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the MRI and give the leading diagnosis.",
+        "answer": "There is a horizontal fracture line and marrow oedema at the superior T8 endplate. An ankylosed spine is vulnerable to unstable injuries even after minor trauma.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "Infective discitis, a chronic discovertebral lesion, or a pathological fracture. Acute trauma and a fracture line favour injury.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or clinical assessments would you request?",
+        "answer": "Maintain precautions in the pre-injury alignment. Obtain urgent CT to assess fracture extent and consider MRI for cord, ligaments or associated haematoma.",
+        "marks": 2
+      },
+      {
+        "question": "Give a brief treatment and referral plan.",
+        "answer": "Avoid forced repositioning. Obtain urgent specialist assessment for stability and fixation, with serial neurological examinations.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "mriImage": "spinemri/09.jpg",
+    "mriCredit": "Yogesh Kumar et al., figure 11.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC5460517/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded to JPEG with source annotations retained.",
+    "guideline": "DGOU recommendations for fractures in ankylosing spinal disorders\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC6130102/"
+  },
+  {
+    "id": "SV-TOACS-SPINEMRI-010",
+    "topic": "Myxopapillary ependymoma and conus compression",
+    "specialty": "Spine MRI",
+    "scenario": "An adult has worsening back pain, radicular symptoms and leg weakness. Review the postcontrast sagittal and axial MRI.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the MRI and give the leading diagnosis.",
+        "answer": "Enhancing intradural extramedullary lesions are present, with a dominant T12–L1 lesion compressing the conus region. Myxopapillary ependymoma is a leading possibility.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "Schwannoma, paraganglioma and leptomeningeal metastases. Multifocality raises the possibility of dissemination. Imaging is insufficient to establish histology.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or clinical assessments would you request?",
+        "answer": "Assess conus and cauda equina function. Obtain contrast imaging of the neuraxis and coordinate tissue diagnosis with neurosurgery.",
+        "marks": 2
+      },
+      {
+        "question": "Give a brief treatment and referral plan.",
+        "answer": "Refer urgently if progressive neurological or sphincter deficits. Maximal safe resection, staging and decisions about adjuvant radiotherapy depend on pathology and extent.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "mriImage": "spinemri/10.jpg",
+    "mriCredit": "Oday Atallah et al., figure 1.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC13751790/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded to JPEG with source annotations retained.",
+    "guideline": "EANO ependymal tumour guideline\nhttps://pubmed.ncbi.nlm.nih.gov/29194500/"
+  }
+]

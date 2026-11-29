@@ -583,11 +583,13 @@ public final class LibraryActivity extends Activity {
 
     private void backToPackSection(ToacsCategory category) {
         if (category.isRadiograph()) xrayMenu();
+        else if (category.isMri()) mriMenu();
         else toacsMenu();
     }
 
     private String packSectionLabel(ToacsCategory category) {
-        return category.isRadiograph() ? "Back to X-rays" : "Back to TOACS Part-II";
+        if (category.isRadiograph()) return "Back to X-rays";
+        return category.isMri() ? "Back to MRI" : "Back to TOACS Part-II";
     }
     private final android.os.Handler toacsHandler = new android.os.Handler(android.os.Looper.getMainLooper());
 
@@ -747,8 +749,17 @@ public final class LibraryActivity extends Activity {
                 menuCard("X-rays", "General, skull, spine, hip and hand packs", this::xrayMenu, true);
                 continue;
             }
-            addToacsCard(store, category);
+            if (category == ToacsCategory.SPINEMRI)
+                menuCard("MRI", "Spine and brain study packs", this::mriMenu, true);
+            if (!category.isMri()) addToacsCard(store, category);
         }
+    }
+
+    private void mriMenu() {
+        studyScreen("MRI", "Back to TOACS Part-II", this::toacsMenu);
+        ToacsPackStore store = new ToacsPackStore(this);
+        addToacsCard(store, ToacsCategory.SPINEMRI);
+        addToacsCard(store, ToacsCategory.BRAINMRI);
     }
 
     private void xrayMenu() {
@@ -767,6 +778,7 @@ public final class LibraryActivity extends Activity {
         if (!installed && entry != null)
             description += " · " + android.text.format.Formatter.formatShortFileSize(this, entry.bytes);
         if (!installed && entry == null) description = "Download unavailable";
+        if (entry != null) description = entry.manifest.optInt("stationCount") + " stations · " + description;
         menuCard(category.title, description, () -> toacsCategory(category), installed || entry != null);
     }
 
@@ -919,7 +931,7 @@ public final class LibraryActivity extends Activity {
             return;
         }
         body.addView(label(stations.length() + " offline practice stations. Answer each prompt before tapping Reveal.", 16));
-        if (category != ToacsCategory.MIXED && category != ToacsCategory.BRAINCT && (!category.isRadiograph() || category == ToacsCategory.XRAY))
+        if (category != ToacsCategory.MIXED && category != ToacsCategory.BRAINCT && !category.isMri() && (!category.isRadiograph() || category == ToacsCategory.XRAY))
             body.addView(label("Draft stations for clinical review.", 15));
         java.util.Set<String> saved = prefs().getStringSet(TOACS_SAVED, java.util.Collections.emptySet());
         for (int i = 0; i < stations.length(); i++) {
@@ -938,6 +950,9 @@ public final class LibraryActivity extends Activity {
         studyScreen("Station " + (number + 1) + " of " + stations.length(),
                 packSectionLabel(category), () -> backToPackSection(category));
         button("All stations", () -> examPractice(section));
+        if (number > 0) button("Previous station", () -> openStation(section, number - 1));
+        if (number + 1 < stations.length()) button("Next station", () -> openStation(section, number + 1));
+        else button("Finish review", () -> examPractice(section));
         String id = station.optString("id");
         Button bookmark = new Button(this);
         bookmark.setAllCaps(false);
@@ -954,8 +969,8 @@ public final class LibraryActivity extends Activity {
         body.addView(bookmark);
         body.addView(label(station.optString("scenario"), 18));
         if (station.has("ecgImage")) button("Open ECG · pinch to zoom", () -> openEcg(station));
-        if (category.isRadiograph() || category == ToacsCategory.BRAINCT) {
-            String title = category == ToacsCategory.BRAINCT ? "CT brain" : "X-ray";
+        if (category.hasImages() && category != ToacsCategory.ECG) {
+            String title = category.isRadiograph() ? "X-ray" : category.title;
             button("Open " + title + " · pinch to zoom", () -> openClinicalImage(category, station, title));
         }
         if (!section.equals("mixed")) {
@@ -1033,9 +1048,11 @@ public final class LibraryActivity extends Activity {
                 : prompts[stage], 18));
         Button reveal = new Button(this);
         reveal.setAllCaps(false);
-        if (section.equals(ToacsCategory.BRAINCT.id) && stage == 1) {
+        ToacsCategory category = ToacsCategory.fromId(section);
+        boolean stagedImaging = category == ToacsCategory.BRAINCT || category.isMri();
+        if (stagedImaging && stage == 1) {
             reveal.setText("Reveal differential diagnosis");
-        } else if (section.equals(ToacsCategory.BRAINCT.id) && stage == 3) {
+        } else if (stagedImaging && stage == 3) {
             reveal.setText("Reveal brief treatment");
         } else {
             reveal.setText(!section.equals("mixed") ? "Reveal answer" : "Reveal " + keys[stage]);
@@ -1049,8 +1066,7 @@ public final class LibraryActivity extends Activity {
             } else {
                 if (!section.equals("mixed")) {
                     org.json.JSONArray points = station.optJSONArray("learningPoints");
-                    String creditKey = station.has("ctCredit") ? "ctCredit"
-                            : station.has("xrayCredit") ? "xrayCredit" : "ecgCredit";
+                    String creditKey = category.imageCreditKey();
                     if (station.has(creditKey)) {
                         TextView credit=label(station.optString(creditKey),14);
                         android.text.util.Linkify.addLinks(credit,android.text.util.Linkify.WEB_URLS);
