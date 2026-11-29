@@ -44,5 +44,741 @@
       }
     ],
     "guideline": "https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/All-ESC-Practice-Guidelines/Valvular-Heart-Disease"
+  },
+  {
+    "id": "SV-LONG-CARDIO-002",
+    "specialty": "Cardiology",
+    "scenario": "A 68-year-old retired tailor can no longer finish his evening walk and needs two pillows at night. Take a focused history, present your findings and discuss your approach.",
+    "findings": [],
+    "totalMarks": 0,
+    "status": "draft_pending_clinical_review",
+    "questions": [
+      {
+        "question": "Focused history",
+        "answer": "Ask about onset, palpitations, prior infarction and whether breathlessness began abruptly.",
+        "marks": 0
+      },
+      {
+        "question": "Examination findings",
+        "answer": "A displaced apex and an apical pansystolic murmur radiating to the axilla.",
+        "marks": 0
+      },
+      {
+        "question": "Case summary",
+        "answer": "Suspected chronic mitral regurgitation with symptomatic volume overload.",
+        "marks": 0
+      },
+      {
+        "question": "Differential diagnosis",
+        "answer": "Distinguish primary leaflet disease from ventricular or atrial functional regurgitation.",
+        "marks": 0
+      },
+      {
+        "question": "Investigations",
+        "answer": "Use echocardiography to define mechanism, severity, ventricular size and function, and pulmonary pressure.",
+        "marks": 0
+      },
+      {
+        "question": "Management discussion",
+        "answer": "Treat congestion and refer symptomatic severe disease to the valve team. Repair suitability depends on mechanism and anatomy.",
+        "marks": 0
+      },
+      {
+        "question": "Viva question",
+        "answer": "Why can ejection fraction appear preserved? Ejection into the left atrium contributes to the measured stroke volume.",
+        "marks": 0
+      }
+    ],
+    "guideline": "https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/All-ESC-Practice-Guidelines/Valvular-Heart-Disease"
+  },
+  {
+    "id": "SV-LONG-CARDIO-003",
+    "specialty": "Cardiology",
+    "scenario": "A 29-year-old cyclist reports leg fatigue on hills and headaches after training. Take a focused history, present your findings and discuss your approach.",
+    "findings": [],
+    "totalMarks": 0,
+    "status": "draft_pending_clinical_review",
+    "questions": [
+      {
+        "question": "Focused history",
+        "answer": "Ask about childhood hypertension, exertional leg symptoms and family history of aortic disease.",
+        "marks": 0
+      },
+      {
+        "question": "Examination findings",
+        "answer": "Arm pressures exceed leg pressures and the femoral pulses arrive late.",
+        "marks": 0
+      },
+      {
+        "question": "Case summary",
+        "answer": "Coarctation of the aorta presenting with upper-body hypertension.",
+        "marks": 0
+      },
+      {
+        "question": "Differential diagnosis",
+        "answer": "Consider peripheral arterial disease and measurement error.",
+        "marks": 0
+      },
+      {
+        "question": "Investigations",
+        "answer": "Measure pressures in both arms and a leg. Use echo for associated lesions and CT or MR angiography to define aortic anatomy.",
+        "marks": 0
+      },
+      {
+        "question": "Management discussion",
+        "answer": "Refer to adult congenital cardiology for intervention assessment and manage blood pressure with lifelong surveillance.",
+        "marks": 0
+      },
+      {
+        "question": "Viva question",
+        "answer": "Why assess the aortic valve? Bicuspid aortic valve commonly coexists.",
+        "marks": 0
+      }
+    ],
+    "guideline": "https://www.jacc.org/guidelines/congenital-heart-disease"
+  },
+  {
+    "id": "SV-LONG-CARDIO-004",
+    "specialty": "Cardiology",
+    "scenario": "A 74-year-old stops repeatedly while walking uphill and recently felt faint while carrying groceries. Take a focused history, present your findings and discuss your approach.",
+    "findings": [],
+    "totalMarks": 0,
+    "status": "draft_pending_clinical_review",
+    "questions": [
+      {
+        "question": "Focused history",
+        "answer": "Characterize exertional presyncope, chest discomfort, dyspnoea and functional decline.",
+        "marks": 0
+      },
+      {
+        "question": "Examination findings",
+        "answer": "Slow-rising carotid pulse and a harsh ejection murmur radiating to the neck.",
+        "marks": 0
+      },
+      {
+        "question": "Case summary",
+        "answer": "Suspected symptomatic aortic stenosis.",
+        "marks": 0
+      },
+      {
+        "question": "Differential diagnosis",
+        "answer": "Consider aortic sclerosis and dynamic left ventricular outflow obstruction.",
+        "marks": 0
+      },
+      {
+        "question": "Investigations",
+        "answer": "Echo should integrate valve velocity, mean gradient, valve area and flow state.",
+        "marks": 0
+      },
+      {
+        "question": "Management discussion",
+        "answer": "Refer promptly to a valve team if severe symptomatic stenosis is confirmed. Discuss surgical and transcatheter options based on the patient and anatomy.",
+        "marks": 0
+      },
+      {
+        "question": "Viva question",
+        "answer": "Why review stroke volume? Low flow can produce a lower gradient despite severe narrowing.",
+        "marks": 0
+      }
+    ],
+    "guideline": "https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/All-ESC-Practice-Guidelines/Valvular-Heart-Disease"
+  },
+  {
+    "id": "SV-LONG-CARDIO-005",
+    "specialty": "Cardiology",
+    "scenario": "A 36-year-old with a childhood murmur has increasing breathlessness and bluish lips. Take a focused history, present your findings and discuss your approach.",
+    "findings": [],
+    "totalMarks": 0,
+    "status": "draft_pending_clinical_review",
+    "questions": [
+      {
+        "question": "Focused history",
+        "answer": "Ask about prior defect assessment, syncope, haemoptysis and thrombotic events.",
+        "marks": 0
+      },
+      {
+        "question": "Examination findings",
+        "answer": "Central cyanosis, clubbing, a right ventricular heave and a loud pulmonary component of S2.",
+        "marks": 0
+      },
+      {
+        "question": "Case summary",
+        "answer": "Possible Eisenmenger physiology from longstanding congenital shunting.",
+        "marks": 0
+      },
+      {
+        "question": "Differential diagnosis",
+        "answer": "Consider other cyanotic congenital lesions and pulmonary hypertension with a separate cause of hypoxaemia.",
+        "marks": 0
+      },
+      {
+        "question": "Investigations",
+        "answer": "Assess oxygen saturation, iron status, ventricular function and shunt direction. Refer for specialist haemodynamic assessment as appropriate.",
+        "marks": 0
+      },
+      {
+        "question": "Management discussion",
+        "answer": "Use a combined congenital and pulmonary hypertension team. Established Eisenmenger physiology generally precludes defect closure.",
+        "marks": 0
+      },
+      {
+        "question": "Viva question",
+        "answer": "Why avoid routine venesection? Secondary erythrocytosis can support oxygen delivery, and unnecessary venesection can cause iron deficiency.",
+        "marks": 0
+      }
+    ],
+    "guideline": "https://www.jacc.org/guidelines/congenital-heart-disease"
+  },
+  {
+    "id": "SV-LONG-CARDIO-006",
+    "specialty": "Cardiology",
+    "scenario": "A 43-year-old office worker notices a forceful heartbeat when lying down and breathlessness on stairs. Take a focused history, present your findings and discuss your approach.",
+    "findings": [],
+    "totalMarks": 0,
+    "status": "draft_pending_clinical_review",
+    "questions": [
+      {
+        "question": "Focused history",
+        "answer": "Ask about fever, known bicuspid valve, family aortic disease and any abrupt chest or back pain.",
+        "marks": 0
+      },
+      {
+        "question": "Examination findings",
+        "answer": "Bounding pulses, wide pulse pressure and a high-pitched early diastolic murmur.",
+        "marks": 0
+      },
+      {
+        "question": "Case summary",
+        "answer": "Suspected chronic aortic regurgitation with left ventricular volume overload.",
+        "marks": 0
+      },
+      {
+        "question": "Differential diagnosis",
+        "answer": "Distinguish valve cusp disease from aortic root dilatation.",
+        "marks": 0
+      },
+      {
+        "question": "Investigations",
+        "answer": "Use echo to assess severity, ventricular size and function, and aortic dimensions. Consider cross-sectional imaging for the aorta.",
+        "marks": 0
+      },
+      {
+        "question": "Management discussion",
+        "answer": "Treat associated hypertension appropriately and refer severe disease for intervention assessment according to symptoms and ventricular findings.",
+        "marks": 0
+      },
+      {
+        "question": "Viva question",
+        "answer": "Why can chronic disease remain silent? Ventricular dilatation initially accommodates the regurgitant volume.",
+        "marks": 0
+      }
+    ],
+    "guideline": "https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/All-ESC-Practice-Guidelines/Valvular-Heart-Disease"
+  },
+  {
+    "id": "SV-LONG-CARDIO-007",
+    "specialty": "Cardiology",
+    "scenario": "A 46-year-old with known valve disease reports three weeks of fever, sweats and declining stamina. Take a focused history, present your findings and discuss your approach.",
+    "findings": [],
+    "totalMarks": 0,
+    "status": "draft_pending_clinical_review",
+    "questions": [
+      {
+        "question": "Focused history",
+        "answer": "Ask about recent infections, invasive procedures, antibiotic exposure and embolic symptoms.",
+        "marks": 0
+      },
+      {
+        "question": "Examination findings",
+        "answer": "Low-grade fever and a new apical systolic murmur.",
+        "marks": 0
+      },
+      {
+        "question": "Case summary",
+        "answer": "Suspected subacute infective endocarditis.",
+        "marks": 0
+      },
+      {
+        "question": "Differential diagnosis",
+        "answer": "Consider noninfective vegetations, occult infection elsewhere and other causes of prolonged fever.",
+        "marks": 0
+      },
+      {
+        "question": "Investigations",
+        "answer": "Obtain multiple blood-culture sets before antibiotics when feasible without delaying urgent therapy. Arrange echo and consider transoesophageal imaging if suspicion persists.",
+        "marks": 0
+      },
+      {
+        "question": "Management discussion",
+        "answer": "Involve an endocarditis team for organism-directed therapy and surgical assessment if indicated.",
+        "marks": 0
+      },
+      {
+        "question": "Viva question",
+        "answer": "Why can an initial transthoracic echo be unrevealing? Small vegetations or prosthetic material can limit sensitivity.",
+        "marks": 0
+      }
+    ],
+    "guideline": "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/endocarditis"
+  },
+  {
+    "id": "SV-LONG-CARDIO-008",
+    "specialty": "Cardiology",
+    "scenario": "A 31-year-old librarian is referred after a routine examination detects a persistently split second heart sound. Take a focused history, present your findings and discuss your approach.",
+    "findings": [],
+    "totalMarks": 0,
+    "status": "draft_pending_clinical_review",
+    "questions": [
+      {
+        "question": "Focused history",
+        "answer": "Ask about exercise tolerance, atrial arrhythmias and previous congenital assessment.",
+        "marks": 0
+      },
+      {
+        "question": "Examination findings",
+        "answer": "Wide fixed splitting of S2 and a pulmonary flow murmur.",
+        "marks": 0
+      },
+      {
+        "question": "Case summary",
+        "answer": "Suspected atrial septal defect with right-sided volume loading.",
+        "marks": 0
+      },
+      {
+        "question": "Differential diagnosis",
+        "answer": "Consider partial anomalous pulmonary venous return and other causes of right ventricular enlargement.",
+        "marks": 0
+      },
+      {
+        "question": "Investigations",
+        "answer": "Use echo to define the defect, chamber sizes and estimated pulmonary pressure. Obtain advanced imaging or haemodynamics when indicated.",
+        "marks": 0
+      },
+      {
+        "question": "Management discussion",
+        "answer": "Refer for closure assessment when there is a significant shunt and suitable haemodynamics. Evaluate anatomy to select device or surgery.",
+        "marks": 0
+      },
+      {
+        "question": "Viva question",
+        "answer": "What causes the systolic murmur? Increased flow across the pulmonary valve.",
+        "marks": 0
+      }
+    ],
+    "guideline": "https://www.jacc.org/guidelines/congenital-heart-disease"
+  },
+  {
+    "id": "SV-LONG-CARDIO-009",
+    "specialty": "Cardiology",
+    "scenario": "A 52-year-old with remote rheumatic fever reports progressive exertional dyspnoea and occasional palpitations. Take a focused history, present your findings and discuss your approach.",
+    "findings": [],
+    "totalMarks": 0,
+    "status": "draft_pending_clinical_review",
+    "questions": [
+      {
+        "question": "Focused history",
+        "answer": "Ask about orthopnoea, congestion, arrhythmia, prior valve procedures and embolic symptoms.",
+        "marks": 0
+      },
+      {
+        "question": "Examination findings",
+        "answer": "An apical mid-diastolic rumble and a separate pansystolic murmur radiating laterally.",
+        "marks": 0
+      },
+      {
+        "question": "Case summary",
+        "answer": "Suspected mixed mitral stenosis and regurgitation.",
+        "marks": 0
+      },
+      {
+        "question": "Differential diagnosis",
+        "answer": "Consider isolated regurgitation with a high-flow diastolic murmur.",
+        "marks": 0
+      },
+      {
+        "question": "Investigations",
+        "answer": "Assess valve morphology, stenosis and regurgitation together, including pulmonary pressure and ventricular response.",
+        "marks": 0
+      },
+      {
+        "question": "Management discussion",
+        "answer": "Discuss combined haemodynamic burden with the valve team. More than mild regurgitation generally makes balloon commissurotomy unsuitable.",
+        "marks": 0
+      },
+      {
+        "question": "Viva question",
+        "answer": "Why interpret transmitral gradient in context? Heart rate and increased transmitral flow influence it.",
+        "marks": 0
+      }
+    ],
+    "guideline": "https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/All-ESC-Practice-Guidelines/Valvular-Heart-Disease"
+  },
+  {
+    "id": "SV-LONG-CARDIO-010",
+    "specialty": "Cardiology",
+    "scenario": "A 41-year-old nurse has repeatedly elevated blood pressure at workplace screening and feels well. Take a focused history, present your findings and discuss your approach.",
+    "findings": [],
+    "totalMarks": 0,
+    "status": "draft_pending_clinical_review",
+    "questions": [
+      {
+        "question": "Focused history",
+        "answer": "Review measurement conditions, family history, medications, stimulant use, sleep symptoms and secondary-cause clues.",
+        "marks": 0
+      },
+      {
+        "question": "Examination findings",
+        "answer": "Correctly sized cuff measurements remain elevated after rest. There are no symptoms of acute organ injury.",
+        "marks": 0
+      },
+      {
+        "question": "Case summary",
+        "answer": "Possible sustained hypertension requiring confirmation and risk assessment.",
+        "marks": 0
+      },
+      {
+        "question": "Differential diagnosis",
+        "answer": "Consider white-coat hypertension and secondary hypertension if clinical clues are present.",
+        "marks": 0
+      },
+      {
+        "question": "Investigations",
+        "answer": "Confirm with home or ambulatory measurements where feasible. Assess renal function, electrolytes, urine albumin and cardiovascular risk.",
+        "marks": 0
+      },
+      {
+        "question": "Management discussion",
+        "answer": "Discuss lifestyle measures and medication according to confirmed pressure, risk and comorbidity. Arrange follow-up.",
+        "marks": 0
+      },
+      {
+        "question": "Viva question",
+        "answer": "How does a hypertensive emergency differ? It involves acute hypertension-mediated organ injury.",
+        "marks": 0
+      }
+    ],
+    "guideline": "https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/all-esc-practice-guidelines/elevated-blood-pressure-and-hypertension"
+  },
+  {
+    "id": "SV-LONG-CARDIO-011",
+    "specialty": "Cardiology",
+    "scenario": "A 28-year-old with childhood repair of a cyanotic defect develops palpitations while playing badminton. Take a focused history, present your findings and discuss your approach.",
+    "findings": [],
+    "totalMarks": 0,
+    "status": "draft_pending_clinical_review",
+    "questions": [
+      {
+        "question": "Focused history",
+        "answer": "Ask about operative history, exercise decline, syncope and prior rhythm monitoring.",
+        "marks": 0
+      },
+      {
+        "question": "Examination findings",
+        "answer": "A sternotomy scar and an early diastolic murmur at the left upper sternal edge.",
+        "marks": 0
+      },
+      {
+        "question": "Case summary",
+        "answer": "Repaired tetralogy of Fallot with possible pulmonary regurgitation and arrhythmia.",
+        "marks": 0
+      },
+      {
+        "question": "Differential diagnosis",
+        "answer": "Consider residual right ventricular outflow obstruction, residual shunt and other arrhythmia causes.",
+        "marks": 0
+      },
+      {
+        "question": "Investigations",
+        "answer": "Use ECG, ambulatory monitoring and echo. Cardiac MRI can quantify right ventricular volumes and pulmonary regurgitation.",
+        "marks": 0
+      },
+      {
+        "question": "Management discussion",
+        "answer": "Refer to an adult congenital team for arrhythmia assessment and evaluation for pulmonary valve intervention when indicated.",
+        "marks": 0
+      },
+      {
+        "question": "Viva question",
+        "answer": "Why follow right ventricular size? Chronic pulmonary regurgitation may cause progressive right ventricular dilatation.",
+        "marks": 0
+      }
+    ],
+    "guideline": "https://www.jacc.org/guidelines/congenital-heart-disease"
+  },
+  {
+    "id": "SV-LONG-CARDIO-012",
+    "specialty": "Cardiology",
+    "scenario": "A 63-year-old with a known valve murmur develops ankle swelling, orthopnoea and loss of exercise capacity. Take a focused history, present your findings and discuss your approach.",
+    "findings": [],
+    "totalMarks": 0,
+    "status": "draft_pending_clinical_review",
+    "questions": [
+      {
+        "question": "Focused history",
+        "answer": "Establish trajectory, medication use, salt intake and precipitants such as arrhythmia, ischaemia or infection.",
+        "marks": 0
+      },
+      {
+        "question": "Examination findings",
+        "answer": "Raised JVP, bibasal crackles, oedema and an apical systolic murmur.",
+        "marks": 0
+      },
+      {
+        "question": "Case summary",
+        "answer": "Congestive heart failure with possible significant mitral valve disease.",
+        "marks": 0
+      },
+      {
+        "question": "Differential diagnosis",
+        "answer": "Consider ischaemic cardiomyopathy, renal fluid retention and other valvular lesions.",
+        "marks": 0
+      },
+      {
+        "question": "Investigations",
+        "answer": "Obtain ECG, renal profile and echo to determine ventricular function and valve mechanism. Assess congestion and oxygenation.",
+        "marks": 0
+      },
+      {
+        "question": "Management discussion",
+        "answer": "Address congestion and precipitants, tailor heart failure therapy to ventricular phenotype and assess the valve lesion for intervention.",
+        "marks": 0
+      },
+      {
+        "question": "Viva question",
+        "answer": "Why define the mechanism of the murmur? Regurgitation may cause heart failure or result from ventricular remodelling.",
+        "marks": 0
+      }
+    ],
+    "guideline": "https://academic.oup.com/eurheartj/article/44/37/3627/7246292"
+  },
+  {
+    "id": "SV-LONG-CARDIO-013",
+    "specialty": "Cardiology",
+    "scenario": "A 24-year-old has a longstanding murmur found again during a pre-employment examination. Take a focused history, present your findings and discuss your approach.",
+    "findings": [],
+    "totalMarks": 0,
+    "status": "draft_pending_clinical_review",
+    "questions": [
+      {
+        "question": "Focused history",
+        "answer": "Ask about exercise capacity, prior repair, endocarditis and developmental or cardiac history.",
+        "marks": 0
+      },
+      {
+        "question": "Examination findings",
+        "answer": "Harsh pansystolic murmur at the lower left sternal edge with a palpable thrill.",
+        "marks": 0
+      },
+      {
+        "question": "Case summary",
+        "answer": "Suspected ventricular septal defect.",
+        "marks": 0
+      },
+      {
+        "question": "Differential diagnosis",
+        "answer": "Differentiate tricuspid regurgitation and other causes of a parasternal systolic murmur.",
+        "marks": 0
+      },
+      {
+        "question": "Investigations",
+        "answer": "Echo should assess defect location, direction of flow, chamber size, pulmonary pressure and associated aortic regurgitation.",
+        "marks": 0
+      },
+      {
+        "question": "Management discussion",
+        "answer": "Arrange congenital follow-up. Closure depends on haemodynamic significance, complications and pulmonary vascular status.",
+        "marks": 0
+      },
+      {
+        "question": "Viva question",
+        "answer": "Does a loud murmur prove a large defect? A small restrictive defect can produce a loud high-velocity jet.",
+        "marks": 0
+      }
+    ],
+    "guideline": "https://www.jacc.org/guidelines/congenital-heart-disease"
+  },
+  {
+    "id": "SV-LONG-CARDIO-014",
+    "specialty": "Cardiology",
+    "scenario": "A 19-year-old hostel resident develops fever and sequential swelling of the knees and ankles after a sore throat. Take a focused history, present your findings and discuss your approach.",
+    "findings": [],
+    "totalMarks": 0,
+    "status": "draft_pending_clinical_review",
+    "questions": [
+      {
+        "question": "Focused history",
+        "answer": "Clarify the interval after pharyngitis, migration of joint symptoms, prior episodes and cardiac symptoms.",
+        "marks": 0
+      },
+      {
+        "question": "Examination findings",
+        "answer": "One ankle remains inflamed and an apical regurgitant murmur is audible.",
+        "marks": 0
+      },
+      {
+        "question": "Case summary",
+        "answer": "Possible acute rheumatic fever with carditis.",
+        "marks": 0
+      },
+      {
+        "question": "Differential diagnosis",
+        "answer": "Consider septic arthritis, reactive arthritis and infective endocarditis when indicated.",
+        "marks": 0
+      },
+      {
+        "question": "Investigations",
+        "answer": "Apply Jones criteria for the relevant risk population. Seek evidence of recent group A streptococcal infection and assess for carditis with echo.",
+        "marks": 0
+      },
+      {
+        "question": "Management discussion",
+        "answer": "Eradicate streptococcal infection, treat inflammation and cardiac complications, and arrange secondary prophylaxis when indicated.",
+        "marks": 0
+      },
+      {
+        "question": "Viva question",
+        "answer": "Can echo alter the diagnosis without a murmur? It can detect subclinical carditis.",
+        "marks": 0
+      }
+    ],
+    "guideline": "https://www.who.int/publications/i/item/9789240100077"
+  },
+  {
+    "id": "SV-LONG-CARDIO-015",
+    "specialty": "Cardiology",
+    "scenario": "A 69-year-old retired driver describes exertional chest pressure and gradually worsening breathlessness. Take a focused history, present your findings and discuss your approach.",
+    "findings": [],
+    "totalMarks": 0,
+    "status": "draft_pending_clinical_review",
+    "questions": [
+      {
+        "question": "Focused history",
+        "answer": "Ask about exertional syncope, prior valve imaging and change in activity tolerance.",
+        "marks": 0
+      },
+      {
+        "question": "Examination findings",
+        "answer": "An ejection murmur radiating to the carotids and a distinct early diastolic murmur.",
+        "marks": 0
+      },
+      {
+        "question": "Case summary",
+        "answer": "Suspected mixed aortic stenosis and regurgitation.",
+        "marks": 0
+      },
+      {
+        "question": "Differential diagnosis",
+        "answer": "Consider isolated stenosis with a separate diastolic lesion and alternative causes of chest discomfort.",
+        "marks": 0
+      },
+      {
+        "question": "Investigations",
+        "answer": "Use comprehensive echo to quantify both lesions and assess ventricular response. Review the aorta and pursue further imaging if discordant.",
+        "marks": 0
+      },
+      {
+        "question": "Management discussion",
+        "answer": "Refer symptomatic significant mixed disease for valve-team assessment. Consider combined haemodynamic burden.",
+        "marks": 0
+      },
+      {
+        "question": "Viva question",
+        "answer": "Why can velocity be higher than expected? Regurgitation increases forward systolic flow across the valve.",
+        "marks": 0
+      }
+    ],
+    "guideline": "https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/All-ESC-Practice-Guidelines/Valvular-Heart-Disease"
+  },
+  {
+    "id": "SV-LONG-CARDIO-016",
+    "specialty": "Cardiology",
+    "scenario": "A 27-year-old is referred for a continuous murmur and recently notices exertional fatigue. Take a focused history, present your findings and discuss your approach.",
+    "findings": [],
+    "totalMarks": 0,
+    "status": "draft_pending_clinical_review",
+    "questions": [
+      {
+        "question": "Focused history",
+        "answer": "Ask about childhood assessment, exertional symptoms and prior endocarditis.",
+        "marks": 0
+      },
+      {
+        "question": "Examination findings",
+        "answer": "Continuous murmur below the left clavicle with bounding peripheral pulses.",
+        "marks": 0
+      },
+      {
+        "question": "Case summary",
+        "answer": "Suspected patent ductus arteriosus.",
+        "marks": 0
+      },
+      {
+        "question": "Differential diagnosis",
+        "answer": "Consider an arteriovenous fistula and other causes of a continuous murmur.",
+        "marks": 0
+      },
+      {
+        "question": "Investigations",
+        "answer": "Use echo to assess ductal flow, ventricular size and pulmonary pressure. Compare upper- and lower-limb oxygen saturation if pulmonary vascular disease is suspected.",
+        "marks": 0
+      },
+      {
+        "question": "Management discussion",
+        "answer": "Discuss closure with adult congenital specialists when indicated by shunt significance and pulmonary haemodynamics.",
+        "marks": 0
+      },
+      {
+        "question": "Viva question",
+        "answer": "Why might the feet be more cyanosed than the hands? A reversed ductal shunt can enter the descending aorta beyond the arch branches.",
+        "marks": 0
+      }
+    ],
+    "guideline": "https://www.jacc.org/guidelines/congenital-heart-disease"
+  },
+  {
+    "id": "SV-LONG-CARDIO-017",
+    "specialty": "Cardiology",
+    "scenario": "A 30-year-old feels lightheaded during squash games and reports a relative who died suddenly at a young age. Take a focused history, present your findings and discuss your approach.",
+    "findings": [],
+    "totalMarks": 0,
+    "status": "draft_pending_clinical_review",
+    "questions": [
+      {
+        "question": "Focused history",
+        "answer": "Ask about exertional syncope, palpitations and a three-generation family history.",
+        "marks": 0
+      },
+      {
+        "question": "Examination findings",
+        "answer": "A left parasternal systolic murmur becomes louder on standing.",
+        "marks": 0
+      },
+      {
+        "question": "Case summary",
+        "answer": "Possible obstructive hypertrophic cardiomyopathy.",
+        "marks": 0
+      },
+      {
+        "question": "Differential diagnosis",
+        "answer": "Consider athlete’s heart, hypertensive remodelling and fixed aortic stenosis.",
+        "marks": 0
+      },
+      {
+        "question": "Investigations",
+        "answer": "Use ECG and echo with appropriate provocation. Consider cardiac MRI and ambulatory rhythm monitoring for phenotyping and risk assessment.",
+        "marks": 0
+      },
+      {
+        "question": "Management discussion",
+        "answer": "Refer for symptom management and sudden-death risk assessment. Discuss family screening and genetic counselling.",
+        "marks": 0
+      },
+      {
+        "question": "Viva question",
+        "answer": "Why does standing accentuate the murmur? Reduced preload can increase dynamic outflow obstruction.",
+        "marks": 0
+      }
+    ],
+    "guideline": "https://professional.heart.org/en/science-news/2024-guideline-for-the-management-of-hypertrophic-cardiomyopathy"
   }
 ]
