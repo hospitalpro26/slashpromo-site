@@ -25,6 +25,7 @@ enum ToacsCategory {
     MISC("miscellaneous", "Miscellaneous", 5),
     CLINICAL_CARDIO("clinicalcardio", "Cardiology", 17),
     CLINICAL_RESP("clinicalresp", "Respiratory Medicine", 15),
+    CLINICAL_RESP_SECTION_B("clinicalrespsectionb", "Respiratory Medicine", 15),
     MIXED("mixed", "Mixed Medicine", 10);
 
     final String id;
@@ -42,7 +43,7 @@ enum ToacsCategory {
     }
 
     boolean isLongCase() {
-        return this == CLINICAL_CARDIO || this == CLINICAL_RESP;
+        return this == CLINICAL_CARDIO || this == CLINICAL_RESP || this == CLINICAL_RESP_SECTION_B;
     }
 
     boolean isRadiograph() {
