@@ -583,13 +583,15 @@ public final class LibraryActivity extends Activity {
 
     private void backToPackSection(ToacsCategory category) {
         if (category.isRadiograph()) xrayMenu();
+        else if (category.isCt()) ctMenu();
         else if (category.isMri()) mriMenu();
         else toacsMenu();
     }
 
     private String packSectionLabel(ToacsCategory category) {
         if (category.isRadiograph()) return "Back to X-rays";
-        return category.isMri() ? "Back to MRI" : "Back to TOACS Part-II";
+        if (category.isCt()) return "Back to CT scans";
+        return category.isMri() ? "Back to MRI" : "Back to FCPS II TOACS";
     }
     private final android.os.Handler toacsHandler = new android.os.Handler(android.os.Looper.getMainLooper());
 
@@ -600,7 +602,7 @@ public final class LibraryActivity extends Activity {
 
     private void examMenu() {
         studyScreen("Exam", "Library menu", this::home);
-        button("TOACS Part-II", this::toacsMenu);
+        button("FCPS II TOACS", this::toacsMenu);
         button("Download all FCPS Part II material", () -> bulkToacsMenu(false));
         button("Download latest material", () -> bulkToacsMenu(true));
     }
@@ -734,14 +736,14 @@ public final class LibraryActivity extends Activity {
                         bulkToacsStep(screen, plan, status, actions, true);
                     });
                 } else {
-                    addCategoryAction(actions, "Open TOACS Part-II", this::toacsMenu);
+                    addCategoryAction(actions, "Open FCPS II TOACS", this::toacsMenu);
                 }
             });
         });
     }
 
     private void toacsMenu() {
-        studyScreen("TOACS Part-II", "Back to Exam", this::examMenu);
+        studyScreen("FCPS II TOACS", "Back to Exam", this::examMenu);
         ToacsPackStore store = new ToacsPackStore(this);
         for (ToacsCategory category : ToacsCategory.values()) {
             if (category.isRadiograph() && category != ToacsCategory.XRAY) continue;
@@ -749,21 +751,30 @@ public final class LibraryActivity extends Activity {
                 menuCard("X-rays", "General, skull, spine, hip and hand packs", this::xrayMenu, true);
                 continue;
             }
+            if (category == ToacsCategory.BRAINCT)
+                menuCard("CT scans", "Brain, chest, hepatobiliary and renal study packs", this::ctMenu, true);
             if (category == ToacsCategory.SPINEMRI)
                 menuCard("MRI", "Spine and brain study packs", this::mriMenu, true);
-            if (!category.isMri()) addToacsCard(store, category);
+            if (!category.isCt() && !category.isMri()) addToacsCard(store, category);
         }
     }
 
+    private void ctMenu() {
+        studyScreen("CT scans", "Back to FCPS II TOACS", this::toacsMenu);
+        ToacsPackStore store = new ToacsPackStore(this);
+        for (ToacsCategory category : ToacsCategory.values())
+            if (category.isCt()) addToacsCard(store, category);
+    }
+
     private void mriMenu() {
-        studyScreen("MRI", "Back to TOACS Part-II", this::toacsMenu);
+        studyScreen("MRI", "Back to FCPS II TOACS", this::toacsMenu);
         ToacsPackStore store = new ToacsPackStore(this);
         addToacsCard(store, ToacsCategory.SPINEMRI);
         addToacsCard(store, ToacsCategory.BRAINMRI);
     }
 
     private void xrayMenu() {
-        studyScreen("X-rays", "Back to TOACS Part-II", this::toacsMenu);
+        studyScreen("X-rays", "Back to FCPS II TOACS", this::toacsMenu);
         ToacsPackStore store = new ToacsPackStore(this);
         addToacsCard(store, ToacsCategory.XRAY);
         addToacsCard(store, ToacsCategory.SKULL);
@@ -931,7 +942,7 @@ public final class LibraryActivity extends Activity {
             return;
         }
         body.addView(label(stations.length() + " offline practice stations. Answer each prompt before tapping Reveal.", 16));
-        if (category != ToacsCategory.MIXED && category != ToacsCategory.BRAINCT && !category.isMri() && (!category.isRadiograph() || category == ToacsCategory.XRAY))
+        if (category != ToacsCategory.MIXED && !category.isCt() && !category.isMri() && (!category.isRadiograph() || category == ToacsCategory.XRAY))
             body.addView(label("Draft stations for clinical review.", 15));
         java.util.Set<String> saved = prefs().getStringSet(TOACS_SAVED, java.util.Collections.emptySet());
         for (int i = 0; i < stations.length(); i++) {
@@ -1049,7 +1060,7 @@ public final class LibraryActivity extends Activity {
         Button reveal = new Button(this);
         reveal.setAllCaps(false);
         ToacsCategory category = ToacsCategory.fromId(section);
-        boolean stagedImaging = category == ToacsCategory.BRAINCT || category.isMri();
+        boolean stagedImaging = category.isCt() || category.isMri();
         if (stagedImaging && stage == 1) {
             reveal.setText("Reveal differential diagnosis");
         } else if (stagedImaging && stage == 3) {
@@ -1290,7 +1301,7 @@ public final class LibraryActivity extends Activity {
         menuCard("Backup & restore","Password-protected local study archive",this::backupMenu,true);
         menuCard("My account",prefs().getBoolean("localAccount.saved",false)?"Local profile • not synced":"Register your local profile",this::localAccount,true);
         menuCard("Daily study progress",todayPages().size()+" / "+prefs().getInt("offlineStudy.goal",10)+" distinct pages opened today • stored on this device",this::studyProgress,true);
-        menuCard("Exam","TOACS Part-II practice",this::examMenu,true);
+        menuCard("Exam","FCPS II TOACS practice",this::examMenu,true);
         menuCard("Offline flashcards","Create questions and reveal answers without internet",this::offlineFlashcards,true);
         menuCard("Study timer","Set a focused offline session",this::studyTimer,true);
         menuCard("Recent activity","Search history, explored pages and recently read books",this::recentActivity,true);

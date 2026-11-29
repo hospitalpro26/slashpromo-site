@@ -1,0 +1,212 @@
+[
+  {
+    "id": "SV-TOACS-RENALCT-001",
+    "topic": "Clear-cell renal cell carcinoma",
+    "specialty": "Renal CT",
+    "scenario": "A patient is referred after an enhancing renal lesion is found during evaluation of painless haematuria. Compare the unenhanced and nephrographic images.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the CT and give the leading diagnosis.",
+        "answer": "There is a heterogeneous enhancing endophytic renal mass. RCC is suspected, and the source case was clear-cell RCC.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "Oncocytoma, fat-poor angiomyolipoma and other RCC subtypes. CT can show enhancement but may not reliably identify the histology.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or clinical assessments would you request?",
+        "answer": "Review renal-protocol imaging, renal function, contralateral kidney and stage as appropriate. Discuss renal mass biopsy when it would alter treatment.",
+        "marks": 2
+      },
+      {
+        "question": "Give a brief treatment and referral plan.",
+        "answer": "Refer to urology. Discuss nephron-sparing surgery for suitable localized small masses, with surveillance or ablation for selected patients.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "ctImage": "renalct/01.jpg",
+    "ctCredit": "Aiko Gobara et al., figure 1.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC10147534/\nLicense: https://creativecommons.org/licenses/by/3.0/\nAdaptation: Re-encoded to JPEG with source annotations retained.",
+    "guideline": "EAU renal cell carcinoma guideline\nhttps://uroweb.org/guidelines/renal-cell-carcinoma"
+  },
+  {
+    "id": "SV-TOACS-RENALCT-002",
+    "topic": "Obstructing ureteric stone with hydronephrosis",
+    "specialty": "Renal CT",
+    "scenario": "An adult presents with colicky flank pain radiating to the groin and microscopic haematuria. Review the CT.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the CT and give the leading diagnosis.",
+        "answer": "A right ureteric calculus is visible with upstream hydronephrosis. The collecting-system dilatation supports upstream obstruction.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "Pelvic phlebolith, ureteric stricture or tumour. Trace the ureter and look for upstream dilatation to localize the obstruction.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or clinical assessments would you request?",
+        "answer": "Check temperature, renal function, urinalysis and culture if infection is suspected. Review stone size and location and whether a solitary kidney is affected.",
+        "marks": 2
+      },
+      {
+        "question": "Give a brief treatment and referral plan.",
+        "answer": "Provide analgesia and arrange urology follow-up or intervention by stone and patient factors. An infected obstructed system requires urgent drainage and antibiotics.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "ctImage": "renalct/02.jpg",
+    "ctCredit": "Naisargi Patel et al., figure 1.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC13298540/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded to JPEG with source annotations retained.",
+    "guideline": "EAU urolithiasis guideline 2026\nhttps://uroweb.org/guidelines/urolithiasis"
+  },
+  {
+    "id": "SV-TOACS-RENALCT-003",
+    "topic": "Acute pyelonephritis",
+    "specialty": "Renal CT",
+    "scenario": "A patient has fever, dysuria and right loin pain. Contrast CT was obtained because of concern for complicated infection.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the CT and give the leading diagnosis.",
+        "answer": "There is a striated nephrogram, which in this presentation supports acute pyelonephritis.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "Renal infarction, obstruction, venous thrombosis and interstitial nephritis. The striated nephrogram is nonspecific.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or clinical assessments would you request?",
+        "answer": "Obtain urine culture and assess severity, renal function and risk factors for obstruction. Consider blood cultures in severe illness and evaluate for abscess if response is poor.",
+        "marks": 2
+      },
+      {
+        "question": "Give a brief treatment and referral plan.",
+        "answer": "Choose empiric antibiotics by local resistance and severity, then tailor to culture. Admit or use IV treatment if clinically indicated and urgently relieve infected obstruction.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "ctImage": "renalct/03.jpg",
+    "ctCredit": "Sundararajan Srinivasan et al., figure 2.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC12374602/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded to JPEG with source annotations retained.",
+    "guideline": "EAU urological infections guideline\nhttps://uroweb.org/guidelines/urological-infections"
+  },
+  {
+    "id": "SV-TOACS-RENALCT-004",
+    "topic": "Simple peripelvic renal cysts",
+    "specialty": "Renal CT",
+    "scenario": "A patient has a suspected dilated collecting system on ultrasound. Compare the unenhanced and excretory CT images.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the CT and give the leading diagnosis.",
+        "answer": "Simple fluid collections lie beside the renal pelvis without filling with contrast or distorting the collecting system, consistent with peripelvic cysts.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "Hydronephrosis, urinoma, cystic neoplasm and sinus lymphatic lesions. Excreted contrast helps distinguish the collecting system from adjacent cysts.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or clinical assessments would you request?",
+        "answer": "Look for enhancement, septa, mural nodules or obstruction. Use renal-protocol characterization and Bosniak criteria if the lesion is indeterminate.",
+        "marks": 2
+      },
+      {
+        "question": "Give a brief treatment and referral plan.",
+        "answer": "Simple asymptomatic cysts require no treatment. Refer symptomatic, obstructing or indeterminate lesions for specialist assessment.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "ctImage": "renalct/04.jpg",
+    "ctCredit": "Vlad-Octavian Bolocan et al., figure 11.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC11052927/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded to JPEG with source annotations retained.",
+    "guideline": "EAU renal cell carcinoma guideline, diagnostic evaluation\nhttps://uroweb.org/guidelines/renal-cell-carcinoma/chapter/diagnostic-evaluation"
+  },
+  {
+    "id": "SV-TOACS-RENALCT-005",
+    "topic": "Renal angiomyolipoma",
+    "specialty": "Renal CT",
+    "scenario": "An adult has an incidental renal lesion on imaging for flank discomfort. Review the axial contrast CT.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the CT and give the leading diagnosis.",
+        "answer": "A well-defined right renal lesion contains macroscopic fat, which strongly supports a classic angiomyolipoma.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "Fat-containing RCC, especially when there is calcification, and retroperitoneal liposarcoma when the renal origin is unclear.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or clinical assessments would you request?",
+        "answer": "Confirm the lesion arises from the kidney and assess bleeding, growth, symptoms and aneurysms. Consider syndromic disease if multiple or bilateral.",
+        "marks": 2
+      },
+      {
+        "question": "Give a brief treatment and referral plan.",
+        "answer": "Surveil selected low-risk lesions. Discuss embolization or nephron-sparing treatment for bleeding or higher-risk symptomatic lesions.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "ctImage": "renalct/05.jpg",
+    "ctCredit": "Anas E Ahmed et al., figure 1.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC12928712/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded to JPEG with source annotations retained.",
+    "guideline": "EAU renal cell carcinoma guideline, angiomyolipoma section\nhttps://uroweb.org/guidelines/renal-cell-carcinoma/chapter/disease-management"
+  },
+  {
+    "id": "SV-TOACS-RENALCT-006",
+    "topic": "Xanthogranulomatous pyelonephritis",
+    "specialty": "Renal CT",
+    "scenario": "An adult with recurrent urinary infections has chronic right loin pain and a poorly functioning kidney. Review the CT.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the CT and give the leading diagnosis.",
+        "answer": "An enlarged kidney with low-attenuation areas radiating from the pelvis produces the bear-paw appearance. This favours xanthogranulomatous pyelonephritis.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "Pyonephrosis, renal TB, renal abscess and RCC, especially with focal disease.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or clinical assessments would you request?",
+        "answer": "Assess obstruction, renal function including the opposite kidney, urine cultures and extension beyond the kidney. Seek urology review and consider tissue if uncertain.",
+        "marks": 2
+      },
+      {
+        "question": "Give a brief treatment and referral plan.",
+        "answer": "Treat active infection, drain obstruction or collections as indicated, and discuss nephrectomy for extensive disease in a poorly functioning kidney.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "ctImage": "renalct/06.jpg",
+    "ctCredit": "Sundararajan Srinivasan et al., figure 7.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC12374602/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded to JPEG with source annotations retained.",
+    "guideline": "CT in pyelonephritis review and EAU infection guideline\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC12374602/\nhttps://uroweb.org/guidelines/urological-infections"
+  }
+]
