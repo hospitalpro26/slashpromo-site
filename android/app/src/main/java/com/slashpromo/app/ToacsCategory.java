@@ -3,6 +3,7 @@ package com.slashpromo.app;
 /** Metadata only: no station content, network requests or automatic downloads. */
 enum ToacsCategory {
     ECG("ecg", "ECG", 30),
+    BRAINCT("brainct", "CT Brain", 12),
     XRAY("xray", "General X-rays", 30),
     SKULL("skull", "Skull X-rays", 10),
     SPINE("spine", "Spine & Hip X-rays", 10),
@@ -37,7 +38,12 @@ enum ToacsCategory {
     }
 
     boolean hasImages() {
-        return this == ECG || isRadiograph();
+        return this == ECG || this == BRAINCT || isRadiograph();
+    }
+
+    String imageKey() {
+        if (this == ECG) return "ecgImage";
+        return this == BRAINCT ? "ctImage" : "xrayImage";
     }
 
     boolean acceptsImage(String path) {

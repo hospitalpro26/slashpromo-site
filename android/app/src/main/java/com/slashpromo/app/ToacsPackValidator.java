@@ -55,12 +55,13 @@ final class ToacsPackValidator {
             }
             if (category.hasImages()) {
                 boolean xray = category.isRadiograph();
-                String image = station.getString(xray ? "xrayImage" : "ecgImage");
+                boolean ct = category == ToacsCategory.BRAINCT;
+                String image = station.getString(category.imageKey());
                 if (!category.acceptsImage(image))
                     throw new IOException("Invalid clinical image path");
                 String requiredStatus = category == ToacsCategory.XRAY ? "clinical_review_complete" : "source_review_complete";
-                if (xray && (!requiredStatus.equals(station.optString("status"))
-                        || station.optString("xrayCredit").trim().isEmpty()))
+                if ((xray || ct) && (!requiredStatus.equals(station.optString("status"))
+                        || station.optString(ct ? "ctCredit" : "xrayCredit").trim().isEmpty()))
                     throw new IOException("Unapproved radiograph");
                 if (required.add(image)) {
                     File file = verifiedFile(directory, image, hashes);

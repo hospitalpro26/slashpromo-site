@@ -22,7 +22,7 @@ release = json.loads(Path(sys.argv[1]).read_text())
 assert release["prerelease"]
 published = {asset["name"]: asset for asset in release["assets"]}
 packs = list(Path("study-packs").glob("*.zip")) + [Path("study-packs/catalog.json")]
-assert len(packs) == 16 and len(published) == len(packs)
+assert len(packs) == 17 and len(published) == len(packs)
 for pack in packs:
     asset = published[pack.name]
     assert asset["state"] == "uploaded" and asset["size"] == pack.stat().st_size, pack.name

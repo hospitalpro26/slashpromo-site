@@ -100,6 +100,20 @@ final class ToacsCatalog {
         throw new IOException("Too many study catalog redirects");
     }
 
+    boolean hasUnsupportedPacks() {
+        JSONObject packs = catalog.optJSONObject("packs");
+        if (packs == null) return false;
+        java.util.Iterator<String> keys = packs.keys();
+        while (keys.hasNext()) {
+            try {
+                ToacsCategory.fromId(keys.next());
+            } catch (IllegalArgumentException unknownCategory) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     long newestRevision() {
         JSONObject packs = catalog.optJSONObject("packs");
         long newest = 0;
