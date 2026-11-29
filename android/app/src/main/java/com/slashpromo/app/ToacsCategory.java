@@ -3,6 +3,7 @@ package com.slashpromo.app;
 /** Metadata only: no station content, network requests or automatic downloads. */
 enum ToacsCategory {
     ECG("ecg", "ECG", 30),
+    INSTRUMENTS("instruments", "Instruments", 15),
     BRAINCT("brainct", "CT Brain", 12),
     CHESTCT("chestct", "Chest CT", 8),
     HEPATOBILIARYCT("hepatobiliaryct", "Hepatobiliary & Pancreatic CT", 7),
@@ -51,16 +52,18 @@ enum ToacsCategory {
     }
 
     String imageCreditKey() {
+        if (this == INSTRUMENTS) return "instrumentCredit";
         if (this == ECG) return "ecgCredit";
         if (isCt()) return "ctCredit";
         return isMri() ? "mriCredit" : "xrayCredit";
     }
 
     boolean hasImages() {
-        return this == ECG || isCt() || isMri() || isRadiograph();
+        return this == ECG || this == INSTRUMENTS || isCt() || isMri() || isRadiograph();
     }
 
     String imageKey() {
+        if (this == INSTRUMENTS) return "instrumentImage";
         if (this == ECG) return "ecgImage";
         if (isCt()) return "ctImage";
         return isMri() ? "mriImage" : "xrayImage";

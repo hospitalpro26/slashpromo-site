@@ -1,0 +1,527 @@
+[
+  {
+    "id": "SV-TOACS-INSTRUMENT-001",
+    "topic": "Abrams pleural biopsy needle",
+    "specialty": "Instruments",
+    "scenario": "A patient has a recurrent unexplained lymphocytic exudative pleural effusion. Identify the notched assembly with the side knob.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Identify the instrument and describe its key features.",
+        "answer": "An Abrams cutting needle for closed pleural biopsy. The original design has a stylet, outer notched sleeve and rotating cutting mechanism.",
+        "marks": 3
+      },
+      {
+        "question": "What are its main uses or indications?",
+        "answer": "It samples parietal pleura for histology and microbiology. Consider pleural tuberculosis or malignancy when choosing investigations.",
+        "marks": 2
+      },
+      {
+        "question": "How would you demonstrate its use or prepare for the procedure?",
+        "answer": "Assess ultrasound or CT targets and discuss image-guided biopsy or thoracoscopy when tissue is needed. Coordinate specimen handling with pathology and microbiology.",
+        "marks": 2
+      },
+      {
+        "question": "What safety points, limitations or complications should you mention?",
+        "answer": "Avoid blind pleural biopsy. Important complications are bleeding, pneumothorax, infection and adjacent organ injury.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "instrumentImage": "instruments/01.jpg",
+    "instrumentCredit": "Robertolyra.\nSource: https://commons.wikimedia.org/wiki/File:Needle_biopsy_of_the_pleura.JPG\nLicense: Public domain dedication by the copyright holder, as documented on Commons.\nAdaptation: Resized or converted to JPEG.",
+    "guideline": "BTS pleural disease guideline\nhttps://thorax.bmj.com/content/78/Suppl_3/s1"
+  },
+  {
+    "id": "SV-TOACS-INSTRUMENT-002",
+    "topic": "Renal core biopsy needle and kit",
+    "specialty": "Instruments",
+    "scenario": "A patient with unexplained proteinuria and active urine sediment is being considered for native kidney biopsy.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Identify the instrument and describe its key features.",
+        "answer": "An automated spring-loaded renal core biopsy system. It obtains a cylindrical tissue core through a side notch and cutting cannula.",
+        "marks": 3
+      },
+      {
+        "question": "What are its main uses or indications?",
+        "answer": "Examples include unexplained glomerular disease or kidney dysfunction when tissue can alter diagnosis, prognosis or treatment.",
+        "marks": 2
+      },
+      {
+        "question": "How would you demonstrate its use or prepare for the procedure?",
+        "answer": "Review blood pressure, haemoglobin, bleeding risk and ultrasound anatomy. Plan tissue allocation for light microscopy, immunofluorescence and electron microscopy with pathology.",
+        "marks": 2
+      },
+      {
+        "question": "What safety points, limitations or complications should you mention?",
+        "answer": "Plan image-guided sampling with a trained team. Monitor for haematuria, pain and bleeding. Uncontrolled hypertension or uncorrected bleeding risk requires reassessment.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "instrumentImage": "instruments/02.jpg",
+    "instrumentCredit": "Antonio Granata et al., figure 1.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC8700183/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Resized or converted to JPEG.",
+    "guideline": "Ultrasound-guided kidney biopsy procedural review\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC8700183/"
+  },
+  {
+    "id": "SV-TOACS-INSTRUMENT-003",
+    "topic": "Central venous catheter kit",
+    "specialty": "Instruments",
+    "scenario": "A critically ill patient needs reliable central access for ongoing vasoactive therapy. Identify the set.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Identify the instrument and describe its key features.",
+        "answer": "A central venous catheter kit with catheter, guidewire, introducer and dilator. The catheter has labelled lumens for infusions or sampling.",
+        "marks": 3
+      },
+      {
+        "question": "What are its main uses or indications?",
+        "answer": "Uses include vasoactive therapy, difficult access, selected incompatible infusions and central haemodynamic monitoring when indicated.",
+        "marks": 2
+      },
+      {
+        "question": "How would you demonstrate its use or prepare for the procedure?",
+        "answer": "Choose an appropriate site and device. Use ultrasound guidance where appropriate, maximal sterile barriers and a guidewire count. Confirm acceptable tip position and assess for complications when indicated.",
+        "marks": 2
+      },
+      {
+        "question": "What safety points, limitations or complications should you mention?",
+        "answer": "Watch for arterial puncture, pneumothorax, bleeding, arrhythmia, thrombosis and infection. Review line necessity daily.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "instrumentImage": "instruments/03.jpg",
+    "instrumentCredit": "Mikael Häggström.\nSource: https://commons.wikimedia.org/wiki/File:Central_venous_catheter_set.jpg\nLicense: https://creativecommons.org/publicdomain/zero/1.0/deed.en\nAdaptation: Resized or converted to JPEG.",
+    "guideline": "CDC intravascular catheter infection prevention\nhttps://www.cdc.gov/infection-control/hcp/intravascular-catheter-related-infection/summary-recommendations.html"
+  },
+  {
+    "id": "SV-TOACS-INSTRUMENT-004",
+    "topic": "Spinal needle for lumbar puncture",
+    "specialty": "Instruments",
+    "scenario": "A clinically stable patient with suspected CNS infection is being evaluated for CSF sampling. Identify the needles.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Identify the instrument and describe its key features.",
+        "answer": "Spinal needles with removable stylets. An atraumatic pencil-point needle can reduce post-dural-puncture headache compared with a cutting needle.",
+        "marks": 3
+      },
+      {
+        "question": "What are its main uses or indications?",
+        "answer": "Lumbar puncture provides CSF for microbiology and other analyses, and may allow measurement of opening pressure when appropriate.",
+        "marks": 2
+      },
+      {
+        "question": "How would you demonstrate its use or prepare for the procedure?",
+        "answer": "Review neurological signs and bleeding risk. Arrange imaging first if clinically indicated. Obtain appropriate CSF and paired blood studies for the suspected diagnosis.",
+        "marks": 2
+      },
+      {
+        "question": "What safety points, limitations or complications should you mention?",
+        "answer": "Do not delay urgent empirical antibiotics for imaging or LP in suspected bacterial meningitis. Watch for headache, bleeding and infection.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "instrumentImage": "instruments/04.jpg",
+    "instrumentCredit": "Norbert Bursch.\nSource: https://commons.wikimedia.org/wiki/File:Spinal-needles.JPG\nLicense: https://creativecommons.org/licenses/by-sa/3.0/deed.en\nAdaptation: Resized or converted to JPEG.",
+    "guideline": "NICE NG240 bacterial meningitis\nhttps://www.nice.org.uk/guidance/ng240/chapter/Recommendations"
+  },
+  {
+    "id": "SV-TOACS-INSTRUMENT-005",
+    "topic": "Peak flow meter",
+    "specialty": "Instruments",
+    "scenario": "A patient is asked to monitor variable airflow limitation at home. Identify the device.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Identify the instrument and describe its key features.",
+        "answer": "A peak expiratory flow meter. It measures the highest flow during a short, forceful exhalation in litres per minute.",
+        "marks": 3
+      },
+      {
+        "question": "What are its main uses or indications?",
+        "answer": "It can help document variable airflow limitation and support a personalised asthma action plan.",
+        "marks": 2
+      },
+      {
+        "question": "How would you demonstrate its use or prepare for the procedure?",
+        "answer": "Reset the marker, inhale fully, seal lips around the mouthpiece and blow hard and fast. Record the highest of three acceptable efforts.",
+        "marks": 2
+      },
+      {
+        "question": "What safety points, limitations or complications should you mention?",
+        "answer": "Readings are effort-dependent. Use a consistent device, compare with personal best when applying an action plan, and assess symptoms even if a reading is reassuring.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "instrumentImage": "instruments/05.jpg",
+    "instrumentCredit": "melvil.\nSource: https://commons.wikimedia.org/wiki/File:Peak_flow_meter.jpg\nLicense: https://creativecommons.org/licenses/by-sa/4.0/deed.en\nAdaptation: Resized or converted to JPEG.",
+    "guideline": "NICE NG245 asthma diagnosis and monitoring\nhttps://www.nice.org.uk/guidance/ng245/chapter/recommendations"
+  },
+  {
+    "id": "SV-TOACS-INSTRUMENT-006",
+    "topic": "Cuffed endotracheal tube",
+    "specialty": "Instruments",
+    "scenario": "A deteriorating patient needs airway protection and positive-pressure ventilation. Identify the airway device.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Identify the instrument and describe its key features.",
+        "answer": "A cuffed endotracheal tube. Visible features include the main tube, connector and pilot balloon with cuff inflation line.",
+        "marks": 3
+      },
+      {
+        "question": "What are its main uses or indications?",
+        "answer": "It secures an airway for ventilation and reduces gross leakage around the tube. It cannot fully prevent aspiration.",
+        "marks": 2
+      },
+      {
+        "question": "How would you demonstrate its use or prepare for the procedure?",
+        "answer": "Use waveform capnography to confirm tracheal placement and continued ventilation. Assess tube depth, bilateral ventilation and cuff pressure.",
+        "marks": 2
+      },
+      {
+        "question": "What safety points, limitations or complications should you mention?",
+        "answer": "Recognize oesophageal or mainstem placement, displacement and airway trauma promptly. Use a supervised difficult-airway plan when indicated.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "instrumentImage": "instruments/06.jpg",
+    "instrumentCredit": "ICUnurses.\nSource: https://commons.wikimedia.org/wiki/File:Endotracheal_Tube.JPG\nLicense: https://creativecommons.org/licenses/by-sa/4.0/deed.en\nAdaptation: Resized or converted to JPEG.",
+    "guideline": "AHA adult advanced life support\nhttps://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support"
+  },
+  {
+    "id": "SV-TOACS-INSTRUMENT-007",
+    "topic": "Pressurised metered-dose inhaler",
+    "specialty": "Instruments",
+    "scenario": "A patient has poor response to an inhaler despite regular use. Identify the device and explain technique.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Identify the instrument and describe its key features.",
+        "answer": "A pressurised metered-dose inhaler. The canister delivers a measured aerosol dose through the actuator mouthpiece.",
+        "marks": 3
+      },
+      {
+        "question": "What are its main uses or indications?",
+        "answer": "It can deliver bronchodilators or inhaled corticosteroids, depending on the product. Check the label to identify the drug.",
+        "marks": 2
+      },
+      {
+        "question": "How would you demonstrate its use or prepare for the procedure?",
+        "answer": "With a conventional pMDI, exhale gently, then actuate at the start of a slow deep breath. Hold the breath briefly if able. Use a compatible spacer when needed.",
+        "marks": 2
+      },
+      {
+        "question": "What safety points, limitations or complications should you mention?",
+        "answer": "Check device-specific instructions, dose counter and technique by teach-back. Rinse and spit after an inhaled corticosteroid dose as directed.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "instrumentImage": "instruments/07.jpg",
+    "instrumentCredit": "Wikip2011.\nSource: https://commons.wikimedia.org/wiki/File:Metered-dose_Inhaler.JPG\nLicense: https://creativecommons.org/licenses/by-sa/3.0/deed.en\nAdaptation: Resized or converted to JPEG.",
+    "guideline": "GINA asthma strategy report 2026\nhttps://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf"
+  },
+  {
+    "id": "SV-TOACS-INSTRUMENT-008",
+    "topic": "Venturi mask",
+    "specialty": "Instruments",
+    "scenario": "A patient at risk of hypercapnic respiratory failure needs controlled supplemental oxygen. Identify the mask.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Identify the instrument and describe its key features.",
+        "answer": "A Venturi air-entrainment mask. The adapter entrains room air at a fixed ratio when operated at its specified flow.",
+        "marks": 3
+      },
+      {
+        "question": "What are its main uses or indications?",
+        "answer": "It provides controlled oxygen concentration. Select the labelled adapter and set flow according to the device instructions.",
+        "marks": 2
+      },
+      {
+        "question": "How would you demonstrate its use or prepare for the procedure?",
+        "answer": "Prescribe a target saturation. For patients at risk of hypercapnia, a target of 88–92% is generally used pending blood gas results, with individual adjustment.",
+        "marks": 2
+      },
+      {
+        "question": "What safety points, limitations or complications should you mention?",
+        "answer": "Keep air-entrainment ports unobstructed. Reassess oxygenation, ventilation and blood gases, and escalate if acidosis or respiratory deterioration persists.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "instrumentImage": "instruments/08.jpg",
+    "instrumentCredit": "Open Critical Care & World Health Organization.\nSource: https://commons.wikimedia.org/wiki/File:Adult_with_air_entrainment_%28Venturi%29_mask.png\nLicense: https://creativecommons.org/licenses/by/4.0/deed.en\nAdaptation: Resized or converted to JPEG.",
+    "guideline": "BTS emergency oxygen guideline\nhttps://thorax.bmj.com/content/72/Suppl_1/ii1"
+  },
+  {
+    "id": "SV-TOACS-INSTRUMENT-009",
+    "topic": "Bone marrow aspiration and trephine needles",
+    "specialty": "Instruments",
+    "scenario": "A patient has unexplained pancytopenia and an abnormal blood film. Identify the type of instrument shown.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Identify the instrument and describe its key features.",
+        "answer": "A marrow sampling needle. Salah-type needles are used for aspiration. A Jamshidi-type trephine can obtain a core for marrow architecture.",
+        "marks": 3
+      },
+      {
+        "question": "What are its main uses or indications?",
+        "answer": "Marrow examination can help assess unexplained cytopenias, haematological malignancy and infiltrative disease.",
+        "marks": 2
+      },
+      {
+        "question": "How would you demonstrate its use or prepare for the procedure?",
+        "answer": "The posterior iliac crest is commonly used. Aspirate is used for cytology and ancillary tests, while trephine assesses cellularity and architecture.",
+        "marks": 2
+      },
+      {
+        "question": "What safety points, limitations or complications should you mention?",
+        "answer": "Review bleeding risk, infection at the proposed site and consent. A dry tap can occur with fibrosis, densely packed marrow or technical failure. A trephine can help establish the cause.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "instrumentImage": "instruments/09.jpg",
+    "instrumentCredit": "Uwe Gille.\nSource: https://commons.wikimedia.org/wiki/File:Bone_marrow_biopsy_needle.jpg\nLicense: https://creativecommons.org/licenses/by-sa/3.0/deed.en\nAdaptation: Resized or converted to JPEG.",
+    "guideline": "Bone marrow aspirate and core review\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC6431525/"
+  },
+  {
+    "id": "SV-TOACS-INSTRUMENT-010",
+    "topic": "Liver biopsy needle",
+    "specialty": "Instruments",
+    "scenario": "A patient has persistent unexplained liver test abnormalities after non-invasive evaluation. Identify the needle at the far left.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Identify the instrument and describe its key features.",
+        "answer": "A percutaneous core biopsy needle used to obtain liver tissue. Cutting core devices and older suction designs are distinct types.",
+        "marks": 3
+      },
+      {
+        "question": "What are its main uses or indications?",
+        "answer": "Consider histology when the diagnosis or staging would alter management and safer tests have not answered the question.",
+        "marks": 2
+      },
+      {
+        "question": "How would you demonstrate its use or prepare for the procedure?",
+        "answer": "Plan image-guided sampling with the liver team. Review lesion location, ascites and bleeding risk. Consider a transjugular approach when appropriate.",
+        "marks": 2
+      },
+      {
+        "question": "What safety points, limitations or complications should you mention?",
+        "answer": "Major complications include bleeding, bile leak and injury to adjacent structures. Observe after the procedure and investigate concerning pain or haemodynamic change.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "instrumentImage": "instruments/10.jpg",
+    "instrumentCredit": "Woo Jung Lee et al., figure 1.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC5615982/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Resized or converted to JPEG.",
+    "guideline": "BSG, RCR and RCPath liver biopsy guideline\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC7398479/"
+  },
+  {
+    "id": "SV-TOACS-INSTRUMENT-011",
+    "topic": "Sengstaken–Blakemore tube",
+    "specialty": "Instruments",
+    "scenario": "A patient with cirrhosis has ongoing suspected oesophageal variceal bleeding despite initial therapy. Identify the balloon tamponade device and compare it with the classic design.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Identify the instrument and describe its key features.",
+        "answer": "This is a four-lumen variant of the Sengstaken–Blakemore design, often called a Minnesota tube. The classic three-lumen tube has gastric and oesophageal balloon ports and gastric aspiration. The additional lumen permits oesophageal aspiration.",
+        "marks": 3
+      },
+      {
+        "question": "What are its main uses or indications?",
+        "answer": "Balloon tamponade can temporarily control refractory bleeding while arranging definitive therapy. A covered oesophageal stent is another bridge where available and appropriate.",
+        "marks": 2
+      },
+      {
+        "question": "How would you demonstrate its use or prepare for the procedure?",
+        "answer": "Initiate resuscitation, vasoactive therapy, antibiotic prophylaxis and urgent endoscopy. Involve experienced critical care, endoscopy and interventional teams for a rescue plan.",
+        "marks": 2
+      },
+      {
+        "question": "What safety points, limitations or complications should you mention?",
+        "answer": "Use only as a monitored short-term bridge with an experienced team and an airway protection plan. Risks include aspiration, migration, airway obstruction and oesophageal injury.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "instrumentImage": "instruments/11.jpg",
+    "instrumentCredit": "Olek Remesz (wiki-pl: Orem, commons: Orem).\nSource: https://commons.wikimedia.org/wiki/File:Sengstaken-Blakemore_tube_EN.svg\nLicense: https://creativecommons.org/licenses/by-sa/3.0/deed.en\nAdaptation: Resized or converted to JPEG.",
+    "guideline": "Baveno VII portal hypertension consensus\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC11090185/"
+  },
+  {
+    "id": "SV-TOACS-INSTRUMENT-012",
+    "topic": "Blood collection and transfusion bag",
+    "specialty": "Instruments",
+    "scenario": "A unit of blood has arrived on the ward. Identify the bag and state the pre-transfusion checks.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Identify the instrument and describe its key features.",
+        "answer": "A blood collection or component bag. The unit label identifies the component, donation number, ABO/Rh where applicable, and expiry.",
+        "marks": 3
+      },
+      {
+        "question": "What are its main uses or indications?",
+        "answer": "Blood components are selected for specific indications, such as red cells for oxygen-carrying capacity and platelets for selected thrombocytopenia or platelet dysfunction.",
+        "marks": 2
+      },
+      {
+        "question": "How would you demonstrate its use or prepare for the procedure?",
+        "answer": "Verify the patient and unit against the prescription and compatibility documentation at the bedside. Inspect the unit and record baseline observations.",
+        "marks": 2
+      },
+      {
+        "question": "What safety points, limitations or complications should you mention?",
+        "answer": "If a reaction is suspected, stop the transfusion, assess the patient and notify the transfusion service. Follow the local investigation and monitoring protocol.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "instrumentImage": "instruments/12.jpg",
+    "instrumentCredit": "User:DtheZombie.\nSource: https://commons.wikimedia.org/wiki/File:Blood_bag.jpg\nLicense: https://creativecommons.org/licenses/by-sa/3.0/deed.en\nAdaptation: Resized or converted to JPEG.",
+    "guideline": "NICE NG24 blood transfusion\nhttps://www.nice.org.uk/guidance/ng24"
+  },
+  {
+    "id": "SV-TOACS-INSTRUMENT-013",
+    "topic": "Direct ophthalmoscope (fundoscope)",
+    "specialty": "Instruments",
+    "scenario": "A patient with diabetes and visual symptoms needs fundus examination. Identify the instrument on the left and distinguish it from the otoscope on the right.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Identify the instrument and describe its key features.",
+        "answer": "A direct ophthalmoscope. It uses an illumination beam, viewing aperture and adjustable lens wheel to inspect the fundus.",
+        "marks": 3
+      },
+      {
+        "question": "What are its main uses or indications?",
+        "answer": "Uses include examining the red reflex, optic disc, retinal vessels and visible macula. A normal limited view does not exclude retinal disease.",
+        "marks": 2
+      },
+      {
+        "question": "How would you demonstrate its use or prepare for the procedure?",
+        "answer": "Use a dim room and ask the patient to fix on a distant target. Use your right eye and hand for the patient's right eye and the left for the left. Locate the red reflex and follow vessels to the disc.",
+        "marks": 2
+      },
+      {
+        "question": "What safety points, limitations or complications should you mention?",
+        "answer": "A limited view does not replace dilated examination, retinal imaging or formal diabetic screening. Sudden vision loss or suspected papilloedema warrants urgent evaluation.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "instrumentImage": "instruments/13.jpg",
+    "instrumentCredit": "James Heilman, MD.\nSource: https://commons.wikimedia.org/wiki/File:Ophthalmoscope_Otoscope08.JPG\nLicense: Public domain dedication by the copyright holder, as documented on Commons.\nAdaptation: Resized or converted to JPEG.",
+    "guideline": "MSD Manual ophthalmological evaluation\nhttps://www.msdmanuals.com/professional/eye-disorders/approach-to-the-ophthalmologic-patient/evaluation-of-the-ophthalmologic-patient"
+  },
+  {
+    "id": "SV-TOACS-INSTRUMENT-014",
+    "topic": "Pulse oximeter",
+    "specialty": "Instruments",
+    "scenario": "A patient has a low oxygen saturation reading on a peripheral sensor. Identify the device and explain how to check the result.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Identify the instrument and describe its key features.",
+        "answer": "A pulse oximeter. Red and infrared light estimate peripheral oxygen saturation and display a pulse rate.",
+        "marks": 3
+      },
+      {
+        "question": "What are its main uses or indications?",
+        "answer": "Useful for non-invasive oxygenation trends during respiratory illness or oxygen therapy.",
+        "marks": 2
+      },
+      {
+        "question": "How would you demonstrate its use or prepare for the procedure?",
+        "answer": "Check the signal, sensor placement, perfusion and whether the displayed pulse matches the clinical pulse. Repeat at another site or use blood gas testing when clinically indicated.",
+        "marks": 2
+      },
+      {
+        "question": "What safety points, limitations or complications should you mention?",
+        "answer": "Motion, low perfusion, pigmentation and dyshemoglobinaemia can affect readings. The device does not measure ventilation or carbon dioxide.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "instrumentImage": "instruments/14.jpg",
+    "instrumentCredit": "quinn.anya.\nSource: https://commons.wikimedia.org/wiki/File:Pulse_Oximeter.jpg\nLicense: https://creativecommons.org/licenses/by-sa/2.0/deed.en\nAdaptation: Resized or converted to JPEG.",
+    "guideline": "FDA pulse oximeter accuracy and limitations\nhttps://www.fda.gov/medical-devices/products-and-medical-procedures/pulse-oximeters"
+  },
+  {
+    "id": "SV-TOACS-INSTRUMENT-015",
+    "topic": "Valved holding chamber (spacer)",
+    "specialty": "Instruments",
+    "scenario": "A patient has difficulty coordinating a pressurised inhaler with inspiration. Identify the attachment.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Identify the instrument and describe its key features.",
+        "answer": "A valved holding chamber, commonly called a spacer. It holds the aerosol briefly and reduces the need for precise hand–breath coordination.",
+        "marks": 3
+      },
+      {
+        "question": "What are its main uses or indications?",
+        "answer": "It helps deliver medication from a compatible pressurised metered-dose inhaler. A well-sealed mask may be used when the patient cannot use a mouthpiece.",
+        "marks": 2
+      },
+      {
+        "question": "How would you demonstrate its use or prepare for the procedure?",
+        "answer": "Assemble the devices, ensure a seal, and deliver one puff at a time followed by inhalation using the device-appropriate technique.",
+        "marks": 2
+      },
+      {
+        "question": "What safety points, limitations or complications should you mention?",
+        "answer": "Check the valve, mask fit and device compatibility. Clean according to manufacturer instructions, and repeat the demonstration using teach-back.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "instrumentImage": "instruments/15.jpg",
+    "instrumentCredit": "Ashashyou.\nSource: https://commons.wikimedia.org/wiki/File:Spacer_for_MDI_inhalers_therapy.jpg\nLicense: https://creativecommons.org/licenses/by-sa/3.0/deed.en\nAdaptation: Resized or converted to JPEG.",
+    "guideline": "GINA asthma strategy report 2026\nhttps://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf"
+  }
+]
