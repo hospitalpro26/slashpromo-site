@@ -585,7 +585,8 @@ public final class LibraryActivity extends Activity {
     }
 
     private void backToPackSection(ToacsCategory category) {
-        if (category.isLongCase()) longCasesMenu();
+        if (category == ToacsCategory.CLINICAL_RESP_SECTION_B) sectionBMenu();
+        else if (category.isLongCase()) longCasesMenu();
         else if (category.isRadiograph()) xrayMenu();
         else if (category.isCt()) ctMenu();
         else if (category.isMri()) mriMenu();
@@ -593,7 +594,8 @@ public final class LibraryActivity extends Activity {
     }
 
     private String packSectionLabel(ToacsCategory category) {
-        if (category.isLongCase()) return "Back to Long Cases";
+        if (category == ToacsCategory.CLINICAL_RESP_SECTION_B) return "Back to Section B";
+        if (category.isLongCase()) return "Back to Section A";
         if (category.isRadiograph()) return "Back to X-rays";
         if (category.isCt()) return "Back to CT scans";
         return category.isMri() ? "Back to MRI" : "Back to FCPS II TOACS";
@@ -613,15 +615,22 @@ public final class LibraryActivity extends Activity {
 
     private void clinicalMenu() {
         studyScreen("FCPS-II Clinical", "Back to Exam", this::examMenu);
-        button("Long Cases", this::longCasesMenu);
+        button("Section A", this::longCasesMenu);
+        button("Section B", this::sectionBMenu);
     }
 
     private void longCasesMenu() {
-        studyScreen("Long Cases", "Back to FCPS-II Clinical", this::clinicalMenu);
+        studyScreen("Section A · Long Cases", "Back to FCPS-II Clinical", this::clinicalMenu);
         body.addView(label("Original practice cases · pending clinical review", 15));
         ToacsPackStore store = new ToacsPackStore(this);
         addToacsCard(store, ToacsCategory.CLINICAL_CARDIO);
         addToacsCard(store, ToacsCategory.CLINICAL_RESP);
+    }
+
+    private void sectionBMenu() {
+        studyScreen("Section B · Long Cases", "Back to FCPS-II Clinical", this::clinicalMenu);
+        body.addView(label("Original practice cases · pending clinical review", 15));
+        addToacsCard(new ToacsPackStore(this), ToacsCategory.CLINICAL_RESP_SECTION_B);
     }
 
     private void bulkToacsMenu(boolean latestOnly) {
