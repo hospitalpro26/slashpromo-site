@@ -1103,32 +1103,30 @@ public final class LibraryActivity extends Activity {
                 + "Systemic Examination|Inspection:|Palpation:|Percussion:|Auscultation:)");
         java.util.regex.Matcher matches = labels.matcher(value);
         int qaStart = -1;
-        int qaColor = 0;
+        boolean question = false;
         while (matches.find()) {
             String marker = matches.group(1);
             if ("Q.".equals(marker) || "A.".equals(marker)) {
-                if (qaStart >= 0) styleTextColor(formatted, qaStart, matches.start(), qaColor);
+                if (qaStart >= 0) styleVivaText(formatted, qaStart, matches.start(), question);
                 qaStart = matches.start(1);
-                qaColor = "Q.".equals(marker) ? 0xffb42318 : 0xff144ba1;
-                if ("Q.".equals(marker)) {
-                    int questionEnd = value.indexOf("\nA.", matches.end());
-                    if (questionEnd < 0) questionEnd = value.length();
-                    formatted.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD),
-                            qaStart, questionEnd, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-                }
+                question = "Q.".equals(marker);
             } else {
                 formatted.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD),
                         matches.start(1), matches.end(1), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             }
         }
-        if (qaStart >= 0) styleTextColor(formatted, qaStart, value.length(), qaColor);
+        if (qaStart >= 0) styleVivaText(formatted, qaStart, value.length(), question);
         answer.setText(formatted);
         return answer;
     }
 
-    private void styleTextColor(android.text.SpannableString text, int start, int end, int color) {
-        text.setSpan(new android.text.style.ForegroundColorSpan(color),
-                start, end, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+    private void styleVivaText(android.text.SpannableString text, int start, int end, boolean question) {
+        int flags = android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE;
+        text.setSpan(new android.text.style.ForegroundColorSpan(question ? 0xffb42318 : 0xff144ba1),
+                start, end, flags);
+        if (question) {
+            text.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), start, end, flags);
+        }
     }
 
     private void showStudyImageError(ToacsCategory category) {
