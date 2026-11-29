@@ -100,7 +100,7 @@ public final class UpdateActivity extends Activity {
     private static String safeError(Exception e){String m=e.getMessage();if(e instanceof java.net.SocketTimeoutException)return "Connection timed out";if(e instanceof java.net.UnknownHostException)return "Network host unavailable";if(m!=null&&(m.matches("HTTP [0-9]{3}")||Arrays.asList("Untrusted update address","Missing redirect","Too many redirects","Response too large","Unknown release tag","Updates are for the signed production app only","Release integrity information unavailable","No verified APK in release","APK too large","Checksum mismatch","Package or certificate mismatch","APK metadata unreadable","Package name mismatch","Version mismatch","Signing certificate mismatch").contains(m)))return m;return "Network or package processing error";}
     private void show(String message,boolean enabled){runOnUiThread(()->{if(isDestroyed())return;busy=false;status.setText(message);download.setEnabled(enabled);});}
     private static boolean storeDownload(Context context, String url, String digest, long version,
-                                         boolean automatic) throws Exception {
+                                         boolean automatic, java.util.function.IntConsumer progress) throws Exception {
         if (!downloading.compareAndSet(false, true)) return false;
         File part = new File(context.getFilesDir(), "updates/slashpromo-release.apk.part");
         try {
@@ -119,6 +119,8 @@ public final class UpdateActivity extends Activity {
             try (InputStream input = connection.getInputStream(); OutputStream output = new FileOutputStream(part)) {
                 byte[] buffer = new byte[65536];
                 long count = 0;
+                long total = connection.getContentLengthLong();
+                int last = -1;
                 int read;
                 while ((read = input.read(buffer)) != -1) {
                     if (automatic && (Thread.currentThread().isInterrupted()
@@ -127,10 +129,14 @@ public final class UpdateActivity extends Activity {
                     count += read;
                     if (count > 150L * 1024 * 1024) throw new IOException("APK too large");
                     output.write(buffer, 0, read);
+                    int percent = total > 0 ? (int) Math.min(100, count * 100 / total) : -1;
+                    if (progress != null && percent >= 0 && percent != last) progress.accept(percent);
+                    last = percent;
                 }
             } finally {
                 connection.disconnect();
             }
+            if (progress != null) progress.accept(-1);
             verify(context, part, digest, version);
             if (automatic && (Thread.currentThread().isInterrupted() || !AutomaticUpdateService.enabled(context)))
                 return false;
@@ -160,7 +166,7 @@ public final class UpdateActivity extends Activity {
                     && "uploaded".equals(asset.optString("state"))
                     && url.equals(asset.optString("browser_download_url"))
                     && hash.matches("sha256:[a-fA-F0-9]{64}"))
-                return storeDownload(context, url, hash.substring(7), version, true);
+                return storeDownload(context, url, hash.substring(7), version, true, null);
         }
         return false;
     }
@@ -176,7 +182,12 @@ public final class UpdateActivity extends Activity {
         long version = remoteCode;
         new Thread(() -> {
             try {
-                if (storeDownload(getApplicationContext(), address, expectedDigest, version, false)) {
+                boolean stored = storeDownload(getApplicationContext(), address, expectedDigest, version, false,
+                        percent -> runOnUiThread(() -> {
+                            if (!isDestroyed() && !isFinishing()) status.setText(percent < 0
+                                    ? "Verifying APK integrity and signature…" : "Downloading update: " + percent + "%");
+                        }));
+                if (stored) {
                     runOnUiThread(() -> { if (!isDestroyed() && !isFinishing()) ready(savedApk(this)); });
                 } else {
                     runOnUiThread(() -> { if (!isDestroyed() && !isFinishing()) refresh.post(refreshDownload); });
