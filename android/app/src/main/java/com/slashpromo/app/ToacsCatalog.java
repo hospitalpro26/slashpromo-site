@@ -114,6 +114,17 @@ final class ToacsCatalog {
         return false;
     }
 
+    boolean includesSupportedPacksFrom(ToacsCatalog baseline) {
+        for (ToacsCategory category : ToacsCategory.values()) {
+            Entry bundled = baseline.entry(category);
+            if (bundled == null) continue;
+            Entry online = entry(category);
+            if (online == null || online.manifest.optLong("version") < bundled.manifest.optLong("version"))
+                return false;
+        }
+        return true;
+    }
+
     long newestRevision() {
         JSONObject packs = catalog.optJSONObject("packs");
         long newest = 0;
