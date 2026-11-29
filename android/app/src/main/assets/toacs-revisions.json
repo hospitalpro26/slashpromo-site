@@ -1,1 +1,14 @@
-{"skull": 2, "spine": 3, "hands": 3, "brainct": 4, "spinemri": 5, "brainmri": 5, "chestct": 6, "hepatobiliaryct": 6, "renalct": 6, "instruments": 7}
+{
+  "skull": 2,
+  "spine": 3,
+  "hands": 3,
+  "brainct": 4,
+  "spinemri": 5,
+  "brainmri": 5,
+  "chestct": 6,
+  "hepatobiliaryct": 6,
+  "renalct": 6,
+  "instruments": 7,
+  "clinicalcardio": 8,
+  "clinicalresp": 8
+}
