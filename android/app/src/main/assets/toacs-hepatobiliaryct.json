@@ -1,0 +1,247 @@
+[
+  {
+    "id": "SV-TOACS-HEPATOBILIARYCT-001",
+    "topic": "Hepatic metastasis from colorectal cancer",
+    "specialty": "Hepatobiliary & Pancreatic CT",
+    "scenario": "A patient previously treated for colorectal cancer has a new liver lesion during surveillance. Review the contrast CT panel.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the CT and give the leading diagnosis.",
+        "answer": "There is a low-attenuation lesion in the left hepatic lobe. The history and corresponding PET uptake in this example support a colorectal liver metastasis.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "Simple cyst, haemangioma, abscess and primary liver malignancy. Compare enhancement and prior images and account for the underlying cancer.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or clinical assessments would you request?",
+        "answer": "Review full staging imaging and discuss liver MRI if lesion characterization or treatment planning would benefit. Consider tissue only when it would change management.",
+        "marks": 2
+      },
+      {
+        "question": "Give a brief treatment and referral plan.",
+        "answer": "Refer to a colorectal and hepatobiliary multidisciplinary team. Assess resection, ablation or systemic therapy according to distribution, disease elsewhere and fitness.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "ctImage": "hepatobiliaryct/01.jpg",
+    "ctCredit": "Jerry Lorren Dominic et al., figure 1.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC7714745/\nLicense: https://creativecommons.org/licenses/by/3.0/\nAdaptation: Re-encoded to JPEG with source annotations retained.",
+    "guideline": "ACG focal liver lesions guideline\nhttps://doi.org/10.14309/ajg.0000000000002857"
+  },
+  {
+    "id": "SV-TOACS-HEPATOBILIARYCT-002",
+    "topic": "Multiple hepatic cysts with ADPKD",
+    "specialty": "Hepatobiliary & Pancreatic CT",
+    "scenario": "A patient with a family history of kidney disease has incidentally found hepatic lesions. Review the abdominal images.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the CT and give the leading diagnosis.",
+        "answer": "The portal-venous CT shows multiple sharply circumscribed fluid-density liver lesions and renal cysts. The combination suggests associated polycystic liver disease in ADPKD.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "Isolated polycystic liver disease, biliary hamartomas, peribiliary cysts and cystic metastases. Enhancing septa, nodules or irregular walls warrant further evaluation.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or clinical assessments would you request?",
+        "answer": "Review kidney size, blood pressure, renal function and family history. If morphology or diagnosis is uncertain, arrange targeted ultrasound or MRI and specialist assessment.",
+        "marks": 2
+      },
+      {
+        "question": "Give a brief treatment and referral plan.",
+        "answer": "Asymptomatic uncomplicated liver cysts usually need no liver-directed treatment. Manage kidney disease and hypertension. Refer painful, infected or compressive cyst disease for assessment.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "ctImage": "hepatobiliaryct/02.jpg",
+    "ctCredit": "Mégane Chenin et al., figure 15.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC9287528/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded to JPEG with source annotations retained.",
+    "guideline": "ACG focal liver lesions guideline\nhttps://doi.org/10.14309/ajg.0000000000002857"
+  },
+  {
+    "id": "SV-TOACS-HEPATOBILIARYCT-003",
+    "topic": "Pyogenic liver abscess",
+    "specialty": "Hepatobiliary & Pancreatic CT",
+    "scenario": "A patient presents with fever, rigors, right upper-quadrant pain and raised inflammatory markers. Review the portal venous CT.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the CT and give the leading diagnosis.",
+        "answer": "Clustered small hypoattenuating foci and a larger central cavity favour a pyogenic abscess in this setting.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "Amoebic abscess, infected cyst, hydatid disease and necrotic tumour. Imaging alone may not distinguish pyogenic from amoebic disease.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or clinical assessments would you request?",
+        "answer": "Assess sepsis, obtain blood cultures and investigate a biliary, portal or other source. Send aspirate for microbiology if drainage is undertaken.",
+        "marks": 2
+      },
+      {
+        "question": "Give a brief treatment and referral plan.",
+        "answer": "Start prompt empiric antibiotics covering likely enteric organisms and anaerobes, then tailor to cultures. Discuss image-guided drainage and address the source, including biliary obstruction.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "ctImage": "hepatobiliaryct/03.jpg",
+    "ctCredit": "Mégane Chenin et al., figure 26.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC9287528/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded to JPEG with source annotations retained.",
+    "guideline": "Antibiotic guidance for critically ill adults, liver abscess section\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC11369928/"
+  },
+  {
+    "id": "SV-TOACS-HEPATOBILIARYCT-004",
+    "topic": "Chronic calcific pancreatitis",
+    "specialty": "Hepatobiliary & Pancreatic CT",
+    "scenario": "A patient reports recurrent epigastric pain radiating to the back, weight loss and greasy stools. Review the axial CT.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the CT and give the leading diagnosis.",
+        "answer": "The main pancreatic duct is dilated and contains calculi. This is consistent with chronic calcific pancreatitis.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "Pancreatic ductal adenocarcinoma causing obstruction, intraductal papillary mucinous neoplasm and duct stricture. A new focal cutoff or mass requires further evaluation.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or clinical assessments would you request?",
+        "answer": "Assess cause, nutrition, glycaemia and exocrine insufficiency. Consider pancreas-protocol CT, MRCP or EUS for a new mass or atypical duct change.",
+        "marks": 2
+      },
+      {
+        "question": "Give a brief treatment and referral plan.",
+        "answer": "Support smoking and alcohol cessation, provide nutrition support and pancreatic enzymes when exocrine insufficiency is present. Refer for endoscopic or surgical assessment of painful ductal obstruction.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "ctImage": "hepatobiliaryct/04.jpg",
+    "ctCredit": "Yashraj Jain et al., figure 2.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC10758541/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded to JPEG with source annotations retained.",
+    "guideline": "ACG chronic pancreatitis guideline\nhttps://doi.org/10.14309/AJG.0000000000000535"
+  },
+  {
+    "id": "SV-TOACS-HEPATOBILIARYCT-005",
+    "topic": "Hepatocellular carcinoma",
+    "specialty": "Hepatobiliary & Pancreatic CT",
+    "scenario": "An adult with chronic hepatitis C and cirrhosis has a new liver lesion on surveillance. Compare the phases of the CT.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the CT and give the leading diagnosis.",
+        "answer": "The lesion shows arterial hyperenhancement with later relative washout. In an appropriate at-risk patient, these features can support a noninvasive diagnosis of HCC when full criteria are met.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "Intrahepatic cholangiocarcinoma, combined HCC-cholangiocarcinoma, hypervascular metastasis and benign hypervascular nodules.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or clinical assessments would you request?",
+        "answer": "Review multiphasic imaging using an appropriate LI-RADS framework in eligible patients, assess AFP and liver reserve, and stage the tumour. Discuss biopsy for atypical lesions.",
+        "marks": 2
+      },
+      {
+        "question": "Give a brief treatment and referral plan.",
+        "answer": "Refer to the liver tumour board. Select resection, transplantation, ablation, other locoregional therapy or systemic therapy by stage and hepatic reserve.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "ctImage": "hepatobiliaryct/05.jpg",
+    "ctCredit": "Keiko Sakamoto et al., figure 2.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC9616763/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded to JPEG with source annotations retained.",
+    "guideline": "AASLD hepatocellular carcinoma practice guidance\nhttps://pubmed.ncbi.nlm.nih.gov/37199193/"
+  },
+  {
+    "id": "SV-TOACS-HEPATOBILIARYCT-006",
+    "topic": "Hepatic haemangioma",
+    "specialty": "Hepatobiliary & Pancreatic CT",
+    "scenario": "An asymptomatic adult has an incidental liver mass. Review the CT phases.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the CT and give the leading diagnosis.",
+        "answer": "Peripheral nodular enhancement with progressive centripetal filling supports haemangioma. A large lesion may show incomplete central filling.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "Hypervascular metastasis, focal nodular hyperplasia and HCC in an at-risk liver. A continuous rim rather than discrete peripheral nodules raises concern for another diagnosis.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or clinical assessments would you request?",
+        "answer": "Compare prior images. Use multiphasic MRI or another appropriate contrast study if the pattern is atypical. Discuss indeterminate lesions before biopsy.",
+        "marks": 2
+      },
+      {
+        "question": "Give a brief treatment and referral plan.",
+        "answer": "A confidently characterized asymptomatic haemangioma generally needs no treatment. Refer confirmed lesions causing substantial symptoms or complications.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "ctImage": "hepatobiliaryct/06.jpg",
+    "ctCredit": "Arkadiusz Kacała et al., figure 2.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC10972168/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded to JPEG with source annotations retained.",
+    "guideline": "ACG focal liver lesions guideline\nhttps://doi.org/10.14309/ajg.0000000000002857"
+  },
+  {
+    "id": "SV-TOACS-HEPATOBILIARYCT-007",
+    "topic": "Hepatic cystic echinococcosis",
+    "specialty": "Hepatobiliary & Pancreatic CT",
+    "scenario": "A patient with livestock exposure presents with right upper-quadrant discomfort. Review the abdominal images.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the CT and give the leading diagnosis.",
+        "answer": "CT shows a complex partly calcified cystic lesion. The accompanying source images demonstrate daughter cysts, supporting hepatic cystic echinococcosis.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "Simple cyst, pyogenic abscess and mucinous cystic neoplasm. Daughter cysts or detached membranes support echinococcosis.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or clinical assessments would you request?",
+        "answer": "Stage using ultrasound and assess biliary communication and other involved sites as appropriate. Serology may help. Avoid unplanned aspiration.",
+        "marks": 2
+      },
+      {
+        "question": "Give a brief treatment and referral plan.",
+        "answer": "Refer for stage- and size-directed care. Options include surveillance for uncomplicated inactive cysts, albendazole and selected percutaneous or surgical treatment.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "ctImage": "hepatobiliaryct/07.jpg",
+    "ctCredit": "Mégane Chenin et al., figure 29.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC9287528/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded to JPEG with source annotations retained.",
+    "guideline": "WHO cystic echinococcosis treatment guideline\nhttps://www.who.int/publications/i/item/9789240110472"
+  }
+]

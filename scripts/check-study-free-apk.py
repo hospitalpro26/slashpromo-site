@@ -5,7 +5,7 @@ from zipfile import ZipFile
 
 with ZipFile(sys.argv[1]) as apk:
     leaked = [name for name in apk.namelist() if re.match(
-        r"^assets/(toacs(?:[-/]|\.json$)|ecg/|xray/|skull/|spine/|hands/|brainct/|spinemri/|brainmri/|mcqs?(?:[-/.]|$))", name, re.I
+        r"^assets/(toacs(?:[-/]|\.json$)|ecg/|xray/|skull/|spine/|hands/|brainct/|chestct/|hepatobiliaryct/|renalct/|spinemri/|brainmri/|mcqs?(?:[-/.]|$))", name, re.I
     )]
 if leaked:
     sys.exit(f"Study material found in APK: {', '.join(leaked)}")

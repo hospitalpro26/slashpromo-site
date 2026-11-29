@@ -1,0 +1,282 @@
+[
+  {
+    "id": "SV-TOACS-CHESTCT-001",
+    "topic": "Bronchial squamous cell carcinoma",
+    "specialty": "Chest CT",
+    "scenario": "A long-term smoker presents with haemoptysis, weight loss and persistent left lower-zone opacity. Review the contrast CT.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the CT and give the leading diagnosis.",
+        "answer": "A heterogeneous left lower-lobe mass extends into the airway. An obstructing primary bronchial carcinoma is likely. In the source case, biopsy showed squamous cell carcinoma.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "Endobronchial carcinoid, mucus impaction, pulmonary TB and post-obstructive infection. An enhancing obstructive mass warrants tissue sampling.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or clinical assessments would you request?",
+        "answer": "Review contrast staging CT. Discuss bronchoscopy for tissue and EBUS for nodal sampling if appropriate. Complete stage-directed imaging and check performance status.",
+        "marks": 2
+      },
+      {
+        "question": "Give a brief treatment and referral plan.",
+        "answer": "Refer to a lung cancer multidisciplinary team. Treatment depends on stage, pathology and fitness and may include surgery, radiotherapy or systemic therapy. Treat concurrent infection when present.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "ctImage": "chestct/01.jpg",
+    "ctCredit": "Nicholsan Jesiah et al., figure 2.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC13283299/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded to JPEG with source annotations retained.",
+    "guideline": "NICE NG122 Lung cancer\nhttps://www.nice.org.uk/guidance/ng122"
+  },
+  {
+    "id": "SV-TOACS-CHESTCT-002",
+    "topic": "Saddle pulmonary embolism",
+    "specialty": "Chest CT",
+    "scenario": "A patient presents with abrupt dyspnoea, tachycardia and presyncope. Review the CT pulmonary angiogram.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the CT and give the leading diagnosis.",
+        "answer": "A central filling defect straddles the main pulmonary artery bifurcation and extends into both main pulmonary arteries. This is a saddle pulmonary embolus.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "Contrast-mixing artefact, chronic thromboembolic disease and, rarely, pulmonary artery sarcoma. Persistent eccentric webs or mural thrombus suggest chronic disease.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or clinical assessments would you request?",
+        "answer": "Assess blood pressure, oxygenation, signs of hypoperfusion, RV function and cardiac biomarkers. The saddle location alone does not determine clinical risk.",
+        "marks": 2
+      },
+      {
+        "question": "Give a brief treatment and referral plan.",
+        "answer": "Start anticoagulation promptly if safe. Escalate haemodynamic compromise for expert consideration of reperfusion based on bleeding risk and available treatment options.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "ctImage": "chestct/02.jpg",
+    "ctCredit": "Mohammed Y Ishag et al., figure 3.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC12637408/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded to JPEG with source annotations retained.",
+    "guideline": "AHA and ACC acute pulmonary embolism guideline 2026\nhttps://professional.heart.org/en/science-news/2026-guideline-for-the-evaluation-and-management-of-acute-pulmonary-embolism-in-adults"
+  },
+  {
+    "id": "SV-TOACS-CHESTCT-003",
+    "topic": "Bullous emphysema in suspected COPD",
+    "specialty": "Chest CT",
+    "scenario": "An older smoker has progressive exertional dyspnoea and chronic cough. Review the axial lung-window CT.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the CT and give the leading diagnosis.",
+        "answer": "There are large, thin-walled intrapulmonary bullae, particularly on the right, with emphysema. Confirm COPD with post-bronchodilator spirometry.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "Pneumothorax, cystic lung disease and cavitating infection. Locate the lucency relative to the visceral pleural line before assuming it is pleural air.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or clinical assessments would you request?",
+        "answer": "Document post-bronchodilator spirometry, symptom and exacerbation burden, oxygen saturation and smoking history. Consider alpha-1 antitrypsin deficiency testing.",
+        "marks": 2
+      },
+      {
+        "question": "Give a brief treatment and referral plan.",
+        "answer": "Offer smoking cessation, vaccination and pulmonary rehabilitation. Choose maintenance bronchodilators by symptoms and exacerbations. Refer selected symptomatic giant bullae for specialist assessment.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "ctImage": "chestct/03.jpg",
+    "ctCredit": "Ruiyang Huang et al., figure 1.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC12335884/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded to JPEG with source annotations retained.",
+    "guideline": "GOLD COPD report 2026\nhttps://goldcopd.org/2026-gold-report-and-pocket-guide/"
+  },
+  {
+    "id": "SV-TOACS-CHESTCT-004",
+    "topic": "Left lower-lobe atelectasis",
+    "specialty": "Chest CT",
+    "scenario": "An adult with persistent breathlessness has chronic left basal opacity and an apparently small left hilum. Review the axial and coronal CT.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the CT and give the leading diagnosis.",
+        "answer": "The left lower lobe is retracted medially along the spine with clear loss of volume. This is left lower-lobe collapse.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "Pneumonia, pleural effusion and an obstructing tumour or mucus plug. Fissure displacement and reduced lobar volume favour atelectasis.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or clinical assessments would you request?",
+        "answer": "Inspect the lobar bronchus for a cutoff or lesion and compare prior imaging. Discuss bronchoscopy for unexplained persistent collapse or suspected obstruction.",
+        "marks": 2
+      },
+      {
+        "question": "Give a brief treatment and referral plan.",
+        "answer": "Treat the cause. Use airway clearance when secretions are responsible. Bronchoscopy is appropriate when obstruction is suspected or collapse persists despite appropriate care.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "ctImage": "chestct/04.jpg",
+    "ctCredit": "Thomas Saliba et al., figure 2.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC12719216/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded to JPEG with source annotations retained.",
+    "guideline": "Clinical imaging case and NICE lung cancer guideline\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC12719216/\nhttps://www.nice.org.uk/guidance/ng122"
+  },
+  {
+    "id": "SV-TOACS-CHESTCT-005",
+    "topic": "Bronchiectasis and possible ABPA",
+    "specialty": "Chest CT",
+    "scenario": "A patient with poorly controlled asthma has recurrent productive cough and plugs in the sputum. Review the lung-window CT.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the CT and give the leading diagnosis.",
+        "answer": "The airway diameter exceeds that of its accompanying artery, forming a signet ring. This is bronchiectasis. Asthma and mucus plugging raise the possibility of ABPA.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "Postinfectious bronchiectasis, immunodeficiency, cystic fibrosis where appropriate, and traction bronchiectasis in fibrosis. The sign itself does not establish ABPA.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or clinical assessments would you request?",
+        "answer": "Send sputum for culture, check immunoglobulins and consider Aspergillus-specific IgE, total IgE, eosinophils and other ABPA criteria.",
+        "marks": 2
+      },
+      {
+        "question": "Give a brief treatment and referral plan.",
+        "answer": "Teach airway clearance and treat infective exacerbations using prior culture where possible. Refer for confirmation and targeted therapy if ABPA is suspected.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "ctImage": "chestct/05.jpg",
+    "ctCredit": "Kasireddy Sravanthi et al., figure 4.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC11329887/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded to JPEG with source annotations retained.",
+    "guideline": "ERS adult bronchiectasis guideline 2025 and ISHAM ABPA guidance\nhttps://publications.ersnet.org/lookup/pmid/41016738\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC11952734/"
+  },
+  {
+    "id": "SV-TOACS-CHESTCT-006",
+    "topic": "Usual interstitial pneumonia pattern",
+    "specialty": "Chest CT",
+    "scenario": "An older adult presents with progressive exertional dyspnoea, dry cough and fine basal crackles. Review the high-resolution CT.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the CT and give the leading diagnosis.",
+        "answer": "Basal subpleural reticulation, stacked honeycomb cysts and traction bronchiectasis form a UIP pattern.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "Connective-tissue disease-associated ILD, fibrotic hypersensitivity pneumonitis and asbestos-related fibrosis. A UIP pattern alone is insufficient to diagnose idiopathic pulmonary fibrosis.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or clinical assessments would you request?",
+        "answer": "Review exposures, medicines and autoimmune features. Obtain pulmonary function tests including gas transfer and discuss in an ILD multidisciplinary team.",
+        "marks": 2
+      },
+      {
+        "question": "Give a brief treatment and referral plan.",
+        "answer": "Address any underlying cause. Consider antifibrotic therapy for confirmed IPF, pulmonary rehabilitation and supplemental oxygen when indicated.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "ctImage": "chestct/06.jpg",
+    "ctCredit": "Alessandra Chiarenza et al., figure 20.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC6893008/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded to JPEG with source annotations retained.",
+    "guideline": "ATS ERS JRS ALAT guideline on IPF and progressive pulmonary fibrosis\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC9851481/"
+  },
+  {
+    "id": "SV-TOACS-CHESTCT-007",
+    "topic": "Pneumonia with air bronchograms",
+    "specialty": "Chest CT",
+    "scenario": "A patient develops acute fever, productive cough and focal inspiratory crackles. Review the lung-window CT.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the CT and give the leading diagnosis.",
+        "answer": "Air-filled bronchi are visible within dense airspace consolidation. Pneumonia is likely in this clinical setting.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "Atelectasis, organising pneumonia, pulmonary oedema and pneumonic-type adenocarcinoma. The air bronchogram is a sign rather than a microbiological diagnosis.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or clinical assessments would you request?",
+        "answer": "Assess oxygenation and illness severity. Use microbiological tests when severity or risk factors justify them. Assess persistent opacity after recovery when clinically indicated.",
+        "marks": 2
+      },
+      {
+        "question": "Give a brief treatment and referral plan.",
+        "answer": "Start empiric antibiotics appropriate to severity and local susceptibility guidance. Provide oxygen or inpatient care when indicated and reassess the response.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "ctImage": "chestct/07.jpg",
+    "ctCredit": "Alessandra Chiarenza et al., figure 1.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC6893008/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded to JPEG with source annotations retained.",
+    "guideline": "ATS community-acquired pneumonia guideline update\nhttps://academic.oup.com/annalsats/article/23/7/1001/8554088"
+  },
+  {
+    "id": "SV-TOACS-CHESTCT-008",
+    "topic": "Left pneumothorax",
+    "specialty": "Chest CT",
+    "scenario": "A patient with underlying airway disease develops sudden unilateral pleuritic pain and dyspnoea. Review the CT.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the CT and give the leading diagnosis.",
+        "answer": "The left lung edge is separated from the chest wall by pleural gas without traversing vascular markings. This is a left pneumothorax.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "Giant bulla, skin-fold artefact on radiography and pneumothorax ex vacuo in an appropriate setting. CT can locate pleural versus intrapulmonary gas.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or clinical assessments would you request?",
+        "answer": "Assess haemodynamics, oxygenation and respiratory distress first. Suspected tension pneumothorax with instability is a clinical emergency.",
+        "marks": 2
+      },
+      {
+        "question": "Give a brief treatment and referral plan.",
+        "answer": "Treat clinically suspected tension immediately. For stable secondary pneumothorax, seek prompt respiratory review and select observation or drainage according to symptoms, physiology and specialist advice.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "ctImage": "chestct/08.jpg",
+    "ctCredit": "Kasireddy Sravanthi et al., figure 3.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC11329887/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded to JPEG with source annotations retained.",
+    "guideline": "BTS pleural disease guideline\nhttps://www.brit-thoracic.org.uk/clinical-resources/guidelines/pleural-disease/"
+  }
+]

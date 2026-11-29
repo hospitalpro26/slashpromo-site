@@ -4,6 +4,9 @@ package com.slashpromo.app;
 enum ToacsCategory {
     ECG("ecg", "ECG", 30),
     BRAINCT("brainct", "CT Brain", 12),
+    CHESTCT("chestct", "Chest CT", 8),
+    HEPATOBILIARYCT("hepatobiliaryct", "Hepatobiliary & Pancreatic CT", 7),
+    RENALCT("renalct", "Renal CT", 6),
     SPINEMRI("spinemri", "Spine MRI", 10),
     BRAINMRI("brainmri", "Brain MRI", 10),
     XRAY("xray", "General X-rays", 30),
@@ -39,23 +42,27 @@ enum ToacsCategory {
         return this == XRAY || this == SKULL || this == SPINE || this == HANDS;
     }
 
+    boolean isCt() {
+        return this == BRAINCT || this == CHESTCT || this == HEPATOBILIARYCT || this == RENALCT;
+    }
+
     boolean isMri() {
         return this == SPINEMRI || this == BRAINMRI;
     }
 
     String imageCreditKey() {
         if (this == ECG) return "ecgCredit";
-        if (this == BRAINCT) return "ctCredit";
+        if (isCt()) return "ctCredit";
         return isMri() ? "mriCredit" : "xrayCredit";
     }
 
     boolean hasImages() {
-        return this == ECG || this == BRAINCT || isMri() || isRadiograph();
+        return this == ECG || isCt() || isMri() || isRadiograph();
     }
 
     String imageKey() {
         if (this == ECG) return "ecgImage";
-        if (this == BRAINCT) return "ctImage";
+        if (isCt()) return "ctImage";
         return isMri() ? "mriImage" : "xrayImage";
     }
 
