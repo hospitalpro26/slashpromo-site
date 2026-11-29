@@ -577,18 +577,13 @@ public final class LibraryActivity extends Activity {
     private void toacsMenu() {
         menuScreen("TOACS Part-II");
         button("Back to Exam", this::examMenu);
-        menuCard("ECG", "30 clinical ECG stations · offline tracings", () -> examPractice("ecg"), true);
-        if (hasCompleteXrayPack()) menuCard("X-ray", "30 clinical X-ray stations · offline radiographs", () -> examPractice("xray"), true);
-        menuCard("Gastroenterology", "13 practice stations", () -> examPractice("gastroenterology"), true);
-        menuCard("Endocrinology", "9 practice stations", () -> examPractice("endocrinology"), true);
-        menuCard("Rheumatology", "10 practice stations", () -> examPractice("rheumatology"), true);
-        menuCard("Hematology", "7 practice stations", () -> examPractice("hematology"), true);
-        menuCard("Neurology", "9 practice stations", () -> examPractice("neurology"), true);
-        menuCard("Nephrology", "6 practice stations", () -> examPractice("nephrology"), true);
-        menuCard("Toxicology", "13 practice stations", () -> examPractice("toxicology"), true);
-        menuCard("Infectious Diseases", "6 practice stations", () -> examPractice("infectious"), true);
-        menuCard("Miscellaneous", "5 practice stations", () -> examPractice("miscellaneous"), true);
-        menuCard("Mixed Medicine", "10 practice stations", () -> examPractice("mixed"), true);
+        for (ToacsCategory category : ToacsCategory.values()) {
+            if (category == ToacsCategory.XRAY && !hasCompleteXrayPack()) continue;
+            String description = category.bundledStationCount + " practice stations";
+            if (category == ToacsCategory.ECG) description = "30 clinical ECG stations · offline tracings";
+            if (category == ToacsCategory.XRAY) description = "30 clinical X-ray stations · offline radiographs";
+            menuCard(category.title, description, () -> examPractice(category.id), true);
+        }
     }
     private boolean hasCompleteXrayPack() {
         try (InputStream in = getAssets().open("toacs-xray.json");
@@ -618,7 +613,7 @@ public final class LibraryActivity extends Activity {
         button("Back to TOACS Part-II", this::toacsMenu);
         org.json.JSONArray stations = stationPacks.get(section);
         if (stations == null) {
-            try (InputStream in = getAssets().open(section.equals("mixed") ? "toacs.json" : "toacs-" + section + ".json");
+            try (InputStream in = getAssets().open(ToacsCategory.fromId(section).stationFileName());
                  ByteArrayOutputStream out = new ByteArrayOutputStream()) {
                 byte[] buffer = new byte[4096];
                 int count;
