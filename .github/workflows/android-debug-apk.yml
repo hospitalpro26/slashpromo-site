@@ -7,8 +7,7 @@ on:
       - 'scripts/test-ecg-pack.mjs'
       - 'scripts/package-toacs-downloads.py'
       - 'scripts/check-study-free-apk.py'
-      - 'scripts/install-approved-xray-pack.py'
-      - '.github/actions/bundle-xray/action.yml'
+      - 'scripts/extract-released-xray-pack.py'
       - '.github/workflows/android-debug-apk.yml'
   workflow_dispatch:
 
@@ -50,7 +49,13 @@ jobs:
       - name: Verify clinical ECG study sources
         run: |
           node scripts/test-ecg-pack.mjs
-      - uses: ./.github/actions/bundle-xray
+      - name: Extract the exact reviewed X-ray sources from the approved APK
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --retry 3 --max-time 180 \
+            https://github.com/hospitalpro26/slashpromo-site/releases/download/android-42/slashpromo-release.apk \
+            --output "$RUNNER_TEMP/approved-xray-source.apk"
+          python scripts/extract-released-xray-pack.py "$RUNNER_TEMP/approved-xray-source.apk"
       - name: Build separate ZIP downloads and signed-APK catalog
         id: study-packs
         run: |
