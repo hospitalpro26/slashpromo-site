@@ -2,48 +2,48 @@
   {
     "id": "SV-LONG-RESP-B-001",
     "specialty": "Respiratory Medicine",
-    "scenario": "A 23-year-old runner describes dry cough and chest tightness after evening training and occasionally wakes coughing. Present your findings and discuss your approach.",
+    "scenario": "Chief complaints\n• Difficulty in breathing for … years\n• Cough for … months\n• Wheeze and tightness in the chest … months.\n\nTake a focused history and present the case.",
     "findings": [],
     "totalMarks": 0,
     "status": "draft_pending_clinical_review",
     "questions": [
       {
-        "question": "Focused history",
-        "answer": "Ask about exercise, night symptoms, rhinitis, reliever use and prior urgent visits.",
+        "question": "Textbook history",
+        "answer": "History of present illness: According to the statement of the patient, he has been suffering from\ndifficulty in breathing for the last … years. Initially, for a few years, it was episodic, occurring mainly\nduring the winter seasons, and he was asymptomatic in between the attacks. But for the last … years,\nit is persistent with occasional exacerbations. His breathlessness is worse at night and sometimes\nduring the daytime. It is aggravated by cold, dust and activity. There is no history of orthopnea or\nparoxysmal nocturnal dyspnea.\nThe patient also complains of cough which is usually dry, with occasional scanty mucoid sputum\nexpectoration, but no history of hemoptysis. Cough is present throughout the day and night, more on\nexposure to dust or cold. He also experiences wheeze and tightness of the chest during coughing.\nFor severe attack of breathlessness and cough, he was hospitalized twice within the last ... months.\nOn query, the patient agreed that he has occasional attack of running nose and sneezing, more\nmarked on exposure to dust. There is no history of chest pain, weight loss or fever. His bowel and\nbladder habits are normal.\nHistory of past illness: He is non-hypertensive, no history suggestive of cardiac illness or reflux\nesophagitis.\nFamily history: His brother is suffering from bronchial asthma and food allergy.\nPersonal history: He is a school teacher, smokes 10 to 15 cigarettes daily for the last 10 years. There\nis no history of exposure to cotton, coal, etc.\nDrug history: He uses bronchodilator and steroid inhalers, and used to take tablets like aminophylline,\nketotifen and montelukast.",
         "marks": 0
       },
       {
-        "question": "Examination findings",
-        "answer": "Between episodes the chest is clear. During symptoms there is widespread expiratory wheeze.",
+        "question": "Textbook examination findings",
+        "answer": "• The patient is dyspneic\n• Decubitus is propped up\n• No anemia, jaundice, cyanosis, edema, clubbing, koilonychia or leukonychia\n• No lymphadenopathy or thyromegaly\n• Neck vein: Not engorged\n• Purse lip: Absent\n• Nasal polyp: Present on both sides\n• Pulse: 120/min\n• BP: 120/70 mm Hg\n• Respiratory rate: 24/min.\nSystemic Examination\nRespiratory system\nInspection:\n• Shape of the chest—Normal\n• There is indrawing of intercostal spaces, suprasternal and supraclavicular excavation and prominent\naccessory muscles of respiration.\nPalpation:\n• Trachea: Central. Tracheal tug absent\n• Apex beat: In the left 5th intercostal space in midclavicular line, 8 cm from midsternal line, normal\nin character\n• Chest expansion: Reduced\n• Vocal fremitus: Normal.\nPercussion:\n• Percussion note: hyperresonance in both sides\n• Area of liver dullness: In 5th ICS in the right midclavicular line\n• Area of cardiac dullness: Normal.\nAuscultation:\n• Breath sound: Vesicular with prolonged expiration\n• Vocal resonance: Normal\n• Added sounds: High pitched rhonchi are present in both sides of the chest, more marked on\nexpiration.\nFET (forced expiratory time): > 6 seconds (normally <6 seconds).\nExamination of other systems reveals no abnormalities.",
         "marks": 0
       },
       {
-        "question": "Case summary",
-        "answer": "Variable respiratory symptoms make asthma likely.",
+        "question": "Textbook case presentation and diagnosis",
+        "answer": "Mr …, 50 years old, school teacher, normotensive, nondiabetic, hailing from …, presented with difficulty\nin breathing, cough, wheeze and tightness of the chest for the last … years. Initially, for few years, it was\nepisodic, occurring mainly during the winter seasons, and he was asymptomatic in between the attacks.\nBut for the last … years, it is persistent with occasional exacerbations. His breathlessness is worse at\nnight and sometimes during the daytime. It is aggravated by cold, dust and activity. There is no history\nof orthopnea or paroxysmal nocturnal dyspnea. The patient also complains of cough which is usually\ndry, with occasional scanty mucoid sputum expectoration, but no history of hemoptysis. Cough is present\nthroughout the day and night, more on exposure to dust or cold. He also experiences wheeze and tightness\nof the chest during coughing. For severe attack of breathlessness and cough, he was hospitalized twice\nwithin the last ... months. On query, the patient agreed that he has occasional attack of running nose and\nsneezing, most marked on exposure to dust. There is no history of chest pain, weight loss or fever. His\nbowel and bladder habits are normal. There is no history suggestive of cardiac illness or reflux\noesophagitis. His brother is suffering from bronchial asthma and food allergy. He smokes 10 to 15\ncigarettes daily for the last 10 years. There is no history of exposure to cotton, coal, etc. He uses\nbronchodilator and steroid inhalers, and used to take tablets like aminophylline, ketotifen and montelukast.\nOn examination, general examination (mention as above).\nSystemic examination (mention as above).\nMy diagnosis is chronic bronchial asthma.",
         "marks": 0
       },
       {
-        "question": "Differential diagnosis",
-        "answer": "Consider inducible laryngeal obstruction and other causes of exertional dyspnoea.",
+        "question": "Textbook differential and viva",
+        "answer": "Q. What is your differential diagnosis?\nA. COPD (Chronic obstructive pulmanary disease).\nQ. Why not chronic bronchitis?\nA. In chronic bronchitis, there is presence of cough with sputum production not attributable to other\ncauses, on most of the days for at least 3 consecutive months in a year for at least 2 successive years.\nQ. Why not cardiac asthma?\nA. Cardiac asthma means left ventricular failure in which the patient usually presents with sudden\nsevere dyspnea and cough with profuse mucoid expectoration. On examination, there are bilateral\nbasal crepitations and no rhonchi or wheeze.",
         "marks": 0
       },
       {
-        "question": "Investigations",
-        "answer": "Seek objective variability on spirometry or serial peak flow before treatment when feasible.",
+        "question": "Textbook investigations (historical)",
+        "answer": "First-edition teaching text. Use current guidance for diagnostic thresholds and test selection.\n\nQ. What investigations do you want to do in bronchial asthma?\nA. As follows:\n1. Full blood count.\n2. X-ray chest of PA view.\n3. Sputum for eosinophil count.\n4. Lung function tests:\n• Spirometry with reversibility test: Forced expiratory volium income second (FEV1) and\nForced vital capacity (FVC) are reduced. Ratio of FEV1/FVC is also reduced. FEV1 or\nFVC shows >15% and 200 mL improvement after inhalation of bronchodilator (reversibility\ntest). According to Global Initiative for Asthma (GINA), a >12% increase in FEV1 after\nbronchodilator indicates asthma.\n• PEFR: Reduced. It improves >15% after reversibility test. It may show diurnal variation\n(seen on waking and before bronchodilator, at afternoon and before going to bed. It shows\nwide diurnal variation, characteristic of bronchial asthma. Fall of PEF > 20% in early\nmorning is known as morning dipping. It is characteristic of uncontrolled bronchial asthma).\n• Exercise test (fall of FEV1 or PEFR > 15% after 6 minutes exercise indicates exercise\ninduced asthma).\n• Carbon monoxide transfer test (normal in asthma).\n5. Blood gas analysis: PaO2 (reduced )and PaCO2 (raised or normal).\n6. Bronchoprovocation test (with methacholine or histamine or hypertonic saline – fall of FEV1\n> 20% indicates hyperresponsiveness of airways. This is found in cough variant asthma, mild\nintermittent asthma, chronic bronchitis with hyperresponsive airways). It is useful when asthma\nis suspected, but spirometry is not diagnostic.\n7. Skin prick test.\n8. Allergen provocation tests.\n9. Serum IgE level.\n10. ECG (to exclude RVH in cor pulmonale).",
         "marks": 0
       },
       {
-        "question": "Management discussion",
-        "answer": "Review inhaled corticosteroid-containing treatment, technique and a written action plan.",
+        "question": "Current management discussion",
+        "answer": "The case describes breathlessness, tachycardia and accessory muscle use. Assess urgently for an exacerbation, including oxygen saturation, speech, air entry and peak flow when safe. Escalate care according to severity. For ongoing care, review an inhaled corticosteroid-containing regimen, inhaler technique, smoking cessation and a written action plan.",
         "marks": 0
       },
       {
-        "question": "Viva question",
-        "answer": "Why repeat spirometry? A normal result between symptomatic periods may miss variable obstruction.",
+        "question": "Source and current guideline",
+        "answer": "ABM Abdullah, Long Cases in Clinical Medicine, 1st edition, Jaypee Brothers Medical Publishers, printed pp. 59–61 (PDF pp. 75–77). Reproduced with permission confirmed by the project owner.\n\nThe current management discussion is a separate Slashview teaching note.",
         "marks": 0
       }
     ],
-    "guideline": "https://ginasthma.org/2026-gina-strategy-report/"
+    "guideline": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf"
   },
   {
     "id": "SV-LONG-RESP-B-002",
