@@ -1075,16 +1075,48 @@ public final class LibraryActivity extends Activity {
         new AlertDialog.Builder(this)
                 .setTitle("Case sections")
                 .setItems(titles, (dialog, index) -> {
-                    TextView answer = longCaseAnswer(stages.optJSONObject(index).optString("answer"), formatAsthma);
-                    answer.setPadding(dp(24), dp(12), dp(24), dp(12));
-                    android.text.util.Linkify.addLinks(answer, android.text.util.Linkify.WEB_URLS);
+                    LinearLayout content = new LinearLayout(this);
+                    content.setOrientation(LinearLayout.VERTICAL);
+                    content.setPadding(dp(24), dp(12), dp(24), dp(12));
+                    addCaseAnswer(content, stages.optJSONObject(index).optString("answer"), formatAsthma);
                     ScrollView scroll = new ScrollView(this);
-                    scroll.addView(answer);
+                    scroll.addView(content);
                     new AlertDialog.Builder(this).setTitle(titles[index]).setView(scroll)
                             .setNegativeButton("Case sections", (closed, which) -> showLongCaseSections(stages, formatAsthma))
                             .setPositiveButton("Close", null).show();
                 })
                 .setNegativeButton("Close", null).show();
+    }
+
+    private void addCaseAnswer(LinearLayout container, String text, boolean formatAsthma) {
+        if (formatAsthma) {
+            java.util.regex.Matcher pairs = java.util.regex.Pattern.compile(
+                    "(?ms)^[\\t ]*(Q\\..*?)^[\\t ]*(A\\..*?)(?=^[\\t ]*Q\\.|\\z)")
+                    .matcher(text);
+            if (pairs.find()) {
+                if (pairs.start() > 0) {
+                    container.addView(longCaseAnswer(text.substring(0, pairs.start()).trim(), true));
+                }
+                do {
+                    container.addView(longCaseAnswer(pairs.group(1).trim(), true));
+                    TextView answer = longCaseAnswer(pairs.group(2).trim(), true);
+                    answer.setVisibility(View.GONE);
+                    Button revealAnswer = new Button(this);
+                    revealAnswer.setAllCaps(false);
+                    revealAnswer.setText("Reveal answer");
+                    revealAnswer.setOnClickListener(view -> {
+                        answer.setVisibility(View.VISIBLE);
+                        revealAnswer.setVisibility(View.GONE);
+                    });
+                    container.addView(revealAnswer);
+                    container.addView(answer);
+                } while (pairs.find());
+                return;
+            }
+        }
+        TextView answer = longCaseAnswer(text, formatAsthma);
+        android.text.util.Linkify.addLinks(answer, android.text.util.Linkify.WEB_URLS);
+        container.addView(answer);
     }
 
     private boolean isAbdullahAsthma(org.json.JSONObject station) {
@@ -1243,8 +1275,8 @@ public final class LibraryActivity extends Activity {
         body.addView(reveal);
         reveal.setOnClickListener(view -> {
             body.removeView(reveal);
-            body.addView(longCaseAnswer(!section.equals("mixed") ? question.optString("answer") : station.optString(keys[stage]),
-                    isAbdullahAsthma(station)));
+            addCaseAnswer(body, !section.equals("mixed") ? question.optString("answer") : station.optString(keys[stage]),
+                    isAbdullahAsthma(station));
             if (stage + 1 < stageCount) {
                 stationPrompt(section, number, station, stage + 1);
             } else {
