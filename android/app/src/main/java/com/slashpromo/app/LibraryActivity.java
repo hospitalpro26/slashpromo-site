@@ -578,10 +578,11 @@ public final class LibraryActivity extends Activity {
         menuScreen("TOACS Part-II");
         button("Back to Exam", this::examMenu);
         for (ToacsCategory category : ToacsCategory.values()) {
-            if (category == ToacsCategory.XRAY && !hasCompleteXrayPack()) continue;
+            if (category == ToacsCategory.XRAY && !installedToacs(category) && !hasCompleteXrayPack()) continue;
             String description = category.bundledStationCount + " practice stations";
             if (category == ToacsCategory.ECG) description = "30 clinical ECG stations · offline tracings";
             if (category == ToacsCategory.XRAY) description = "30 clinical X-ray stations · offline radiographs";
+            if (installedToacs(category)) description += " · Downloaded";
             menuCard(category.title, description, () -> examPractice(category.id), true);
         }
     }
@@ -608,12 +609,31 @@ public final class LibraryActivity extends Activity {
 
     private static final String TOACS_SAVED = "offlineStudy.toacsSaved";
 
+    // Prefer a complete locally installed pack; preserve legacy APK compatibility.
+    private boolean installedToacs(ToacsCategory category) {
+        return new ToacsPackStore(this).hasInstalledFiles(category);
+    }
+
+    private InputStream openToacsStations(ToacsCategory category) throws IOException {
+        ToacsPackStore store = new ToacsPackStore(this);
+        if (store.hasInstalledFiles(category)) return store.openStations(category);
+        return getAssets().open(category.stationFileName());
+    }
+
+    private InputStream openToacsImage(ToacsCategory category, String path) throws IOException {
+        ToacsPackStore store = new ToacsPackStore(this);
+        if (store.hasInstalledFiles(category)) return store.openImage(category, path);
+        return getAssets().open(path);
+    }
+
     private void examPractice(String section) {
         menuScreen(stationSectionTitle(section));
         button("Back to TOACS Part-II", this::toacsMenu);
-        org.json.JSONArray stations = stationPacks.get(section);
+        // Refresh on entry so newly installed packs are visible without restarting.
+        stationPacks.remove(section);
+        org.json.JSONArray stations = null;
         if (stations == null) {
-            try (InputStream in = getAssets().open(ToacsCategory.fromId(section).stationFileName());
+            try (InputStream in = openToacsStations(ToacsCategory.fromId(section));
                  ByteArrayOutputStream out = new ByteArrayOutputStream()) {
                 byte[] buffer = new byte[4096];
                 int count;
@@ -672,14 +692,14 @@ public final class LibraryActivity extends Activity {
         if (!path.matches("xray/[a-zA-Z0-9_-]+[.](png|jpg|webp)")) return;
         android.graphics.BitmapFactory.Options options = new android.graphics.BitmapFactory.Options();
         options.inJustDecodeBounds = true;
-        try (InputStream in = getAssets().open(path)) {
+        try (InputStream in = openToacsImage(ToacsCategory.XRAY, path)) {
             android.graphics.BitmapFactory.decodeStream(in, null, options);
         } catch (IOException error) { return; }
         if (options.outWidth <= 0 || options.outHeight <= 0) return;
         options.inSampleSize = 1;
         while ((long)(options.outWidth/options.inSampleSize)*(options.outHeight/options.inSampleSize)>8000000L) options.inSampleSize *= 2;
         options.inJustDecodeBounds = false;
-        try (InputStream in = getAssets().open(path)) {
+        try (InputStream in = openToacsImage(ToacsCategory.XRAY, path)) {
             Bitmap bitmap = android.graphics.BitmapFactory.decodeStream(in, null, options);
             if (bitmap == null) throw new IOException("Invalid radiograph");
             LinearLayout content = new LinearLayout(this);
@@ -702,12 +722,12 @@ public final class LibraryActivity extends Activity {
         if(!path.matches("ecg/[a-zA-Z0-9_-]+\\.(png|jpg|webp)"))return;
         android.graphics.BitmapFactory.Options options=new android.graphics.BitmapFactory.Options();
         options.inJustDecodeBounds=true;
-        try(InputStream bounds=getAssets().open(path)){android.graphics.BitmapFactory.decodeStream(bounds,null,options);}
+        try(InputStream bounds=openToacsImage(ToacsCategory.ECG, path)){android.graphics.BitmapFactory.decodeStream(bounds,null,options);}
         catch(IOException error){return;}
         options.inSampleSize=1;
         while((long)(options.outWidth/options.inSampleSize)*(options.outHeight/options.inSampleSize)>8000000L)options.inSampleSize*=2;
         options.inJustDecodeBounds=false;
-        try(InputStream in=getAssets().open(path)) {
+        try(InputStream in=openToacsImage(ToacsCategory.ECG, path)) {
             Bitmap bitmap=android.graphics.BitmapFactory.decodeStream(in,null,options);
             if(bitmap==null)throw new IOException("Invalid ECG image");
             LinearLayout content=new LinearLayout(this);content.setOrientation(LinearLayout.VERTICAL);
