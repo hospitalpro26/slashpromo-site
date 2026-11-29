@@ -1,0 +1,48 @@
+[
+  {
+    "id": "SV-LONG-CARDIO-001",
+    "specialty": "Cardiology",
+    "scenario": "A 39-year-old schoolteacher reports worsening exertional breathlessness over nine months and intermittent palpitations. Take a focused history, describe the examination you would perform, and present your working diagnosis.",
+    "findings": [],
+    "totalMarks": 0,
+    "status": "draft_pending_clinical_review",
+    "questions": [
+      {
+        "question": "Focused history",
+        "answer": "Ask about baseline exercise tolerance, orthopnoea, nocturnal breathlessness, palpitations, haemoptysis, prior rheumatic fever and any embolic symptoms.",
+        "marks": 0
+      },
+      {
+        "question": "Examination findings",
+        "answer": "The pulse is irregularly irregular. At the apex, an opening snap is followed by a low-pitched mid-diastolic murmur, best heard in the left lateral position.",
+        "marks": 0
+      },
+      {
+        "question": "Case summary",
+        "answer": "Progressive exertional dyspnoea with signs of mitral stenosis and an irregular rhythm suggestive of atrial fibrillation.",
+        "marks": 0
+      },
+      {
+        "question": "Differential diagnosis",
+        "answer": "Consider other causes of an apical diastolic murmur, including increased flow across the mitral valve and a left atrial myxoma. Consider other cardiac and respiratory causes of dyspnoea.",
+        "marks": 0
+      },
+      {
+        "question": "Investigations",
+        "answer": "Obtain ECG and transthoracic echocardiography. Assess valve area, mean gradient with heart rate, valve anatomy, mitral regurgitation and pulmonary pressure.",
+        "marks": 0
+      },
+      {
+        "question": "Management discussion",
+        "answer": "Assess congestion and rate control needs. Discuss stroke prevention if atrial fibrillation is confirmed and refer symptomatic clinically severe disease to a valve team to assess suitability for intervention.",
+        "marks": 0
+      },
+      {
+        "question": "Viva question",
+        "answer": "Why does a fast heart rate worsen symptoms? A shorter diastole increases the transmitral gradient at a given flow and can raise left atrial pressure.",
+        "marks": 0
+      }
+    ],
+    "guideline": "https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/All-ESC-Practice-Guidelines/Valvular-Heart-Disease"
+  }
+]
