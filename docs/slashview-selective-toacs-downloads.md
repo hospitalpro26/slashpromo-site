@@ -59,3 +59,9 @@ only inside the archive. Confirm rights and review status before hosting content
 - Inspect APK contents and size; test signed update on real Android device.
 - Build and release only after review. No production deployment on this branch
   has been performed or verified.
+
+## Subsequent branch changes
+- ToacsDownloadController: explicit per-category DownloadManager enqueue, durable job lookup, progress and completed descriptor access. No automatic enqueue.
+- ToacsArchiveVerifier: bounded private copy with trusted archive length and SHA-256 checks.
+- LibraryActivity: installed-pack reader and clinical image access, legacy bundled fallback, refresh on category entry. Presence checks are not independent integrity validation; ensure installation/recovery and reader access are serialized. Reader integration is untested.
+- Outstanding: authenticated catalog, pack generator/hosting, explicit download UI, controller-to-installer orchestration, recovery and removal, eliminating legacy bundled assets, version/cache synchronization, and release gates. Do not represent DownloadManager as supporting explicit manual pause/resume without implementing that capability.
