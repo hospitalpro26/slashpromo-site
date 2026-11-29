@@ -423,7 +423,7 @@
     "id": "SV-TOACS-INSTRUMENT-013",
     "topic": "Direct ophthalmoscope (fundoscope)",
     "specialty": "Instruments",
-    "scenario": "A patient with diabetes and visual symptoms is examined with a handheld optical instrument. Identify it.",
+    "scenario": "A patient with diabetes and visual symptoms needs fundus examination. Identify the instrument on the left and distinguish it from the otoscope on the right.",
     "findings": [],
     "questions": [
       {
@@ -451,7 +451,7 @@
     "learningPoints": [],
     "status": "source_review_complete",
     "instrumentImage": "instruments/13.jpg",
-    "instrumentCredit": "My Community (Mycommunitysg).\nSource: https://commons.wikimedia.org/wiki/File:Keeler_Vista_20_Ophthalmoscope_3.6v.jpg\nLicense: https://creativecommons.org/licenses/by/4.0/deed.en\nAdaptation: Resized or converted to JPEG.",
+    "instrumentCredit": "James Heilman, MD.\nSource: https://commons.wikimedia.org/wiki/File:Ophthalmoscope_Otoscope08.JPG\nLicense: Public domain dedication by the copyright holder, as documented on Commons.\nAdaptation: Resized or converted to JPEG.",
     "guideline": "MSD Manual ophthalmological evaluation\nhttps://www.msdmanuals.com/professional/eye-disorders/approach-to-the-ophthalmologic-patient/evaluation-of-the-ophthalmologic-patient"
   },
   {
