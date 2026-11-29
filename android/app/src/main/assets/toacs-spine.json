@@ -1,0 +1,292 @@
+[
+  {
+    "id": "SV-TOACS-SPINE-001",
+    "specialty": "Spine & Hip X-rays",
+    "topic": "Cervical spondylosis",
+    "scenario": "An older patient has neck stiffness and pain radiating into an upper limb with neck movement.",
+    "findings": [],
+    "totalMarks": 10,
+    "questions": [
+      {
+        "question": "Describe the radiograph and give the most likely diagnosis.",
+        "answer": "The lateral film shows multilevel degenerative changes with anterior osteophytes, including a prominent C3–C4 anterior osteophyte. The appearance supports cervical spondylosis.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations or assessments would you request?",
+        "answer": "Examine dermatomes, myotomes and reflexes, and look for myelopathy. MRI is appropriate for progressive deficits, suspected cord compression or persistent radicular symptoms when it will change management.",
+        "marks": 3
+      },
+      {
+        "question": "Outline initial management and referral priorities.",
+        "answer": "Offer graded activity, physiotherapy and appropriate analgesia for uncomplicated disease. Urgently refer progressive weakness, gait disturbance or other signs of cervical myelopathy.",
+        "marks": 3
+      }
+    ],
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "xrayImage": "spine/01.jpg",
+    "xrayCredit": "Sui-Ling Perez et al., Anterior cervical osteophyte-related dysphagia in a long-term growth hormone user: a case report, figure 1.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC13375183/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded."
+  },
+  {
+    "id": "SV-TOACS-SPINE-002",
+    "specialty": "Spine & Hip X-rays",
+    "topic": "L5–S1 degenerative disc disease",
+    "scenario": "A patient has chronic mechanical low-back pain without red flags.",
+    "findings": [],
+    "totalMarks": 10,
+    "questions": [
+      {
+        "question": "Describe the radiograph and give the most likely diagnosis.",
+        "answer": "There is narrowing of the L5–S1 intervertebral disc space on the lateral film, consistent with lower lumbar disc degeneration.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations or assessments would you request?",
+        "answer": "Assess for neurological deficit and serious alternative causes. Correlate imaging with symptoms and avoid routine advanced imaging in uncomplicated mechanical pain.",
+        "marks": 3
+      },
+      {
+        "question": "Outline initial management and referral priorities.",
+        "answer": "Encourage continued activity and exercise-based rehabilitation. Tailor analgesia to risk and escalate if symptoms persist, function deteriorates or neurological deficits appear.",
+        "marks": 3
+      }
+    ],
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "xrayImage": "spine/02.jpg",
+    "xrayCredit": "Michael W. Hasz, Diagnostic Testing for Degenerative Disc Disease, figure 1.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC3401540/\nLicense: https://creativecommons.org/licenses/by/3.0/\nAdaptation: Re-encoded."
+  },
+  {
+    "id": "SV-TOACS-SPINE-003",
+    "specialty": "Spine & Hip X-rays",
+    "topic": "Femoral-head avascular necrosis",
+    "scenario": "A patient with prior glucocorticoid exposure has persistent groin pain and restricted hip internal rotation.",
+    "findings": [],
+    "totalMarks": 10,
+    "questions": [
+      {
+        "question": "Describe the radiograph and give the most likely diagnosis.",
+        "answer": "The AP pelvis shows a subchondral crescent in the left femoral head, indicating a subchondral fracture in osteonecrosis. Compare the opposite hip for additional abnormalities.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations or assessments would you request?",
+        "answer": "Obtain dedicated hip views and use MRI where early disease, bilateral involvement or staging requires clarification. Review steroid, alcohol, trauma and haemoglobinopathy history.",
+        "marks": 3
+      },
+      {
+        "question": "Outline initial management and referral priorities.",
+        "answer": "Refer to orthopaedics for stage-based assessment. Joint-preserving treatment may be suitable before collapse, while advanced symptomatic collapse may require arthroplasty.",
+        "marks": 3
+      }
+    ],
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "xrayImage": "spine/03.jpg",
+    "xrayCredit": "Saeed Nasher et al., Bilateral Avascular Necrosis of the Femoral Head in a Patient With Sickle Cell Trait: A Case Report, figure 1.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC13078664/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded."
+  },
+  {
+    "id": "SV-TOACS-SPINE-004",
+    "specialty": "Spine & Hip X-rays",
+    "topic": "Ankylosing spondylitis",
+    "scenario": "A patient reports longstanding back stiffness beginning before age 40, improvement with exercise and reduced spinal mobility.",
+    "findings": [],
+    "totalMarks": 10,
+    "questions": [
+      {
+        "question": "Describe the radiograph and give the most likely diagnosis.",
+        "answer": "Bridging marginal syndesmophytes produce a bamboo-spine appearance on the frontal film. With the history this supports advanced radiographic axial spondyloarthritis.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations or assessments would you request?",
+        "answer": "Assess sacroiliac imaging and relevant extra-articular symptoms, CRP and examination. HLA-B27 can support assessment and MRI is useful if plain films are inconclusive.",
+        "marks": 3
+      },
+      {
+        "question": "Outline initial management and referral priorities.",
+        "answer": "Refer to rheumatology, encourage regular exercise and physiotherapy, and consider NSAIDs if suitable. Persistent active disease may require targeted therapy.",
+        "marks": 3
+      }
+    ],
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "xrayImage": "spine/04.jpg",
+    "xrayCredit": "Vishal U Telrandhe et al., Effectiveness of Physiotherapy Exercises on Pain, Range of Motion, and Quality of Life in Patients With Ankylosing Spondylitis: A Case Report, figure 1.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC10907322/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded."
+  },
+  {
+    "id": "SV-TOACS-SPINE-005",
+    "specialty": "Spine & Hip X-rays",
+    "topic": "Generalised osteopenia with vertebral fragility fractures",
+    "scenario": "An older adult reports height loss and new back pain after a minor strain.",
+    "findings": [],
+    "totalMarks": 10,
+    "questions": [
+      {
+        "question": "Describe the radiograph and give the most likely diagnosis.",
+        "answer": "The films show generalised reduced bone density and multiple thoracolumbar vertebral height losses, consistent with fragility compression fractures in this setting.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations or assessments would you request?",
+        "answer": "Assess neurological function, fracture history and secondary causes. Consider DXA for baseline measurement and MRI if fracture acuity, malignancy or neurological compromise is uncertain.",
+        "marks": 3
+      },
+      {
+        "question": "Outline initial management and referral priorities.",
+        "answer": "Provide safe pain control and mobilisation, review falls risk and institute fracture-prevention therapy as appropriate. New neurological deficits warrant urgent assessment.",
+        "marks": 3
+      }
+    ],
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "xrayImage": "spine/05.jpg",
+    "xrayCredit": "Gabriel Siu Nam Ng et al., Undiagnosed Osteoporotic Vertebral Fractures in an Octogenarian During the Coronavirus Disease Pandemic, figure 1.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC10162351/\nLicense: https://creativecommons.org/licenses/by/3.0/\nAdaptation: Re-encoded."
+  },
+  {
+    "id": "SV-TOACS-SPINE-006",
+    "specialty": "Spine & Hip X-rays",
+    "topic": "Dynamic lumbar spondylolisthesis",
+    "scenario": "A patient has mechanical back pain and intermittent leg symptoms, worse with standing and extension.",
+    "findings": [],
+    "totalMarks": 10,
+    "questions": [
+      {
+        "question": "Describe the radiograph and give the most likely diagnosis.",
+        "answer": "Alignment changes between the lateral positions, showing motion-dependent anterolisthesis. Compare the posterior vertebral-body margins across the series.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations or assessments would you request?",
+        "answer": "Record neurological findings and assess function. MRI is useful if persistent radiculopathy, claudication or neurological deficit suggests clinically significant canal narrowing.",
+        "marks": 3
+      },
+      {
+        "question": "Outline initial management and referral priorities.",
+        "answer": "Start rehabilitation and appropriate analgesia in stable patients. Refer persistent disabling symptoms or progressive deficits, and treat suspected cauda equina syndrome as an emergency.",
+        "marks": 3
+      }
+    ],
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "xrayImage": "spine/06.jpg",
+    "xrayCredit": "Michael W. Hasz, Diagnostic Testing for Degenerative Disc Disease, figure 2.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC3401540/\nLicense: https://creativecommons.org/licenses/by/3.0/\nAdaptation: Re-encoded."
+  },
+  {
+    "id": "SV-TOACS-SPINE-007",
+    "specialty": "Spine & Hip X-rays",
+    "topic": "Cervical diffuse idiopathic skeletal hyperostosis",
+    "scenario": "An older adult has spinal stiffness and slowly progressive difficulty swallowing solids.",
+    "findings": [],
+    "totalMarks": 10,
+    "questions": [
+      {
+        "question": "Describe the radiograph and give the most likely diagnosis.",
+        "answer": "The lateral cervical radiograph shows thick flowing anterior ossification bridging several vertebral levels, consistent with cervical DISH.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations or assessments would you request?",
+        "answer": "Assess swallowing safety and alternative causes of dysphagia. Consider CT for anatomic definition and specialist swallowing or ENT assessment where appropriate.",
+        "marks": 3
+      },
+      {
+        "question": "Outline initial management and referral priorities.",
+        "answer": "Provide symptom-directed care, swallow support and referral for significant dysphagia. New pain after even minor trauma in an ankylosed spine requires urgent fracture assessment.",
+        "marks": 3
+      }
+    ],
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "xrayImage": "spine/07.jpg",
+    "xrayCredit": "Jessica T. Bakker et al., Morphological characteristics of diffuse idiopathic skeletal hyperostosis in the cervical spine, figure 1.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC5695822/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Selected radiograph panel and re-encoded."
+  },
+  {
+    "id": "SV-TOACS-SPINE-008",
+    "specialty": "Spine & Hip X-rays",
+    "topic": "Advanced left hip osteoarthritis",
+    "scenario": "A patient with remote hip trauma has progressive groin pain on weight bearing and markedly restricted hip rotation.",
+    "findings": [],
+    "totalMarks": 10,
+    "questions": [
+      {
+        "question": "Describe the radiograph and give the most likely diagnosis.",
+        "answer": "There is severe left hip joint-space loss with osteophyte formation and femoral-head deformity, consistent with advanced secondary hip osteoarthritis.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations or assessments would you request?",
+        "answer": "Assess function and gait and review appropriate AP pelvis and dedicated hip views when planning treatment. Consider alternative causes if the symptoms are atypical.",
+        "marks": 3
+      },
+      {
+        "question": "Outline initial management and referral priorities.",
+        "answer": "Offer exercise therapy, walking aids and appropriate analgesia. Refer for arthroplasty assessment if symptoms and disability remain significant.",
+        "marks": 3
+      }
+    ],
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "xrayImage": "spine/08.jpg",
+    "xrayCredit": "Amir Mirnateghi et al., Post-traumatic End-Stage Hip Osteoarthritis Decades After an Adolescent Gunshot Wound Treated With Direct Anterior Total Hip Arthroplasty: A Case Report, figure 1.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC13005445/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Selected radiograph panel and re-encoded."
+  },
+  {
+    "id": "SV-TOACS-SPINE-009",
+    "specialty": "Spine & Hip X-rays",
+    "topic": "Degenerative lumbar scoliosis",
+    "scenario": "An older adult has chronic back pain, loss of standing balance and intermittent leg pain on walking.",
+    "findings": [],
+    "totalMarks": 10,
+    "questions": [
+      {
+        "question": "Describe the radiograph and give the most likely diagnosis.",
+        "answer": "The AP lumbar radiograph shows coronal lumbar curvature with degenerative change. Assess overall coronal and sagittal alignment on standing full-spine views.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations or assessments would you request?",
+        "answer": "Measure the Cobb angle on suitable standing films, document neurological status and obtain MRI if significant stenosis or radiculopathy is suspected.",
+        "marks": 3
+      },
+      {
+        "question": "Outline initial management and referral priorities.",
+        "answer": "Use symptom-directed rehabilitation and analgesia. Refer for progressive deformity, neurological deficit or substantial disability despite conservative treatment.",
+        "marks": 3
+      }
+    ],
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "xrayImage": "spine/09.jpg",
+    "xrayCredit": "Guna pratheep Kalanchiam et al., A Staged-OLIF approach can minimize construct lengths in adult spinal deformity- A case series and literature review, figure 3.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC12513403/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Selected radiograph panel and re-encoded."
+  },
+  {
+    "id": "SV-TOACS-SPINE-010",
+    "specialty": "Spine & Hip X-rays",
+    "topic": "Vertebral compression fracture in an ankylosed spine",
+    "scenario": "An adult with a rigid spine develops new focal thoracolumbar pain after a low-energy fall.",
+    "findings": [],
+    "totalMarks": 10,
+    "questions": [
+      {
+        "question": "Describe the radiograph and give the most likely diagnosis.",
+        "answer": "The lateral radiograph shows a T12 compression deformity on a background of bridging syndesmophytes. In an ankylosed spine a more extensive unstable injury is possible.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations or assessments would you request?",
+        "answer": "Use spinal precautions and obtain urgent CT assessment, with MRI as indicated for neural or ligamentous injury. Document serial neurological examinations.",
+        "marks": 3
+      },
+      {
+        "question": "Outline initial management and referral priorities.",
+        "answer": "Arrange urgent spine-specialist review. Avoid forced repositioning or mobilisation before stability is assessed, and address bone health after the acute injury.",
+        "marks": 3
+      }
+    ],
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "xrayImage": "spine/10.jpg",
+    "xrayCredit": "Chang-Yu Huang et al., A Displaced Atypical Femoral Fracture Healed Without Anti-osteoporotic Agents in a Case of Ankylosing Spondylitis, figure 2.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC11500622/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Selected radiograph panel and re-encoded."
+  }
+]

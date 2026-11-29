@@ -5,6 +5,8 @@ enum ToacsCategory {
     ECG("ecg", "ECG", 30),
     XRAY("xray", "General X-rays", 30),
     SKULL("skull", "Skull X-rays", 10),
+    SPINE("spine", "Spine & Hip X-rays", 10),
+    HANDS("hands", "Hand X-rays", 10),
     GASTRO("gastroenterology", "Gastroenterology", 13),
     ENDO("endocrinology", "Endocrinology", 9),
     RHEUM("rheumatology", "Rheumatology", 10),
@@ -31,7 +33,7 @@ enum ToacsCategory {
     }
 
     boolean isRadiograph() {
-        return this == XRAY || this == SKULL;
+        return this == XRAY || this == SKULL || this == SPINE || this == HANDS;
     }
 
     boolean hasImages() {

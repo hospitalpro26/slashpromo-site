@@ -58,7 +58,7 @@ final class ToacsPackValidator {
                 String image = station.getString(xray ? "xrayImage" : "ecgImage");
                 if (!category.acceptsImage(image))
                     throw new IOException("Invalid clinical image path");
-                String requiredStatus = category == ToacsCategory.SKULL ? "source_review_complete" : "clinical_review_complete";
+                String requiredStatus = category == ToacsCategory.XRAY ? "clinical_review_complete" : "source_review_complete";
                 if (xray && (!requiredStatus.equals(station.optString("status"))
                         || station.optString("xrayCredit").trim().isEmpty()))
                     throw new IOException("Unapproved radiograph");
