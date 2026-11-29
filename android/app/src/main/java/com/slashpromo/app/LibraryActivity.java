@@ -1061,13 +1061,13 @@ public final class LibraryActivity extends Activity {
         if (category.isLongCase()) {
             org.json.JSONArray stages = station.optJSONArray("questions");
             if (stages != null && stages.length() > 0) {
-                button("Jump to history, examination or viva", () -> showLongCaseSections(stages));
+                button("Jump to history, examination or viva", () -> showLongCaseSections(stages, isAbdullahAsthma(station)));
             }
         }
         stationPrompt(section, number, station, 0);
     }
 
-    private void showLongCaseSections(org.json.JSONArray stages) {
+    private void showLongCaseSections(org.json.JSONArray stages, boolean formatAsthma) {
         String[] titles = new String[stages.length()];
         for (int i = 0; i < titles.length; i++) {
             titles[i] = stages.optJSONObject(i).optString("question");
@@ -1075,16 +1075,60 @@ public final class LibraryActivity extends Activity {
         new AlertDialog.Builder(this)
                 .setTitle("Case sections")
                 .setItems(titles, (dialog, index) -> {
-                    TextView answer = label(stages.optJSONObject(index).optString("answer"), 16);
+                    TextView answer = longCaseAnswer(stages.optJSONObject(index).optString("answer"), formatAsthma);
                     answer.setPadding(dp(24), dp(12), dp(24), dp(12));
                     android.text.util.Linkify.addLinks(answer, android.text.util.Linkify.WEB_URLS);
                     ScrollView scroll = new ScrollView(this);
                     scroll.addView(answer);
                     new AlertDialog.Builder(this).setTitle(titles[index]).setView(scroll)
-                            .setNegativeButton("Case sections", (closed, which) -> showLongCaseSections(stages))
+                            .setNegativeButton("Case sections", (closed, which) -> showLongCaseSections(stages, formatAsthma))
                             .setPositiveButton("Close", null).show();
                 })
                 .setNegativeButton("Close", null).show();
+    }
+
+    private boolean isAbdullahAsthma(org.json.JSONObject station) {
+        return "SV-LONG-RESP-B-001".equals(station.optString("id"));
+    }
+
+    private TextView longCaseAnswer(String value, boolean formatAsthma) {
+        TextView answer = label(value, 16);
+        if (!formatAsthma) return answer;
+
+        answer.setLineSpacing(dp(3), 1f);
+        android.text.SpannableString formatted = new android.text.SpannableString(value);
+        java.util.regex.Pattern labels = java.util.regex.Pattern.compile(
+                "(?m)^[\\t ]*(Q\\.|A\\.|History of present illness:|History of past illness:|"
+                + "Family history:|Personal history:|Drug history:|General Examination|"
+                + "Systemic Examination|Inspection:|Palpation:|Percussion:|Auscultation:)");
+        java.util.regex.Matcher matches = labels.matcher(value);
+        int qaStart = -1;
+        int qaColor = 0;
+        while (matches.find()) {
+            String marker = matches.group(1);
+            if ("Q.".equals(marker) || "A.".equals(marker)) {
+                if (qaStart >= 0) styleTextColor(formatted, qaStart, matches.start(), qaColor);
+                qaStart = matches.start(1);
+                qaColor = "Q.".equals(marker) ? 0xffb42318 : 0xff144ba1;
+                if ("Q.".equals(marker)) {
+                    int questionEnd = value.indexOf("\nA.", matches.end());
+                    if (questionEnd < 0) questionEnd = value.length();
+                    formatted.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD),
+                            qaStart, questionEnd, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                }
+            } else {
+                formatted.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD),
+                        matches.start(1), matches.end(1), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            }
+        }
+        if (qaStart >= 0) styleTextColor(formatted, qaStart, value.length(), qaColor);
+        answer.setText(formatted);
+        return answer;
+    }
+
+    private void styleTextColor(android.text.SpannableString text, int start, int end, int color) {
+        text.setSpan(new android.text.style.ForegroundColorSpan(color),
+                start, end, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
     }
 
     private void showStudyImageError(ToacsCategory category) {
@@ -1201,7 +1245,8 @@ public final class LibraryActivity extends Activity {
         body.addView(reveal);
         reveal.setOnClickListener(view -> {
             body.removeView(reveal);
-            body.addView(label(!section.equals("mixed") ? question.optString("answer") : station.optString(keys[stage]), 16));
+            body.addView(longCaseAnswer(!section.equals("mixed") ? question.optString("answer") : station.optString(keys[stage]),
+                    isAbdullahAsthma(station)));
             if (stage + 1 < stageCount) {
                 stationPrompt(section, number, station, stage + 1);
             } else {
@@ -1218,8 +1263,12 @@ public final class LibraryActivity extends Activity {
                         android.text.util.Linkify.addLinks(guideline, android.text.util.Linkify.WEB_URLS);
                         body.addView(guideline);
                     }
-                    if (points.length() > 0) body.addView(label("Learning points", 18));
-                    for (int i = 0; i < points.length(); i++) body.addView(label("• " + points.optString(i), 16));
+                    if (points != null && points.length() > 0) {
+                        body.addView(label("Learning points", 18));
+                        for (int i = 0; i < points.length(); i++) {
+                            body.addView(label("• " + points.optString(i), 16));
+                        }
+                    }
                 } else {
                     TextView reference = label(station.optString("reference"), 15);
                     android.text.util.Linkify.addLinks(reference, android.text.util.Linkify.WEB_URLS);
