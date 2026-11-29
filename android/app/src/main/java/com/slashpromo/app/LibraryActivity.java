@@ -585,13 +585,15 @@ public final class LibraryActivity extends Activity {
     }
 
     private void backToPackSection(ToacsCategory category) {
-        if (category.isRadiograph()) xrayMenu();
+        if (category.isLongCase()) longCasesMenu();
+        else if (category.isRadiograph()) xrayMenu();
         else if (category.isCt()) ctMenu();
         else if (category.isMri()) mriMenu();
         else toacsMenu();
     }
 
     private String packSectionLabel(ToacsCategory category) {
+        if (category.isLongCase()) return "Back to Long Cases";
         if (category.isRadiograph()) return "Back to X-rays";
         if (category.isCt()) return "Back to CT scans";
         return category.isMri() ? "Back to MRI" : "Back to FCPS II TOACS";
@@ -606,6 +608,20 @@ public final class LibraryActivity extends Activity {
     private void examMenu() {
         studyScreen("Exam", "Library menu", this::home);
         button("FCPS II TOACS", this::toacsMenu);
+        button("FCPS-II Clinical", this::clinicalMenu);
+    }
+
+    private void clinicalMenu() {
+        studyScreen("FCPS-II Clinical", "Back to Exam", this::examMenu);
+        button("Long Cases", this::longCasesMenu);
+    }
+
+    private void longCasesMenu() {
+        studyScreen("Long Cases", "Back to FCPS-II Clinical", this::clinicalMenu);
+        body.addView(label("Original practice cases · pending clinical review", 15));
+        ToacsPackStore store = new ToacsPackStore(this);
+        addToacsCard(store, ToacsCategory.CLINICAL_CARDIO);
+        addToacsCard(store, ToacsCategory.CLINICAL_RESP);
     }
 
     private void bulkToacsMenu(boolean latestOnly) {
@@ -643,6 +659,7 @@ public final class LibraryActivity extends Activity {
             long bytes = 0;
             long currentRevision = catalog.newestRevision();
             for (ToacsCategory category : ToacsCategory.values()) {
+                if (category.isLongCase()) continue;
                 ToacsCatalog.Entry entry = catalog.entry(category);
                 if (entry == null || store.matchesInstalled(category, entry)) continue;
                 if (latestOnly && entry.manifest.optLong("version") < currentRevision
@@ -788,7 +805,7 @@ public final class LibraryActivity extends Activity {
         body.addView(categories);
         ToacsPackStore store = new ToacsPackStore(this);
         for (ToacsCategory category : ToacsCategory.values()) {
-            if (category.isRadiograph() && category != ToacsCategory.XRAY) continue;
+            if (category.isLongCase() || (category.isRadiograph() && category != ToacsCategory.XRAY)) continue;
             if (category == ToacsCategory.XRAY) {
                 menuCard("X-rays", "General, skull, spine, hip and hand packs", this::xrayMenu, true);
                 continue;
@@ -983,14 +1000,15 @@ public final class LibraryActivity extends Activity {
             body.addView(label("The station pack could not be opened.", 16));
             return;
         }
-        body.addView(label(stations.length() + " offline practice stations. Answer each prompt before tapping Reveal.", 16));
+        body.addView(label(stations.length() + (category.isLongCase() ? " offline long cases." : " offline practice stations.")
+                + " Answer each prompt before tapping Reveal.", 16));
         if (category != ToacsCategory.MIXED && category != ToacsCategory.INSTRUMENTS && !category.isCt() && !category.isMri() && (!category.isRadiograph() || category == ToacsCategory.XRAY))
             body.addView(label("Draft stations for clinical review.", 15));
         java.util.Set<String> saved = prefs().getStringSet(TOACS_SAVED, java.util.Collections.emptySet());
         for (int i = 0; i < stations.length(); i++) {
             final int number = i;
             org.json.JSONObject station = stations.optJSONObject(i);
-            String title = "Station " + (i + 1) + (!section.equals("mixed") ? "" : " · " + station.optString("specialty"));
+            String title = (category.isLongCase() ? "Case " : "Station ") + (i + 1) + (!section.equals("mixed") ? "" : " · " + station.optString("specialty"));
             button(title + (saved.contains(station.optString("id")) ? " · Saved" : ""),
                     () -> openStation(section, number));
         }
@@ -1000,7 +1018,7 @@ public final class LibraryActivity extends Activity {
         org.json.JSONArray stations = stationPacks.get(section);
         org.json.JSONObject station = stations.optJSONObject(number);
         ToacsCategory category = ToacsCategory.fromId(section);
-        studyScreen("Station " + (number + 1) + " of " + stations.length(),
+        studyScreen((category.isLongCase() ? "Case " : "Station ") + (number + 1) + " of " + stations.length(),
                 packSectionLabel(category), () -> backToPackSection(category));
         button("All stations", () -> examPractice(section));
         if (number > 0) button("Previous station", () -> openStation(section, number - 1));
@@ -1029,7 +1047,7 @@ public final class LibraryActivity extends Activity {
         if (!section.equals("mixed")) {
             org.json.JSONArray findings = station.optJSONArray("findings");
             for (int i = 0; i < findings.length(); i++) body.addView(label(findings.optString(i), 16));
-            body.addView(label(station.optInt("totalMarks") + " marks", 15));
+            if (!category.isLongCase()) body.addView(label(station.optInt("totalMarks") + " marks", 15));
         }
         stationPrompt(section, number, station, 0);
     }
@@ -1127,13 +1145,16 @@ public final class LibraryActivity extends Activity {
         org.json.JSONArray questions = station.optJSONArray("questions");
         org.json.JSONObject question = !section.equals("mixed") ? questions.optJSONObject(stage) : null;
         int stageCount = !section.equals("mixed") ? questions.length() : keys.length;
-        body.addView(label(!section.equals("mixed") ? question.optString("question") + " (" + question.optInt("marks") + " marks)"
+        ToacsCategory category = ToacsCategory.fromId(section);
+        body.addView(label(category.isLongCase() ? question.optString("question")
+                : !section.equals("mixed") ? question.optString("question") + " (" + question.optInt("marks") + " marks)"
                 : prompts[stage], 18));
         Button reveal = new Button(this);
         reveal.setAllCaps(false);
-        ToacsCategory category = ToacsCategory.fromId(section);
         boolean stagedImaging = category.isCt() || category.isMri();
-        if (category == ToacsCategory.INSTRUMENTS && stage == 3) {
+        if (category.isLongCase()) {
+            reveal.setText("Reveal " + question.optString("question").toLowerCase(java.util.Locale.ROOT));
+        } else if (category == ToacsCategory.INSTRUMENTS && stage == 3) {
             reveal.setText("Reveal safety points");
         } else if (stagedImaging && stage == 1) {
             reveal.setText("Reveal differential diagnosis");
