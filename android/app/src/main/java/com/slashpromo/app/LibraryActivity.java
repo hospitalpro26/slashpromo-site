@@ -565,6 +565,132 @@ public final class LibraryActivity extends Activity {
     private void examMenu() {
         menuScreen("Exam");
         button("TOACS Part-II", this::toacsMenu);
+        button("Download all FCPS Part II material", () -> bulkToacsMenu(false));
+        button("Download latest material", () -> bulkToacsMenu(true));
+    }
+
+    private void bulkToacsMenu(boolean latestOnly) {
+        menuScreen(latestOnly ? "Latest FCPS Part II material" : "All FCPS Part II material");
+        button("Back to Exam", this::examMenu);
+        int screen = generation;
+        TextView status = label("Checking published study packs…", 16);
+        body.addView(status);
+        worker.execute(() -> {
+            ToacsCatalog catalog;
+            try {
+                catalog = ToacsCatalog.fetchLatest();
+            } catch (Exception error) {
+                if (latestOnly) {
+                    runOnUiThread(() -> {
+                        if (!isDestroyed() && generation == screen) {
+                            status.setText("Could not check for new material. Connect to the internet and try again.");
+                            button("Try again", () -> bulkToacsMenu(true));
+                        }
+                    });
+                    return;
+                }
+                catalog = new ToacsCatalog(this);
+            }
+            ToacsPackStore store = new ToacsPackStore(this);
+            java.util.Map<ToacsCategory, ToacsCatalog.Entry> plan = new java.util.LinkedHashMap<>();
+            long bytes = 0;
+            long currentRevision = catalog.newestRevision();
+            for (ToacsCategory category : ToacsCategory.values()) {
+                ToacsCatalog.Entry entry = catalog.entry(category);
+                if (entry == null || store.matchesInstalled(category, entry)) continue;
+                if (latestOnly && entry.manifest.optLong("version") < currentRevision
+                        && !store.hasInstalledFiles(category)) continue;
+                plan.put(category, entry);
+                bytes += entry.bytes;
+            }
+            long size = bytes;
+            runOnUiThread(() -> {
+                if (isDestroyed() || generation != screen) return;
+                if (plan.isEmpty()) {
+                    status.setText(latestOnly ? "Your latest material is up to date." : "All study packs are installed.");
+                    return;
+                }
+                status.setText(plan.size() + " packs · up to "
+                        + android.text.format.Formatter.formatShortFileSize(this, size));
+                for (ToacsCategory category : plan.keySet()) body.addView(label(category.title, 15));
+                LinearLayout actions = new LinearLayout(this);
+                actions.setOrientation(LinearLayout.VERTICAL);
+                body.addView(actions);
+                addCategoryAction(actions, "Download and install", () -> {
+                    actions.removeAllViews();
+                    bulkToacsStep(screen, plan, status, actions, true);
+                });
+            });
+        });
+    }
+
+    private void bulkToacsStep(int screen,
+                               java.util.Map<ToacsCategory, ToacsCatalog.Entry> plan,
+                               TextView status, LinearLayout actions, boolean start) {
+        if (isDestroyed() || generation != screen) return;
+        worker.execute(() -> {
+            ToacsPackStore store = new ToacsPackStore(this);
+            ToacsDownloadState state = new ToacsDownloadState(this);
+            ToacsDownloadController downloads = new ToacsDownloadController(this);
+            ToacsInstallCoordinator installer = new ToacsInstallCoordinator(this);
+            int finished = 0;
+            int failed = 0;
+            int active = 0;
+            for (java.util.Map.Entry<ToacsCategory, ToacsCatalog.Entry> item : plan.entrySet()) {
+                if (isDestroyed() || generation != screen) return;
+                ToacsCategory category = item.getKey();
+                ToacsCatalog.Entry entry = item.getValue();
+                try {
+                    if (store.matchesInstalled(category, entry)) {
+                        finished++;
+                        continue;
+                    }
+                    long id = state.jobId(category);
+                    ToacsCatalog.Entry selected = state.selectedEntry(category);
+                    int progress = downloads.progress(category).status;
+                    if (start && (id < 0 || progress == 0
+                            || progress == android.app.DownloadManager.STATUS_FAILED
+                            || selected == null || !entry.digest.equals(selected.digest))) {
+                        if (id >= 0 && !downloads.discardJob(category, id))
+                            throw new IOException("Cannot replace previous job");
+                        downloads.enqueueSelected(this, category, entry, false);
+                        active++;
+                    } else if (progress == android.app.DownloadManager.STATUS_SUCCESSFUL
+                            && selected != null && entry.digest.equals(selected.digest)) {
+                        installer.installCompleted(category, id, entry.bytes, entry.digest, entry.manifest);
+                        finished++;
+                    } else if (progress == android.app.DownloadManager.STATUS_PENDING
+                            || progress == android.app.DownloadManager.STATUS_RUNNING
+                            || progress == android.app.DownloadManager.STATUS_PAUSED) {
+                        active++;
+                    } else {
+                        failed++;
+                    }
+                } catch (Exception error) {
+                    android.util.Log.w("Slashview", "Study download failed for " + category.id, error);
+                    failed++;
+                }
+            }
+            int done = finished;
+            int pending = active;
+            int errors = failed;
+            runOnUiThread(() -> {
+                if (isDestroyed() || generation != screen) return;
+                status.setText(done + " of " + plan.size() + " packs installed"
+                        + (pending > 0 ? " · " + pending + " downloading or queued" : "")
+                        + (errors > 0 ? " · " + errors + " need attention" : ""));
+                if (pending > 0) {
+                    toacsHandler.postDelayed(() -> bulkToacsStep(screen, plan, status, actions, false), 1500);
+                } else if (errors > 0) {
+                    addCategoryAction(actions, "Retry", () -> {
+                        actions.removeAllViews();
+                        bulkToacsStep(screen, plan, status, actions, true);
+                    });
+                } else {
+                    addCategoryAction(actions, "Open TOACS Part-II", this::toacsMenu);
+                }
+            });
+        });
     }
 
     private void toacsMenu() {
@@ -572,9 +698,9 @@ public final class LibraryActivity extends Activity {
         button("Back to Exam", this::examMenu);
         ToacsPackStore store = new ToacsPackStore(this);
         for (ToacsCategory category : ToacsCategory.values()) {
-            if (category == ToacsCategory.SKULL) continue;
+            if (category.isRadiograph() && category != ToacsCategory.XRAY) continue;
             if (category == ToacsCategory.XRAY) {
-                menuCard("X-rays", "General and skull radiograph packs", this::xrayMenu, true);
+                menuCard("X-rays", "General, skull, spine, hip and hand packs", this::xrayMenu, true);
                 continue;
             }
             addToacsCard(store, category);
@@ -587,6 +713,8 @@ public final class LibraryActivity extends Activity {
         ToacsPackStore store = new ToacsPackStore(this);
         addToacsCard(store, ToacsCategory.XRAY);
         addToacsCard(store, ToacsCategory.SKULL);
+        addToacsCard(store, ToacsCategory.SPINE);
+        addToacsCard(store, ToacsCategory.HANDS);
     }
 
     private void addToacsCard(ToacsPackStore store, ToacsCategory category) {
@@ -750,7 +878,7 @@ public final class LibraryActivity extends Activity {
             return;
         }
         body.addView(label(stations.length() + " offline practice stations. Answer each prompt before tapping Reveal.", 16));
-        if (category != ToacsCategory.MIXED && category != ToacsCategory.SKULL)
+        if (category != ToacsCategory.MIXED && (!category.isRadiograph() || category == ToacsCategory.XRAY))
             body.addView(label("Draft stations for clinical review.", 15));
         java.util.Set<String> saved = prefs().getStringSet(TOACS_SAVED, java.util.Collections.emptySet());
         for (int i = 0; i < stations.length(); i++) {

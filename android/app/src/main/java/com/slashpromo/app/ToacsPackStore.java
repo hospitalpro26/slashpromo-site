@@ -39,6 +39,31 @@ final class ToacsPackStore {
                 && new File(installedDirectory(category), category.stationFileName()).isFile();
     }
 
+    boolean matchesInstalled(ToacsCategory category, ToacsCatalog.Entry entry) {
+        if (!hasInstalledFiles(category)) return false;
+        try (InputStream in = new FileInputStream(installedManifest(category));
+             java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream()) {
+            byte[] buffer = new byte[4096];
+            int count;
+            while ((count = in.read(buffer)) != -1) {
+                if (out.size() + count > 512000) return false;
+                out.write(buffer, 0, count);
+            }
+            org.json.JSONObject current = new org.json.JSONObject(out.toString("UTF-8"));
+            org.json.JSONObject currentHashes = current.getJSONObject("sha256");
+            org.json.JSONObject expected = entry.manifest.getJSONObject("sha256");
+            if (currentHashes.length() != expected.length()) return false;
+            java.util.Iterator<String> paths = expected.keys();
+            while (paths.hasNext()) {
+                String path = paths.next();
+                if (!expected.getString(path).equals(currentHashes.optString(path))) return false;
+            }
+            return true;
+        } catch (IOException | org.json.JSONException error) {
+            return false;
+        }
+    }
+
     InputStream openStations(ToacsCategory category) throws IOException {
         return openInstalledFile(category, category.stationFileName());
     }

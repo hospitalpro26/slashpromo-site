@@ -11,6 +11,11 @@ on:
         type: boolean
         default: false
 
+      publish_material_only:
+        description: 'Publish updated study packs and catalog without building an APK'
+        type: boolean
+        default: false
+
 permissions:
   contents: read
 
@@ -33,13 +38,16 @@ jobs:
       - name: Validate Android configuration
         run: node scripts/test-android-native.mjs
       - uses: actions/setup-java@v4
+        if: inputs.publish_material_only != true
         with:
           distribution: temurin
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
+        if: inputs.publish_material_only != true
         with:
           gradle-version: '8.13'
       - name: Install Android SDK
+        if: inputs.publish_material_only != true
         run: |
           set -euo pipefail
           SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
@@ -63,11 +71,14 @@ jobs:
           tag="$(python scripts/package-toacs-downloads.py study-packs)"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
       - name: Build unsigned release
+        if: inputs.publish_material_only != true
         working-directory: android
         run: gradle --no-daemon :app:assembleRelease
       - name: Verify that the APK contains no exam study material
+        if: inputs.publish_material_only != true
         run: python scripts/check-study-free-apk.py android/app/build/outputs/apk/release/app-release-unsigned.apk
       - name: Sign and verify candidate
+        if: inputs.publish_material_only != true
         shell: bash
         env:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
@@ -91,6 +102,7 @@ jobs:
           node android/generate-assetlinks.mjs "$fingerprint" > candidate/assetlinks.json
           node -e 'const fs=require("fs");const a=JSON.parse(fs.readFileSync("candidate/assetlinks.json"));const b=JSON.parse(fs.readFileSync(".well-known/assetlinks.json"));if(JSON.stringify(a)!==JSON.stringify(b))throw Error("Signing certificate does not match approved website association")'
       - uses: actions/upload-artifact@v4
+        if: inputs.publish_material_only != true
         with:
           name: slashpromo-release-candidate-review-only
           path: candidate/
@@ -98,14 +110,14 @@ jobs:
           retention-days: 7
 
       - name: Publish and verify standalone study downloads
-        if: github.event_name == 'push' || inputs.publish_update == true
+        if: github.event_name == 'push' || inputs.publish_update == true || inputs.publish_material_only == true
         env:
           GH_TOKEN: ${{ github.token }}
           PACK_TAG: ${{ steps.study-packs.outputs.tag }}
         run: bash scripts/publish-toacs-downloads.sh
 
       - name: Publish signed APK only
-        if: github.event_name == 'push' || inputs.publish_update == true
+        if: (github.event_name == 'push' || inputs.publish_update == true) && inputs.publish_material_only != true
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash

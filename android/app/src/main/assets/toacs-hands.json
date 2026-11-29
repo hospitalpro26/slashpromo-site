@@ -1,0 +1,292 @@
+[
+  {
+    "id": "SV-TOACS-HANDS-001",
+    "specialty": "Hand X-rays",
+    "topic": "Rheumatoid arthritis",
+    "scenario": "A patient has symmetric MCP and wrist swelling, with early-morning stiffness and progressive hand deformity.",
+    "findings": [],
+    "totalMarks": 10,
+    "questions": [
+      {
+        "question": "Describe the radiograph and give the most likely diagnosis.",
+        "answer": "MCP and PIP erosions, wrist damage and ulnar MCP subluxation with relative DIP sparing support established rheumatoid arthritis.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations or assessments would you request?",
+        "answer": "Assess synovitis and function, ESR or CRP, rheumatoid factor and anti-CCP. Obtain a CBC and liver and renal tests before disease-modifying treatment.",
+        "marks": 3
+      },
+      {
+        "question": "Outline initial management and referral priorities.",
+        "answer": "Refer promptly to rheumatology for treat-to-target DMARD therapy. Consider methotrexate when suitable and arrange hand therapy and safety monitoring.",
+        "marks": 3
+      }
+    ],
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "xrayImage": "hands/01.jpg",
+    "xrayCredit": "Fatemeh Ezzati et al., Radiographic Findings of Inflammatory Arthritis and Mimics in the Hands, figure 3.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC9498090/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded."
+  },
+  {
+    "id": "SV-TOACS-HANDS-002",
+    "specialty": "Hand X-rays",
+    "topic": "Periarticular osteopenia in inflammatory arthritis",
+    "scenario": "A patient with painful, stiff wrists asks whether the loss of density on her hand films proves osteoporosis.",
+    "findings": [],
+    "totalMarks": 10,
+    "questions": [
+      {
+        "question": "Describe the radiograph and give the most likely diagnosis.",
+        "answer": "There is reduced periarticular density with marked carpal joint-space loss and relative DIP sparing. In this context the pattern supports rheumatoid arthritis with juxta-articular osteopenia.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations or assessments would you request?",
+        "answer": "Assess for synovitis and inflammatory arthritis. Assess fracture risk independently, including previous fractures and steroid exposure, and obtain DXA if indicated.",
+        "marks": 3
+      },
+      {
+        "question": "Outline initial management and referral priorities.",
+        "answer": "Treat the underlying synovitis and address fracture prevention according to clinical risk. A hand radiograph does not measure the T-score or establish systemic osteoporosis.",
+        "marks": 3
+      }
+    ],
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "xrayImage": "hands/02.jpg",
+    "xrayCredit": "Fatemeh Ezzati et al., Radiographic Findings of Inflammatory Arthritis and Mimics in the Hands, figure 4.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC9498090/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded."
+  },
+  {
+    "id": "SV-TOACS-HANDS-003",
+    "specialty": "Hand X-rays",
+    "topic": "Psoriatic arthritis",
+    "scenario": "A patient has nail pitting, a history of psoriasis and a painful swollen index finger.",
+    "findings": [],
+    "totalMarks": 10,
+    "questions": [
+      {
+        "question": "Describe the radiograph and give the most likely diagnosis.",
+        "answer": "Diffuse index-finger swelling with DIP marginal erosion and adjacent periosteal new bone formation supports psoriatic arthritis with dactylitis.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations or assessments would you request?",
+        "answer": "Examine skin, nails, other joints and entheses, and assess for axial symptoms. Obtain inflammatory markers and baseline blood tests. Aspirate an acutely hot joint if infection or crystals are possible.",
+        "marks": 3
+      },
+      {
+        "question": "Outline initial management and referral priorities.",
+        "answer": "Refer to rheumatology for domain-based treatment. Peripheral arthritis may need a disease-modifying agent, with targeted treatment selected for severity, skin disease and other manifestations.",
+        "marks": 3
+      }
+    ],
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "xrayImage": "hands/03.jpg",
+    "xrayCredit": "Fatemeh Ezzati et al., Radiographic Findings of Inflammatory Arthritis and Mimics in the Hands, figure 6.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC9498090/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded. Nonessential edge markings masked."
+  },
+  {
+    "id": "SV-TOACS-HANDS-004",
+    "specialty": "Hand X-rays",
+    "topic": "Chronic tophaceous gout",
+    "scenario": "A patient with recurrent acute arthritis and chronic kidney disease develops firm nodules over several fingers.",
+    "findings": [],
+    "totalMarks": 10,
+    "questions": [
+      {
+        "question": "Describe the radiograph and give the most likely diagnosis.",
+        "answer": "Lobulated periarticular soft-tissue masses with adjacent well-defined erosions, some with overhanging margins, suggest chronic tophaceous gout.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations or assessments would you request?",
+        "answer": "If diagnosis is uncertain, aspirate an accessible joint or tophus for monosodium urate crystals. Culture joint fluid if infection is possible. Check serum urate and renal function.",
+        "marks": 3
+      },
+      {
+        "question": "Outline initial management and referral priorities.",
+        "answer": "Treat the flare with an anti-inflammatory option suited to comorbidities. Start low-dose urate-lowering therapy when appropriate and titrate to a serum urate target, with flare prophylaxis as tolerated.",
+        "marks": 3
+      }
+    ],
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "xrayImage": "hands/04.jpg",
+    "xrayCredit": "Fatemeh Ezzati et al., Radiographic Findings of Inflammatory Arthritis and Mimics in the Hands, figure 12.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC9498090/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded."
+  },
+  {
+    "id": "SV-TOACS-HANDS-005",
+    "specialty": "Hand X-rays",
+    "topic": "Hyperparathyroid bone disease",
+    "scenario": "A patient with recurrent renal stones has hand pain and raised serum calcium.",
+    "findings": [],
+    "totalMarks": 10,
+    "questions": [
+      {
+        "question": "Describe the radiograph and give the most likely diagnosis.",
+        "answer": "Feathery subperiosteal resorption along the radial phalangeal cortex, with distal tuft resorption, supports hyperparathyroid bone disease.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations or assessments would you request?",
+        "answer": "Measure adjusted calcium with intact PTH, phosphate, renal function and 25-hydroxyvitamin D. Assess urinary calcium, stone burden and bone density as appropriate.",
+        "marks": 3
+      },
+      {
+        "question": "Outline initial management and referral priorities.",
+        "answer": "Refer symptomatic primary hyperparathyroidism for endocrine and surgical review. Use localisation imaging after establishing the indication for parathyroid surgery.",
+        "marks": 3
+      }
+    ],
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "xrayImage": "hands/05.jpg",
+    "xrayCredit": "Jackson Bennett et al., Osseous Manifestations of Primary Hyperparathyroidism: Imaging Findings, figure 1.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC7054819/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded."
+  },
+  {
+    "id": "SV-TOACS-HANDS-006",
+    "specialty": "Hand X-rays",
+    "topic": "Erosive hand osteoarthritis",
+    "scenario": "An older adult has bony finger enlargement and intermittent painful flares, mainly at distal and proximal interphalangeal joints.",
+    "findings": [],
+    "totalMarks": 10,
+    "questions": [
+      {
+        "question": "Describe the radiograph and give the most likely diagnosis.",
+        "answer": "Interphalangeal joint-space loss and osteophytes with central erosions produce a gull-wing appearance, supporting erosive hand osteoarthritis.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations or assessments would you request?",
+        "answer": "Assess functional impact and look for inflammatory mimics if the distribution is atypical. Blood tests are guided by the differential.",
+        "marks": 3
+      },
+      {
+        "question": "Outline initial management and referral priorities.",
+        "answer": "Offer education, hand exercises and aids. Consider topical NSAIDs if appropriate and use systemic analgesia selectively. Refer if pain or functional impairment remains severe.",
+        "marks": 3
+      }
+    ],
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "xrayImage": "hands/06.jpg",
+    "xrayCredit": "Fatemeh Ezzati et al., Radiographic Findings of Inflammatory Arthritis and Mimics in the Hands, figure 8.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC9498090/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded."
+  },
+  {
+    "id": "SV-TOACS-HANDS-007",
+    "specialty": "Hand X-rays",
+    "topic": "CPPD arthropathy",
+    "scenario": "An older adult reports episodic wrist inflammation and longstanding pain at the second and third MCP joints.",
+    "findings": [],
+    "totalMarks": 10,
+    "questions": [
+      {
+        "question": "Describe the radiograph and give the most likely diagnosis.",
+        "answer": "Wrist chondrocalcinosis and hook-like osteophytes at the metacarpal heads with an atypical OA distribution favour calcium pyrophosphate deposition disease.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations or assessments would you request?",
+        "answer": "Aspirate an acutely swollen joint for crystals and culture. Consider calcium, magnesium, iron studies and other secondary-cause testing when presentation is unusually early or atypical.",
+        "marks": 3
+      },
+      {
+        "question": "Outline initial management and referral priorities.",
+        "answer": "Manage acute inflammation with an appropriate NSAID, colchicine or corticosteroid after assessing infection risk and comorbidities. Treat secondary causes where identified.",
+        "marks": 3
+      }
+    ],
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "xrayImage": "hands/07.jpg",
+    "xrayCredit": "Fatemeh Ezzati et al., Radiographic Findings of Inflammatory Arthritis and Mimics in the Hands, figure 10.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC9498090/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded. Nonessential edge markings masked."
+  },
+  {
+    "id": "SV-TOACS-HANDS-008",
+    "specialty": "Hand X-rays",
+    "topic": "Jaccoud arthropathy",
+    "scenario": "A patient with systemic lupus erythematosus has hand deformities that can be partly corrected on examination.",
+    "findings": [],
+    "totalMarks": 10,
+    "questions": [
+      {
+        "question": "Describe the radiograph and give the most likely diagnosis.",
+        "answer": "There is deformity and subluxation, including at the fifth PIP joint, without the typical erosions of established RA. This supports Jaccoud arthropathy in the clinical context.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations or assessments would you request?",
+        "answer": "Assess reducibility, synovitis, function and lupus activity. Consider ultrasound if active synovitis or an erosive overlap is suspected.",
+        "marks": 3
+      },
+      {
+        "question": "Outline initial management and referral priorities.",
+        "answer": "Treat active lupus as indicated and offer occupational therapy, exercises and splinting. Refer for persistent functional limitation.",
+        "marks": 3
+      }
+    ],
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "xrayImage": "hands/08.jpg",
+    "xrayCredit": "Fatemeh Ezzati et al., Radiographic Findings of Inflammatory Arthritis and Mimics in the Hands, figure 13.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC9498090/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded."
+  },
+  {
+    "id": "SV-TOACS-HANDS-009",
+    "specialty": "Hand X-rays",
+    "topic": "Systemic sclerosis with acro-osteolysis",
+    "scenario": "A patient with Raynaud phenomenon, tight finger skin and painful digital tips presents for review.",
+    "findings": [],
+    "totalMarks": 10,
+    "questions": [
+      {
+        "question": "Describe the radiograph and give the most likely diagnosis.",
+        "answer": "Distal tuft resorption with soft-tissue calcification supports systemic sclerosis with acro-osteolysis and calcinosis.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations or assessments would you request?",
+        "answer": "Assess perfusion and look for digital ulceration or infection. Review systemic sclerosis subtype and screen for pulmonary, cardiac and renal complications according to specialist guidance.",
+        "marks": 3
+      },
+      {
+        "question": "Outline initial management and referral priorities.",
+        "answer": "Refer to rheumatology and treat Raynaud and digital ulcer disease. Critical digital ischaemia or spreading infection requires urgent assessment.",
+        "marks": 3
+      }
+    ],
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "xrayImage": "hands/09.jpg",
+    "xrayCredit": "Fatemeh Ezzati et al., Radiographic Findings of Inflammatory Arthritis and Mimics in the Hands, figure 14.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC9498090/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded."
+  },
+  {
+    "id": "SV-TOACS-HANDS-010",
+    "specialty": "Hand X-rays",
+    "topic": "Acromegaly",
+    "scenario": "An adult with enlarged hands, sweating and increasing shoe size has a hand radiograph.",
+    "findings": [],
+    "totalMarks": 10,
+    "questions": [
+      {
+        "question": "Describe the radiograph and give the most likely diagnosis.",
+        "answer": "The distal phalangeal tufts are enlarged and spade-like with associated soft-tissue widening, supporting acromegaly in the clinical context.",
+        "marks": 4
+      },
+      {
+        "question": "What investigations or assessments would you request?",
+        "answer": "Measure age-adjusted IGF-1. Repeat or use oral glucose suppression when results are equivocal. Obtain pituitary MRI after biochemical evaluation.",
+        "marks": 3
+      },
+      {
+        "question": "Outline initial management and referral priorities.",
+        "answer": "Refer to a pituitary team and assess cardiovascular, metabolic and sleep-related complications. Transsphenoidal surgery is usually first-line for a suitable resectable pituitary adenoma.",
+        "marks": 3
+      }
+    ],
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "xrayImage": "hands/10.jpg",
+    "xrayCredit": "Luisa Couto Baptista et al., Radiographic findings in acromegaly: pictorial essay, figure 4.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC10165974/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded."
+  }
+]
