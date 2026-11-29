@@ -1,0 +1,352 @@
+[
+  {
+    "id": "SV-TOACS-BRAINMRI-001",
+    "topic": "Acute right middle cerebral artery infarction",
+    "specialty": "Brain MRI",
+    "scenario": "A patient wakes with left hemiparesis and dysarthria. Review the axial diffusion-weighted images.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the MRI and give the leading diagnosis.",
+        "answer": "DWI hyperintensity involves the right MCA territory, including the insula and basal ganglia. In this clinical setting it favours acute ischaemic infarction. Low ADC on corresponding slices confirms restriction.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "Postictal change, hypoglycaemia and encephalitis can mimic stroke. An arterial distribution and ADC correlation favour infarction.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or clinical assessments would you request?",
+        "answer": "Activate the stroke pathway. Check glucose, NIHSS and last known well. Obtain urgent vascular imaging and complete haemorrhage and reperfusion eligibility assessment.",
+        "marks": 2
+      },
+      {
+        "question": "Give a brief treatment and referral plan.",
+        "answer": "Assess IV thrombolysis and thrombectomy eligibility urgently using time and imaging criteria, including selected wake-up strokes. Admit to a stroke unit and investigate the mechanism.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "mriImage": "brainmri/01.jpg",
+    "mriCredit": "Oscar F Vargas et al., figure 1.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC13474540/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded to JPEG with source annotations retained.",
+    "guideline": "AHA/ASA acute ischaemic stroke guideline (2026)\nhttps://doi.org/10.1161/STR.0000000000000513"
+  },
+  {
+    "id": "SV-TOACS-BRAINMRI-002",
+    "topic": "Acute posterior circulation infarction",
+    "specialty": "Brain MRI",
+    "scenario": "A patient develops abrupt persistent vertigo, vomiting and severe gait ataxia. Review the DWI example.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the MRI and give the leading diagnosis.",
+        "answer": "A focal DWI-bright lesion in the left cerebellar vermis is consistent with acute posterior circulation infarction in this setting. Confirm with the ADC map.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "Peripheral vestibular disease, vestibular migraine and posterior fossa haemorrhage. Severe truncal ataxia or focal signs increase concern for central disease.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or clinical assessments would you request?",
+        "answer": "Activate the stroke pathway, check glucose and obtain vascular imaging of the vertebrobasilar circulation. Assess for further posterior circulation lesions.",
+        "marks": 2
+      },
+      {
+        "question": "Give a brief treatment and referral plan.",
+        "answer": "Assess reperfusion eligibility and monitor for posterior fossa swelling, hydrocephalus and deterioration. Obtain urgent neurosurgical input if mass effect develops.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "mriImage": "brainmri/02.jpg",
+    "mriCredit": "Hla Hla Aye et al., figure 4.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC11880866/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded to JPEG with source annotations retained.",
+    "guideline": "AHA/ASA acute ischaemic stroke guideline (2026)\nhttps://doi.org/10.1161/STR.0000000000000513"
+  },
+  {
+    "id": "SV-TOACS-BRAINMRI-003",
+    "topic": "Frontal meningioma",
+    "specialty": "Brain MRI",
+    "scenario": "An adult has progressive headache and a first focal seizure. Review the sagittal T2-weighted image.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the MRI and give the leading diagnosis.",
+        "answer": "The well-defined frontal extra-axial mass has a broad peripheral attachment, favouring meningioma. Review postcontrast images for extent and venous involvement.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "Dural metastasis, solitary fibrous tumour and dural lymphoma. A broad dural attachment alone is not diagnostic.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or clinical assessments would you request?",
+        "answer": "Obtain contrast-enhanced MRI and assess mass effect, relation to veins and symptoms. Discuss tissue diagnosis when treatment is planned.",
+        "marks": 2
+      },
+      {
+        "question": "Give a brief treatment and referral plan.",
+        "answer": "Symptomatic or growing lesions usually require neurosurgical assessment for resection. Selected incidental asymptomatic lesions can be monitored. Radiotherapy is an option in selected cases.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "mriImage": "brainmri/03.jpg",
+    "mriCredit": "Mohammedelfateh Adam et al., figure 2.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC12277926/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded to JPEG with source annotations retained.",
+    "guideline": "EANO meningioma guideline\nhttps://doi.org/10.1093/neuonc/noab150"
+  },
+  {
+    "id": "SV-TOACS-BRAINMRI-004",
+    "topic": "Diffuse lower-grade glioma pattern",
+    "specialty": "Brain MRI",
+    "scenario": "An adult presents with focal seizures and a slowly progressive language difficulty. Review the multiparametric MRI.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the MRI and give the leading diagnosis.",
+        "answer": "The left temporal lesion is infiltrative and T2/FLAIR hyperintense without appreciable enhancement in the source study. This suggests a diffuse glioma. MRI appearance alone cannot assign grade or molecular type.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "Postictal change, encephalitis and demyelination. Persistence, enlargement and the full imaging pattern guide further assessment.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or clinical assessments would you request?",
+        "answer": "Obtain full tumour-protocol MRI and neuro-oncology review for tissue and molecular diagnosis. Assess language and seizure burden.",
+        "marks": 2
+      },
+      {
+        "question": "Give a brief treatment and referral plan.",
+        "answer": "Treat seizures when present and discuss maximal safe resection or biopsy. Subsequent surveillance, radiotherapy or systemic therapy depends on integrated pathology and clinical risk.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "mriImage": "brainmri/04.jpg",
+    "mriCredit": "Vijay Sawlani et al., figure 3.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC7367972/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded to JPEG with source annotations retained.",
+    "guideline": "EANS–EANO extent of resection guidance\nhttps://pubmed.ncbi.nlm.nih.gov/40973061/"
+  },
+  {
+    "id": "SV-TOACS-BRAINMRI-005",
+    "topic": "Brain metastasis and post-treatment change",
+    "specialty": "Brain MRI",
+    "scenario": "A patient with previously treated breast cancer develops focal symptoms after radiosurgery. Review serial MRI of an enhancing mesial frontal lesion.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the MRI and give the leading diagnosis.",
+        "answer": "The enhancing lesion is in the right mesial frontal motor region. Enlargement after treatment can represent tumour recurrence or radiation-related change.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "Radiation necrosis, recurrent metastasis and other tumour mimics. Contrast enhancement alone cannot distinguish treatment effect from progression.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or clinical assessments would you request?",
+        "answer": "Compare prior imaging and radiotherapy fields. Request specialist review of diffusion and perfusion, systemic staging, and tissue diagnosis where uncertainty affects treatment.",
+        "marks": 2
+      },
+      {
+        "question": "Give a brief treatment and referral plan.",
+        "answer": "Refer to multidisciplinary neuro-oncology. Manage symptomatic oedema when indicated and select local salvage or systemic therapy according to tumour status, symptoms and available evidence.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "mriImage": "brainmri/05.jpg",
+    "mriCredit": "Vijay Sawlani et al., figure 11.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC7367972/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded to JPEG with source annotations retained.",
+    "guideline": "ASCO–SNO–ASTRO brain metastases guideline\nhttps://doi.org/10.1093/neuonc/noab262"
+  },
+  {
+    "id": "SV-TOACS-BRAINMRI-006",
+    "topic": "Primary CNS lymphoma pattern",
+    "specialty": "Brain MRI",
+    "scenario": "An older adult with progressive visual symptoms has a brain MRI with diffusion and perfusion sequences.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the MRI and give the leading diagnosis.",
+        "answer": "The left occipital lesion enhances relatively homogeneously and has markedly low ADC, a pattern that raises CNS lymphoma. Tissue confirmation is required.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "High-grade glioma, metastasis, abscess or demyelination. In patients with advanced HIV, include toxoplasmosis.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or clinical assessments would you request?",
+        "answer": "Arrange contrast MRI review and stereotactic biopsy, and stage for systemic disease. Assess CSF and ocular involvement when safe and indicated.",
+        "marks": 2
+      },
+      {
+        "question": "Give a brief treatment and referral plan.",
+        "answer": "Avoid pre-biopsy corticosteroids if clinically safe because they can obscure histology. Refer to neuro-oncology and haematology for methotrexate-based treatment when appropriate.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "mriImage": "brainmri/06.jpg",
+    "mriCredit": "Vijay Sawlani et al., figure 2.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC7367972/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded to JPEG with source annotations retained.",
+    "guideline": "EHA–ESMO primary CNS lymphoma guideline (2024)\nhttps://www.sciencedirect.com/science/article/pii/S0923753423050743"
+  },
+  {
+    "id": "SV-TOACS-BRAINMRI-007",
+    "topic": "Pyogenic brain abscess",
+    "specialty": "Brain MRI",
+    "scenario": "A febrile patient develops focal deficits following a suspected dental infection. Review contrast and diffusion images.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the MRI and give the leading diagnosis.",
+        "answer": "A left frontal ring-enhancing lesion has surrounding oedema and central diffusion restriction with low ADC. In context, a pyogenic abscess is likely.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "Necrotic tumour, metastasis, tuberculoma and toxoplasmosis. Restriction supports pus but is not exclusive to infection.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or clinical assessments would you request?",
+        "answer": "Obtain blood cultures, review contrast MRI and investigate the source. Discuss aspiration for diagnosis. Avoid lumbar puncture if mass effect makes it unsafe.",
+        "marks": 2
+      },
+      {
+        "question": "Give a brief treatment and referral plan.",
+        "answer": "Involve neurosurgery and infectious diseases. Aspirate or excise when feasible and start appropriate antibiotics promptly in severe disease. Tailor therapy to cultures and the source.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "mriImage": "brainmri/07.jpg",
+    "mriCredit": "Vijay Sawlani et al., figure 12.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC7367972/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded to JPEG with source annotations retained.",
+    "guideline": "ESCMID brain abscess guideline (2024)\nhttps://pubmed.ncbi.nlm.nih.gov/37648062/"
+  },
+  {
+    "id": "SV-TOACS-BRAINMRI-008",
+    "topic": "Multiple sclerosis pattern",
+    "specialty": "Brain MRI",
+    "scenario": "A young adult reports past painful monocular visual loss and a separate episode of limb numbness. Review the sagittal MRI.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the MRI and give the leading diagnosis.",
+        "answer": "The periventricular lesions extend perpendicular to the ventricle, producing a Dawson-finger pattern. This supports demyelination in a compatible clinical setting.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "Small-vessel disease, migraine-related changes, NMOSD and MOG-associated disease. A single characteristic MRI sign cannot establish MS.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or clinical assessments would you request?",
+        "answer": "Assess the clinical attacks and review brain and cord MRI against current diagnostic criteria. Consider CSF and targeted testing for mimics when appropriate.",
+        "marks": 2
+      },
+      {
+        "question": "Give a brief treatment and referral plan.",
+        "answer": "Refer to an MS specialist. Treat functionally significant confirmed relapse as appropriate after excluding infection and discuss disease-modifying treatment.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "mriImage": "brainmri/08.jpg",
+    "mriCredit": "Shadrack Ansong et al., figure 3.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC11996227/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded to JPEG with source annotations retained.",
+    "guideline": "NICE NG220 multiple sclerosis in adults, updated 2026\nhttps://www.nice.org.uk/guidance/ng220/chapter/Recommendations"
+  },
+  {
+    "id": "SV-TOACS-BRAINMRI-009",
+    "topic": "Posterior reversible encephalopathy syndrome",
+    "specialty": "Brain MRI",
+    "scenario": "A patient with severe hypertension develops seizures and confusion. Review the FLAIR examples.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the MRI and give the leading diagnosis.",
+        "answer": "Bilateral FLAIR abnormalities include posterior and deep-grey involvement in this example. The clinical setting favours PRES, which can extend beyond the posterior white matter.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "Ischaemic stroke, encephalitis, cerebral venous thrombosis and toxic-metabolic disorders. Use diffusion, ADC and vascular imaging as indicated.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or clinical assessments would you request?",
+        "answer": "Check blood pressure, renal function and provoking medicines or pregnancy-related disorders. Assess for nonconvulsive seizures if consciousness remains impaired.",
+        "marks": 2
+      },
+      {
+        "question": "Give a brief treatment and referral plan.",
+        "answer": "Control blood pressure carefully in a monitored setting, treat seizures and address the underlying trigger. Treat eclampsia through the obstetric emergency pathway when relevant.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "mriImage": "brainmri/09.jpg",
+    "mriCredit": "Vikram L Narasimhan et al., figure 1.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC11694496/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded to JPEG with source annotations retained.",
+    "guideline": "Practical Neurology PRES diagnosis and management review\nhttps://pubmed.ncbi.nlm.nih.gov/35046115/"
+  },
+  {
+    "id": "SV-TOACS-BRAINMRI-010",
+    "topic": "Intracranial tuberculoma",
+    "specialty": "Brain MRI",
+    "scenario": "A patient with constitutional symptoms and a history of TB exposure develops a focal seizure. Review the multiparametric study.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the MRI and give the leading diagnosis.",
+        "answer": "Confluent enhancing right frontal lesions have T2-dark components and marked surrounding oedema. In context this suggests intracranial tuberculoma.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "Pyogenic abscess, metastasis, lymphoma and other granulomatous disease. A compatible MRI is insufficient to establish TB.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or clinical assessments would you request?",
+        "answer": "Look for TB elsewhere and obtain tissue or microbiological confirmation when feasible, particularly if there is diagnostic uncertainty. Assess mass effect before considering CSF sampling.",
+        "marks": 2
+      },
+      {
+        "question": "Give a brief treatment and referral plan.",
+        "answer": "Coordinate susceptibility-guided CNS TB therapy with a TB and neurology team. Manage seizures and assess significant oedema, mass effect or deterioration urgently. Reconsider tissue diagnosis if response is atypical.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "mriImage": "brainmri/10.jpg",
+    "mriCredit": "Vijay Sawlani et al., figure 13.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC7367972/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded to JPEG with source annotations retained.",
+    "guideline": "WHO consolidated TB treatment and care (2026)\nhttps://www.who.int/publications/i/item/9789240125124"
+  }
+]

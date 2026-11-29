@@ -4,6 +4,8 @@ package com.slashpromo.app;
 enum ToacsCategory {
     ECG("ecg", "ECG", 30),
     BRAINCT("brainct", "CT Brain", 12),
+    SPINEMRI("spinemri", "Spine MRI", 10),
+    BRAINMRI("brainmri", "Brain MRI", 10),
     XRAY("xray", "General X-rays", 30),
     SKULL("skull", "Skull X-rays", 10),
     SPINE("spine", "Spine & Hip X-rays", 10),
@@ -37,13 +39,24 @@ enum ToacsCategory {
         return this == XRAY || this == SKULL || this == SPINE || this == HANDS;
     }
 
+    boolean isMri() {
+        return this == SPINEMRI || this == BRAINMRI;
+    }
+
+    String imageCreditKey() {
+        if (this == ECG) return "ecgCredit";
+        if (this == BRAINCT) return "ctCredit";
+        return isMri() ? "mriCredit" : "xrayCredit";
+    }
+
     boolean hasImages() {
-        return this == ECG || this == BRAINCT || isRadiograph();
+        return this == ECG || this == BRAINCT || isMri() || isRadiograph();
     }
 
     String imageKey() {
         if (this == ECG) return "ecgImage";
-        return this == BRAINCT ? "ctImage" : "xrayImage";
+        if (this == BRAINCT) return "ctImage";
+        return isMri() ? "mriImage" : "xrayImage";
     }
 
     boolean acceptsImage(String path) {
