@@ -19,7 +19,7 @@ assert(!activity.includes("WebView"));
 assert(!activity.includes('addJavascriptInterface'));
 assert(!manifest.includes('android.permission.ACCESS_FINE_LOCATION'));
 assert(!manifest.includes('android.permission.CAMERA'));
-assert(!manifest.includes('android.permission.POST_NOTIFICATIONS'));
+assert(manifest.includes('android.permission.POST_NOTIFICATIONS'));
 assert(!strings.includes('https://'));
 assert(workflow.includes('assembleDebug'));
 assert(!workflow.includes('assembleRelease')&&!workflow.includes('bundleRelease'));
@@ -36,6 +36,12 @@ assert(Number(app.match(/versionCode\s+(\d+)/)?.[1]) >= 3);
 console.log("PASS dedicated mobile home and directory structure");
 
 const updater=read("android/app/src/main/java/com/slashpromo/app/UpdateActivity.java");
+const automaticUpdater=read("android/app/src/main/java/com/slashpromo/app/AutomaticUpdateService.java");
+assert.match(manifest, /android:name="\.AutomaticUpdateService" android:permission="android.permission.BIND_JOB_SERVICE"/);
+assert(updater.includes("requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS}"));
+assert(updater.indexOf("AutomaticUpdateService.configure(this, enabled)") < updater.indexOf("requestPermissions("));
+assert(automaticUpdater.includes('getBoolean("enabled", false)'));
+assert(automaticUpdater.includes("NetworkCapabilities.TRANSPORT_WIFI"));
 const provider=read("android/app/src/main/java/com/slashpromo/app/UpdateProvider.java");
 const releaseWorkflow=read(".github/workflows/android-release-candidate.yml");
 for(const marker of ["Arrays.equals(signers(current),signers(next))","Checksum mismatch","code(next)<=code(current)","setInstanceFollowRedirects(false)","FLAG_GRANT_READ_URI_PERMISSION"])assert(updater.includes(marker),marker);
@@ -115,7 +121,7 @@ for(const marker of ["applySafeArea(root)","applySafeArea(body)","applySafeArea(
 assert(library.includes("checkUpdateNotice()"));assert(library.includes("Slashview update available"));
 
 // Phase 1: verified installer permission continuation.
-for(const marker of ['pendingInstall=apk','awaitingPermission=true','if(busy||awaitingPermission)return','if(busy||awaitingPermission||url==null)return','protected void onResume()','apk.isFile()','j.optBoolean("draft")||j.optBoolean("prerelease")'])assert(updater.includes(marker),marker);
+for(const marker of ['pendingInstall=apk','awaitingPermission=true','if(busy||awaitingPermission)return','if (busy || awaitingPermission || url == null) return','protected void onResume()','apk.isFile()','j.optBoolean("draft")||j.optBoolean("prerelease")'])assert(updater.includes(marker),marker);
 assert(updater.indexOf('Checksum mismatch")') < updater.indexOf('install(apk);'));
 console.log("PASS update permission continuation structural checks");
 
