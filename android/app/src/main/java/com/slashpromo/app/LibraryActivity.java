@@ -609,22 +609,20 @@ public final class LibraryActivity extends Activity {
         TextView status = label("Checking published study packs…", 16);
         body.addView(status);
         worker.execute(() -> {
-            ToacsCatalog catalog;
+            ToacsCatalog bundled = new ToacsCatalog(this);
+            ToacsCatalog catalog = bundled;
+            boolean online = false;
             try {
-                catalog = ToacsCatalog.fetchLatest();
-            } catch (Exception error) {
-                if (latestOnly) {
-                    runOnUiThread(() -> {
-                        if (!isDestroyed() && generation == screen) {
-                            status.setText("Could not check for new material. Connect to the internet and try again.");
-                            button("Try again", () -> bulkToacsMenu(true));
-                            button("Check for app update", this::updateForStudyPacks);
-                        }
-                    });
-                    return;
+                ToacsCatalog published = ToacsCatalog.fetchLatest();
+                if (published.newestRevision() >= bundled.newestRevision()
+                        && published.includesSupportedPacksFrom(bundled)) {
+                    catalog = published;
+                    online = true;
                 }
-                catalog = new ToacsCatalog(this);
+            } catch (Exception error) {
+                android.util.Log.w("Slashview", "Live study catalog unavailable", error);
             }
+            boolean catalogFallback = !online;
             ToacsPackStore store = new ToacsPackStore(this);
             java.util.Map<ToacsCategory, ToacsCatalog.Entry> plan = new java.util.LinkedHashMap<>();
             long bytes = 0;
@@ -643,12 +641,17 @@ public final class LibraryActivity extends Activity {
             runOnUiThread(() -> {
                 if (isDestroyed() || generation != screen) return;
                 toacsCatalog = verifiedCatalog;
+                if (catalogFallback) {
+                    body.addView(label("Showing packs from this app release. The live catalog could not be verified.", 15));
+                    button("Refresh published packs", () -> bulkToacsMenu(latestOnly));
+                }
                 if (updateRequired) {
                     body.addView(label("Some published packs need a newer Slashview version. Update the app, then reopen Slashview to resume this screen.", 15));
                     button("Update app for new material", this::updateForStudyPacks);
                 }
                 if (plan.isEmpty()) {
                     status.setText(updateRequired ? "App update required for additional packs."
+                            : catalogFallback ? "Available packs from this app release are installed."
                             : latestOnly ? "Your latest material is up to date." : "All study packs are installed.");
                     return;
                 }
