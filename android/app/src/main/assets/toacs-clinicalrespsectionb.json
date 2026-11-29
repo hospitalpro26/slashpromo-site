@@ -1,0 +1,692 @@
+[
+  {
+    "id": "SV-LONG-RESP-B-001",
+    "specialty": "Respiratory Medicine",
+    "scenario": "A 23-year-old runner describes dry cough and chest tightness after evening training and occasionally wakes coughing. Present your findings and discuss your approach.",
+    "findings": [],
+    "totalMarks": 0,
+    "status": "draft_pending_clinical_review",
+    "questions": [
+      {
+        "question": "Focused history",
+        "answer": "Ask about exercise, night symptoms, rhinitis, reliever use and prior urgent visits.",
+        "marks": 0
+      },
+      {
+        "question": "Examination findings",
+        "answer": "Between episodes the chest is clear. During symptoms there is widespread expiratory wheeze.",
+        "marks": 0
+      },
+      {
+        "question": "Case summary",
+        "answer": "Variable respiratory symptoms make asthma likely.",
+        "marks": 0
+      },
+      {
+        "question": "Differential diagnosis",
+        "answer": "Consider inducible laryngeal obstruction and other causes of exertional dyspnoea.",
+        "marks": 0
+      },
+      {
+        "question": "Investigations",
+        "answer": "Seek objective variability on spirometry or serial peak flow before treatment when feasible.",
+        "marks": 0
+      },
+      {
+        "question": "Management discussion",
+        "answer": "Review inhaled corticosteroid-containing treatment, technique and a written action plan.",
+        "marks": 0
+      },
+      {
+        "question": "Viva question",
+        "answer": "Why repeat spirometry? A normal result between symptomatic periods may miss variable obstruction.",
+        "marks": 0
+      }
+    ],
+    "guideline": "https://ginasthma.org/2026-gina-strategy-report/"
+  },
+  {
+    "id": "SV-LONG-RESP-B-002",
+    "specialty": "Respiratory Medicine",
+    "scenario": "A 50-year-old cook brings up sputum most days during winter but can still climb stairs normally. Present your findings and discuss your approach.",
+    "findings": [],
+    "totalMarks": 0,
+    "status": "draft_pending_clinical_review",
+    "questions": [
+      {
+        "question": "Focused history",
+        "answer": "Establish frequency and duration, cooking smoke exposure and features such as blood in sputum or fever.",
+        "marks": 0
+      },
+      {
+        "question": "Examination findings",
+        "answer": "Scattered low-pitched sounds clear with cough and oxygen saturation is normal at rest.",
+        "marks": 0
+      },
+      {
+        "question": "Case summary",
+        "answer": "Chronic bronchitis is plausible even if spirometry is normal.",
+        "marks": 0
+      },
+      {
+        "question": "Differential diagnosis",
+        "answer": "Consider upper airway disease, bronchiectasis and chronic infection.",
+        "marks": 0
+      },
+      {
+        "question": "Investigations",
+        "answer": "Check post-bronchodilator spirometry and investigate concerning features appropriately.",
+        "marks": 0
+      },
+      {
+        "question": "Management discussion",
+        "answer": "Address household smoke exposure and review vaccination and persistent symptoms.",
+        "marks": 0
+      },
+      {
+        "question": "Viva question",
+        "answer": "What defines the classic phenotype? Cough with sputum for at least three months in each of two consecutive years after excluding other causes.",
+        "marks": 0
+      }
+    ],
+    "guideline": "https://goldcopd.org/2026-gold-report-and-pocket-guide/"
+  },
+  {
+    "id": "SV-LONG-RESP-B-003",
+    "specialty": "Respiratory Medicine",
+    "scenario": "A 67-year-old former quarry worker has progressive walking limitation and spends longer recovering from each chest illness. Present your findings and discuss your approach.",
+    "findings": [],
+    "totalMarks": 0,
+    "status": "draft_pending_clinical_review",
+    "questions": [
+      {
+        "question": "Focused history",
+        "answer": "Ask about exposure history, exacerbations, medication use and activity baseline.",
+        "marks": 0
+      },
+      {
+        "question": "Examination findings",
+        "answer": "The patient has prolonged expiration and bilateral diminished air entry.",
+        "marks": 0
+      },
+      {
+        "question": "Case summary",
+        "answer": "Suspected COPD with functional limitation.",
+        "marks": 0
+      },
+      {
+        "question": "Differential diagnosis",
+        "answer": "Consider asthma, interstitial disease and cardiac limitation.",
+        "marks": 0
+      },
+      {
+        "question": "Investigations",
+        "answer": "Confirm persistent obstruction on post-bronchodilator spirometry and measure symptom and exacerbation burden.",
+        "marks": 0
+      },
+      {
+        "question": "Management discussion",
+        "answer": "Review exposure reduction, inhaler technique, maintenance bronchodilation and rehabilitation.",
+        "marks": 0
+      },
+      {
+        "question": "Viva question",
+        "answer": "Why ask about exacerbations separately from breathlessness? They influence treatment choice and future risk.",
+        "marks": 0
+      }
+    ],
+    "guideline": "https://goldcopd.org/2026-gold-report-and-pocket-guide/"
+  },
+  {
+    "id": "SV-LONG-RESP-B-004",
+    "specialty": "Respiratory Medicine",
+    "scenario": "A 62-year-old with morning sputum loses weight and becomes breathless when dressing. Present your findings and discuss your approach.",
+    "findings": [],
+    "totalMarks": 0,
+    "status": "draft_pending_clinical_review",
+    "questions": [
+      {
+        "question": "Focused history",
+        "answer": "Review smoking history, nutrition, family history and the pattern of weight loss.",
+        "marks": 0
+      },
+      {
+        "question": "Examination findings",
+        "answer": "The chest appears hyperinflated and breath sounds are quiet.",
+        "marks": 0
+      },
+      {
+        "question": "Case summary",
+        "answer": "COPD with chronic bronchitic symptoms and possible emphysema.",
+        "marks": 0
+      },
+      {
+        "question": "Differential diagnosis",
+        "answer": "Consider malignancy or other causes of weight loss alongside airway disease.",
+        "marks": 0
+      },
+      {
+        "question": "Investigations",
+        "answer": "Confirm obstruction and consider diffusion capacity, CT or alpha-1 antitrypsin assessment as appropriate.",
+        "marks": 0
+      },
+      {
+        "question": "Management discussion",
+        "answer": "Review rehabilitation, nutrition and inhaled therapy and investigate unexplained weight loss.",
+        "marks": 0
+      },
+      {
+        "question": "Viva question",
+        "answer": "How does emphysema affect gas transfer? Loss of alveolar surface can reduce it.",
+        "marks": 0
+      }
+    ],
+    "guideline": "https://goldcopd.org/2026-gold-report-and-pocket-guide/"
+  },
+  {
+    "id": "SV-LONG-RESP-B-005",
+    "specialty": "Respiratory Medicine",
+    "scenario": "A 72-year-old with chronic productive cough and confirmed COPD develops abdominal fullness and progressive ankle swelling. Present your findings and discuss your approach.",
+    "findings": [],
+    "totalMarks": 0,
+    "status": "draft_pending_clinical_review",
+    "questions": [
+      {
+        "question": "Focused history",
+        "answer": "Ask about oxygen use, worsening dyspnoea, orthopnoea and sudden deterioration.",
+        "marks": 0
+      },
+      {
+        "question": "Examination findings",
+        "answer": "Raised JVP, hepatomegaly and dependent oedema accompany signs of chronic airflow obstruction.",
+        "marks": 0
+      },
+      {
+        "question": "Case summary",
+        "answer": "Possible right-sided congestion related to chronic lung disease.",
+        "marks": 0
+      },
+      {
+        "question": "Differential diagnosis",
+        "answer": "Consider left-sided heart failure, thromboembolism and renal or hepatic causes.",
+        "marks": 0
+      },
+      {
+        "question": "Investigations",
+        "answer": "Assess oxygenation and ventricular function, using blood gases or further pulmonary vascular work-up when indicated.",
+        "marks": 0
+      },
+      {
+        "question": "Management discussion",
+        "answer": "Treat the underlying disease and evaluate oxygen eligibility and the need for carefully monitored decongestion.",
+        "marks": 0
+      },
+      {
+        "question": "Viva question",
+        "answer": "Why avoid assigning the cause from oedema alone? Oedema is nonspecific.",
+        "marks": 0
+      }
+    ],
+    "guideline": "https://goldcopd.org/2026-gold-report-and-pocket-guide/"
+  },
+  {
+    "id": "SV-LONG-RESP-B-006",
+    "specialty": "Respiratory Medicine",
+    "scenario": "A 42-year-old has recurrent courses of antibiotics for cough, with copious daily sputum between episodes. Present your findings and discuss your approach.",
+    "findings": [],
+    "totalMarks": 0,
+    "status": "draft_pending_clinical_review",
+    "questions": [
+      {
+        "question": "Focused history",
+        "answer": "Ask about childhood infections, sinus symptoms, sputum volume and blood, and prior cultures.",
+        "marks": 0
+      },
+      {
+        "question": "Examination findings",
+        "answer": "There are persistent coarse crackles over the right lower zone.",
+        "marks": 0
+      },
+      {
+        "question": "Case summary",
+        "answer": "Suspected bronchiectasis with recurrent exacerbations.",
+        "marks": 0
+      },
+      {
+        "question": "Differential diagnosis",
+        "answer": "Consider chronic infection, COPD and aspiration.",
+        "marks": 0
+      },
+      {
+        "question": "Investigations",
+        "answer": "Confirm with thin-section CT, obtain sputum microbiology and assess underlying causes.",
+        "marks": 0
+      },
+      {
+        "question": "Management discussion",
+        "answer": "Arrange individualized airway clearance and review prevention and culture-guided management.",
+        "marks": 0
+      },
+      {
+        "question": "Viva question",
+        "answer": "What makes haemoptysis urgent? Significant bleeding or respiratory compromise requires immediate assessment.",
+        "marks": 0
+      }
+    ],
+    "guideline": "https://publications.ersnet.org/content/erj/66/6/2501126"
+  },
+  {
+    "id": "SV-LONG-RESP-B-007",
+    "specialty": "Respiratory Medicine",
+    "scenario": "A 34-year-old presents with pleuritic pain, night sweats and progressive shortness of breath after a household TB exposure. Present your findings and discuss your approach.",
+    "findings": [],
+    "totalMarks": 0,
+    "status": "draft_pending_clinical_review",
+    "questions": [
+      {
+        "question": "Focused history",
+        "answer": "Ask about contact timing, previous TB, weight loss and immune status.",
+        "marks": 0
+      },
+      {
+        "question": "Examination findings",
+        "answer": "There is reduced expansion and stony dullness at the right base.",
+        "marks": 0
+      },
+      {
+        "question": "Case summary",
+        "answer": "Possible tuberculous pleural effusion.",
+        "marks": 0
+      },
+      {
+        "question": "Differential diagnosis",
+        "answer": "Consider parapneumonic disease, malignancy and other exudative causes.",
+        "marks": 0
+      },
+      {
+        "question": "Investigations",
+        "answer": "Use ultrasound-guided pleural sampling and select microbiology and pleural tissue assessment as indicated.",
+        "marks": 0
+      },
+      {
+        "question": "Management discussion",
+        "answer": "Coordinate with the TB service and assess for concurrent pulmonary disease.",
+        "marks": 0
+      },
+      {
+        "question": "Viva question",
+        "answer": "Why send microbiology when biomarkers suggest TB? Organism confirmation and susceptibility can guide care.",
+        "marks": 0
+      }
+    ],
+    "guideline": "https://www.brit-thoracic.org.uk/clinical-resources/guidelines/pleural-disease/"
+  },
+  {
+    "id": "SV-LONG-RESP-B-008",
+    "specialty": "Respiratory Medicine",
+    "scenario": "A 57-year-old with poor dentition develops persistent fever and foul sputum after an episode of impaired consciousness. Present your findings and discuss your approach.",
+    "findings": [],
+    "totalMarks": 0,
+    "status": "draft_pending_clinical_review",
+    "questions": [
+      {
+        "question": "Focused history",
+        "answer": "Ask about aspiration risk, recent antibiotics, immunosuppression and TB symptoms.",
+        "marks": 0
+      },
+      {
+        "question": "Examination findings",
+        "answer": "Fever and focal bronchial breathing accompany productive cough.",
+        "marks": 0
+      },
+      {
+        "question": "Case summary",
+        "answer": "Suspected aspiration-associated lung abscess.",
+        "marks": 0
+      },
+      {
+        "question": "Differential diagnosis",
+        "answer": "Consider cavitating cancer, pulmonary TB and necrotizing pneumonia.",
+        "marks": 0
+      },
+      {
+        "question": "Investigations",
+        "answer": "Characterize cavitation with imaging and collect microbiology appropriate to the presentation.",
+        "marks": 0
+      },
+      {
+        "question": "Management discussion",
+        "answer": "Treat with appropriate antimicrobials and address aspiration risk. Reassess poor response for obstruction or another diagnosis.",
+        "marks": 0
+      },
+      {
+        "question": "Viva question",
+        "answer": "What does an air-fluid level suggest? Communication between a cavity and the airway can create it.",
+        "marks": 0
+      }
+    ],
+    "guideline": "https://www.msdmanuals.com/professional/pulmonary-disorders/lung-abscess/lung-abscess"
+  },
+  {
+    "id": "SV-LONG-RESP-B-009",
+    "specialty": "Respiratory Medicine",
+    "scenario": "A 69-year-old with previous asbestos exposure has a persistent new cough and worsening hoarseness. Present your findings and discuss your approach.",
+    "findings": [],
+    "totalMarks": 0,
+    "status": "draft_pending_clinical_review",
+    "questions": [
+      {
+        "question": "Focused history",
+        "answer": "Ask about smoking, haemoptysis, weight loss and functional status.",
+        "marks": 0
+      },
+      {
+        "question": "Examination findings",
+        "answer": "Clubbing and a focal wheeze are present.",
+        "marks": 0
+      },
+      {
+        "question": "Case summary",
+        "answer": "Suspected lung carcinoma with a possible central lesion.",
+        "marks": 0
+      },
+      {
+        "question": "Differential diagnosis",
+        "answer": "Consider TB, other airway obstruction and mediastinal disease.",
+        "marks": 0
+      },
+      {
+        "question": "Investigations",
+        "answer": "Arrange prompt imaging and plan tissue sampling that can also help establish stage.",
+        "marks": 0
+      },
+      {
+        "question": "Management discussion",
+        "answer": "Refer to the lung cancer multidisciplinary team for histology- and stage-based options.",
+        "marks": 0
+      },
+      {
+        "question": "Viva question",
+        "answer": "Why select the biopsy target after imaging? It may establish both diagnosis and stage.",
+        "marks": 0
+      }
+    ],
+    "guideline": "https://www.nice.org.uk/guidance/ng122"
+  },
+  {
+    "id": "SV-LONG-RESP-B-010",
+    "specialty": "Respiratory Medicine",
+    "scenario": "A 38-year-old develops fever, productive cough and left-sided pleuritic pain over three days. Present your findings and discuss your approach.",
+    "findings": [],
+    "totalMarks": 0,
+    "status": "draft_pending_clinical_review",
+    "questions": [
+      {
+        "question": "Focused history",
+        "answer": "Ask about comorbidities, recent antimicrobials, confusion and aspiration risk.",
+        "marks": 0
+      },
+      {
+        "question": "Examination findings",
+        "answer": "Left basal bronchial breathing and increased vocal resonance are present.",
+        "marks": 0
+      },
+      {
+        "question": "Case summary",
+        "answer": "Focal consolidation in a clinical presentation consistent with pneumonia.",
+        "marks": 0
+      },
+      {
+        "question": "Differential diagnosis",
+        "answer": "Consider pulmonary infarction and post-obstructive infection when features are atypical.",
+        "marks": 0
+      },
+      {
+        "question": "Investigations",
+        "answer": "Measure oxygen saturation, assess severity and obtain imaging and microbiology as indicated.",
+        "marks": 0
+      },
+      {
+        "question": "Management discussion",
+        "answer": "Use local antimicrobial guidance and reassess persistent or worsening findings.",
+        "marks": 0
+      },
+      {
+        "question": "Viva question",
+        "answer": "What explains the increased vocal resonance? Consolidated lung transmits central sounds more readily.",
+        "marks": 0
+      }
+    ],
+    "guideline": "https://www.nice.org.uk/guidance/ng250/chapter/Recommendations"
+  },
+  {
+    "id": "SV-LONG-RESP-B-011",
+    "specialty": "Respiratory Medicine",
+    "scenario": "A 25-year-old develops sudden breathlessness and unilateral pleuritic pain while reading at home. Present your findings and discuss your approach.",
+    "findings": [],
+    "totalMarks": 0,
+    "status": "draft_pending_clinical_review",
+    "questions": [
+      {
+        "question": "Focused history",
+        "answer": "Ask about lung disease, prior events and recent trauma or procedures.",
+        "marks": 0
+      },
+      {
+        "question": "Examination findings",
+        "answer": "There is reduced unilateral air entry without initial circulatory compromise.",
+        "marks": 0
+      },
+      {
+        "question": "Case summary",
+        "answer": "Suspected spontaneous pneumothorax.",
+        "marks": 0
+      },
+      {
+        "question": "Differential diagnosis",
+        "answer": "Consider pulmonary embolism and acute pleural inflammation.",
+        "marks": 0
+      },
+      {
+        "question": "Investigations",
+        "answer": "Assess stability immediately and image if stable. Suspected tension physiology needs emergency treatment without awaiting imaging.",
+        "marks": 0
+      },
+      {
+        "question": "Management discussion",
+        "answer": "Use local pleural pathways to select observation, aspiration or drainage as appropriate.",
+        "marks": 0
+      },
+      {
+        "question": "Viva question",
+        "answer": "Why distinguish primary and secondary events? Underlying disease may reduce respiratory reserve.",
+        "marks": 0
+      }
+    ],
+    "guideline": "https://www.brit-thoracic.org.uk/clinical-resources/guidelines/pleural-disease/"
+  },
+  {
+    "id": "SV-LONG-RESP-B-012",
+    "specialty": "Respiratory Medicine",
+    "scenario": "A 64-year-old returns with a persistent cough and a new radiograph showing left-sided volume loss. Present your findings and discuss your approach.",
+    "findings": [],
+    "totalMarks": 0,
+    "status": "draft_pending_clinical_review",
+    "questions": [
+      {
+        "question": "Focused history",
+        "answer": "Ask about aspiration, prior surgery, smoking, haemoptysis and recurrent pneumonia in the same area.",
+        "marks": 0
+      },
+      {
+        "question": "Examination findings",
+        "answer": "Breath sounds are reduced on the affected side.",
+        "marks": 0
+      },
+      {
+        "question": "Case summary",
+        "answer": "Lung collapse with possible airway obstruction.",
+        "marks": 0
+      },
+      {
+        "question": "Differential diagnosis",
+        "answer": "Consider a mucus plug, foreign body or an endobronchial lesion.",
+        "marks": 0
+      },
+      {
+        "question": "Investigations",
+        "answer": "Look for displacement of fissures or the hilum. Consider CT and bronchoscopy for unexplained obstruction.",
+        "marks": 0
+      },
+      {
+        "question": "Management discussion",
+        "answer": "Treat the cause and expedite investigation when malignancy is suspected.",
+        "marks": 0
+      },
+      {
+        "question": "Viva question",
+        "answer": "How does collapse differ from uncomplicated consolidation? Collapse is characterized by volume loss.",
+        "marks": 0
+      }
+    ],
+    "guideline": "https://www.nice.org.uk/guidance/ng122"
+  },
+  {
+    "id": "SV-LONG-RESP-B-013",
+    "specialty": "Respiratory Medicine",
+    "scenario": "A 60-year-old with a central venous device develops head pressure on bending and swelling of the face and both arms. Present your findings and discuss your approach.",
+    "findings": [],
+    "totalMarks": 0,
+    "status": "draft_pending_clinical_review",
+    "questions": [
+      {
+        "question": "Focused history",
+        "answer": "Ask about onset, chest symptoms, malignancy, voice change and neurological symptoms.",
+        "marks": 0
+      },
+      {
+        "question": "Examination findings",
+        "answer": "Prominent chest wall veins accompany facial swelling.",
+        "marks": 0
+      },
+      {
+        "question": "Case summary",
+        "answer": "Possible superior vena cava obstruction.",
+        "marks": 0
+      },
+      {
+        "question": "Differential diagnosis",
+        "answer": "Consider catheter-associated thrombosis and mediastinal malignancy.",
+        "marks": 0
+      },
+      {
+        "question": "Investigations",
+        "answer": "Assess airway and neurological status and arrange contrast CT as appropriate.",
+        "marks": 0
+      },
+      {
+        "question": "Management discussion",
+        "answer": "Escalate airway or neurological compromise immediately and coordinate cause-specific specialist management.",
+        "marks": 0
+      },
+      {
+        "question": "Viva question",
+        "answer": "Why ask about catheter history? Venous devices can predispose to central thrombosis.",
+        "marks": 0
+      }
+    ],
+    "guideline": "https://www.nice.org.uk/guidance/ng122"
+  },
+  {
+    "id": "SV-LONG-RESP-B-014",
+    "specialty": "Respiratory Medicine",
+    "scenario": "A 56-year-old pigeon keeper reports an 18-month dry cough and reduced walking distance. Present your findings and discuss your approach.",
+    "findings": [],
+    "totalMarks": 0,
+    "status": "draft_pending_clinical_review",
+    "questions": [
+      {
+        "question": "Focused history",
+        "answer": "Review birds, mould, workplace exposure, medicines and autoimmune symptoms.",
+        "marks": 0
+      },
+      {
+        "question": "Examination findings",
+        "answer": "Fine basal inspiratory crackles and exertional desaturation are present.",
+        "marks": 0
+      },
+      {
+        "question": "Case summary",
+        "answer": "Suspected diffuse parenchymal lung disease with a relevant exposure.",
+        "marks": 0
+      },
+      {
+        "question": "Differential diagnosis",
+        "answer": "Consider hypersensitivity pneumonitis, connective tissue disease-associated ILD and idiopathic pulmonary fibrosis.",
+        "marks": 0
+      },
+      {
+        "question": "Investigations",
+        "answer": "Review HRCT, pulmonary physiology and targeted exposure and autoimmune assessment.",
+        "marks": 0
+      },
+      {
+        "question": "Management discussion",
+        "answer": "Discuss in an ILD multidisciplinary team and tailor treatment to subtype and progression.",
+        "marks": 0
+      },
+      {
+        "question": "Viva question",
+        "answer": "Why does an exposure matter? Similar fibrotic appearances can have different causes and treatment.",
+        "marks": 0
+      }
+    ],
+    "guideline": "https://www.pulmonaryfibrosis.org/researchers-healthcare-providers/clinical-resources/pff-clinical-resource-hub/guidelines---papers"
+  },
+  {
+    "id": "SV-LONG-RESP-B-015",
+    "specialty": "Respiratory Medicine",
+    "scenario": "A 21-year-old has recurrent sinopulmonary infections, chronic loose greasy stools and difficulty gaining weight. Present your findings and discuss your approach.",
+    "findings": [],
+    "totalMarks": 0,
+    "status": "draft_pending_clinical_review",
+    "questions": [
+      {
+        "question": "Focused history",
+        "answer": "Ask about childhood respiratory disease, family history and prior microbiology or sweat testing.",
+        "marks": 0
+      },
+      {
+        "question": "Examination findings",
+        "answer": "Low body mass, clubbing and coarse crackles are present.",
+        "marks": 0
+      },
+      {
+        "question": "Case summary",
+        "answer": "Possible cystic fibrosis with pancreatic involvement.",
+        "marks": 0
+      },
+      {
+        "question": "Differential diagnosis",
+        "answer": "Consider primary ciliary dyskinesia, immunodeficiency and other causes of bronchiectasis.",
+        "marks": 0
+      },
+      {
+        "question": "Investigations",
+        "answer": "Arrange specialist sweat chloride testing and further CFTR assessment where indicated.",
+        "marks": 0
+      },
+      {
+        "question": "Management discussion",
+        "answer": "Refer to a CF team for respiratory and nutritional care and evaluation for genotype-directed treatment.",
+        "marks": 0
+      },
+      {
+        "question": "Viva question",
+        "answer": "What if sweat chloride is intermediate? Further specialist testing is required.",
+        "marks": 0
+      }
+    ],
+    "guideline": "https://www.cff.org/medical-professionals/clinical-care-guidelines"
+  }
+]
