@@ -9,5 +9,6 @@
   "hepatobiliaryct": 6,
   "renalct": 6,
   "instruments": 7,
-  "clinicalcardio": 8
+  "clinicalcardio": 8,
+  "clinicalresp": 8
 }
