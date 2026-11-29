@@ -44,9 +44,7 @@ final class ToacsPackStore {
     }
 
     InputStream openImage(ToacsCategory category, String relativePath) throws IOException {
-        if ((category != ToacsCategory.ECG && category != ToacsCategory.XRAY)
-                || relativePath == null
-                || !relativePath.matches(category.id + "/[a-zA-Z0-9_-]+[.](png|jpg|webp)")) {
+        if (!category.acceptsImage(relativePath)) {
             throw new IOException("Invalid clinical image path");
         }
         return openInstalledFile(category, relativePath);

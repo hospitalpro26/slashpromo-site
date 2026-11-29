@@ -572,19 +572,37 @@ public final class LibraryActivity extends Activity {
         button("Back to Exam", this::examMenu);
         ToacsPackStore store = new ToacsPackStore(this);
         for (ToacsCategory category : ToacsCategory.values()) {
-            ToacsCatalog.Entry entry = toacsEntry(category);
-            boolean installed = store.hasInstalledFiles(category);
-            String description = installed ? "Downloaded · Available offline" : "Download separately";
-            if (!installed && entry != null)
-                description += " · " + android.text.format.Formatter.formatShortFileSize(this, entry.bytes);
-            if (!installed && entry == null) description = "Download unavailable";
-            menuCard(category.title, description, () -> toacsCategory(category), installed || entry != null);
+            if (category == ToacsCategory.SKULL) continue;
+            if (category == ToacsCategory.XRAY) {
+                menuCard("X-rays", "General and skull radiograph packs", this::xrayMenu, true);
+                continue;
+            }
+            addToacsCard(store, category);
         }
+    }
+
+    private void xrayMenu() {
+        menuScreen("X-rays");
+        button("Back to TOACS Part-II", this::toacsMenu);
+        ToacsPackStore store = new ToacsPackStore(this);
+        addToacsCard(store, ToacsCategory.XRAY);
+        addToacsCard(store, ToacsCategory.SKULL);
+    }
+
+    private void addToacsCard(ToacsPackStore store, ToacsCategory category) {
+        ToacsCatalog.Entry entry = toacsEntry(category);
+        boolean installed = store.hasInstalledFiles(category);
+        String description = installed ? "Downloaded · Available offline" : "Download separately";
+        if (!installed && entry != null)
+            description += " · " + android.text.format.Formatter.formatShortFileSize(this, entry.bytes);
+        if (!installed && entry == null) description = "Download unavailable";
+        menuCard(category.title, description, () -> toacsCategory(category), installed || entry != null);
     }
 
     private void toacsCategory(ToacsCategory category) {
         menuScreen(category.title);
-        button("Back to TOACS Part-II", this::toacsMenu);
+        if (category.isRadiograph()) button("Back to X-rays", this::xrayMenu);
+        else button("Back to TOACS Part-II", this::toacsMenu);
         int screen = generation;
         TextView status = label("", 16);
         body.addView(status);
@@ -732,7 +750,8 @@ public final class LibraryActivity extends Activity {
             return;
         }
         body.addView(label(stations.length() + " offline practice stations. Answer each prompt before tapping Reveal.", 16));
-        if (!section.equals("mixed")) body.addView(label("Draft stations for clinical review.", 15));
+        if (category != ToacsCategory.MIXED && category != ToacsCategory.SKULL)
+            body.addView(label("Draft stations for clinical review.", 15));
         java.util.Set<String> saved = prefs().getStringSet(TOACS_SAVED, java.util.Collections.emptySet());
         for (int i = 0; i < stations.length(); i++) {
             final int number = i;
@@ -764,7 +783,10 @@ public final class LibraryActivity extends Activity {
         body.addView(bookmark);
         body.addView(label(station.optString("scenario"), 18));
         if (station.has("ecgImage")) button("Open ECG · pinch to zoom", () -> openEcg(station));
-        if (station.has("xrayImage")) button("Open X-ray · pinch to zoom", () -> openXray(station));
+        if (station.has("xrayImage")) {
+            ToacsCategory category = ToacsCategory.fromId(section);
+            button("Open X-ray · pinch to zoom", () -> openXray(category, station));
+        }
         if (!section.equals("mixed")) {
             org.json.JSONArray findings = station.optJSONArray("findings");
             for (int i = 0; i < findings.length(); i++) body.addView(label(findings.optString(i), 16));
@@ -773,19 +795,19 @@ public final class LibraryActivity extends Activity {
         stationPrompt(section, number, station, 0);
     }
 
-    private void openXray(org.json.JSONObject station) {
+    private void openXray(ToacsCategory category, org.json.JSONObject station) {
         String path = station.optString("xrayImage");
-        if (!path.matches("xray/[a-zA-Z0-9_-]+[.](png|jpg|webp)")) return;
+        if (!category.acceptsImage(path)) return;
         android.graphics.BitmapFactory.Options options = new android.graphics.BitmapFactory.Options();
         options.inJustDecodeBounds = true;
-        try (InputStream in = openToacsImage(ToacsCategory.XRAY, path)) {
+        try (InputStream in = openToacsImage(category, path)) {
             android.graphics.BitmapFactory.decodeStream(in, null, options);
         } catch (IOException error) { return; }
         if (options.outWidth <= 0 || options.outHeight <= 0) return;
         options.inSampleSize = 1;
         while ((long)(options.outWidth/options.inSampleSize)*(options.outHeight/options.inSampleSize)>8000000L) options.inSampleSize *= 2;
         options.inJustDecodeBounds = false;
-        try (InputStream in = openToacsImage(ToacsCategory.XRAY, path)) {
+        try (InputStream in = openToacsImage(category, path)) {
             Bitmap bitmap = android.graphics.BitmapFactory.decodeStream(in, null, options);
             if (bitmap == null) throw new IOException("Invalid radiograph");
             LinearLayout content = new LinearLayout(this);

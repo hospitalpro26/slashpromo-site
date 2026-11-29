@@ -53,12 +53,13 @@ final class ToacsPackValidator {
                 if (station.getJSONArray("questions").length() == 0) throw new IOException("Missing questions");
                 station.getJSONArray("findings");
             }
-            if (category == ToacsCategory.ECG || category == ToacsCategory.XRAY) {
-                boolean xray = category == ToacsCategory.XRAY;
+            if (category.hasImages()) {
+                boolean xray = category.isRadiograph();
                 String image = station.getString(xray ? "xrayImage" : "ecgImage");
-                if (!image.matches(category.id + "/[a-zA-Z0-9_-]+[.](png|jpg|webp)"))
+                if (!category.acceptsImage(image))
                     throw new IOException("Invalid clinical image path");
-                if (xray && (!"clinical_review_complete".equals(station.optString("status"))
+                String requiredStatus = category == ToacsCategory.SKULL ? "source_review_complete" : "clinical_review_complete";
+                if (xray && (!requiredStatus.equals(station.optString("status"))
                         || station.optString("xrayCredit").trim().isEmpty()))
                     throw new IOException("Unapproved radiograph");
                 if (required.add(image)) {

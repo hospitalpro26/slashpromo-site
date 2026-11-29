@@ -1,0 +1,319 @@
+[
+  {
+    "id": "SV-TOACS-SK-001",
+    "specialty": "Skull X-rays",
+    "topic": "Paget disease of bone",
+    "scenario": "A 72-year-old man reports progressive hearing difficulty, a dull skull ache and needing a larger hat over several years. Interpret the lateral skull radiograph.",
+    "findings": [],
+    "totalMarks": 10,
+    "questions": [
+      {
+        "question": "Describe the skull radiograph and give the most likely diagnosis.",
+        "answer": "There is calvarial enlargement and thickening with mixed patchy sclerosis and lucency, producing the cotton-wool pattern of mixed-phase Paget disease.",
+        "marks": 4
+      },
+      {
+        "question": "Which investigations would help establish the diagnosis or define its extent?",
+        "answer": "Request serum total alkaline phosphatase with liver tests and check calcium, phosphate and renal function. Use a radionuclide bone scan to map metabolically active disease, with targeted radiographs as appropriate.",
+        "marks": 3
+      },
+      {
+        "question": "Outline the initial management or referral priorities.",
+        "answer": "Arrange audiometry and specialist assessment for hearing loss. Treat Paget-related bone pain and consider IV zoledronic acid when appropriate after checking renal function, calcium and vitamin D status.",
+        "marks": 3
+      }
+    ],
+    "learningPoints": [
+      "The combination of thickened expanded bone and patchy sclerosis helps distinguish Paget disease from purely lytic patterns.",
+      "Guideline: https://doi.org/10.1002/jbmr.3657"
+    ],
+    "status": "source_review_complete",
+    "xrayImage": "skull/01.jpg",
+    "xrayCredit": "Pons Escoda et al., Insights into Imaging (2020), figure 16b.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC7018895/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Lateral radiograph panel isolated from the composite and re-encoded."
+  },
+  {
+    "id": "SV-TOACS-SK-002",
+    "specialty": "Skull X-rays",
+    "topic": "Multiple myeloma",
+    "scenario": "A 68-year-old patient has fatigue, persistent back pain and a normocytic anaemia. Interpret the lateral skull radiograph.",
+    "findings": [],
+    "totalMarks": 10,
+    "questions": [
+      {
+        "question": "Describe the skull radiograph and give the most likely diagnosis.",
+        "answer": "Multiple discrete, rounded radiolucent defects are visible in the calvarium, particularly posteriorly, giving a punched-out pattern. With the systemic clues, multiple myeloma is the leading diagnosis.",
+        "marks": 4
+      },
+      {
+        "question": "Which investigations would help establish the diagnosis or define its extent?",
+        "answer": "Request CBC, calcium and renal function, serum protein electrophoresis with immunofixation and serum free light chains. Discuss bone marrow examination and modern whole-body imaging, such as low-dose whole-body CT, with haematology.",
+        "marks": 3
+      },
+      {
+        "question": "Outline the initial management or referral priorities.",
+        "answer": "Refer promptly to haematology. Assess for urgent complications such as acute kidney injury, severe hypercalcaemia and spinal cord compression. Definitive systemic therapy depends on the diagnostic work-up and patient fitness.",
+        "marks": 3
+      }
+    ],
+    "learningPoints": [
+      "Calvarial lucencies suggest myeloma in context. Diagnosis requires the full clinical, imaging and marrow or tissue criteria.",
+      "Imaging reference: https://doi.org/10.1007/s13244-018-0643-0"
+    ],
+    "status": "source_review_complete",
+    "xrayImage": "skull/02.jpg",
+    "xrayCredit": "Doc James, MMPlainSkull.png, Wikimedia Commons. Adapted image retains CC BY-SA 4.0.\nSource: https://commons.wikimedia.org/wiki/File:MMPlainSkull.png\nLicense: https://creativecommons.org/licenses/by-sa/4.0/\nAdaptation: Re-encoded as JPEG."
+  },
+  {
+    "id": "SV-TOACS-SK-003",
+    "specialty": "Skull X-rays",
+    "topic": "Primary hyperparathyroidism",
+    "scenario": "A 46-year-old patient reports recurrent renal stones and diffuse bone pain. Interpret the PA skull radiograph.",
+    "findings": [],
+    "totalMarks": 10,
+    "questions": [
+      {
+        "question": "Describe the skull radiograph and give the most likely diagnosis.",
+        "answer": "The skull vault shows diffuse fine granular mottling with punctate lucencies and intervening densities, described as a salt-and-pepper skull. In this setting, consider hyperparathyroid bone disease, particularly primary hyperparathyroidism.",
+        "marks": 4
+      },
+      {
+        "question": "Which investigations would help establish the diagnosis or define its extent?",
+        "answer": "Measure albumin-adjusted calcium and intact PTH together. Assess phosphate, creatinine/eGFR and 25-hydroxyvitamin D. Review urinary calcium and renal and skeletal involvement as appropriate.",
+        "marks": 3
+      },
+      {
+        "question": "Outline the initial management or referral priorities.",
+        "answer": "Refer for endocrine and parathyroid surgical assessment if symptomatic primary hyperparathyroidism is confirmed. Parathyroid imaging is for localisation after a surgical decision, with biochemical testing used for diagnosis.",
+        "marks": 3
+      }
+    ],
+    "learningPoints": [
+      "A salt-and-pepper skull can also occur in secondary hyperparathyroidism. Interpret the radiograph with calcium, PTH and kidney function.",
+      "Guideline: https://doi.org/10.1002/jbmr.4677"
+    ],
+    "status": "source_review_complete",
+    "xrayImage": "skull/03.jpg",
+    "xrayCredit": "Batra, Srivastava and Shukla, Cureus (2025), figure 3b.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC12176527/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: PA radiograph panel isolated from the composite and re-encoded."
+  },
+  {
+    "id": "SV-TOACS-SK-004",
+    "specialty": "Skull X-rays",
+    "topic": "Beta thalassaemia",
+    "scenario": "A young adult has severe microcytic anaemia dating from childhood and a history of repeated transfusions. Interpret the lateral skull radiograph.",
+    "findings": [],
+    "totalMarks": 10,
+    "questions": [
+      {
+        "question": "Describe the skull radiograph and give the most likely diagnosis.",
+        "answer": "There is expansion of the diploic space with fine vertical trabeculations giving a hair-on-end appearance. This reflects chronic erythroid marrow expansion. Beta thalassaemia is most likely in this scenario.",
+        "marks": 4
+      },
+      {
+        "question": "Which investigations would help establish the diagnosis or define its extent?",
+        "answer": "Review CBC, red cell indices, blood film and iron studies. Arrange haemoglobin analysis and, where needed, molecular testing. Review transfusion history because donor cells can affect haemoglobin fractions.",
+        "marks": 3
+      },
+      {
+        "question": "Outline the initial management or referral priorities.",
+        "answer": "Arrange specialist haematology care for a planned transfusion regimen, iron overload monitoring and chelation when indicated. Use ferritin trends with liver and cardiac MRI assessment as appropriate.",
+        "marks": 3
+      }
+    ],
+    "learningPoints": [
+      "Hair-on-end is a marrow-expansion pattern and can occur in other chronic anaemias.",
+      "TIF guidelines: https://pubmed.ncbi.nlm.nih.gov/40367250/"
+    ],
+    "status": "source_review_complete",
+    "xrayImage": "skull/04.jpg",
+    "xrayCredit": "Harsh Nawal and K. Borthakur, Asian Journal of Internal Medicine (2025), figure 1.\nSource: https://doi.org/10.4038/ajim.v4i2.296\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Radiograph extracted from the journal PDF and re-encoded."
+  },
+  {
+    "id": "SV-TOACS-SK-005",
+    "specialty": "Skull X-rays",
+    "topic": "Acromegaly",
+    "scenario": "A 44-year-old reports increased shoe and ring size, excessive sweating and headaches over several years. Interpret the lateral skull radiograph.",
+    "findings": [],
+    "totalMarks": 10,
+    "questions": [
+      {
+        "question": "Describe the skull radiograph and give the most likely diagnosis.",
+        "answer": "The frontal bone is thickened with frontal bossing and an enlarged frontal sinus. The sella turcica is enlarged. The history and imaging support acromegaly due to a possible growth hormone-secreting pituitary adenoma.",
+        "marks": 4
+      },
+      {
+        "question": "Which investigations would help establish the diagnosis or define its extent?",
+        "answer": "Measure age-adjusted serum IGF-1. Repeat or use oral glucose suppression testing when the result is equivocal. Obtain pituitary MRI after biochemical evaluation and assess visual fields if the lesion approaches the optic chiasm.",
+        "marks": 3
+      },
+      {
+        "question": "Outline the initial management or referral priorities.",
+        "answer": "Refer to a pituitary multidisciplinary team. Transsphenoidal surgery is usually first-line for a resectable pituitary adenoma. Assess and manage associated hypertension, diabetes, sleep apnoea and other complications.",
+        "marks": 3
+      }
+    ],
+    "learningPoints": [
+      "Increased frontal sinus size and an enlarged sella are clues. Biochemistry establishes hormone excess.",
+      "Consensus: https://doi.org/10.1007/s11102-023-01360-1"
+    ],
+    "status": "source_review_complete",
+    "xrayImage": "skull/05.jpg",
+    "xrayCredit": "Baptista, Martins and Marcos, Radiologia Brasileira (2023), figure 3A.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC10165974/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Lateral radiograph panel isolated from the composite and re-encoded."
+  },
+  {
+    "id": "SV-TOACS-SK-006",
+    "specialty": "Skull X-rays",
+    "topic": "Osteopetrosis",
+    "scenario": "An adolescent with previous low-trauma fractures develops progressive hearing difficulty. Interpret the lateral skull radiograph.",
+    "findings": [],
+    "totalMarks": 10,
+    "questions": [
+      {
+        "question": "Describe the skull radiograph and give the most likely diagnosis.",
+        "answer": "The skull base is abnormally thick and dense. In a patient with fragility fractures, consider osteopetrosis, a high-bone-density disorder caused by impaired osteoclast resorption.",
+        "marks": 4
+      },
+      {
+        "question": "Which investigations would help establish the diagnosis or define its extent?",
+        "answer": "Review skeletal radiographs for diffuse sclerosis, endplate sclerosis or bone-within-bone appearances. Check CBC, calcium and phosphate, assess visual and hearing function, and seek genetic evaluation.",
+        "marks": 3
+      },
+      {
+        "question": "Outline the initial management or referral priorities.",
+        "answer": "Refer to a metabolic bone and genetics team. Manage fractures with specialist input and monitor for cranial nerve compression and marrow failure. Transplant decisions apply to selected severe forms and depend on the molecular subtype.",
+        "marks": 3
+      }
+    ],
+    "learningPoints": [
+      "Increased bone density in osteopetrosis can coexist with brittle bone."
+    ],
+    "status": "source_review_complete",
+    "xrayImage": "skull/06.jpg",
+    "xrayCredit": "Jung et al., JBMR Plus (2019), figure 1A.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC6383696/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Lateral radiograph panel isolated from the composite and re-encoded."
+  },
+  {
+    "id": "SV-TOACS-SK-007",
+    "specialty": "Skull X-rays",
+    "topic": "Cleidocranial dysplasia",
+    "scenario": "A young adult has delayed eruption of permanent teeth and can bring both shoulders unusually close together in front of the chest. Interpret the lateral skull radiograph.",
+    "findings": [],
+    "totalMarks": 10,
+    "questions": [
+      {
+        "question": "Describe the skull radiograph and give the most likely diagnosis.",
+        "answer": "The skull shows persistent patency of sutures, accessory sutural ossicles and poor sinus development. The dental history and shoulder mobility strongly support cleidocranial dysplasia.",
+        "marks": 4
+      },
+      {
+        "question": "Which investigations would help establish the diagnosis or define its extent?",
+        "answer": "Review chest radiographs for clavicular hypoplasia or aplasia and obtain dental imaging to evaluate impacted or supernumerary teeth. Consider RUNX2 testing and genetic counselling.",
+        "marks": 3
+      },
+      {
+        "question": "Outline the initial management or referral priorities.",
+        "answer": "Coordinate dental and maxillofacial care for delayed eruption and associated dental abnormalities. Assess for hearing problems and provide genetic counselling.",
+        "marks": 3
+      }
+    ],
+    "learningPoints": [
+      "Wormian bones overlap with osteogenesis imperfecta. The clavicles and dentition help distinguish the two.",
+      "GeneReviews: https://www.ncbi.nlm.nih.gov/books/NBK1513/"
+    ],
+    "status": "source_review_complete",
+    "xrayImage": "skull/07.jpg",
+    "xrayCredit": "Rajeev Kumar Garg and Prachi Agrawal, Cases Journal (2008), figure 5.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC2614945/\nLicense: https://creativecommons.org/licenses/by/2.0/\nAdaptation: Upper-left film identification markings masked, side marker retained, and image re-encoded."
+  },
+  {
+    "id": "SV-TOACS-SK-008",
+    "specialty": "Skull X-rays",
+    "topic": "Calvarial Langerhans cell histiocytosis",
+    "scenario": "A child presents with a tender scalp lump and no preceding trauma. Interpret the lateral skull radiograph.",
+    "findings": [],
+    "totalMarks": 10,
+    "questions": [
+      {
+        "question": "Describe the skull radiograph and give the most likely diagnosis.",
+        "answer": "There are two focal lytic calvarial defects, with a soft-tissue component at the larger lesion. In a child with a painful lump, consider osseous Langerhans cell histiocytosis, also called eosinophilic granuloma when localised to bone.",
+        "marks": 4
+      },
+      {
+        "question": "Which investigations would help establish the diagnosis or define its extent?",
+        "answer": "Obtain targeted cross-sectional imaging to define bony and soft-tissue involvement. Arrange a diagnostic biopsy with CD1a and langerin staining, then assess for additional skeletal and organ involvement.",
+        "marks": 3
+      },
+      {
+        "question": "Outline the initial management or referral priorities.",
+        "answer": "Refer to a paediatric LCH team. Local treatment can suffice for selected unifocal bone disease. The multifocal appearance in this station warrants staging and specialist decisions about treatment.",
+        "marks": 3
+      }
+    ],
+    "learningPoints": [
+      "Unequal destruction of the inner and outer tables can give a bevelled edge on CT.",
+      "NCI PDQ: https://www.cancer.gov/types/langerhans/hp/langerhans-treatment-pdq"
+    ],
+    "status": "source_review_complete",
+    "xrayImage": "skull/08.jpg",
+    "xrayCredit": "Gomez, Schiffman and Bhatt, Insights into Imaging (2018), figure 5a.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC6206383/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Lateral radiograph panel isolated from the composite and re-encoded."
+  },
+  {
+    "id": "SV-TOACS-SK-009",
+    "specialty": "Skull X-rays",
+    "topic": "Osteogenesis imperfecta",
+    "scenario": "A child has repeated low-impact fractures, blue sclerae and a parent with a similar history. Interpret the lateral skull radiograph.",
+    "findings": [],
+    "totalMarks": 10,
+    "questions": [
+      {
+        "question": "Describe the skull radiograph and give the most likely diagnosis.",
+        "answer": "There are multiple small ossicles along the posterior skull sutures, referred to as Wormian bones, with frontal bossing. In this clinical context, osteogenesis imperfecta is the leading diagnosis.",
+        "marks": 4
+      },
+      {
+        "question": "Which investigations would help establish the diagnosis or define its extent?",
+        "answer": "Review previous fractures and family history, assess bone health and arrange specialist genetic evaluation for collagen-related osteogenesis imperfecta. Seek specialist assessment for craniocervical symptoms or suspected instability.",
+        "marks": 3
+      },
+      {
+        "question": "Outline the initial management or referral priorities.",
+        "answer": "Arrange multidisciplinary care with safe fracture management, rehabilitation and hearing and dental review. Consider specialist-directed bisphosphonate therapy in appropriate children.",
+        "marks": 3
+      }
+    ],
+    "learningPoints": [
+      "Wormian bones are supportive in the right clinical setting and are also seen in other skeletal dysplasias."
+    ],
+    "status": "source_review_complete",
+    "xrayImage": "skull/09.jpg",
+    "xrayCredit": "Al Kaissi et al., Diagnostics (2023), figure 1a.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC10000840/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Lateral radiograph panel isolated from the composite and re-encoded."
+  },
+  {
+    "id": "SV-TOACS-SK-010",
+    "specialty": "Skull X-rays",
+    "topic": "Frontal-bone ossifying fibroma",
+    "scenario": "A young patient is referred after imaging for a slowly enlarging frontal swelling. Interpret the frontal skull radiograph and suggest a leading diagnosis.",
+    "findings": [],
+    "totalMarks": 10,
+    "questions": [
+      {
+        "question": "Describe the skull radiograph and give the most likely diagnosis.",
+        "answer": "There is a focal lucent lesion projected over the frontal bone, indicated by the arrowhead. Ossifying fibroma is a possible diagnosis in this context. Plain radiography alone does not establish its histology.",
+        "marks": 4
+      },
+      {
+        "question": "Which investigations would help establish the diagnosis or define its extent?",
+        "answer": "Obtain thin-section CT in bone windows to define the margins, matrix and cortical involvement. Consider MRI if orbital or intracranial extension is suspected. Discuss tissue diagnosis with the surgical team.",
+        "marks": 3
+      },
+      {
+        "question": "Outline the initial management or referral priorities.",
+        "answer": "Refer to an appropriate craniofacial or skull-base team. Management depends on histology, growth, symptoms and proximity to critical structures. Progressive lesions may require resection and follow-up.",
+        "marks": 3
+      }
+    ],
+    "learningPoints": [
+      "A focal calvarial opacity or lucency should be characterised by its margins, matrix and effect on nearby structures before naming a diagnosis."
+    ],
+    "status": "source_review_complete",
+    "xrayImage": "skull/10.jpg",
+    "xrayCredit": "Gomez, Schiffman and Bhatt, Insights into Imaging (2018), figure 12a.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC6206383/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Waters view radiograph panel isolated from the composite and re-encoded."
+  }
+]
