@@ -1353,6 +1353,17 @@ public final class LibraryActivity extends Activity {
         button("Delete local profile",()->new AlertDialog.Builder(this).setTitle("Delete local profile?").setMessage("Only account details will be removed. Books and study data will remain.").setNegativeButton("Cancel",null).setPositiveButton("Delete",(d,w)->{android.content.SharedPreferences.Editor edit=prefs().edit();for(String k:prefs().getAll().keySet())if(k.startsWith("localAccount."))edit.remove(k);edit.apply();home();}).show());
         body.addView(label("Support: slashviewofficial@gmail.com",14));
     }
+    private void openPersonalSpace(String section) {
+        startActivity(new Intent(this, PersonalSpaceActivity.class).putExtra("section", section));
+    }
+
+    private void shareSlashview() {
+        Intent share = new Intent(Intent.ACTION_SEND).setType("text/plain");
+        share.putExtra(Intent.EXTRA_TEXT, "Slashview for Android\n"
+                + "https://github.com/hospitalpro26/slashpromo-site/releases/latest");
+        startActivity(Intent.createChooser(share, "Share Slashview with friends"));
+    }
+
     private void home(){
         studyBack = null;
         long resumeVersion = prefs().getLong(STUDY_UPDATE_RESUME, 0);
@@ -1380,6 +1391,9 @@ public final class LibraryActivity extends Activity {
         studyHeading.setPadding(0, dp(20), 0, dp(8));
         body.addView(studyHeading);
         menuCard("Exam", "FCPS II TOACS practice and downloads", this::examMenu, true);
+        menuCard("Personal notes", "Write notes and attach photos", () -> openPersonalSpace(PersonalSpaceActivity.NOTES), true);
+        menuCard("Personal gallery", "Photos, quotes and albums", () -> openPersonalSpace(PersonalSpaceActivity.GALLERY), true);
+        menuCard("Share Slashview with friends", "Send the official Android download link", this::shareSlashview, true);
         menuCard("Backup & restore","Password-protected local study archive",this::backupMenu,true);
         menuCard("My account",prefs().getBoolean("localAccount.saved",false)?"Local profile • not synced":"Register your local profile",this::localAccount,true);
         menuCard("Daily study progress",todayPages().size()+" / "+prefs().getInt("offlineStudy.goal",10)+" distinct pages opened today • stored on this device",this::studyProgress,true);
