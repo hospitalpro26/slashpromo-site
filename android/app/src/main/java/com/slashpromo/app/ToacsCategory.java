@@ -3,7 +3,8 @@ package com.slashpromo.app;
 /** Metadata only: no station content, network requests or automatic downloads. */
 enum ToacsCategory {
     ECG("ecg", "ECG", 30),
-    XRAY("xray", "X-ray", 30),
+    XRAY("xray", "General X-rays", 30),
+    SKULL("skull", "Skull X-rays", 10),
     GASTRO("gastroenterology", "Gastroenterology", 13),
     ENDO("endocrinology", "Endocrinology", 9),
     RHEUM("rheumatology", "Rheumatology", 10),
@@ -27,6 +28,18 @@ enum ToacsCategory {
 
     String stationFileName() {
         return this == MIXED ? "toacs.json" : "toacs-" + id + ".json";
+    }
+
+    boolean isRadiograph() {
+        return this == XRAY || this == SKULL;
+    }
+
+    boolean hasImages() {
+        return this == ECG || isRadiograph();
+    }
+
+    boolean acceptsImage(String path) {
+        return hasImages() && path != null && path.matches(id + "/[a-zA-Z0-9_-]+[.](png|jpg|webp)");
     }
 
     static ToacsCategory fromId(String id) {
