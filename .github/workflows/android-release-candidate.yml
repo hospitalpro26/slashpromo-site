@@ -46,13 +46,27 @@ jobs:
           TOOL="$SDK/cmdline-tools/latest/bin/sdkmanager"
           if [ ! -x "$TOOL" ]; then TOOL="$SDK/cmdline-tools/16.0/bin/sdkmanager"; fi
           "$TOOL" "platforms;android-36" "build-tools;35.0.0"
-      - name: Verify bundled offline clinical ECG assets
+      - name: Verify clinical ECG study sources
         run: |
           node scripts/test-ecg-pack.mjs
-      - uses: ./.github/actions/bundle-xray
+      - name: Extract the exact reviewed X-ray sources from the approved APK
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --retry 3 --max-time 180 \
+            https://github.com/hospitalpro26/slashpromo-site/releases/download/android-42/slashpromo-release.apk \
+            --output "$RUNNER_TEMP/approved-xray-source.apk"
+          python scripts/extract-released-xray-pack.py "$RUNNER_TEMP/approved-xray-source.apk"
+      - name: Build separate ZIP downloads and signed-APK catalog
+        id: study-packs
+        run: |
+          set -euo pipefail
+          tag="$(python scripts/package-toacs-downloads.py study-packs)"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
       - name: Build unsigned release
         working-directory: android
         run: gradle --no-daemon :app:assembleRelease
+      - name: Verify that the APK contains no exam study material
+        run: python scripts/check-study-free-apk.py android/app/build/outputs/apk/release/app-release-unsigned.apk
       - name: Sign and verify candidate
         shell: bash
         env:
@@ -82,6 +96,13 @@ jobs:
           path: candidate/
           if-no-files-found: error
           retention-days: 7
+
+      - name: Publish and verify standalone study downloads
+        if: github.event_name == 'push' || inputs.publish_update == true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PACK_TAG: ${{ steps.study-packs.outputs.tag }}
+        run: bash scripts/publish-toacs-downloads.sh
 
       - name: Publish signed APK only
         if: github.event_name == 'push' || inputs.publish_update == true

@@ -554,19 +554,12 @@ public final class LibraryActivity extends Activity {
     private void pickBook(){Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT);i.setType("application/pdf");i.addCategory(Intent.CATEGORY_OPENABLE);startActivityForResult(i,PICK);}
     private final java.util.Map<String, org.json.JSONArray> stationPacks = new java.util.HashMap<>();
 
-    private String stationSectionTitle(String section) {
-        if (section.equals("ecg")) return "ECG";
-        if (section.equals("xray")) return "X-ray";
-        if (section.equals("gastroenterology")) return "Gastroenterology";
-        if (section.equals("endocrinology")) return "Endocrinology";
-        if (section.equals("rheumatology")) return "Rheumatology";
-        if (section.equals("hematology")) return "Hematology";
-        if (section.equals("neurology")) return "Neurology";
-        if (section.equals("nephrology")) return "Nephrology";
-        if (section.equals("toxicology")) return "Toxicology";
-        if (section.equals("infectious")) return "Infectious Diseases";
-        if (section.equals("miscellaneous")) return "Miscellaneous";
-        return "Mixed Medicine";
+    private ToacsCatalog toacsCatalog;
+    private final android.os.Handler toacsHandler = new android.os.Handler(android.os.Looper.getMainLooper());
+
+    private ToacsCatalog.Entry toacsEntry(ToacsCategory category) {
+        if (toacsCatalog == null) toacsCatalog = new ToacsCatalog(this);
+        return toacsCatalog.entry(category);
     }
 
     private void examMenu() {
@@ -577,58 +570,166 @@ public final class LibraryActivity extends Activity {
     private void toacsMenu() {
         menuScreen("TOACS Part-II");
         button("Back to Exam", this::examMenu);
-        menuCard("ECG", "30 clinical ECG stations · offline tracings", () -> examPractice("ecg"), true);
-        if (hasCompleteXrayPack()) menuCard("X-ray", "30 clinical X-ray stations · offline radiographs", () -> examPractice("xray"), true);
-        menuCard("Gastroenterology", "13 practice stations", () -> examPractice("gastroenterology"), true);
-        menuCard("Endocrinology", "9 practice stations", () -> examPractice("endocrinology"), true);
-        menuCard("Rheumatology", "10 practice stations", () -> examPractice("rheumatology"), true);
-        menuCard("Hematology", "7 practice stations", () -> examPractice("hematology"), true);
-        menuCard("Neurology", "9 practice stations", () -> examPractice("neurology"), true);
-        menuCard("Nephrology", "6 practice stations", () -> examPractice("nephrology"), true);
-        menuCard("Toxicology", "13 practice stations", () -> examPractice("toxicology"), true);
-        menuCard("Infectious Diseases", "6 practice stations", () -> examPractice("infectious"), true);
-        menuCard("Miscellaneous", "5 practice stations", () -> examPractice("miscellaneous"), true);
-        menuCard("Mixed Medicine", "10 practice stations", () -> examPractice("mixed"), true);
+        ToacsPackStore store = new ToacsPackStore(this);
+        for (ToacsCategory category : ToacsCategory.values()) {
+            ToacsCatalog.Entry entry = toacsEntry(category);
+            boolean installed = store.hasInstalledFiles(category);
+            String description = installed ? "Downloaded · Available offline" : "Download separately";
+            if (!installed && entry != null)
+                description += " · " + android.text.format.Formatter.formatShortFileSize(this, entry.bytes);
+            if (!installed && entry == null) description = "Download unavailable";
+            menuCard(category.title, description, () -> toacsCategory(category), installed || entry != null);
+        }
     }
-    private boolean hasCompleteXrayPack() {
-        try (InputStream in = getAssets().open("toacs-xray.json");
-             ByteArrayOutputStream out = new ByteArrayOutputStream()) {
-            byte[] buffer = new byte[4096]; int count;
-            while ((count = in.read(buffer)) != -1) out.write(buffer, 0, count);
-            org.json.JSONArray pack = new org.json.JSONArray(out.toString("UTF-8"));
-            if (pack.length() != 30) return false;
-            java.util.Set<String> ids = new java.util.HashSet<>();
-            for (int i = 0; i < pack.length(); i++) {
-                org.json.JSONObject station = pack.getJSONObject(i);
-                String image = station.optString("xrayImage");
-                if (!"clinical_review_complete".equals(station.optString("status"))
-                        || !ids.add(station.getString("id"))
-                        || station.optString("xrayCredit").trim().isEmpty()
-                        || !image.matches("xray/[a-zA-Z0-9_-]+[.](png|jpg|webp)")) return false;
-                try (InputStream asset = getAssets().open(image)) { if (asset.read() == -1) return false; }
+
+    private void toacsCategory(ToacsCategory category) {
+        menuScreen(category.title);
+        button("Back to TOACS Part-II", this::toacsMenu);
+        int screen = generation;
+        TextView status = label("", 16);
+        body.addView(status);
+        LinearLayout actions = new LinearLayout(this);
+        actions.setOrientation(LinearLayout.VERTICAL);
+        body.addView(actions);
+        ToacsDownloadController downloads = new ToacsDownloadController(this);
+        ToacsDownloadState state = new ToacsDownloadState(this);
+        ToacsCatalog.Entry entry = toacsEntry(category);
+        if (new ToacsPackStore(this).hasInstalledFiles(category)) {
+            status.setText("Downloaded · Available offline");
+            addCategoryAction(actions, "Open stations", () -> examPractice(category.id));
+            addCategoryAction(actions, "Remove download", () -> new AlertDialog.Builder(this)
+                    .setTitle("Remove " + category.title + " download?")
+                    .setMessage("Station bookmarks are kept.")
+                    .setNegativeButton("Cancel", null)
+                    .setPositiveButton("Remove", (dialog, which) -> runCategoryAction(category, screen, actions,
+                            status, "Removing download…", "Could not remove the download.",
+                            () -> {
+                                long id = state.jobId(category);
+                                if (id >= 0 && !downloads.discardJob(category, id))
+                                    throw new IOException("Cannot clear download");
+                                new ToacsPackInstaller(new ToacsPackStore(this)).remove(category);
+                            })).show());
+            return;
+        }
+        if (entry == null) {
+            status.setText("Download unavailable");
+            return;
+        }
+        long id = state.jobId(category);
+        ToacsDownloadController.Progress progress = downloads.progress(category);
+        switch (progress.status) {
+            case android.app.DownloadManager.STATUS_SUCCESSFUL:
+                status.setText("Download ready to install");
+                ToacsCatalog.Entry selected = state.selectedEntry(category);
+                if (selected == null) selected = entry;
+                ToacsCatalog.Entry verified = selected;
+                addCategoryAction(actions, "Install", () -> runCategoryAction(category, screen, actions,
+                        status, "Verifying and installing…", "Installation failed. The download is available to retry.",
+                        () -> new ToacsInstallCoordinator(this).installCompleted(category, id, verified.bytes,
+                                verified.digest, verified.manifest)));
+                break;
+            case android.app.DownloadManager.STATUS_PENDING:
+            case android.app.DownloadManager.STATUS_PAUSED:
+            case android.app.DownloadManager.STATUS_RUNNING:
+                addCategoryAction(actions, "Cancel download", () -> runCategoryAction(category, screen, actions,
+                        status, "Cancelling download…", "Could not cancel the download.", () -> {
+                            if (!downloads.discardJob(category, id)) throw new IOException("Cannot cancel download");
+                        }));
+                refreshCategoryProgress(category, screen, progress.status, status, downloads);
+                return;
+            default:
+                status.setText(id < 0 ? android.text.format.Formatter.formatShortFileSize(this, entry.bytes)
+                        : "Download incomplete");
+                addCategoryAction(actions, id < 0 ? "Download" : "Retry download",
+                        () -> runCategoryAction(category, screen, actions, status, "Starting download…",
+                                "Could not start the download.", () -> {
+                                    if (id >= 0 && !downloads.discardJob(category, id))
+                                        throw new IOException("Cannot clear previous download");
+                                    downloads.enqueueSelected(this, category, entry, false);
+                                }));
+                return;
+        }
+        addCategoryAction(actions, "Discard download", () -> runCategoryAction(category, screen, actions,
+                status, "Discarding download…", "Could not discard the download.", () -> {
+                    if (!downloads.discardJob(category, id)) throw new IOException("Cannot discard download");
+                }));
+    }
+
+    private void refreshCategoryProgress(ToacsCategory category, int screen, int previousStatus, TextView status,
+                                         ToacsDownloadController downloads) {
+        if (isDestroyed() || generation != screen) return;
+        ToacsDownloadController.Progress progress = downloads.progress(category);
+        if (progress.status != previousStatus) {
+            toacsCategory(category);
+            return;
+        }
+        if (progress.status == android.app.DownloadManager.STATUS_PAUSED) {
+            status.setText("Download paused · Waiting to resume");
+        } else if (progress.total > 0) {
+            status.setText("Downloading · " + (100 * progress.received / progress.total) + "%");
+        } else {
+            status.setText("Waiting to download…");
+        }
+        toacsHandler.postDelayed(() -> refreshCategoryProgress(category, screen, previousStatus, status, downloads), 1000);
+    }
+
+    private void addCategoryAction(LinearLayout actions, String title, Runnable run) {
+        Button button = new Button(this);
+        button.setAllCaps(false);
+        button.setText(title);
+        button.setOnClickListener(view -> run.run());
+        actions.addView(button);
+    }
+
+    private interface CategoryAction {
+        void run() throws Exception;
+    }
+
+    private void runCategoryAction(ToacsCategory category, int screen, LinearLayout actions, TextView status,
+                                   String working, String failure, CategoryAction action) {
+        toacsHandler.removeCallbacksAndMessages(null);
+        for (int i = 0; i < actions.getChildCount(); i++) actions.getChildAt(i).setEnabled(false);
+        status.setText(working);
+        worker.execute(() -> {
+            String error = null;
+            try {
+                action.run();
+            } catch (Exception exception) {
+                android.util.Log.w("Slashview", "Study pack operation failed for " + category.id, exception);
+                error = failure;
             }
-            return true;
-        } catch (IOException | org.json.JSONException error) { return false; }
+            String message = error;
+            runOnUiThread(() -> {
+                if (isDestroyed() || generation != screen) return;
+                toacsCategory(category);
+                if (message != null) Toast.makeText(this, message, Toast.LENGTH_LONG).show();
+            });
+        });
     }
 
     private static final String TOACS_SAVED = "offlineStudy.toacsSaved";
 
+    private InputStream openToacsImage(ToacsCategory category, String path) throws IOException {
+        return new ToacsPackStore(this).openImage(category, path);
+    }
+
     private void examPractice(String section) {
-        menuScreen(stationSectionTitle(section));
-        button("Back to TOACS Part-II", this::toacsMenu);
-        org.json.JSONArray stations = stationPacks.get(section);
-        if (stations == null) {
-            try (InputStream in = getAssets().open(section.equals("mixed") ? "toacs.json" : "toacs-" + section + ".json");
-                 ByteArrayOutputStream out = new ByteArrayOutputStream()) {
-                byte[] buffer = new byte[4096];
-                int count;
-                while ((count = in.read(buffer)) != -1) out.write(buffer, 0, count);
-                stations = new org.json.JSONArray(out.toString("UTF-8"));
-                stationPacks.put(section, stations);
-            } catch (IOException | org.json.JSONException error) {
-                body.addView(label("The station pack could not be opened.", 16));
-                return;
-            }
+        ToacsCategory category = ToacsCategory.fromId(section);
+        menuScreen(category.title);
+        button("Back to " + category.title, () -> toacsCategory(category));
+        // Refresh on entry so newly installed packs are visible without restarting.
+        stationPacks.remove(section);
+        org.json.JSONArray stations;
+        try (InputStream in = new ToacsPackStore(this).openStations(category);
+             ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+            byte[] buffer = new byte[4096];
+            int count;
+            while ((count = in.read(buffer)) != -1) out.write(buffer, 0, count);
+            stations = new org.json.JSONArray(out.toString("UTF-8"));
+            stationPacks.put(section, stations);
+        } catch (IOException | org.json.JSONException error) {
+            body.addView(label("The station pack could not be opened.", 16));
+            return;
         }
         body.addView(label(stations.length() + " offline practice stations. Answer each prompt before tapping Reveal.", 16));
         if (!section.equals("mixed")) body.addView(label("Draft stations for clinical review.", 15));
@@ -677,14 +778,14 @@ public final class LibraryActivity extends Activity {
         if (!path.matches("xray/[a-zA-Z0-9_-]+[.](png|jpg|webp)")) return;
         android.graphics.BitmapFactory.Options options = new android.graphics.BitmapFactory.Options();
         options.inJustDecodeBounds = true;
-        try (InputStream in = getAssets().open(path)) {
+        try (InputStream in = openToacsImage(ToacsCategory.XRAY, path)) {
             android.graphics.BitmapFactory.decodeStream(in, null, options);
         } catch (IOException error) { return; }
         if (options.outWidth <= 0 || options.outHeight <= 0) return;
         options.inSampleSize = 1;
         while ((long)(options.outWidth/options.inSampleSize)*(options.outHeight/options.inSampleSize)>8000000L) options.inSampleSize *= 2;
         options.inJustDecodeBounds = false;
-        try (InputStream in = getAssets().open(path)) {
+        try (InputStream in = openToacsImage(ToacsCategory.XRAY, path)) {
             Bitmap bitmap = android.graphics.BitmapFactory.decodeStream(in, null, options);
             if (bitmap == null) throw new IOException("Invalid radiograph");
             LinearLayout content = new LinearLayout(this);
@@ -707,12 +808,12 @@ public final class LibraryActivity extends Activity {
         if(!path.matches("ecg/[a-zA-Z0-9_-]+\\.(png|jpg|webp)"))return;
         android.graphics.BitmapFactory.Options options=new android.graphics.BitmapFactory.Options();
         options.inJustDecodeBounds=true;
-        try(InputStream bounds=getAssets().open(path)){android.graphics.BitmapFactory.decodeStream(bounds,null,options);}
+        try(InputStream bounds=openToacsImage(ToacsCategory.ECG, path)){android.graphics.BitmapFactory.decodeStream(bounds,null,options);}
         catch(IOException error){return;}
         options.inSampleSize=1;
         while((long)(options.outWidth/options.inSampleSize)*(options.outHeight/options.inSampleSize)>8000000L)options.inSampleSize*=2;
         options.inJustDecodeBounds=false;
-        try(InputStream in=getAssets().open(path)) {
+        try(InputStream in=openToacsImage(ToacsCategory.ECG, path)) {
             Bitmap bitmap=android.graphics.BitmapFactory.decodeStream(in,null,options);
             if(bitmap==null)throw new IOException("Invalid ECG image");
             LinearLayout content=new LinearLayout(this);content.setOrientation(LinearLayout.VERTICAL);
@@ -1218,5 +1319,5 @@ public final class LibraryActivity extends Activity {
         }catch(Exception e){runOnUiThread(()->{if(!isDestroyed()&&generation==token)body.addView(label("Unable to open page",16));});}});
     }
     @Override public void onBackPressed(){if(fullscreen){setFullscreen(false);page(currentPage);return;}if(!busy&&book!=null)home();else super.onBackPressed();}
-    @Override protected void onDestroy(){endReading();generation++;releaseBitmap();worker.shutdown();super.onDestroy();}
+    @Override protected void onDestroy(){toacsHandler.removeCallbacksAndMessages(null);endReading();generation++;releaseBitmap();worker.shutdown();super.onDestroy();}
 }

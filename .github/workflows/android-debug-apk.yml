@@ -5,8 +5,9 @@ on:
     paths:
       - 'android/**'
       - 'scripts/test-ecg-pack.mjs'
-      - 'scripts/install-approved-xray-pack.py'
-      - '.github/actions/bundle-xray/action.yml'
+      - 'scripts/package-toacs-downloads.py'
+      - 'scripts/check-study-free-apk.py'
+      - 'scripts/extract-released-xray-pack.py'
       - '.github/workflows/android-debug-apk.yml'
   workflow_dispatch:
 
@@ -45,17 +46,37 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.13'
-      - name: Verify bundled offline clinical ECG assets
+      - name: Verify clinical ECG study sources
         run: |
           node scripts/test-ecg-pack.mjs
-      - uses: ./.github/actions/bundle-xray
+      - name: Extract the exact reviewed X-ray sources from the approved APK
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --retry 3 --max-time 180 \
+            https://github.com/hospitalpro26/slashpromo-site/releases/download/android-42/slashpromo-release.apk \
+            --output "$RUNNER_TEMP/approved-xray-source.apk"
+          python scripts/extract-released-xray-pack.py "$RUNNER_TEMP/approved-xray-source.apk"
+      - name: Build separate ZIP downloads and signed-APK catalog
+        id: study-packs
+        run: |
+          set -euo pipefail
+          tag="$(python scripts/package-toacs-downloads.py study-packs)"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
       - name: Build isolated debug APK
         working-directory: android
         run: gradle --no-daemon :app:assembleDebug
+      - name: Verify that the APK contains no exam study material
+        run: python scripts/check-study-free-apk.py android/app/build/outputs/apk/debug/app-debug.apk
       - name: Upload debug test APK (not a Play release)
         uses: actions/upload-artifact@v4
         with:
           name: slashpromo-android-debug-test-only
           path: android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: slashview-study-packs-test-only
+          path: study-packs/*.zip
           if-no-files-found: error
           retention-days: 7
