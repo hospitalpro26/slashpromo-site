@@ -1,0 +1,110 @@
+/* Scoped homepage presentation; provider facts and directory behavior stay in their existing sources. */
+body.home-20261118{--navy:#102e46;--blue:#087b80;--red:#087b80;--ink:#203b4d;--muted:#526675;--line:#dce6eb;--max:1200px}
+.home-20261118 .site-topline{background:#102e46;color:#e6f4f5;font-size:.875rem;padding:9px 16px}
+.home-20261118 .site-topline span{color:#74d4cf}
+.home-20261118 .sitehead{box-shadow:0 3px 16px #102e4608}
+.home-20261118 .headinner{min-height:88px}
+.home-20261118 .logo{color:#102e46}
+.home-20261118 .nav{gap:20px;font-size:.875rem}
+.home-20261118 .button-nav{background:#102e46;color:white;border-color:#102e46;border-radius:10px;padding:12px 16px}
+.home-20261118 .ui-arrow{display:none}
+.home-20261118 .sp-quicknav{background:white;border-bottom:1px solid var(--line)}
+.home-20261118 .sp-quicknav-inner{display:flex;overflow-x:auto;flex-wrap:nowrap;gap:20px;padding:12px 0;scrollbar-width:thin}
+.home-20261118 .sp-quicknav-inner a{flex-shrink:0;font-size:.875rem;padding:6px 0}
+.home-20261118 .sp-quicknav-sep{display:none}
+.home-20261118 .sp-quicknav-message{font-size:.875rem;line-height:1.6;margin:0;padding:0 0 12px;color:var(--muted)}
+.home-20261118 .hero{background:linear-gradient(115deg,#edf7f7,#f5f8fb 70%);border:0}
+.home-20261118 .hero-in{padding:64px 0 58px;gap:48px;grid-template-columns:1.2fr 1fr}
+.home-20261118 .kicker,.home-20261118 .overline{font-size:.875rem;letter-spacing:.09em}
+.home-20261118 .hero h1{font-size:clamp(2.4rem,4.5vw,3.75rem);letter-spacing:-.045em;line-height:1.12}
+.home-20261118 .hero p{font-size:1.0625rem;line-height:1.8}
+.home-20261118 .hero p.home-care-note{font-size:.875rem;margin-top:14px}
+.home-20261118 .home-care-action{border-radius:10px;font-size:.875rem;min-height:48px}
+.home-20261118 .home-care-action.primary{background:#087b80;border-color:#087b80}
+.home-20261118 .home-care-action.primary:hover{background:#065e62}
+.home-20261118 .home-care-action.secondary{color:#102e46;border-color:#b9ced3}
+.home-20261118 .people{border:1px solid #d4e5e9;background:#ffffffcc;border-radius:20px;padding:24px;box-shadow:0 18px 40px #102e4609}
+.home-20261118 .people .overline{font-size:.875rem;color:#087b80}
+.home-20261118 .people-grid{gap:14px}
+.home-20261118 .people img{width:100%;height:auto;aspect-ratio:1;border-radius:12px;border:1px solid #e2eaef;margin-bottom:14px}
+.home-20261118 .people strong,.home-20261118 .people small{font-size:.875rem}
+.home-20261118 .people p{font-size:.875rem;margin-top:20px}
+.home-20261118 .search-panel{margin-top:28px;border-radius:16px;padding:14px;gap:10px;border-color:#c6d8de;box-shadow:0 10px 32px #102e460b}
+.home-20261118 .field label{font-size:.875rem;margin-bottom:8px}
+.home-20261118 .field input,.home-20261118 .field select{font-size:1rem;min-height:42px}
+.home-20261118 .field select{appearance:none;padding-right:26px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23102e46' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 6px center}
+.home-20261118 .search-submit{border-radius:10px;font-size:1rem;padding:14px 24px}
+.home-20261118 .citystrip{font-size:.875rem;padding:22px 0 28px}
+.home-20261118 .citystrip strong{font-size:.875rem}
+.home-20261118 .section{padding:64px 0}
+.home-20261118 h2{font-size:clamp(1.75rem,3vw,2.25rem);letter-spacing:-.035em}
+.home-20261118 .lede{font-size:1rem}
+.home-20261118 .arrow-link{font-size:.875rem}
+.home-20261118 .docgrid{gap:20px}
+.home-20261118 .doctor{border:1px solid var(--line);padding:24px;border-radius:16px;background:#fff;box-shadow:0 4px 16px #102e4605}
+.home-20261118 .doctor h3{font-size:1.2rem}
+.home-20261118 .avatar{border-radius:14px;background:#edf7f7}
+.home-20261118 .tag,.home-20261118 .docbottom,.home-20261118 .location{font-size:.875rem}
+.home-20261118 .tag{padding:4px 9px;background:#edf6f6;border-radius:6px}
+.home-20261118 .docbottom{padding-top:14px;border-top:1px solid var(--line);flex-wrap:wrap}
+.home-20261118 .docbottom a{font-size:.875rem;min-height:44px;display:inline-flex;align-items:center}
+.home-20261118 .pill,.home-20261118 .loadmore{border-radius:9px;min-height:44px;font-size:.875rem}
+.home-20261118 .profile-note{border-radius:12px;padding:18px;background:#f0f7f7;flex-wrap:wrap}
+.home-20261118 .profile-note-links{font-size:.875rem;gap:8px 16px}
+.home-20261118 .note,.home-20261118 .stats{font-size:.875rem}
+.home-20261118 .categories{gap:18px}
+.home-20261118 .category{border:1px solid var(--line);padding:24px;border-radius:14px;background:#fff}
+.home-20261118 .category .symbol{background:#edf7f7;border-radius:12px;width:50px;height:50px;display:grid;place-items:center;color:#087b80}
+.home-20261118 .category p{font-size:.875rem}
+.home-20261118 .geo-section{background:#f3f7fa}
+.home-20261118 .local-grid{gap:16px}
+.home-20261118 .local-grid a{padding:22px;border:1px solid var(--line);border-radius:12px;background:white}
+.home-20261118 .local-grid small,.home-20261118 .local-grid span{font-size:.875rem}
+.home-20261118 .editorial-grid{gap:20px}
+.home-20261118 .editorial-grid article{border:1px solid var(--line);border-radius:14px;padding:24px}
+.home-20261118 .editorial-type{font-size:.875rem;letter-spacing:.03em}
+.home-20261118 .editorial-grid a{font-size:.875rem;padding-top:12px}
+.home-20261118 .sp-hg-section,.home-20261118 .sp-news-links{padding:64px 0;background:#f3f7fa}
+.home-20261118 .sp-hg-kicker,.home-20261118 .sp-hg-type,.home-20261118 .sp-news-kicker{font-size:.875rem;color:#087b80}
+.home-20261118 .sp-hg-card,.home-20261118 .sp-news-card{box-shadow:none;border-color:var(--line);border-radius:14px}
+.home-20261118 .sp-hg-card a{background:#087b80;font-size:.875rem}
+.home-20261118 .cta{padding:40px;border-radius:18px;background:#102e46}
+.home-20261118 .cta a{border-radius:9px;font-size:.875rem}
+.home-20261118 .faq-grid details{padding:22px 0}
+.home-20261118 .faq-grid p{font-size:1rem}
+.home-20261118 .feedback-layout{padding:28px;border:1px solid var(--line);border-radius:16px;background:#f7fafb}
+.home-20261118 .home-connect,.home-20261118 .footgrid h3,.home-20261118 .footgrid a:not(.logo),.home-20261118 .footgrid p,.home-20261118 .footbottom{font-size:.875rem}
+.home-20261118 .full-footer{padding-top:52px;background:#102e46}
+.home-20261118 .full-footer .logo .promo{color:#74d4cf}
+.home-20261118 a:focus-visible,.home-20261118 button:focus-visible{outline:3px solid #087b80;outline-offset:4px}
+@media(max-width:1100px){
+ .home-20261118 .menu{display:block;min-height:44px;border-radius:8px}
+ .home-20261118 .nav{display:none;position:absolute;top:100%;left:0;right:0;padding:18px 24px;background:white;flex-direction:column;align-items:stretch;border-bottom:1px solid var(--line);box-shadow:0 14px 20px #102e4612;gap:4px}
+ .home-20261118 .nav.open,.home-20261118 .nav.is-open{display:flex}
+ .home-20261118 .nav a{padding:12px;font-size:1rem}
+ .home-20261118 .hero-in{gap:28px;grid-template-columns:1.1fr 1fr}
+ .home-20261118 .people{padding:18px}
+}
+@media(max-width:760px){
+ .home-20261118 .headinner{min-height:72px}
+ .home-20261118 .hero-in{grid-template-columns:1fr;padding:36px 0}
+ .home-20261118 .hero h1{font-size:clamp(2.25rem,8vw,3.25rem)}
+ .home-20261118 .hero p{font-size:1rem}
+ .home-20261118 .search-panel{padding:12px;gap:8px}
+ .home-20261118 .field{padding:6px}
+ .home-20261118 .section,.home-20261118 .sp-hg-section,.home-20261118 .sp-news-links{padding:40px 0}
+ .home-20261118 .doctor,.home-20261118 .category,.home-20261118 .editorial-grid article{padding:20px}
+ .home-20261118 .feedback-layout{padding:20px;gap:24px}
+ .home-20261118 .cta{padding:28px}
+ .home-20261118 .footbottom{padding-bottom:100px}
+}
+@media(max-width:420px){
+ .home-20261118 .search-panel{grid-template-columns:1fr}
+ .home-20261118 .field:nth-child(2){border-right:0;border-bottom:1px solid var(--line);padding-bottom:12px}
+ .home-20261118 .categories{grid-template-columns:1fr}
+ .home-20261118 .site-topline{font-size:.875rem}
+}
+/* Keep injected brand lettering readable on filled buttons. */
+.home-20261118 .home-care-action.primary .sp-slashcure-wordmark span{color:inherit!important}
+.home-20261118 .home-care-action.primary .sp-slashcure-wordmark{color:#fff!important}
+.home-20261118 .home-care-action>span[aria-hidden]{display:none}
