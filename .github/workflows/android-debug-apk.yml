@@ -64,7 +64,7 @@ jobs:
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
       - name: Build isolated debug APK
         working-directory: android
-        run: gradle --no-daemon :app:assembleDebug
+        run: gradle --no-daemon :app:testDebugUnitTest :app:assembleDebug
       - name: Verify that the APK contains no exam study material
         run: python scripts/check-study-free-apk.py android/app/build/outputs/apk/debug/app-debug.apk
       - name: Upload debug test APK (not a Play release)
