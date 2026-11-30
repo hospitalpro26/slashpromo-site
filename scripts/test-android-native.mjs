@@ -135,3 +135,5 @@ for(const marker of ["private void pageNavigator","Quick page navigation","slide
 console.log("PASS reader navigation and annotation structural checks");
 
 for(const marker of ["Freehand pen","saveInk()","pageThumbnails","Browse page thumbnails"])assert(library.includes(marker),marker);
+
+await import('./test-long-case-source-questions.mjs');
