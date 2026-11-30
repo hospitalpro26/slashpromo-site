@@ -1130,6 +1130,9 @@ public final class LibraryActivity extends Activity {
         ToacsCategory category = ToacsCategory.fromId(section);
         studyScreen((category.isLongCase() ? "Case " : "Station ") + (number + 1) + " of " + stations.length(),
                 packSectionLabel(category), () -> backToPackSection(category));
+        if (!category.isLongCase()) {
+            button("View additional questions", () -> showAdditionalQuestions(station));
+        }
         button("All stations", () -> examPractice(section));
         if (number > 0) button("Previous station", () -> openStation(section, number - 1));
         if (number + 1 < stations.length()) button("Next station", () -> openStation(section, number + 1));
@@ -1196,7 +1199,16 @@ public final class LibraryActivity extends Activity {
                 .setNegativeButton("Close", null).show();
     }
 
-    private void showAdditionalQuestions(String questions, String summary, boolean blueHeadings) {
+    private void showAdditionalQuestions(org.json.JSONObject station) {
+        String questions = station.optString("additionalQuestions");
+        if (questions.trim().isEmpty()) {
+            new AlertDialog.Builder(this).setTitle("Additional questions")
+                    .setMessage("No additional questions are available in this station pack.")
+                    .setPositiveButton("Close", null).show();
+            return;
+        }
+        String summary = station.optString("additionalQuestionSummary");
+        boolean blueHeadings = "blue".equals(station.optString("additionalQuestionStyle"));
         LinearLayout content = new LinearLayout(this);
         content.setOrientation(LinearLayout.VERTICAL);
         content.setPadding(dp(24), dp(12), dp(24), dp(12));
@@ -1483,11 +1495,8 @@ public final class LibraryActivity extends Activity {
                     android.text.util.Linkify.addLinks(reference, android.text.util.Linkify.WEB_URLS);
                     body.addView(reference);
                 }
-                String additionalQuestions = station.optString("additionalQuestions");
-                if (!additionalQuestions.isEmpty()) {
-                    button("Additional questions", () -> showAdditionalQuestions(
-                            additionalQuestions, station.optString("additionalQuestionSummary"),
-                            "blue".equals(station.optString("additionalQuestionStyle"))));
+                if (category.isLongCase() && !station.optString("additionalQuestions").trim().isEmpty()) {
+                    button("Additional questions", () -> showAdditionalQuestions(station));
                 }
                 int count = stationPacks.get(section).length();
                 if (number + 1 < count) button("Next station", () -> openStation(section, number + 1));
