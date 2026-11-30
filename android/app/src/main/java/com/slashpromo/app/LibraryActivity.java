@@ -1144,7 +1144,23 @@ public final class LibraryActivity extends Activity {
     }
 
     private void showCriteriaCard(String system, java.util.List<org.json.JSONObject> cards, org.json.JSONObject card) {
+        showCriteriaCard(system, cards, card, false);
+    }
+
+    private void showCriteriaCard(String system, java.util.List<org.json.JSONObject> cards,
+                                  org.json.JSONObject card, boolean playing) {
         studyScreen(card.optString("scenario"), "Back to " + system, () -> showCriteriaSystem(system, cards));
+        org.json.JSONArray options = card.optJSONArray("challenge");
+        if (options != null && options.length() > 0) {
+            LinearLayout modes = new LinearLayout(this);
+            body.addView(modes);
+            addCriteriaMode(modes, "Read criteria", !playing, () -> showCriteriaCard(system, cards, card));
+            addCriteriaMode(modes, "Play challenge", playing, () -> showCriteriaCard(system, cards, card, true));
+            if (playing) {
+                showCriteriaChallenge(options, card, () -> showCriteriaCard(system, cards, card, true));
+                return;
+            }
+        }
         body.addView(label(card.optString("basis"), 15));
         TextView prompt = label("Recall the criteria", 18);
         prompt.setTextColor(0xffb42318);
@@ -1178,6 +1194,91 @@ public final class LibraryActivity extends Activity {
             boolean show = answer.getVisibility() != View.VISIBLE;
             answer.setVisibility(show ? View.VISIBLE : View.GONE);
             reveal.setText(show ? "Hide criteria" : "Reveal criteria");
+        });
+    }
+
+    private void addCriteriaMode(LinearLayout modes, String title, boolean selected, Runnable action) {
+        Button mode = new Button(this);
+        mode.setAllCaps(false);
+        mode.setText(title);
+        mode.setSelected(selected);
+        mode.setTextColor(selected ? Color.WHITE : 0xff1744b6);
+        mode.setBackground(dashboardShape(selected ? 0xff1744b6 : 0xffedf4ff, 10));
+        mode.setOnClickListener(view -> { if (!selected) action.run(); });
+        LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(0, -2, 1);
+        size.setMargins(dp(3), dp(4), dp(3), dp(12));
+        modes.addView(mode, size);
+    }
+
+    private void showCriteriaChallenge(org.json.JSONArray options, org.json.JSONObject card, Runnable retry) {
+        TextView instruction = label("Select every statement that belongs to this framework.", 17);
+        instruction.setTextColor(0xffb42318);
+        body.addView(instruction);
+        java.util.List<org.json.JSONObject> shuffled = new java.util.ArrayList<>();
+        for (int i = 0; i < options.length(); i++) shuffled.add(options.optJSONObject(i));
+        java.util.Collections.shuffle(shuffled);
+
+        LinearLayout choices = new LinearLayout(this);
+        choices.setOrientation(LinearLayout.VERTICAL);
+        body.addView(choices);
+        java.util.List<CheckBox> selected = new java.util.ArrayList<>();
+        for (org.json.JSONObject option : shuffled) {
+            CheckBox choice = new CheckBox(this);
+            choice.setText(option.optString("text"));
+            choice.setTextSize(16);
+            choice.setMinHeight(dp(52));
+            selected.add(choice);
+            choices.addView(choice);
+        }
+        Button submit = new Button(this);
+        submit.setAllCaps(false);
+        submit.setText("Submit answer");
+        body.addView(submit);
+        TextView feedback = label("", 16);
+        feedback.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        body.addView(feedback);
+        submit.setOnClickListener(view -> {
+            int correct = 0;
+            int missed = 0;
+            int incorrect = 0;
+            choices.removeAllViews();
+            for (int i = 0; i < shuffled.size(); i++) {
+                org.json.JSONObject option = shuffled.get(i);
+                boolean belongs = option.optBoolean("correct");
+                boolean picked = selected.get(i).isChecked();
+                String status;
+                int color;
+                if (belongs && picked) {
+                    correct++;
+                    status = "Correct";
+                    color = 0xffe6f5ea;
+                } else if (belongs) {
+                    missed++;
+                    status = "Missed";
+                    color = 0xffffefcc;
+                } else if (picked) {
+                    incorrect++;
+                    status = "Incorrect";
+                    color = 0xffffe7e7;
+                } else {
+                    status = "Excluded";
+                    color = 0xfff2f4f8;
+                }
+                TextView row = label(status + " · " + option.optString("text"), 16);
+                row.setPadding(dp(12), dp(10), dp(12), dp(10));
+                row.setBackground(dashboardShape(color, 8));
+                LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(-1, -2);
+                size.bottomMargin = dp(6);
+                choices.addView(row, size);
+            }
+            feedback.setText(missed == 0 && incorrect == 0 ? "All choices correct"
+                    : correct + " correct · " + missed + " missed · " + incorrect + " incorrect");
+            TextView explanation = label(card.optJSONArray("questions").optJSONObject(0).optString("answer"), 16);
+            explanation.setTextColor(0xff1744b6);
+            applyVivaHighlights(explanation);
+            body.addView(explanation);
+            submit.setVisibility(View.GONE);
+            button("Try again", retry);
         });
     }
 
