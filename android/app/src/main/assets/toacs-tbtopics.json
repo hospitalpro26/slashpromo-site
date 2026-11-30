@@ -2340,7 +2340,7 @@
       },
       {
         "question": "What is the treatment or management approach?",
-        "answer": "Eligible MDR/RR disease may receive a six-month all-oral course; fluoroquinolone resistance changes regimen selection. Use the current WHO operational dosing and monitoring tables and the Pakistan programme, not an acronym alone.",
+        "answer": "Eligible MDR/RR disease may receive a six-month all-oral course; fluoroquinolone resistance changes regimen selection. For eligible adults/adolescents at least 14 years in BPaLM/BPaL, usual doses are pretomanid 200 mg daily, linezolid 600 mg daily and moxifloxacin 400 mg daily when included. Bedaquiline: 400 mg daily for 14 days then 200 mg three times weekly at least 48 hours apart; WHO also describes an alternative daily schedule. Use the complete protocol and toxicity-driven linezolid adjustments; these doses are not a paediatric or universal MDR prescription.",
         "marks": 3
       },
       {
@@ -2373,7 +2373,7 @@
         "explanation": "This can amplify resistance; reassess and construct a complete effective regimen."
       }
     ],
-    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.idsociety.org/practice-guideline/treatment-of-drug-susceptible-tb/"
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.idsociety.org/practice-guideline/treatment-of-drug-susceptible-tb/\nhttps://tbksp.who.int/en/node/3033"
   },
   {
     "id": "SV-TB-TOPIC-045",

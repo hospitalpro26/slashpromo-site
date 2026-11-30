@@ -21,6 +21,7 @@ for i,line in enumerate((SRC/'topics.tsv').read_text().splitlines(),1):
  topics.append(dict(id=f'SV-TB-TOPIC-{i:03}',title=title,scenario=title,system=system,findings=[],questions=qs,totalMarks=10,challengePrompt='Select all correct clinical statements.',challenge=challenge(basic.split('. ')[0]+'.',diagnosis.split('. ')[0]+'.'),guideline=GUIDE+'\n'+DIAG+'\n'+IDSA))
 for i,t in enumerate(topics):
  t["challenge"][2]=dict(text=specific[i][0],correct=False,explanation=specific[i][1])
+topics[43]['guideline'] += '\nhttps://tbksp.who.int/en/node/3033'
 assert len(topics)==50
 save('tbtopics',topics)
 extra=[]

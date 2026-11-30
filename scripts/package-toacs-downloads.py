@@ -4,6 +4,11 @@ import json
 from pathlib import Path
 import re
 import sys
+import runpy
+
+import contextlib
+with contextlib.redirect_stdout(sys.stderr):
+    runpy.run_path("scripts/test-tb-content.py")
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 assets = Path("android/app/src/main/assets")
