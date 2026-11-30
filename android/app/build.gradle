@@ -10,8 +10,8 @@ android {
         applicationId 'com.slashpromo.app'
         minSdk 24
         targetSdk 35
-        versionCode 62
-        versionName '0.12.31'
+        versionCode 63
+        versionName '0.12.32'
     }
 
     // Study sources feed separate ZIPs and must never enter an APK.
