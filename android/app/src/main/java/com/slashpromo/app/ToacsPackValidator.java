@@ -61,6 +61,40 @@ final class ToacsPackValidator {
                     || station.getJSONArray("questions").getJSONObject(0).getString("answer").trim().isEmpty())) {
                 throw new IOException("Invalid diagnostic criteria card");
             }
+            if (category.isTuberculosis()) {
+                if (station.optString("title").trim().isEmpty() || station.optString("system").trim().isEmpty()
+                        || station.optString("guideline").trim().isEmpty()) throw new IOException("Invalid TB card");
+                JSONArray questions = station.getJSONArray("questions");
+                for (int q = 0; q < questions.length(); q++) {
+                    JSONObject question = questions.getJSONObject(q);
+                    if (question.getString("question").trim().isEmpty() || question.getString("answer").trim().isEmpty())
+                        throw new IOException("Invalid TB question");
+                }
+                if (category == ToacsCategory.TB_MCQS) {
+                    JSONArray options = station.getJSONArray("options");
+                    int correct = 0; Set<String> texts = new HashSet<>();
+                    if (options.length() != 4 || station.optString("explanation").trim().isEmpty())
+                        throw new IOException("Invalid TB MCQ");
+                    for (int o = 0; o < options.length(); o++) {
+                        JSONObject option = options.getJSONObject(o);
+                        String text = option.getString("text").trim();
+                        if (text.isEmpty() || !texts.add(text)) throw new IOException("Invalid TB choice");
+                        if (option.getBoolean("correct")) correct++;
+                    }
+                    if (correct != 1) throw new IOException("Invalid TB answer key");
+                }
+                if (category == ToacsCategory.TB_TOPICS || category == ToacsCategory.TB_EXTRA) {
+                    JSONArray options = station.getJSONArray("challenge");
+                    boolean correct = false, incorrect = false;
+                    if (options.length() < 4) throw new IOException("Invalid TB challenge");
+                    for (int o = 0; o < options.length(); o++) {
+                        JSONObject option = options.getJSONObject(o);
+                        if (option.getString("text").trim().isEmpty()) throw new IOException("Empty challenge");
+                        if (option.getBoolean("correct")) correct = true; else incorrect = true;
+                    }
+                    if (!correct || !incorrect) throw new IOException("Invalid challenge answers");
+                }
+            }
             if (category.hasImages()) {
                 String image = station.getString(category.imageKey());
                 if (!category.acceptsImage(image))

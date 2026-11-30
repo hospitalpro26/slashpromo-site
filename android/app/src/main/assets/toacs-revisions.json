@@ -13,5 +13,10 @@
   "clinicalcardio": 8,
   "clinicalresp": 8,
   "clinicalrespsectionb": 13,
-  "criteria": 2
+  "criteria": 2,
+  "tbmcqs": 1,
+  "tbtopics": 1,
+  "tbextra": 1,
+  "tbguides": 1,
+  "tbradiology": 1
 }

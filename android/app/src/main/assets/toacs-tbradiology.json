@@ -1,0 +1,246 @@
+[
+  {
+    "id": "SV-TB-RAD-001",
+    "topic": "Tuberculous spondylodiscitis (Pott disease)",
+    "specialty": "Spine MRI",
+    "scenario": "Six weeks of thoracic pain, night sweats and weight loss are followed by progressive leg weakness. Review the sagittal and coronal studies.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the MRI and give the leading diagnosis.",
+        "answer": "There is T11–T12 vertebral and disc disease with subligamentous extension, a paravertebral collection and spinal cord compression. The clinical course favours spinal tuberculosis.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "Pyogenic spondylodiscitis, brucellosis where relevant, and malignancy. Extensive subligamentous spread and a paravertebral abscess favour TB but need microbiological confirmation.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or clinical assessments would you request?",
+        "answer": "Assess neurological level and bladder function. Obtain image-guided material for histology, mycobacterial NAAT and culture with susceptibility testing, as well as routine cultures. Evaluate for pulmonary TB and other sites.",
+        "marks": 2
+      },
+      {
+        "question": "Give a brief treatment and referral plan.",
+        "answer": "Treat with susceptibility-guided multidrug TB therapy through the national programme. Progressive weakness, instability or marked compression requires urgent spine consultation about drainage, decompression and stabilisation.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "guideline": "WHO consolidated TB treatment and care (2026)\nhttps://www.who.int/publications/i/item/9789240125124\nAO Spine spinal TB recommendations (2026)\nhttps://doi.org/10.1177/21925682261474130",
+    "title": "Spine MRI · Pott disease",
+    "system": "Spine MRI",
+    "xrayImage": "tbradiology/01.jpg",
+    "xrayCredit": "Yogesh Kumar et al., figure 3.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC5460517/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded to JPEG with source annotations retained."
+  },
+  {
+    "id": "SV-TB-RAD-002",
+    "topic": "Intracranial tuberculoma",
+    "specialty": "Brain MRI",
+    "scenario": "A patient with constitutional symptoms and a history of TB exposure develops a focal seizure. Review the multiparametric study.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the MRI and give the leading diagnosis.",
+        "answer": "Confluent enhancing right frontal lesions have T2-dark components and marked surrounding oedema. In context this suggests intracranial tuberculoma.",
+        "marks": 3
+      },
+      {
+        "question": "What are the important differential diagnoses?",
+        "answer": "Pyogenic abscess, metastasis, lymphoma and other granulomatous disease. A compatible MRI is insufficient to establish TB.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations or clinical assessments would you request?",
+        "answer": "Look for TB elsewhere and obtain tissue or microbiological confirmation when feasible, particularly if there is diagnostic uncertainty. Assess mass effect before considering CSF sampling.",
+        "marks": 2
+      },
+      {
+        "question": "Give a brief treatment and referral plan.",
+        "answer": "Coordinate susceptibility-guided CNS TB therapy with a TB and neurology team. Manage seizures and assess significant oedema, mass effect or deterioration urgently. Reconsider tissue diagnosis if response is atypical.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "learningPoints": [],
+    "status": "source_review_complete",
+    "guideline": "WHO consolidated TB treatment and care (2026)\nhttps://www.who.int/publications/i/item/9789240125124",
+    "title": "Brain MRI · Tuberculoma",
+    "system": "Brain MRI",
+    "xrayImage": "tbradiology/02.jpg",
+    "xrayCredit": "Vijay Sawlani et al., figure 13.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC7367972/\nLicense: https://creativecommons.org/licenses/by/4.0/\nAdaptation: Re-encoded to JPEG with source annotations retained."
+  },
+  {
+    "id": "SV-TB-RAD-003",
+    "title": "Pleura X-ray · Effusion",
+    "system": "Pleura X-ray",
+    "scenario": "A patient has fever, pleuritic pain and breathlessness. Describe the chest radiograph before proposing a cause.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the image and likely diagnosis.",
+        "answer": "There is right basal opacity with costophrenic-angle blunting, consistent with a right pleural effusion. The image alone cannot establish TB.",
+        "marks": 3
+      },
+      {
+        "question": "What are the main differentials?",
+        "answer": "TB pleuritis, parapneumonic effusion, malignancy and other causes of unilateral fluid.",
+        "marks": 2
+      },
+      {
+        "question": "How would you confirm the diagnosis?",
+        "answer": "Ultrasound-guided pleural fluid studies, respiratory TB testing and pleural biopsy when indicated; send microbiology and histology. ADA is supportive, not definitive.",
+        "marks": 2
+      },
+      {
+        "question": "What is the management approach?",
+        "answer": "Treat confirmed TB using susceptibility-guided multidrug therapy; drain a large symptomatic effusion when indicated. This source case had pre-XDR disease, so its regimen must not be generalized to susceptible pleuritis.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "status": "source_review_complete",
+    "xrayImage": "tbradiology/03.jpg",
+    "xrayCredit": "Sankalp Yadav, Cureus 2023;15:e42281, figure 1.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC10440398/\nLicense: https://creativecommons.org/licenses/by/3.0/ (PMC XML licence).\nUnmodified source JPEG; annotations retained.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124"
+  },
+  {
+    "id": "SV-TB-RAD-004",
+    "title": "Pleura ultrasound · Fluid collection",
+    "system": "Pleura ultrasound",
+    "scenario": "Review the ultrasound in a patient with a suspected pleural effusion.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the image and likely diagnosis.",
+        "answer": "A measured pleural fluid collection is indicated by the arrow. Ultrasound identifies fluid and guides a safe sampling site; it does not establish the organism.",
+        "marks": 3
+      },
+      {
+        "question": "What are the main differentials?",
+        "answer": "TB, bacterial parapneumonic effusion, malignant effusion and other pleural fluid causes.",
+        "marks": 2
+      },
+      {
+        "question": "How would you confirm the diagnosis?",
+        "answer": "Perform appropriately indicated ultrasound-guided sampling with chemistry, cell differential, cytology and mycobacterial tests. Obtain tissue if required for diagnosis.",
+        "marks": 2
+      },
+      {
+        "question": "What is the management approach?",
+        "answer": "Manage respiratory symptoms and the established cause. TB treatment depends on susceptibility; organized empyema requires a drainage/source-control assessment.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "status": "source_review_complete",
+    "xrayImage": "tbradiology/04.jpg",
+    "xrayCredit": "Sankalp Yadav, Cureus 2023;15:e42281, figure 2.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC10440398/\nLicense: https://creativecommons.org/licenses/by/3.0/ (PMC XML licence).\nUnmodified source JPEG; annotations retained.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124"
+  },
+  {
+    "id": "SV-TB-RAD-005",
+    "title": "Abdominal CT · Ileo-caecal TB",
+    "system": "Abdominal CT",
+    "scenario": "A patient with constitutional symptoms develops persistent abdominal pain. Review the coronal contrast study.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the image and likely diagnosis.",
+        "answer": "The source study demonstrates ileocaecal/proximal ascending-colon thickening with abdominal lymphadenopathy. Bowel inflammation and nodes require clinical and tissue correlation.",
+        "marks": 3
+      },
+      {
+        "question": "What are the main differentials?",
+        "answer": "Intestinal TB, Crohn disease, lymphoma, adenocarcinoma and other infections.",
+        "marks": 2
+      },
+      {
+        "question": "How would you confirm the diagnosis?",
+        "answer": "Assess obstruction and peritonism. Obtain endoscopic or image-guided tissue for histology, NAAT and culture/DST; investigate TB at other sites.",
+        "marks": 2
+      },
+      {
+        "question": "What is the management approach?",
+        "answer": "Use a full susceptibility-guided TB regimen when established. Obstruction, perforation or significant bleeding requires urgent surgical review. The illustrated source patient had pre-XDR disease.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "status": "source_review_complete",
+    "xrayImage": "tbradiology/05.jpg",
+    "xrayCredit": "Sankalp Yadav, Cureus 2023;15:e42281, figure 3.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC10440398/\nLicense: https://creativecommons.org/licenses/by/3.0/ (PMC XML licence).\nUnmodified source JPEG; annotations retained.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124"
+  },
+  {
+    "id": "SV-TB-RAD-006",
+    "title": "Chest-wall MRI · Tuberculous collection",
+    "system": "Chest-wall MRI",
+    "scenario": "A patient has a slowly enlarging anterior chest-wall swelling and systemic symptoms. Review this MRI.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the image and likely diagnosis.",
+        "answer": "The arrow indicates a high-signal collection anterior to the manubrium. The clinical differential includes a tuberculous cold abscess; imaging alone cannot prove the cause.",
+        "marks": 3
+      },
+      {
+        "question": "What are the main differentials?",
+        "answer": "Pyogenic abscess, infected soft-tissue lesion and necrotic tumour; assess contiguous bone or pleural disease.",
+        "marks": 2
+      },
+      {
+        "question": "How would you confirm the diagnosis?",
+        "answer": "Sample the collection for mycobacterial NAAT, culture/DST, routine cultures and histology as indicated. Review chest/bone imaging for extent.",
+        "marks": 2
+      },
+      {
+        "question": "What is the management approach?",
+        "answer": "Treat with an effective multidrug regimen and consider drainage or surgical source control. This is chest-wall MRI, not a routine lung-parenchymal MRI protocol.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "status": "source_review_complete",
+    "xrayImage": "tbradiology/06.jpg",
+    "xrayCredit": "Sankalp Yadav, Cureus 2023;15:e42281, figure 4.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC10440398/\nLicense: https://creativecommons.org/licenses/by/3.0/ (PMC XML licence).\nUnmodified source JPEG; annotations retained.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124"
+  },
+  {
+    "id": "SV-TB-RAD-007",
+    "title": "Lungs X-ray and CT · Miliary TB",
+    "system": "Lung radiology",
+    "scenario": "A patient has prolonged fever, weight loss and dyspnoea. Compare the frontal radiograph and coronal CT.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Describe the images.",
+        "answer": "Numerous tiny nodules are distributed throughout both lungs, more clearly shown on CT. This is a miliary pattern suggesting haematogenous dissemination in the appropriate context.",
+        "marks": 3
+      },
+      {
+        "question": "What are the main differentials?",
+        "answer": "Miliary TB, haematogenous fungal infection and miliary metastases; distribution and clinical context help separate other diffuse nodular diseases.",
+        "marks": 2
+      },
+      {
+        "question": "What investigations are needed?",
+        "answer": "Obtain respiratory molecular testing and culture/DST, assess HIV and organ dysfunction, and sample an accessible extrapulmonary site if needed. Evaluate for CNS involvement when clinically suspected.",
+        "marks": 2
+      },
+      {
+        "question": "How would you manage this patient?",
+        "answer": "Treat severe suspected TB promptly after appropriate sampling, using a complete susceptibility-guided regimen. Support oxygenation and circulation and determine duration from resistance and organ involvement, especially CNS disease.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "status": "source_review_complete",
+    "xrayImage": "tbradiology/07.jpg",
+    "xrayCredit": "Nuttaya Pattamapaspong et al. Imaging of thoracic tuberculosis: pulmonary and extrapulmonary (2024), Figure 6.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC11449295/\nLicense: https://creativecommons.org/licenses/by/4.0/\nUnmodified source JPEG, annotations retained.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124"
+  }
+]

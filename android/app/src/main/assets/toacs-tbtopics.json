@@ -1,0 +1,2702 @@
+[
+  {
+    "id": "SV-TB-TOPIC-001",
+    "title": "Tuberculosis overview",
+    "scenario": "Tuberculosis overview",
+    "system": "Foundations",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the underlying disease or principle?",
+        "answer": "Mycobacterium tuberculosis complex causes an airborne infection that may remain contained or progress to disease. Pulmonary disease can transmit; extrapulmonary disease may coexist.",
+        "marks": 2
+      },
+      {
+        "question": "How is it assessed and diagnosed?",
+        "answer": "Assess cough, fever, night sweats, weight loss, exposure, previous treatment, HIV and diabetes. Obtain respiratory molecular testing, culture and susceptibility testing; sample involved organs.",
+        "marks": 3
+      },
+      {
+        "question": "What is the treatment or management approach?",
+        "answer": "Treat active disease with multiple effective drugs, guided by susceptibility, site and severity. For conventional drug-susceptible pulmonary disease use 2HRZE/4HR; assess eligibility separately for shorter regimens. Notify and link to the TB programme.",
+        "marks": 3
+      },
+      {
+        "question": "What complications and exam traps matter?",
+        "answer": "Delayed diagnosis, haemoptysis, dissemination and acquired resistance are major hazards. Support adherence, nutrition and contact evaluation.",
+        "marks": 2
+      }
+    ],
+    "totalMarks": 10,
+    "challengePrompt": "Select all correct clinical statements.",
+    "challenge": [
+      {
+        "text": "Mycobacterium tuberculosis complex causes an airborne infection that may remain contained or progress to disease.",
+        "correct": true,
+        "explanation": "This is a relevant principle for this topic."
+      },
+      {
+        "text": "Assess cough, fever, night sweats, weight loss, exposure, previous treatment, HIV and diabetes.",
+        "correct": true,
+        "explanation": "Interpret this together with the full clinical assessment."
+      },
+      {
+        "text": "TB can only affect the lungs.",
+        "correct": false,
+        "explanation": "TB can involve almost any organ and pulmonary disease can coexist with extrapulmonary disease."
+      },
+      {
+        "text": "Add one new drug to a failing TB regimen without susceptibility testing.",
+        "correct": false,
+        "explanation": "This can amplify resistance; reassess and construct a complete effective regimen."
+      }
+    ],
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.idsociety.org/practice-guideline/treatment-of-drug-susceptible-tb/"
+  },
+  {
+    "id": "SV-TB-TOPIC-002",
+    "title": "Microbiology and acid-fast staining",
+    "scenario": "Microbiology and acid-fast staining",
+    "system": "Foundations",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the underlying disease or principle?",
+        "answer": "The lipid-rich cell wall contains mycolic acids. Slow-growing aerobic bacilli survive within macrophages; M. bovis belongs to the complex and is intrinsically resistant to pyrazinamide.",
+        "marks": 2
+      },
+      {
+        "question": "How is it assessed and diagnosed?",
+        "answer": "Ziehl–Neelsen or fluorescence microscopy detects acid-fast bacilli but cannot reliably distinguish M. tuberculosis from nontuberculous mycobacteria. Molecular identification and culture are needed.",
+        "marks": 3
+      },
+      {
+        "question": "What is the treatment or management approach?",
+        "answer": "Do not select a full regimen from smear appearance alone. Obtain species identification and resistance results; M. bovis requires a pyrazinamide-sparing plan from a TB specialist.",
+        "marks": 3
+      },
+      {
+        "question": "What complications and exam traps matter?",
+        "answer": "A negative smear does not exclude disease. Laboratory biosafety and correct specimen transport protect staff and preserve diagnostic yield.",
+        "marks": 2
+      }
+    ],
+    "totalMarks": 10,
+    "challengePrompt": "Select all correct clinical statements.",
+    "challenge": [
+      {
+        "text": "The lipid-rich cell wall contains mycolic acids.",
+        "correct": true,
+        "explanation": "This is a relevant principle for this topic."
+      },
+      {
+        "text": "Ziehl–Neelsen or fluorescence microscopy detects acid-fast bacilli but cannot reliably distinguish M.",
+        "correct": true,
+        "explanation": "Interpret this together with the full clinical assessment."
+      },
+      {
+        "text": "An acid-fast smear identifies M. tuberculosis species and all resistance.",
+        "correct": false,
+        "explanation": "Smear microscopy does not identify the full species/resistance profile."
+      },
+      {
+        "text": "Add one new drug to a failing TB regimen without susceptibility testing.",
+        "correct": false,
+        "explanation": "This can amplify resistance; reassess and construct a complete effective regimen."
+      }
+    ],
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.idsociety.org/practice-guideline/treatment-of-drug-susceptible-tb/"
+  },
+  {
+    "id": "SV-TB-TOPIC-003",
+    "title": "Granulomas and basic pathology",
+    "scenario": "Granulomas and basic pathology",
+    "system": "Foundations",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the underlying disease or principle?",
+        "answer": "T-cell-mediated immunity activates macrophages; epithelioid granulomas, Langhans-type giant cells and caseation are classic. Immunosuppressed patients may have poorly formed granulomas.",
+        "marks": 2
+      },
+      {
+        "question": "How is it assessed and diagnosed?",
+        "answer": "Histology supports the diagnosis but granulomas also occur in fungi, sarcoidosis and other disease. Send separate fresh tissue for mycobacterial culture and NAAT, and formalin-fixed tissue for histology.",
+        "marks": 3
+      },
+      {
+        "question": "What is the treatment or management approach?",
+        "answer": "Treat the underlying confirmed or strongly suspected cause. Severe presumed TB may require prompt multidrug therapy after sampling rather than waiting weeks for culture.",
+        "marks": 3
+      },
+      {
+        "question": "What complications and exam traps matter?",
+        "answer": "Never place every biopsy fragment in formalin if culture is needed. Caseation is suggestive, not a resistance test.",
+        "marks": 2
+      }
+    ],
+    "totalMarks": 10,
+    "challengePrompt": "Select all correct clinical statements.",
+    "challenge": [
+      {
+        "text": "T-cell-mediated immunity activates macrophages; epithelioid granulomas, Langhans-type giant cells and caseation are classic.",
+        "correct": true,
+        "explanation": "This is a relevant principle for this topic."
+      },
+      {
+        "text": "Histology supports the diagnosis but granulomas also occur in fungi, sarcoidosis and other disease.",
+        "correct": true,
+        "explanation": "Interpret this together with the full clinical assessment."
+      },
+      {
+        "text": "Caseating granulomas exclude all fungal infections.",
+        "correct": false,
+        "explanation": "Fungi and other infections can produce caseating granulomas."
+      },
+      {
+        "text": "Add one new drug to a failing TB regimen without susceptibility testing.",
+        "correct": false,
+        "explanation": "This can amplify resistance; reassess and construct a complete effective regimen."
+      }
+    ],
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.idsociety.org/practice-guideline/treatment-of-drug-susceptible-tb/"
+  },
+  {
+    "id": "SV-TB-TOPIC-004",
+    "title": "Transmission and natural history",
+    "scenario": "Transmission and natural history",
+    "system": "Foundations",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the underlying disease or principle?",
+        "answer": "Inhaled aerosols from infectious pulmonary or laryngeal TB reach alveoli. Primary infection may be cleared, contained, disseminate or later reactivate.",
+        "marks": 2
+      },
+      {
+        "question": "How is it assessed and diagnosed?",
+        "answer": "Assess proximity, duration, ventilation, infectious source and host vulnerability. Evaluate exposed contacts for symptoms and infection according to programme protocols.",
+        "marks": 3
+      },
+      {
+        "question": "What is the treatment or management approach?",
+        "answer": "Early effective treatment, ventilation, source masking and appropriate respirators reduce exposure. Offer preventive therapy to eligible contacts after excluding active disease.",
+        "marks": 3
+      },
+      {
+        "question": "What complications and exam traps matter?",
+        "answer": "Handshakes and shared utensils are not the usual route. Infectiousness cannot be declared absent solely because two weeks of therapy have elapsed.",
+        "marks": 2
+      }
+    ],
+    "totalMarks": 10,
+    "challengePrompt": "Select all correct clinical statements.",
+    "challenge": [
+      {
+        "text": "Inhaled aerosols from infectious pulmonary or laryngeal TB reach alveoli.",
+        "correct": true,
+        "explanation": "This is a relevant principle for this topic."
+      },
+      {
+        "text": "Assess proximity, duration, ventilation, infectious source and host vulnerability.",
+        "correct": true,
+        "explanation": "Interpret this together with the full clinical assessment."
+      },
+      {
+        "text": "A patient becomes noninfectious exactly 14 days after any TB medicine is started.",
+        "correct": false,
+        "explanation": "Infectiousness depends on effective treatment, adherence and response, not a universal time cutoff."
+      },
+      {
+        "text": "Add one new drug to a failing TB regimen without susceptibility testing.",
+        "correct": false,
+        "explanation": "This can amplify resistance; reassess and construct a complete effective regimen."
+      }
+    ],
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.idsociety.org/practice-guideline/treatment-of-drug-susceptible-tb/"
+  },
+  {
+    "id": "SV-TB-TOPIC-005",
+    "title": "Primary tuberculosis",
+    "scenario": "Primary tuberculosis",
+    "system": "Pulmonary",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the underlying disease or principle?",
+        "answer": "A primary parenchymal focus with regional lymph-node involvement forms a primary complex. Children may develop airway compression, atelectasis or dissemination.",
+        "marks": 2
+      },
+      {
+        "question": "How is it assessed and diagnosed?",
+        "answer": "Use contact history, symptoms, chest radiograph and age-appropriate specimens: induced sputum, gastric aspirate or validated stool molecular testing. Assess HIV and disease severity.",
+        "marks": 3
+      },
+      {
+        "question": "What is the treatment or management approach?",
+        "answer": "Use weight-based multidrug therapy. Selected children with non-severe drug-susceptible disease qualify for a four-month regimen; severe disease and CNS involvement require different pathways.",
+        "marks": 3
+      },
+      {
+        "question": "What complications and exam traps matter?",
+        "answer": "Young children have increased risk of meningitis and miliary disease. Negative bacteriology does not exclude paucibacillary childhood TB.",
+        "marks": 2
+      }
+    ],
+    "totalMarks": 10,
+    "challengePrompt": "Select all correct clinical statements.",
+    "challenge": [
+      {
+        "text": "A primary parenchymal focus with regional lymph-node involvement forms a primary complex.",
+        "correct": true,
+        "explanation": "This is a relevant principle for this topic."
+      },
+      {
+        "text": "Use contact history, symptoms, chest radiograph and age-appropriate specimens: induced sputum, gastric aspirate or validated stool molecular testing.",
+        "correct": true,
+        "explanation": "Interpret this together with the full clinical assessment."
+      },
+      {
+        "text": "A negative sputum smear excludes childhood primary TB.",
+        "correct": false,
+        "explanation": "Childhood disease is often paucibacillary and requires integrated assessment."
+      },
+      {
+        "text": "Add one new drug to a failing TB regimen without susceptibility testing.",
+        "correct": false,
+        "explanation": "This can amplify resistance; reassess and construct a complete effective regimen."
+      }
+    ],
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.idsociety.org/practice-guideline/treatment-of-drug-susceptible-tb/"
+  },
+  {
+    "id": "SV-TB-TOPIC-006",
+    "title": "Post-primary pulmonary tuberculosis",
+    "scenario": "Post-primary pulmonary tuberculosis",
+    "system": "Pulmonary",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the underlying disease or principle?",
+        "answer": "Reactivation or reinfection often causes apical or posterior upper-lobe disease and cavitation. Cough, sputum, haemoptysis, fever and weight loss are common.",
+        "marks": 2
+      },
+      {
+        "question": "How is it assessed and diagnosed?",
+        "answer": "Request rapid molecular sputum testing, culture and DST; chest radiograph defines extent. Consider cancer, fungal disease, abscess and NTM if the pattern or response is atypical.",
+        "marks": 3
+      },
+      {
+        "question": "What is the treatment or management approach?",
+        "answer": "Conventional susceptible disease: two months HRZE then four months HR, with weight-adjusted doses and adherence support. A shorter rifapentine-containing regimen requires eligibility and availability checks.",
+        "marks": 3
+      },
+      {
+        "question": "What complications and exam traps matter?",
+        "answer": "Cavities increase bacillary burden. Persistent culture positivity needs adherence and resistance assessment; US guidance extends conventional treatment when cavitation and positive two-month culture coexist.",
+        "marks": 2
+      }
+    ],
+    "totalMarks": 10,
+    "challengePrompt": "Select all correct clinical statements.",
+    "challenge": [
+      {
+        "text": "Reactivation or reinfection often causes apical or posterior upper-lobe disease and cavitation.",
+        "correct": true,
+        "explanation": "This is a relevant principle for this topic."
+      },
+      {
+        "text": "Request rapid molecular sputum testing, culture and DST; chest radiograph defines extent.",
+        "correct": true,
+        "explanation": "Interpret this together with the full clinical assessment."
+      },
+      {
+        "text": "An upper-lobe cavity is specific for TB.",
+        "correct": false,
+        "explanation": "Cancer, abscess, NTM and fungal disease can also cause cavities."
+      },
+      {
+        "text": "Add one new drug to a failing TB regimen without susceptibility testing.",
+        "correct": false,
+        "explanation": "This can amplify resistance; reassess and construct a complete effective regimen."
+      }
+    ],
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.idsociety.org/practice-guideline/treatment-of-drug-susceptible-tb/"
+  },
+  {
+    "id": "SV-TB-TOPIC-007",
+    "title": "Smear-negative and subclinical TB",
+    "scenario": "Smear-negative and subclinical TB",
+    "system": "Pulmonary",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the underlying disease or principle?",
+        "answer": "A person can have pulmonary TB despite negative smear microscopy or limited symptoms. Low organism burden and impaired immunity can alter presentation.",
+        "marks": 2
+      },
+      {
+        "question": "How is it assessed and diagnosed?",
+        "answer": "Use a recommended molecular assay and culture; obtain another appropriate specimen or induced sputum when necessary. Review imaging and alternative diagnoses; consider bronchoscopy when indicated.",
+        "marks": 3
+      },
+      {
+        "question": "What is the treatment or management approach?",
+        "answer": "Do not use repeated empirical fluoroquinolone courses to establish the diagnosis. Start a complete TB regimen when the integrated evidence supports disease, with reassessment and follow-up.",
+        "marks": 3
+      },
+      {
+        "question": "What complications and exam traps matter?",
+        "answer": "One negative molecular result cannot rule out every case. Document the basis of a clinical diagnosis and reconsider it if the course is inconsistent.",
+        "marks": 2
+      }
+    ],
+    "totalMarks": 10,
+    "challengePrompt": "Select all correct clinical statements.",
+    "challenge": [
+      {
+        "text": "A person can have pulmonary TB despite negative smear microscopy or limited symptoms.",
+        "correct": true,
+        "explanation": "This is a relevant principle for this topic."
+      },
+      {
+        "text": "Use a recommended molecular assay and culture; obtain another appropriate specimen or induced sputum when necessary.",
+        "correct": true,
+        "explanation": "Interpret this together with the full clinical assessment."
+      },
+      {
+        "text": "Negative microscopy means there is no need for a molecular test.",
+        "correct": false,
+        "explanation": "Molecular testing and culture can detect disease missed by microscopy."
+      },
+      {
+        "text": "Add one new drug to a failing TB regimen without susceptibility testing.",
+        "correct": false,
+        "explanation": "This can amplify resistance; reassess and construct a complete effective regimen."
+      }
+    ],
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.idsociety.org/practice-guideline/treatment-of-drug-susceptible-tb/"
+  },
+  {
+    "id": "SV-TB-TOPIC-008",
+    "title": "Miliary and disseminated TB",
+    "scenario": "Miliary and disseminated TB",
+    "system": "Extrapulmonary TB",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the underlying disease or principle?",
+        "answer": "Haematogenous spread produces multi-organ disease; fever, wasting, hepatosplenomegaly, cytopenias and respiratory compromise may occur. Chest imaging may show diffuse tiny nodules.",
+        "marks": 2
+      },
+      {
+        "question": "How is it assessed and diagnosed?",
+        "answer": "Seek microbiological confirmation from accessible sites, blood in advanced HIV when appropriate, respiratory samples or tissue. Evaluate neurological symptoms urgently and consider CNS involvement.",
+        "marks": 3
+      },
+      {
+        "question": "What is the treatment or management approach?",
+        "answer": "Begin prompt multidrug treatment for severe disease after sampling. Determine duration by involved organs and resistance; CNS disease needs a CNS-specific plan. Manage hypoxaemia, shock and organ failure.",
+        "marks": 3
+      },
+      {
+        "question": "What complications and exam traps matter?",
+        "answer": "A normal early chest film does not exclude dissemination. Do not assume the term miliary establishes drug susceptibility or mandates steroids in every patient.",
+        "marks": 2
+      }
+    ],
+    "totalMarks": 10,
+    "challengePrompt": "Select all correct clinical statements.",
+    "challenge": [
+      {
+        "text": "Haematogenous spread produces multi-organ disease; fever, wasting, hepatosplenomegaly, cytopenias and respiratory compromise may occur.",
+        "correct": true,
+        "explanation": "This is a relevant principle for this topic."
+      },
+      {
+        "text": "Seek microbiological confirmation from accessible sites, blood in advanced HIV when appropriate, respiratory samples or tissue.",
+        "correct": true,
+        "explanation": "Interpret this together with the full clinical assessment."
+      },
+      {
+        "text": "A normal early chest film excludes disseminated TB.",
+        "correct": false,
+        "explanation": "Dissemination may be present before a classic radiographic pattern appears."
+      },
+      {
+        "text": "Add one new drug to a failing TB regimen without susceptibility testing.",
+        "correct": false,
+        "explanation": "This can amplify resistance; reassess and construct a complete effective regimen."
+      }
+    ],
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.idsociety.org/practice-guideline/treatment-of-drug-susceptible-tb/"
+  },
+  {
+    "id": "SV-TB-TOPIC-009",
+    "title": "Pleural tuberculosis",
+    "scenario": "Pleural tuberculosis",
+    "system": "Extrapulmonary TB",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the underlying disease or principle?",
+        "answer": "Typically causes a unilateral lymphocyte-predominant exudative effusion, pleuritic pain, fever and dyspnoea. Early fluid may be neutrophilic.",
+        "marks": 2
+      },
+      {
+        "question": "How is it assessed and diagnosed?",
+        "answer": "Ultrasound-guided thoracentesis: protein, LDH, cell differential, glucose, pH where indicated, microbiology and cytology. ADA supports TB in context; obtain sputum and consider pleural biopsy for histology and culture.",
+        "marks": 3
+      },
+      {
+        "question": "What is the treatment or management approach?",
+        "answer": "Drug-susceptible uncomplicated pleural TB usually receives a six-month rifampicin-based regimen. Drain large symptomatic effusions as indicated. Steroids are not routine for uncomplicated pleural TB.",
+        "marks": 3
+      },
+      {
+        "question": "What complications and exam traps matter?",
+        "answer": "ADA alone is not proof: empyema, lymphoma and other conditions may elevate it. Negative pleural fluid NAAT does not exclude TB. Watch for pleural thickening and trapped lung.",
+        "marks": 2
+      }
+    ],
+    "totalMarks": 10,
+    "challengePrompt": "Select all correct clinical statements.",
+    "challenge": [
+      {
+        "text": "Typically causes a unilateral lymphocyte-predominant exudative effusion, pleuritic pain, fever and dyspnoea.",
+        "correct": true,
+        "explanation": "This is a relevant principle for this topic."
+      },
+      {
+        "text": "Ultrasound-guided thoracentesis: protein, LDH, cell differential, glucose, pH where indicated, microbiology and cytology.",
+        "correct": true,
+        "explanation": "Interpret this together with the full clinical assessment."
+      },
+      {
+        "text": "Elevated pleural ADA alone proves TB.",
+        "correct": false,
+        "explanation": "ADA is supportive and can rise in other infections and malignancy."
+      },
+      {
+        "text": "Add one new drug to a failing TB regimen without susceptibility testing.",
+        "correct": false,
+        "explanation": "This can amplify resistance; reassess and construct a complete effective regimen."
+      }
+    ],
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.idsociety.org/practice-guideline/treatment-of-drug-susceptible-tb/"
+  },
+  {
+    "id": "SV-TB-TOPIC-010",
+    "title": "Tuberculous empyema",
+    "scenario": "Tuberculous empyema",
+    "system": "Extrapulmonary TB",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the underlying disease or principle?",
+        "answer": "Chronic purulent pleural infection may contain a high organism burden and form a thick rind or bronchopleural fistula. Distinguish it from uncomplicated TB pleuritis.",
+        "marks": 2
+      },
+      {
+        "question": "How is it assessed and diagnosed?",
+        "answer": "Obtain pleural pus for bacterial and mycobacterial studies with DST. Ultrasound and CT assess loculation, pleural rind and fistula; evaluate respiratory status.",
+        "marks": 3
+      },
+      {
+        "question": "What is the treatment or management approach?",
+        "answer": "Use susceptibility-guided multidrug therapy plus specialist drainage and source control. Thoracic surgical input may be needed for persistent infection, fistula or trapped lung; duration is individualized.",
+        "marks": 3
+      },
+      {
+        "question": "What complications and exam traps matter?",
+        "answer": "Medical therapy alone may not control an organized empyema. Monitor drug penetration concerns, nutrition, sepsis and respiratory compromise.",
+        "marks": 2
+      }
+    ],
+    "totalMarks": 10,
+    "challengePrompt": "Select all correct clinical statements.",
+    "challenge": [
+      {
+        "text": "Chronic purulent pleural infection may contain a high organism burden and form a thick rind or bronchopleural fistula.",
+        "correct": true,
+        "explanation": "This is a relevant principle for this topic."
+      },
+      {
+        "text": "Obtain pleural pus for bacterial and mycobacterial studies with DST.",
+        "correct": true,
+        "explanation": "Interpret this together with the full clinical assessment."
+      },
+      {
+        "text": "Organized TB empyema never needs drainage.",
+        "correct": false,
+        "explanation": "Drainage and selected surgical source control may be necessary."
+      },
+      {
+        "text": "Add one new drug to a failing TB regimen without susceptibility testing.",
+        "correct": false,
+        "explanation": "This can amplify resistance; reassess and construct a complete effective regimen."
+      }
+    ],
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.idsociety.org/practice-guideline/treatment-of-drug-susceptible-tb/"
+  },
+  {
+    "id": "SV-TB-TOPIC-011",
+    "title": "Tuberculous lymphadenitis",
+    "scenario": "Tuberculous lymphadenitis",
+    "system": "Extrapulmonary TB",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the underlying disease or principle?",
+        "answer": "Painless cervical nodes, matting, cold abscesses or draining sinuses are typical; lymphoma, bacterial infection and metastatic cancer are alternatives.",
+        "marks": 2
+      },
+      {
+        "question": "How is it assessed and diagnosed?",
+        "answer": "Fine-needle aspirate or tissue for NAAT, culture/DST and cytology/histology. Assess chest disease and HIV. Excisional biopsy may be needed if initial sampling is inconclusive.",
+        "marks": 3
+      },
+      {
+        "question": "What is the treatment or management approach?",
+        "answer": "Most drug-susceptible peripheral lymph-node TB responds to six months of standard therapy. Aspiration may help a tense fluctuant node; routine extensive surgery is unnecessary.",
+        "marks": 3
+      },
+      {
+        "question": "What complications and exam traps matter?",
+        "answer": "Nodes can enlarge during effective therapy. Exclude resistance, poor adherence and alternative diagnoses before calling paradoxical enlargement treatment failure.",
+        "marks": 2
+      }
+    ],
+    "totalMarks": 10,
+    "challengePrompt": "Select all correct clinical statements.",
+    "challenge": [
+      {
+        "text": "Painless cervical nodes, matting, cold abscesses or draining sinuses are typical; lymphoma, bacterial infection and metastatic cancer are alternatives..",
+        "correct": true,
+        "explanation": "This is a relevant principle for this topic."
+      },
+      {
+        "text": "Fine-needle aspirate or tissue for NAAT, culture/DST and cytology/histology.",
+        "correct": true,
+        "explanation": "Interpret this together with the full clinical assessment."
+      },
+      {
+        "text": "Node enlargement during therapy always proves treatment failure.",
+        "correct": false,
+        "explanation": "A paradoxical response is possible after other causes are excluded."
+      },
+      {
+        "text": "Add one new drug to a failing TB regimen without susceptibility testing.",
+        "correct": false,
+        "explanation": "This can amplify resistance; reassess and construct a complete effective regimen."
+      }
+    ],
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.idsociety.org/practice-guideline/treatment-of-drug-susceptible-tb/"
+  },
+  {
+    "id": "SV-TB-TOPIC-012",
+    "title": "Tuberculous meningitis",
+    "scenario": "Tuberculous meningitis",
+    "system": "Extrapulmonary TB",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the underlying disease or principle?",
+        "answer": "Subacute headache, fever, confusion, cranial neuropathies and meningism may progress to hydrocephalus, infarction and coma. Basal inflammation causes vascular and CSF-flow complications.",
+        "marks": 2
+      },
+      {
+        "question": "How is it assessed and diagnosed?",
+        "answer": "Urgent neurological assessment, brain imaging when LP safety is in doubt, then CSF opening pressure, cells, protein, paired glucose, rapid NAAT and culture/DST. A negative CSF test does not exclude TBM.",
+        "marks": 3
+      },
+      {
+        "question": "What is the treatment or management approach?",
+        "answer": "Start promptly when strongly suspected. Adult drug-susceptible TBM commonly receives 2HRZE followed by HR for a total 9–12 months under specialist guidance. Adjunctive dexamethasone or prednisolone is tapered over 6–8 weeks.",
+        "marks": 3
+      },
+      {
+        "question": "What complications and exam traps matter?",
+        "answer": "Manage hydrocephalus, seizures and sodium disturbance; request neurosurgery when needed. HIV, resistance and childhood regimens require specialist adaptation. Do not delay treatment for culture confirmation.",
+        "marks": 2
+      }
+    ],
+    "totalMarks": 10,
+    "challengePrompt": "Select all correct clinical statements.",
+    "challenge": [
+      {
+        "text": "Subacute headache, fever, confusion, cranial neuropathies and meningism may progress to hydrocephalus, infarction and coma.",
+        "correct": true,
+        "explanation": "This is a relevant principle for this topic."
+      },
+      {
+        "text": "Urgent neurological assessment, brain imaging when LP safety is in doubt, then CSF opening pressure, cells, protein, paired glucose, rapid NAAT and culture/DST.",
+        "correct": true,
+        "explanation": "Interpret this together with the full clinical assessment."
+      },
+      {
+        "text": "Negative CSF molecular testing safely excludes TB meningitis.",
+        "correct": false,
+        "explanation": "Sensitivity is incomplete; urgent treatment may be necessary despite negative testing."
+      },
+      {
+        "text": "Add one new drug to a failing TB regimen without susceptibility testing.",
+        "correct": false,
+        "explanation": "This can amplify resistance; reassess and construct a complete effective regimen."
+      }
+    ],
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.idsociety.org/practice-guideline/treatment-of-drug-susceptible-tb/"
+  },
+  {
+    "id": "SV-TB-TOPIC-013",
+    "title": "Intracranial tuberculoma",
+    "scenario": "Intracranial tuberculoma",
+    "system": "Extrapulmonary TB",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the underlying disease or principle?",
+        "answer": "Granulomatous brain lesions can cause seizures, headache, focal deficits and raised intracranial pressure. MRI appearance depends on caseation and liquefaction.",
+        "marks": 2
+      },
+      {
+        "question": "How is it assessed and diagnosed?",
+        "answer": "Contrast MRI with diffusion sequences, search for systemic TB and microbiological confirmation. Consider neurocysticercosis, abscess, toxoplasmosis, lymphoma and metastases; biopsy if diagnosis remains uncertain.",
+        "marks": 3
+      },
+      {
+        "question": "What is the treatment or management approach?",
+        "answer": "Use a CNS-appropriate multidrug TB regimen guided by susceptibility and specialist duration. Treat seizures; corticosteroids may be needed for substantial oedema or mass effect. Surgery is reserved for selected diagnostic or pressure complications.",
+        "marks": 3
+      },
+      {
+        "question": "What complications and exam traps matter?",
+        "answer": "Ring enhancement is not specific for TB. Lesions may transiently enlarge during therapy; reassess resistance, adherence and alternative causes before labelling a paradoxical reaction.",
+        "marks": 2
+      }
+    ],
+    "totalMarks": 10,
+    "challengePrompt": "Select all correct clinical statements.",
+    "challenge": [
+      {
+        "text": "Granulomatous brain lesions can cause seizures, headache, focal deficits and raised intracranial pressure.",
+        "correct": true,
+        "explanation": "This is a relevant principle for this topic."
+      },
+      {
+        "text": "Contrast MRI with diffusion sequences, search for systemic TB and microbiological confirmation.",
+        "correct": true,
+        "explanation": "Interpret this together with the full clinical assessment."
+      },
+      {
+        "text": "Every ring-enhancing brain lesion is a tuberculoma.",
+        "correct": false,
+        "explanation": "Several infections and tumours have overlapping imaging appearances."
+      },
+      {
+        "text": "Add one new drug to a failing TB regimen without susceptibility testing.",
+        "correct": false,
+        "explanation": "This can amplify resistance; reassess and construct a complete effective regimen."
+      }
+    ],
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.idsociety.org/practice-guideline/treatment-of-drug-susceptible-tb/"
+  },
+  {
+    "id": "SV-TB-TOPIC-014",
+    "title": "Spinal tuberculosis (Pott disease)",
+    "scenario": "Spinal tuberculosis (Pott disease)",
+    "system": "Extrapulmonary TB",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the underlying disease or principle?",
+        "answer": "Vertebral infection may spread beneath longitudinal ligaments, destroy endplates and form paravertebral or epidural abscesses, kyphosis and cord compression.",
+        "marks": 2
+      },
+      {
+        "question": "How is it assessed and diagnosed?",
+        "answer": "Document power, reflexes, sensory level and sphincter function. Contrast MRI defines epidural extension; obtain image-guided tissue for histology, NAAT, culture/DST and alternative cultures.",
+        "marks": 3
+      },
+      {
+        "question": "What is the treatment or management approach?",
+        "answer": "Start susceptibility-guided multidrug treatment. Bone/spinal courses are often 6–9 months or longer in complex disease according to specialist guidance. Urgent decompression/stabilisation assessment for progressive deficit, instability or major compression.",
+        "marks": 3
+      },
+      {
+        "question": "What complications and exam traps matter?",
+        "answer": "Weakness, urinary retention and saddle symptoms are emergencies. A cold abscess and relative early disc preservation support TB but do not replace tissue diagnosis.",
+        "marks": 2
+      }
+    ],
+    "totalMarks": 10,
+    "challengePrompt": "Select all correct clinical statements.",
+    "challenge": [
+      {
+        "text": "Vertebral infection may spread beneath longitudinal ligaments, destroy endplates and form paravertebral or epidural abscesses, kyphosis and cord compression..",
+        "correct": true,
+        "explanation": "This is a relevant principle for this topic."
+      },
+      {
+        "text": "Document power, reflexes, sensory level and sphincter function.",
+        "correct": true,
+        "explanation": "Interpret this together with the full clinical assessment."
+      },
+      {
+        "text": "New urinary retention and weakness can wait until routine follow-up.",
+        "correct": false,
+        "explanation": "These can signal cord or cauda equina compression and require urgent evaluation."
+      },
+      {
+        "text": "Add one new drug to a failing TB regimen without susceptibility testing.",
+        "correct": false,
+        "explanation": "This can amplify resistance; reassess and construct a complete effective regimen."
+      }
+    ],
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.idsociety.org/practice-guideline/treatment-of-drug-susceptible-tb/"
+  },
+  {
+    "id": "SV-TB-TOPIC-015",
+    "title": "Osteoarticular tuberculosis",
+    "scenario": "Osteoarticular tuberculosis",
+    "system": "Extrapulmonary TB",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the underlying disease or principle?",
+        "answer": "Chronic monoarthritis of weight-bearing joints, osteomyelitis and slowly progressive pain may occur with few systemic symptoms.",
+        "marks": 2
+      },
+      {
+        "question": "How is it assessed and diagnosed?",
+        "answer": "Radiographs and MRI define destruction and soft-tissue spread. Synovial or bone biopsy for histology, NAAT and culture/DST; consider pyogenic disease, brucellosis and malignancy.",
+        "marks": 3
+      },
+      {
+        "question": "What is the treatment or management approach?",
+        "answer": "Give multidrug susceptible-TB treatment with specialist duration, usually within a 6–9-month framework for uncomplicated disease. Drain or operate for selected complications; protect function with rehabilitation.",
+        "marks": 3
+      },
+      {
+        "question": "What complications and exam traps matter?",
+        "answer": "Delayed diagnosis causes deformity and disability. Phemister-type radiographic changes are suggestive but not specific.",
+        "marks": 2
+      }
+    ],
+    "totalMarks": 10,
+    "challengePrompt": "Select all correct clinical statements.",
+    "challenge": [
+      {
+        "text": "Chronic monoarthritis of weight-bearing joints, osteomyelitis and slowly progressive pain may occur with few systemic symptoms..",
+        "correct": true,
+        "explanation": "This is a relevant principle for this topic."
+      },
+      {
+        "text": "Radiographs and MRI define destruction and soft-tissue spread.",
+        "correct": true,
+        "explanation": "Interpret this together with the full clinical assessment."
+      },
+      {
+        "text": "Chronic monoarthritis can be diagnosed as TB from the radiograph alone.",
+        "correct": false,
+        "explanation": "Synovial or bone sampling is usually needed to investigate TB and mimics."
+      },
+      {
+        "text": "Add one new drug to a failing TB regimen without susceptibility testing.",
+        "correct": false,
+        "explanation": "This can amplify resistance; reassess and construct a complete effective regimen."
+      }
+    ],
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.idsociety.org/practice-guideline/treatment-of-drug-susceptible-tb/"
+  },
+  {
+    "id": "SV-TB-TOPIC-016",
+    "title": "Tuberculous pericarditis",
+    "scenario": "Tuberculous pericarditis",
+    "system": "Extrapulmonary TB",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the underlying disease or principle?",
+        "answer": "Effusive, effusive-constrictive or constrictive disease can cause dyspnoea, raised JVP, oedema and tamponade. Look for HIV and other TB sites.",
+        "marks": 2
+      },
+      {
+        "question": "How is it assessed and diagnosed?",
+        "answer": "Urgent echocardiography for haemodynamic effects. Sample pericardial fluid or tissue when clinically indicated for microbiology, histology and alternative diagnoses; fluid biomarkers are supportive.",
+        "marks": 3
+      },
+      {
+        "question": "What is the treatment or management approach?",
+        "answer": "Drug-susceptible disease usually receives six-month therapy. Tamponade requires urgent drainage. Consider adjunctive steroids selectively under specialist guidance; WHO and ATS guidance differ in strength and routine use.",
+        "marks": 3
+      },
+      {
+        "question": "What complications and exam traps matter?",
+        "answer": "Steroids are not automatic, particularly with HIV-associated malignancy risks. Persistent constriction may require pericardiectomy. Normal blood pressure does not exclude early tamponade.",
+        "marks": 2
+      }
+    ],
+    "totalMarks": 10,
+    "challengePrompt": "Select all correct clinical statements.",
+    "challenge": [
+      {
+        "text": "Effusive, effusive-constrictive or constrictive disease can cause dyspnoea, raised JVP, oedema and tamponade.",
+        "correct": true,
+        "explanation": "This is a relevant principle for this topic."
+      },
+      {
+        "text": "Urgent echocardiography for haemodynamic effects.",
+        "correct": true,
+        "explanation": "Interpret this together with the full clinical assessment."
+      },
+      {
+        "text": "Tamponade should be treated with TB medicines alone while drainage is deferred.",
+        "correct": false,
+        "explanation": "Tamponade requires urgent haemodynamic assessment and drainage."
+      },
+      {
+        "text": "Add one new drug to a failing TB regimen without susceptibility testing.",
+        "correct": false,
+        "explanation": "This can amplify resistance; reassess and construct a complete effective regimen."
+      }
+    ],
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.idsociety.org/practice-guideline/treatment-of-drug-susceptible-tb/"
+  },
+  {
+    "id": "SV-TB-TOPIC-017",
+    "title": "Abdominal and peritoneal TB",
+    "scenario": "Abdominal and peritoneal TB",
+    "system": "Extrapulmonary TB",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the underlying disease or principle?",
+        "answer": "Chronic abdominal pain, fever, ascites, weight loss or nodal disease can mimic malignancy and cirrhosis. Peritoneal ascites is often lymphocytic and high-protein with low SAAG.",
+        "marks": 2
+      },
+      {
+        "question": "How is it assessed and diagnosed?",
+        "answer": "Ultrasound/CT, diagnostic ascitic studies and tissue sampling. Peritoneal biopsy with histology and mycobacterial culture/NAAT is often more useful than fluid tests alone.",
+        "marks": 3
+      },
+      {
+        "question": "What is the treatment or management approach?",
+        "answer": "Uncomplicated drug-susceptible abdominal TB usually receives six months of standard treatment. Address nutrition and fluid symptoms. Surgery is for perforation, obstruction, bleeding or diagnostic uncertainty.",
+        "marks": 3
+      },
+      {
+        "question": "What complications and exam traps matter?",
+        "answer": "A high SAAG is possible with coexisting portal hypertension. ADA is supportive and may be less sensitive in cirrhosis. Avoid diagnosing TB from ascitic lymphocytes alone.",
+        "marks": 2
+      }
+    ],
+    "totalMarks": 10,
+    "challengePrompt": "Select all correct clinical statements.",
+    "challenge": [
+      {
+        "text": "Chronic abdominal pain, fever, ascites, weight loss or nodal disease can mimic malignancy and cirrhosis.",
+        "correct": true,
+        "explanation": "This is a relevant principle for this topic."
+      },
+      {
+        "text": "Ultrasound/CT, diagnostic ascitic studies and tissue sampling.",
+        "correct": true,
+        "explanation": "Interpret this together with the full clinical assessment."
+      },
+      {
+        "text": "High ascitic ADA is a drug-susceptibility test.",
+        "correct": false,
+        "explanation": "ADA does not identify resistance and must be interpreted in context."
+      },
+      {
+        "text": "Add one new drug to a failing TB regimen without susceptibility testing.",
+        "correct": false,
+        "explanation": "This can amplify resistance; reassess and construct a complete effective regimen."
+      }
+    ],
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.idsociety.org/practice-guideline/treatment-of-drug-susceptible-tb/"
+  },
+  {
+    "id": "SV-TB-TOPIC-018",
+    "title": "Intestinal and ileocaecal TB",
+    "scenario": "Intestinal and ileocaecal TB",
+    "system": "Extrapulmonary TB",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the underlying disease or principle?",
+        "answer": "Ileocaecal inflammation can cause pain, diarrhoea, weight loss, a mass, strictures or obstruction. Crohn disease is a crucial mimic.",
+        "marks": 2
+      },
+      {
+        "question": "How is it assessed and diagnosed?",
+        "answer": "CT enterography and ileocolonoscopy with multiple biopsies for histology and separate microbiology. Consider malignancy and other infections; assess for extraintestinal TB.",
+        "marks": 3
+      },
+      {
+        "question": "What is the treatment or management approach?",
+        "answer": "Use susceptibility-guided standard treatment for uncomplicated disease; provide nutritional support. Obstruction, perforation or major bleeding needs urgent surgical assessment.",
+        "marks": 3
+      },
+      {
+        "question": "What complications and exam traps matter?",
+        "answer": "Do not start immunosuppression for presumed Crohn disease without considering TB in a high-risk patient. Clinical response alone is an imperfect diagnostic test.",
+        "marks": 2
+      }
+    ],
+    "totalMarks": 10,
+    "challengePrompt": "Select all correct clinical statements.",
+    "challenge": [
+      {
+        "text": "Ileocaecal inflammation can cause pain, diarrhoea, weight loss, a mass, strictures or obstruction.",
+        "correct": true,
+        "explanation": "This is a relevant principle for this topic."
+      },
+      {
+        "text": "CT enterography and ileocolonoscopy with multiple biopsies for histology and separate microbiology.",
+        "correct": true,
+        "explanation": "Interpret this together with the full clinical assessment."
+      },
+      {
+        "text": "Crohn disease and intestinal TB can always be separated by symptoms alone.",
+        "correct": false,
+        "explanation": "Imaging, biopsies and microbiology are often needed."
+      },
+      {
+        "text": "Add one new drug to a failing TB regimen without susceptibility testing.",
+        "correct": false,
+        "explanation": "This can amplify resistance; reassess and construct a complete effective regimen."
+      }
+    ],
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.idsociety.org/practice-guideline/treatment-of-drug-susceptible-tb/"
+  },
+  {
+    "id": "SV-TB-TOPIC-019",
+    "title": "Genitourinary tuberculosis",
+    "scenario": "Genitourinary tuberculosis",
+    "system": "Extrapulmonary TB",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the underlying disease or principle?",
+        "answer": "Renal and urinary TB may cause sterile pyuria, frequency, haematuria, flank pain, strictures and a contracted bladder; genital disease can cause infertility.",
+        "marks": 2
+      },
+      {
+        "question": "How is it assessed and diagnosed?",
+        "answer": "Collect multiple early-morning urine samples for mycobacterial culture and molecular testing where validated. CT urography/ultrasound assess obstruction; sample suspicious tissue.",
+        "marks": 3
+      },
+      {
+        "question": "What is the treatment or management approach?",
+        "answer": "Six-month standard therapy often suffices for susceptible uncomplicated disease. Urology input for obstruction, hydronephrosis, reconstruction or a nonfunctioning infected kidney; adjust drugs for renal impairment.",
+        "marks": 3
+      },
+      {
+        "question": "What complications and exam traps matter?",
+        "answer": "Sterile pyuria is a clue, not proof. Delayed treatment can leave irreversible fibrosis even after microbiological cure.",
+        "marks": 2
+      }
+    ],
+    "totalMarks": 10,
+    "challengePrompt": "Select all correct clinical statements.",
+    "challenge": [
+      {
+        "text": "Renal and urinary TB may cause sterile pyuria, frequency, haematuria, flank pain, strictures and a contracted bladder; genital disease can cause infertility..",
+        "correct": true,
+        "explanation": "This is a relevant principle for this topic."
+      },
+      {
+        "text": "Collect multiple early-morning urine samples for mycobacterial culture and molecular testing where validated.",
+        "correct": true,
+        "explanation": "Interpret this together with the full clinical assessment."
+      },
+      {
+        "text": "Sterile pyuria is specific for genitourinary TB.",
+        "correct": false,
+        "explanation": "There are multiple causes; obtain appropriate investigations."
+      },
+      {
+        "text": "Add one new drug to a failing TB regimen without susceptibility testing.",
+        "correct": false,
+        "explanation": "This can amplify resistance; reassess and construct a complete effective regimen."
+      }
+    ],
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.idsociety.org/practice-guideline/treatment-of-drug-susceptible-tb/"
+  },
+  {
+    "id": "SV-TB-TOPIC-020",
+    "title": "Adrenal tuberculosis",
+    "scenario": "Adrenal tuberculosis",
+    "system": "Extrapulmonary TB",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the underlying disease or principle?",
+        "answer": "Bilateral adrenal destruction may cause primary adrenal insufficiency with weight loss, hyperpigmentation, postural hypotension, hyponatraemia and hyperkalaemia.",
+        "marks": 2
+      },
+      {
+        "question": "How is it assessed and diagnosed?",
+        "answer": "Check morning cortisol and ACTH, perform stimulation testing when stable, and image adrenals. Obtain evidence of TB from an accessible site; exclude malignancy and fungal infection.",
+        "marks": 3
+      },
+      {
+        "question": "What is the treatment or management approach?",
+        "answer": "Treat adrenal crisis immediately with IV hydrocortisone and isotonic fluid, adding glucose when indicated; do not wait for confirmatory testing. Provide ongoing glucocorticoid/mineralocorticoid replacement and multidrug TB therapy.",
+        "marks": 3
+      },
+      {
+        "question": "What complications and exam traps matter?",
+        "answer": "Rifampicin increases steroid metabolism and may increase replacement requirements. Teach sick-day rules; adrenal function may not recover after TB cure.",
+        "marks": 2
+      }
+    ],
+    "totalMarks": 10,
+    "challengePrompt": "Select all correct clinical statements.",
+    "challenge": [
+      {
+        "text": "Bilateral adrenal destruction may cause primary adrenal insufficiency with weight loss, hyperpigmentation, postural hypotension, hyponatraemia and hyperkalaemia..",
+        "correct": true,
+        "explanation": "This is a relevant principle for this topic."
+      },
+      {
+        "text": "Check morning cortisol and ACTH, perform stimulation testing when stable, and image adrenals.",
+        "correct": true,
+        "explanation": "Interpret this together with the full clinical assessment."
+      },
+      {
+        "text": "Rifampicin always reduces the need for adrenal steroid replacement.",
+        "correct": false,
+        "explanation": "Rifampicin accelerates steroid metabolism and can increase replacement requirements."
+      },
+      {
+        "text": "Add one new drug to a failing TB regimen without susceptibility testing.",
+        "correct": false,
+        "explanation": "This can amplify resistance; reassess and construct a complete effective regimen."
+      }
+    ],
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.idsociety.org/practice-guideline/treatment-of-drug-susceptible-tb/"
+  },
+  {
+    "id": "SV-TB-TOPIC-021",
+    "title": "Ocular tuberculosis",
+    "scenario": "Ocular tuberculosis",
+    "system": "Extrapulmonary TB",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the underlying disease or principle?",
+        "answer": "Uveitis, choroidal lesions and retinal vasculitis can be associated with TB, but a positive IGRA alone does not prove the cause of eye inflammation.",
+        "marks": 2
+      },
+      {
+        "question": "How is it assessed and diagnosed?",
+        "answer": "Urgent ophthalmology assessment, detailed ocular imaging and evaluation for systemic TB and alternative uveitis causes. Ocular sampling is selected by specialists.",
+        "marks": 3
+      },
+      {
+        "question": "What is the treatment or management approach?",
+        "answer": "Specialists decide whether evidence warrants full multidrug TB treatment and adjunctive anti-inflammatory therapy. Assess visual acuity and colour vision before potentially toxic drugs.",
+        "marks": 3
+      },
+      {
+        "question": "What complications and exam traps matter?",
+        "answer": "Distinguish inflammatory visual loss from ethambutol or linezolid toxicity. New visual symptoms during therapy require urgent assessment.",
+        "marks": 2
+      }
+    ],
+    "totalMarks": 10,
+    "challengePrompt": "Select all correct clinical statements.",
+    "challenge": [
+      {
+        "text": "Uveitis, choroidal lesions and retinal vasculitis can be associated with TB, but a positive IGRA alone does not prove the cause of eye inflammation..",
+        "correct": true,
+        "explanation": "This is a relevant principle for this topic."
+      },
+      {
+        "text": "Urgent ophthalmology assessment, detailed ocular imaging and evaluation for systemic TB and alternative uveitis causes.",
+        "correct": true,
+        "explanation": "Interpret this together with the full clinical assessment."
+      },
+      {
+        "text": "A positive IGRA alone proves that uveitis is caused by TB.",
+        "correct": false,
+        "explanation": "It shows sensitisation and cannot establish ocular causation."
+      },
+      {
+        "text": "Add one new drug to a failing TB regimen without susceptibility testing.",
+        "correct": false,
+        "explanation": "This can amplify resistance; reassess and construct a complete effective regimen."
+      }
+    ],
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.idsociety.org/practice-guideline/treatment-of-drug-susceptible-tb/"
+  },
+  {
+    "id": "SV-TB-TOPIC-022",
+    "title": "Cutaneous tuberculosis",
+    "scenario": "Cutaneous tuberculosis",
+    "system": "Extrapulmonary TB",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the underlying disease or principle?",
+        "answer": "Lupus vulgaris, scrofuloderma and other forms reflect direct inoculation, contiguous spread or haematogenous disease; appearances may mimic other chronic dermatoses.",
+        "marks": 2
+      },
+      {
+        "question": "How is it assessed and diagnosed?",
+        "answer": "Biopsy for histology and separate tissue culture/NAAT. Search for nodal, bone or pulmonary sources and consider leprosy, deep fungi and malignancy.",
+        "marks": 3
+      },
+      {
+        "question": "What is the treatment or management approach?",
+        "answer": "Treat confirmed susceptible disease with standard multidrug therapy and manage the underlying focus. Provide wound care and consider reconstruction after infection control.",
+        "marks": 3
+      },
+      {
+        "question": "What complications and exam traps matter?",
+        "answer": "A tuberculid may have negative lesion cultures and requires clinicopathological assessment. Do not infer drug resistance from appearance.",
+        "marks": 2
+      }
+    ],
+    "totalMarks": 10,
+    "challengePrompt": "Select all correct clinical statements.",
+    "challenge": [
+      {
+        "text": "Lupus vulgaris, scrofuloderma and other forms reflect direct inoculation, contiguous spread or haematogenous disease; appearances may mimic other chronic dermatoses..",
+        "correct": true,
+        "explanation": "This is a relevant principle for this topic."
+      },
+      {
+        "text": "Biopsy for histology and separate tissue culture/NAAT.",
+        "correct": true,
+        "explanation": "Interpret this together with the full clinical assessment."
+      },
+      {
+        "text": "Every chronic skin ulcer is cutaneous TB.",
+        "correct": false,
+        "explanation": "Biopsy and microbiology help separate infectious and malignant causes."
+      },
+      {
+        "text": "Add one new drug to a failing TB regimen without susceptibility testing.",
+        "correct": false,
+        "explanation": "This can amplify resistance; reassess and construct a complete effective regimen."
+      }
+    ],
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.idsociety.org/practice-guideline/treatment-of-drug-susceptible-tb/"
+  },
+  {
+    "id": "SV-TB-TOPIC-023",
+    "title": "Laryngeal tuberculosis",
+    "scenario": "Laryngeal tuberculosis",
+    "system": "Extrapulmonary TB",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the underlying disease or principle?",
+        "answer": "Persistent hoarseness, odynophagia and laryngeal lesions may accompany pulmonary disease and can be highly infectious.",
+        "marks": 2
+      },
+      {
+        "question": "How is it assessed and diagnosed?",
+        "answer": "Use airborne precautions. ENT laryngoscopy with biopsy when indicated, respiratory NAAT and culture/DST; exclude laryngeal cancer and fungal infection.",
+        "marks": 3
+      },
+      {
+        "question": "What is the treatment or management approach?",
+        "answer": "Give a complete susceptibility-guided TB regimen and assess airway compromise urgently. Coordinate ENT, respiratory and infection-control care.",
+        "marks": 3
+      },
+      {
+        "question": "What complications and exam traps matter?",
+        "answer": "Do not treat a chronic laryngeal lesion as simple reflux without investigation. Aerosol-generating procedures need appropriate environmental and respiratory protection.",
+        "marks": 2
+      }
+    ],
+    "totalMarks": 10,
+    "challengePrompt": "Select all correct clinical statements.",
+    "challenge": [
+      {
+        "text": "Persistent hoarseness, odynophagia and laryngeal lesions may accompany pulmonary disease and can be highly infectious..",
+        "correct": true,
+        "explanation": "This is a relevant principle for this topic."
+      },
+      {
+        "text": "Use airborne precautions.",
+        "correct": true,
+        "explanation": "Interpret this together with the full clinical assessment."
+      },
+      {
+        "text": "Laryngeal TB does not require airborne precautions.",
+        "correct": false,
+        "explanation": "Laryngeal TB can be highly infectious."
+      },
+      {
+        "text": "Add one new drug to a failing TB regimen without susceptibility testing.",
+        "correct": false,
+        "explanation": "This can amplify resistance; reassess and construct a complete effective regimen."
+      }
+    ],
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.idsociety.org/practice-guideline/treatment-of-drug-susceptible-tb/"
+  },
+  {
+    "id": "SV-TB-TOPIC-024",
+    "title": "TB and HIV",
+    "scenario": "TB and HIV",
+    "system": "Special populations",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the underlying disease or principle?",
+        "answer": "Immunodeficiency increases dissemination, atypical chest imaging and paucibacillary presentations. TB can occur at any CD4 count.",
+        "marks": 2
+      },
+      {
+        "question": "How is it assessed and diagnosed?",
+        "answer": "Offer HIV testing to people with TB. Use respiratory and relevant non-respiratory specimens; urine LF-LAM is useful in WHO-defined HIV groups, especially advanced or serious illness, not as a universal standalone exclusion test.",
+        "marks": 3
+      },
+      {
+        "question": "What is the treatment or management approach?",
+        "answer": "Treat both infections. WHO generally recommends ART within two weeks of TB treatment regardless of CD4, except TB meningitis, where ART is delayed at least four weeks and started within eight weeks. Check rifamycin interactions and cotrimoxazole eligibility.",
+        "marks": 3
+      },
+      {
+        "question": "What complications and exam traps matter?",
+        "answer": "Monitor IRIS, drug interactions and toxicity. CNS disease requires specialist timing; never automatically stop ART because nodes enlarge.",
+        "marks": 2
+      }
+    ],
+    "totalMarks": 10,
+    "challengePrompt": "Select all correct clinical statements.",
+    "challenge": [
+      {
+        "text": "Immunodeficiency increases dissemination, atypical chest imaging and paucibacillary presentations.",
+        "correct": true,
+        "explanation": "This is a relevant principle for this topic."
+      },
+      {
+        "text": "Offer HIV testing to people with TB.",
+        "correct": true,
+        "explanation": "Interpret this together with the full clinical assessment."
+      },
+      {
+        "text": "ART should always be delayed until six months of TB treatment are complete.",
+        "correct": false,
+        "explanation": "ART is usually started early, with important CNS and regimen-specific exceptions."
+      },
+      {
+        "text": "Add one new drug to a failing TB regimen without susceptibility testing.",
+        "correct": false,
+        "explanation": "This can amplify resistance; reassess and construct a complete effective regimen."
+      }
+    ],
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.idsociety.org/practice-guideline/treatment-of-drug-susceptible-tb/"
+  },
+  {
+    "id": "SV-TB-TOPIC-025",
+    "title": "Paradoxical reaction and TB-IRIS",
+    "scenario": "Paradoxical reaction and TB-IRIS",
+    "system": "Special populations",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the underlying disease or principle?",
+        "answer": "Inflammatory worsening can follow effective TB treatment or immune recovery after ART, causing fever, enlarging nodes or new lesions.",
+        "marks": 2
+      },
+      {
+        "question": "How is it assessed and diagnosed?",
+        "answer": "Exclude nonadherence, resistance, inadequate absorption, another infection, drug toxicity and an incorrect original diagnosis before assigning IRIS.",
+        "marks": 3
+      },
+      {
+        "question": "What is the treatment or management approach?",
+        "answer": "Continue effective TB therapy and usually ART. Mild cases receive supportive treatment; severe inflammation may need corticosteroids or drainage with specialist input, especially in CNS disease.",
+        "marks": 3
+      },
+      {
+        "question": "What complications and exam traps matter?",
+        "answer": "IRIS is a diagnosis of exclusion. Life-threatening airway or intracranial complications require urgent intervention.",
+        "marks": 2
+      }
+    ],
+    "totalMarks": 10,
+    "challengePrompt": "Select all correct clinical statements.",
+    "challenge": [
+      {
+        "text": "Inflammatory worsening can follow effective TB treatment or immune recovery after ART, causing fever, enlarging nodes or new lesions..",
+        "correct": true,
+        "explanation": "This is a relevant principle for this topic."
+      },
+      {
+        "text": "Exclude nonadherence, resistance, inadequate absorption, another infection, drug toxicity and an incorrect original diagnosis before assigning IRIS..",
+        "correct": true,
+        "explanation": "Interpret this together with the full clinical assessment."
+      },
+      {
+        "text": "IRIS is diagnosed without excluding resistance or another infection.",
+        "correct": false,
+        "explanation": "IRIS is a diagnosis of exclusion."
+      },
+      {
+        "text": "Add one new drug to a failing TB regimen without susceptibility testing.",
+        "correct": false,
+        "explanation": "This can amplify resistance; reassess and construct a complete effective regimen."
+      }
+    ],
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.idsociety.org/practice-guideline/treatment-of-drug-susceptible-tb/"
+  },
+  {
+    "id": "SV-TB-TOPIC-026",
+    "title": "TB in pregnancy and breastfeeding",
+    "scenario": "TB in pregnancy and breastfeeding",
+    "system": "Special populations",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the underlying disease or principle?",
+        "answer": "Untreated maternal TB threatens both mother and infant. Pregnancy changes the risk–benefit balance of specific drugs and investigations.",
+        "marks": 2
+      },
+      {
+        "question": "How is it assessed and diagnosed?",
+        "answer": "Evaluate with appropriate microbiology and necessary imaging using pregnancy precautions. Assess HIV, liver risk and drug interactions; investigate the infant if exposed.",
+        "marks": 3
+      },
+      {
+        "question": "What is the treatment or management approach?",
+        "answer": "WHO uses first-line HRZE for susceptible TB in pregnancy with pyridoxine. Avoid streptomycin because of fetal ototoxicity. MDR/RR-TB treatment needs an expert pregnancy-specific regimen; US pyrazinamide decisions may differ.",
+        "marks": 3
+      },
+      {
+        "question": "What complications and exam traps matter?",
+        "answer": "Breastfeeding is usually possible on first-line therapy; milk drug concentrations do not treat or prevent infant TB. Arrange infant evaluation and preventive care.",
+        "marks": 2
+      }
+    ],
+    "totalMarks": 10,
+    "challengePrompt": "Select all correct clinical statements.",
+    "challenge": [
+      {
+        "text": "Untreated maternal TB threatens both mother and infant.",
+        "correct": true,
+        "explanation": "This is a relevant principle for this topic."
+      },
+      {
+        "text": "Evaluate with appropriate microbiology and necessary imaging using pregnancy precautions.",
+        "correct": true,
+        "explanation": "Interpret this together with the full clinical assessment."
+      },
+      {
+        "text": "Breast milk concentrations of TB drugs fully treat an exposed infant.",
+        "correct": false,
+        "explanation": "The infant needs separate assessment and indicated preventive or therapeutic treatment."
+      },
+      {
+        "text": "Add one new drug to a failing TB regimen without susceptibility testing.",
+        "correct": false,
+        "explanation": "This can amplify resistance; reassess and construct a complete effective regimen."
+      }
+    ],
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.idsociety.org/practice-guideline/treatment-of-drug-susceptible-tb/"
+  },
+  {
+    "id": "SV-TB-TOPIC-027",
+    "title": "Childhood tuberculosis",
+    "scenario": "Childhood tuberculosis",
+    "system": "Special populations",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the underlying disease or principle?",
+        "answer": "Young children may present with poor growth, persistent fever or cough, lymphadenopathy and a close contact history. Microbiological confirmation is often difficult.",
+        "marks": 2
+      },
+      {
+        "question": "How is it assessed and diagnosed?",
+        "answer": "Assess exposure, growth, imaging, severity and appropriate samples. Look for meningitis and dissemination. Weigh at each visit and use child-friendly formulations.",
+        "marks": 3
+      },
+      {
+        "question": "What is the treatment or management approach?",
+        "answer": "Eligible non-severe susceptible disease at age three months to under 16 years can use 2HRZ(E)/2HR; other disease commonly uses six months or site-specific regimens. Typical daily doses: H 10, R 15, Z 35, E 20 mg/kg within guideline ranges and maximums.",
+        "marks": 3
+      },
+      {
+        "question": "What complications and exam traps matter?",
+        "answer": "Do not apply adult mg/kg doses to children. Severe disease, malnutrition, HIV and drug-resistant exposure require tailored specialist assessment.",
+        "marks": 2
+      }
+    ],
+    "totalMarks": 10,
+    "challengePrompt": "Select all correct clinical statements.",
+    "challenge": [
+      {
+        "text": "Young children may present with poor growth, persistent fever or cough, lymphadenopathy and a close contact history.",
+        "correct": true,
+        "explanation": "This is a relevant principle for this topic."
+      },
+      {
+        "text": "Assess exposure, growth, imaging, severity and appropriate samples.",
+        "correct": true,
+        "explanation": "Interpret this together with the full clinical assessment."
+      },
+      {
+        "text": "Every child with TB qualifies for a four-month regimen.",
+        "correct": false,
+        "explanation": "Only eligible non-severe susceptible disease qualifies for the specified shorter regimen."
+      },
+      {
+        "text": "Add one new drug to a failing TB regimen without susceptibility testing.",
+        "correct": false,
+        "explanation": "This can amplify resistance; reassess and construct a complete effective regimen."
+      }
+    ],
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.idsociety.org/practice-guideline/treatment-of-drug-susceptible-tb/"
+  },
+  {
+    "id": "SV-TB-TOPIC-028",
+    "title": "TB and diabetes",
+    "scenario": "TB and diabetes",
+    "system": "Special populations",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the underlying disease or principle?",
+        "answer": "Diabetes increases TB risk and can complicate recovery; infection can destabilize glycaemic control.",
+        "marks": 2
+      },
+      {
+        "question": "How is it assessed and diagnosed?",
+        "answer": "Screen for diabetes when clinically appropriate, monitor glucose and HbA1c interpretation, assess renal function and neuropathy, and confirm resistance if response is poor.",
+        "marks": 3
+      },
+      {
+        "question": "What is the treatment or management approach?",
+        "answer": "Use the indicated TB regimen plus active diabetes management. Provide pyridoxine with isoniazid in neuropathy-risk patients; review rifampicin interactions with oral glucose-lowering medicines.",
+        "marks": 3
+      },
+      {
+        "question": "What complications and exam traps matter?",
+        "answer": "Avoid assuming diabetes alone always requires prolonged TB therapy. Reassess weight, glycaemia, adherence and culture response.",
+        "marks": 2
+      }
+    ],
+    "totalMarks": 10,
+    "challengePrompt": "Select all correct clinical statements.",
+    "challenge": [
+      {
+        "text": "Diabetes increases TB risk and can complicate recovery; infection can destabilize glycaemic control..",
+        "correct": true,
+        "explanation": "This is a relevant principle for this topic."
+      },
+      {
+        "text": "Screen for diabetes when clinically appropriate, monitor glucose and HbA1c interpretation, assess renal function and neuropathy, and confirm resistance if response is poor..",
+        "correct": true,
+        "explanation": "Interpret this together with the full clinical assessment."
+      },
+      {
+        "text": "Diabetes alone automatically mandates 18 months of treatment.",
+        "correct": false,
+        "explanation": "Duration depends on disease and response, not an automatic diabetes rule."
+      },
+      {
+        "text": "Add one new drug to a failing TB regimen without susceptibility testing.",
+        "correct": false,
+        "explanation": "This can amplify resistance; reassess and construct a complete effective regimen."
+      }
+    ],
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.idsociety.org/practice-guideline/treatment-of-drug-susceptible-tb/"
+  },
+  {
+    "id": "SV-TB-TOPIC-029",
+    "title": "TB in renal failure and dialysis",
+    "scenario": "TB in renal failure and dialysis",
+    "system": "Special populations",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the underlying disease or principle?",
+        "answer": "Renal dysfunction increases drug accumulation and toxicity, particularly with ethambutol and pyrazinamide metabolites.",
+        "marks": 2
+      },
+      {
+        "question": "How is it assessed and diagnosed?",
+        "answer": "Measure renal function and review dialysis schedule. Baseline vision, neuropathy and medication assessment are essential; therapeutic drug monitoring may be useful.",
+        "marks": 3
+      },
+      {
+        "question": "What is the treatment or management approach?",
+        "answer": "Isoniazid and rifampicin usually retain conventional doses. For creatinine clearance below 30 mL/min or haemodialysis, pyrazinamide and ethambutol commonly need extended intervals, with doses after dialysis; use a specialist dosing table.",
+        "marks": 3
+      },
+      {
+        "question": "What complications and exam traps matter?",
+        "answer": "Do not simply reduce every daily dose, which may lower peaks. Provide pyridoxine and close toxicity monitoring; extrapulmonary disease may be difficult to recognize.",
+        "marks": 2
+      }
+    ],
+    "totalMarks": 10,
+    "challengePrompt": "Select all correct clinical statements.",
+    "challenge": [
+      {
+        "text": "Renal dysfunction increases drug accumulation and toxicity, particularly with ethambutol and pyrazinamide metabolites..",
+        "correct": true,
+        "explanation": "This is a relevant principle for this topic."
+      },
+      {
+        "text": "Measure renal function and review dialysis schedule.",
+        "correct": true,
+        "explanation": "Interpret this together with the full clinical assessment."
+      },
+      {
+        "text": "All TB drugs should simply be given at one-quarter of their daily dose in dialysis.",
+        "correct": false,
+        "explanation": "Renal adjustment is drug-specific and often uses longer intervals for Z/E."
+      },
+      {
+        "text": "Add one new drug to a failing TB regimen without susceptibility testing.",
+        "correct": false,
+        "explanation": "This can amplify resistance; reassess and construct a complete effective regimen."
+      }
+    ],
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.idsociety.org/practice-guideline/treatment-of-drug-susceptible-tb/"
+  },
+  {
+    "id": "SV-TB-TOPIC-030",
+    "title": "TB with liver disease",
+    "scenario": "TB with liver disease",
+    "system": "Special populations",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the underlying disease or principle?",
+        "answer": "Chronic liver disease reduces tolerance of hepatotoxic drugs; H, R and Z can all cause liver injury, with Z particularly problematic.",
+        "marks": 2
+      },
+      {
+        "question": "How is it assessed and diagnosed?",
+        "answer": "Assess symptoms, bilirubin, ALT/AST, INR, albumin, viral hepatitis risk and alcohol use. Distinguish decompensation, drug injury and hepatic TB.",
+        "marks": 3
+      },
+      {
+        "question": "What is the treatment or management approach?",
+        "answer": "Select a specialist regimen according to hepatic reserve and susceptibility, minimizing hepatotoxic agents when required. A pyrazinamide-sparing susceptible regimen often needs a longer course.",
+        "marks": 3
+      },
+      {
+        "question": "What complications and exam traps matter?",
+        "answer": "Do not substitute a single drug into a failing regimen. Monitor more frequently than routine and establish explicit stop/review thresholds.",
+        "marks": 2
+      }
+    ],
+    "totalMarks": 10,
+    "challengePrompt": "Select all correct clinical statements.",
+    "challenge": [
+      {
+        "text": "Chronic liver disease reduces tolerance of hepatotoxic drugs; H, R and Z can all cause liver injury, with Z particularly problematic..",
+        "correct": true,
+        "explanation": "This is a relevant principle for this topic."
+      },
+      {
+        "text": "Assess symptoms, bilirubin, ALT/AST, INR, albumin, viral hepatitis risk and alcohol use.",
+        "correct": true,
+        "explanation": "Interpret this together with the full clinical assessment."
+      },
+      {
+        "text": "Pyrazinamide is always harmless in decompensated liver disease.",
+        "correct": false,
+        "explanation": "Pyrazinamide is hepatotoxic and needs specialist risk assessment."
+      },
+      {
+        "text": "Add one new drug to a failing TB regimen without susceptibility testing.",
+        "correct": false,
+        "explanation": "This can amplify resistance; reassess and construct a complete effective regimen."
+      }
+    ],
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.idsociety.org/practice-guideline/treatment-of-drug-susceptible-tb/"
+  },
+  {
+    "id": "SV-TB-TOPIC-031",
+    "title": "Latent TB infection and preventive treatment",
+    "scenario": "Latent TB infection and preventive treatment",
+    "system": "Prevention",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the underlying disease or principle?",
+        "answer": "TB infection without evidence of disease is asymptomatic and not contagious, but can progress, particularly with HIV, recent exposure or immunosuppression.",
+        "marks": 2
+      },
+      {
+        "question": "How is it assessed and diagnosed?",
+        "answer": "Use TST or IGRA in risk-based evaluation. Exclude active disease with history, examination, chest imaging and microbiology when indicated before preventive treatment.",
+        "marks": 3
+      },
+      {
+        "question": "What is the treatment or management approach?",
+        "answer": "Select a preventive regimen such as 3HP, 3HR, 4R or 6H/9H according to programme policy, age, pregnancy, source resistance and interactions. MDR-contact preventive therapy requires current WHO/programme assessment.",
+        "marks": 3
+      },
+      {
+        "question": "What complications and exam traps matter?",
+        "answer": "Never treat suspected active disease with preventive monotherapy. Explain adherence, adverse effects and when to return for new symptoms.",
+        "marks": 2
+      }
+    ],
+    "totalMarks": 10,
+    "challengePrompt": "Select all correct clinical statements.",
+    "challenge": [
+      {
+        "text": "TB infection without evidence of disease is asymptomatic and not contagious, but can progress, particularly with HIV, recent exposure or immunosuppression..",
+        "correct": true,
+        "explanation": "This is a relevant principle for this topic."
+      },
+      {
+        "text": "Use TST or IGRA in risk-based evaluation.",
+        "correct": true,
+        "explanation": "Interpret this together with the full clinical assessment."
+      },
+      {
+        "text": "Preventive monotherapy is suitable when active pulmonary TB is suspected.",
+        "correct": false,
+        "explanation": "Active disease requires evaluation and an effective multidrug regimen."
+      },
+      {
+        "text": "Add one new drug to a failing TB regimen without susceptibility testing.",
+        "correct": false,
+        "explanation": "This can amplify resistance; reassess and construct a complete effective regimen."
+      }
+    ],
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.idsociety.org/practice-guideline/treatment-of-drug-susceptible-tb/"
+  },
+  {
+    "id": "SV-TB-TOPIC-032",
+    "title": "TST and IGRA interpretation",
+    "scenario": "TST and IGRA interpretation",
+    "system": "Diagnosis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the underlying disease or principle?",
+        "answer": "These tests reflect immune sensitisation and cannot distinguish active from latent infection. BCG can affect TST; IGRA is more specific after BCG.",
+        "marks": 2
+      },
+      {
+        "question": "How is it assessed and diagnosed?",
+        "answer": "Read TST induration, not erythema, at 48–72 hours. Interpret thresholds by risk and local guidance. Negative or indeterminate tests occur with immune suppression, recent infection and severe disease.",
+        "marks": 3
+      },
+      {
+        "question": "What is the treatment or management approach?",
+        "answer": "A positive test triggers evaluation for disease before preventive treatment. Persistently positive tests after successful treatment do not alone justify retreatment.",
+        "marks": 3
+      },
+      {
+        "question": "What complications and exam traps matter?",
+        "answer": "Neither test measures treatment response or proves the cause of a pleural effusion. Do not delay active-TB investigations while waiting for immune tests.",
+        "marks": 2
+      }
+    ],
+    "totalMarks": 10,
+    "challengePrompt": "Select all correct clinical statements.",
+    "challenge": [
+      {
+        "text": "These tests reflect immune sensitisation and cannot distinguish active from latent infection.",
+        "correct": true,
+        "explanation": "This is a relevant principle for this topic."
+      },
+      {
+        "text": "Read TST induration, not erythema, at 48–72 hours.",
+        "correct": true,
+        "explanation": "Interpret this together with the full clinical assessment."
+      },
+      {
+        "text": "TST measures redness and proves microbiological cure.",
+        "correct": false,
+        "explanation": "TST measures induration and is not a treatment-response test."
+      },
+      {
+        "text": "Add one new drug to a failing TB regimen without susceptibility testing.",
+        "correct": false,
+        "explanation": "This can amplify resistance; reassess and construct a complete effective regimen."
+      }
+    ],
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.idsociety.org/practice-guideline/treatment-of-drug-susceptible-tb/"
+  },
+  {
+    "id": "SV-TB-TOPIC-033",
+    "title": "Rapid molecular diagnosis",
+    "scenario": "Rapid molecular diagnosis",
+    "system": "Diagnosis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the underlying disease or principle?",
+        "answer": "WHO-recommended nucleic-acid amplification tests can detect TB and selected resistance mutations faster than culture; platforms and specimen approvals differ.",
+        "marks": 2
+      },
+      {
+        "question": "How is it assessed and diagnosed?",
+        "answer": "Choose a recommended assay for the specimen and patient group. Interpret trace, invalid and resistance-indeterminate results using the product and national algorithms; request additional samples or DST when needed.",
+        "marks": 3
+      },
+      {
+        "question": "What is the treatment or management approach?",
+        "answer": "Use resistance results to expedite a suitable regimen. Preserve culture/DST, especially for resistance, prior treatment or discordant results, and seek expert interpretation.",
+        "marks": 3
+      },
+      {
+        "question": "What complications and exam traps matter?",
+        "answer": "DNA may persist after treatment, so molecular positivity is not a reliable test of cure. A rifampicin result does not establish susceptibility to every other drug.",
+        "marks": 2
+      }
+    ],
+    "totalMarks": 10,
+    "challengePrompt": "Select all correct clinical statements.",
+    "challenge": [
+      {
+        "text": "WHO-recommended nucleic-acid amplification tests can detect TB and selected resistance mutations faster than culture; platforms and specimen approvals differ..",
+        "correct": true,
+        "explanation": "This is a relevant principle for this topic."
+      },
+      {
+        "text": "Choose a recommended assay for the specimen and patient group.",
+        "correct": true,
+        "explanation": "Interpret this together with the full clinical assessment."
+      },
+      {
+        "text": "A positive molecular test after treatment always means viable bacilli remain.",
+        "correct": false,
+        "explanation": "Residual DNA may persist; culture and clinical context matter."
+      },
+      {
+        "text": "Add one new drug to a failing TB regimen without susceptibility testing.",
+        "correct": false,
+        "explanation": "This can amplify resistance; reassess and construct a complete effective regimen."
+      }
+    ],
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.idsociety.org/practice-guideline/treatment-of-drug-susceptible-tb/"
+  },
+  {
+    "id": "SV-TB-TOPIC-034",
+    "title": "Culture and drug susceptibility testing",
+    "scenario": "Culture and drug susceptibility testing",
+    "system": "Diagnosis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the underlying disease or principle?",
+        "answer": "Culture demonstrates viable organisms and supports phenotypic susceptibility testing. Molecular DST detects known resistance targets and may miss uncommon mechanisms.",
+        "marks": 2
+      },
+      {
+        "question": "How is it assessed and diagnosed?",
+        "answer": "Send adequate specimens before treatment when feasible; use rapid testing plus culture and expanded DST for resistant disease. Investigate discordance with reference-laboratory support.",
+        "marks": 3
+      },
+      {
+        "question": "What is the treatment or management approach?",
+        "answer": "Choose multiple active drugs based on the full resistance profile and prior exposure. Reassess persistent culture positivity and avoid adding one drug to a failing regimen.",
+        "marks": 3
+      },
+      {
+        "question": "What complications and exam traps matter?",
+        "answer": "Culture takes longer than NAAT, but urgent treatment should not wait in severe disease. Contamination or a single unexpected result requires clinical correlation.",
+        "marks": 2
+      }
+    ],
+    "totalMarks": 10,
+    "challengePrompt": "Select all correct clinical statements.",
+    "challenge": [
+      {
+        "text": "Culture demonstrates viable organisms and supports phenotypic susceptibility testing.",
+        "correct": true,
+        "explanation": "This is a relevant principle for this topic."
+      },
+      {
+        "text": "Send adequate specimens before treatment when feasible; use rapid testing plus culture and expanded DST for resistant disease.",
+        "correct": true,
+        "explanation": "Interpret this together with the full clinical assessment."
+      },
+      {
+        "text": "A rifampicin result guarantees susceptibility to every other drug.",
+        "correct": false,
+        "explanation": "Drug-specific testing is required for other resistance."
+      },
+      {
+        "text": "Add one new drug to a failing TB regimen without susceptibility testing.",
+        "correct": false,
+        "explanation": "This can amplify resistance; reassess and construct a complete effective regimen."
+      }
+    ],
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.idsociety.org/practice-guideline/treatment-of-drug-susceptible-tb/"
+  },
+  {
+    "id": "SV-TB-TOPIC-035",
+    "title": "Specimen collection and biopsy",
+    "scenario": "Specimen collection and biopsy",
+    "system": "Diagnosis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the underlying disease or principle?",
+        "answer": "Diagnostic yield depends on collecting material from the involved site, adequate volume, correct transport and pretreatment sampling when possible.",
+        "marks": 2
+      },
+      {
+        "question": "How is it assessed and diagnosed?",
+        "answer": "Explain deep sputum rather than saliva; use induced sputum or bronchoscopy with precautions if needed. For EPTB send aspirate/tissue for NAAT, culture and histology in separate suitable containers.",
+        "marks": 3
+      },
+      {
+        "question": "What is the treatment or management approach?",
+        "answer": "After sampling, initiate indicated therapy promptly; communicate suspected resistance to the laboratory and programme. Repeat or change sampling strategy when the result is nondiagnostic.",
+        "marks": 3
+      },
+      {
+        "question": "What complications and exam traps matter?",
+        "answer": "Formalin prevents culture. A negative low-yield fluid test should prompt tissue consideration rather than automatic exclusion of TB.",
+        "marks": 2
+      }
+    ],
+    "totalMarks": 10,
+    "challengePrompt": "Select all correct clinical statements.",
+    "challenge": [
+      {
+        "text": "Diagnostic yield depends on collecting material from the involved site, adequate volume, correct transport and pretreatment sampling when possible..",
+        "correct": true,
+        "explanation": "This is a relevant principle for this topic."
+      },
+      {
+        "text": "Explain deep sputum rather than saliva; use induced sputum or bronchoscopy with precautions if needed.",
+        "correct": true,
+        "explanation": "Interpret this together with the full clinical assessment."
+      },
+      {
+        "text": "All biopsy tissue should be placed in formalin before mycobacterial culture.",
+        "correct": false,
+        "explanation": "Fresh separate tissue is needed for culture."
+      },
+      {
+        "text": "Add one new drug to a failing TB regimen without susceptibility testing.",
+        "correct": false,
+        "explanation": "This can amplify resistance; reassess and construct a complete effective regimen."
+      }
+    ],
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.idsociety.org/practice-guideline/treatment-of-drug-susceptible-tb/"
+  },
+  {
+    "id": "SV-TB-TOPIC-036",
+    "title": "Drug-susceptible treatment regimens",
+    "scenario": "Drug-susceptible treatment regimens",
+    "system": "Treatment",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the underlying disease or principle?",
+        "answer": "Combination treatment targets different bacillary populations and prevents resistance. H means isoniazid, R rifampicin, Z pyrazinamide and E ethambutol.",
+        "marks": 2
+      },
+      {
+        "question": "How is it assessed and diagnosed?",
+        "answer": "Before treatment document weight, resistance testing, prior exposure, pregnancy, HIV, renal/liver status and relevant baseline vision. Assess site and severity.",
+        "marks": 3
+      },
+      {
+        "question": "What is the treatment or management approach?",
+        "answer": "Conventional adult susceptible pulmonary therapy is daily 2HRZE/4HR. Eligible patients may use a four-month rifapentine–moxifloxacin regimen; it is not interchangeable with shortening HRZE to four months.",
+        "marks": 3
+      },
+      {
+        "question": "What complications and exam traps matter?",
+        "answer": "CNS, complicated bone disease, intolerance and resistance need separate plans. Review symptoms, adherence, adverse events and bacteriology during treatment.",
+        "marks": 2
+      }
+    ],
+    "totalMarks": 10,
+    "challengePrompt": "Select all correct clinical statements.",
+    "challenge": [
+      {
+        "text": "Combination treatment targets different bacillary populations and prevents resistance.",
+        "correct": true,
+        "explanation": "This is a relevant principle for this topic."
+      },
+      {
+        "text": "Before treatment document weight, resistance testing, prior exposure, pregnancy, HIV, renal/liver status and relevant baseline vision.",
+        "correct": true,
+        "explanation": "Interpret this together with the full clinical assessment."
+      },
+      {
+        "text": "Conventional HRZE/HR can be stopped at four months in any adult.",
+        "correct": false,
+        "explanation": "Short regimens have specific medicines and eligibility criteria."
+      },
+      {
+        "text": "Add one new drug to a failing TB regimen without susceptibility testing.",
+        "correct": false,
+        "explanation": "This can amplify resistance; reassess and construct a complete effective regimen."
+      }
+    ],
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.idsociety.org/practice-guideline/treatment-of-drug-susceptible-tb/"
+  },
+  {
+    "id": "SV-TB-TOPIC-037",
+    "title": "Isoniazid: dose and adverse effects",
+    "scenario": "Isoniazid: dose and adverse effects",
+    "system": "Drugs",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the underlying disease or principle?",
+        "answer": "Isoniazid inhibits mycolic-acid synthesis after activation by bacterial KatG. It is a core drug in susceptible disease and some preventive regimens.",
+        "marks": 2
+      },
+      {
+        "question": "How is it assessed and diagnosed?",
+        "answer": "Review liver disease, alcohol, pregnancy, neuropathy risk and interactions including phenytoin. Typical adult daily dosing is 5 mg/kg, usual maximum 300 mg; paediatric dosing is higher per kg.",
+        "marks": 3
+      },
+      {
+        "question": "What is the treatment or management approach?",
+        "answer": "Use only within a complete active-disease regimen. Give pyridoxine 25–50 mg/day to adults at neuropathy risk; evaluate hepatitis symptoms promptly. Significant toxicity requires supervised regimen adjustment.",
+        "marks": 3
+      },
+      {
+        "question": "What complications and exam traps matter?",
+        "answer": "Peripheral neuropathy, hepatitis and rare lupus-like reactions occur. Acute overdose can cause seizures and severe acidosis and requires emergency toxicology care and IV pyridoxine.",
+        "marks": 2
+      }
+    ],
+    "totalMarks": 10,
+    "challengePrompt": "Select all correct clinical statements.",
+    "challenge": [
+      {
+        "text": "Isoniazid inhibits mycolic-acid synthesis after activation by bacterial KatG.",
+        "correct": true,
+        "explanation": "This is a relevant principle for this topic."
+      },
+      {
+        "text": "Review liver disease, alcohol, pregnancy, neuropathy risk and interactions including phenytoin.",
+        "correct": true,
+        "explanation": "Interpret this together with the full clinical assessment."
+      },
+      {
+        "text": "Adult isoniazid daily dosing is normally 50 mg/kg.",
+        "correct": false,
+        "explanation": "The usual adult daily target is 5 mg/kg with a usual maximum of 300 mg."
+      },
+      {
+        "text": "Add one new drug to a failing TB regimen without susceptibility testing.",
+        "correct": false,
+        "explanation": "This can amplify resistance; reassess and construct a complete effective regimen."
+      }
+    ],
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.idsociety.org/practice-guideline/treatment-of-drug-susceptible-tb/"
+  },
+  {
+    "id": "SV-TB-TOPIC-038",
+    "title": "Rifampicin: dose and interactions",
+    "scenario": "Rifampicin: dose and interactions",
+    "system": "Drugs",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the underlying disease or principle?",
+        "answer": "Rifampicin inhibits bacterial RNA polymerase and has important sterilizing activity. It induces drug-metabolizing enzymes and transporters.",
+        "marks": 2
+      },
+      {
+        "question": "How is it assessed and diagnosed?",
+        "answer": "Typical adult daily dose is 10 mg/kg, usual maximum 600 mg. Review ART, anticoagulants, hormonal contraception, anticonvulsants, transplant medicines and steroid replacement.",
+        "marks": 3
+      },
+      {
+        "question": "What is the treatment or management approach?",
+        "answer": "Use within a complete active-TB regimen; adjust interacting medicines or select alternatives with specialist advice. Counsel about orange-red urine and tears and potential contact-lens staining.",
+        "marks": 3
+      },
+      {
+        "question": "What complications and exam traps matter?",
+        "answer": "Hepatitis, thrombocytopenia, renal injury and hypersensitivity may occur. Benign orange body fluids are different from jaundice or dark urine with systemic illness.",
+        "marks": 2
+      }
+    ],
+    "totalMarks": 10,
+    "challengePrompt": "Select all correct clinical statements.",
+    "challenge": [
+      {
+        "text": "Rifampicin inhibits bacterial RNA polymerase and has important sterilizing activity.",
+        "correct": true,
+        "explanation": "This is a relevant principle for this topic."
+      },
+      {
+        "text": "Typical adult daily dose is 10 mg/kg, usual maximum 600 mg.",
+        "correct": true,
+        "explanation": "Interpret this together with the full clinical assessment."
+      },
+      {
+        "text": "Rifampicin has no clinically important medicine interactions.",
+        "correct": false,
+        "explanation": "It induces enzymes/transporters and interacts with many medicines."
+      },
+      {
+        "text": "Add one new drug to a failing TB regimen without susceptibility testing.",
+        "correct": false,
+        "explanation": "This can amplify resistance; reassess and construct a complete effective regimen."
+      }
+    ],
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.idsociety.org/practice-guideline/treatment-of-drug-susceptible-tb/"
+  },
+  {
+    "id": "SV-TB-TOPIC-039",
+    "title": "Pyrazinamide: dose and adverse effects",
+    "scenario": "Pyrazinamide: dose and adverse effects",
+    "system": "Drugs",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the underlying disease or principle?",
+        "answer": "Pyrazinamide contributes sterilizing activity in acidic environments and permits shorter conventional susceptible-TB treatment.",
+        "marks": 2
+      },
+      {
+        "question": "How is it assessed and diagnosed?",
+        "answer": "Typical adult daily dose is 25 mg/kg within 20–30 mg/kg guidance, using weight bands. Check hepatic and renal status; distinguish asymptomatic hyperuricaemia from gout.",
+        "marks": 3
+      },
+      {
+        "question": "What is the treatment or management approach?",
+        "answer": "Use in the intensive phase when indicated. Modify interval in severe renal impairment, and seek specialist alternatives if significant liver toxicity or resistant M. bovis is identified.",
+        "marks": 3
+      },
+      {
+        "question": "What complications and exam traps matter?",
+        "answer": "Hepatotoxicity, arthralgia and hyperuricaemia are key adverse effects. An isolated elevated urate without symptoms does not automatically require stopping treatment.",
+        "marks": 2
+      }
+    ],
+    "totalMarks": 10,
+    "challengePrompt": "Select all correct clinical statements.",
+    "challenge": [
+      {
+        "text": "Pyrazinamide contributes sterilizing activity in acidic environments and permits shorter conventional susceptible-TB treatment..",
+        "correct": true,
+        "explanation": "This is a relevant principle for this topic."
+      },
+      {
+        "text": "Typical adult daily dose is 25 mg/kg within 20–30 mg/kg guidance, using weight bands.",
+        "correct": true,
+        "explanation": "Interpret this together with the full clinical assessment."
+      },
+      {
+        "text": "Asymptomatic hyperuricaemia always requires stopping pyrazinamide.",
+        "correct": false,
+        "explanation": "Symptoms and clinical context determine management."
+      },
+      {
+        "text": "Add one new drug to a failing TB regimen without susceptibility testing.",
+        "correct": false,
+        "explanation": "This can amplify resistance; reassess and construct a complete effective regimen."
+      }
+    ],
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.idsociety.org/practice-guideline/treatment-of-drug-susceptible-tb/"
+  },
+  {
+    "id": "SV-TB-TOPIC-040",
+    "title": "Ethambutol: dose and visual monitoring",
+    "scenario": "Ethambutol: dose and visual monitoring",
+    "system": "Drugs",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the underlying disease or principle?",
+        "answer": "Ethambutol inhibits arabinosyl transferases in cell-wall synthesis and helps protect the initial regimen before susceptibility is established.",
+        "marks": 2
+      },
+      {
+        "question": "How is it assessed and diagnosed?",
+        "answer": "Typical adult daily dosing is 15–20 mg/kg. Document visual acuity and colour discrimination where feasible; assess renal function and counsel about blurred vision or colour changes.",
+        "marks": 3
+      },
+      {
+        "question": "What is the treatment or management approach?",
+        "answer": "Stop ethambutol and arrange urgent assessment when optic toxicity is suspected, while a TB clinician maintains an adequate alternative regimen. Adjust interval in severe renal failure.",
+        "marks": 3
+      },
+      {
+        "question": "What complications and exam traps matter?",
+        "answer": "Optic neuropathy can be irreversible. Risk rises with exposure and renal impairment; do not reassure a patient with new visual loss without evaluation.",
+        "marks": 2
+      }
+    ],
+    "totalMarks": 10,
+    "challengePrompt": "Select all correct clinical statements.",
+    "challenge": [
+      {
+        "text": "Ethambutol inhibits arabinosyl transferases in cell-wall synthesis and helps protect the initial regimen before susceptibility is established..",
+        "correct": true,
+        "explanation": "This is a relevant principle for this topic."
+      },
+      {
+        "text": "Typical adult daily dosing is 15–20 mg/kg.",
+        "correct": true,
+        "explanation": "Interpret this together with the full clinical assessment."
+      },
+      {
+        "text": "New blurred vision on ethambutol should be ignored until treatment ends.",
+        "correct": false,
+        "explanation": "Suspected optic toxicity needs stopping the drug and urgent review."
+      },
+      {
+        "text": "Add one new drug to a failing TB regimen without susceptibility testing.",
+        "correct": false,
+        "explanation": "This can amplify resistance; reassess and construct a complete effective regimen."
+      }
+    ],
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.idsociety.org/practice-guideline/treatment-of-drug-susceptible-tb/"
+  },
+  {
+    "id": "SV-TB-TOPIC-041",
+    "title": "Drug-induced liver injury",
+    "scenario": "Drug-induced liver injury",
+    "system": "Drug safety",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the underlying disease or principle?",
+        "answer": "H, R and Z are major hepatotoxic agents. Symptoms include anorexia, nausea, vomiting, right-upper-quadrant pain and jaundice.",
+        "marks": 2
+      },
+      {
+        "question": "How is it assessed and diagnosed?",
+        "answer": "Check ALT, bilirubin and INR; assess hepatitis viruses, alcohol, other medicines and obstruction. Common action thresholds are ALT at least 3 times ULN with symptoms or at least 5 times ULN without symptoms.",
+        "marks": 3
+      },
+      {
+        "question": "What is the treatment or management approach?",
+        "answer": "Withhold hepatotoxic TB drugs at these thresholds and urgently coordinate an effective interim regimen if disease severity requires it. Reintroduce drugs sequentially after recovery under a specialist protocol.",
+        "marks": 3
+      },
+      {
+        "question": "What complications and exam traps matter?",
+        "answer": "Jaundice, coagulopathy or encephalopathy need urgent care. Do not restart all drugs blindly or leave prolonged functional monotherapy.",
+        "marks": 2
+      }
+    ],
+    "totalMarks": 10,
+    "challengePrompt": "Select all correct clinical statements.",
+    "challenge": [
+      {
+        "text": "H, R and Z are major hepatotoxic agents.",
+        "correct": true,
+        "explanation": "This is a relevant principle for this topic."
+      },
+      {
+        "text": "Check ALT, bilirubin and INR; assess hepatitis viruses, alcohol, other medicines and obstruction.",
+        "correct": true,
+        "explanation": "Interpret this together with the full clinical assessment."
+      },
+      {
+        "text": "All hepatotoxic drugs should be restarted together immediately after severe hepatitis.",
+        "correct": false,
+        "explanation": "Recovery and supervised staged reintroduction are needed."
+      },
+      {
+        "text": "Add one new drug to a failing TB regimen without susceptibility testing.",
+        "correct": false,
+        "explanation": "This can amplify resistance; reassess and construct a complete effective regimen."
+      }
+    ],
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.idsociety.org/practice-guideline/treatment-of-drug-susceptible-tb/"
+  },
+  {
+    "id": "SV-TB-TOPIC-042",
+    "title": "Rifampicin-resistant and MDR-TB",
+    "scenario": "Rifampicin-resistant and MDR-TB",
+    "system": "Resistance",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the underlying disease or principle?",
+        "answer": "RR-TB is rifampicin resistance with or without other resistance. MDR-TB is resistance to at least both isoniazid and rifampicin.",
+        "marks": 2
+      },
+      {
+        "question": "How is it assessed and diagnosed?",
+        "answer": "Confirm and extend DST, particularly fluoroquinolones and relevant regimen drugs. Review prior bedaquiline/linezolid exposure, site, severity, age, pregnancy and baseline ECG/CBC/liver function.",
+        "marks": 3
+      },
+      {
+        "question": "What is the treatment or management approach?",
+        "answer": "Refer promptly to the drug-resistant TB programme. Choose a current WHO-supported all-oral regimen only when eligible and drugs are likely effective; monitor microbiological response and adverse events.",
+        "marks": 3
+      },
+      {
+        "question": "What complications and exam traps matter?",
+        "answer": "A six-month regimen is not suitable for every resistant case. Never add a single drug to a failing susceptible regimen.",
+        "marks": 2
+      }
+    ],
+    "totalMarks": 10,
+    "challengePrompt": "Select all correct clinical statements.",
+    "challenge": [
+      {
+        "text": "RR-TB is rifampicin resistance with or without other resistance.",
+        "correct": true,
+        "explanation": "This is a relevant principle for this topic."
+      },
+      {
+        "text": "Confirm and extend DST, particularly fluoroquinolones and relevant regimen drugs.",
+        "correct": true,
+        "explanation": "Interpret this together with the full clinical assessment."
+      },
+      {
+        "text": "MDR-TB means isolated pyrazinamide resistance.",
+        "correct": false,
+        "explanation": "MDR requires resistance to at least isoniazid and rifampicin."
+      },
+      {
+        "text": "Add one new drug to a failing TB regimen without susceptibility testing.",
+        "correct": false,
+        "explanation": "This can amplify resistance; reassess and construct a complete effective regimen."
+      }
+    ],
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.idsociety.org/practice-guideline/treatment-of-drug-susceptible-tb/"
+  },
+  {
+    "id": "SV-TB-TOPIC-043",
+    "title": "Pre-XDR and XDR-TB",
+    "scenario": "Pre-XDR and XDR-TB",
+    "system": "Resistance",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the underlying disease or principle?",
+        "answer": "Pre-XDR means MDR/RR plus fluoroquinolone resistance. XDR additionally requires resistance to bedaquiline or linezolid, or both, using the current WHO definition.",
+        "marks": 2
+      },
+      {
+        "question": "How is it assessed and diagnosed?",
+        "answer": "Request expanded molecular and phenotypic DST with expert interpretation. Assess extent of disease, previous drugs, contacts, adherence barriers and baseline toxicities.",
+        "marks": 3
+      },
+      {
+        "question": "What is the treatment or management approach?",
+        "answer": "Individualize an effective multidrug regimen through specialist care. Short regimens may be unsuitable when core-drug resistance, severe extrapulmonary disease or other exclusions exist.",
+        "marks": 3
+      },
+      {
+        "question": "What complications and exam traps matter?",
+        "answer": "The old definition based on second-line injectable resistance is obsolete. Do not equate XDR automatically with resistance to every available drug.",
+        "marks": 2
+      }
+    ],
+    "totalMarks": 10,
+    "challengePrompt": "Select all correct clinical statements.",
+    "challenge": [
+      {
+        "text": "Pre-XDR means MDR/RR plus fluoroquinolone resistance.",
+        "correct": true,
+        "explanation": "This is a relevant principle for this topic."
+      },
+      {
+        "text": "Request expanded molecular and phenotypic DST with expert interpretation.",
+        "correct": true,
+        "explanation": "Interpret this together with the full clinical assessment."
+      },
+      {
+        "text": "Current XDR-TB is defined only by injectable-drug resistance.",
+        "correct": false,
+        "explanation": "The current definition includes fluoroquinolone and bedaquiline/linezolid resistance within MDR/RR-TB."
+      },
+      {
+        "text": "Add one new drug to a failing TB regimen without susceptibility testing.",
+        "correct": false,
+        "explanation": "This can amplify resistance; reassess and construct a complete effective regimen."
+      }
+    ],
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.idsociety.org/practice-guideline/treatment-of-drug-susceptible-tb/"
+  },
+  {
+    "id": "SV-TB-TOPIC-044",
+    "title": "BPaLM, BPaL and newer short regimens",
+    "scenario": "BPaLM, BPaL and newer short regimens",
+    "system": "Resistance",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the underlying disease or principle?",
+        "answer": "BPaLM contains bedaquiline, pretomanid, linezolid and moxifloxacin; BPaL omits moxifloxacin. WHO also includes other shorter options whose eligibility differs.",
+        "marks": 2
+      },
+      {
+        "question": "How is it assessed and diagnosed?",
+        "answer": "Check fluoroquinolone and core-drug susceptibility, previous exposure, age, pregnancy, disease site/severity and interaction risks. Obtain ECG, CBC, liver tests and neuropathy/vision assessment.",
+        "marks": 3
+      },
+      {
+        "question": "What is the treatment or management approach?",
+        "answer": "Eligible MDR/RR disease may receive a six-month all-oral course; fluoroquinolone resistance changes regimen selection. Use the current WHO operational dosing and monitoring tables and the Pakistan programme, not an acronym alone.",
+        "marks": 3
+      },
+      {
+        "question": "What complications and exam traps matter?",
+        "answer": "Monitor QT prolongation, linezolid cytopenias/neuropathy and hepatotoxicity. Do not extrapolate pulmonary-trial regimens to meningitis or extensive bone disease without expert review.",
+        "marks": 2
+      }
+    ],
+    "totalMarks": 10,
+    "challengePrompt": "Select all correct clinical statements.",
+    "challenge": [
+      {
+        "text": "BPaLM contains bedaquiline, pretomanid, linezolid and moxifloxacin; BPaL omits moxifloxacin.",
+        "correct": true,
+        "explanation": "This is a relevant principle for this topic."
+      },
+      {
+        "text": "Check fluoroquinolone and core-drug susceptibility, previous exposure, age, pregnancy, disease site/severity and interaction risks.",
+        "correct": true,
+        "explanation": "Interpret this together with the full clinical assessment."
+      },
+      {
+        "text": "BPaLM is suitable for every patient regardless of CNS disease or resistance.",
+        "correct": false,
+        "explanation": "Eligibility and effective core drugs must be checked."
+      },
+      {
+        "text": "Add one new drug to a failing TB regimen without susceptibility testing.",
+        "correct": false,
+        "explanation": "This can amplify resistance; reassess and construct a complete effective regimen."
+      }
+    ],
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.idsociety.org/practice-guideline/treatment-of-drug-susceptible-tb/"
+  },
+  {
+    "id": "SV-TB-TOPIC-045",
+    "title": "Second-line drug toxicities",
+    "scenario": "Second-line drug toxicities",
+    "system": "Drug safety",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the underlying disease or principle?",
+        "answer": "Bedaquiline and delamanid may prolong QT; linezolid causes cytopenias and peripheral/optic neuropathy; clofazimine causes skin discoloration and GI effects; cycloserine can cause neuropsychiatric toxicity.",
+        "marks": 2
+      },
+      {
+        "question": "How is it assessed and diagnosed?",
+        "answer": "Baseline and interval ECG/electrolytes, CBC, liver tests, visual/neuropathy and mental-health review are tailored to the drugs. Review interacting QT-prolonging medicines.",
+        "marks": 3
+      },
+      {
+        "question": "What is the treatment or management approach?",
+        "answer": "Act promptly on symptomatic arrhythmia, severe cytopenia, visual symptoms or psychosis. A TB specialist adjusts doses or substitutes effective drugs while preserving regimen integrity.",
+        "marks": 3
+      },
+      {
+        "question": "What complications and exam traps matter?",
+        "answer": "Fluoroquinolones can cause tendon injury, dysglycaemia and QT effects. Injectable aminoglycosides cause nephrotoxicity and ototoxicity and are no longer routine first choices for MDR-TB.",
+        "marks": 2
+      }
+    ],
+    "totalMarks": 10,
+    "challengePrompt": "Select all correct clinical statements.",
+    "challenge": [
+      {
+        "text": "Bedaquiline and delamanid may prolong QT; linezolid causes cytopenias and peripheral/optic neuropathy; clofazimine causes skin discoloration and GI effects; cycloserine can cause neuropsychiatric toxicity..",
+        "correct": true,
+        "explanation": "This is a relevant principle for this topic."
+      },
+      {
+        "text": "Baseline and interval ECG/electrolytes, CBC, liver tests, visual/neuropathy and mental-health review are tailored to the drugs.",
+        "correct": true,
+        "explanation": "Interpret this together with the full clinical assessment."
+      },
+      {
+        "text": "Linezolid needs no CBC or neurological monitoring.",
+        "correct": false,
+        "explanation": "Cytopenias and peripheral/optic neuropathy are important toxicities."
+      },
+      {
+        "text": "Add one new drug to a failing TB regimen without susceptibility testing.",
+        "correct": false,
+        "explanation": "This can amplify resistance; reassess and construct a complete effective regimen."
+      }
+    ],
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.idsociety.org/practice-guideline/treatment-of-drug-susceptible-tb/"
+  },
+  {
+    "id": "SV-TB-TOPIC-046",
+    "title": "Isoniazid-resistant, rifampicin-susceptible TB",
+    "scenario": "Isoniazid-resistant, rifampicin-susceptible TB",
+    "system": "Resistance",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the underlying disease or principle?",
+        "answer": "Isoniazid resistance with preserved rifampicin susceptibility is distinct from MDR disease and makes ordinary HR continuation inadequate.",
+        "marks": 2
+      },
+      {
+        "question": "How is it assessed and diagnosed?",
+        "answer": "Confirm rifampicin susceptibility and test fluoroquinolone resistance where possible. Review liver/renal status, disease site and contraindications before regimen selection.",
+        "marks": 3
+      },
+      {
+        "question": "What is the treatment or management approach?",
+        "answer": "WHO recommends a six-month rifampicin, ethambutol, pyrazinamide and levofloxacin regimen in eligible confirmed cases; individualize if additional resistance, intolerance or major site-specific concerns exist.",
+        "marks": 3
+      },
+      {
+        "question": "What complications and exam traps matter?",
+        "answer": "Do not keep isoniazid as the sole effective companion to rifampicin. Monitor prolonged pyrazinamide toxicity and fluoroquinolone adverse effects.",
+        "marks": 2
+      }
+    ],
+    "totalMarks": 10,
+    "challengePrompt": "Select all correct clinical statements.",
+    "challenge": [
+      {
+        "text": "Isoniazid resistance with preserved rifampicin susceptibility is distinct from MDR disease and makes ordinary HR continuation inadequate..",
+        "correct": true,
+        "explanation": "This is a relevant principle for this topic."
+      },
+      {
+        "text": "Confirm rifampicin susceptibility and test fluoroquinolone resistance where possible.",
+        "correct": true,
+        "explanation": "Interpret this together with the full clinical assessment."
+      },
+      {
+        "text": "Isoniazid-resistant disease can continue with H/R alone without further assessment.",
+        "correct": false,
+        "explanation": "An effective Hr-TB regimen is needed after resistance and eligibility review."
+      },
+      {
+        "text": "Add one new drug to a failing TB regimen without susceptibility testing.",
+        "correct": false,
+        "explanation": "This can amplify resistance; reassess and construct a complete effective regimen."
+      }
+    ],
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.idsociety.org/practice-guideline/treatment-of-drug-susceptible-tb/"
+  },
+  {
+    "id": "SV-TB-TOPIC-047",
+    "title": "Monitoring, adherence and treatment outcomes",
+    "scenario": "Monitoring, adherence and treatment outcomes",
+    "system": "Treatment",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the underlying disease or principle?",
+        "answer": "Successful treatment requires effective medicines, adequate exposure and support that fits the patient’s circumstances.",
+        "marks": 2
+      },
+      {
+        "question": "How is it assessed and diagnosed?",
+        "answer": "At regular visits check symptoms, weight, dosing, missed doses, interactions and adverse events. Follow programme bacteriology schedules; use culture especially when resistance or poor response is suspected.",
+        "marks": 3
+      },
+      {
+        "question": "What is the treatment or management approach?",
+        "answer": "Offer practical adherence support, reliable supply, counselling, nutrition and appropriate observed/video-supported treatment. Manage interruptions through programme rules rather than restarting or extending arbitrarily.",
+        "marks": 3
+      },
+      {
+        "question": "What complications and exam traps matter?",
+        "answer": "Persistent symptoms may reflect resistance, another diagnosis, malabsorption or structural lung damage. Molecular tests alone are not tests of cure; document completion and bacteriological outcomes appropriately.",
+        "marks": 2
+      }
+    ],
+    "totalMarks": 10,
+    "challengePrompt": "Select all correct clinical statements.",
+    "challenge": [
+      {
+        "text": "Successful treatment requires effective medicines, adequate exposure and support that fits the patient’s circumstances..",
+        "correct": true,
+        "explanation": "This is a relevant principle for this topic."
+      },
+      {
+        "text": "At regular visits check symptoms, weight, dosing, missed doses, interactions and adverse events.",
+        "correct": true,
+        "explanation": "Interpret this together with the full clinical assessment."
+      },
+      {
+        "text": "Weight and adherence never need reassessment after treatment starts.",
+        "correct": false,
+        "explanation": "Both affect exposure and outcomes and need regular review."
+      },
+      {
+        "text": "Add one new drug to a failing TB regimen without susceptibility testing.",
+        "correct": false,
+        "explanation": "This can amplify resistance; reassess and construct a complete effective regimen."
+      }
+    ],
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.idsociety.org/practice-guideline/treatment-of-drug-susceptible-tb/"
+  },
+  {
+    "id": "SV-TB-TOPIC-048",
+    "title": "Relapse, recurrence and treatment failure",
+    "scenario": "Relapse, recurrence and treatment failure",
+    "system": "Treatment",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the underlying disease or principle?",
+        "answer": "Recurrent disease may represent relapse or reinfection. Deterioration during treatment can arise from ineffective drugs, poor exposure, complications or an alternative diagnosis.",
+        "marks": 2
+      },
+      {
+        "question": "How is it assessed and diagnosed?",
+        "answer": "Repeat sputum molecular testing, culture and expanded DST; review actual doses, adherence, medicine quality, interactions and absorption. Compare prior resistance results and investigate other pathology.",
+        "marks": 3
+      },
+      {
+        "question": "What is the treatment or management approach?",
+        "answer": "Select a full effective regimen from updated susceptibility and specialist advice. Address modifiable barriers and complications; do not use an old empirical retreatment regimen automatically.",
+        "marks": 3
+      },
+      {
+        "question": "What complications and exam traps matter?",
+        "answer": "Adding one drug to a failing regimen promotes further resistance. Distinguish viable culture-positive disease from persistent DNA detection.",
+        "marks": 2
+      }
+    ],
+    "totalMarks": 10,
+    "challengePrompt": "Select all correct clinical statements.",
+    "challenge": [
+      {
+        "text": "Recurrent disease may represent relapse or reinfection.",
+        "correct": true,
+        "explanation": "This is a relevant principle for this topic."
+      },
+      {
+        "text": "Repeat sputum molecular testing, culture and expanded DST; review actual doses, adherence, medicine quality, interactions and absorption.",
+        "correct": true,
+        "explanation": "Interpret this together with the full clinical assessment."
+      },
+      {
+        "text": "Adding one new drug to a failing regimen is the preferred strategy.",
+        "correct": false,
+        "explanation": "It can amplify resistance; reconstruct an effective regimen using DST."
+      },
+      {
+        "text": "Add one new drug to a failing TB regimen without susceptibility testing.",
+        "correct": false,
+        "explanation": "This can amplify resistance; reassess and construct a complete effective regimen."
+      }
+    ],
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.idsociety.org/practice-guideline/treatment-of-drug-susceptible-tb/"
+  },
+  {
+    "id": "SV-TB-TOPIC-049",
+    "title": "BCG, contacts and infection prevention",
+    "scenario": "BCG, contacts and infection prevention",
+    "system": "Prevention",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the underlying disease or principle?",
+        "answer": "BCG primarily protects children against severe disseminated TB and TB meningitis; it does not reliably prevent all pulmonary TB or replace contact investigation.",
+        "marks": 2
+      },
+      {
+        "question": "How is it assessed and diagnosed?",
+        "answer": "Identify close contacts, prioritizing young children, people with HIV and other vulnerable individuals. Evaluate symptoms and disease before preventive therapy; assess vaccine contraindications under local policy.",
+        "marks": 3
+      },
+      {
+        "question": "What is the treatment or management approach?",
+        "answer": "Use administrative triage, ventilation, appropriate respirators for staff, source masking and prompt effective treatment. Provide eligible contacts with preventive treatment and follow-up.",
+        "marks": 3
+      },
+      {
+        "question": "What complications and exam traps matter?",
+        "answer": "BCG is a live vaccine and has important immunodeficiency contraindications. Vaccination does not justify ignoring symptoms or refusing diagnostic testing.",
+        "marks": 2
+      }
+    ],
+    "totalMarks": 10,
+    "challengePrompt": "Select all correct clinical statements.",
+    "challenge": [
+      {
+        "text": "BCG primarily protects children against severe disseminated TB and TB meningitis; it does not reliably prevent all pulmonary TB or replace contact investigation..",
+        "correct": true,
+        "explanation": "This is a relevant principle for this topic."
+      },
+      {
+        "text": "Identify close contacts, prioritizing young children, people with HIV and other vulnerable individuals.",
+        "correct": true,
+        "explanation": "Interpret this together with the full clinical assessment."
+      },
+      {
+        "text": "BCG prevents every pulmonary TB case for life.",
+        "correct": false,
+        "explanation": "BCG protection is incomplete and strongest against severe childhood forms."
+      },
+      {
+        "text": "Add one new drug to a failing TB regimen without susceptibility testing.",
+        "correct": false,
+        "explanation": "This can amplify resistance; reassess and construct a complete effective regimen."
+      }
+    ],
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.idsociety.org/practice-guideline/treatment-of-drug-susceptible-tb/"
+  },
+  {
+    "id": "SV-TB-TOPIC-050",
+    "title": "Post-TB lung disease and haemoptysis",
+    "scenario": "Post-TB lung disease and haemoptysis",
+    "system": "Complications",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the underlying disease or principle?",
+        "answer": "Fibrosis, bronchiectasis, airflow obstruction and residual cavities can persist after cure. Cavities may develop chronic pulmonary aspergillosis or aspergilloma.",
+        "marks": 2
+      },
+      {
+        "question": "How is it assessed and diagnosed?",
+        "answer": "Exclude recurrent TB with microbiology when appropriate; use imaging, spirometry and targeted fungal assessment. Quantify bleeding and assess airway, oxygenation and haemodynamics immediately in severe haemoptysis.",
+        "marks": 3
+      },
+      {
+        "question": "What is the treatment or management approach?",
+        "answer": "Provide rehabilitation, vaccination, smoking cessation and disease-specific airway care. Life-threatening haemoptysis requires airway protection, resuscitation and urgent embolization/surgical assessment.",
+        "marks": 3
+      },
+      {
+        "question": "What complications and exam traps matter?",
+        "answer": "Do not prescribe repeated TB treatment for every post-TB symptom. Bronchial arteries commonly cause major bleeding; a Rasmussen pulmonary-artery pseudoaneurysm is an important alternative.",
+        "marks": 2
+      }
+    ],
+    "totalMarks": 10,
+    "challengePrompt": "Select all correct clinical statements.",
+    "challenge": [
+      {
+        "text": "Fibrosis, bronchiectasis, airflow obstruction and residual cavities can persist after cure.",
+        "correct": true,
+        "explanation": "This is a relevant principle for this topic."
+      },
+      {
+        "text": "Exclude recurrent TB with microbiology when appropriate; use imaging, spirometry and targeted fungal assessment.",
+        "correct": true,
+        "explanation": "Interpret this together with the full clinical assessment."
+      },
+      {
+        "text": "All cough after TB cure should receive another empirical HRZE course.",
+        "correct": false,
+        "explanation": "Assess recurrence and structural or fungal complications before selecting treatment."
+      },
+      {
+        "text": "Add one new drug to a failing TB regimen without susceptibility testing.",
+        "correct": false,
+        "explanation": "This can amplify resistance; reassess and construct a complete effective regimen."
+      }
+    ],
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.idsociety.org/practice-guideline/treatment-of-drug-susceptible-tb/"
+  }
+]
