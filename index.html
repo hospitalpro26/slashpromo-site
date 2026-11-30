@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="/assets/theme.css?v=20261108-enquiries6">
 <link rel="stylesheet" href="/assets/home/landing.css?v=20261118-design1">
 <link rel="stylesheet" href="/assets/home/feedback.css?v=1">
-<script defer src="/assets/home/feedback.js?v=1"></script>
+<script defer src="/assets/home/feedback.js?v=20261130-1"></script>
 <link rel="stylesheet" href="/assets/health-news-navigation.css?v=20261121-links1"><style id="sp-phase1-guide-cards-20261122">
 .sp-hg-section{padding:42px 0;background:#f2f8fc;color:#203c53;border-block:1px solid #d6e5ef}
 .sp-hg-section *{box-sizing:border-box}
@@ -37,6 +37,7 @@
 @media(max-width:700px){.sp-hg-section{padding:30px 0}.sp-hg-section .sp-hg-grid{grid-template-columns:1fr}.sp-hg-section .sp-hg-card{padding:20px}}
 </style>
 <link rel="stylesheet" href="/assets/home/professional.css?v=20261130-1">
+<link rel="stylesheet" href="/assets/usability.css?v=20261130-1">
 </head>
 <body class="home-20261118">
 <a href="#main" style="position:absolute;left:-9999px" onfocus="this.style.left='8px'" onblur="this.style.left='-9999px'">Skip to content</a>
@@ -97,6 +98,7 @@
    <div class="hrow"><div><span class="overline">The doctor directory</span><h2 id="doctors-heading">Find a doctor for your next visit</h2><p class="lede">Browse by city or use the search above. Open a profile for qualifications and clinic details.</p></div><a class="arrow-link" href="/doctors/">View full directory <svg class="ui-arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
    <div class="profile-note"><img src="/assets/home/dr-salma-lakho.webp" width="64" height="64" alt="" loading="lazy"><div><strong><a href="/doctors/sukkur/dr-salma-lakho/">Dr. Salma Lakho</a></strong><span>Consultant Physician · Sukkur Blood Bank Hospital (SBDDS)</span><div class="profile-note-links"><a href="/sukkur/female-consultant-physician/">Female physician in Sukkur</a><a href="/doctors/sukkur/consultant-physicians/">All Sukkur physicians</a><a href="https://slashcure.com/consultant-physicians/sukkur/dr-salma-lakho" target="_blank" rel="noopener noreferrer">View on Slashcure <svg class="ui-arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></div>
 <div class="pills" role="group" aria-label="Filter doctor cards by city"><button type="button" class="pill active" data-filter="" aria-pressed="true">All</button><button type="button" class="pill" data-filter="Sukkur" aria-pressed="false">Sukkur</button><button type="button" class="pill" data-filter="Karachi" aria-pressed="false">Karachi</button><button type="button" class="pill" data-filter="Pano Aqil" aria-pressed="false">Pano Aqil</button><button type="button" class="pill" data-filter="Lahore" aria-pressed="false">Lahore</button></div>
+   <button type="button" class="loadmore" id="resetDoctors" hidden>Clear search filters</button>
    <div class="docgrid" id="doctorGrid" aria-live="polite"><div class="empty">Loading public doctor directory…</div></div>
    <div class="empty" id="emptyDoctors" hidden>No doctors match these filters. Try changing the city or specialty.</div>
    <button type="button" class="loadmore" id="loadMore" hidden>Show more doctors</button>
@@ -235,7 +237,7 @@
 <script>
 (function(){
 "use strict";
-var allDoctors=[],filtered=[],shown=6;
+var allDoctors=[],filtered=[],shown=6,ready=false;
 var grid=document.getElementById("doctorGrid");
 var empty=document.getElementById("emptyDoctors");
 var loadMore=document.getElementById("loadMore");
@@ -265,9 +267,10 @@ function syncAdvancedLink(){
  var params=new URLSearchParams();
  if(term.value.trim())params.set("q",term.value.trim().slice(0,100));
  if(city.value)params.set("city",city.value);
+ if(specialty.value)params.set("specialty",specialty.value);
  advancedFinder.href="/doctors/"+(params.toString()?"?"+params.toString():"");
 }
-/* Menu state is managed by /assets/site.js through data-menu-toggle/data-nav
+/* Menu state is managed by /assets/site.js?v=20261130-usability1 through data-menu-toggle/data-nav
    to keep keyboard, Escape, and existing launch checks consistent. */
 function el(tag,cls,text){var node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node}
 function safePath(s){return typeof s==="string"&&/^\/doctors\/[a-z0-9-]+\/[a-z0-9-]+\/$/.test(s)}
@@ -280,28 +283,32 @@ function item(d){
  var summary=el("div"),h=el("h3","",d.name),role=el("p","specialty",d.specialty||"Healthcare professional");
  summary.appendChild(h);summary.appendChild(role);top.appendChild(avatar);top.appendChild(summary);card.appendChild(top);
  card.appendChild(el("p","location",d.hospital ? d.hospital+" · "+d.city : d.city+", Pakistan"));
- var tags=el("div","tags");tags.appendChild(el("span","tag",d.city));if(d.qualifications)tags.appendChild(el("span","tag",d.qualifications.slice(0,75)));card.appendChild(tags);
- var bottom=el("div","docbottom"),note=el("span","", "Public directory profile"),a=el("a","", "View profile");a.href=d.url;bottom.appendChild(note);bottom.appendChild(a);card.appendChild(bottom);return card;
+ var tags=el("div","tags");tags.appendChild(el("span","tag",d.city));if(d.qualifications)tags.appendChild(el("span","tag",d.qualifications));card.appendChild(tags);
+ var bottom=el("div","docbottom"),note=el("span","", "Public directory profile"),a=el("a","", "View profile");a.href=d.url;a.setAttribute("aria-label","View profile for "+d.name);bottom.appendChild(note);bottom.appendChild(a);card.appendChild(bottom);return card;
 }
 function draw(){
  grid.replaceChildren();var visible=filtered.slice(0,shown);
  visible.forEach(function(d){grid.appendChild(item(d))});
  empty.hidden=filtered.length!==0;loadMore.hidden=filtered.length<=shown;
- document.getElementById("resultsInfo").textContent=filtered.length===allDoctors.length ? "Showing "+visible.length+" profiles" : filtered.length+" matching profiles";
+ document.getElementById("resultsInfo").textContent="Showing "+visible.length+" of "+filtered.length+" matching profiles";
 }
 function apply(){
+ if(!ready)return;
  var q=homeNormalize(term.value),c=city.value,s=specialty.value;
  filtered=allDoctors.filter(function(d){
   return (!c||d.city===c)&&(!s||d.specialty===s)&&queryMatch(d,q);
  });
+ document.getElementById("resetDoctors").hidden=!(q||c||s);
  shown=6;buttons.forEach(function(b){var active=b.dataset.filter===c;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active))});syncAdvancedLink();draw();
 }
 function makeOptions(select,values){values.forEach(function(v){var option=el("option","",v);option.value=v;select.appendChild(option)})}
 document.getElementById("doctorSearch").addEventListener("submit",function(event){
- event.preventDefault();apply();document.getElementById("find-doctors").scrollIntoView({behavior:"smooth",block:"start"});
+ event.preventDefault();apply();document.getElementById("find-doctors").scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
 });
 buttons.forEach(function(b){b.addEventListener("click",function(){city.value=b.dataset.filter;apply()})});
 [term,city,specialty].forEach(function(control){control.addEventListener("input",syncAdvancedLink);control.addEventListener("change",syncAdvancedLink)});
+document.getElementById("resetDoctors").addEventListener("click",function(){term.value="";city.value="";specialty.value="";apply();term.focus()});
+[city,specialty].forEach(function(control){control.addEventListener("change",apply)});
 loadMore.addEventListener("click",function(){shown+=9;draw()});
 fetch("/assets/directory.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw Error("Directory unavailable");return r.json()}).then(function(data){
  if(!Array.isArray(data.doctors))throw Error("Invalid directory");
@@ -312,15 +319,17 @@ fetch("/assets/directory.json",{cache:"no-store"}).then(function(r){if(!r.ok)thr
  makeOptions(specialty,[...new Set(allDoctors.map(function(d){return d.specialty}).filter(Boolean))].sort());
  document.getElementById("statDoctors").textContent=allDoctors.length.toLocaleString("en-PK");
  document.getElementById("statCities").textContent=new Set(allDoctors.map(function(d){return d.city})).size;
- filtered=allDoctors.slice();draw();
+ ready=true;apply();
 }).catch(function(){
- grid.replaceChildren();grid.appendChild(el("div","empty","Directory could not load. You can still browse the published doctor profiles from the main directory."));
+ grid.replaceChildren();var notice=el("div","empty","Directory could not load. ");
+ var browse=el("a","","Browse cities and published profiles");browse.href="/cities/";notice.appendChild(browse);grid.appendChild(notice);
+ empty.hidden=true;
  document.getElementById("resultsInfo").textContent="Directory temporarily unavailable";
  loadMore.hidden=true;
 });
 })();
 </script>
-<script defer src="/assets/site.js?v=20261122-sheikhupura-nav178"></script>
+<script defer src="/assets/site.js?v=20261130-usability1"></script>
 
 </body>
 </html>

@@ -190,6 +190,7 @@
     const query = root.querySelector("[data-native-query]");
     const city = root.querySelector("[data-native-city]");
     const specialties = root.querySelector("[data-native-specialty]");
+    if(specialties)specialties.setAttribute("aria-label","Medical specialty");
     /* Reuse existing local filters. Add only missing controls for doctor directories. */
     const ensureDoctorFilter = (attribute,caption) => {
       if(type!=="doctor" || !form || root.querySelector("["+attribute+"]"))return;
@@ -333,7 +334,7 @@
       if(empty)empty.hidden=matches.length!==0;
       root.setAttribute("data-ready","true");
     };
-    form?.addEventListener("submit",e=>{e.preventDefault();activeFacet="";setFacetState();showing=previewLimit||1000;render();root.querySelector("[data-native-results]")?.scrollIntoView({behavior:"smooth",block:"start"});});
+    form?.addEventListener("submit",e=>{e.preventDefault();activeFacet="";setFacetState();showing=previewLimit||1000;render();root.querySelector("[data-native-results]")?.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});});
     city?.addEventListener("input",refreshDependentFilters);
     [query,city,specialties,area,hospital].forEach(el=>el?.addEventListener(el?.tagName==="SELECT"?"change":"input",()=>{activeFacet="";setFacetState();showing=previewLimit||(scope==="home"?6:1000);render();}));
     reset?.addEventListener("click",()=>{if(query)query.value="";if(city)city.value=initialCity;if(specialties)specialties.value="";if(area)area.value="";if(hospital)hospital.value="";refreshDependentFilters();activeFacet="";setFacetState();showing=previewLimit||(scope==="home"?6:scope==="all"?18:40);render();});
@@ -347,6 +348,11 @@
       if(query&&params.has("q"))query.value=params.get("q").slice(0,100);
       if(city&&params.has("city"))city.value=params.get("city").slice(0,100);
     }
+    if(specialties&&params.has("specialty")){
+      const wanted=params.get("specialty").slice(0,200);
+      const option=[...specialties.options].find(o=>normal(o.value)===normal(wanted));
+      if(option)specialties.value=option.value;
+    }
     refreshDependentFilters();
     if(type==="doctor" && area && params.has("area")){const wanted=params.get("area").slice(0,100);if([...area.options].some(o=>o.value===wanted))area.value=wanted;}
     if(type==="doctor" && hospital && params.has("hospital")){const wanted=params.get("hospital").slice(0,100);if([...hospital.options].some(o=>o.value===wanted))hospital.value=wanted;}
@@ -359,7 +365,14 @@
   }).then(db=>roots.forEach(root=>setup(root,db))).catch(()=>{
     roots.forEach(root=>{
       const status=root.querySelector("[data-native-count]");
-      if(status)status.textContent="Directory temporarily unavailable. Refresh this page to retry.";
+      if(status)status.textContent="Directory temporarily unavailable. Refresh this page to retry or browse the city guides below.";
+      const output=root.querySelector("[data-native-results]");
+      if(output){
+        const link=document.createElement("a");link.href="/cities/";link.textContent="Browse city guides and published profiles";
+        output.appendChild(link);
+      }
+      const more=root.querySelector("[data-native-more]");if(more)more.hidden=true;
+      const empty=root.querySelector("[data-native-empty]");if(empty)empty.hidden=true;
     });
   });
 })();

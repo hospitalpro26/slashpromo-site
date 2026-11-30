@@ -4,7 +4,7 @@ const form=document.querySelector('#feedback-form');if(!form)return;
 const status=document.querySelector('#feedback-status'),button=document.querySelector('#feedback-submit'),list=document.querySelector('#feedback-list');
 let token='',widget;
 function node(tag,text){const e=document.createElement(tag);e.textContent=text;return e;}
-async function json(response){const data=await response.json();if(!response.ok)throw Error(data.error||'Feedback is temporarily unavailable. Please try again later.');return data;}
+async function json(response){let data;try{data=await response.json();}catch{throw Error('Feedback is temporarily unavailable. Please try again later.');}if(!response.ok)throw Error(data.error||'Feedback is temporarily unavailable. Please try again later.');return data;}
 fetch('/api/questions?city=homepage&pagePath=%2F',{cache:'no-store'}).then(json).then(data=>{
  list.replaceChildren();
  for(const comment of data.questions||[]){
