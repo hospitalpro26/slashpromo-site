@@ -14,6 +14,7 @@ public class AccountPreviewActivity extends Activity {
  private final ExecutorService worker=Executors.newSingleThreadExecutor();
  private int generation=0;
  private Button ownerButton;
+ private LinearLayout ownerMembers;
  private static final String GOOGLE_CLIENT_ID="166627999058-jhqsuk4urhlalnlcrhh98djdoh0lui5l.apps.googleusercontent.com"; // public web OAuth client ID, provision before enabling
  private android.os.CancellationSignal googleCancel;
  private int dp(int n){return Math.round(n*getResources().getDisplayMetrics().density);}
@@ -31,15 +32,27 @@ public class AccountPreviewActivity extends Activity {
     AccountClient.Result r=client.request(path,payload,token);
     if(r.ok()&&(path.equals("/v1/login")||path.equals("/v1/google/login"))&&r.body.has("token")){client.saveSession(r.body.getString("token"));signedIn=true;message="Signed in. Checking membership…";}
     else if(r.ok()&&path.equals("/v1/me")){JSONObject a=r.body.getJSONObject("account");owner="owner".equals(r.body.optString("membership"));message="Membership: "+r.body.optString("membership")+"\nTrial ends: "+a.optString("trial_until")+"\nPaid until: "+a.optString("paid_until");}
-    else if(r.ok()&&path.equals("/v1/owner/summary")){JSONObject c=r.body.getJSONObject("counts");message="Registered: "+c.optInt("total")+"\nPending: "+c.optInt("pending")+"\nFree trials: "+c.optInt("trial")+"\nPaid: "+c.optInt("paid");org.json.JSONArray recent=r.body.optJSONArray("recent");if(recent!=null){StringBuilder list=new StringBuilder(message).append("\n\nRecent members");for(int i=0;i<recent.length();i++){JSONObject member=recent.optJSONObject(i);if(member==null)continue;list.append("\n\n").append(member.optString("name")).append(" — ").append(member.optString("status"));if(!member.isNull("trial_until"))list.append("\nTrial: ").append(member.optString("trial_until"));if(!member.isNull("paid_until"))list.append("\nPaid until: ").append(member.optString("paid_until"));}message=list.toString();}}
-    else if(r.ok()&&path.equals("/v1/logout")){client.clearSession();message="Signed out.";}
-    else{if(authenticated&&r.status==401)client.clearSession();message=r.body.optString(r.ok()?"message":"error",r.ok()?"Request completed":"Request failed");}
+    else if(r.ok()&&path.equals("/v1/owner/summary")){
+     JSONObject counts=r.body.getJSONObject("counts");
+     message="Registered: "+counts.optInt("total")+" | Pending: "+counts.optInt("pending")
+       +"\nFree trials: "+counts.optInt("trial")+" | Paid: "+counts.optInt("paid");
+     org.json.JSONArray recent=r.body.getJSONArray("recent");
+     runOnUiThread(()->{if(!isFinishing()&&!isDestroyed()&&generation==version)showOwnerMembers(recent,b,status);});
+    }
+    else if(r.ok()&&path.equals("/v1/logout")){
+     client.clearSession();
+     runOnUiThread(()->{if(!isFinishing()&&!isDestroyed()&&generation==version)screen("Sign in");});
+     return;
+    }
+    else{if(authenticated&&r.status==401){
+     client.clearSession();message="Your session ended. Sign in again to continue.";
+    }else message=r.body.optString(r.ok()?"message":"error",r.ok()?"Request completed":"Request failed");}
    }catch(Exception e){message="Account service unavailable. Your library is unchanged.";}
    final String result=message;final boolean showOwner=owner;final boolean openMembership=signedIn;runOnUiThread(()->{if(!isFinishing()&&!isDestroyed()&&generation==version){if(openMembership){screen("Membership");return;}status.setText(result);b.setEnabled(AccountClient.ENABLED);if(ownerButton!=null)ownerButton.setVisibility(showOwner?android.view.View.VISIBLE:android.view.View.GONE);}});
   });
  }
  private void screen(String mode){
-  generation++;ownerButton=null;ScrollView sc=new ScrollView(this);body=new LinearLayout(this);body.setOrientation(1);body.setPadding(dp(20),dp(24),dp(20),dp(24));sc.addView(body);setContentView(sc);sc.setOnApplyWindowInsetsListener((view,insets)->{view.setPadding(insets.getSystemWindowInsetLeft(),insets.getSystemWindowInsetTop(),insets.getSystemWindowInsetRight(),insets.getSystemWindowInsetBottom());return insets;});sc.requestApplyInsets();
+  generation++;ownerButton=null;ownerMembers=null;ScrollView sc=new ScrollView(this);body=new LinearLayout(this);body.setOrientation(1);body.setPadding(dp(20),dp(24),dp(20),dp(24));sc.addView(body);setContentView(sc);sc.setOnApplyWindowInsetsListener((view,insets)->{view.setPadding(insets.getSystemWindowInsetLeft(),insets.getSystemWindowInsetTop(),insets.getSystemWindowInsetRight(),insets.getSystemWindowInsetBottom());return insets;});sc.requestApplyInsets();
   label("Slashview",32);label("Read. Learn. Explore.",16);label(mode,24);
   if(!AccountClient.ENABLED)label("Design preview only. Do not enter real credentials. Nothing is submitted.",16);
   label("Your books, notes and highlights remain on this device.",14);
@@ -56,7 +69,11 @@ public class AccountPreviewActivity extends Activity {
    allow.setOnClickListener(v->screenshotSetting(policyStatus,allow,block,Boolean.TRUE));
    block.setOnClickListener(v->screenshotSetting(policyStatus,allow,block,Boolean.FALSE));
    screenshotSetting(policyStatus,allow,block,null);
-   label("Private account statistics",18);Button refresh=button("Refresh statistics",()->{});refresh.setOnClickListener(v->call(refresh,status,"/v1/owner/summary",null,true));refresh.setEnabled(AccountClient.ENABLED);call(refresh,status,"/v1/owner/summary",null,true);
+   label("Member management",18);
+   Button refresh=button("Refresh members",()->{});
+   refresh.setOnClickListener(v->call(refresh,status,"/v1/owner/summary",null,true));
+   ownerMembers=new LinearLayout(this);ownerMembers.setOrientation(LinearLayout.VERTICAL);body.addView(ownerMembers);
+   call(refresh,status,"/v1/owner/summary",null,true);
   }else if(mode.equals("Membership")){
    Button check=button("Check membership",()->{});check.setOnClickListener(v->call(check,status,"/v1/me",null,true));check.setEnabled(AccountClient.ENABLED);
    ownerButton=button("Owner Centre",()->screen("Owner Centre"));ownerButton.setVisibility(android.view.View.GONE);
@@ -82,6 +99,65 @@ public class AccountPreviewActivity extends Activity {
    label("Register with Google for automatic approval and three months free. Email/password registration is not yet available.",14);
   }
   button("Register",()->screen("Register"));button("Sign in",()->screen("Sign in"));button("Verify email",()->screen("Verify email"));button("Forgot password",()->screen("Reset password"));button("Membership",()->screen("Membership"));button("Message Centre",()->screen("Message Centre")).setEnabled(AccountClient.ENABLED);button("Help & Support",()->startActivity(new android.content.Intent(this,SupportActivity.class)));button("Return to library",this::finish);
+ }
+ private void showOwnerMembers(org.json.JSONArray recent,Button refresh,TextView status){
+  ownerMembers.removeAllViews();
+  TextView title=new TextView(this);
+  title.setText("Recent members ("+recent.length()+")");
+  ownerMembers.addView(title);
+  for(int i=0;i<recent.length();i++){
+   JSONObject member=recent.optJSONObject(i);
+   if(member==null)continue;
+   String state=member.optString("status"),name=member.optString("name");
+   boolean verified=member.optInt("verified")==1;
+   TextView details=new TextView(this);
+   details.setPadding(0,dp(12),0,dp(4));
+   String summary=name+" — "+state+(verified?"":" (email unverified)");
+   if(!member.isNull("trial_until"))summary+="\nTrial ends: "+member.optString("trial_until");
+   if(!member.isNull("paid_until"))summary+="\nPaid until: "+member.optString("paid_until");
+   details.setText(summary);
+   ownerMembers.addView(details);
+
+   if(!verified||member.optBoolean("self")||(!state.equals("pending")&&!state.equals("approved")))continue;
+   boolean approve=state.equals("pending");
+   String action=approve?"Approve and start trial":"Reset authorized devices";
+   Button control=new Button(this);
+   control.setAllCaps(false);
+   control.setText(action);
+   ownerMembers.addView(control);
+   control.setOnClickListener(v->new android.app.AlertDialog.Builder(this)
+     .setTitle(action)
+     .setMessage(approve?"Start the three-month trial for "+name+"?":
+       "Sign "+name+" out on all devices and free their device slots?")
+     .setNegativeButton("Cancel",null)
+     .setPositiveButton("Confirm",(dialog,which)->ownerMemberAction(control,refresh,status,member.optString("id"),approve))
+     .show());
+  }
+ }
+ private void ownerMemberAction(Button control,Button refresh,TextView status,String id,boolean approve){
+  int version=generation;
+  control.setEnabled(false);
+  status.setText("Saving…");
+  worker.execute(()->{
+   String message;
+   boolean approved=false;
+   try{
+    String path=approve?"/v1/owner/approve":"/v1/owner/devices/reset";
+    AccountClient.Result result=client.request(path,data("id",id),client.session());
+    message=result.body.optString(result.ok()?"message":"error","Request failed");
+    approved=approve&&result.ok();
+   }catch(Exception e){message="Could not confirm the change. Refresh before trying again.";}
+   final String outcome=message;
+   final boolean reload=approved;
+   runOnUiThread(()->{
+    if(isFinishing()||isDestroyed()||generation!=version)return;
+    if(reload){
+     control.setText("Approved");
+     refresh.setEnabled(true);
+    }else control.setEnabled(true);
+    status.setText(outcome);
+   });
+  });
  }
  private void screenshotSetting(TextView status,Button allow,Button block,Boolean choice){
   int version=generation;allow.setEnabled(false);block.setEnabled(false);status.setText("Connecting…");

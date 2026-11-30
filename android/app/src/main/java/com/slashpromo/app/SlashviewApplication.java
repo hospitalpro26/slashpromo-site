@@ -13,16 +13,30 @@ public final class SlashviewApplication extends Application implements Applicati
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private int started;
     private boolean fetching;
+    private long nextSessionCheck;
     private final Runnable refresh = new Runnable() {
         @Override public void run() {
             if (started == 0) return;
             if (!fetching) {
                 fetching = true;
                 long revision = ScreenshotPolicy.revision();
+                long now = android.os.SystemClock.elapsedRealtime();
+                boolean checkSession = now >= nextSessionCheck;
                 worker.execute(() -> {
+                    AccountClient client = new AccountClient(SlashviewApplication.this);
+                    if (checkSession) {
+                        try {
+                            String token = client.session();
+                            if (!token.isEmpty()) {
+                                AccountClient.Result session = client.request("/v1/me", null, token);
+                                if (session.status < 500 && session.status != 429) {
+                                    main.post(() -> nextSessionCheck = now + 6 * 60 * 60 * 1000L);
+                                }
+                            }
+                        } catch (Exception ignored) { /* Retry on the next online check. */ }
+                    }
                     try {
-                        AccountClient.Result result = new AccountClient(SlashviewApplication.this)
-                                .request("/v1/screenshot-policy", null, "");
+                        AccountClient.Result result = client.request("/v1/screenshot-policy", null, "");
                         if (result.ok() && result.body.opt("allowScreenshots") instanceof Boolean)
                             ScreenshotPolicy.saveIfCurrent(SlashviewApplication.this,
                                     result.body.getBoolean("allowScreenshots"), revision);

@@ -50,7 +50,7 @@ final class AccountClient {
   try{String record=prefs.getString("session","");if(record.isEmpty())return "";String[] parts=record.split(":");if(parts.length!=2)throw new Exception();
    Cipher c=Cipher.getInstance("AES/GCM/NoPadding");c.init(Cipher.DECRYPT_MODE,key(),new GCMParameterSpec(128,Base64.decode(parts[0],Base64.NO_WRAP)));
    String token=new String(c.doFinal(Base64.decode(parts[1],Base64.NO_WRAP)),StandardCharsets.UTF_8);if(!token.matches("[a-f0-9]{64}"))throw new Exception();return token;
-  }catch(Exception e){clearSession();return "";}
+  }catch(Exception e){return "";}
  }
  void clearSession(){prefs.edit().remove("session").apply();}
  static final class Result {
@@ -60,7 +60,7 @@ final class AccountClient {
  }
  Result request(String path,JSONObject payload,String token) throws Exception {
   if(!ENABLED)throw new IllegalStateException("Account service is not enabled");
-  boolean accountPath=path.matches("/v1/(register|login|me|logout|verification/request|verification/confirm|recovery/request|recovery/confirm|google/nonce|google/login|owner/summary|owner/screenshot-policy|screenshot-policy)");
+  boolean accountPath=path.matches("/v1/(register|login|me|logout|verification/request|verification/confirm|recovery/request|recovery/confirm|google/nonce|google/login|owner/summary|owner/approve|owner/devices/reset|owner/screenshot-policy|screenshot-policy)");
   boolean messagePath=path.matches("/v1/messages(?:/[0-9a-f-]{36}(?:\\?before=[0-9]{1,16})?|/members\\?q=[A-Za-z0-9%+_.~*\\-]{1,1200}|/broadcast|\\?(?:before=[0-9]{1,16}(?:&sent=1)?|sent=1))?");
   if(!accountPath&&!messagePath)throw new IllegalArgumentException("Invalid endpoint");
   int responseLimit=messagePath?262144:65536;
@@ -68,7 +68,12 @@ final class AccountClient {
   try{
    c.setInstanceFollowRedirects(false);c.setConnectTimeout(10000);c.setReadTimeout(15000);c.setUseCaches(false);
    c.setRequestProperty("Accept","application/json");
-   if(token!=null&&!token.isEmpty())c.setRequestProperty("Authorization","Bearer "+token);
+   if(token!=null&&!token.isEmpty()){
+    c.setRequestProperty("Authorization","Bearer "+token);
+   }
+   if((token!=null&&!token.isEmpty())||path.equals("/v1/login")||path.equals("/v1/google/login")){
+    c.setRequestProperty("X-Slashview-Installation",deviceId());
+   }
    if(payload!=null){c.setRequestMethod("POST");c.setDoOutput(true);c.setRequestProperty("Content-Type","application/json");byte[] data=payload.toString().getBytes(StandardCharsets.UTF_8);c.setFixedLengthStreamingMode(data.length);try(java.io.OutputStream out=c.getOutputStream()){out.write(data);}}
    int status=c.getResponseCode();if(status>=300&&status<400)throw new Exception("Unexpected redirect");
    InputStream raw=status>=400?c.getErrorStream():c.getInputStream();if(raw==null)throw new Exception("Empty response");
