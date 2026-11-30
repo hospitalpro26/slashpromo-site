@@ -1,0 +1,132 @@
+[
+  {
+    "id": "SV-TB-GUIDE-001",
+    "title": "WHO diagnosis · second edition (2026)",
+    "scenario": "WHO diagnosis · second edition (2026)",
+    "system": "Guidelines · reviewed 1 December 2026",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What does this source cover?",
+        "answer": "Published 3 November 2026. Consolidates diagnosis of infection, disease and drug resistance. The update adds near-point-of-care diagnostic classes, tongue-swab sampling and sputum pooling strategies in defined settings.",
+        "marks": 3
+      },
+      {
+        "question": "How should it be applied?",
+        "answer": "Select a WHO-recommended test appropriate to the patient and specimen. A new sampling strategy is not permission to use an unvalidated product; check the current WHO product list and national implementation.",
+        "marks": 4
+      },
+      {
+        "question": "What limitation should I remember?",
+        "answer": "Use rapid diagnosis alongside clinical assessment and appropriate culture/DST. A negative test does not exclude every paucibacillary case; assess the specimen and pretest probability.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "guideline": "https://www.who.int/publications/i/item/9789240125421"
+  },
+  {
+    "id": "SV-TB-GUIDE-002",
+    "title": "WHO treatment and care · second edition (2026)",
+    "scenario": "WHO treatment and care · second edition (2026)",
+    "system": "Guidelines · reviewed 1 December 2026",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What does this source cover?",
+        "answer": "Published 25 September 2026. Covers susceptible and resistant TB, children/adolescents, care and support; includes updated short-regimen guidance for pre-XDR disease by severity.",
+        "marks": 3
+      },
+      {
+        "question": "How should it be applied?",
+        "answer": "Apply the full regimen eligibility, contraindication, dosing and monitoring tables. Do not choose treatment by an acronym or duration alone. CNS, extensive bone disease, pregnancy and core-drug resistance need particular attention.",
+        "marks": 4
+      },
+      {
+        "question": "What limitation should I remember?",
+        "answer": "Older notes may omit newer options. This section links the source and dates its review; it does not claim every WHO option is already available in Pakistan.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "guideline": "https://www.who.int/publications/i/item/9789240125124"
+  },
+  {
+    "id": "SV-TB-GUIDE-003",
+    "title": "ATS/CDC/ERS/IDSA treatment update (2025)",
+    "scenario": "ATS/CDC/ERS/IDSA treatment update (2025)",
+    "system": "Guidelines · reviewed 1 December 2026",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What does this source cover?",
+        "answer": "The update supports specific four-month susceptible-TB regimens and six-month BPaLM/BPaL regimens in eligible patients. It is written for settings with routine cultures, DST and radiographic assessment.",
+        "marks": 3
+      },
+      {
+        "question": "How should it be applied?",
+        "answer": "The adult rifapentine–moxifloxacin regimen has age, weight, interaction and disease restrictions. The paediatric non-severe regimen is different. Do not shorten conventional adult HRZE/HR arbitrarily.",
+        "marks": 4
+      },
+      {
+        "question": "What limitation should I remember?",
+        "answer": "Use WHO and the national programme for local implementation, and identify jurisdiction differences explicitly, including pregnancy, ART timing and adjunctive steroid guidance.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "guideline": "https://www.cdc.gov/tb/php/dear-colleague-letters/2025-treatment-guidelines.html"
+  },
+  {
+    "id": "SV-TB-GUIDE-004",
+    "title": "Current MDR, pre-XDR and XDR definitions",
+    "scenario": "Current MDR, pre-XDR and XDR definitions",
+    "system": "Guidelines · reviewed 1 December 2026",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What does this source cover?",
+        "answer": "MDR: resistance to isoniazid plus rifampicin. RR: rifampicin resistance regardless of other resistance. Pre-XDR: MDR/RR plus fluoroquinolone resistance. XDR: additionally bedaquiline or linezolid resistance, or both.",
+        "marks": 3
+      },
+      {
+        "question": "How should it be applied?",
+        "answer": "Ask for expanded DST and specialist regimen selection. The historical injectable-based XDR definition must not be used as the current definition.",
+        "marks": 4
+      },
+      {
+        "question": "What limitation should I remember?",
+        "answer": "A resistance label does not by itself identify a complete effective regimen. Document the actual drugs tested and their results.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "guideline": "https://www.who.int/news-room/questions-and-answers/item/tuberculosis-extensively-drug-resistant-tuberculosis-(XDR-TB)"
+  },
+  {
+    "id": "SV-TB-GUIDE-005",
+    "title": "Pakistan programme · local application",
+    "scenario": "Pakistan programme · local application",
+    "system": "Guidelines · reviewed 1 December 2026",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What does this source cover?",
+        "answer": "The publicly located Pakistan national guideline is dated 2019. It is useful national context but must not be presented as the latest drug-resistant treatment standard in 2026.",
+        "marks": 3
+      },
+      {
+        "question": "How should it be applied?",
+        "answer": "Use the treating NTP/PMDT centre to confirm current local pathways, medicine supply, notification, preventive therapy and resistance management. Compare newer WHO recommendations with locally adopted protocols.",
+        "marks": 4
+      },
+      {
+        "question": "What limitation should I remember?",
+        "answer": "Source review date: 1 December 2026. Guidance is a dated offline snapshot; use Check for new stations in Manage download for published content updates. No automatic live-guideline monitoring is implied.",
+        "marks": 3
+      }
+    ],
+    "totalMarks": 10,
+    "guideline": "https://ntp.gov.pk/ntp-old/uploads/National_Guidelines_for_TB_Revised_2019.pdf"
+  }
+]

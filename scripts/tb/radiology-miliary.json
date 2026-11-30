@@ -1,0 +1,34 @@
+{
+  "id": "SV-TB-RAD-007",
+  "title": "Lungs X-ray and CT · Miliary TB",
+  "system": "Lung radiology",
+  "scenario": "A patient has prolonged fever, weight loss and dyspnoea. Compare the frontal radiograph and coronal CT.",
+  "findings": [],
+  "questions": [
+    {
+      "question": "Describe the images.",
+      "answer": "Numerous tiny nodules are distributed throughout both lungs, more clearly shown on CT. This is a miliary pattern suggesting haematogenous dissemination in the appropriate context.",
+      "marks": 3
+    },
+    {
+      "question": "What are the main differentials?",
+      "answer": "Miliary TB, haematogenous fungal infection and miliary metastases; distribution and clinical context help separate other diffuse nodular diseases.",
+      "marks": 2
+    },
+    {
+      "question": "What investigations are needed?",
+      "answer": "Obtain respiratory molecular testing and culture/DST, assess HIV and organ dysfunction, and sample an accessible extrapulmonary site if needed. Evaluate for CNS involvement when clinically suspected.",
+      "marks": 2
+    },
+    {
+      "question": "How would you manage this patient?",
+      "answer": "Treat severe suspected TB promptly after appropriate sampling, using a complete susceptibility-guided regimen. Support oxygenation and circulation and determine duration from resistance and organ involvement, especially CNS disease.",
+      "marks": 3
+    }
+  ],
+  "totalMarks": 10,
+  "status": "source_review_complete",
+  "xrayImage": "tbradiology/07.jpg",
+  "xrayCredit": "Nuttaya Pattamapaspong et al. Imaging of thoracic tuberculosis: pulmonary and extrapulmonary (2024), Figure 6.\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC11449295/\nLicense: https://creativecommons.org/licenses/by/4.0/\nUnmodified source JPEG, annotations retained.",
+  "guideline": "https://www.who.int/publications/i/item/9789240125124"
+}

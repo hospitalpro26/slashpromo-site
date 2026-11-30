@@ -4,6 +4,11 @@ import json
 from pathlib import Path
 import re
 import sys
+import runpy
+
+import contextlib
+with contextlib.redirect_stdout(sys.stderr):
+    runpy.run_path("scripts/test-tb-content.py")
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 assets = Path("android/app/src/main/assets")
@@ -39,7 +44,7 @@ for category, count in re.findall(r'\("([a-z]+)", "[^"]+", (\d+)\)', category_so
     if instrument:
         image_key = "instrumentImage"
         credit_key = "instrumentCredit"
-    if mri or ct or instrument or category in {"skull", "spine", "hands"}:
+    if mri or ct or instrument or category in {"skull", "spine", "hands", "tbradiology"}:
         assert len({s["id"] for s in stations}) == len(stations)
         assert len({s[image_key] for s in stations}) == len(stations)
         for station in stations:
@@ -47,10 +52,10 @@ for category, count in re.findall(r'\("([a-z]+)", "[^"]+", (\d+)\)', category_so
             assert ("https://creativecommons.org/" in station[credit_key]
                     or (instrument and "License: Public domain dedication" in station[credit_key]))
             questions = station["questions"]
-            assert len(questions) == (4 if mri or ct or instrument else 3) and all(q["question"] and q["answer"] for q in questions)
+            assert len(questions) == (4 if mri or ct or instrument or category == "tbradiology" else 3) and all(q["question"] and q["answer"] for q in questions)
             assert sum(q["marks"] for q in questions) == station["totalMarks"] == 10
     files = {station_path: stations_data}
-    if mri or ct or instrument or category in {"ecg", "xray", "skull", "spine", "hands"}:
+    if mri or ct or instrument or category in {"ecg", "xray", "skull", "spine", "hands", "tbradiology"}:
         for station in stations:
             path = station[image_key]
             assert re.fullmatch(rf"{category}/[\w-]+\.(png|jpg|webp)", path), path
@@ -75,7 +80,7 @@ for category, count in re.findall(r'\("([a-z]+)", "[^"]+", (\d+)\)', category_so
             "sha256": {name: sha256(data) for name, data in sorted(files.items())},
         },
     }
-assert len(catalog) == 26
+assert len(catalog) == 31
 catalog_json = json.dumps(catalog, sort_keys=True, separators=(",", ":"))
 tag = "study-packs-" + sha256(catalog_json.encode())[:24]
 catalog_path.parent.mkdir(parents=True, exist_ok=True)

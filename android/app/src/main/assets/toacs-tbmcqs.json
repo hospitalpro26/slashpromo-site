@@ -1,0 +1,3502 @@
+[
+  {
+    "id": "SV-TB-MCQ-001",
+    "title": "Which organism is the usual cause of human tuberculosis?",
+    "scenario": "Which organism is the usual cause of human tuberculosis?",
+    "system": "Diagnosis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which organism is the usual cause of human tuberculosis?",
+        "answer": "Mycobacterium tuberculosis — M. tuberculosis belongs to the M. tuberculosis complex and causes most human TB.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Mycobacterium tuberculosis",
+        "correct": true
+      },
+      {
+        "text": "Streptococcus pneumoniae",
+        "correct": false
+      },
+      {
+        "text": "Mycoplasma pneumoniae",
+        "correct": false
+      },
+      {
+        "text": "Pneumocystis jirovecii",
+        "correct": false
+      }
+    ],
+    "explanation": "M. tuberculosis belongs to the M. tuberculosis complex and causes most human TB.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-002",
+    "title": "Which cell-wall component chiefly explains acid-fast staining?",
+    "scenario": "Which cell-wall component chiefly explains acid-fast staining?",
+    "system": "Pathology",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which cell-wall component chiefly explains acid-fast staining?",
+        "answer": "Mycolic acids — The lipid-rich mycobacterial wall retains stain after acid-alcohol decolorization.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Mycolic acids",
+        "correct": true
+      },
+      {
+        "text": "Lipopolysaccharide only",
+        "correct": false
+      },
+      {
+        "text": "Ergosterol",
+        "correct": false
+      },
+      {
+        "text": "Capsid protein",
+        "correct": false
+      }
+    ],
+    "explanation": "The lipid-rich mycobacterial wall retains stain after acid-alcohol decolorization.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-003",
+    "title": "Which biopsy pattern is classically associated with TB?",
+    "scenario": "Which biopsy pattern is classically associated with TB?",
+    "system": "Pathology",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which biopsy pattern is classically associated with TB?",
+        "answer": "Caseating granulomas — Caseation supports TB but also occurs in other infections; obtain microbiology.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Caseating granulomas",
+        "correct": true
+      },
+      {
+        "text": "Noninflammatory fatty change only",
+        "correct": false
+      },
+      {
+        "text": "Pure eosinophilic infiltration",
+        "correct": false
+      },
+      {
+        "text": "Amyloid deposition alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Caseation supports TB but also occurs in other infections; obtain microbiology.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-004",
+    "title": "A primary pulmonary focus with regional nodal involvement is called what?",
+    "scenario": "A primary pulmonary focus with regional nodal involvement is called what?",
+    "system": "Pathology",
+    "findings": [],
+    "questions": [
+      {
+        "question": "A primary pulmonary focus with regional nodal involvement is called what?",
+        "answer": "Ghon complex — A primary complex combines the parenchymal focus and regional lymph-node disease.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Ghon complex",
+        "correct": true
+      },
+      {
+        "text": "Aspergilloma",
+        "correct": false
+      },
+      {
+        "text": "Rasmussen aneurysm",
+        "correct": false
+      },
+      {
+        "text": "Pancoast tumour",
+        "correct": false
+      }
+    ],
+    "explanation": "A primary complex combines the parenchymal focus and regional lymph-node disease.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-005",
+    "title": "What is the main route of pulmonary TB transmission?",
+    "scenario": "What is the main route of pulmonary TB transmission?",
+    "system": "Transmission",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the main route of pulmonary TB transmission?",
+        "answer": "Inhalation of infectious aerosols — Risk increases with prolonged exposure in poorly ventilated indoor spaces.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Inhalation of infectious aerosols",
+        "correct": true
+      },
+      {
+        "text": "Sharing cutlery",
+        "correct": false
+      },
+      {
+        "text": "Mosquito bites",
+        "correct": false
+      },
+      {
+        "text": "Intact-skin contact",
+        "correct": false
+      }
+    ],
+    "explanation": "Risk increases with prolonged exposure in poorly ventilated indoor spaces.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-006",
+    "title": "Which condition usually carries no infectiousness by itself?",
+    "scenario": "Which condition usually carries no infectiousness by itself?",
+    "system": "Transmission",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which condition usually carries no infectiousness by itself?",
+        "answer": "Latent TB infection — Infection without active disease is not contagious.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Latent TB infection",
+        "correct": true
+      },
+      {
+        "text": "Laryngeal TB",
+        "correct": false
+      },
+      {
+        "text": "Untreated cavitary pulmonary TB",
+        "correct": false
+      },
+      {
+        "text": "Smear-positive pulmonary TB",
+        "correct": false
+      }
+    ],
+    "explanation": "Infection without active disease is not contagious.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-007",
+    "title": "An adult has chronic cough and weight loss. Which test provides rapid TB detection and rifampicin-resistance information?",
+    "scenario": "An adult has chronic cough and weight loss. Which test provides rapid TB detection and rifampicin-resistance information?",
+    "system": "Diagnosis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "An adult has chronic cough and weight loss. Which test provides rapid TB detection and rifampicin-resistance information?",
+        "answer": "A recommended molecular sputum assay — An assay such as Xpert can rapidly detect TB DNA and rifampicin resistance; culture/DST remain important.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "A recommended molecular sputum assay",
+        "correct": true
+      },
+      {
+        "text": "ESR alone",
+        "correct": false
+      },
+      {
+        "text": "TST alone",
+        "correct": false
+      },
+      {
+        "text": "Serum total IgE",
+        "correct": false
+      }
+    ],
+    "explanation": "An assay such as Xpert can rapidly detect TB DNA and rifampicin resistance; culture/DST remain important.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-008",
+    "title": "What does a positive IGRA establish by itself?",
+    "scenario": "What does a positive IGRA establish by itself?",
+    "system": "Diagnosis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What does a positive IGRA establish by itself?",
+        "answer": "Immune sensitisation to TB antigens — IGRA cannot distinguish active disease from latent infection.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Immune sensitisation to TB antigens",
+        "correct": true
+      },
+      {
+        "text": "Active pulmonary disease",
+        "correct": false
+      },
+      {
+        "text": "MDR-TB",
+        "correct": false
+      },
+      {
+        "text": "Microbiological cure",
+        "correct": false
+      }
+    ],
+    "explanation": "IGRA cannot distinguish active disease from latent infection.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-009",
+    "title": "A symptomatic patient has a negative TST. What is the best conclusion?",
+    "scenario": "A symptomatic patient has a negative TST. What is the best conclusion?",
+    "system": "Diagnosis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "A symptomatic patient has a negative TST. What is the best conclusion?",
+        "answer": "Active TB still needs investigation — Immune suppression, severe disease and recent infection can yield false-negative immune tests.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Active TB still needs investigation",
+        "correct": true
+      },
+      {
+        "text": "TB is excluded",
+        "correct": false
+      },
+      {
+        "text": "Only latent TB is possible",
+        "correct": false
+      },
+      {
+        "text": "Drug resistance is excluded",
+        "correct": false
+      }
+    ],
+    "explanation": "Immune suppression, severe disease and recent infection can yield false-negative immune tests.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-010",
+    "title": "How is a Mantoux test measured?",
+    "scenario": "How is a Mantoux test measured?",
+    "system": "Diagnosis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "How is a Mantoux test measured?",
+        "answer": "Transverse induration at 48–72 hours — Measure palpable induration, not erythema; thresholds depend on risk and guidance.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Transverse induration at 48–72 hours",
+        "correct": true
+      },
+      {
+        "text": "Redness at 6 hours",
+        "correct": false
+      },
+      {
+        "text": "Bruising at 24 hours",
+        "correct": false
+      },
+      {
+        "text": "Total arm circumference",
+        "correct": false
+      }
+    ],
+    "explanation": "Measure palpable induration, not erythema; thresholds depend on risk and guidance.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-011",
+    "title": "Which test is generally less affected by prior BCG vaccination?",
+    "scenario": "Which test is generally less affected by prior BCG vaccination?",
+    "system": "Diagnosis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which test is generally less affected by prior BCG vaccination?",
+        "answer": "IGRA — IGRAs use antigens absent from BCG strains, improving specificity after vaccination.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "IGRA",
+        "correct": true
+      },
+      {
+        "text": "TST",
+        "correct": false
+      },
+      {
+        "text": "ESR",
+        "correct": false
+      },
+      {
+        "text": "AFB smear",
+        "correct": false
+      }
+    ],
+    "explanation": "IGRAs use antigens absent from BCG strains, improving specificity after vaccination.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-012",
+    "title": "A sputum smear shows acid-fast bacilli. Which statement is correct?",
+    "scenario": "A sputum smear shows acid-fast bacilli. Which statement is correct?",
+    "system": "Diagnosis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "A sputum smear shows acid-fast bacilli. Which statement is correct?",
+        "answer": "Species confirmation is still needed — Smears cannot reliably distinguish M. tuberculosis from nontuberculous mycobacteria.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Species confirmation is still needed",
+        "correct": true
+      },
+      {
+        "text": "It proves M. tuberculosis specifically",
+        "correct": false
+      },
+      {
+        "text": "It proves rifampicin susceptibility",
+        "correct": false
+      },
+      {
+        "text": "It proves XDR-TB",
+        "correct": false
+      }
+    ],
+    "explanation": "Smears cannot reliably distinguish M. tuberculosis from nontuberculous mycobacteria.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-013",
+    "title": "Which investigation demonstrates viable mycobacteria?",
+    "scenario": "Which investigation demonstrates viable mycobacteria?",
+    "system": "Diagnosis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which investigation demonstrates viable mycobacteria?",
+        "answer": "Culture — Culture growth supports viability; DNA may persist after organisms are killed.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Culture",
+        "correct": true
+      },
+      {
+        "text": "IGRA",
+        "correct": false
+      },
+      {
+        "text": "TST",
+        "correct": false
+      },
+      {
+        "text": "Persistent molecular DNA detection alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Culture growth supports viability; DNA may persist after organisms are killed.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-014",
+    "title": "Which sample handling best preserves TB biopsy yield?",
+    "scenario": "Which sample handling best preserves TB biopsy yield?",
+    "system": "Diagnosis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which sample handling best preserves TB biopsy yield?",
+        "answer": "Separate fresh microbiology tissue and formalin-fixed histology tissue — Formalin prevents culture; coordinate collection with the laboratory.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Separate fresh microbiology tissue and formalin-fixed histology tissue",
+        "correct": true
+      },
+      {
+        "text": "All tissue in formalin",
+        "correct": false
+      },
+      {
+        "text": "All tissue dried on gauze",
+        "correct": false
+      },
+      {
+        "text": "Discard tissue after smear",
+        "correct": false
+      }
+    ],
+    "explanation": "Formalin prevents culture; coordinate collection with the laboratory.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-015",
+    "title": "A negative pleural-fluid NAAT in suspected pleural TB means what?",
+    "scenario": "A negative pleural-fluid NAAT in suspected pleural TB means what?",
+    "system": "Diagnosis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "A negative pleural-fluid NAAT in suspected pleural TB means what?",
+        "answer": "TB remains possible and tissue sampling may help — Pleural fluid can be paucibacillary, so sensitivity is limited.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "TB remains possible and tissue sampling may help",
+        "correct": true
+      },
+      {
+        "text": "TB is excluded",
+        "correct": false
+      },
+      {
+        "text": "Cancer is excluded",
+        "correct": false
+      },
+      {
+        "text": "No further tests are useful",
+        "correct": false
+      }
+    ],
+    "explanation": "Pleural fluid can be paucibacillary, so sensitivity is limited.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-016",
+    "title": "Which is a typical pleural TB fluid pattern?",
+    "scenario": "Which is a typical pleural TB fluid pattern?",
+    "system": "Diagnosis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which is a typical pleural TB fluid pattern?",
+        "answer": "Lymphocyte-predominant exudate — The usual pattern is a lymphocytic exudate, though early neutrophilia can occur.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Lymphocyte-predominant exudate",
+        "correct": true
+      },
+      {
+        "text": "Always a transudate",
+        "correct": false
+      },
+      {
+        "text": "Pure chylous fluid in every case",
+        "correct": false
+      },
+      {
+        "text": "Normal protein in every case",
+        "correct": false
+      }
+    ],
+    "explanation": "The usual pattern is a lymphocytic exudate, though early neutrophilia can occur.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-017",
+    "title": "Which statement about elevated pleural ADA is best?",
+    "scenario": "Which statement about elevated pleural ADA is best?",
+    "system": "Diagnosis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which statement about elevated pleural ADA is best?",
+        "answer": "It supports TB in the appropriate context — ADA can rise in empyema, lymphoma and other inflammatory conditions.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "It supports TB in the appropriate context",
+        "correct": true
+      },
+      {
+        "text": "It proves TB in every patient",
+        "correct": false
+      },
+      {
+        "text": "It measures rifampicin resistance",
+        "correct": false
+      },
+      {
+        "text": "It excludes lymphoma",
+        "correct": false
+      }
+    ],
+    "explanation": "ADA can rise in empyema, lymphoma and other inflammatory conditions.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-018",
+    "title": "What is a characteristic CSF pattern in TB meningitis?",
+    "scenario": "What is a characteristic CSF pattern in TB meningitis?",
+    "system": "Diagnosis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is a characteristic CSF pattern in TB meningitis?",
+        "answer": "High protein, low glucose and usually lymphocytic cells — Early TBM may be neutrophilic; no single CSF pattern is diagnostic.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "High protein, low glucose and usually lymphocytic cells",
+        "correct": true
+      },
+      {
+        "text": "Normal protein with very high glucose",
+        "correct": false
+      },
+      {
+        "text": "Absent cells in every case",
+        "correct": false
+      },
+      {
+        "text": "Eosinophils in every case",
+        "correct": false
+      }
+    ],
+    "explanation": "Early TBM may be neutrophilic; no single CSF pattern is diagnostic.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-019",
+    "title": "Strongly suspected TB meningitis has a negative CSF NAAT. What next?",
+    "scenario": "Strongly suspected TB meningitis has a negative CSF NAAT. What next?",
+    "system": "Diagnosis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Strongly suspected TB meningitis has a negative CSF NAAT. What next?",
+        "answer": "Continue urgent diagnostic assessment and initiate indicated treatment — A negative assay cannot safely exclude a paucibacillary, life-threatening CNS infection.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Continue urgent diagnostic assessment and initiate indicated treatment",
+        "correct": true
+      },
+      {
+        "text": "Exclude TBM",
+        "correct": false
+      },
+      {
+        "text": "Wait weeks for culture before treating",
+        "correct": false
+      },
+      {
+        "text": "Give preventive isoniazid alone",
+        "correct": false
+      }
+    ],
+    "explanation": "A negative assay cannot safely exclude a paucibacillary, life-threatening CNS infection.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-020",
+    "title": "Which distribution commonly occurs in post-primary pulmonary TB?",
+    "scenario": "Which distribution commonly occurs in post-primary pulmonary TB?",
+    "system": "Radiology",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which distribution commonly occurs in post-primary pulmonary TB?",
+        "answer": "Apical/posterior upper-lobe disease — Upper-lobe cavitation is typical but not universal or specific.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Apical/posterior upper-lobe disease",
+        "correct": true
+      },
+      {
+        "text": "Only the right middle lobe",
+        "correct": false
+      },
+      {
+        "text": "Only pleural plaques",
+        "correct": false
+      },
+      {
+        "text": "Always normal imaging",
+        "correct": false
+      }
+    ],
+    "explanation": "Upper-lobe cavitation is typical but not universal or specific.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-021",
+    "title": "Diffuse randomly distributed tiny lung nodules suggest which TB pattern?",
+    "scenario": "Diffuse randomly distributed tiny lung nodules suggest which TB pattern?",
+    "system": "Radiology",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Diffuse randomly distributed tiny lung nodules suggest which TB pattern?",
+        "answer": "Miliary dissemination — Haematogenous spread can produce diffuse micronodules; consider other miliary causes too.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Miliary dissemination",
+        "correct": true
+      },
+      {
+        "text": "Isolated cervical lymphadenitis",
+        "correct": false
+      },
+      {
+        "text": "Latent infection only",
+        "correct": false
+      },
+      {
+        "text": "Ethambutol toxicity",
+        "correct": false
+      }
+    ],
+    "explanation": "Haematogenous spread can produce diffuse micronodules; consider other miliary causes too.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-022",
+    "title": "Which investigation best defines spinal cord and epidural involvement in suspected Pott disease?",
+    "scenario": "Which investigation best defines spinal cord and epidural involvement in suspected Pott disease?",
+    "system": "Radiology",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which investigation best defines spinal cord and epidural involvement in suspected Pott disease?",
+        "answer": "MRI spine — MRI assesses marrow, soft tissue, abscesses and neural compression.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "MRI spine",
+        "correct": true
+      },
+      {
+        "text": "Plain chest radiograph",
+        "correct": false
+      },
+      {
+        "text": "TST",
+        "correct": false
+      },
+      {
+        "text": "ECG",
+        "correct": false
+      }
+    ],
+    "explanation": "MRI assesses marrow, soft tissue, abscesses and neural compression.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-023",
+    "title": "Which combination strongly suggests complicated spinal TB?",
+    "scenario": "Which combination strongly suggests complicated spinal TB?",
+    "system": "Radiology",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which combination strongly suggests complicated spinal TB?",
+        "answer": "Vertebral destruction with paravertebral collection and cord compression — This is a suggestive pattern requiring tissue confirmation and urgent neurological assessment.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Vertebral destruction with paravertebral collection and cord compression",
+        "correct": true
+      },
+      {
+        "text": "Isolated disc dehydration",
+        "correct": false
+      },
+      {
+        "text": "Normal vertebral bodies with a simple renal cyst",
+        "correct": false
+      },
+      {
+        "text": "Only a rib fracture",
+        "correct": false
+      }
+    ],
+    "explanation": "This is a suggestive pattern requiring tissue confirmation and urgent neurological assessment.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-024",
+    "title": "A brain ring-enhancing lesion proves which diagnosis?",
+    "scenario": "A brain ring-enhancing lesion proves which diagnosis?",
+    "system": "Radiology",
+    "findings": [],
+    "questions": [
+      {
+        "question": "A brain ring-enhancing lesion proves which diagnosis?",
+        "answer": "None without further clinical assessment — Tuberculoma, abscess, tumour and other infections can overlap radiologically.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "None without further clinical assessment",
+        "correct": true
+      },
+      {
+        "text": "Tuberculoma in every patient",
+        "correct": false
+      },
+      {
+        "text": "Metastasis in every patient",
+        "correct": false
+      },
+      {
+        "text": "Neurocysticercosis in every patient",
+        "correct": false
+      }
+    ],
+    "explanation": "Tuberculoma, abscess, tumour and other infections can overlap radiologically.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-025",
+    "title": "Which symptom in spinal TB requires urgent specialist review?",
+    "scenario": "Which symptom in spinal TB requires urgent specialist review?",
+    "system": "Extrapulmonary",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which symptom in spinal TB requires urgent specialist review?",
+        "answer": "New urinary retention with leg weakness — New neurological or sphincter deficits suggest neural compression.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "New urinary retention with leg weakness",
+        "correct": true
+      },
+      {
+        "text": "Mild isolated skin itch",
+        "correct": false
+      },
+      {
+        "text": "Orange urine on rifampicin",
+        "correct": false
+      },
+      {
+        "text": "Stable appetite",
+        "correct": false
+      }
+    ],
+    "explanation": "New neurological or sphincter deficits suggest neural compression.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-026",
+    "title": "What is the usual treatment duration for uncomplicated susceptible pleural TB?",
+    "scenario": "What is the usual treatment duration for uncomplicated susceptible pleural TB?",
+    "system": "Extrapulmonary",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the usual treatment duration for uncomplicated susceptible pleural TB?",
+        "answer": "Six months with a standard rifampicin-based regimen — Most uncomplicated pleural TB uses conventional six-month multidrug therapy.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Six months with a standard rifampicin-based regimen",
+        "correct": true
+      },
+      {
+        "text": "Two weeks",
+        "correct": false
+      },
+      {
+        "text": "Lifelong monotherapy",
+        "correct": false
+      },
+      {
+        "text": "Always 24 months",
+        "correct": false
+      }
+    ],
+    "explanation": "Most uncomplicated pleural TB uses conventional six-month multidrug therapy.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-027",
+    "title": "Are steroids routinely required in uncomplicated TB pleuritis?",
+    "scenario": "Are steroids routinely required in uncomplicated TB pleuritis?",
+    "system": "Extrapulmonary",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Are steroids routinely required in uncomplicated TB pleuritis?",
+        "answer": "No — Routine steroids are not indicated for uncomplicated pleural TB.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes in every case",
+        "correct": false
+      },
+      {
+        "text": "Only as monotherapy",
+        "correct": false
+      },
+      {
+        "text": "They replace drainage in all cases",
+        "correct": false
+      }
+    ],
+    "explanation": "Routine steroids are not indicated for uncomplicated pleural TB.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-028",
+    "title": "Which TB form has a clear guideline indication for adjunctive corticosteroids?",
+    "scenario": "Which TB form has a clear guideline indication for adjunctive corticosteroids?",
+    "system": "Extrapulmonary",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which TB form has a clear guideline indication for adjunctive corticosteroids?",
+        "answer": "Tuberculous meningitis — Steroids reduce mortality in TB meningitis and are tapered according to a protocol.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Tuberculous meningitis",
+        "correct": true
+      },
+      {
+        "text": "Latent TB infection",
+        "correct": false
+      },
+      {
+        "text": "Uncomplicated peripheral lymphadenitis",
+        "correct": false
+      },
+      {
+        "text": "Every smear-positive case",
+        "correct": false
+      }
+    ],
+    "explanation": "Steroids reduce mortality in TB meningitis and are tapered according to a protocol.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-029",
+    "title": "A patient with TB pericarditis develops tamponade. What is urgent?",
+    "scenario": "A patient with TB pericarditis develops tamponade. What is urgent?",
+    "system": "Extrapulmonary",
+    "findings": [],
+    "questions": [
+      {
+        "question": "A patient with TB pericarditis develops tamponade. What is urgent?",
+        "answer": "Pericardial drainage and haemodynamic management — Tamponade is a mechanical emergency; antimicrobial treatment alone is not enough.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Pericardial drainage and haemodynamic management",
+        "correct": true
+      },
+      {
+        "text": "Wait for six months of treatment",
+        "correct": false
+      },
+      {
+        "text": "Increase pyridoxine only",
+        "correct": false
+      },
+      {
+        "text": "TST repetition",
+        "correct": false
+      }
+    ],
+    "explanation": "Tamponade is a mechanical emergency; antimicrobial treatment alone is not enough.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-030",
+    "title": "Cervical nodes enlarge during otherwise effective TB treatment. What should be considered?",
+    "scenario": "Cervical nodes enlarge during otherwise effective TB treatment. What should be considered?",
+    "system": "Extrapulmonary",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Cervical nodes enlarge during otherwise effective TB treatment. What should be considered?",
+        "answer": "Paradoxical reaction after excluding other causes — Assess adherence, DST, abscesses and alternative diagnoses before calling failure.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Paradoxical reaction after excluding other causes",
+        "correct": true
+      },
+      {
+        "text": "Automatic proof of resistance",
+        "correct": false
+      },
+      {
+        "text": "Automatic indication for radiotherapy",
+        "correct": false
+      },
+      {
+        "text": "Proof that all drugs should stop",
+        "correct": false
+      }
+    ],
+    "explanation": "Assess adherence, DST, abscesses and alternative diagnoses before calling failure.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-031",
+    "title": "Which urinary finding can suggest genitourinary TB?",
+    "scenario": "Which urinary finding can suggest genitourinary TB?",
+    "system": "Extrapulmonary",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which urinary finding can suggest genitourinary TB?",
+        "answer": "Persistent sterile pyuria — Sterile pyuria is a clue; obtain mycobacterial urine studies and investigate obstruction.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Persistent sterile pyuria",
+        "correct": true
+      },
+      {
+        "text": "Glycosuria alone",
+        "correct": false
+      },
+      {
+        "text": "Isolated ketonuria after fasting",
+        "correct": false
+      },
+      {
+        "text": "Normal urine specific gravity",
+        "correct": false
+      }
+    ],
+    "explanation": "Sterile pyuria is a clue; obtain mycobacterial urine studies and investigate obstruction.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-032",
+    "title": "The classic bowel site of intestinal TB is which?",
+    "scenario": "The classic bowel site of intestinal TB is which?",
+    "system": "Extrapulmonary",
+    "findings": [],
+    "questions": [
+      {
+        "question": "The classic bowel site of intestinal TB is which?",
+        "answer": "Ileocaecal region — The ileocaecal region is commonly involved, with Crohn disease an important mimic.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Ileocaecal region",
+        "correct": true
+      },
+      {
+        "text": "Only the oesophagus",
+        "correct": false
+      },
+      {
+        "text": "Only the rectum",
+        "correct": false
+      },
+      {
+        "text": "Only the appendix in every case",
+        "correct": false
+      }
+    ],
+    "explanation": "The ileocaecal region is commonly involved, with Crohn disease an important mimic.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-033",
+    "title": "Typical uncomplicated tuberculous ascites has which pattern?",
+    "scenario": "Typical uncomplicated tuberculous ascites has which pattern?",
+    "system": "Extrapulmonary",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Typical uncomplicated tuberculous ascites has which pattern?",
+        "answer": "High protein and low SAAG — Coexisting portal hypertension may change the pattern; biopsy may establish diagnosis.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "High protein and low SAAG",
+        "correct": true
+      },
+      {
+        "text": "Always high SAAG",
+        "correct": false
+      },
+      {
+        "text": "Always no cells",
+        "correct": false
+      },
+      {
+        "text": "Always chylous",
+        "correct": false
+      }
+    ],
+    "explanation": "Coexisting portal hypertension may change the pattern; biopsy may establish diagnosis.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-034",
+    "title": "TB-associated adrenal crisis requires which immediate treatment?",
+    "scenario": "TB-associated adrenal crisis requires which immediate treatment?",
+    "system": "Extrapulmonary",
+    "findings": [],
+    "questions": [
+      {
+        "question": "TB-associated adrenal crisis requires which immediate treatment?",
+        "answer": "IV hydrocortisone and isotonic fluids — Treat suspected adrenal crisis immediately; obtain blood samples if this does not delay care.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "IV hydrocortisone and isotonic fluids",
+        "correct": true
+      },
+      {
+        "text": "Wait for culture",
+        "correct": false
+      },
+      {
+        "text": "Rifampicin alone",
+        "correct": false
+      },
+      {
+        "text": "Fluid restriction in every case",
+        "correct": false
+      }
+    ],
+    "explanation": "Treat suspected adrenal crisis immediately; obtain blood samples if this does not delay care.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-035",
+    "title": "Why may steroid replacement need adjustment with rifampicin?",
+    "scenario": "Why may steroid replacement need adjustment with rifampicin?",
+    "system": "Extrapulmonary",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Why may steroid replacement need adjustment with rifampicin?",
+        "answer": "Rifampicin accelerates steroid metabolism — Enzyme induction can precipitate under-replacement.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Rifampicin accelerates steroid metabolism",
+        "correct": true
+      },
+      {
+        "text": "Rifampicin replaces cortisol",
+        "correct": false
+      },
+      {
+        "text": "Rifampicin blocks all steroid clearance",
+        "correct": false
+      },
+      {
+        "text": "Rifampicin cures adrenal failure immediately",
+        "correct": false
+      }
+    ],
+    "explanation": "Enzyme induction can precipitate under-replacement.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-036",
+    "title": "MDR-TB means resistance to at least which drugs?",
+    "scenario": "MDR-TB means resistance to at least which drugs?",
+    "system": "Resistance",
+    "findings": [],
+    "questions": [
+      {
+        "question": "MDR-TB means resistance to at least which drugs?",
+        "answer": "Isoniazid and rifampicin — Resistance to both H and R defines MDR-TB.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Isoniazid and rifampicin",
+        "correct": true
+      },
+      {
+        "text": "Ethambutol and pyrazinamide only",
+        "correct": false
+      },
+      {
+        "text": "Streptomycin only",
+        "correct": false
+      },
+      {
+        "text": "Isoniazid only",
+        "correct": false
+      }
+    ],
+    "explanation": "Resistance to both H and R defines MDR-TB.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-037",
+    "title": "RR-TB means what?",
+    "scenario": "RR-TB means what?",
+    "system": "Resistance",
+    "findings": [],
+    "questions": [
+      {
+        "question": "RR-TB means what?",
+        "answer": "Rifampicin resistance with or without other resistance — RR does not specify the entire resistance profile.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Rifampicin resistance with or without other resistance",
+        "correct": true
+      },
+      {
+        "text": "Resistance to all drugs",
+        "correct": false
+      },
+      {
+        "text": "Rifampicin susceptibility",
+        "correct": false
+      },
+      {
+        "text": "Relapse without testing",
+        "correct": false
+      }
+    ],
+    "explanation": "RR does not specify the entire resistance profile.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-038",
+    "title": "Pre-XDR-TB is MDR/RR-TB plus what?",
+    "scenario": "Pre-XDR-TB is MDR/RR-TB plus what?",
+    "system": "Resistance",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Pre-XDR-TB is MDR/RR-TB plus what?",
+        "answer": "Resistance to a fluoroquinolone — Fluoroquinolone resistance defines pre-XDR within MDR/RR disease.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Resistance to a fluoroquinolone",
+        "correct": true
+      },
+      {
+        "text": "Resistance to pyridoxine",
+        "correct": false
+      },
+      {
+        "text": "Any positive TST",
+        "correct": false
+      },
+      {
+        "text": "Only streptomycin resistance",
+        "correct": false
+      }
+    ],
+    "explanation": "Fluoroquinolone resistance defines pre-XDR within MDR/RR disease.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-039",
+    "title": "Current XDR-TB includes MDR/RR, fluoroquinolone resistance and resistance to what?",
+    "scenario": "Current XDR-TB includes MDR/RR, fluoroquinolone resistance and resistance to what?",
+    "system": "Resistance",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Current XDR-TB includes MDR/RR, fluoroquinolone resistance and resistance to what?",
+        "answer": "Bedaquiline or linezolid, or both — The current definition uses an additional Group A drug, not the old injectable-based definition.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Bedaquiline or linezolid, or both",
+        "correct": true
+      },
+      {
+        "text": "Pyrazinamide only",
+        "correct": false
+      },
+      {
+        "text": "Ethambutol only",
+        "correct": false
+      },
+      {
+        "text": "Any injectable alone",
+        "correct": false
+      }
+    ],
+    "explanation": "The current definition uses an additional Group A drug, not the old injectable-based definition.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-040",
+    "title": "An old note defines XDR using second-line injectable resistance. How should it be treated?",
+    "scenario": "An old note defines XDR using second-line injectable resistance. How should it be treated?",
+    "system": "Resistance",
+    "findings": [],
+    "questions": [
+      {
+        "question": "An old note defines XDR using second-line injectable resistance. How should it be treated?",
+        "answer": "As an obsolete definition — WHO revised the definition in 2021.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "As an obsolete definition",
+        "correct": true
+      },
+      {
+        "text": "As the current WHO definition",
+        "correct": false
+      },
+      {
+        "text": "As the definition of latent TB",
+        "correct": false
+      },
+      {
+        "text": "As proof of drug susceptibility",
+        "correct": false
+      }
+    ],
+    "explanation": "WHO revised the definition in 2021.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-041",
+    "title": "What is the safest response to a failing multidrug regimen?",
+    "scenario": "What is the safest response to a failing multidrug regimen?",
+    "system": "Resistance",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the safest response to a failing multidrug regimen?",
+        "answer": "Reassess and construct a full effective regimen using DST — Adding one drug to a failing regimen promotes resistance to the added agent.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Reassess and construct a full effective regimen using DST",
+        "correct": true
+      },
+      {
+        "text": "Add one new drug only",
+        "correct": false
+      },
+      {
+        "text": "Stop all follow-up",
+        "correct": false
+      },
+      {
+        "text": "Use isoniazid alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Adding one drug to a failing regimen promotes resistance to the added agent.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-042",
+    "title": "Which gene region is commonly assessed for rifampicin resistance?",
+    "scenario": "Which gene region is commonly assessed for rifampicin resistance?",
+    "system": "Resistance",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which gene region is commonly assessed for rifampicin resistance?",
+        "answer": "rpoB — Many rifampicin-resistance mutations affect rpoB; assay interpretation follows laboratory algorithms.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "rpoB",
+        "correct": true
+      },
+      {
+        "text": "mecA",
+        "correct": false
+      },
+      {
+        "text": "vanA",
+        "correct": false
+      },
+      {
+        "text": "gyrB only",
+        "correct": false
+      }
+    ],
+    "explanation": "Many rifampicin-resistance mutations affect rpoB; assay interpretation follows laboratory algorithms.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-043",
+    "title": "katG mutations are commonly associated with resistance to which drug?",
+    "scenario": "katG mutations are commonly associated with resistance to which drug?",
+    "system": "Resistance",
+    "findings": [],
+    "questions": [
+      {
+        "question": "katG mutations are commonly associated with resistance to which drug?",
+        "answer": "Isoniazid — KatG activates isoniazid; altered activation can cause resistance.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Isoniazid",
+        "correct": true
+      },
+      {
+        "text": "Ethambutol only",
+        "correct": false
+      },
+      {
+        "text": "Bedaquiline only",
+        "correct": false
+      },
+      {
+        "text": "Rifampicin only",
+        "correct": false
+      }
+    ],
+    "explanation": "KatG activates isoniazid; altered activation can cause resistance.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-044",
+    "title": "A rifampicin-susceptible molecular result guarantees what?",
+    "scenario": "A rifampicin-susceptible molecular result guarantees what?",
+    "system": "Resistance",
+    "findings": [],
+    "questions": [
+      {
+        "question": "A rifampicin-susceptible molecular result guarantees what?",
+        "answer": "Only the assay’s assessed rifampicin result, not all-drug susceptibility — Other resistance requires appropriate testing, particularly with prior treatment or poor response.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Only the assay’s assessed rifampicin result, not all-drug susceptibility",
+        "correct": true
+      },
+      {
+        "text": "Susceptibility to every TB drug",
+        "correct": false
+      },
+      {
+        "text": "Absence of TB",
+        "correct": false
+      },
+      {
+        "text": "No need for further testing ever",
+        "correct": false
+      }
+    ],
+    "explanation": "Other resistance requires appropriate testing, particularly with prior treatment or poor response.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-045",
+    "title": "What does 2HRZE/4HR describe?",
+    "scenario": "What does 2HRZE/4HR describe?",
+    "system": "Treatment",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What does 2HRZE/4HR describe?",
+        "answer": "Two months HRZE followed by four months HR — The numbers indicate months and letters indicate drugs.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Two months HRZE followed by four months HR",
+        "correct": true
+      },
+      {
+        "text": "Two weeks HRZE then four weeks HR",
+        "correct": false
+      },
+      {
+        "text": "Four drugs for two years",
+        "correct": false
+      },
+      {
+        "text": "Isoniazid alone for six months",
+        "correct": false
+      }
+    ],
+    "explanation": "The numbers indicate months and letters indicate drugs.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-046",
+    "title": "Which conventional regimen suits many adults with susceptible pulmonary TB?",
+    "scenario": "Which conventional regimen suits many adults with susceptible pulmonary TB?",
+    "system": "Treatment",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which conventional regimen suits many adults with susceptible pulmonary TB?",
+        "answer": "2HRZE/4HR — Regimen selection also considers susceptibility, site and patient factors.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "2HRZE/4HR",
+        "correct": true
+      },
+      {
+        "text": "Six months ethambutol alone",
+        "correct": false
+      },
+      {
+        "text": "Two weeks rifampicin alone",
+        "correct": false
+      },
+      {
+        "text": "Four months pyridoxine",
+        "correct": false
+      }
+    ],
+    "explanation": "Regimen selection also considers susceptibility, site and patient factors.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-047",
+    "title": "Which drugs constitute the adult four-month rifapentine regimen?",
+    "scenario": "Which drugs constitute the adult four-month rifapentine regimen?",
+    "system": "Treatment",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which drugs constitute the adult four-month rifapentine regimen?",
+        "answer": "Isoniazid, rifapentine, pyrazinamide and moxifloxacin initially — The intensive phase is HPZM, followed by HPM; eligibility must be checked.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Isoniazid, rifapentine, pyrazinamide and moxifloxacin initially",
+        "correct": true
+      },
+      {
+        "text": "Isoniazid and ethambutol only",
+        "correct": false
+      },
+      {
+        "text": "Bedaquiline and pyrazinamide only",
+        "correct": false
+      },
+      {
+        "text": "Rifampicin and amoxicillin",
+        "correct": false
+      }
+    ],
+    "explanation": "The intensive phase is HPZM, followed by HPM; eligibility must be checked.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-048",
+    "title": "Which adult is outside the CDC weight eligibility for the four-month rifapentine regimen?",
+    "scenario": "Which adult is outside the CDC weight eligibility for the four-month rifapentine regimen?",
+    "system": "Treatment",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which adult is outside the CDC weight eligibility for the four-month rifapentine regimen?",
+        "answer": "A 35-kg adult — CDC eligibility includes weight at least 40 kg and age at least 12 years, with other criteria.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "A 35-kg adult",
+        "correct": true
+      },
+      {
+        "text": "A 60-kg adult",
+        "correct": false
+      },
+      {
+        "text": "A 70-kg adult",
+        "correct": false
+      },
+      {
+        "text": "An 80-kg adult",
+        "correct": false
+      }
+    ],
+    "explanation": "CDC eligibility includes weight at least 40 kg and age at least 12 years, with other criteria.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-049",
+    "title": "Can 2HRZE/4HR simply be stopped at four months to imitate the rifapentine regimen?",
+    "scenario": "Can 2HRZE/4HR simply be stopped at four months to imitate the rifapentine regimen?",
+    "system": "Treatment",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Can 2HRZE/4HR simply be stopped at four months to imitate the rifapentine regimen?",
+        "answer": "No — Shorter regimens use specific combinations and eligibility; they are not arbitrary truncation.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes for everyone",
+        "correct": false
+      },
+      {
+        "text": "Yes if TST becomes negative",
+        "correct": false
+      },
+      {
+        "text": "Yes if urine turns orange",
+        "correct": false
+      }
+    ],
+    "explanation": "Shorter regimens use specific combinations and eligibility; they are not arbitrary truncation.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-050",
+    "title": "Which conventional pulmonary case may need nine months under ATS/CDC guidance?",
+    "scenario": "Which conventional pulmonary case may need nine months under ATS/CDC guidance?",
+    "system": "Treatment",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which conventional pulmonary case may need nine months under ATS/CDC guidance?",
+        "answer": "Baseline cavitation with positive culture at two months — Both cavitation and persistent two-month culture positivity increase relapse risk.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Baseline cavitation with positive culture at two months",
+        "correct": true
+      },
+      {
+        "text": "Any positive baseline IGRA",
+        "correct": false
+      },
+      {
+        "text": "Any BCG scar",
+        "correct": false
+      },
+      {
+        "text": "Orange urine alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Both cavitation and persistent two-month culture positivity increase relapse risk.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-051",
+    "title": "Usual adult daily isoniazid dose is approximately what?",
+    "scenario": "Usual adult daily isoniazid dose is approximately what?",
+    "system": "Drugs",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Usual adult daily isoniazid dose is approximately what?",
+        "answer": "5 mg/kg, usual maximum 300 mg — This is adult daily dosing; paediatric and intermittent regimens differ.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "5 mg/kg, usual maximum 300 mg",
+        "correct": true
+      },
+      {
+        "text": "50 mg/kg",
+        "correct": false
+      },
+      {
+        "text": "1 mg/kg, maximum 30 mg",
+        "correct": false
+      },
+      {
+        "text": "100 mg/kg",
+        "correct": false
+      }
+    ],
+    "explanation": "This is adult daily dosing; paediatric and intermittent regimens differ.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-052",
+    "title": "Usual adult daily rifampicin dose is approximately what?",
+    "scenario": "Usual adult daily rifampicin dose is approximately what?",
+    "system": "Drugs",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Usual adult daily rifampicin dose is approximately what?",
+        "answer": "10 mg/kg, usual maximum 600 mg — Use programme weight bands and assess interactions.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "10 mg/kg, usual maximum 600 mg",
+        "correct": true
+      },
+      {
+        "text": "1 mg/kg",
+        "correct": false
+      },
+      {
+        "text": "100 mg/kg",
+        "correct": false
+      },
+      {
+        "text": "Fixed 50 mg for every adult",
+        "correct": false
+      }
+    ],
+    "explanation": "Use programme weight bands and assess interactions.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-053",
+    "title": "Typical adult daily pyrazinamide dose range is what?",
+    "scenario": "Typical adult daily pyrazinamide dose range is what?",
+    "system": "Drugs",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Typical adult daily pyrazinamide dose range is what?",
+        "answer": "20–30 mg/kg — A usual target is 25 mg/kg; weight bands and organ function matter.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "20–30 mg/kg",
+        "correct": true
+      },
+      {
+        "text": "1–2 mg/kg",
+        "correct": false
+      },
+      {
+        "text": "100–150 mg/kg",
+        "correct": false
+      },
+      {
+        "text": "Fixed 50 mg daily",
+        "correct": false
+      }
+    ],
+    "explanation": "A usual target is 25 mg/kg; weight bands and organ function matter.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-054",
+    "title": "Typical adult daily ethambutol dose is what?",
+    "scenario": "Typical adult daily ethambutol dose is what?",
+    "system": "Drugs",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Typical adult daily ethambutol dose is what?",
+        "answer": "15–20 mg/kg — Dose and renal function influence optic toxicity risk.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "15–20 mg/kg",
+        "correct": true
+      },
+      {
+        "text": "1 mg/kg",
+        "correct": false
+      },
+      {
+        "text": "100 mg/kg",
+        "correct": false
+      },
+      {
+        "text": "Fixed 10 mg daily",
+        "correct": false
+      }
+    ],
+    "explanation": "Dose and renal function influence optic toxicity risk.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-055",
+    "title": "A 60-kg adult receiving daily isoniazid at 5 mg/kg needs what usual dose?",
+    "scenario": "A 60-kg adult receiving daily isoniazid at 5 mg/kg needs what usual dose?",
+    "system": "Drugs",
+    "findings": [],
+    "questions": [
+      {
+        "question": "A 60-kg adult receiving daily isoniazid at 5 mg/kg needs what usual dose?",
+        "answer": "300 mg — 60 multiplied by 5 equals 300 mg, the usual adult daily maximum.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "300 mg",
+        "correct": true
+      },
+      {
+        "text": "30 mg",
+        "correct": false
+      },
+      {
+        "text": "600 mg",
+        "correct": false
+      },
+      {
+        "text": "3000 mg",
+        "correct": false
+      }
+    ],
+    "explanation": "60 multiplied by 5 equals 300 mg, the usual adult daily maximum.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-056",
+    "title": "A 60-kg adult receiving daily rifampicin at 10 mg/kg needs what usual dose?",
+    "scenario": "A 60-kg adult receiving daily rifampicin at 10 mg/kg needs what usual dose?",
+    "system": "Drugs",
+    "findings": [],
+    "questions": [
+      {
+        "question": "A 60-kg adult receiving daily rifampicin at 10 mg/kg needs what usual dose?",
+        "answer": "600 mg — 60 multiplied by 10 equals 600 mg, the usual adult daily maximum.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "600 mg",
+        "correct": true
+      },
+      {
+        "text": "60 mg",
+        "correct": false
+      },
+      {
+        "text": "100 mg",
+        "correct": false
+      },
+      {
+        "text": "6000 mg",
+        "correct": false
+      }
+    ],
+    "explanation": "60 multiplied by 10 equals 600 mg, the usual adult daily maximum.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-057",
+    "title": "Which supplement reduces isoniazid-associated neuropathy risk?",
+    "scenario": "Which supplement reduces isoniazid-associated neuropathy risk?",
+    "system": "Drugs",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which supplement reduces isoniazid-associated neuropathy risk?",
+        "answer": "Pyridoxine — Vitamin B6 is particularly important in pregnancy, HIV, diabetes, malnutrition and renal failure.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Pyridoxine",
+        "correct": true
+      },
+      {
+        "text": "Vitamin K only",
+        "correct": false
+      },
+      {
+        "text": "Vitamin C only",
+        "correct": false
+      },
+      {
+        "text": "Folic acid alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Vitamin B6 is particularly important in pregnancy, HIV, diabetes, malnutrition and renal failure.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-058",
+    "title": "A common adult prophylactic pyridoxine dose with isoniazid in an at-risk patient is what?",
+    "scenario": "A common adult prophylactic pyridoxine dose with isoniazid in an at-risk patient is what?",
+    "system": "Drugs",
+    "findings": [],
+    "questions": [
+      {
+        "question": "A common adult prophylactic pyridoxine dose with isoniazid in an at-risk patient is what?",
+        "answer": "25–50 mg daily — Higher doses for established neuropathy need supervision; unnecessary excessive B6 can itself cause neuropathy.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "25–50 mg daily",
+        "correct": true
+      },
+      {
+        "text": "5 g daily",
+        "correct": false
+      },
+      {
+        "text": "1 microgram weekly",
+        "correct": false
+      },
+      {
+        "text": "500 mg hourly",
+        "correct": false
+      }
+    ],
+    "explanation": "Higher doses for established neuropathy need supervision; unnecessary excessive B6 can itself cause neuropathy.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-059",
+    "title": "New red–green colour difficulty during ethambutol therapy suggests what?",
+    "scenario": "New red–green colour difficulty during ethambutol therapy suggests what?",
+    "system": "Adverse effects",
+    "findings": [],
+    "questions": [
+      {
+        "question": "New red–green colour difficulty during ethambutol therapy suggests what?",
+        "answer": "Optic neuropathy — Stop ethambutol and arrange urgent assessment while maintaining an adequate TB plan.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Optic neuropathy",
+        "correct": true
+      },
+      {
+        "text": "Expected harmless urine discoloration",
+        "correct": false
+      },
+      {
+        "text": "Treatment cure",
+        "correct": false
+      },
+      {
+        "text": "Pyrazinamide-induced gout",
+        "correct": false
+      }
+    ],
+    "explanation": "Stop ethambutol and arrange urgent assessment while maintaining an adequate TB plan.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-060",
+    "title": "Which first-line drug commonly causes orange-red urine and tears?",
+    "scenario": "Which first-line drug commonly causes orange-red urine and tears?",
+    "system": "Adverse effects",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which first-line drug commonly causes orange-red urine and tears?",
+        "answer": "Rifampicin — Counsel that discoloration is expected, but distinguish it from jaundice and systemic illness.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Rifampicin",
+        "correct": true
+      },
+      {
+        "text": "Ethambutol",
+        "correct": false
+      },
+      {
+        "text": "Isoniazid",
+        "correct": false
+      },
+      {
+        "text": "Pyridoxine",
+        "correct": false
+      }
+    ],
+    "explanation": "Counsel that discoloration is expected, but distinguish it from jaundice and systemic illness.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-061",
+    "title": "Which drug commonly causes hyperuricaemia and arthralgia?",
+    "scenario": "Which drug commonly causes hyperuricaemia and arthralgia?",
+    "system": "Adverse effects",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which drug commonly causes hyperuricaemia and arthralgia?",
+        "answer": "Pyrazinamide — Asymptomatic hyperuricaemia alone does not automatically require stopping pyrazinamide.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Pyrazinamide",
+        "correct": true
+      },
+      {
+        "text": "Pyridoxine",
+        "correct": false
+      },
+      {
+        "text": "Amoxicillin",
+        "correct": false
+      },
+      {
+        "text": "Vitamin D",
+        "correct": false
+      }
+    ],
+    "explanation": "Asymptomatic hyperuricaemia alone does not automatically require stopping pyrazinamide.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-062",
+    "title": "Which first-line combination contains the principal hepatotoxic agents?",
+    "scenario": "Which first-line combination contains the principal hepatotoxic agents?",
+    "system": "Adverse effects",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which first-line combination contains the principal hepatotoxic agents?",
+        "answer": "Isoniazid, rifampicin and pyrazinamide — Assess symptoms and liver tests and apply a supervised interruption/rechallenge plan.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Isoniazid, rifampicin and pyrazinamide",
+        "correct": true
+      },
+      {
+        "text": "Ethambutol and pyridoxine only",
+        "correct": false
+      },
+      {
+        "text": "Pyridoxine and vitamin D",
+        "correct": false
+      },
+      {
+        "text": "Ethambutol alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Assess symptoms and liver tests and apply a supervised interruption/rechallenge plan.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-063",
+    "title": "At what ALT level with hepatitis symptoms should hepatotoxic TB drugs generally be withheld for assessment?",
+    "scenario": "At what ALT level with hepatitis symptoms should hepatotoxic TB drugs generally be withheld for assessment?",
+    "system": "Adverse effects",
+    "findings": [],
+    "questions": [
+      {
+        "question": "At what ALT level with hepatitis symptoms should hepatotoxic TB drugs generally be withheld for assessment?",
+        "answer": "At least 3 times ULN — The common threshold is 3 times ULN with symptoms, or 5 times ULN without symptoms.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "At least 3 times ULN",
+        "correct": true
+      },
+      {
+        "text": "Any value above zero",
+        "correct": false
+      },
+      {
+        "text": "Only above 100 times ULN",
+        "correct": false
+      },
+      {
+        "text": "Only after coma",
+        "correct": false
+      }
+    ],
+    "explanation": "The common threshold is 3 times ULN with symptoms, or 5 times ULN without symptoms.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-064",
+    "title": "An asymptomatic patient has ALT 6 times ULN on HRZE. What is appropriate?",
+    "scenario": "An asymptomatic patient has ALT 6 times ULN on HRZE. What is appropriate?",
+    "system": "Adverse effects",
+    "findings": [],
+    "questions": [
+      {
+        "question": "An asymptomatic patient has ALT 6 times ULN on HRZE. What is appropriate?",
+        "answer": "Withhold hepatotoxic drugs and obtain urgent TB-clinician review — Asymptomatic ALT at least 5 times ULN meets a common interruption threshold.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Withhold hepatotoxic drugs and obtain urgent TB-clinician review",
+        "correct": true
+      },
+      {
+        "text": "Ignore until jaundice appears",
+        "correct": false
+      },
+      {
+        "text": "Stop pyridoxine only",
+        "correct": false
+      },
+      {
+        "text": "Add alcohol for appetite",
+        "correct": false
+      }
+    ],
+    "explanation": "Asymptomatic ALT at least 5 times ULN meets a common interruption threshold.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-065",
+    "title": "After significant drug-induced hepatitis, what is the appropriate restart strategy?",
+    "scenario": "After significant drug-induced hepatitis, what is the appropriate restart strategy?",
+    "system": "Adverse effects",
+    "findings": [],
+    "questions": [
+      {
+        "question": "After significant drug-induced hepatitis, what is the appropriate restart strategy?",
+        "answer": "Supervised staged reintroduction after recovery — A specialist balances disease severity, likely culprit and a full effective regimen.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Supervised staged reintroduction after recovery",
+        "correct": true
+      },
+      {
+        "text": "Restart all drugs blindly that evening",
+        "correct": false
+      },
+      {
+        "text": "Permanent isoniazid monotherapy",
+        "correct": false
+      },
+      {
+        "text": "No further TB treatment",
+        "correct": false
+      }
+    ],
+    "explanation": "A specialist balances disease severity, likely culprit and a full effective regimen.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-066",
+    "title": "Rifampicin can reduce the effectiveness of which medicine?",
+    "scenario": "Rifampicin can reduce the effectiveness of which medicine?",
+    "system": "Interactions",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Rifampicin can reduce the effectiveness of which medicine?",
+        "answer": "Combined hormonal contraceptives — Enzyme induction can lower hormone exposure; counsel on effective alternatives.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Combined hormonal contraceptives",
+        "correct": true
+      },
+      {
+        "text": "Normal saline",
+        "correct": false
+      },
+      {
+        "text": "Oxygen",
+        "correct": false
+      },
+      {
+        "text": "Topical emollient",
+        "correct": false
+      }
+    ],
+    "explanation": "Enzyme induction can lower hormone exposure; counsel on effective alternatives.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-067",
+    "title": "Rifampicin initiation in a patient taking warfarin may do what?",
+    "scenario": "Rifampicin initiation in a patient taking warfarin may do what?",
+    "system": "Interactions",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Rifampicin initiation in a patient taking warfarin may do what?",
+        "answer": "Lower anticoagulant effect and require close INR management — Enzyme induction commonly lowers warfarin exposure; stopping rifampicin also changes requirements.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Lower anticoagulant effect and require close INR management",
+        "correct": true
+      },
+      {
+        "text": "Guarantee severe anticoagulation",
+        "correct": false
+      },
+      {
+        "text": "Eliminate INR monitoring",
+        "correct": false
+      },
+      {
+        "text": "Replace warfarin",
+        "correct": false
+      }
+    ],
+    "explanation": "Enzyme induction commonly lowers warfarin exposure; stopping rifampicin also changes requirements.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-068",
+    "title": "Which organism is intrinsically resistant to pyrazinamide?",
+    "scenario": "Which organism is intrinsically resistant to pyrazinamide?",
+    "system": "Drugs",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which organism is intrinsically resistant to pyrazinamide?",
+        "answer": "Mycobacterium bovis — Species identification can change regimen selection and duration.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Mycobacterium bovis",
+        "correct": true
+      },
+      {
+        "text": "Every M. tuberculosis isolate",
+        "correct": false
+      },
+      {
+        "text": "Every rifampicin-susceptible organism",
+        "correct": false
+      },
+      {
+        "text": "All bacteria causing pneumonia",
+        "correct": false
+      }
+    ],
+    "explanation": "Species identification can change regimen selection and duration.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-069",
+    "title": "Which first-line drugs most often require interval adjustment in severe renal impairment?",
+    "scenario": "Which first-line drugs most often require interval adjustment in severe renal impairment?",
+    "system": "Drugs",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which first-line drugs most often require interval adjustment in severe renal impairment?",
+        "answer": "Pyrazinamide and ethambutol — Use specialist renal/dialysis dosing rather than lowering every drug indiscriminately.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Pyrazinamide and ethambutol",
+        "correct": true
+      },
+      {
+        "text": "Rifampicin and isoniazid routinely",
+        "correct": false
+      },
+      {
+        "text": "Pyridoxine only",
+        "correct": false
+      },
+      {
+        "text": "All drugs must stop",
+        "correct": false
+      }
+    ],
+    "explanation": "Use specialist renal/dialysis dosing rather than lowering every drug indiscriminately.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-070",
+    "title": "When are renally adjusted TB drugs generally given on haemodialysis days?",
+    "scenario": "When are renally adjusted TB drugs generally given on haemodialysis days?",
+    "system": "Drugs",
+    "findings": [],
+    "questions": [
+      {
+        "question": "When are renally adjusted TB drugs generally given on haemodialysis days?",
+        "answer": "After dialysis — Post-dialysis administration avoids removal and supports consistent scheduling.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "After dialysis",
+        "correct": true
+      },
+      {
+        "text": "Only during the first minute of dialysis",
+        "correct": false
+      },
+      {
+        "text": "Never on dialysis days",
+        "correct": false
+      },
+      {
+        "text": "Only before dialysis in all cases",
+        "correct": false
+      }
+    ],
+    "explanation": "Post-dialysis administration avoids removal and supports consistent scheduling.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-071",
+    "title": "What does BPaLM contain?",
+    "scenario": "What does BPaLM contain?",
+    "system": "Resistance",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What does BPaLM contain?",
+        "answer": "Bedaquiline, pretomanid, linezolid and moxifloxacin — Regimen acronyms are not a substitute for eligibility, dose and monitoring tables.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Bedaquiline, pretomanid, linezolid and moxifloxacin",
+        "correct": true
+      },
+      {
+        "text": "Bedaquiline, pyrazinamide, levofloxacin and metronidazole",
+        "correct": false
+      },
+      {
+        "text": "Benzylpenicillin, para-aminosalicylic acid and meropenem",
+        "correct": false
+      },
+      {
+        "text": "Rifampicin, isoniazid and ethambutol",
+        "correct": false
+      }
+    ],
+    "explanation": "Regimen acronyms are not a substitute for eligibility, dose and monitoring tables.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-072",
+    "title": "Which drug is omitted when BPaLM becomes BPaL?",
+    "scenario": "Which drug is omitted when BPaLM becomes BPaL?",
+    "system": "Resistance",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which drug is omitted when BPaLM becomes BPaL?",
+        "answer": "Moxifloxacin — Fluoroquinolone resistance affects selection; consult current regimen-specific guidance.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Moxifloxacin",
+        "correct": true
+      },
+      {
+        "text": "Linezolid",
+        "correct": false
+      },
+      {
+        "text": "Pretomanid",
+        "correct": false
+      },
+      {
+        "text": "Bedaquiline",
+        "correct": false
+      }
+    ],
+    "explanation": "Fluoroquinolone resistance affects selection; consult current regimen-specific guidance.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-073",
+    "title": "Which BPaL drug is strongly associated with cytopenias and neuropathy?",
+    "scenario": "Which BPaL drug is strongly associated with cytopenias and neuropathy?",
+    "system": "Adverse effects",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which BPaL drug is strongly associated with cytopenias and neuropathy?",
+        "answer": "Linezolid — Monitor CBC, peripheral neuropathy and vision; dose modification may be needed.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Linezolid",
+        "correct": true
+      },
+      {
+        "text": "Pyridoxine",
+        "correct": false
+      },
+      {
+        "text": "Rifampicin, which is part of BPaL",
+        "correct": false
+      },
+      {
+        "text": "Ethambutol, which is part of BPaL",
+        "correct": false
+      }
+    ],
+    "explanation": "Monitor CBC, peripheral neuropathy and vision; dose modification may be needed.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-074",
+    "title": "Which monitoring is especially relevant for bedaquiline-containing combinations?",
+    "scenario": "Which monitoring is especially relevant for bedaquiline-containing combinations?",
+    "system": "Adverse effects",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which monitoring is especially relevant for bedaquiline-containing combinations?",
+        "answer": "ECG and electrolytes — QT-prolonging combinations require ECG, electrolyte and interaction review.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "ECG and electrolytes",
+        "correct": true
+      },
+      {
+        "text": "TST every day",
+        "correct": false
+      },
+      {
+        "text": "Daily skin biopsy",
+        "correct": false
+      },
+      {
+        "text": "Urine ketones only",
+        "correct": false
+      }
+    ],
+    "explanation": "QT-prolonging combinations require ECG, electrolyte and interaction review.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-075",
+    "title": "Which drug can cause important neuropsychiatric toxicity?",
+    "scenario": "Which drug can cause important neuropsychiatric toxicity?",
+    "system": "Adverse effects",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which drug can cause important neuropsychiatric toxicity?",
+        "answer": "Cycloserine — Monitor mood, behaviour and seizures, and respond promptly to concerning symptoms.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Cycloserine",
+        "correct": true
+      },
+      {
+        "text": "Pyridoxine at routine dose",
+        "correct": false
+      },
+      {
+        "text": "Normal saline",
+        "correct": false
+      },
+      {
+        "text": "Ethambutol exclusively",
+        "correct": false
+      }
+    ],
+    "explanation": "Monitor mood, behaviour and seizures, and respond promptly to concerning symptoms.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-076",
+    "title": "Clofazimine commonly causes what visible adverse effect?",
+    "scenario": "Clofazimine commonly causes what visible adverse effect?",
+    "system": "Adverse effects",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Clofazimine commonly causes what visible adverse effect?",
+        "answer": "Skin discoloration — Counselling improves adherence; GI and QT effects also matter.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Skin discoloration",
+        "correct": true
+      },
+      {
+        "text": "Blue sclera in every patient",
+        "correct": false
+      },
+      {
+        "text": "Complete alopecia in every patient",
+        "correct": false
+      },
+      {
+        "text": "Permanent pupil dilation",
+        "correct": false
+      }
+    ],
+    "explanation": "Counselling improves adherence; GI and QT effects also matter.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-077",
+    "title": "Aminoglycoside-containing TB therapy requires attention to what?",
+    "scenario": "Aminoglycoside-containing TB therapy requires attention to what?",
+    "system": "Adverse effects",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Aminoglycoside-containing TB therapy requires attention to what?",
+        "answer": "Hearing and renal function — Ototoxicity and nephrotoxicity are important; injectables are not routine first choices now.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Hearing and renal function",
+        "correct": true
+      },
+      {
+        "text": "Only hair growth",
+        "correct": false
+      },
+      {
+        "text": "Only TST diameter",
+        "correct": false
+      },
+      {
+        "text": "Only serum calcium",
+        "correct": false
+      }
+    ],
+    "explanation": "Ototoxicity and nephrotoxicity are important; injectables are not routine first choices now.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-078",
+    "title": "Which drug should be avoided during pregnancy because of fetal ototoxicity?",
+    "scenario": "Which drug should be avoided during pregnancy because of fetal ototoxicity?",
+    "system": "Special populations",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which drug should be avoided during pregnancy because of fetal ototoxicity?",
+        "answer": "Streptomycin — Pregnancy requires regimen-specific assessment; streptomycin can damage fetal hearing.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Streptomycin",
+        "correct": true
+      },
+      {
+        "text": "Pyridoxine",
+        "correct": false
+      },
+      {
+        "text": "Isoniazid in all cases",
+        "correct": false
+      },
+      {
+        "text": "Rifampicin in all cases",
+        "correct": false
+      }
+    ],
+    "explanation": "Pregnancy requires regimen-specific assessment; streptomycin can damage fetal hearing.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-079",
+    "title": "Does first-line TB drug exposure through breast milk treat the infant?",
+    "scenario": "Does first-line TB drug exposure through breast milk treat the infant?",
+    "system": "Special populations",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Does first-line TB drug exposure through breast milk treat the infant?",
+        "answer": "No, the infant needs separate evaluation and indicated treatment — Milk concentrations are not therapeutic for the infant.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "No, the infant needs separate evaluation and indicated treatment",
+        "correct": true
+      },
+      {
+        "text": "Yes, full treatment is assured",
+        "correct": false
+      },
+      {
+        "text": "Yes, preventive therapy is never needed",
+        "correct": false
+      },
+      {
+        "text": "Yes, infant testing is unnecessary",
+        "correct": false
+      }
+    ],
+    "explanation": "Milk concentrations are not therapeutic for the infant.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-080",
+    "title": "Which group has increased risk of severe disseminated TB after infection?",
+    "scenario": "Which group has increased risk of severe disseminated TB after infection?",
+    "system": "Special populations",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which group has increased risk of severe disseminated TB after infection?",
+        "answer": "Young children and immunocompromised people — Age and impaired cellular immunity influence progression and severity.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Young children and immunocompromised people",
+        "correct": true
+      },
+      {
+        "text": "Only healthy elite athletes",
+        "correct": false
+      },
+      {
+        "text": "Only people with blue eyes",
+        "correct": false
+      },
+      {
+        "text": "Only people with previous appendicectomy",
+        "correct": false
+      }
+    ],
+    "explanation": "Age and impaired cellular immunity influence progression and severity.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-081",
+    "title": "Typical paediatric isoniazid daily target is closer to which dose?",
+    "scenario": "Typical paediatric isoniazid daily target is closer to which dose?",
+    "system": "Special populations",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Typical paediatric isoniazid daily target is closer to which dose?",
+        "answer": "10 mg/kg — Paediatric doses differ from adults; use weight bands, ranges and maximums.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "10 mg/kg",
+        "correct": true
+      },
+      {
+        "text": "1 mg/kg",
+        "correct": false
+      },
+      {
+        "text": "100 mg/kg",
+        "correct": false
+      },
+      {
+        "text": "Adult fixed 300 mg for every infant",
+        "correct": false
+      }
+    ],
+    "explanation": "Paediatric doses differ from adults; use weight bands, ranges and maximums.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-082",
+    "title": "Which child may qualify for a four-month susceptible-TB regimen?",
+    "scenario": "Which child may qualify for a four-month susceptible-TB regimen?",
+    "system": "Special populations",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which child may qualify for a four-month susceptible-TB regimen?",
+        "answer": "An eligible child with non-severe disease — Severity, age and susceptibility determine eligibility; CNS and resistant disease are excluded from this simple pathway.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "An eligible child with non-severe disease",
+        "correct": true
+      },
+      {
+        "text": "Every child with meningitis",
+        "correct": false
+      },
+      {
+        "text": "Every child with MDR-TB",
+        "correct": false
+      },
+      {
+        "text": "Every child with spinal instability",
+        "correct": false
+      }
+    ],
+    "explanation": "Severity, age and susceptibility determine eligibility; CNS and resistant disease are excluded from this simple pathway.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-083",
+    "title": "WHO generally recommends ART initiation for TB/HIV without meningitis at what time?",
+    "scenario": "WHO generally recommends ART initiation for TB/HIV without meningitis at what time?",
+    "system": "Special populations",
+    "findings": [],
+    "questions": [
+      {
+        "question": "WHO generally recommends ART initiation for TB/HIV without meningitis at what time?",
+        "answer": "Within two weeks of starting TB treatment — Check interactions and clinical circumstances; TB meningitis is a key exception.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Within two weeks of starting TB treatment",
+        "correct": true
+      },
+      {
+        "text": "Only after all TB treatment ends",
+        "correct": false
+      },
+      {
+        "text": "Never during TB treatment",
+        "correct": false
+      },
+      {
+        "text": "After two years",
+        "correct": false
+      }
+    ],
+    "explanation": "Check interactions and clinical circumstances; TB meningitis is a key exception.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-084",
+    "title": "For TB meningitis with HIV, WHO ART timing is generally what?",
+    "scenario": "For TB meningitis with HIV, WHO ART timing is generally what?",
+    "system": "Special populations",
+    "findings": [],
+    "questions": [
+      {
+        "question": "For TB meningitis with HIV, WHO ART timing is generally what?",
+        "answer": "Delay at least four weeks and initiate within eight weeks — CNS IRIS risk changes the timing; specialist review is essential.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Delay at least four weeks and initiate within eight weeks",
+        "correct": true
+      },
+      {
+        "text": "Start before any TB treatment in every case",
+        "correct": false
+      },
+      {
+        "text": "Wait one year",
+        "correct": false
+      },
+      {
+        "text": "ART is permanently contraindicated",
+        "correct": false
+      }
+    ],
+    "explanation": "CNS IRIS risk changes the timing; specialist review is essential.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-085",
+    "title": "Which test may aid TB diagnosis in selected people with advanced HIV?",
+    "scenario": "Which test may aid TB diagnosis in selected people with advanced HIV?",
+    "system": "Special populations",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which test may aid TB diagnosis in selected people with advanced HIV?",
+        "answer": "Urine LF-LAM — LF-LAM has defined WHO indications; it is not a general population rule-out test.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Urine LF-LAM",
+        "correct": true
+      },
+      {
+        "text": "Serum amylase",
+        "correct": false
+      },
+      {
+        "text": "D-dimer alone",
+        "correct": false
+      },
+      {
+        "text": "Urinary pregnancy test",
+        "correct": false
+      }
+    ],
+    "explanation": "LF-LAM has defined WHO indications; it is not a general population rule-out test.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-086",
+    "title": "After ART, a patient on effective TB therapy develops inflammatory lymph-node enlargement. What must be excluded first?",
+    "scenario": "After ART, a patient on effective TB therapy develops inflammatory lymph-node enlargement. What must be excluded first?",
+    "system": "Special populations",
+    "findings": [],
+    "questions": [
+      {
+        "question": "After ART, a patient on effective TB therapy develops inflammatory lymph-node enlargement. What must be excluded first?",
+        "answer": "Resistance, nonadherence and alternative infection — TB-IRIS is a diagnosis of exclusion, not a reason to automatically stop all therapy.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Resistance, nonadherence and alternative infection",
+        "correct": true
+      },
+      {
+        "text": "Only vitamin D deficiency",
+        "correct": false
+      },
+      {
+        "text": "Only cataract",
+        "correct": false
+      },
+      {
+        "text": "Only hypothyroidism",
+        "correct": false
+      }
+    ],
+    "explanation": "TB-IRIS is a diagnosis of exclusion, not a reason to automatically stop all therapy.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-087",
+    "title": "Before giving preventive TB treatment, what is essential?",
+    "scenario": "Before giving preventive TB treatment, what is essential?",
+    "system": "Prevention",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Before giving preventive TB treatment, what is essential?",
+        "answer": "Exclude active TB disease — Preventive monotherapy is inadequate for active disease and risks resistance.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Exclude active TB disease",
+        "correct": true
+      },
+      {
+        "text": "Prove TST becomes negative",
+        "correct": false
+      },
+      {
+        "text": "Obtain a brain MRI in every person",
+        "correct": false
+      },
+      {
+        "text": "Give one month of rifampicin alone to all symptomatic patients",
+        "correct": false
+      }
+    ],
+    "explanation": "Preventive monotherapy is inadequate for active disease and risks resistance.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-088",
+    "title": "What does 3HP refer to?",
+    "scenario": "What does 3HP refer to?",
+    "system": "Prevention",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What does 3HP refer to?",
+        "answer": "Three months of weekly isoniazid plus rifapentine — Use eligibility, interaction and national programme guidance for preventive regimens.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Three months of weekly isoniazid plus rifapentine",
+        "correct": true
+      },
+      {
+        "text": "Three weeks of daily HRZE",
+        "correct": false
+      },
+      {
+        "text": "Three years of pyrazinamide",
+        "correct": false
+      },
+      {
+        "text": "Three doses of BCG",
+        "correct": false
+      }
+    ],
+    "explanation": "Use eligibility, interaction and national programme guidance for preventive regimens.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-089",
+    "title": "Which statement about BCG is correct?",
+    "scenario": "Which statement about BCG is correct?",
+    "system": "Prevention",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which statement about BCG is correct?",
+        "answer": "It helps protect children from severe disseminated TB and TB meningitis — Protection is incomplete, and vaccination does not remove the need to evaluate symptoms.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "It helps protect children from severe disseminated TB and TB meningitis",
+        "correct": true
+      },
+      {
+        "text": "It prevents every adult pulmonary case",
+        "correct": false
+      },
+      {
+        "text": "It treats active TB",
+        "correct": false
+      },
+      {
+        "text": "It makes all future TB tests unnecessary",
+        "correct": false
+      }
+    ],
+    "explanation": "Protection is incomplete, and vaccination does not remove the need to evaluate symptoms.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-090",
+    "title": "Which measure reduces airborne exposure in a clinic?",
+    "scenario": "Which measure reduces airborne exposure in a clinic?",
+    "system": "Prevention",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which measure reduces airborne exposure in a clinic?",
+        "answer": "Ventilation and appropriate respiratory protection — Administrative triage, ventilation and respirators work together with prompt treatment.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Ventilation and appropriate respiratory protection",
+        "correct": true
+      },
+      {
+        "text": "Shared cloth towels",
+        "correct": false
+      },
+      {
+        "text": "Routine perfume spraying",
+        "correct": false
+      },
+      {
+        "text": "Closing all windows without alternative ventilation",
+        "correct": false
+      }
+    ],
+    "explanation": "Administrative triage, ventilation and respirators work together with prompt treatment.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-091",
+    "title": "Can infectiousness be declared absent solely after 14 treatment days?",
+    "scenario": "Can infectiousness be declared absent solely after 14 treatment days?",
+    "system": "Prevention",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Can infectiousness be declared absent solely after 14 treatment days?",
+        "answer": "No, response and regimen effectiveness also matter — Drug resistance, adherence, symptoms and microbiological response influence isolation decisions.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "No, response and regimen effectiveness also matter",
+        "correct": true
+      },
+      {
+        "text": "Yes in every case",
+        "correct": false
+      },
+      {
+        "text": "Yes even with resistance",
+        "correct": false
+      },
+      {
+        "text": "Yes without any clinical assessment",
+        "correct": false
+      }
+    ],
+    "explanation": "Drug resistance, adherence, symptoms and microbiological response influence isolation decisions.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-092",
+    "title": "Which is unsuitable as the sole test of cure?",
+    "scenario": "Which is unsuitable as the sole test of cure?",
+    "system": "Monitoring",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which is unsuitable as the sole test of cure?",
+        "answer": "Persistent molecular DNA detection — Molecular tests may detect DNA after bacilli are no longer viable.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Persistent molecular DNA detection",
+        "correct": true
+      },
+      {
+        "text": "Clinical response plus programme bacteriology",
+        "correct": false
+      },
+      {
+        "text": "Culture assessment when indicated",
+        "correct": false
+      },
+      {
+        "text": "Documented treatment completion with appropriate follow-up",
+        "correct": false
+      }
+    ],
+    "explanation": "Molecular tests may detect DNA after bacilli are no longer viable.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-093",
+    "title": "Why should weight be rechecked during treatment?",
+    "scenario": "Why should weight be rechecked during treatment?",
+    "system": "Monitoring",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Why should weight be rechecked during treatment?",
+        "answer": "Doses may need adjustment as weight changes — Weight recovery may move a patient into a different dose band.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Doses may need adjustment as weight changes",
+        "correct": true
+      },
+      {
+        "text": "It replaces DST",
+        "correct": false
+      },
+      {
+        "text": "It proves cure alone",
+        "correct": false
+      },
+      {
+        "text": "It replaces adverse-event review",
+        "correct": false
+      }
+    ],
+    "explanation": "Weight recovery may move a patient into a different dose band.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-094",
+    "title": "A patient deteriorates on therapy despite reporting adherence. What is best?",
+    "scenario": "A patient deteriorates on therapy despite reporting adherence. What is best?",
+    "system": "Monitoring",
+    "findings": [],
+    "questions": [
+      {
+        "question": "A patient deteriorates on therapy despite reporting adherence. What is best?",
+        "answer": "Review doses, interactions, absorption, resistance and alternative diagnoses — A structured reassessment identifies ineffective treatment and other causes.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Review doses, interactions, absorption, resistance and alternative diagnoses",
+        "correct": true
+      },
+      {
+        "text": "Assume cure",
+        "correct": false
+      },
+      {
+        "text": "Add one arbitrary antibiotic",
+        "correct": false
+      },
+      {
+        "text": "Ignore until the end of treatment",
+        "correct": false
+      }
+    ],
+    "explanation": "A structured reassessment identifies ineffective treatment and other causes.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-095",
+    "title": "Life-threatening haemoptysis requires what first priority?",
+    "scenario": "Life-threatening haemoptysis requires what first priority?",
+    "system": "Complications",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Life-threatening haemoptysis requires what first priority?",
+        "answer": "Airway, breathing and circulation with urgent specialist control — Airway obstruction and respiratory failure can kill before blood loss alone does.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Airway, breathing and circulation with urgent specialist control",
+        "correct": true
+      },
+      {
+        "text": "Outpatient TST",
+        "correct": false
+      },
+      {
+        "text": "Routine six-month follow-up only",
+        "correct": false
+      },
+      {
+        "text": "Pyridoxine alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Airway obstruction and respiratory failure can kill before blood loss alone does.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-096",
+    "title": "A fungal ball in a residual TB cavity suggests what?",
+    "scenario": "A fungal ball in a residual TB cavity suggests what?",
+    "system": "Complications",
+    "findings": [],
+    "questions": [
+      {
+        "question": "A fungal ball in a residual TB cavity suggests what?",
+        "answer": "Aspergilloma — Assess haemoptysis and chronic pulmonary aspergillosis; not all residual cavity symptoms are TB relapse.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Aspergilloma",
+        "correct": true
+      },
+      {
+        "text": "Latent infection alone",
+        "correct": false
+      },
+      {
+        "text": "Isoniazid neuropathy",
+        "correct": false
+      },
+      {
+        "text": "A normal healing requirement",
+        "correct": false
+      }
+    ],
+    "explanation": "Assess haemoptysis and chronic pulmonary aspergillosis; not all residual cavity symptoms are TB relapse.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-097",
+    "title": "A Rasmussen aneurysm involves which vessel system?",
+    "scenario": "A Rasmussen aneurysm involves which vessel system?",
+    "system": "Complications",
+    "findings": [],
+    "questions": [
+      {
+        "question": "A Rasmussen aneurysm involves which vessel system?",
+        "answer": "Pulmonary artery adjacent to a cavity — This pulmonary-artery pseudoaneurysm is an important cause of haemoptysis.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Pulmonary artery adjacent to a cavity",
+        "correct": true
+      },
+      {
+        "text": "Coronary artery only",
+        "correct": false
+      },
+      {
+        "text": "Portal vein only",
+        "correct": false
+      },
+      {
+        "text": "Carotid artery only",
+        "correct": false
+      }
+    ],
+    "explanation": "This pulmonary-artery pseudoaneurysm is an important cause of haemoptysis.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-098",
+    "title": "A positive IGRA in a patient with uveitis means what?",
+    "scenario": "A positive IGRA in a patient with uveitis means what?",
+    "system": "Extrapulmonary",
+    "findings": [],
+    "questions": [
+      {
+        "question": "A positive IGRA in a patient with uveitis means what?",
+        "answer": "Ocular TB still requires clinicopathological assessment — Immune sensitisation alone cannot establish the cause of ocular inflammation.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Ocular TB still requires clinicopathological assessment",
+        "correct": true
+      },
+      {
+        "text": "Ocular TB is proven",
+        "correct": false
+      },
+      {
+        "text": "Ethambutol toxicity is proven",
+        "correct": false
+      },
+      {
+        "text": "All other causes are excluded",
+        "correct": false
+      }
+    ],
+    "explanation": "Immune sensitisation alone cannot establish the cause of ocular inflammation.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-099",
+    "title": "Eligible confirmed isoniazid-resistant, rifampicin-susceptible TB often uses which WHO regimen?",
+    "scenario": "Eligible confirmed isoniazid-resistant, rifampicin-susceptible TB often uses which WHO regimen?",
+    "system": "Resistance",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Eligible confirmed isoniazid-resistant, rifampicin-susceptible TB often uses which WHO regimen?",
+        "answer": "Rifampicin, ethambutol, pyrazinamide and levofloxacin for six months — Check additional resistance, contraindications and site-specific requirements before selection.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Rifampicin, ethambutol, pyrazinamide and levofloxacin for six months",
+        "correct": true
+      },
+      {
+        "text": "Isoniazid alone",
+        "correct": false
+      },
+      {
+        "text": "Rifampicin alone",
+        "correct": false
+      },
+      {
+        "text": "BPaL for every case",
+        "correct": false
+      }
+    ],
+    "explanation": "Check additional resistance, contraindications and site-specific requirements before selection.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  },
+  {
+    "id": "SV-TB-MCQ-100",
+    "title": "Persistent cough after completed TB treatment should prompt what?",
+    "scenario": "Persistent cough after completed TB treatment should prompt what?",
+    "system": "Monitoring",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Persistent cough after completed TB treatment should prompt what?",
+        "answer": "Assessment for recurrence and post-TB lung disease — Bronchiectasis, airflow obstruction, fungal disease and recurrence need different management.",
+        "marks": 1
+      }
+    ],
+    "totalMarks": 1,
+    "options": [
+      {
+        "text": "Assessment for recurrence and post-TB lung disease",
+        "correct": true
+      },
+      {
+        "text": "Automatic lifelong HRZE",
+        "correct": false
+      },
+      {
+        "text": "No evaluation ever",
+        "correct": false
+      },
+      {
+        "text": "Diagnosis of XDR without testing",
+        "correct": false
+      }
+    ],
+    "explanation": "Bronchiectasis, airflow obstruction, fungal disease and recurrence need different management.",
+    "guideline": "https://www.who.int/publications/i/item/9789240125124\nhttps://www.who.int/publications/i/item/9789240125421\nhttps://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html"
+  }
+]

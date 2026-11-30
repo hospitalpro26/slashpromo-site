@@ -27,6 +27,11 @@ enum ToacsCategory {
     CLINICAL_RESP("clinicalresp", "Respiratory Medicine", 15),
     CLINICAL_RESP_SECTION_B("clinicalrespsectionb", "Respiratory System", 15),
     MIXED("mixed", "Mixed Medicine", 10),
+    TB_MCQS("tbmcqs", "TB · MCQs", 100),
+    TB_TOPICS("tbtopics", "TB · Topics", 50),
+    TB_EXTRA("tbextra", "TB · Extrapulmonary TB", 16),
+    TB_GUIDES("tbguides", "TB · Latest Guidelines", 5),
+    TB_RADIOLOGY("tbradiology", "TB · Radiology", 7),
     CRITERIA("criteria", "Diagnostic Criteria", 52);
 
     final String id;
@@ -42,6 +47,8 @@ enum ToacsCategory {
     String stationFileName() {
         return this == MIXED ? "toacs.json" : "toacs-" + id + ".json";
     }
+
+    boolean isTuberculosis() { return id.startsWith("tb"); }
 
     boolean isLongCase() {
         return this == CLINICAL_CARDIO || this == CLINICAL_RESP || this == CLINICAL_RESP_SECTION_B;
@@ -67,7 +74,7 @@ enum ToacsCategory {
     }
 
     boolean hasImages() {
-        return this == ECG || this == INSTRUMENTS || isCt() || isMri() || isRadiograph();
+        return this == TB_RADIOLOGY || this == ECG || this == INSTRUMENTS || isCt() || isMri() || isRadiograph();
     }
 
     String imageKey() {
