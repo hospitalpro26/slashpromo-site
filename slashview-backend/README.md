@@ -2,7 +2,7 @@
 Standalone Cloudflare Worker and dedicated D1 database. Never bind the Slashpromo Q&A database. No credentials in source. This is a review-only foundation, not a production service.
 - Create a separate D1 database, apply schema.sql, copy wrangler.example.toml to a local wrangler.toml with its actual ID, and deploy only after review.
 - Pending accounts cannot log in. Email verification delivery, administrator approval UI, subscription entitlement checks, device limits and Android authentication UI are subsequent work. No approval bypass or bootstrap public endpoint.
-- Passwords use salted PBKDF2-SHA256 (600000 iterations); opaque session tokens are hashed at rest and expire after 30 days of inactivity for updated Android clients. A valid session renews when used from its original installation. Logout, password reset and device reset revoke access. Rate limits are persisted in D1. Validate real Worker CPU limits and abuse protections before launch.
+- Passwords use salted PBKDF2-SHA256 (600000 iterations); opaque session tokens are hashed at rest and use persistent sign-in for updated Android clients. Persistent sessions require the original installation identifier on authenticated requests and stay valid until logout or revocation. Older clients retain the 24-hour expiry. Rate limits are persisted in D1. Validate real Worker CPU limits and abuse protections before launch.
 - Do not enable mandatory login until owner access, verification, recovery, data-preserving offline access and subscription expiry are tested.
 - Add scheduled cleanup of expired sessions/rate-limit buckets, email verification and password reset, admin MFA and audit log before public access. Existing Android application ID and library files must remain unchanged.
 - Approved policy: three calendar months from approval, $1 monthly, two devices, manual payment initially; no deletion of personal books on expiry.
@@ -12,3 +12,5 @@ Use Android Credential Manager with Google ID tokens and a dedicated Slashview O
 
 ## Review dashboard and consent
 admin-preview.html is a local review client, not a deployed admin route. Serve it only behind authenticated administrator access with MFA, same-origin API, audit logging and secure headers. The operator token is an interim review mechanism, not a production administrator identity. Registration defaults off and requires explicit consent flags and review-1 policy version; replace this version with finalized published policy versions before enabling. No marketing opt-in is collected yet. Google token validation and Android Credential Manager remain pending OAuth setup and implementation.
+
+Apply migration `0010_persistent_sessions.sql` before deploying the updated Worker. An updated Android installation upgrades a still-valid legacy session on its next authenticated request. Expired legacy sessions require a fresh login to enroll.

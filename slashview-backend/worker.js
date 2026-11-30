@@ -27,19 +27,17 @@ async function ownerMembership(env,account){
  if(identity&&env.OWNER_GOOGLE_SUBJECT&&identity.subject===env.OWNER_GOOGLE_SUBJECT)return {...account,owner_lifetime:1};
  return account;
 }
-const daySeconds = 86400;
-const sessionLifetime = 30 * daySeconds;
-
-async function createSession(env,account,deviceId){
+async function createSession(env,account,deviceId,installation){
  if(typeof deviceId!=="string"||!/^[a-f0-9]{64}$/.test(deviceId))return json({error:"Installation identifier required"},400);
- const device=await digest(deviceId), token=random(32), hash=await digest(token), expires=Math.floor(Date.now()/1000)+sessionLifetime;
+ const device=await digest(deviceId), token=random(32), hash=await digest(token), expires=Math.floor(Date.now()/1000)+86400;
+ const persistent=installation===deviceId?1:0;
  const results=await env.DB.batch([
   env.DB.prepare("INSERT INTO devices(account_id,device_hash,created_at) SELECT ?,?,? WHERE EXISTS(SELECT 1 FROM accounts WHERE id=? AND status='approved') AND ((SELECT COUNT(*) FROM devices WHERE account_id=?)<2 OR EXISTS(SELECT 1 FROM devices WHERE account_id=? AND device_hash=?)) ON CONFLICT(account_id,device_hash) DO NOTHING").bind(account.id,device,new Date().toISOString(),account.id,account.id,account.id,device),
   env.DB.prepare("DELETE FROM sessions WHERE account_id=? AND device_hash=?").bind(account.id,device),
-  env.DB.prepare("INSERT INTO sessions(token_hash,account_id,expires_at,device_hash) SELECT ?,?,?,? WHERE EXISTS(SELECT 1 FROM devices WHERE account_id=? AND device_hash=?) AND EXISTS(SELECT 1 FROM accounts WHERE id=? AND status='approved' AND email_verified_at IS NOT NULL)").bind(hash,account.id,expires,device,account.id,device,account.id)
+  env.DB.prepare("INSERT INTO sessions(token_hash,account_id,expires_at,device_hash,persistent) SELECT ?,?,?,?,? WHERE EXISTS(SELECT 1 FROM devices WHERE account_id=? AND device_hash=?) AND EXISTS(SELECT 1 FROM accounts WHERE id=? AND status='approved' AND email_verified_at IS NOT NULL)").bind(hash,account.id,expires,device,persistent,account.id,device,account.id)
  ]);
  if(results[2].meta.changes!==1)return json({error:"Device limit reached or account unavailable"},403);
- return json({token,expires_at:expires});
+ return json({token,expires_at:persistent?null:expires});
 }
 async function readJson(req,max=4096){
  if(!req.headers.get("Content-Type")?.startsWith("application/json"))return null;
@@ -166,7 +164,7 @@ export default {
  async scheduled(event,env,ctx){
   const now=Math.floor(Date.now()/1000);
   await env.DB.batch([
-   env.DB.prepare("DELETE FROM sessions WHERE expires_at<=?").bind(now),
+   env.DB.prepare("DELETE FROM sessions WHERE persistent=0 AND expires_at<=?").bind(now),
    env.DB.prepare("DELETE FROM rate_limits WHERE expires_at<=?").bind(now),
    env.DB.prepare("DELETE FROM account_tokens WHERE expires_at<=?").bind(now),
    env.DB.prepare("DELETE FROM google_nonces WHERE expires_at<=?").bind(now)
@@ -215,11 +213,11 @@ export default {
      env.DB.prepare("INSERT INTO accounts(id,email,name,password_hash,salt,email_verified_at,terms_version,privacy_version,pricing_version,consent_at,status,approved_at,trial_until) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)").bind(id,email,name,random(32),random(32),stamp,"review-1","review-1","review-1",stamp,"approved",stamp,end.toISOString()),
      env.DB.prepare("INSERT INTO google_identities(subject,account_id) VALUES (?,?)").bind(claims.sub,id),env.DB.prepare("INSERT INTO account_profiles(account_id,city,address,whatsapp) VALUES (?,?,?,?)").bind(id,...profile)
     ]);
-    return createSession(env,{id},input.deviceId);
+    return createSession(env,{id},input.deviceId,req.headers.get("X-Slashview-Installation"));
    }
    if(account.status!=="approved"||!account.email_verified_at)return json({status:account.status,error:"Account approval required"},403);
    if(entitlement(await ownerMembership(env,account))==="expired")return json({error:"Membership expired",membership:"expired"},403);
-   return createSession(env,account,input.deviceId);
+   return createSession(env,account,input.deviceId,req.headers.get("X-Slashview-Installation"));
   }
   if(req.method==="POST" && ["/v1/verification/request","/v1/verification/confirm","/v1/recovery/request","/v1/recovery/confirm"].includes(path)){
    if(await limited(env.DB,"mail-ip:"+ip,15,900))return json({error:"Try again later"},429);
@@ -316,7 +314,7 @@ export default {
    if(!account||!equal(hash,account.password_hash))return json({error:"Invalid credentials"},401);
    if(account.status!=="approved"||!account.email_verified_at)return json({status:account.status,error:"Account approval and email verification required"},403);
    if(entitlement(await ownerMembership(env,account))==="expired")return json({error:"Membership expired",membership:"expired"},403);
-   return createSession(env,account,input.deviceId);
+   return createSession(env,account,input.deviceId,req.headers.get("X-Slashview-Installation"));
   }
   const messageRoute = path === "/v1/messages" || path.startsWith("/v1/messages/");
   const ownerAction=["/v1/owner/approve","/v1/owner/devices/reset"].includes(path);
@@ -324,19 +322,23 @@ export default {
    const auth=req.headers.get("Authorization")||"";
    if(!/^Bearer [a-f0-9]{64}$/.test(auth))return json({error:"Unauthorized"},401);
    const hash=await digest(auth.slice(7));
-   if(path==="/v1/logout"&&req.method==="POST"){await env.DB.prepare("DELETE FROM sessions WHERE token_hash=?").bind(hash).run();return json({message:"Signed out"});}
+   const device=req.headers.get("X-Slashview-Installation")||"";
+   const deviceHash=/^[a-f0-9]{64}$/.test(device)?await digest(device):"";
+   if(path==="/v1/logout"&&req.method==="POST"){
+    const result=await env.DB.prepare("DELETE FROM sessions WHERE token_hash=? AND (persistent=0 OR device_hash=?)").bind(hash,deviceHash).run();
+    return result.meta.changes===1?json({message:"Signed out"}):json({error:"Unauthorized"},401);
+   }
    if(!messageRoute && !ownerAction && path!=="/v1/owner/screenshot-policy" && (!["/v1/me","/v1/owner/summary"].includes(path)||req.method!=="GET"))return json({error:"Not found"},404);
    const now=Math.floor(Date.now()/1000);
-   const account=await env.DB.prepare("SELECT a.id,a.name,a.email,a.status,a.email_verified_at,a.trial_until,a.paid_until,s.device_hash,s.expires_at FROM accounts a JOIN sessions s ON s.account_id=a.id WHERE s.token_hash=? AND s.expires_at>? AND EXISTS(SELECT 1 FROM devices d WHERE d.account_id=a.id AND d.device_hash=s.device_hash)").bind(hash,now).first();
+   const account=await env.DB.prepare("SELECT a.id,a.name,a.email,a.status,a.email_verified_at,a.trial_until,a.paid_until,s.device_hash,s.persistent FROM accounts a JOIN sessions s ON s.account_id=a.id WHERE s.token_hash=? AND ((s.persistent=0 AND s.expires_at>?) OR (s.persistent=1 AND s.device_hash=?)) AND EXISTS(SELECT 1 FROM devices d WHERE d.account_id=a.id AND d.device_hash=s.device_hash)").bind(hash,now,deviceHash).first();
    if(!account||account.status!=="approved"||!account.email_verified_at)return json({error:"Unauthorized"},401);
-   const device=req.headers.get("X-Slashview-Installation")||"";
-   const verifiedDevice=/^[a-f0-9]{64}$/.test(device)&&await digest(device)===account.device_hash;
-   if(verifiedDevice&&account.expires_at<=now+sessionLifetime-daySeconds){
-    await env.DB.prepare("UPDATE sessions SET expires_at=? WHERE token_hash=? AND expires_at>? AND expires_at<?")
-     .bind(now+sessionLifetime,hash,now,now+sessionLifetime).run();
+   const verifiedDevice=deviceHash===account.device_hash;
+   if(verifiedDevice&&account.persistent===0){
+    await env.DB.prepare("UPDATE sessions SET persistent=1 WHERE token_hash=? AND persistent=0 AND expires_at>?")
+     .bind(hash,now).run();
    }
    delete account.device_hash;
-   delete account.expires_at;
+   delete account.persistent;
    const membership=entitlement(await ownerMembership(env,account));
    if(ownerAction){
     if(membership!=="owner"||env.REVIEW_ADMIN_ENABLED!=="true"||!verifiedDevice)return json({error:"Forbidden"},403);

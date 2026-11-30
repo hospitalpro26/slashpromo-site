@@ -70,6 +70,8 @@ final class AccountClient {
    c.setRequestProperty("Accept","application/json");
    if(token!=null&&!token.isEmpty()){
     c.setRequestProperty("Authorization","Bearer "+token);
+   }
+   if((token!=null&&!token.isEmpty())||path.equals("/v1/login")||path.equals("/v1/google/login")){
     c.setRequestProperty("X-Slashview-Installation",deviceId());
    }
    if(payload!=null){c.setRequestMethod("POST");c.setDoOutput(true);c.setRequestProperty("Content-Type","application/json");byte[] data=payload.toString().getBytes(StandardCharsets.UTF_8);c.setFixedLengthStreamingMode(data.length);try(java.io.OutputStream out=c.getOutputStream()){out.write(data);}}
