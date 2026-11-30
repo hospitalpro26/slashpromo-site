@@ -1196,11 +1196,11 @@ public final class LibraryActivity extends Activity {
                 .setNegativeButton("Close", null).show();
     }
 
-    private void showAdditionalQuestions(String questions, String summary) {
+    private void showAdditionalQuestions(String questions, String summary, boolean blueHeadings) {
         LinearLayout content = new LinearLayout(this);
         content.setOrientation(LinearLayout.VERTICAL);
         content.setPadding(dp(24), dp(12), dp(24), dp(12));
-        addCaseAnswer(content, questions, true);
+        addCaseAnswer(content, questions, true, blueHeadings);
         if (!summary.isEmpty()) {
             TextView revision = label("Rapid revision", 18);
             revision.setTypeface(null, android.graphics.Typeface.BOLD);
@@ -1214,6 +1214,10 @@ public final class LibraryActivity extends Activity {
     }
 
     private void addCaseAnswer(LinearLayout container, String text, boolean formatLongCase) {
+        addCaseAnswer(container, text, formatLongCase, false);
+    }
+
+    private void addCaseAnswer(LinearLayout container, String text, boolean formatLongCase, boolean blueHeadings) {
         if (formatLongCase) {
             java.util.regex.Matcher pairs = java.util.regex.Pattern.compile(
                     "(?ms)^[\\t ]*(Q\\..*?)^[\\t ]*(A\\..*?)(?=^[\\t ]*Q\\.|\\z)")
@@ -1223,8 +1227,15 @@ public final class LibraryActivity extends Activity {
                     container.addView(longCaseAnswer(text.substring(0, pairs.start()).trim(), true));
                 }
                 do {
-                    container.addView(longCaseAnswer(pairs.group(1).trim(), true));
+                    String questionText = pairs.group(1).trim();
+                    TextView question = blueHeadings ? label(questionText, 16) : longCaseAnswer(questionText, true);
+                    if (blueHeadings) {
+                        question.setTextColor(0xff144ba1);
+                        question.setTypeface(null, android.graphics.Typeface.BOLD);
+                    }
+                    container.addView(question);
                     TextView answer = longCaseAnswer(pairs.group(2).trim(), true);
+                    if (blueHeadings) applyVivaHighlights(answer);
                     answer.setVisibility(View.GONE);
                     Button revealAnswer = new Button(this);
                     revealAnswer.setAllCaps(false);
@@ -1242,6 +1253,23 @@ public final class LibraryActivity extends Activity {
         TextView answer = longCaseAnswer(text, formatLongCase);
         android.text.util.Linkify.addLinks(answer, android.text.util.Linkify.WEB_URLS);
         container.addView(answer);
+    }
+
+    private void applyVivaHighlights(TextView answer) {
+        android.text.SpannableString text = new android.text.SpannableString(answer.getText());
+        java.util.regex.Matcher highlights = java.util.regex.Pattern.compile(
+                "(?m)^Exam pearl:.*$|(?:[<>]=? *)?\\d[\\d,.]*(?:[–-]\\d[\\d,.]*)?(?: +(?:mg|micrograms|times ULN|g/dL|%)(?:/[^ ,;]+)?)?")
+                .matcher(text);
+        int flags = android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE;
+        while (highlights.find()) {
+            text.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD),
+                    highlights.start(), highlights.end(), flags);
+            if (highlights.group().startsWith("Exam pearl:")) {
+                text.setSpan(new android.text.style.ForegroundColorSpan(0xffb42318),
+                        highlights.start(), highlights.end(), flags);
+            }
+        }
+        answer.setText(text);
     }
 
     private TextView longCaseAnswer(String value, boolean formatLongCase) {
@@ -1458,7 +1486,8 @@ public final class LibraryActivity extends Activity {
                 String additionalQuestions = station.optString("additionalQuestions");
                 if (!additionalQuestions.isEmpty()) {
                     button("Additional questions", () -> showAdditionalQuestions(
-                            additionalQuestions, station.optString("additionalQuestionSummary")));
+                            additionalQuestions, station.optString("additionalQuestionSummary"),
+                            "blue".equals(station.optString("additionalQuestionStyle"))));
                 }
                 int count = stationPacks.get(section).length();
                 if (number + 1 < count) button("Next station", () -> openStation(section, number + 1));
