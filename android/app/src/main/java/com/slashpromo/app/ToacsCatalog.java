@@ -36,11 +36,20 @@ final class ToacsCatalog {
     static ToacsCatalog fetchLatest() throws Exception {
         String root = "https://api.github.com/repos/hospitalpro26/slashpromo-site/releases?per_page=30";
         JSONArray releases = new JSONArray(new String(fetch(root, 2_000_000), StandardCharsets.UTF_8));
+        // GitHub's release list can place older study packs ahead of newer releases.
+        java.util.List<JSONObject> studyReleases = new java.util.ArrayList<>();
         for (int i = 0; i < releases.length(); i++) {
             JSONObject release = releases.getJSONObject(i);
             String tag = release.optString("tag_name");
-            if (!tag.matches("study-packs-[a-f0-9]{24}") || release.optBoolean("draft")
-                    || !release.optBoolean("prerelease")) continue;
+            if (tag.matches("study-packs-[a-f0-9]{24}") && !release.optBoolean("draft")
+                    && release.optBoolean("prerelease")) {
+                studyReleases.add(release);
+            }
+        }
+        studyReleases.sort(java.util.Comparator.comparing(
+                (JSONObject release) -> release.optString("published_at")).reversed());
+        for (JSONObject release : studyReleases) {
+            String tag = release.optString("tag_name");
             JSONArray assets = release.getJSONArray("assets");
             for (int j = 0; j < assets.length(); j++) {
                 JSONObject asset = assets.getJSONObject(j);
