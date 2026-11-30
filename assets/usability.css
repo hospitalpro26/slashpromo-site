@@ -1,0 +1,40 @@
+/* Shared public-page usability improvements; retain each page's visual identity. */
+html{scroll-padding-top:6rem}
+main :is(h1,h2,h3,[id]){scroll-margin-top:6rem}
+main :is(h1,h2,h3,p,li){overflow-wrap:break-word}
+:where(a,button,input,select,textarea,summary):focus-visible{outline:3px solid #087b80;outline-offset:3px}
+/* Author display rules must not expose hidden search, menu or error states. */
+[hidden]:not([hidden="until-found"]){display:none!important}
+body nav.sp-quicknav[data-sp-city-nav] .sp-quicknav-inner{gap:0 8px!important;scrollbar-width:thin!important;padding:3px!important}
+body nav.sp-quicknav[data-sp-city-nav] .sp-quicknav-inner::-webkit-scrollbar{display:block!important;height:4px}
+body nav.sp-quicknav[data-sp-city-nav] a{min-height:44px;display:inline-flex!important;align-items:center;padding:6px 8px;font-size:.875rem!important}
+body nav.sp-quicknav[data-sp-city-nav] p.sp-quicknav-message{font-size:.875rem!important}
+:is(.navlinks,.nav)[data-nav].open{max-height:calc(100dvh - 90px);overflow-y:auto;overscroll-behavior:contain}
+:is(.menu-toggle,.menu)[data-menu-toggle]{min-width:44px;min-height:44px}
+:is(.sp-search-field,.search-panel) :is(input,select){min-width:0;max-width:100%;font-size:1rem!important;min-height:44px}
+.sp-wa-query-form :is(input,textarea){font-size:1rem!important}
+.sp-wa-query-form label,.sp-wa-submit{font-size:.875rem!important}
+.sp-wa-query-close{width:44px;height:44px}
+.sp-wa-privacy,.sp-wa-source span{font-size:.875rem!important;line-height:1.6!important}
+.home-20261118 .tag{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+.home-20261118 #resetDoctors{margin:12px 0}
+.home-20261118 .doctor-top>div{min-width:0}
+@media(max-width:600px){
+ .breadcrumbs{font-size:.875rem;gap:8px;line-height:1.7}
+ .breadcrumbs a{padding:6px 0}
+ .sp-team-whatsapp-float{width:52px;min-height:52px;padding:12px;justify-content:center;right:12px}
+ .sp-team-whatsapp-float .sp-team-whatsapp-copy{display:none}
+ .sp-team-whatsapp-float .sp-team-whatsapp-mark{width:26px;height:26px}
+ :is(.site-footer,.full-footer){padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+}
+/* Installed web app tabs and the contact button must not overlap. */
+@media(display-mode:standalone) and (max-width:767px){
+ .sp-team-whatsapp-float{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+ .sp-wa-query-panel{bottom:calc(150px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 175px)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+/* Long package action labels must not widen the single-column mobile grid. */
+.sp-sukkur-packages .sp-package-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sp-sukkur-packages .sp-package-card{min-width:0}
+.sp-sukkur-packages .sp-package-actions a{white-space:normal;overflow-wrap:anywhere;min-width:0}
+@media(max-width:760px){.sp-sukkur-packages .sp-package-grid{grid-template-columns:minmax(0,1fr)}}

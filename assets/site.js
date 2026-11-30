@@ -30,6 +30,11 @@
     link.textContent="Sheikhupura";
     quickLinks.append(sep,link);
   }
+  if(quickLinks && !quickLinks.querySelector('[data-city-shortcut="all"]')){
+    const allCities=document.createElement("a");
+    allCities.href="/cities/";allCities.dataset.cityShortcut="all";allCities.textContent="All cities";
+    quickLinks.prepend(allCities);
+  }
   const activeShortcut=location.pathname==="/"
     ? "home"
     : location.pathname.match(/^\/(?:doctors\/|hospitals\/)?(sukkur|khairpur|karachi|hyderabad|shikarpur|pano-aqil|ghotki|ratodero|larkana|lahore|sheikhupura)(?:\/|$)/i)?.[1]?.toLowerCase();
@@ -46,8 +51,10 @@
   if(navButton&&nav){
     const close=()=>{nav.classList.remove("open");navButton.setAttribute("aria-expanded","false");document.body.classList.remove("menu-open");};
     navButton.addEventListener("click",()=>{const open=nav.classList.toggle("open");navButton.setAttribute("aria-expanded",String(open));document.body.classList.toggle("menu-open",open);});
+    document.addEventListener("pointerdown",event=>{if(!nav.contains(event.target)&&!navButton.contains(event.target))close();});
+    nav.addEventListener("focusout",event=>{if(event.relatedTarget&&!nav.contains(event.relatedTarget)&&event.relatedTarget!==navButton)close();});
     nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",close));
-    document.addEventListener("keydown",e=>{if(e.key==="Escape")close();});
+    document.addEventListener("keydown",e=>{if(e.key==="Escape"&&nav.classList.contains("open")){close();navButton.focus();}});
   }
   document.querySelectorAll("[data-year]").forEach(el=>el.textContent=String(new Date().getFullYear()));
   const search=document.querySelector("[data-spot-search]");
