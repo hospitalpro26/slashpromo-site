@@ -1,0 +1,47 @@
+package com.slashpromo.app;
+
+import android.app.Activity;
+import android.app.Application;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ExecutorService;
+
+public final class SlashviewApplication extends Application implements Application.ActivityLifecycleCallbacks {
+    private final Handler main = new Handler(Looper.getMainLooper());
+    private final ExecutorService worker = Executors.newSingleThreadExecutor();
+    private int started;
+    private boolean fetching;
+    private final Runnable refresh = new Runnable() {
+        @Override public void run() {
+            if (started == 0) return;
+            if (!fetching) {
+                fetching = true;
+                long revision = ScreenshotPolicy.revision();
+                worker.execute(() -> {
+                    try {
+                        AccountClient.Result result = new AccountClient(SlashviewApplication.this)
+                                .request("/v1/screenshot-policy", null, "");
+                        if (result.ok() && result.body.opt("allowScreenshots") instanceof Boolean)
+                            ScreenshotPolicy.saveIfCurrent(SlashviewApplication.this,
+                                    result.body.getBoolean("allowScreenshots"), revision);
+                    } catch (Exception ignored) { /* Preserve the last verified setting offline. */ }
+                    finally { main.post(() -> fetching = false); }
+                });
+            }
+            main.postDelayed(this, 60000);
+        }
+    };
+    @Override public void onCreate() { super.onCreate(); registerActivityLifecycleCallbacks(this); }
+    @Override public void onActivityCreated(Activity a, Bundle b) { ScreenshotPolicy.apply(this, a.getWindow()); }
+    @Override public void onActivityStarted(Activity a) {
+        ScreenshotPolicy.apply(this, a.getWindow());
+        if (started++ == 0) { main.removeCallbacks(refresh); main.post(refresh); }
+    }
+    @Override public void onActivityResumed(Activity a) { ScreenshotPolicy.apply(this, a.getWindow()); }
+    @Override public void onActivityStopped(Activity a) { if (--started == 0) main.removeCallbacks(refresh); }
+    @Override public void onActivityPaused(Activity a) {}
+    @Override public void onActivitySaveInstanceState(Activity a, Bundle b) {}
+    @Override public void onActivityDestroyed(Activity a) {}
+}

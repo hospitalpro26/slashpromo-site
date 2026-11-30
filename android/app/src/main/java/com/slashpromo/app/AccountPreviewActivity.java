@@ -49,6 +49,13 @@ public class AccountPreviewActivity extends Activity {
   if(mode.equals("Message Centre")){
    new MessageCentre(this,body,status,client,worker).open();
   }else if(mode.equals("Owner Centre")){
+   label("Screenshots",18);
+   label("Choose whether screenshots and screen recording are allowed in updated apps. Devices sync online and keep the last setting offline.",14);
+   TextView policyStatus=new TextView(this);policyStatus.setTextSize(16);body.addView(policyStatus);
+   Button allow=button("Allow screenshots",()->{}),block=button("Block screenshots",()->{});
+   allow.setOnClickListener(v->screenshotSetting(policyStatus,allow,block,Boolean.TRUE));
+   block.setOnClickListener(v->screenshotSetting(policyStatus,allow,block,Boolean.FALSE));
+   screenshotSetting(policyStatus,allow,block,null);
    label("Private account statistics",18);Button refresh=button("Refresh statistics",()->{});refresh.setOnClickListener(v->call(refresh,status,"/v1/owner/summary",null,true));refresh.setEnabled(AccountClient.ENABLED);call(refresh,status,"/v1/owner/summary",null,true);
   }else if(mode.equals("Membership")){
    Button check=button("Check membership",()->{});check.setOnClickListener(v->call(check,status,"/v1/me",null,true));check.setEnabled(AccountClient.ENABLED);
@@ -75,6 +82,22 @@ public class AccountPreviewActivity extends Activity {
    label("Register with Google for automatic approval and three months free. Email/password registration is not yet available.",14);
   }
   button("Register",()->screen("Register"));button("Sign in",()->screen("Sign in"));button("Verify email",()->screen("Verify email"));button("Forgot password",()->screen("Reset password"));button("Membership",()->screen("Membership"));button("Message Centre",()->screen("Message Centre")).setEnabled(AccountClient.ENABLED);button("Help & Support",()->startActivity(new android.content.Intent(this,SupportActivity.class)));button("Return to library",this::finish);
+ }
+ private void screenshotSetting(TextView status,Button allow,Button block,Boolean choice){
+  int version=generation;allow.setEnabled(false);block.setEnabled(false);status.setText("Connecting…");
+  worker.execute(()->{
+   String message;
+   try{
+    AccountClient.Result response=client.request(choice==null?"/v1/screenshot-policy":"/v1/owner/screenshot-policy",choice==null?null:data("allowScreenshots",choice),choice==null?"":client.session());
+    if(response.ok() && response.body.opt("allowScreenshots") instanceof Boolean){
+     boolean enabled=response.body.getBoolean("allowScreenshots");
+     ScreenshotPolicy.save(this,enabled);
+     message=(choice==null?"Current setting: ":"Saved: ")+(enabled?"screenshots allowed":"screenshots blocked");
+    }else message=response.body.optString("error","Could not save screenshot setting.");
+   }catch(Exception e){message="Could not connect. Screenshot setting unchanged.";}
+   final String result=message;
+   runOnUiThread(()->{if(!isFinishing()&&!isDestroyed()&&generation==version){status.setText(result);allow.setEnabled(true);block.setEnabled(true);}});
+  });
  }
  private void googleSignIn(Button button,TextView status){
   if(!AccountClient.ENABLED||GOOGLE_CLIENT_ID.isEmpty())return;
@@ -111,6 +134,6 @@ public class AccountPreviewActivity extends Activity {
    }).show();
  }
  private java.util.concurrent.Executor getMainExecutorCompat(){return command->runOnUiThread(command);}
- @Override public void onCreate(Bundle b){super.onCreate(b);client=new AccountClient(this);getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);screen(client.session().isEmpty()?"Sign in":"Membership");}
+ @Override public void onCreate(Bundle b){super.onCreate(b);client=new AccountClient(this);ScreenshotPolicy.apply(this,getWindow());screen(client.session().isEmpty()?"Sign in":"Membership");}
  @Override protected void onDestroy(){generation++;if(googleCancel!=null)googleCancel.cancel();worker.shutdown();super.onDestroy();}
 }

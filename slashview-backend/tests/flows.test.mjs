@@ -88,7 +88,21 @@ test('owner summary fails closed and lifetime exemption requires configured Goog
  const summary=await call(env,'/v1/owner/summary',null,auth);
  assert.equal(summary.status,200);assert.equal(summary.body.counts.total,1);
  assert.equal(summary.body.recent[0].email,undefined);
+ assert.equal((await call(env,'/v1/screenshot-policy')).body.allowScreenshots,false);
+ assert.equal((await call(env,'/v1/owner/screenshot-policy',{allowScreenshots:true})).status,401);
+ assert.equal((await call(env,'/v1/owner/screenshot-policy',{allowScreenshots:'true'},auth)).status,400);
+ assert.equal((await call(env,'/v1/owner/screenshot-policy',null,auth)).status,405);
+ assert.equal((await call(env,'/v1/owner/screenshot-policy',{allowScreenshots:true},auth)).status,200);
+ assert.equal((await call(env,'/v1/screenshot-policy')).body.allowScreenshots,true);
+ assert.equal((await call(env,'/v1/owner/screenshot-policy',{allowScreenshots:false},auth)).status,200);
+ assert.equal((await call(env,'/v1/screenshot-policy')).body.allowScreenshots,false);
+ assert.equal(db.prepare('SELECT updated_by FROM screenshot_policy').get().updated_by,db.prepare('SELECT id FROM accounts').get().id);
+
  env.OWNER_GOOGLE_SUBJECT='wrong-subject';
+ db.prepare("UPDATE accounts SET trial_until=?").run('2099-01-01T00:00:00.000Z');
+ assert.equal((await call(env,'/v1/owner/screenshot-policy',{allowScreenshots:true},auth)).status,403);
+ assert.equal((await call(env,'/v1/screenshot-policy')).body.allowScreenshots,false);
+ db.prepare("UPDATE accounts SET trial_until=?").run('2000-01-01T00:00:00.000Z');
  assert.equal((await call(env,'/v1/owner/summary',null,auth)).status,403);
  delete env.OWNER_GOOGLE_SUBJECT;
  assert.equal((await call(env,'/v1/me',null,auth)).status,403);

@@ -163,6 +163,10 @@ export default {
    return json({application:"Slashview",service:"Authentication API",status:"online",database:"connected"});
   }
   if(env.AUTH_ENABLED!=="true")return json({error:"Authentication not enabled"},503);
+  if(path==="/v1/screenshot-policy" && req.method==="GET"){
+   const policy=await env.DB.prepare("SELECT allow_screenshots FROM screenshot_policy WHERE id=1").first();
+   return json({allowScreenshots:policy?.allow_screenshots===1});
+  }
   const ip=req.headers.get("CF-Connecting-IP")||"unknown";
   if(req.method==="POST"&&["/v1/google/nonce","/v1/google/login"].includes(path)){
    if(env.GOOGLE_ENABLED!=="true"||!env.GOOGLE_CLIENT_ID)return json({error:"Google sign-in unavailable"},503);
@@ -307,17 +311,25 @@ export default {
    return createSession(env,account,input.deviceId);
   }
   const messageRoute = path === "/v1/messages" || path.startsWith("/v1/messages/");
-  if(messageRoute || ["/v1/me","/v1/logout","/v1/owner/summary"].includes(path)){
+  if(messageRoute || ["/v1/me","/v1/logout","/v1/owner/summary","/v1/owner/screenshot-policy"].includes(path)){
    const auth=req.headers.get("Authorization")||"";
    if(!/^Bearer [a-f0-9]{64}$/.test(auth))return json({error:"Unauthorized"},401);
    const hash=await digest(auth.slice(7));
    if(path==="/v1/logout"&&req.method==="POST"){await env.DB.prepare("DELETE FROM sessions WHERE token_hash=?").bind(hash).run();return json({message:"Signed out"});}
-   if(!messageRoute && (!["/v1/me","/v1/owner/summary"].includes(path)||req.method!=="GET"))return json({error:"Not found"},404);
+   if(!messageRoute && path!=="/v1/owner/screenshot-policy" && (!["/v1/me","/v1/owner/summary"].includes(path)||req.method!=="GET"))return json({error:"Not found"},404);
    const account=await env.DB.prepare("SELECT a.id,a.name,a.email,a.status,a.email_verified_at,a.trial_until,a.paid_until FROM accounts a JOIN sessions s ON s.account_id=a.id WHERE s.token_hash=? AND s.expires_at>? AND EXISTS(SELECT 1 FROM devices d WHERE d.account_id=a.id AND d.device_hash=s.device_hash)").bind(hash,Math.floor(Date.now()/1000)).first();
    if(!account||account.status!=="approved"||!account.email_verified_at)return json({error:"Unauthorized"},401);
    const membership=entitlement(await ownerMembership(env,account));
    if(messageRoute) return await messageCentre(req,env,account,membership==="owner"&&env.REVIEW_ADMIN_ENABLED==="true",path.slice("/v1/messages".length));
    if(membership==="expired")return json({error:"Membership expired",membership},403);
+   if(path==="/v1/owner/screenshot-policy"){
+    if(membership!=="owner"||env.REVIEW_ADMIN_ENABLED!=="true")return json({error:"Forbidden"},403);
+    if(req.method!=="POST")return json({error:"Method not allowed"},405);
+    const input=await readJson(req,1024);
+    if(!input||typeof input.allowScreenshots!=="boolean")return json({error:"Choose allow or block"},400);
+    await env.DB.prepare("INSERT INTO screenshot_policy(id,allow_screenshots,updated_by,updated_at) VALUES (1,?,?,?) ON CONFLICT(id) DO UPDATE SET allow_screenshots=excluded.allow_screenshots,updated_by=excluded.updated_by,updated_at=excluded.updated_at").bind(input.allowScreenshots?1:0,account.id,new Date().toISOString()).run();
+    return json({allowScreenshots:input.allowScreenshots});
+   }
    if(path==="/v1/owner/summary"){
     if(membership!=="owner"||env.REVIEW_ADMIN_ENABLED!=="true")return json({error:"Forbidden"},403);
     const stamp=new Date().toISOString();

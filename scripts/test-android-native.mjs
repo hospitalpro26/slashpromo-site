@@ -60,7 +60,7 @@ for(const marker of ["Downloading update:","Verifying APK integrity and signatur
 console.log("PASS updater diagnostic structural checks");
 
 const library=read("android/app/src/main/java/com/slashpromo/app/LibraryActivity.java");
-for(const marker of ["getNoBackupFilesDir()","FLAG_SECURE","staging.renameTo(volume)","Resume reading","toggleBookmark","goToPage(total)","study.night","volume-","selectedBook"])assert(library.includes(marker),marker);
+for(const marker of ["getNoBackupFilesDir()","ScreenshotPolicy.apply","staging.renameTo(volume)","Resume reading","toggleBookmark","goToPage(total)","study.night","volume-","selectedBook"])assert(library.includes(marker),marker);
 assert(!library.includes("oldBook.delete()"));
 console.log("PASS private study library structural safeguards");
 

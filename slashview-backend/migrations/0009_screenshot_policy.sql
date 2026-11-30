@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS screenshot_policy (id INTEGER PRIMARY KEY CHECK(id=1), allow_screenshots INTEGER NOT NULL CHECK(allow_screenshots IN (0,1)), updated_by TEXT NOT NULL, updated_at TEXT NOT NULL);
