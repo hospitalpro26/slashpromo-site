@@ -559,6 +559,9 @@ public final class LibraryActivity extends Activity {
     private Runnable studyBack;
     private static final String STUDY_UPDATE_RESUME = "offlineStudy.resumeAfterUpdate";
 
+    private static final String STUDY_UPDATE_CLINICAL = "offlineStudy.resumeClinical";
+    private static final String STUDY_UPDATE_LATEST = "offlineStudy.resumeLatest";
+
     private long studyAppVersion() {
         try {
             android.content.pm.PackageInfo info = getPackageManager().getPackageInfo(getPackageName(), 0);
@@ -568,8 +571,10 @@ public final class LibraryActivity extends Activity {
         }
     }
 
-    private void updateForStudyPacks() {
-        prefs().edit().putLong(STUDY_UPDATE_RESUME, studyAppVersion()).apply();
+    private void updateForStudyPacks(boolean latestOnly, boolean clinical) {
+        prefs().edit().putLong(STUDY_UPDATE_RESUME, studyAppVersion())
+                .putBoolean(STUDY_UPDATE_CLINICAL, clinical)
+                .putBoolean(STUDY_UPDATE_LATEST, latestOnly).apply();
         startActivity(new Intent(this, UpdateActivity.class));
     }
 
@@ -719,9 +724,9 @@ public final class LibraryActivity extends Activity {
                     body.addView(label(updateRequired
                             ? "Update Slashview first to download the newest study packs. Reopen the app after installing the update to return here."
                             : "A newer Slashview version is available. You can still download compatible study packs.", 15));
-                    button(updateRequired ? "Update app to unlock new packs" : "Update app now", this::updateForStudyPacks);
+                    button(updateRequired ? "Update app to unlock new packs" : "Update app now", () -> updateForStudyPacks(latestOnly, clinical));
                 } else if (catalogFallback) {
-                    button("Check for an app update", this::updateForStudyPacks);
+                    button("Check for an app update", () -> updateForStudyPacks(latestOnly, clinical));
                 }
                 if (plan.isEmpty()) {
                     status.setText(updateRequired ? "App update required for additional packs."
@@ -1654,8 +1659,11 @@ public final class LibraryActivity extends Activity {
         studyBack = null;
         long resumeVersion = prefs().getLong(STUDY_UPDATE_RESUME, 0);
         if (!busy && resumeVersion > 0 && studyAppVersion() > resumeVersion) {
-            prefs().edit().remove(STUDY_UPDATE_RESUME).apply();
-            bulkToacsMenu(true);
+            boolean clinical = prefs().getBoolean(STUDY_UPDATE_CLINICAL, false);
+            boolean latestOnly = prefs().getBoolean(STUDY_UPDATE_LATEST, true);
+            prefs().edit().remove(STUDY_UPDATE_RESUME)
+                    .remove(STUDY_UPDATE_CLINICAL).remove(STUDY_UPDATE_LATEST).apply();
+            bulkStudyMenu(latestOnly, clinical);
             return;
         }
         endReading();generation++;applyReaderBrightness(false);setFullscreen(false);releaseBitmap();
