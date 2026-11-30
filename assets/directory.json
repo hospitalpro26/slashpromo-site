@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-22",
+  "updatedAt": "2026-11-30",
   "note": "SlashPromo-owned searchable directory. Publicly supplied/profile data must be reviewed before adding or editing; schedules should be verified at the provider.",
   "doctors": [
     {
@@ -8,7 +8,9 @@
       "name": "Dr. Nadia Khan Arbani",
       "gender": "female",
       "city": "Ratodero",
-      "cities": ["Ratodero"],
+      "cities": [
+        "Ratodero"
+      ],
       "specialty": "Consultant Physician & Internal Medicine Specialist",
       "qualifications": "MBBS, FCPS",
       "hospital": "Barkat Clinic",
@@ -1467,6 +1469,22 @@
       "externalProfile": "https://slashcure.com/orthopedic-surgeons/wari/dr-mahboob-ali",
       "hospitalpro": "",
       "kind": "doctor"
+    },
+    {
+      "id": "sukkur-dr-zulfiqar-ali-soomro",
+      "name": "Dr. Zulfiqar Ali Soomro",
+      "city": "Sukkur",
+      "cities": [
+        "Sukkur"
+      ],
+      "specialty": "Consultant Paediatrician & Child Specialist",
+      "hospital": "Dr. Ziauddin Hospital Sukkur; Red Crescent Hospital Sukkur",
+      "qualifications": "MBBS, MCPS, MRCPCH (I)",
+      "url": "/doctors/sukkur/dr-zulfiqar-ali-soomro/",
+      "externalProfile": "https://slashcure.com/paediatricians/sukkur/dr-zulfiqar-ali-soomro",
+      "hospitalpro": "",
+      "kind": "doctor",
+      "area": "Shikarpur Road; Minara Road"
     }
   ],
   "hospitals": [
@@ -1628,7 +1646,8 @@
         "sukkur-dr-dost-muhammad",
         "sukkur-dr-habibullah-maitlo",
         "sukkur-dr-naveed-ahmed-mahar",
-        "sukkur-dr-sajid-khadim"
+        "sukkur-dr-sajid-khadim",
+        "sukkur-dr-zulfiqar-ali-soomro"
       ]
     },
     {
@@ -1683,14 +1702,15 @@
       "name": "Red Crescent Hospital Sukkur",
       "city": "Sukkur",
       "category": "Hospital",
-      "description": "Red Crescent Hospital, Minara Road near SIUT, Sukkur. Published doctor associations include consultant physician and general and laparoscopic surgery services. Verify current schedules with the hospital.",
+      "description": "Red Crescent Hospital, Minara Road near SIUT, Sukkur. Published doctor associations include paediatrics, consultant physician and general and laparoscopic surgery services. Verify current schedules with the hospital.",
       "url": "/hospitals/sukkur/red-crescent-hospital-sukkur/",
       "hospitalpro": "",
       "externalProfile": "",
       "kind": "hospital",
       "linkedDoctorIds": [
         "sukkur-dr-tofique-ahmed-kamboh",
-        "sukkur-dr-aftab-ahmed-mughal"
+        "sukkur-dr-aftab-ahmed-mughal",
+        "sukkur-dr-zulfiqar-ali-soomro"
       ]
     },
     {
