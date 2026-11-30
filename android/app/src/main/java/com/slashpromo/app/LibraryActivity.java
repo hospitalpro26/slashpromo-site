@@ -1123,8 +1123,8 @@ public final class LibraryActivity extends Activity {
         body.addView(label("Learn · Recall · Practise", 18));
         body.addView(label("Download each section when you need it. Study material stays separate from app updates.", 16));
         button("Manage TB downloads", this::tbDownloads);
-        String resumeCategory = prefs().getString("tb.resume.category", "");
-        String resumeId = prefs().getString("tb.resume.id", "");
+        String resumeCategory = prefs().getString("offlineStudy.tb.resume.category", "");
+        String resumeId = prefs().getString("offlineStudy.tb.resume.id", "");
         for (ToacsCategory category : tbCategories()) {
             if (category.id.equals(resumeCategory) && !resumeId.isEmpty())
                 button("Resume last TB item", () -> tbResume(category, resumeId));
@@ -1165,7 +1165,7 @@ public final class LibraryActivity extends Activity {
             java.util.List<org.json.JSONObject> cards = tbCards(category);
             int answered = 0, correct = 0;
             for (org.json.JSONObject card : cards) {
-                int result = prefs().getInt("tb.result." + card.optString("id"), -1);
+                int result = prefs().getInt("offlineStudy.tb.result." + card.optString("id"), -1);
                 if (result >= 0) { answered++; if (result == 1) correct++; }
             }
             body.addView(label(cards.size() + " items" + (category == ToacsCategory.TB_MCQS
@@ -1176,7 +1176,7 @@ public final class LibraryActivity extends Activity {
             });
             if (category == ToacsCategory.TB_MCQS) button("Retry incorrect answers", () -> {
                 java.util.List<org.json.JSONObject> wrong = new java.util.ArrayList<>();
-                for (org.json.JSONObject card : cards) if (prefs().getInt("tb.result." + card.optString("id"), -1) == 0) wrong.add(card);
+                for (org.json.JSONObject card : cards) if (prefs().getInt("offlineStudy.tb.result." + card.optString("id"), -1) == 0) wrong.add(card);
                 if (wrong.isEmpty()) Toast.makeText(this, "No incorrect answers to retry yet.", Toast.LENGTH_SHORT).show();
                 else tbItem(category, wrong, 0);
             });
@@ -1213,7 +1213,7 @@ public final class LibraryActivity extends Activity {
 
     private void tbItem(ToacsCategory category, java.util.List<org.json.JSONObject> cards, int index) {
         org.json.JSONObject card = cards.get(index); String id = card.optString("id");
-        prefs().edit().putString("tb.resume.category", category.id).putString("tb.resume.id", id).apply();
+        prefs().edit().putString("offlineStudy.tb.resume.category", category.id).putString("offlineStudy.tb.resume.id", id).apply();
         studyScreen(card.optString("title", "TB practice"), "Back to " + category.title, () -> tbSection(category));
         body.addView(label((index + 1) + " of " + cards.size() + " · " + card.optString("system"), 15));
         if (index > 0) button("Previous", () -> tbItem(category, cards, index - 1));
@@ -1252,7 +1252,7 @@ public final class LibraryActivity extends Activity {
                 boolean right = options.get((Integer) selected.getTag()).optBoolean("correct");
                 String answer = ""; for (org.json.JSONObject option : options) if (option.optBoolean("correct")) answer = option.optString("text");
                 feedback.setText((right ? "Correct. " : "Not quite. ") + "Answer: " + answer + "\n\n" + card.optString("explanation"));
-                prefs().edit().putInt("tb.result." + id, right ? 1 : 0).apply();
+                prefs().edit().putInt("offlineStudy.tb.result." + id, right ? 1 : 0).apply();
                 submit.setEnabled(false); for (int i = 0; i < choices.getChildCount(); i++) choices.getChildAt(i).setEnabled(false);
             });
             button("Try again", () -> tbItem(category, cards, index));
