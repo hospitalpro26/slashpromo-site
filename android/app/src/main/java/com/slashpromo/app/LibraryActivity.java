@@ -1061,13 +1061,13 @@ public final class LibraryActivity extends Activity {
         if (category.isLongCase()) {
             org.json.JSONArray stages = station.optJSONArray("questions");
             if (stages != null && stages.length() > 0) {
-                button("Jump to history, examination or viva", () -> showLongCaseSections(stages, isAbdullahAsthma(station)));
+                button("Jump to history, examination or viva", () -> showLongCaseSections(stages, category.isLongCase()));
             }
         }
         stationPrompt(section, number, station, 0);
     }
 
-    private void showLongCaseSections(org.json.JSONArray stages, boolean formatAsthma) {
+    private void showLongCaseSections(org.json.JSONArray stages, boolean formatLongCase) {
         String[] titles = new String[stages.length()];
         for (int i = 0; i < titles.length; i++) {
             titles[i] = stages.optJSONObject(i).optString("question");
@@ -1078,18 +1078,25 @@ public final class LibraryActivity extends Activity {
                     LinearLayout content = new LinearLayout(this);
                     content.setOrientation(LinearLayout.VERTICAL);
                     content.setPadding(dp(24), dp(12), dp(24), dp(12));
-                    addCaseAnswer(content, stages.optJSONObject(index).optString("answer"), formatAsthma);
+                    Button revealSection = new Button(this);
+                    revealSection.setAllCaps(false);
+                    revealSection.setText("Reveal section");
+                    content.addView(revealSection);
+                    revealSection.setOnClickListener(view -> {
+                        content.removeView(revealSection);
+                        addCaseAnswer(content, stages.optJSONObject(index).optString("answer"), formatLongCase);
+                    });
                     ScrollView scroll = new ScrollView(this);
                     scroll.addView(content);
                     new AlertDialog.Builder(this).setTitle(titles[index]).setView(scroll)
-                            .setNegativeButton("Case sections", (closed, which) -> showLongCaseSections(stages, formatAsthma))
+                            .setNegativeButton("Case sections", (closed, which) -> showLongCaseSections(stages, formatLongCase))
                             .setPositiveButton("Close", null).show();
                 })
                 .setNegativeButton("Close", null).show();
     }
 
-    private void addCaseAnswer(LinearLayout container, String text, boolean formatAsthma) {
-        if (formatAsthma) {
+    private void addCaseAnswer(LinearLayout container, String text, boolean formatLongCase) {
+        if (formatLongCase) {
             java.util.regex.Matcher pairs = java.util.regex.Pattern.compile(
                     "(?ms)^[\\t ]*(Q\\..*?)^[\\t ]*(A\\..*?)(?=^[\\t ]*Q\\.|\\z)")
                     .matcher(text);
@@ -1105,8 +1112,8 @@ public final class LibraryActivity extends Activity {
                     revealAnswer.setAllCaps(false);
                     revealAnswer.setText("Reveal answer");
                     revealAnswer.setOnClickListener(view -> {
-                        answer.setVisibility(View.VISIBLE);
-                        revealAnswer.setVisibility(View.GONE);
+                        answer.setVisibility(answer.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE);
+                        revealAnswer.setText(answer.getVisibility() == View.VISIBLE ? "Hide answer" : "Reveal answer");
                     });
                     container.addView(revealAnswer);
                     container.addView(answer);
@@ -1114,19 +1121,16 @@ public final class LibraryActivity extends Activity {
                 return;
             }
         }
-        TextView answer = longCaseAnswer(text, formatAsthma);
+        TextView answer = longCaseAnswer(text, formatLongCase);
         android.text.util.Linkify.addLinks(answer, android.text.util.Linkify.WEB_URLS);
         container.addView(answer);
     }
 
-    private boolean isAbdullahAsthma(org.json.JSONObject station) {
-        return "SV-LONG-RESP-B-001".equals(station.optString("id"));
-    }
-
-    private TextView longCaseAnswer(String value, boolean formatAsthma) {
+    private TextView longCaseAnswer(String value, boolean formatLongCase) {
         TextView answer = label(value, 16);
-        if (!formatAsthma) return answer;
+        if (!formatLongCase) return answer;
 
+        answer.setTextColor(0xff144ba1);
         answer.setLineSpacing(dp(3), 1f);
         android.text.SpannableString formatted = new android.text.SpannableString(value);
         java.util.regex.Pattern labels = java.util.regex.Pattern.compile(
@@ -1148,6 +1152,17 @@ public final class LibraryActivity extends Activity {
             }
         }
         if (qaStart >= 0) styleVivaText(formatted, qaStart, value.length(), question);
+        java.util.regex.Matcher emphasis = java.util.regex.Pattern.compile(
+                "(?im)^[\\t ]*[^\\n:]{3,70}:|central cyanosis|52\\.5 pack-years|prolonged expiration|"
+                + "reduced bilaterally|post-bronchodilator spirometry|respiratory failure|"
+                + "at least three months|two consecutive years|non-invasive ventilation")
+                .matcher(value);
+        while (emphasis.find()) {
+            formatted.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD),
+                    emphasis.start(), emphasis.end(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            formatted.setSpan(new android.text.style.BackgroundColorSpan(0xffffedb3),
+                    emphasis.start(), emphasis.end(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
         answer.setText(formatted);
         return answer;
     }
@@ -1255,9 +1270,14 @@ public final class LibraryActivity extends Activity {
         org.json.JSONObject question = !section.equals("mixed") ? questions.optJSONObject(stage) : null;
         int stageCount = !section.equals("mixed") ? questions.length() : keys.length;
         ToacsCategory category = ToacsCategory.fromId(section);
-        body.addView(label(category.isLongCase() ? question.optString("question")
+        TextView prompt = label(category.isLongCase() ? question.optString("question")
                 : !section.equals("mixed") ? question.optString("question") + " (" + question.optInt("marks") + " marks)"
-                : prompts[stage], 18));
+                : prompts[stage], 18);
+        if (category.isLongCase()) {
+            prompt.setTextColor(0xffb42318);
+            prompt.setTypeface(null, android.graphics.Typeface.BOLD);
+        }
+        body.addView(prompt);
         Button reveal = new Button(this);
         reveal.setAllCaps(false);
         boolean stagedImaging = category.isCt() || category.isMri();
@@ -1276,7 +1296,7 @@ public final class LibraryActivity extends Activity {
         reveal.setOnClickListener(view -> {
             body.removeView(reveal);
             addCaseAnswer(body, !section.equals("mixed") ? question.optString("answer") : station.optString(keys[stage]),
-                    isAbdullahAsthma(station));
+                    category.isLongCase());
             if (stage + 1 < stageCount) {
                 stationPrompt(section, number, station, stage + 1);
             } else {
