@@ -1176,6 +1176,17 @@ public final class LibraryActivity extends Activity {
                 .setNegativeButton("Close", null).show();
     }
 
+    private void showAdditionalQuestions(String questions) {
+        LinearLayout content = new LinearLayout(this);
+        content.setOrientation(LinearLayout.VERTICAL);
+        content.setPadding(dp(24), dp(12), dp(24), dp(12));
+        addCaseAnswer(content, questions, true);
+        ScrollView scroll = new ScrollView(this);
+        scroll.addView(content);
+        new AlertDialog.Builder(this).setTitle("Additional questions").setView(scroll)
+                .setPositiveButton("Close", null).show();
+    }
+
     private void addCaseAnswer(LinearLayout container, String text, boolean formatLongCase) {
         if (formatLongCase) {
             java.util.regex.Matcher pairs = java.util.regex.Pattern.compile(
@@ -1234,7 +1245,7 @@ public final class LibraryActivity extends Activity {
         }
         if (qaStart >= 0) styleVivaText(formatted, qaStart, value.length(), question);
         java.util.regex.Matcher emphasis = java.util.regex.Pattern.compile(
-                "(?im)^[\\t ]*[^\\n:]{3,70}:|central cyanosis|52\\.5 pack-years|prolonged expiration|"
+                "(?im)^Exam pearl:.*$|^[\\t ]*[^\\n:]{3,70}:|central cyanosis|52\\.5 pack-years|prolonged expiration|"
                 + "reduced bilaterally|post-bronchodilator spirometry|respiratory failure|"
                 + "at least three months|two consecutive years|non-invasive ventilation")
                 .matcher(value);
@@ -1417,6 +1428,10 @@ public final class LibraryActivity extends Activity {
                     TextView reference = label(station.optString("reference"), 15);
                     android.text.util.Linkify.addLinks(reference, android.text.util.Linkify.WEB_URLS);
                     body.addView(reference);
+                }
+                String additionalQuestions = station.optString("additionalQuestions");
+                if (!additionalQuestions.isEmpty()) {
+                    button("Additional questions", () -> showAdditionalQuestions(additionalQuestions));
                 }
                 int count = stationPacks.get(section).length();
                 if (number + 1 < count) button("Next station", () -> openStation(section, number + 1));
