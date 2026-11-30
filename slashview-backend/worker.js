@@ -27,9 +27,12 @@ async function ownerMembership(env,account){
  if(identity&&env.OWNER_GOOGLE_SUBJECT&&identity.subject===env.OWNER_GOOGLE_SUBJECT)return {...account,owner_lifetime:1};
  return account;
 }
+const daySeconds = 86400;
+const sessionLifetime = 30 * daySeconds;
+
 async function createSession(env,account,deviceId){
  if(typeof deviceId!=="string"||!/^[a-f0-9]{64}$/.test(deviceId))return json({error:"Installation identifier required"},400);
- const device=await digest(deviceId), token=random(32), hash=await digest(token), expires=Math.floor(Date.now()/1000)+86400;
+ const device=await digest(deviceId), token=random(32), hash=await digest(token), expires=Math.floor(Date.now()/1000)+sessionLifetime;
  const results=await env.DB.batch([
   env.DB.prepare("INSERT INTO devices(account_id,device_hash,created_at) SELECT ?,?,? WHERE EXISTS(SELECT 1 FROM accounts WHERE id=? AND status='approved') AND ((SELECT COUNT(*) FROM devices WHERE account_id=?)<2 OR EXISTS(SELECT 1 FROM devices WHERE account_id=? AND device_hash=?)) ON CONFLICT(account_id,device_hash) DO NOTHING").bind(account.id,device,new Date().toISOString(),account.id,account.id,account.id,device),
   env.DB.prepare("DELETE FROM sessions WHERE account_id=? AND device_hash=?").bind(account.id,device),
@@ -144,6 +147,21 @@ async function messageCentre(req, env, account, owner, route) {
  return saved ? json({id:thread},201) : json({error:"Could not send the reply"},409);
 }
 
+async function approveAccount(req,env) {
+ const input=await readJson(req,1024);
+ if(typeof input?.id!=="string"||!/^[a-f0-9]{32}$/.test(input.id))return json({error:"Invalid account"},400);
+ const now=new Date(), end=new Date(now);const day=end.getUTCDate();end.setUTCDate(1);end.setUTCMonth(end.getUTCMonth()+3);const last=new Date(Date.UTC(end.getUTCFullYear(),end.getUTCMonth()+1,0)).getUTCDate();end.setUTCDate(Math.min(day,last));
+ const result=await env.DB.prepare("UPDATE accounts SET status='approved',approved_at=?,trial_until=? WHERE id=? AND status='pending' AND email_verified_at IS NOT NULL").bind(now.toISOString(),end.toISOString(),input.id).run();
+ return result.meta.changes===1?json({message:"Approved",trial_until:end.toISOString()}):json({error:"Account not pending or email not verified"},409);
+}
+
+async function resetDevices(req,env,operatorId) {
+ const input=await readJson(req,1024);if(typeof input?.id!=="string"||!/^[a-f0-9]{32}$/.test(input.id))return json({error:"Invalid account"},400);
+ if(input.id===operatorId)return json({error:"Choose another account"},400);
+ await env.DB.batch([env.DB.prepare("DELETE FROM sessions WHERE account_id=?").bind(input.id),env.DB.prepare("DELETE FROM devices WHERE account_id=?").bind(input.id)]);
+ return json({message:"Device authorizations reset"});
+}
+
 export default {
  async scheduled(event,env,ctx){
   const now=Math.floor(Date.now()/1000);
@@ -245,13 +263,7 @@ export default {
     const rows=await env.DB.prepare("SELECT a.id,a.name,a.email,a.status,a.email_verified_at,a.approved_at,a.trial_until,a.paid_until,p.city,p.address,p.whatsapp FROM accounts a LEFT JOIN account_profiles p ON p.account_id=a.id ORDER BY a.created_at DESC LIMIT 100").all();
     return json({accounts:rows.results});
    }
-   if(path==="/v1/admin/approve"&&req.method==="POST"){
-    const input=await readJson(req,1024);
-    if(typeof input?.id!=="string"||!/^[a-f0-9]{32}$/.test(input.id))return json({error:"Invalid account"},400);
-    const now=new Date(), end=new Date(now);const day=end.getUTCDate();end.setUTCDate(1);end.setUTCMonth(end.getUTCMonth()+3);const last=new Date(Date.UTC(end.getUTCFullYear(),end.getUTCMonth()+1,0)).getUTCDate();end.setUTCDate(Math.min(day,last));
-    const result=await env.DB.prepare("UPDATE accounts SET status='approved',approved_at=?,trial_until=? WHERE id=? AND status='pending' AND email_verified_at IS NOT NULL").bind(now.toISOString(),end.toISOString(),input.id).run();
-    return result.meta.changes===1?json({message:"Approved",trial_until:end.toISOString()}):json({error:"Account not pending or email not verified"},409);
-   }
+   if(path==="/v1/admin/approve"&&req.method==="POST")return await approveAccount(req,env);
    if(path==="/v1/admin/renew"&&req.method==="POST"){
     const input=await readJson(req,1024);
     if(!input||typeof input.id!=="string"||!/^[a-f0-9]{32}$/.test(input.id)||typeof input.reference!=="string"||!/^[A-Za-z0-9_-]{8,100}$/.test(input.reference))return json({error:"Invalid payment reference or account"},400);
@@ -266,11 +278,7 @@ export default {
     ]);
     return results[1].meta.changes===1?json({message:"Manual payment recorded",paid_until:expiry}):json({error:"Account changed; reload and retry"},409);
    }
-   if(path==="/v1/admin/devices/reset"&&req.method==="POST"){
-    const input=await readJson(req,1024);if(typeof input?.id!=="string"||!/^[a-f0-9]{32}$/.test(input.id))return json({error:"Invalid account"},400);
-    await env.DB.batch([env.DB.prepare("DELETE FROM sessions WHERE account_id=?").bind(input.id),env.DB.prepare("DELETE FROM devices WHERE account_id=?").bind(input.id)]);
-    return json({message:"Device authorizations reset"});
-   }
+   if(path==="/v1/admin/devices/reset"&&req.method==="POST")return await resetDevices(req,env);
    if(path==="/v1/admin/status"&&req.method==="POST"){
     const input=await readJson(req,1024);
     if(!input||typeof input.id!=="string"||!/^[a-f0-9]{32}$/.test(input.id)||!["suspended","rejected"].includes(input.status))return json({error:"Invalid request"},400);
@@ -311,15 +319,31 @@ export default {
    return createSession(env,account,input.deviceId);
   }
   const messageRoute = path === "/v1/messages" || path.startsWith("/v1/messages/");
-  if(messageRoute || ["/v1/me","/v1/logout","/v1/owner/summary","/v1/owner/screenshot-policy"].includes(path)){
+  const ownerAction=["/v1/owner/approve","/v1/owner/devices/reset"].includes(path);
+  if(messageRoute || ownerAction || ["/v1/me","/v1/logout","/v1/owner/summary","/v1/owner/screenshot-policy"].includes(path)){
    const auth=req.headers.get("Authorization")||"";
    if(!/^Bearer [a-f0-9]{64}$/.test(auth))return json({error:"Unauthorized"},401);
    const hash=await digest(auth.slice(7));
    if(path==="/v1/logout"&&req.method==="POST"){await env.DB.prepare("DELETE FROM sessions WHERE token_hash=?").bind(hash).run();return json({message:"Signed out"});}
-   if(!messageRoute && path!=="/v1/owner/screenshot-policy" && (!["/v1/me","/v1/owner/summary"].includes(path)||req.method!=="GET"))return json({error:"Not found"},404);
-   const account=await env.DB.prepare("SELECT a.id,a.name,a.email,a.status,a.email_verified_at,a.trial_until,a.paid_until FROM accounts a JOIN sessions s ON s.account_id=a.id WHERE s.token_hash=? AND s.expires_at>? AND EXISTS(SELECT 1 FROM devices d WHERE d.account_id=a.id AND d.device_hash=s.device_hash)").bind(hash,Math.floor(Date.now()/1000)).first();
+   if(!messageRoute && !ownerAction && path!=="/v1/owner/screenshot-policy" && (!["/v1/me","/v1/owner/summary"].includes(path)||req.method!=="GET"))return json({error:"Not found"},404);
+   const now=Math.floor(Date.now()/1000);
+   const account=await env.DB.prepare("SELECT a.id,a.name,a.email,a.status,a.email_verified_at,a.trial_until,a.paid_until,s.device_hash,s.expires_at FROM accounts a JOIN sessions s ON s.account_id=a.id WHERE s.token_hash=? AND s.expires_at>? AND EXISTS(SELECT 1 FROM devices d WHERE d.account_id=a.id AND d.device_hash=s.device_hash)").bind(hash,now).first();
    if(!account||account.status!=="approved"||!account.email_verified_at)return json({error:"Unauthorized"},401);
+   const device=req.headers.get("X-Slashview-Installation")||"";
+   const verifiedDevice=/^[a-f0-9]{64}$/.test(device)&&await digest(device)===account.device_hash;
+   if(verifiedDevice&&account.expires_at<=now+sessionLifetime-daySeconds){
+    await env.DB.prepare("UPDATE sessions SET expires_at=? WHERE token_hash=? AND expires_at>? AND expires_at<?")
+     .bind(now+sessionLifetime,hash,now,now+sessionLifetime).run();
+   }
+   delete account.device_hash;
+   delete account.expires_at;
    const membership=entitlement(await ownerMembership(env,account));
+   if(ownerAction){
+    if(membership!=="owner"||env.REVIEW_ADMIN_ENABLED!=="true"||!verifiedDevice)return json({error:"Forbidden"},403);
+    if(req.method!=="POST")return json({error:"Method not allowed"},405);
+    if(path==="/v1/owner/approve")return await approveAccount(req,env);
+    return await resetDevices(req,env,account.id);
+   }
    if(messageRoute) return await messageCentre(req,env,account,membership==="owner"&&env.REVIEW_ADMIN_ENABLED==="true",path.slice("/v1/messages".length));
    if(membership==="expired")return json({error:"Membership expired",membership},403);
    if(path==="/v1/owner/screenshot-policy"){
@@ -334,8 +358,8 @@ export default {
     if(membership!=="owner"||env.REVIEW_ADMIN_ENABLED!=="true")return json({error:"Forbidden"},403);
     const stamp=new Date().toISOString();
     const counts=await env.DB.prepare("SELECT COUNT(*) AS total, SUM(CASE WHEN status='pending' THEN 1 ELSE 0 END) AS pending, SUM(CASE WHEN status='approved' AND paid_until>? THEN 1 ELSE 0 END) AS paid, SUM(CASE WHEN status='approved' AND trial_until>? AND (paid_until IS NULL OR paid_until<=?) THEN 1 ELSE 0 END) AS trial FROM accounts").bind(stamp,stamp,stamp).first();
-    const recent=await env.DB.prepare("SELECT id,name,status,trial_until,paid_until FROM accounts ORDER BY created_at DESC LIMIT 50").all();
-    return json({counts,recent:recent.results});
+    const recent=await env.DB.prepare("SELECT id,name,status,email_verified_at IS NOT NULL AS verified,trial_until,paid_until FROM accounts ORDER BY created_at DESC LIMIT 50").all();
+    return json({counts,recent:recent.results.map(member=>({...member,self:member.id===account.id}))});
    }
    return json({account,membership});
   }

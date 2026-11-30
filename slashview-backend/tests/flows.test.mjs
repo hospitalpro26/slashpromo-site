@@ -38,6 +38,15 @@ test('email registration, duplicate protection, verification, approval, recovery
  assert.equal((await call(env,'/v1/admin/approve',{id:account.id},headers)).status,200);
  const login=await call(env,'/v1/login',{...profile,deviceId:'b'.repeat(64)});assert.equal(login.status,200);
  const auth={Authorization:'Bearer '+login.body.token};assert.equal((await call(env,'/v1/me',null,auth)).status,200);
+ const installation='b'.repeat(64);
+ const legacyExpiry=Math.floor(Date.now()/1000)+600;
+ db.prepare('UPDATE sessions SET expires_at=?').run(legacyExpiry);
+ assert.equal((await call(env,'/v1/me',null,{...auth,'X-Slashview-Installation':'e'.repeat(64)})).status,200);
+ assert.equal(db.prepare('SELECT expires_at FROM sessions').get().expires_at,legacyExpiry);
+ const resumed=await call(env,'/v1/me',null,{...auth,'X-Slashview-Installation':installation});
+ assert.equal(resumed.status,200);
+ assert.equal(resumed.body.account.device_hash,undefined);
+ assert.ok(db.prepare('SELECT expires_at FROM sessions').get().expires_at>=legacyExpiry+28*86400);
  assert.equal((await call(env,'/v1/recovery/request',{email:profile.email})).status,202);
  const reset=messages.at(-1).code;const password='A different secure password!';
  assert.equal((await call(env,'/v1/recovery/confirm',{code:reset,password})).status,200);
@@ -75,7 +84,7 @@ test('missing mailer fails closed and additive profile migration preserves exist
 });
 
 test('owner summary fails closed and lifetime exemption requires configured Google identity',()=>withKeys(async()=>{
- const {db,env}=setup();const now=Math.floor(Date.now()/1000);
+ const {db,env,messages}=setup();const now=Math.floor(Date.now()/1000);
  env.ACCESS_OWNER_EMAIL='owner@gmail.com';env.OWNER_GOOGLE_SUBJECT='owner-test';
  const nonce=(await call(env,'/v1/google/nonce',{})).body.nonce;
  const claims={iss:'https://accounts.google.com',aud:env.GOOGLE_CLIENT_ID,iat:now,exp:now+600,sub:'owner-test',email:'owner@gmail.com',email_verified:true,nonce};
@@ -88,6 +97,22 @@ test('owner summary fails closed and lifetime exemption requires configured Goog
  const summary=await call(env,'/v1/owner/summary',null,auth);
  assert.equal(summary.status,200);assert.equal(summary.body.counts.total,1);
  assert.equal(summary.body.recent[0].email,undefined);
+ const appOwner={...auth,'X-Slashview-Installation':'d'.repeat(64)};
+ const ownerId=summary.body.recent[0].id;
+ assert.equal((await call(env,'/v1/owner/devices/reset',{id:ownerId},appOwner)).status,400);
+ assert.equal((await call(env,'/v1/register',profile)).status,202);
+ const memberId=db.prepare('SELECT id FROM accounts WHERE email=?').get(profile.email).id;
+ assert.equal((await call(env,'/v1/owner/approve',{id:memberId},appOwner)).status,409);
+ assert.equal((await call(env,'/v1/verification/request',{email:profile.email})).status,202);
+ assert.equal((await call(env,'/v1/verification/confirm',{code:messages.at(-1).code})).status,200);
+ assert.equal((await call(env,'/v1/owner/approve',{id:memberId},auth)).status,403);
+ assert.equal((await call(env,'/v1/owner/approve',{id:memberId},appOwner)).status,200);
+ const memberLogin=await call(env,'/v1/login',{...profile,deviceId:'e'.repeat(64)});
+ assert.equal(memberLogin.status,200);
+ const memberAuth={Authorization:'Bearer '+memberLogin.body.token,'X-Slashview-Installation':'e'.repeat(64)};
+ assert.equal((await call(env,'/v1/owner/devices/reset',{id:ownerId},memberAuth)).status,403);
+ assert.equal((await call(env,'/v1/owner/devices/reset',{id:memberId},appOwner)).status,200);
+ assert.equal((await call(env,'/v1/me',null,memberAuth)).status,401);
  assert.equal((await call(env,'/v1/screenshot-policy')).body.allowScreenshots,false);
  assert.equal((await call(env,'/v1/owner/screenshot-policy',{allowScreenshots:true})).status,401);
  assert.equal((await call(env,'/v1/owner/screenshot-policy',{allowScreenshots:'true'},auth)).status,400);
@@ -96,7 +121,7 @@ test('owner summary fails closed and lifetime exemption requires configured Goog
  assert.equal((await call(env,'/v1/screenshot-policy')).body.allowScreenshots,true);
  assert.equal((await call(env,'/v1/owner/screenshot-policy',{allowScreenshots:false},auth)).status,200);
  assert.equal((await call(env,'/v1/screenshot-policy')).body.allowScreenshots,false);
- assert.equal(db.prepare('SELECT updated_by FROM screenshot_policy').get().updated_by,db.prepare('SELECT id FROM accounts').get().id);
+ assert.equal(db.prepare('SELECT updated_by FROM screenshot_policy').get().updated_by,ownerId);
 
  env.OWNER_GOOGLE_SUBJECT='wrong-subject';
  db.prepare("UPDATE accounts SET trial_until=?").run('2099-01-01T00:00:00.000Z');
