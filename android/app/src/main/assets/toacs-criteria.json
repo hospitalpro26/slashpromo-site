@@ -1,0 +1,602 @@
+[
+  {
+    "id": "criteria-htn",
+    "system": "Cardiology",
+    "scenario": "Hypertension",
+    "basis": "2024 ESC thresholds",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "Repeated office BP ≥140 systolic or ≥90 diastolic mmHg. Confirm with out-of-office measurement when feasible (home average ≥135/85 mmHg) or repeat office measurement."
+      }
+    ],
+    "recall": "Think 140/90 in clinic and 135/85 at home.",
+    "guideline": "https://doi.org/10.1093/eurheartj/ehae178"
+  },
+  {
+    "id": "criteria-mi",
+    "system": "Cardiology",
+    "scenario": "Acute myocardial infarction",
+    "basis": "Fourth Universal Definition",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "Rise or fall in cardiac troponin with at least one result above the 99th percentile, plus evidence of acute ischaemia such as symptoms, new ischaemic ECG changes, pathological Q waves, new ischaemic imaging findings or coronary thrombus."
+      }
+    ],
+    "recall": "Troponin rise/fall plus ischaemia.",
+    "guideline": "https://academic.oup.com/eurheartj/article/44/38/3720/7243210"
+  },
+  {
+    "id": "criteria-af",
+    "system": "Cardiology",
+    "scenario": "Atrial fibrillation",
+    "basis": "ECG confirmation",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "Confirm on an ECG tracing reviewed by a clinician. Look for absent distinct repeating P waves and irregular ventricular intervals when AV conduction is intact."
+      }
+    ],
+    "recall": "Confirm the rhythm on ECG before labelling clinical AF.",
+    "guideline": "https://www.acilcalisanlari.com/wp-content/uploads/2024/09/2024-AF-kilavuzu-ESC.pdf"
+  },
+  {
+    "id": "criteria-hf",
+    "system": "Cardiology",
+    "scenario": "Heart failure with preserved ejection fraction",
+    "basis": "ESC diagnostic framework",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "Symptoms with or without signs of heart failure, LVEF ≥50%, and objective evidence of structural or functional abnormalities consistent with raised filling pressures, including supportive natriuretic peptides."
+      }
+    ],
+    "recall": "Symptoms + preserved EF + objective evidence of raised filling pressure.",
+    "guideline": "https://files.mkon.nu/fmfiles/file/1.%20Per%20Lindqvist%20HFpEF%20diagnostik%20final.pdf"
+  },
+  {
+    "id": "criteria-duke",
+    "system": "Cardiology",
+    "scenario": "Infective endocarditis",
+    "basis": "2023 Duke–ISCVID clinical criteria",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "Clinical definite endocarditis requires 2 major, 1 major plus 3 minor, or 5 minor criteria. Possible endocarditis requires 1 major plus 1 minor or 3 minor. Pathologic criteria provide a separate route to definite disease."
+      }
+    ],
+    "recall": "Definite clinical combinations: 2 major, 1 + 3, or 5 minor.",
+    "guideline": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10681650/"
+  },
+  {
+    "id": "criteria-asthma",
+    "system": "Respiratory Medicine",
+    "scenario": "Asthma in adults",
+    "basis": "GINA 2026",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "Typical variable respiratory symptoms plus objective evidence of variable expiratory airflow. One way to demonstrate this is an FEV₁ or FVC increase ≥12% and ≥200 mL from baseline after bronchodilator. If initial testing is negative, repeat or use another recommended variability test."
+      }
+    ],
+    "recall": "Variable symptoms + variable airflow.",
+    "guideline": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf"
+  },
+  {
+    "id": "criteria-copd",
+    "system": "Respiratory Medicine",
+    "scenario": "COPD",
+    "basis": "GOLD spirometry criterion",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "In a compatible clinical context, confirm persistent airflow obstruction with post-bronchodilator FEV₁/FVC <0.70. Consider repeat spirometry when the result is near the threshold."
+      }
+    ],
+    "recall": "Use the post-bronchodilator ratio.",
+    "guideline": "https://goldcopd.org/wp-content/uploads/2025/11/GOLD-REPORT-2026-v1.2-20Nov2025_WMV.pdf"
+  },
+  {
+    "id": "criteria-osa",
+    "system": "Respiratory Medicine",
+    "scenario": "Obstructive sleep apnoea",
+    "basis": "ICSD-3 adult framework",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "Obstructive respiratory disturbance index ≥5/hour on polysomnography with typical symptoms or associated clinical conditions, or ≥15/hour regardless of symptoms. For eligible uncomplicated patients, an appropriate home sleep study may be used."
+      }
+    ],
+    "recall": "5 with symptoms or associated conditions, or 15 on its own.",
+    "guideline": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5337595/"
+  },
+  {
+    "id": "criteria-pe",
+    "system": "Respiratory Medicine",
+    "scenario": "Pulmonary embolism",
+    "basis": "Diagnostic pathway",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "Estimate pretest probability. Use D-dimer to rule out PE in appropriate low/intermediate-risk patients. If imaging is indicated, CTPA is standard and a V/Q scan is an alternative when appropriate. Compatible imaging establishes the diagnosis."
+      }
+    ],
+    "recall": "Probability → D-dimer when appropriate → imaging if indicated.",
+    "guideline": "https://www.jacc.org/doi/full/10.1016/j.jacc.2025.11.005"
+  },
+  {
+    "id": "criteria-pneumonia",
+    "system": "Respiratory Medicine",
+    "scenario": "Community-acquired pneumonia",
+    "basis": "Clinical and radiographic diagnosis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "Acute compatible respiratory symptoms or signs together with a new infiltrate on chest imaging support the diagnosis. Imaging can help distinguish pneumonia from other causes of acute respiratory symptoms."
+      }
+    ],
+    "recall": "Clinical syndrome plus a new infiltrate.",
+    "guideline": "https://www.idsociety.org/globalassets/idsa/practice-guidelines/community-acquired-pneumonia-in-adults/cap-clinical-pathway-overview.pdf"
+  },
+  {
+    "id": "criteria-pancreatitis",
+    "system": "Gastroenterology and Hepatology",
+    "scenario": "Acute pancreatitis",
+    "basis": "Two of three",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "Any two: characteristic upper abdominal pain, serum lipase or amylase ≥3 times the upper limit of normal, or imaging consistent with acute pancreatitis."
+      }
+    ],
+    "recall": "Pain, enzymes, imaging: any 2.",
+    "guideline": "https://webfiles.gi.org/links/journals/AJG-Clinical-Guidelines-Highlights-Acute-Pancreatitis-2024-FINAL.pdf"
+  },
+  {
+    "id": "criteria-celiac",
+    "system": "Gastroenterology and Hepatology",
+    "scenario": "Coeliac disease in adults",
+    "basis": "ACG diagnostic pathway",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "Test while the patient is eating gluten. Start with tTG-IgA and assess total IgA. Use IgG-based serology if IgA deficient. Confirm in most adults with multiple duodenal biopsies, including bulb and distal sites."
+      }
+    ],
+    "recall": "Gluten on board → serology → biopsy in most adults.",
+    "guideline": "https://www.guidelinecentral.com/guideline/12960/"
+  },
+  {
+    "id": "criteria-dh",
+    "system": "Gastroenterology and Hepatology",
+    "scenario": "Dermatitis herpetiformis",
+    "basis": "Direct immunofluorescence",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "In a compatible itchy extensor eruption, direct immunofluorescence of normal-appearing perilesional skin shows granular IgA in dermal papillae or along the dermoepidermal junction."
+      }
+    ],
+    "recall": "Sample beside the lesion for immunofluorescence.",
+    "guideline": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8068693/"
+  },
+  {
+    "id": "criteria-pbc",
+    "system": "Gastroenterology and Hepatology",
+    "scenario": "Primary biliary cholangitis",
+    "basis": "Two of three",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "Any two: cholestatic biochemistry with elevated ALP after excluding obstruction, AMA or PBC-specific antibodies such as anti-sp100 or anti-gp210, or characteristic nonsuppurative destructive cholangitis on biopsy."
+      }
+    ],
+    "recall": "ALP, antibodies, histology: any 2.",
+    "guideline": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10037524/"
+  },
+  {
+    "id": "criteria-aih",
+    "system": "Gastroenterology and Hepatology",
+    "scenario": "Autoimmune hepatitis",
+    "basis": "Simplified IAIHG score",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "Score four domains: autoantibodies (0–2), serum IgG (0–2), histology (0–2), and exclusion of viral hepatitis (2). A score ≥6 supports probable AIH and ≥7 supports definite AIH in the simplified system. Integrate the score with biopsy and the clinical picture."
+      }
+    ],
+    "recall": "Antibodies + IgG + biopsy + viral exclusion.",
+    "guideline": "https://gut.bmj.com/content/74/9/1364"
+  },
+  {
+    "id": "criteria-sbp",
+    "system": "Gastroenterology and Hepatology",
+    "scenario": "Spontaneous bacterial peritonitis",
+    "basis": "Ascitic fluid threshold",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "Ascitic neutrophils ≥250 cells/mm³ in the absence of a surgically treatable intra-abdominal source. The culture can be negative. An atypical course or polymicrobial culture warrants evaluation for secondary peritonitis."
+      }
+    ],
+    "recall": "Remember the ascitic neutrophil count: 250.",
+    "guideline": "https://aasldpubs.onlinelibrary.wiley.com/doi/full/10.1002/hep.31884"
+  },
+  {
+    "id": "criteria-ibs",
+    "system": "Gastroenterology and Hepatology",
+    "scenario": "Irritable bowel syndrome",
+    "basis": "Rome V and Rome IV",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "Rome V: recurrent, non-continuous abdominal pain or discomfort averaging ≥3 days/month over the last 3 months, with at least two of: relation to defecation, change in stool frequency, or change in stool form. Symptoms began ≥6 months before diagnosis. Rome IV instead requires abdominal pain averaging ≥1 day/week, with the same associations and time course. Assess alarm features separately."
+      }
+    ],
+    "recall": "Rome V: 3 days/month, 2 associations, 3 months, onset ≥6 months ago.",
+    "guideline": "https://theromefoundation.org/rome-v-criteria/"
+  },
+  {
+    "id": "criteria-diabetes",
+    "system": "Endocrinology",
+    "scenario": "Diabetes mellitus in nonpregnant adults",
+    "basis": "Laboratory thresholds",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "Any one: A1c ≥6.5%, fasting plasma glucose ≥126 mg/dL (7.0 mmol/L), 2-hour plasma glucose ≥200 mg/dL (11.1 mmol/L) after 75 g glucose, or random plasma glucose ≥200 mg/dL with classic symptoms or a hyperglycaemic crisis. Without unequivocal hyperglycaemia, obtain two abnormal results."
+      }
+    ],
+    "recall": "6.5, 126, 200, 200 with symptoms.",
+    "guideline": "https://doi.org/10.2337/dci23-0036"
+  },
+  {
+    "id": "criteria-dka",
+    "system": "Endocrinology",
+    "scenario": "Diabetic ketoacidosis",
+    "basis": "2024 adult consensus",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "All three: known diabetes or glucose ≥200 mg/dL, beta-hydroxybutyrate ≥3.0 mmol/L or urine ketones ≥2+, and pH <7.30 or bicarbonate <18 mmol/L."
+      }
+    ],
+    "recall": "D–K–A: diabetes/hyperglycaemia, ketones, acidosis.",
+    "guideline": "https://diabetesjournals.org/clinical/article/doi/10.2337/cd25-a006/158045/Section-6-Glycemic-Goals-and-Hypoglycemia"
+  },
+  {
+    "id": "criteria-hhs",
+    "system": "Endocrinology",
+    "scenario": "Hyperosmolar hyperglycaemic state",
+    "basis": "2024 adult consensus",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "All four: glucose ≥600 mg/dL, effective osmolality >300 or total osmolality >320 mOsm/kg, beta-hydroxybutyrate <3.0 mmol/L or urine ketones <2+, and pH ≥7.30 with bicarbonate ≥15 mmol/L."
+      }
+    ],
+    "recall": "High glucose and osmolality with limited ketosis and acidosis.",
+    "guideline": "https://diabetesjournals.org/clinical/article/doi/10.2337/cd25-a006/158045/Section-6-Glycemic-Goals-and-Hypoglycemia"
+  },
+  {
+    "id": "criteria-thyroid",
+    "system": "Endocrinology",
+    "scenario": "Primary hypothyroidism and overt thyrotoxicosis",
+    "basis": "Thyroid function patterns",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "Overt primary hypothyroidism: elevated TSH and low free T4. Overt primary thyrotoxicosis: suppressed TSH with elevated free T4 and/or T3. Interpret in context of medications, assay interference and acute illness."
+      }
+    ],
+    "recall": "Read TSH together with the circulating hormone levels.",
+    "guideline": "https://www.thyroid.org/wp-content/uploads/2026/01/ATA-Thyroid-Function-Tests.pdf"
+  },
+  {
+    "id": "criteria-adrenal",
+    "system": "Endocrinology",
+    "scenario": "Primary adrenal insufficiency",
+    "basis": "Biochemical confirmation",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "Confirm with a standard 250 μg corticotropin stimulation test when feasible, using the cortisol cutoff for the local assay. With confirmed cortisol deficiency, ACTH >2 times the assay upper limit supports primary adrenal insufficiency."
+      }
+    ],
+    "recall": "Low cortisol response + high ACTH.",
+    "guideline": "https://www.endocrine.org/clinical-practice-guidelines/primary-adrenal-insufficiency"
+  },
+  {
+    "id": "criteria-sia",
+    "system": "Endocrinology",
+    "scenario": "SIAD",
+    "basis": "Exclusion-based criteria",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "Typical findings: effective serum osmolality <275 mOsm/kg, urine osmolality >100 mOsm/kg, euvolaemia, and urine sodium >30 mmol/L with usual intake. Exclude adrenal, thyroid, pituitary and renal insufficiency and account for recent diuretic use."
+      }
+    ],
+    "recall": "Hypotonic serum + inappropriately concentrated urine + euvolaemia.",
+    "guideline": "https://academic.oup.com/ejendo/article/170/3/G1/6668028"
+  },
+  {
+    "id": "criteria-renal",
+    "system": "Nephrology",
+    "scenario": "Chronic kidney disease",
+    "basis": "KDIGO definition",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "Abnormal kidney structure or function for ≥3 months with implications for health. Examples include eGFR <60 mL/min/1.73 m² or persistent markers of kidney damage such as ACR ≥30 mg/g (≥3 mg/mmol). Establish chronicity from prior or repeat findings."
+      }
+    ],
+    "recall": "Kidney damage or low GFR for at least 3 months.",
+    "guideline": "https://kdigo.org/guidelines/ckd-evaluation-and-management/"
+  },
+  {
+    "id": "criteria-aki",
+    "system": "Nephrology",
+    "scenario": "Acute kidney injury",
+    "basis": "KDIGO definition",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "Any one: creatinine rises ≥0.3 mg/dL (26.5 μmol/L) in 48 hours, rises to ≥1.5 times baseline within 7 days, or urine output is <0.5 mL/kg/hour for 6 hours."
+      }
+    ],
+    "recall": "0.3 in 48 hours, 1.5× in 7 days, or low output for 6 hours.",
+    "guideline": "https://www.healthquality.va.gov/guidelines/CD/ckd/CKD-CPG_2025-Guideline_final_20250509.pdf"
+  },
+  {
+    "id": "criteria-ra",
+    "system": "Rheumatology",
+    "scenario": "Rheumatoid arthritis",
+    "basis": "2010 ACR/EULAR classification",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "First establish definite synovitis in ≥1 joint without a better explanation. Score joint distribution (0–5), serology (0–3), ESR or CRP (0–1), and duration ≥6 weeks (0–1). A score ≥6/10 classifies RA."
+      }
+    ],
+    "recall": "Synovitis first, then 6/10 across four domains.",
+    "guideline": "https://rheumatology.org/criteria"
+  },
+  {
+    "id": "criteria-sle",
+    "system": "Rheumatology",
+    "scenario": "Systemic lupus erythematosus",
+    "basis": "2019 EULAR/ACR classification",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "Entry: ANA ≥1:80 on HEp-2 cells or equivalent at least once. Count the highest item in each domain, excluding items with a more likely explanation. A total ≥10 points with at least one clinical criterion classifies SLE."
+      }
+    ],
+    "recall": "ANA entry gate → at least one clinical item → ≥10 points.",
+    "guideline": "https://pmc.ncbi.nlm.nih.gov/articles/6827566/"
+  },
+  {
+    "id": "criteria-gout",
+    "system": "Rheumatology",
+    "scenario": "Gout",
+    "basis": "Crystal confirmation",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "Identify monosodium urate crystals in synovial fluid or tophus aspirate. They are typically needle-shaped with strong negative birefringence. Serum urate alone has insufficient diagnostic specificity."
+      }
+    ],
+    "recall": "Look for needle-shaped, negatively birefringent crystals.",
+    "guideline": "https://ard.bmj.com/content/79/1/31"
+  },
+  {
+    "id": "criteria-aps",
+    "system": "Rheumatology",
+    "scenario": "Antiphospholipid syndrome",
+    "basis": "2023 ACR/EULAR classification",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "Entry requires a qualifying clinical feature and a positive antiphospholipid antibody test within 3 years of one another. Classification requires at least 3 clinical and 3 laboratory points. Persistence is assessed with tests at least 12 weeks apart."
+      }
+    ],
+    "recall": "For classification: 3 clinical + 3 laboratory points after the entry gate.",
+    "guideline": "https://ard.bmj.com/content/82/10/1258"
+  },
+  {
+    "id": "criteria-migraine",
+    "system": "Neurology",
+    "scenario": "Migraine without aura",
+    "basis": "ICHD-3",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "At least 5 attacks lasting 4–72 hours untreated or unsuccessfully treated. At least two of unilateral location, pulsation, moderate/severe intensity or worsening with routine activity. During headache: nausea/vomiting or both photophobia and phonophobia. Exclude a better explanation."
+      }
+    ],
+    "recall": "5 attacks, 4–72 hours, 2 pain features.",
+    "guideline": "https://ichd-3.org/1-migraine/1-1-migraine-without-aura/"
+  },
+  {
+    "id": "criteria-epilepsy",
+    "system": "Neurology",
+    "scenario": "Epilepsy",
+    "basis": "ILAE definition",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "Any one: ≥2 unprovoked or reflex seizures >24 hours apart, 1 such seizure with ≥60% probability of recurrence over 10 years, or diagnosis of an epilepsy syndrome."
+      }
+    ],
+    "recall": "Two seizures, one with high recurrence risk, or an epilepsy syndrome.",
+    "guideline": "https://www.ilae.org/guidelines/guidelines-and-reports/a-practical-clinical-definition-of-epilepsy"
+  },
+  {
+    "id": "criteria-mg",
+    "system": "Neurology",
+    "scenario": "Myasthenia gravis",
+    "basis": "Diagnostic approach",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "Look for fluctuating, fatigable weakness in a characteristic distribution. Test AChR antibodies and, when appropriate, MuSK antibodies. Repetitive nerve stimulation or single-fibre EMG can support the diagnosis, especially when serology is negative."
+      }
+    ],
+    "recall": "Fatigability first, then serology and neurophysiology.",
+    "guideline": "https://pubmed.ncbi.nlm.nih.gov/33923771/"
+  },
+  {
+    "id": "criteria-iron",
+    "system": "Haematology",
+    "scenario": "Iron deficiency anaemia",
+    "basis": "AGA ferritin threshold in anaemia",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "Establish anaemia using the appropriate haemoglobin reference range. In anaemia, ferritin <45 ng/mL supports iron deficiency using the AGA threshold. Interpret ferritin alongside inflammation and transferrin saturation when needed."
+      }
+    ],
+    "recall": "Ferritin can rise with inflammation.",
+    "guideline": "https://gastro.org/clinical-guidance/gastrointestinal-evaluation-of-iron-deficiency-anemia/"
+  },
+  {
+    "id": "criteria-b12",
+    "system": "Haematology",
+    "scenario": "Vitamin B12 deficiency",
+    "basis": "NICE adult testing",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "Total B12 <180 ng/L or active B12 <25 pmol/L supports confirmed deficiency under NICE thresholds. Borderline results (total 180–350 ng/L or active 25–70 pmol/L) may warrant methylmalonic acid testing in symptomatic patients."
+      }
+    ],
+    "recall": "Borderline result plus symptoms → consider MMA.",
+    "guideline": "https://www.nice.org.uk/guidance/ng239/chapter/Recommendations"
+  },
+  {
+    "id": "criteria-aiha",
+    "system": "Haematology",
+    "scenario": "Autoimmune haemolytic anaemia",
+    "basis": "Evidence of haemolysis and immune mechanism",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "Establish anaemia with evidence of haemolysis (for example high LDH and indirect bilirubin, low haptoglobin, or reticulocytosis). A compatible direct antiglobulin test supports immune haemolysis. Interpret it in clinical context, including transfusion history."
+      }
+    ],
+    "recall": "Show haemolysis, then establish the immune mechanism.",
+    "guideline": "https://www.afbmtc-nibmt.org.pk/wp-content/uploads/2023/01/5.-AIHA-Abridged-Guidelines-for-diagnosis-and-management-1-2021.pdf"
+  },
+  {
+    "id": "criteria-itp",
+    "system": "Haematology",
+    "scenario": "Immune thrombocytopenia",
+    "basis": "Diagnosis of exclusion",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "Isolated platelet count <100 × 10⁹/L after excluding other causes. Review the blood film, exclude platelet clumping and assess medications, infections, other cytopenias and signs of a secondary cause."
+      }
+    ],
+    "recall": "Isolated thrombocytopenia plus exclusion of alternatives.",
+    "guideline": "https://ashpublications.org/bloodadvances/article/3/22/3780/428877/Updated-international-consensus-report-on-the"
+  },
+  {
+    "id": "criteria-tb",
+    "system": "Infectious Diseases and Emergencies",
+    "scenario": "Active pulmonary tuberculosis",
+    "basis": "Microbiological diagnosis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "Assess symptoms and imaging, then obtain respiratory specimens for a rapid molecular test and mycobacterial culture with susceptibility testing as appropriate. A positive culture confirms TB. A negative molecular test does not rule out active TB when suspicion remains high."
+      }
+    ],
+    "recall": "Active TB needs microbiological assessment. TST/IGRA assess infection.",
+    "guideline": "https://www.cdc.gov/tb/hcp/testing-diagnosis/index.html"
+  },
+  {
+    "id": "criteria-meningitis",
+    "system": "Infectious Diseases and Emergencies",
+    "scenario": "Acute bacterial meningitis",
+    "basis": "Urgent clinical and CSF assessment",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "In a compatible acute illness, obtain blood cultures and CSF when lumbar puncture is safe. Neutrophilic pleocytosis, low CSF glucose relative to blood and raised protein support bacterial meningitis. Gram stain, culture or PCR can identify the cause."
+      }
+    ],
+    "recall": "CSF pattern supports the diagnosis. Time-critical treatment should not wait for a delayed LP.",
+    "guideline": "https://www.who.int/publications/i/item/9789240108042"
+  },
+  {
+    "id": "criteria-sepsis",
+    "system": "Infectious Diseases and Emergencies",
+    "scenario": "Sepsis and septic shock",
+    "basis": "Sepsis-3 definitions",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "Sepsis: suspected or documented infection with an acute SOFA increase ≥2 from baseline. Septic shock: after adequate fluid resuscitation, vasopressors are needed to maintain MAP ≥65 mmHg and lactate remains >2 mmol/L."
+      }
+    ],
+    "recall": "Infection + organ dysfunction. Shock adds vasopressor need and raised lactate.",
+    "guideline": "https://www.bumc.bu.edu/emergencymedicine/files/2016/04/Singer-et-al.-Third-Intnl-Consensus-Definition-Sepsis-Septic-Shock.-JAMA-2016.pdf"
+  },
+  {
+    "id": "criteria-anaphylaxis",
+    "system": "Infectious Diseases and Emergencies",
+    "scenario": "Anaphylaxis",
+    "basis": "WAO 2020 clinical criteria",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "Highly likely with acute skin/mucosal involvement plus respiratory compromise, hypotension/end-organ symptoms or severe gastrointestinal symptoms, especially after non-food exposure. Also highly likely with acute hypotension, bronchospasm or laryngeal involvement after a known or highly probable allergen, even without skin findings."
+      }
+    ],
+    "recall": "A compatible severe reaction can occur without a rash.",
+    "guideline": "https://allsa.org/wp-content/uploads/2021/08/WAO-Anaphylaxis-2020.pdf"
+  }
+]

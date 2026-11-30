@@ -26,7 +26,8 @@ enum ToacsCategory {
     CLINICAL_CARDIO("clinicalcardio", "Cardiology", 17),
     CLINICAL_RESP("clinicalresp", "Respiratory Medicine", 15),
     CLINICAL_RESP_SECTION_B("clinicalrespsectionb", "Respiratory System", 15),
-    MIXED("mixed", "Mixed Medicine", 10);
+    MIXED("mixed", "Mixed Medicine", 10),
+    CRITERIA("criteria", "Diagnostic Criteria", 40);
 
     final String id;
     final String title;

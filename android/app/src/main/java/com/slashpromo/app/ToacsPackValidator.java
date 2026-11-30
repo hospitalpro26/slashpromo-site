@@ -53,6 +53,14 @@ final class ToacsPackValidator {
                 if (station.getJSONArray("questions").length() == 0) throw new IOException("Missing questions");
                 station.getJSONArray("findings");
             }
+            if (category == ToacsCategory.CRITERIA
+                    && (station.getString("system").trim().isEmpty()
+                    || station.getString("basis").trim().isEmpty()
+                    || station.getString("recall").trim().isEmpty()
+                    || !"https".equals(new java.net.URI(station.getString("guideline")).getScheme())
+                    || station.getJSONArray("questions").getJSONObject(0).getString("answer").trim().isEmpty())) {
+                throw new IOException("Invalid diagnostic criteria card");
+            }
             if (category.hasImages()) {
                 String image = station.getString(category.imageKey());
                 if (!category.acceptsImage(image))
