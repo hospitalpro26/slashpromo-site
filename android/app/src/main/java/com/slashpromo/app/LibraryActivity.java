@@ -616,6 +616,8 @@ public final class LibraryActivity extends Activity {
 
     private void clinicalMenu() {
         studyScreen("FCPS-II Clinical", "Back to Exam", this::examMenu);
+        studyDownloadAction("Download latest FCPS-II Clinical material", true, true);
+        studyDownloadAction("Download all FCPS-II Clinical material", false, true);
         button("Section A", this::longCasesMenu);
         button("Section B", this::sectionBMenu);
     }
@@ -647,8 +649,10 @@ public final class LibraryActivity extends Activity {
         else notice.setText("Published material checked during this session.");
     }
 
-    private void bulkToacsMenu(boolean latestOnly) {
-        studyScreen(latestOnly ? "Latest FCPS Part II material" : "All FCPS Part II material", "Back to FCPS II TOACS", this::toacsMenu);
+    private void bulkStudyMenu(boolean latestOnly, boolean clinical) {
+        String section = clinical ? "FCPS-II Clinical" : "FCPS II TOACS";
+        Runnable openSection = clinical ? this::clinicalMenu : this::toacsMenu;
+        studyScreen((latestOnly ? "Latest " : "All ") + section + " material", "Back to " + section, openSection);
         int screen = generation;
         TextView status = label("Checking published study packs…", 16);
         body.addView(status);
@@ -680,13 +684,23 @@ public final class LibraryActivity extends Activity {
             ToacsPackStore store = new ToacsPackStore(this);
             java.util.Map<ToacsCategory, ToacsCatalog.Entry> plan = new java.util.LinkedHashMap<>();
             long bytes = 0;
-            long currentRevision = catalog.newestRevision();
+            long currentRevision = 0;
+            if (latestOnly) {
+                for (ToacsCategory category : ToacsCategory.values()) {
+                    if (category.isLongCase() != clinical) continue;
+                    ToacsCatalog.Entry entry = catalog.entry(category);
+                    if (entry != null) currentRevision = Math.max(currentRevision, entry.manifest.optLong("version"));
+                }
+            }
             for (ToacsCategory category : ToacsCategory.values()) {
-                if (category.isLongCase()) continue;
+                if (category.isLongCase() != clinical) continue;
                 ToacsCatalog.Entry entry = catalog.entry(category);
-                if (entry == null || store.matchesInstalled(category, entry)) continue;
-                if (latestOnly && entry.manifest.optLong("version") < currentRevision
-                        && !store.hasInstalledFiles(category)) continue;
+                if (entry == null) continue;
+                if (store.hasInstalledFiles(category)) {
+                    if (!store.updateAvailable(category, entry)) continue;
+                } else if (latestOnly && entry.manifest.optLong("version") < currentRevision) {
+                    continue;
+                }
                 plan.put(category, entry);
                 bytes += entry.bytes;
             }
@@ -699,7 +713,7 @@ public final class LibraryActivity extends Activity {
                 toacsCatalog = verifiedCatalog;
                 if (catalogFallback) {
                     body.addView(label("Showing packs from this app release. The live catalog could not be verified.", 15));
-                    button("Refresh published packs", () -> bulkToacsMenu(latestOnly));
+                    button("Refresh published packs", () -> bulkStudyMenu(latestOnly, clinical));
                 }
                 if (updateRequired || suggestUpdate) {
                     body.addView(label(updateRequired
@@ -724,15 +738,16 @@ public final class LibraryActivity extends Activity {
                 body.addView(actions);
                 addCategoryAction(actions, "Download and install", () -> {
                     actions.removeAllViews();
-                    bulkToacsStep(screen, plan, status, actions, true);
+                    bulkStudyStep(screen, plan, status, actions, true, section, openSection);
                 });
             });
         });
     }
 
-    private void bulkToacsStep(int screen,
+    private void bulkStudyStep(int screen,
                                java.util.Map<ToacsCategory, ToacsCatalog.Entry> plan,
-                               TextView status, LinearLayout actions, boolean start) {
+                               TextView status, LinearLayout actions, boolean start,
+                               String section, Runnable openSection) {
         if (isDestroyed() || generation != screen) return;
         worker.execute(() -> {
             ToacsPackStore store = new ToacsPackStore(this);
@@ -786,20 +801,20 @@ public final class LibraryActivity extends Activity {
                         + (pending > 0 ? " · " + pending + " downloading or queued" : "")
                         + (errors > 0 ? " · " + errors + " need attention" : ""));
                 if (pending > 0) {
-                    toacsHandler.postDelayed(() -> bulkToacsStep(screen, plan, status, actions, false), 1500);
+                    toacsHandler.postDelayed(() -> bulkStudyStep(screen, plan, status, actions, false, section, openSection), 1500);
                 } else if (errors > 0) {
                     addCategoryAction(actions, "Retry", () -> {
                         actions.removeAllViews();
-                        bulkToacsStep(screen, plan, status, actions, true);
+                        bulkStudyStep(screen, plan, status, actions, true, section, openSection);
                     });
                 } else {
-                    addCategoryAction(actions, "Open FCPS II TOACS", this::toacsMenu);
+                    addCategoryAction(actions, "Open " + section, openSection);
                 }
             });
         });
     }
 
-    private void toacsDownloadAction(String title, boolean latestOnly) {
+    private void studyDownloadAction(String title, boolean latestOnly, boolean clinical) {
         int blue = 0xff1744b6;
         android.graphics.drawable.GradientDrawable background =
                 dashboardShape(latestOnly ? blue : Color.WHITE, 10);
@@ -813,7 +828,7 @@ public final class LibraryActivity extends Activity {
         action.setBackground(new android.graphics.drawable.RippleDrawable(
                 android.content.res.ColorStateList.valueOf(latestOnly ? 0x33ffffff : 0x221744b6),
                 background, null));
-        action.setOnClickListener(view -> bulkToacsMenu(latestOnly));
+        action.setOnClickListener(view -> bulkStudyMenu(latestOnly, clinical));
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2);
         params.bottomMargin = dp(8);
         body.addView(action, params);
@@ -821,8 +836,8 @@ public final class LibraryActivity extends Activity {
 
     private void toacsMenu() {
         studyScreen("FCPS II TOACS", "Back to Exam", this::examMenu);
-        toacsDownloadAction("Download latest Part II material", true);
-        toacsDownloadAction("Download all FCPS-II TOACS material", false);
+        studyDownloadAction("Download latest Part II material", true, false);
+        studyDownloadAction("Download all FCPS-II TOACS material", false, false);
         TextView categories = label("Categories", 20);
         categories.setTypeface(null, android.graphics.Typeface.BOLD);
         body.addView(categories);
@@ -1176,11 +1191,17 @@ public final class LibraryActivity extends Activity {
                 .setNegativeButton("Close", null).show();
     }
 
-    private void showAdditionalQuestions(String questions) {
+    private void showAdditionalQuestions(String questions, String summary) {
         LinearLayout content = new LinearLayout(this);
         content.setOrientation(LinearLayout.VERTICAL);
         content.setPadding(dp(24), dp(12), dp(24), dp(12));
         addCaseAnswer(content, questions, true);
+        if (!summary.isEmpty()) {
+            TextView revision = label("Rapid revision", 18);
+            revision.setTypeface(null, android.graphics.Typeface.BOLD);
+            content.addView(revision);
+            content.addView(longCaseAnswer(summary, true));
+        }
         ScrollView scroll = new ScrollView(this);
         scroll.addView(content);
         new AlertDialog.Builder(this).setTitle("Additional questions").setView(scroll)
@@ -1431,7 +1452,8 @@ public final class LibraryActivity extends Activity {
                 }
                 String additionalQuestions = station.optString("additionalQuestions");
                 if (!additionalQuestions.isEmpty()) {
-                    button("Additional questions", () -> showAdditionalQuestions(additionalQuestions));
+                    button("Additional questions", () -> showAdditionalQuestions(
+                            additionalQuestions, station.optString("additionalQuestionSummary")));
                 }
                 int count = stationPacks.get(section).length();
                 if (number + 1 < count) button("Next station", () -> openStation(section, number + 1));
