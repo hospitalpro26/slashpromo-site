@@ -419,7 +419,7 @@ public final class LibraryActivity extends Activity {
     private boolean scannerOpening=false;
     @Override public void onCreate(Bundle b){
         super.onCreate(b);
-        getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+        ScreenshotPolicy.apply(this,getWindow());
         android.app.KeyguardManager kg=(android.app.KeyguardManager)getSystemService(KEYGUARD_SERVICE);
         if(!kg.isDeviceSecure()){new AlertDialog.Builder(this).setMessage("Set a secure screen lock in Android settings before using the private library.").setPositiveButton("Close",(d,w)->finish()).setOnCancelListener(d->finish()).show();return;}
         Intent auth=kg.createConfirmDeviceCredentialIntent("Private medical library","Unlock with your device credential");
@@ -1335,7 +1335,7 @@ public final class LibraryActivity extends Activity {
                     .setPositiveButton("Close", null).create();
             dialog.setOnDismissListener(d -> bitmap.recycle());
             dialog.show();
-            dialog.getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
+            ScreenshotPolicy.apply(this,dialog.getWindow());
             dialog.getWindow().setLayout(-1,-1);
         } catch (IOException error) {
             showStudyImageError(category);
@@ -1372,7 +1372,7 @@ public final class LibraryActivity extends Activity {
                     .setPositiveButton("Close",null).create();
             dialog.setOnDismissListener(d -> bitmap.recycle());
             dialog.show();
-            dialog.getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
+            ScreenshotPolicy.apply(this,dialog.getWindow());
             dialog.getWindow().setLayout(-1,-1);
         } catch (IOException error) {
             showStudyImageError(ToacsCategory.ECG);

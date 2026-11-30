@@ -64,7 +64,7 @@ public final class PersonalSpaceActivity extends Activity {
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
-        getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+        ScreenshotPolicy.apply(this,getWindow());
         mode = NOTES.equals(getIntent().getStringExtra("section")) ? NOTES : GALLERY;
         root = new File(getNoBackupFilesDir(), "personal-space-v1");
         openHome();
