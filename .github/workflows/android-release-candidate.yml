@@ -73,7 +73,7 @@ jobs:
       - name: Build unsigned release
         if: inputs.publish_material_only != true
         working-directory: android
-        run: gradle --no-daemon :app:assembleRelease
+        run: gradle --no-daemon :app:testDebugUnitTest :app:assembleRelease
       - name: Verify that the APK contains no exam study material
         if: inputs.publish_material_only != true
         run: python scripts/check-study-free-apk.py android/app/build/outputs/apk/release/app-release-unsigned.apk

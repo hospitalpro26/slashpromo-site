@@ -14,7 +14,43 @@ final class ToacsPackStore {
     private final File root;
 
     ToacsPackStore(Context context) {
-        root = new File(context.getFilesDir(), "toacs-packs");
+        this(new File(context.getFilesDir(), "toacs-packs"));
+    }
+
+    ToacsPackStore(File root) {
+        this.root = root;
+    }
+
+    org.json.JSONObject readInstalledManifest(ToacsCategory category) {
+        if (!hasInstalledFiles(category)) return null;
+        try (InputStream in = new FileInputStream(installedManifest(category));
+             java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream()) {
+            byte[] buffer = new byte[4096];
+            int count;
+            while ((count = in.read(buffer)) != -1) {
+                if (out.size() + count > 512000) return null;
+                out.write(buffer, 0, count);
+            }
+            return new org.json.JSONObject(out.toString("UTF-8"));
+        } catch (IOException | org.json.JSONException error) {
+            return null;
+        }
+    }
+
+    long installedRevision(ToacsCategory category) {
+        org.json.JSONObject manifest = readInstalledManifest(category);
+        return manifest == null ? 0 : manifest.optLong("version");
+    }
+
+    int installedStationCount(ToacsCategory category) {
+        org.json.JSONObject manifest = readInstalledManifest(category);
+        return manifest == null ? 0 : manifest.optInt("stationCount");
+    }
+
+    boolean updateAvailable(ToacsCategory category, ToacsCatalog.Entry entry) {
+        return entry != null && hasInstalledFiles(category)
+                && entry.manifest.optLong("version") >= installedRevision(category)
+                && !matchesInstalled(category, entry);
     }
 
     File installedDirectory(ToacsCategory category) {

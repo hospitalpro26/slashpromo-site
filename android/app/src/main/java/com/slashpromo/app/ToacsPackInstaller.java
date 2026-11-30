@@ -31,6 +31,9 @@ final class ToacsPackInstaller {
 
     synchronized void install(ToacsCategory category, File archive, JSONObject trustedManifest) throws Exception {
         recover(category);
+        if (store.hasInstalledFiles(category)
+                && trustedManifest.optLong("version") < store.installedRevision(category))
+            throw new IOException("Cannot replace newer installed material with an older pack");
         File installed = store.installedDirectory(category);
         File staging = store.stagingDirectory(category);
         File previous = backup(category);

@@ -41,7 +41,9 @@ const expected = {
     "What are the discharge criteria of COPD patient?"
   ]
 };
-assert.deepEqual(stations.map(s => s.id), ['SV-LONG-RESP-B-001', 'SV-LONG-RESP-B-002', 'SV-LONG-RESP-B-003']);
+assert.deepEqual(stations.map(s => s.id), Array.from({length: 15}, (_, i) => 'SV-LONG-RESP-B-' + String(i + 1).padStart(3, '0')));
+const rest = JSON.parse(fs.readFileSync('scripts/fixtures/respiratory-original-questions.json', 'utf8'));
+for (const [id, fixture] of Object.entries(rest)) expected[id] = fixture.questions;
 for (const [id, questions] of Object.entries(expected)) {
  const station = stations.find(s => s.id === id);
  assert.deepEqual(station.questions.slice(3).map(q => q.question), questions, `${id}: preserve original wording and order`);
@@ -54,3 +56,12 @@ assert(ui.includes('answer.setTextColor(0xff144ba1)'));
 assert(ui.includes('category.isLongCase()'));
 assert(ui.includes('body.addView(reveal)'));
 console.log('PASS original Station 2 and 3 question wording, sequence, answer integrity and reveal styling');
+
+assert.equal(Object.keys(rest).length, 12);
+assert.equal(Object.values(rest).reduce((sum, f) => sum + f.questions.length, 0), 234);
+assert(!JSON.stringify(stations).includes('CHAPTER'));
+assert(ui.includes('Download material update'));
+assert(ui.includes('Install material update'));
+assert(ui.includes('checkCategoryUpdates'));
+assert(ui.includes('Section B · Respiratory System'));
+console.log('PASS all 15 respiratory cases, 234 additional original questions, and section update controls');

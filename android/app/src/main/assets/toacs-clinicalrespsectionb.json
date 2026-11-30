@@ -78,7 +78,8 @@
         "marks": 0
       }
     ],
-    "guideline": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf"
+    "guideline": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf",
+    "title": "Bronchial asthma"
   },
   {
     "id": "SV-LONG-RESP-B-002",
@@ -158,7 +159,8 @@
         "answer": "Original answer (historical):\nAs follows:\n\n1. Definition\nEmphysema: It is the permanent distension of alveoli with destruction of their walls distal to the terminal bronchioles\nChronic bronchitis: It is defined as the presence of cough with sputum, not attributable to other causes, on most of the days of at least 3 consecutive months for 2 successive years\n\n2. Age\nEmphysema: 50 to 75 years\nChronic bronchitis: Middle age (45 to 50)\n\n3. Appearance\nEmphysema: Pink puffer\nChronic bronchitis: Blue bloater\n\n4. Body built\nEmphysema: Lean and thin\nChronic bronchitis: Normal\n\n5. Dyspnea\nEmphysema: Severe\nChronic bronchitis: Less or no\n\n6. Pursed lip\nEmphysema: Present\nChronic bronchitis: Absent\n\n7. Cough\nEmphysema: Not a feature\nChronic bronchitis: Main feature\n\n8. Sputum\nEmphysema: No sputum\nChronic bronchitis: Mucoid expectoration\n\n9. Cyanosis\nEmphysema: Absent\nChronic bronchitis: Prominent\n\n10. Hyperinflation\nEmphysema: Common\nChronic bronchitis: Uncommon\n\n11. Shape of the chest\nEmphysema: Barrel shaped\nChronic bronchitis: Normal\n\n12. Examination of the lung\nEmphysema: On percussion, hyperresonant lungs with obliteration of liver and cardiac dullness and on auscultation, no rhonchi or wheeze\nChronic bronchitis: Percussion is normal. On auscultation, plenty of rhonchi\n\n13. Pulmonary hypertension with cor pulmonale\nEmphysema: Late feature\nChronic bronchitis: Early feature\n\n14. Respiratory failure\nEmphysema: Late\nChronic bronchitis: Common\n\n15. Secondary polycythemia\nEmphysema: Absent or late\nChronic bronchitis: Common\n\n16. Arterial blood gas analysis\nEmphysema: Normal or low PaO2, normal PaCO2\nChronic bronchitis: Low PaO2, high PaCO2\n\n17. Diffusing capacity\nEmphysema: Reduced\nChronic bronchitis: Normal\n\n18. X-ray chest\nEmphysema: Hyperinflated lung field, low flat diaphragm, horizontal ribs, tubular heart, bulla\nChronic bronchitis: Normal\n\nClinical clarification — separate from the original answer:\nThese are historical phenotype contrasts, not reliable mutually exclusive diagnostic categories. Chronic bronchitis and emphysema commonly overlap.",
         "marks": 0
       }
-    ]
+    ],
+    "title": "Chronic bronchitis"
   },
   {
     "id": "SV-LONG-RESP-B-003",
@@ -296,6 +298,1489 @@
       {
         "question": "What are the discharge criteria of COPD patient?",
         "answer": "Original answer (historical):\nAs follows:\n\nThe patient should be clinically stable and no parenteral therapy for 24 hours\nInhaled bronchodilators are required less than 4 hourly\nOxygen delivery has ceased for 24 hours\nThe patient is able to eat and sleep without significant episodes of dyspnea\nThe patient or caretaker understands and is able to administer medications\nFollow up and home care arrangements (As for example home oxygen, home care, Meals on Wheels,\n\ncommunity nurse, allied health, GP, specialist) have been completed\nThe patient is ambulating safely and independently, and performing activities of daily living.\n\nClinical clarification — separate from the original answer:\nDischarge requires individual clinical and support assessment; stopping oxygen for 24 hours is not universal, particularly for a person requiring long-term oxygen.",
+        "marks": 0
+      }
+    ],
+    "title": "Chronic obstructive pulmonary disease (COPD)"
+  },
+  {
+    "id": "SV-LONG-RESP-B-004",
+    "title": "Chronic bronchitis with emphysema",
+    "specialty": "Respiratory Medicine",
+    "scenario": "Chief complaints\n• Cough with sputum for … years\n• Breathlessness on exertion for … months.\n\nTake the history, examine the patient and present the case.",
+    "findings": [],
+    "totalMarks": 0,
+    "status": "draft_pending_clinical_review",
+    "questions": [
+      {
+        "question": "History",
+        "answer": "History of present illness: The patient was well … years ago. Since then, he has been suffering from frequent cough with profuse expectoration of mucoid sputum. Initially, cough was present during winter only and persisted for 2 to 3 months. For the last … months, it is present during the day and night, more marked in the morning and also on exposure to cold and dust. He also complains of difficulty in breathing, which was more marked during moderate to severe exertion. But for the last ... months, breathlessness is more even during mild exertion, such as undressing, going to the toilet, climbing upstairs, etc. There is no history of chest pain, hemoptysis, and paroxysmal nocturnal dyspnea. He does not give any history of fever, swelling of the ankle or weight loss. His bowel and bladder habits are normal.\nHistory of past illness: He is suffering from chronic bronchitis for the last 10 years but non- hypertensive, nondiabetic.\nFamily history: There is no such illness in his family.\nPersonal history: He was a previous smoker, but stopped for the last 2 years. He works in a jute mill.\nDrug history: He used to take tablet aminophylline, salbutamol, etc. Also he took some inhalers, the name of which he cannot mention.",
+        "marks": 0
+      },
+      {
+        "question": "Examination",
+        "answer": "General Examination\n• The patient is emaciated and dyspneic with pursing of lips.\n• There is suprasternal and supraclavicular recession with prominent accessory muscles of respiration.\n• No anaemia, cyanosis, edema, clubbing, koilonychia, leukonychia.\n• Pulse:124/min.\n• BP: 120/75 mm Hg.\n• Respiratory rate: 30/min.\n\nSystemic Examination\nRespiratory system\nInspection:\n• Chest is barrel-shaped\n• Indrawing of the lower intercostal space on inspiration (due to low flat diaphragm, called Harrison’s sulcus).\nPalpation:\n• Trachea is central, tracheal tug (descent of trachea during inspiration) is present.\n• Cricosternal distance (distance between suprasternal notch and cricoid cartilage): Reduced (normally 3 fingers or more)\n• Apex beat is not felt\n• Chest expansion: Reduced (tell in centimeter)\n• Vocal fremitus: Reduced in both sides.\n\nPercussion:\n• Hyper-resonance in both the lung fields.\n• Obliteration of the liver and cardiac dullness (liver dullness may be lowered down).\nAuscultation:\n• Breath sound – Diminished and vesicular with prolonged expiration.\n• Plenty of rhonchi are present in both lung fields.\n• Vocal resonance—reduced.\n\nExamination of other systems reveals no abnormalities.",
+        "marks": 0
+      },
+      {
+        "question": "Salient features",
+        "answer": "Mr …, 49 years old, jute mill worker for 25 years, normotensive, nondiabetic, ex-smoker, hailing\n\nfrom …, presented with frequent cough with profuse expectoration of mucoid sputum for ... years.\nInitially, cough was present during winter only and persisted for 2 to 3 months. For the last … month, it is present during the day and night, more marked in the morning and also on exposure to cold and dust. He also complains of difficulty in breathing, which was more marked during moderate to severe exertion. But for the ... months, breathlessness is more even during mild exertion such as undressing, going to the toilet, climbing upstairs etc. There is no history of chest pain, haemoptysis, paroxysmal nocturnal dyspnoea. He does not give any history of fever, swelling of the ankle or weight loss. His bowel and bladder habits are normal. He used to take tablet aminophylline, salbutamol etc. Also he took some inhalers, the name of which he cannot mention. He was a previous smoker, but stopped for the last 2 years. There is no history of similar illness in his family.\nOn examination – general examination (mention as above).\nSystemic examination (mention as above).\n\nMy diagnosis is chronic bronchitis with emphysema",
+        "marks": 0
+      },
+      {
+        "question": "What are your differential diagnoses?",
+        "answer": "As follows:\n• COPD\n• Bronchial asthma\n• Cardiac failure.",
+        "marks": 0
+      },
+      {
+        "question": "Why not COPD?",
+        "answer": "Clinical clarification (separate):\nEmphysema and chronic bronchitis can be components of COPD; this answer does not exclude COPD. Confirm airflow obstruction with spirometry.\n\nOriginal answer (historical):\nBecause, COPD is characterized by airflow limitation, which is not fully reversible. It is usually progressive, and associated with an abnormal inflammatory response of the lung to noxious particles or gases.",
+        "marks": 0
+      },
+      {
+        "question": "Why not CCF?",
+        "answer": "Because, in CCF, there should be engorged and pulsatile neck veins, enlarged tender liver, dependent pitting oedema.",
+        "marks": 0
+      },
+      {
+        "question": "What investigations should be done in emphysema?",
+        "answer": "As follows:\n. X-ray chest P/A view (shows features of emphysema):\n• Increased translucency of both lung fields with loss of peripheral vascular markings\n• Low flat diaphragm\n• Tubular heart\n• Widening of intercostal space and ribs appear horizontal\n• Bulla may be present (which is pathognomonic)\n• Prominent pulmonary arterial shadow in both hilum (due to pulmonary hypertension).\n. Lung function tests:\n• FEV₁ and FVC are reduced. Ratio of FEV₁ : FVC is reduced (obstructive type)\n• Post-bronchodilator FEV₁ is <80% predicted, and ratio of FEV1:FVC is <70% predicted\n• PEFR: reduced\n• Lung volume with increased TLC and RV.\n3. Arterial blood gas analysis:\n• Low PCO₂ (due to hyperventilation)\n• Low PO₂\n• Impaired gas transfer of CO.\n4. Other investigations:\n• TC, DC, Hb%, ESR (polycythemia may be present).\n• CT scan of the chest, especially HRCT (high resolution CT)—highly suggestive.\n• To confirm—biopsy of the lung tissue (not a routine test).\n• In young patient, serum level of a antitrypsin may be done.\n• ECG may show tall P, RVH, RAD in patient with corpulmonale.\n• Echocardiography.",
+        "marks": 0
+      },
+      {
+        "question": "What is the definitive diagnosis of emphysema?",
+        "answer": "Histopathological.",
+        "marks": 0
+      },
+      {
+        "question": "What is emphysema?",
+        "answer": "It is the permanent distension of alveoli with destruction of their walls distal to the terminal bronchioles.",
+        "marks": 0
+      },
+      {
+        "question": "What are the presentations of emphysema?",
+        "answer": "Breathlessness on exertion and minimum cough with lip pursing.",
+        "marks": 0
+      },
+      {
+        "question": "What are the types of emphysema?",
+        "answer": "Four types:\n• Centriacinar: Involves the proximal part of acini, limited to respiratory bronchiole with relatively less change in acinus.\n• Panacinar: All the alveoli and alveolar ducts in acinus are involved, both central and peripheral portion. It occurs mostly in a1-antitrypsin deficiency.\n• Paraseptal: Along the septa, blood vessels and pleura.\n• Scar or irregular emphysema: Scarring and damage affecting the lung parenchyma without involving acinus structure.",
+        "marks": 0
+      },
+      {
+        "question": "What are the causes of emphysema?",
+        "answer": "As follows:\n• Smoking\n• Cold, dust (causes centrilobular emphysema)\n• α₁-antitrypsin deficiency\n• Macleod’s syndrome (unilateral emphysema).",
+        "marks": 0
+      },
+      {
+        "question": "How smoking cause emphysema?",
+        "answer": "Certain mechanisms are responsible:\n• Prolonged smoking causes inflammation in airways, release of oxidants and proteinase from inflammatory cells, which are responsible for irreparable damage to the supporting connective tissue of alveolar septa\n• There is increased proteinase synthesis and inactivation of anti-proteinase due to enzymes responsible for inactivating anti-proteinase\n• Imbalance between proteinase and anti-proteinase.",
+        "marks": 0
+      },
+      {
+        "question": "Why lip pursing is present in emphysema?",
+        "answer": "By this in expiration through partly closed lips, there is increased end-expiratory pressure that keeps airway open, helping to minimize air trapping.",
+        "marks": 0
+      },
+      {
+        "question": "What are the complications of emphysema?",
+        "answer": "As follows:\n• Pulmonary hypertension\n• Cor pulmonale\n• Respiratory failure type 1\n• Bullae, which may rupture causing pneumothorax\n• Secondary infection\n• Polycythemia.",
+        "marks": 0
+      },
+      {
+        "question": "What are the signs of emphysema?",
+        "answer": "As follows:\n• Patient is dyspneic with lip pursing\n• Barrel shaped chest\n• Suprasternal and supraclavicular excavation during inspiration\n• Prominent sternomastoid and scalene muscles\n• Tracheal tug\n• Reduced cricosternal distance (length of trachea above suprasternal notch)\n• Indrawing of lower intercostal space during inspiration\n• Horizontal ribs with wide intercostal spaces\n• Wide subcostal angle\n• Obliteration of liver and cardiac dullness.",
+        "marks": 0
+      },
+      {
+        "question": "How to treat emphysema?",
+        "answer": "Clinical clarification (separate):\nDo not use the printed inhaler doses in mg: these are unsafe unit errors, and inhaler doses must be checked in micrograms against the actual product. Maintenance oral prednisolone is not standard treatment for stable COPD. Use current COPD guidance.\n\nOriginal answer (historical):\nAs follows:\n. Smoking must be stopped.\n. For breathlessness:\n• Inhaled salbutamol (200 mg 4 to 6 hourly) or ipratropium (40 mg 4 hourly) or tiotropium (18 mg daily) or oxitropium (200 mg BD)\n• If no response, inhaled corticosteroid beclomethasone (400 µg BD)\n• In severe case, oral prednisolone 30 mg for 2 weeks, followed by maintenance dose.\n3. Antibiotic, if secondary infection.\n4. In chronic cough: Mucolytic therapy (acetylcysteine 200 mg 8 hourly orally for 8 weeks).\n5. Domiciliary O2 may be given\n6. Vaccination, such as annual influenza vaccine, 5 yearly pneumococcal vaccine and Haemophilus influenzae vaccine may be given.\n7. Other treatment:\n• α₁-antitrypsin in case of deficiency\n• Lung transplantation in young patient\n• Surgical intervention (if large bullae)\n• Weight reduction, if obese\n• Exercise.",
+        "marks": 0
+      },
+      {
+        "question": "What is bullae? What are the causes? What is the treatment?",
+        "answer": "Clinical clarification (separate):\nThe answer below is historical study material. Verify current indications, drug doses, contraindications and procedural guidance before clinical use.\n\nOriginal answer (historical):\nIt is the thinwalled air space produced by rupture of alveolar walls. Bullae may be single or multiple, large or small, and usually associated with emphysema. It is usually situated subpleurally.\nRupture may lead to pneumothorax. Large bullae may compress the lung tissue and impair lung function. Causes of bullae are:\n• Emphysema\n• Congenital (rare).\n\nTreatment:\n• Small bullae: No treatment, treatment of primary cause\n• Large bullae with impaired lung function requires surgical ablation of bullae.",
+        "marks": 0
+      },
+      {
+        "question": "What is pink puffer and blue bloater?",
+        "answer": "As follows:\nPink puffer:\n• The patient is not cyanosed (pink), but dyspneic with lip pursing (puffer). No edema\n• Usually lean and thin\n• It is found in emphysema, commonly panacinar, age 50 to 75 years\n• Usually there is no cor pulmonale\n• Exertional dyspnea is the main feature, and cough less common\n• Arterial PO₂ and PCO₂ are relatively normal.\nBlue bloater:\n• The patient is cyanosed (blue) and edematous (bloater). But not dyspneic (or mild dyspnea)\n• It is found in chronic bronchitis, age 40 to 45 years. Edema is due to cor pulmonale\n• Cough with sputum is the main feature, dyspnoea is less common\n• Pulmonary hypertension, right ventricular hypertrophy, cor pulmonale and secondary polycythemia may develop (patient may appear plethoric)\n• There is marked arterial hypoxemia and hypercapnia (low PO₂ and increased PCO₂ ).",
+        "marks": 0
+      },
+      {
+        "question": "What are the indications of long term domiciliary (home) oxygen therapy?",
+        "answer": "Clinical clarification (separate):\nThe answer below is historical study material. Verify current indications, drug doses, contraindications and procedural guidance before clinical use.\n\nOriginal answer (historical):\nAs follows:\n• Severe hypoxemic patients, PO₂ < 7.3 kPa (55 mm Hg) or SaO₂ d < 88%, with or without hypercapnia, FEV1 < 1.5 L\n• PO₂ between 7.3 to 8.0 kPa (55 to 60 mm Hg) or SaO₂ at 89% with evidence of cor pulmonale,\nCCF or polycythemia (Hct >55%).\n\nNote\nOxygen is given 2 to 4 L/min, 15 hours/day. The patient must stop smoking.",
+        "marks": 0
+      },
+      {
+        "question": "What is Macleod’s syndrome?",
+        "answer": "It is a type of unilateral emphysema due to childhood bronchitis or bronchiolitis, resulting in subsequent impairment of alveolar growth. It is a rare disease (also called Swyer-James syndrome).",
+        "marks": 0
+      },
+      {
+        "question": "What are the causes of dyspnea on exertion?",
+        "answer": "As follows:\n• COPD\n• Bronchial asthma\n• DPLD (Interstitial lung disease)\n• LVF\n• Valvular diseases of the heart\n• Anemia.",
+        "marks": 0
+      }
+    ]
+  },
+  {
+    "id": "SV-LONG-RESP-B-005",
+    "title": "Chronic bronchitis with cor pulmonale",
+    "specialty": "Respiratory Medicine",
+    "scenario": "Chief complaints\n• Cough with sputum for … months.\n• Breathlessness for … months.\n• Swelling of both legs for … months.\n\nTake the history, examine the patient and present the case.",
+    "findings": [],
+    "totalMarks": 0,
+    "status": "draft_pending_clinical_review",
+    "questions": [
+      {
+        "question": "History",
+        "answer": "History of present illness: The patient was well … months ago. Since then, he has been suffering\n\nfrom cough, which is more marked in the morning. There is expectoration of copious amount of sputum, which is mucoid or mucopurulent in nature but not mixed with blood. The patient mentioned that he has been experiencing episodic attack of such illness for almost 10 years, mostly during the winter seasons and each episode persisted for 3 to 4 months. Along with cough, he is also experiencing breathlessness which was initially associated with moderate to severe exertion, but now with even mild exertion. There is no history of paroxysmal nocturnal dyspnea or orthopnea. For … months, he noticed gradual swelling of his feet, more marked with prolonged standing and disappears on waking in the morning. He also complains of upper abdominal discomfort associated with loss of appetite.\nThere is no history of fever, burning micturition, yellow coloration of urine or sclera, abdominal swelling and weight loss. His bowel and bladder habits are normal.\nHistory of past illness: He has been suffering from chronic bronchitis for the last ... year.\nFamily history: There is no such illness in his family.\nPersonal history: He smokes 20 cigarettes per day for the last 15 years, but nonalcoholic\nDrug history: He took tablet aminophylline, salbutamol, occasional cough syrup and sometimes inhalers.",
+        "marks": 0
+      },
+      {
+        "question": "Examination",
+        "answer": "General Examination\n• The patient looks anxious, emaciated\n• Central cyanosis: Present\n• Bilateral pitting pedal edema: Present\n• No anemia, jaundice, clubbing, koilonychia or leukonychia\n• No lymphadenopathy or thyromegaly\n• Pulse: 120/min, bounding pulse\n• BP: 120/70 mm Hg\n• Respiratory rate: 30/min\n• JVP: Raised with prominent “a” wave.\n\nSYSYEMIC Examination\nRespiratory system\nInspection:\n• Shape of the chest: Barrel shaped\n• Movement of the chest: Bilaterally restricted\n• Suprasternal and intercostal recession present.\n\nPalpation:\n• Chest expansion: Reduced\n• Trachea: Central\n• Tracheal tug: present\n• Apex beat: Difficult to localize\n• Vocal fremitus: Reduced.\nPercussion:\n• Percussion note: Hyperresonant in both sides of chest\n• Area of liver dullness: In the right 7th ICS in midclavicular line\n• Area of cardiac dullness: Impaired.\n\nAuscultation:\n• Breath sound: Vesicular with prolonged expiration\n• Added sound: Plenty of rhonchi, in both lung fields, both in inspiration and expiration. There are a few coarse crepitations present\n• Vocal resonance: Reduced.\n\nSYStEMIC Examination\nCardiovascular system\n• JVP: Engorged and pulsatile JVP, prominent ‘a’ wave\n• Pulse: 120/min\n• BP: 120/70 mm Hg.\nExamination of precordium:\nInspection:\n• Visible epigastric impulse.\nPalpation:\n• Apex beat: In left 5th intercostal space ... cm from midline.\n• Thrill: Absent\n• Palpable P , left parasternal lift and epigastric pulsation: Present.\nPercussion: area of cardiac dullness is impaired.\nAuscultation:\n• 1st heart sound: Normal in all the areas\n• 2nd heart sound: P is loud in pulmonary area.\nAbdomen\nInspection:\n• Visible peristalsis.\nPalpation:\n• Liver is enlarged 4 cm from right costal margin in right midclavicular line, soft, tender, margin is sharp, surface is smooth, no hepatic bruit\n• Spleen is not palpable.\nPercussion:\n• No abnormality.\nAuscultation:\n• Bowel sound present\n• No hepatic bruit.\n\nExamination of other systems reveals no abnormalities.",
+        "marks": 0
+      },
+      {
+        "question": "Salient features",
+        "answer": "Mr …, 52 years old, businessman, normotensive, nondiabetic, smoker, hailing from …, presented with cough for … months, which is more marked in the morning. There is expectoration of copious amount of sputum, which is mucoid or mucopurulent in nature but not mixed with blood. The patient mentioned that he has been experiencing episodic attack of such illness for almost 10 years, mostly during the winter seasons and each episode persisted for 3 to 4 months. Along with cough, he is also experiencing breathlessness which was initially associated with moderate to severe exertion, but now with even mild exertion. There is no history of paroxysmal nocturnal dyspnea or orthopnea. For … months, he noticed gradual swelling of his feet, more marked with prolonged standing and disappears on waking in the morning. He also complains of upper abdominal discomfort associated with loss of appetite. There is no history of fever, burning micturition, yellow coloration of urine or sclera,\n\nabdominal swelling and weight loss. His bowel and bladder habits are normal. He smokes 20 sticks a day for last 15 years. He took tablet aminophylline, salbutamol, occasional cough syrup and sometimes inhalers. There is no such illness in his family.\nOn examination – general examination (mention as above).\nSystemic examination (mention as above).\n\nMy diagnosis is chronic bronchitis with cor pulmonale.",
+        "marks": 0
+      },
+      {
+        "question": "What are the differential diagnoses?",
+        "answer": "As follows\n• CCF\n• CLD\n• Nephrotic syndrome.",
+        "marks": 0
+      },
+      {
+        "question": "Why cor pulmonale?",
+        "answer": "Because he has been suffering from chronic bronchitis for the last ... years, and there are features of right sided heart failure. So his failure is secondary to the disease of the lung, which indicates cor pulmonale.",
+        "marks": 0
+      },
+      {
+        "question": "Why not CLD?",
+        "answer": "In the history, there is no history of jaundice or other liver disease and on physical examination there are no stigmata of CLD.",
+        "marks": 0
+      },
+      {
+        "question": "Why not nephrotic syndrome?",
+        "answer": "Nephrotic syndrome is characterized by generalized edema, massive proteinuria and hypoalbuminemia. In this case, there is no history of generalized edema. In contrast, there is history of chronic bronchitis and also there are features of right sided heart failure, which are not consistent with nephrotic syndrome.",
+        "marks": 0
+      },
+      {
+        "question": "What investigations are done in cor pulmonale?",
+        "answer": "As follows:\n• X-ray chest PA view: May show right ventricular enlargement and right atrial dilatation. Pulmonary arteries are prominent, peripheral lung fields are oligemic\n• ECG: May show RVH and right atrial hypertrophy\n• Echocardiogram: Shows right ventricular dilatation and/or hypertrophy\n• Lung function tests\n• Others: CBC, arterial blood gas analysis, CT scan of chest, pulmonary artery wedge pressure.",
+        "marks": 0
+      },
+      {
+        "question": "What is cor pulmonale?",
+        "answer": "Cor pulmonale may be defined as “right ventricular hypertrophy or dilatation with or without right sided heart failure due to causes of lung parenchyma, pulmonary vasculature or chest wall”.",
+        "marks": 0
+      },
+      {
+        "question": "What are the types of cor pulmonale?",
+        "answer": "Acute and chronic.\n• Acute: It occurs following massive pulmonary embolism with acute pulmonary hypertension causing right ventricular dilatation and failure (no RVH). May occur in ARDS.\n• Chronic: It is defined as “right ventricular hypertrophy or dilatation with or without right sided\n\nheart failure due to causes of lung parenchyma, pulmonary vasculature or chest wall”.",
+        "marks": 0
+      },
+      {
+        "question": "What are the causes of chronic cor pulmonale?",
+        "answer": "As follows:\n. Respiratory disorders:\n• Obstructive: COPD or chronic bronchitis with emphysema, chronic persistent asthma\n• Restrictive: DPLD (interstitial lung disease).\n. Pulmonary vascular disorders:\n• Primary pulmonary hypertension\n• Vasculitis of the small pulmonary arteries.\n3. Chest wall or bony abnormality: kyphoscoliosis, ankylosing spondylitis, obesity (Pickwickian syndrome).",
+        "marks": 0
+      },
+      {
+        "question": "What are the signs of pulmonary hypertension (PH)?",
+        "answer": "Signs of pulmonary hypertension are:\n• Low volume pulse\n• JVP is raised\n• Prominent ‘a’ wave in JVP\n• Left parasternal heave (indicates RVH)\n• Palpable P\n• Loud P on auscultation\n• Epigastric pulsation (indicates RVH)\n• Early diastolic murmur (Graham Steel murmur due to pulmonary regurgitation).",
+        "marks": 0
+      },
+      {
+        "question": "What are the signs of chronic cor pulmonale?",
+        "answer": "Signs of primary disease like COPD, emphysema, etc. plus:\n. Without failure:\n• Signs of pulmonary hypertension and RVH (palpable P2, left parasternal heave, epigastric pulsation).\n. With failure:\n• Engorged and pulsatile neck vein\n• Enlarged tender liver\n• Dependent edema (pitting, pedal edema).",
+        "marks": 0
+      },
+      {
+        "question": "What are the causes of right heart failure?",
+        "answer": "As follows:\n• Secondary to left sided failure (the most common cause)\n• Secondary to mitral stenosis\n• Cor pulmonale\n• Myocardial infarction\n• Pulmonary valvular disease (PS, PR)\n• Tricuspid regurgitation\n• Eisenmenger’s syndrome (pulmonary hypertension with reversal of shunt in ASD, VSD, PDA)\n• Cardiomyopathy\n• Chronic constrictive pericarditis.",
+        "marks": 0
+      },
+      {
+        "question": "How to manage cor pulmonaly?",
+        "answer": "Clinical clarification (separate):\nTreat the underlying cause and assess hypoxaemia. Vasodilators, digoxin, sildenafil and venesection are not routine treatments for every patient with COPD-related cor pulmonale; seek specialist assessment.\n\nOriginal answer (historical):\nAs follows:\n. Treatment of cardiac failure:\n• Diuretic (frusemide)\n• Fluid and salt restriction\n• Vasodilator drug\n• Digoxin is some cases.\n. Treatment of the underlying cause, as for example COPD.\n3. Sildenofil in primary pulmonary hypertension.\n4. Venesection: If hematocrit is more than 55%.\n5. Domiciliary oxygen.",
+        "marks": 0
+      },
+      {
+        "question": "What is the prognosis of cor pulmonale?",
+        "answer": "Approximately 50% patients die within 5 years.",
+        "marks": 0
+      },
+      {
+        "question": "What is Pack-year?",
+        "answer": "It is a way to measure the amount a person has smoked over a long period of time. It is calculated by multiplying the number of packs of cigarettes smoked per day by the number of years the person has smoked.\nFor example, 1 pack year is equal to smoking 20 cigarettes (1 pack) per day for 1 year, or 40 cigarettes per day for half a year, and so on.\nOne pack year equals 365 packs of cigarettes.",
+        "marks": 0
+      }
+    ]
+  },
+  {
+    "id": "SV-LONG-RESP-B-006",
+    "title": "Bronchiectasis",
+    "specialty": "Respiratory Medicine",
+    "scenario": "Chief complaints\n• Cough with copious sputum for … months\n• Occasional hemoptysis for … months\n• Weight loss, weakness and malaise for … months.\n\nTake the history, examine the patient and present the case.",
+    "findings": [],
+    "totalMarks": 0,
+    "status": "draft_pending_clinical_review",
+    "questions": [
+      {
+        "question": "History",
+        "answer": "History of present illness: The patient was well … months ago. Since then, he has been suffering from frequent cough with profuse expectoration of mucoid sputum, which is more marked in the morning after waking from sleep. Occasionally, the sputum is purulent or yellowish and foul smelling, relieved after taking antibiotics. The patient also noticed small amount of blood occasionally mixed with sputum. For the last ... months, he also complains of loss of about 5 kg body weight, weakness, malaise, occasional fever and night sweats. There is no history of chest pain, breathlessness or swelling of the ankle. His bowel and bladder habits are normal.\nHistory of past illness: He was suffering from measles at the age of 6 and also from recurrent chest infection for the last 2 years. There is no history of whooping cough, pulmonary TB or foreign body impaction.\nFamily history: There is no family history of such illness.\nPersonal history: He smokes about 30 cigarettes a day for the last 10 years, but nonalcoholic.\nDrug history: He used to take cough syrup frequently, treated with antibiotics several times due to chest infection.",
+        "marks": 0
+      },
+      {
+        "question": "Examination",
+        "answer": "General Examination\n• The Patient is slightly emaciated\n• There is generalized clubbing involving both toes and fingers, but no hypertrophic osteoarthropathy\n• No anemia, jaundice, cyanosis, edema, koilonychia or leukonychia\n• No thyromegaly or lymphadenopathy\n• Pulse: 88/min\n• BP: 120/75 mm Hg\n• Respiratory rate: 30/min\n• (Examination of the sputum cup: Always look at the cup at the side of the patient, if any).\n\nSystemic Examination\nInspection:\n• Chest movement slightly restricted (mention where). Or, no abnormality.\nPalpation:\n• Trachea: Central\n• Apex beat: In left 5th intercostal space 9 cm from the midsternal line, normal in character\n• Vocal fremitus: Slightly increased on both base\n• Chest expansion: Normal.\n\nPercussion:\n• Percussion note: Normal\n• Liver and cardiac dullness: In normal area.\nAuscultation:\n• Breath sound: Normal vesicular (may be bronchial over the involved area).\n• There are multiple coarse crepitations on the base of both lungs, both in inspiration and expiration, reduced (or disappeared) after coughing.\n• Vocal resonance: Slightly increased (mention where).\n\nOther systemic examination reveals no abnormalities.",
+        "marks": 0
+      },
+      {
+        "question": "Salient features",
+        "answer": "Mr. …, 28 years old, day laborer, normotensive, nondiabetic, smoker, hailing from …, presented with frequent cough with profuse expectoration of mucoid sputum for ... months. It is more marked in the morning after waking from sleep. Occasionally, the sputum is purulent or yellowish and foul smelling, relieved after taking antibiotics. The patient also noticed small amount of blood occasionally mixed with sputum. For the last ... months, he also complains of loss of about 5 kg body weight, weakness, malaise, occasional fever and night sweating. There is no history of chest pain, breathlessness or swelling of the ankle. His bowel and bladder habits are normal. There is history of measles during childhood. He also gives history of recurrent chest infection for the last 2 years. There is no history of whooping cough, pulmonary TB or foreign body impaction. There is no family history suggestive of such illness. He smokes about 30 sticks a day for last 10 years but nonalcoholic. He used to take cough syrup frequently, treated with antibiotics several times due to chest infection.\nOn examination – general examination (mention as above).\nSystemic examination (mention as above).\n\nMy diagnosis is bilateral bronchiectasis.\n\nNote\nAll the above signs may be on the left or right side. Then the diagnosis will be left or right sided bronchiectasis.",
+        "marks": 0
+      },
+      {
+        "question": "What are your differential diagnoses?",
+        "answer": "As follows:\n• DPLD (IPF)\n• Pulmonary TB.",
+        "marks": 0
+      },
+      {
+        "question": "Why it is bronchiectasis?",
+        "answer": "The patient is complaining of cough with profuse expectoration of sputum, more marked in the morning after waking up from sleep. On examination, there are generalized clubbing and bilateral basal coarse crepitations, altered by coughing. All are highly suggestive of bronchiectasis.",
+        "marks": 0
+      },
+      {
+        "question": "Why not IPF?",
+        "answer": "In such case, usually there is history of persistent cough may or may not be with profuse expectoration, progressively increasing breathlessness or exertional dyspnea. There are bibasal fine late inspiratory crepitation (like unfastening of Velcro).",
+        "marks": 0
+      },
+      {
+        "question": "What investigations do you suggest in bronchiectasis?",
+        "answer": "As follows:\n. Chest X-ray PA view (may be normal). There may be:\n• Ring with clear centre (like honeycomb)\n• Ring with or without fluid level, may be multiple (cystic bronchiectasis)\n• Linear streaks (tram line)\n• Thick bronchi, signet ring or patchy opacity.\n. High-resolution CT scan: Definitive (preferred investigation).\n3. Others:\n• CBC with ESR (may be neutrophilic leucocytosis)\n• X-ray PNS (in Kartagener’s syndrome)\n• Lung function tests (obstructive type usually, may be restrictive in advanced case)\n• Sputum for Gram staining, C/S, AFB, malignant cell (mention if necessary according to the history)\n• Sometimes bronchoscopy to locate the site of obstruction\n• Aspergillus precipitin antibody or skin prick test (if ABPA is suspected)\n• Serum immunoglobulin: If hypogammaglobulinemia is suspected (10% of adults with bronchiectasis have antibody deficiency, mainly IgA)\n• Sweat test for sodium and chloride content: If cystic fibrosis is suspected (sweat chloride content > 60 mEq/L is suggestive of cystic fibrosis)\n• Mucociliary clearance (nasal clearance of saccharin): Normally less than 30 minutes. If more, it indicates ciliary dysfunction\n• Urine for proteinuria (if amyloidosis is suspected)\n• USG of whole abdomen (if situs inversus is suspected).",
+        "marks": 0
+      },
+      {
+        "question": "If a patient with bronchiectasis develops nephrotic syndrome (or urine shows proteinuria), what is the likely diagnosis?",
+        "answer": "Amyloidosis (in amyloidosis, there may be splenomegaly). In long standing bronchiectasis, amyloidosis may occur as a complication.",
+        "marks": 0
+      },
+      {
+        "question": "What is the role of CT scan in the diagnosis of bronchiectasis?",
+        "answer": "Conventional CT scan has sensitivity of 60 to 80% while high resolution CT scan has a sensitivity of more than 90% (previously bronchography was done).",
+        "marks": 0
+      },
+      {
+        "question": "What is the difference between standard CT scan and HRCT?",
+        "answer": "In standard CT scan, the resolution is 10 mm thick. But in HRCT, resolution is 1 to 2 mm thick.",
+        "marks": 0
+      },
+      {
+        "question": "What is bronchiectasis and what are the causes of it?",
+        "answer": "It is the abnormal, permanent dilatation of one or more bronchi with destruction of bronchial wall proximal to the terminal bronchiole. Causes are:\n. Congenital or hereditary:\n• Cystic fibrosis\n• Kartagener’s syndrome (triad of bronchiectasis, dextrocardia and sinusitis or frontal sinus agenesis)\n• Primary ciliary dyskinesia (including immotile ciliary syndrome)\n• Hypogammaglobulinemia (of IgA and IgG. It causes recurrent infection and bronchiectasis)\n• Yellow nail syndrome\n• Young’s syndrome (obstructive azoospermia and chronic sinopulmonary infection, thought to be due to mercury intoxication)\n• Sequestrate segment of lung.\n. Acquired:\n• In children, pneumonia complicating measles, whooping cough, primary TB and foreign body\n• In adults, bronchial neoplasm, pulmonary TB, recurrent aspiration or suppurative pneumonia\n• Allergic bronchopulmonary aspergillosis (causes proximal bronchiectasis)\n\nNote\nIn children, post-measles or whooping cough are commonly associated with bronchiectasis. In adult, post-tubercular bronchiectasis is the common one.",
+        "marks": 0
+      },
+      {
+        "question": "What are the types of bronchiectasis?",
+        "answer": "Three types:\n• Saccular or cystic (more severe form).\n• Cylindrical.\n• Fusiform.",
+        "marks": 0
+      },
+      {
+        "question": "What is the most common site of bronchiectasis?",
+        "answer": "Left lower lobe and lingula.",
+        "marks": 0
+      },
+      {
+        "question": "What are the presentations of bronchiectasis?",
+        "answer": "Cough with profuse expectoration of sputum, usually more marked in the morning after waking from sleep. Occasionally, hemoptysis and breathlessness in advance cases. Features of secondary infection may be present.",
+        "marks": 0
+      },
+      {
+        "question": "What are the typical signs of bronchiectasis?",
+        "answer": "On general examination, there is generalized clubbing. On examination of the chest, there are coarse crepitations that reduce or disappear after coughing. The signs are usually better found on the back of the chest and are mostly basal.",
+        "marks": 0
+      },
+      {
+        "question": "Why hemoptysis?",
+        "answer": "It is due to bronchial wall hypertrophy, hence mucosa becomes friable, slough out, capillary opens and bleeding occurs. Erosion of hypertrophic bronchial artery may result in massive hemoptysis.",
+        "marks": 0
+      },
+      {
+        "question": "What is dry bronchiectasis (bronchiectasis sicca)?",
+        "answer": "It is a type of bronchiectasis in which dry cough is associated with intermittent episodes of hemoptysis. It may be massive, even life-threatening as bleeding is from bronchial vessels with systemic pressure. Common in patient with granulomatous infection, especially TB and usually involves upper lobe.",
+        "marks": 0
+      },
+      {
+        "question": "What are the characteristics of sputum in bronchiectasis?",
+        "answer": "If the sputum is kept in a bottle, there are three layers:\n• Lower sediment (epithelial debris and bacteria) layer\n• Middle thick or liquid layer\n• Upper frothy layer.",
+        "marks": 0
+      },
+      {
+        "question": "What are the causes of basal crepitations?",
+        "answer": "As follows:\n. Unilateral basal crepitation:\n• • Unilateral bronchiectasis\nResolution stage of pneumonia\n• Lung abscess\n• Localized fibrosis of lung.\n. Bilateral basal crepitation:\n• Bilateral bronchiectasis\n• IPF (fibrosing alveolitis or ILD)\n• Pulmonary edema.\n3. Causes of bilateral crepitation with clubbing:\n• Bilateral bronchiectasis\n• IPF (fibrosing alveolitis or ILD).",
+        "marks": 0
+      },
+      {
+        "question": "What is post-tussive crepitation? What is its significance?",
+        "answer": "Crepitation which appears after cough is called posttussive crepitation. It is usually at the apex, indicates TB.",
+        "marks": 0
+      },
+      {
+        "question": "What abnormalities may be associated with bronchiectasis?",
+        "answer": "As follows:\n• Situs inversus or dextrocardia and frontal sinusitis or agenesis (Kartagener’s syndrome)\n• Obstructive azoospermia and chronic sinopulmonary infection (Young’s syndrome).",
+        "marks": 0
+      },
+      {
+        "question": "What are the complications of bronchiectasis?",
+        "answer": "As follows:\n• Secondary infection (pneumonia and pleurisy), common organisms are Staphylococcus aureus,\nHaemophilus influenzae and Pseudomonas aeruginosa\n• Lung abscess\n• Pleural effusion, empyema or pneumothorax\n• Pulmonary hypertension and cor pulmonale\n• Respiratory failure\n• Amyloidosis (commonly involving spleen or kidney) in long standing case\n• Brain abscess (metastatic cerebral abscess)\n• Aspergiloma in the bronchiectatic cavity.",
+        "marks": 0
+      },
+      {
+        "question": "How will you treat bronchiectasis?",
+        "answer": "Clinical clarification (separate):\nDo not routinely use inhaled or long-term oral steroids for bronchiectasis without another indication such as asthma or ABPA. Airway clearance and antimicrobial treatment require individual assessment.\n\nOriginal answer (historical):\nAs follows:\n• Postural drainage, keeping the affected part remaining up and percussion over it. It is done for 5 to 10 minutes, once or twice daily\n• Antibiotic, if infection\n• Chest physiotherapy\n• Surgery (lobectomy)\n• Bronchodilator drugs. Also, nebulized salbutamol may be used in asthma, COPD, cystic fibrosis and ABPA\n• Inhaled or oral steroid can decrease the rate of progression. Also, helpful in ABPA\n• In bilateral extensive bronchiectasis, lung transplantation is required.\n\nIndications of surgery: Usually in young patient. Indications are –\n• Unilateral and localized to a single lobe or segment\n• Severe and recurrent hemoptysis.",
+        "marks": 0
+      }
+    ]
+  },
+  {
+    "id": "SV-LONG-RESP-B-007",
+    "title": "Pleural effusion (tubercular)",
+    "specialty": "Respiratory Medicine",
+    "scenario": "Chief complaints\n• Cough with slight expectoration for … weeks\n• Breathlessness for … days\n• Fever for … days\n• Weight loss for … days.\n\nTake the history, examine the patient and present the case.",
+    "findings": [],
+    "totalMarks": 0,
+    "status": "draft_pending_clinical_review",
+    "questions": [
+      {
+        "question": "History",
+        "answer": "History of present illness: The patient reports that he was well … weeks ago.\nSince then, he has been suffering from frequent cough, which is present throughout day and night.\nThe cough is usually dry with occasional slight expectoration of mucoid sputum, but no hemoptysis.\nHe is also complaining of breathlessness, which is more marked during moderate to severe exertion, but there is no history of orthopnea or paroxysmal nocturnal dyspnea. The patient also complains of low-grade continued fever for … days, more marked in the evening and associated with night sweats.\nDuring this period, he lost about 15 kg of body weight. There is no history of chest pain, joint pain or swelling, skin rash or any contact with patient with pulmonary TB. His bowel and bladder habits are normal.\nHistory of past illness\nFamily history\nPersonal history\nSocioeconomic history: Mention according to the patient’s statement.",
+        "marks": 0
+      },
+      {
+        "question": "Examination",
+        "answer": "General examination\n• The patient is ill-looking and emaciated\n• Mildly anemic\n• No jaundice, cyanosis, clubbing, edema, koilonychia or leukonychia\n• No lymphadenopathy or thyromegaly\n• Pulse: 100/min\n• BP: 130/75 mm Hg\n• Temperature: 100ºF\n• Respiratory rate: 24/min.\n\nsystemic examination\nRespiratory system: (supposing right sided)\nInspection:\n• Movement is restricted on lower part of right side of the chest with fullness of intercostal spaces\n• (Mention, if any puncture mark, gauze and tape indicating aspiration of pleural fluid).\nPalpation:\n• Trachea is shifted to the left side\n• Apex is shifted to the left (in 6th intercostal space in the anterior axillary line), normal in character\n• Vocal fremitus is reduced in right lower chest up to … ICS (tell where)\n• Chest expansion is restricted over the right lower chest.\n\nPercussion:\n• There is stony dullness in the right lower chest up to … ICS (tell where).\n\nAuscultation:\n• Breath sound—diminished (or absent) in the right lower chest\n• Vocal resonance—diminished (or absent) in the right lower part of chest\n• No added sound.\n\nNote Just above the upper level of effusion, the following findings may be present (mention, if any)\n• Bronchial sound\n• Increased vocal resonance\n• Whispering pectoriloquy\n• Pleural rub.\n\nExamination of the other systems reveals no abnormalities.",
+        "marks": 0
+      },
+      {
+        "question": "Salient features",
+        "answer": "Mr …, 30 years, rickshawpuller, normotensive, nondiabetic, smoker, hailing from …, presented with frequent cough for … weeks, which is present throughout day and night. The cough is usually dry with occasional slight expectoration of mucoid sputum, but no hemoptysis. He is also complaining of breathlessness, which is more marked during moderate to severe exertion but there is no history of orthopnea or paroxysmal nocturnal dyspnea. The patient also complains of low grade continued fever for … days, more marked in the evening and associated with night sweats. During this period, he lost about 15 kg of body weight. There is no history of chest pain, joint pain or swelling, skin rash or any contact with patient with pulmonary TB. His bowel and bladder habits are normal. There is no history of such illness in his family.\nHe smokes 30 to 40 sticks per day for 15 years. He was treated by local physicians with antibiotic and paracetamol without any response.\nOn examination – general examination (mention as above).\nSystemic examination (mention as above).\n\nMy diagnosis is right sided pleural effusion.",
+        "marks": 0
+      },
+      {
+        "question": "What is the likely cause of pleural effusion?",
+        "answer": "This is more likely to be tubercular, because:\n• In the history, there is low grade fever with evening rise and night sweating\n• Marked weight loss\n• Cough with slight mucoid sputum.",
+        "marks": 0
+      },
+      {
+        "question": "What may be the other causes in this case?",
+        "answer": "This may be due to:\n• Post-pneumonic\n• Lymphoma\n• SLE (in female).",
+        "marks": 0
+      },
+      {
+        "question": "Why not bronchial carcinoma?",
+        "answer": "The patient is young, bronchial carcinoma is less common (but he is a heavy smoker for 15 years, so carcinoma should be excluded.)",
+        "marks": 0
+      },
+      {
+        "question": "Why not thickened pleura?",
+        "answer": "In this case, there is history of breathlessness, weight loss and fever which are not present in thickened pleura. Also, on examination, there is mediastinal shifting with stony dullness on the affected side. These are not found in thickened pleura.",
+        "marks": 0
+      },
+      {
+        "question": "Why not consolidation?",
+        "answer": "There is stony dullness and reduced breath sound and vocal resonance in the affected area along with mediastinal shifting. These are against consolidation (In consolidation, there is woody dullness, bronchial breath sound, increased vocal resonance and no shifting of the mediastinum).",
+        "marks": 0
+      },
+      {
+        "question": "Why not collapse?",
+        "answer": "In case of collapse, the apex beat and trachea will be shifted to the same side. In addition, if there is collapse with patent bronchus, there will be bronchial breath sound and increased vocal resonance.",
+        "marks": 0
+      },
+      {
+        "question": "Why not pneumothorax?",
+        "answer": "In pneumothorax, there is hyper-resonance on percussion.",
+        "marks": 0
+      },
+      {
+        "question": "What investigations do you suggest?",
+        "answer": "As follows:\n. X-ray chest P/A view\n. Hb%, TC, DC, ESR (high ESR in TB, leukocytosis in pneumonia)\n3. Mantoux test (MT)\n4. Aspiration of pleural fluid for analysis-\n• Physical appearance (straw colored, serous, hemorrhagic, chylous)\n• Gram-staining, cytology (routine) and exfoliative cytology (malignant cells)\n• Biochemistry (protein and sugar), also a simultaneous blood sugar, protein and lactate dehydrogenase (LDH) may be done\n• ADA (high in tuberculosis)\n• Culture and sensitivity (C/S)\n• AFB and mycobacterial C/S\n5. Pleural biopsy by Abram’s or Cope’s needle\n6. Other investigation of pleural fluid (according to suspicion of cause):\n• Cholesterol, LDH and rheumatoid factor (in rheumatoid arthritis)\n• Amylase (high in acute pancreatitis, esophageal rupture, malignancy)\n• Trigycerides (in chylothorax)\n7. Sputum (if present) for Gram staining, C/S, AFB, mycobacterial C/S and malignant cells (exfoliative cytology)\n8. If palpable lymph node: FNAC or biopsy (for lymphoma, metastasis)\n9. Other investigations according to suspicion of causes include:\n• ANF, anti-ds DNA (SLE)\n• Liver function tests\n• Urine for protein and serum total protein (nephrotic syndrome)\n• CT scan in some cases (it helps to clarify pleural abnormalities more readily than chest X-ray and ultrasonogram, and also helps to distinguish between benign and malignant diseases).\n\nNote\nIn tuberculosis, AFB is positive in pleural fluid in 20% cases and pleural biopsy is positive in 80% cases.\nIn malignancy, pleural biopsy is positive in 40% cases (may be up to 60% cases).",
+        "marks": 0
+      },
+      {
+        "question": "What is pleural effusion?",
+        "answer": "Accumulation of excessive amount of fluid in pleural cavity is called pleural effusion.",
+        "marks": 0
+      },
+      {
+        "question": "What are the definitive signs of pleural effusion?",
+        "answer": "Stony dullness on percussion and reduced or absent breath sound (confirmed by aspiration).",
+        "marks": 0
+      },
+      {
+        "question": "How to confirm if there is small effusion? (if not detected by chest X-ray PA view.)",
+        "answer": "By doing:\n• X-ray in lateral decubitus position\n• Ultrasonogram (USG) of lower part of the chest\n• Occasionally, CT scan of chest may be needed.",
+        "marks": 0
+      },
+      {
+        "question": "What are the characteristics of pleuritic chest pain?",
+        "answer": "Pleuritic chest pain is localized, sharp or lancinating in nature, worse on coughing, deep inspiration or movement.",
+        "marks": 0
+      },
+      {
+        "question": "What are the causes of dullness on percussion over lower chest?",
+        "answer": "As follows:\n• Pleural effusion (stony dullness)\n• Thickened pleura\n• Consolidation (woody dullness)\n• Collapse of the lung\n• Raised right hemidiaphragm (due to hepatomegaly or liver pushed up)\n• Mass lesion.\n\nNote   Remember the following points in pleural effusion:\n• Pleural fluid normally present: 5 to 15 mL\n• At least 500 mL of fluid is necessary to detect clinically\n• At least 300 mL of fluid is necessary to detect radiologically in PA view\n• At least 100 mL of fluid is necessary to detect radiologically in lateral decubitus position\n• Less than 100 mL or small amount of fluid is detected by ultrasonography (even 20 to 25 mL fluid can be detected).",
+        "marks": 0
+      },
+      {
+        "question": "Supposing, clinically it is pleural effusion but no fluid is coming after aspiration. What are the possibilities?",
+        "answer": "As follows:\n• Fluid may be thick (empyema)\n• Thickened pleura\n• Mass lesion.",
+        "marks": 0
+      },
+      {
+        "question": "What are the common causes of pleural effusion?",
+        "answer": "Four common causes are:\n• Pulmonary tuberculosis\n• Parapneumonic (also called postpneumonic)\n• Bronchial carcinoma\n• Pulmonary infarction.\n\nIf the patient is young, common causes are\n• Pulmonary tuberculosis\n• Parapneumonic\n• Others—Lymphoma and SLE in female (also pulmonary infarction).\n\nIf the patient is middle age or elderly, common causes are:\n• Pulmonary tuberculosis\n• Parapneumonic\n• Bronchial carcinoma.",
+        "marks": 0
+      },
+      {
+        "question": "What are the causes of predominantly right or left sided pleural effusion?",
+        "answer": "As follows:\nCauses of right-sided pleural effusion\n• Liver abscess\n• Meig’s syndrome\n• Dengue hemorrhagic fever.\n\nCauses of left-sided pleural effusion\n• Acute pancreatitis\n• Rheumatoid arthritis\n• Dressler’s syndrome\n• Esophageal rupture (Boerhaave’s syndrome)\n• Dissecting aneurysm.",
+        "marks": 0
+      },
+      {
+        "question": "What are the causes of bilateral effusion?",
+        "answer": "As follows:\n• All causes of transudative effusion (CCF, nephrotic syndrome, cirrhosis of liver, malabsorption or malnutrition or hypoproteinemia).\n• Collagen diseases (rheumatoid arthritis and SLE).\n• Lymphoma.\n• Bilateral extensive pulmonary TB.\n• Pulmonary infarction.\n• Malignancy (usually multiple metastases involving both lungs).",
+        "marks": 0
+      },
+      {
+        "question": "What are the causes of exudative and transudative pleural effusion?",
+        "answer": "As follows:\n. Exudative (protein >3 g%):\n• Pulmonary tuberculosis\n• Pneumonia\n• Bronchial carcinoma\n• Pulmonary infarction\n• Collagen disease (SLE, rheumatoid arthritis)\n• Lymphoma.\n• Dressler’s syndrome (post-myocardial infarction syndrome characterised by pain, pyrexia, pericarditis, pleurisy and pneumonitis).\n• Others—acute pancreatitis, subphrenic abscess, liver abscess, pleural mesothelioma, secondaries in the pleura, yellow nail syndrome, etc.\n. Transudative (protein <3 g%):\n• Congestive cardiac failure (CCF)\n• Nephrotic syndrome\n• Cirrhosis of liver\n• Malnutrition\n• Hypothyroidism\n• Meig’s syndrome (ovarian fibroma, ascites and right sided pleural effusion)\n• Chronic constrictive pericarditis\n• Acute rheumatic fever.",
+        "marks": 0
+      },
+      {
+        "question": "How to differentiate between exudative and transudative pleural effusion?",
+        "answer": "Clinical clarification (separate):\nUse Light’s criteria with paired serum measurements; one positive criterion supports an exudate. Cholesterol or ADA alone does not establish malignancy or tuberculosis.\n\nOriginal answer (historical):\nAs follows:\n\n1. Appearance\nExudative: Straw, purulent, hazy, chylus or blood-stained\nTransudative: Clear or serous\n\n2. Protein\nExudative: >3 g%\nTransudative: <3 g%\n\n3. Glucose\nExudative: Low\nTransudative: Normal\n\n4. Cholesterol\nExudative: >60 mg/dL\nTransudative: <60 mg/dL\n\n5. LDH\nExudative: > two thirds of the upper limit of normal serum LDH\nTransudative: < two thirds of the upper limit of normal serum LDH\n\n6. Pleural fluid LDH : serum LDH\nExudative: >0.6\nTransudative: <0.6\n\n7. Pleural fluid protein : serum protein\nExudative: >0.5\nTransudative: <0.5\n\n8. Serum-effusion albumin gradient (serum albumin minus pleural fluid albumin)\nExudative: <1.2 g/dL\nTransudative: >1.2 g/dL\n\nNote (original):\nPleural fluid cholesterol level <60 mg/dl indicates transudate. In all malignant effusion, pleural fluid cholesterol >60 mg/dL. So, this test is useful to separate these two types of effusion.\nHigh pleural fluid ADA indicates tubercular pleural effusion.",
+        "marks": 0
+      },
+      {
+        "question": "What are the types of pleural effusion according to the color?",
+        "answer": "According to color, pleural effusion may be:\n• Serous (hydrothorax)\n• Straw\n• Purulent (empyema or pyothorax)\n• Hemorrhagic (hemothorax)\n• Milky or chylous (chylothorax)\n\nNote\n\nClinically, only pleural effusion should be mentioned. After drawing the fluid and according to its color, other diagnosis may be done. e.g. if pus, it is empyema.",
+        "marks": 0
+      },
+      {
+        "question": "What are the causes of hemothorax (blood stained fluid)?",
+        "answer": "As follows:\n• Chest injury or trauma\n• Bronchial carcinoma\n• Pleural mesothelioma\n• Pulmonary infarction\n• Others – SLE, lymphoma, acute pancreatitis.",
+        "marks": 0
+      },
+      {
+        "question": "What are the differences between traumatic hemothorax and hemorrhagic pleural effusion?",
+        "answer": "As follows:\n\n1. Mixing\nTraumatic hemothorax: Less uniform\nHemorrhagic pleural effusion: Uniformly mixed\n\n2. Clotting\nTraumatic hemothorax: Usually clots on standing\nHemorrhagic pleural effusion: Does not clot\n\n3. Red blood cells\nTraumatic hemothorax: Gross hemorrhage, RBC >100,000/mm³\nHemorrhagic pleural effusion: RBC >10,000/mm³\n\n4. Appearance of RBC\nTraumatic hemothorax: RBC not crenated (fresh RBC)\nHemorrhagic pleural effusion: RBC may be crenated",
+        "marks": 0
+      },
+      {
+        "question": "What are causes of empyema?",
+        "answer": "As follows:\n• Bacterial pneumonia\n• Lung abscess (bursting in pleural cavity)\n• Bronchiectasis\n• Tuberculosis\n• Secondary infection after aspiration\n• Rupture of subphrenic abscess or liver abscess\n• Infected hemothorax.",
+        "marks": 0
+      },
+      {
+        "question": "How to diagnose empyema thoracis clinically?",
+        "answer": "As follows:\nFrom history:\n• High fever, sometimes hectic, may be associated with chill, rigor and sweating. Fever is persistent or recurrent despite treatment with a suitable antibiotic.\n• Malaise, weight loss.\n• Pleuritic chest pain, breathlessness.\n• Copious purulent sputum if empyema rubtures into a bronchus (bronchopleural fistula).\n\nOn examination:\n• Toxic, emaciated.\n• Tachypnea.\n• Tachycardia.\n• Features of pleural effusion.\n• Clubbing.\n• To be confirmed—aspiration which shows pus or purulent fluid.",
+        "marks": 0
+      },
+      {
+        "question": "What is empyema necessitans?",
+        "answer": "In empyema thoracis, fluid may come out subcutaneously in the chest wall. This is called empyema necessitans.\n\nCharacteristics of empyema fluid:\n• Fluid is purulent\n• Thick\n• Biochemical—glucose low, < 3.3 mmol/L, protein exudative, LDH > 1000 U/L\n• C/S—organism may be found\n• Pleural biopsy may be done to exclude tuberculosis.",
+        "marks": 0
+      },
+      {
+        "question": "How to treat empyema thoracis?",
+        "answer": "Clinical clarification (separate):\nCurrent pleural infection management requires antibiotics and appropriate drainage; the historical wide-bore approach is not a universal rule. Use current pleural-service protocols.\n\nOriginal answer (historical):\nAccording to cause:\n. Non-tuberculus:\n• Drainage of pus with wide bore intercostal tube using water seal drainage.\n• Antibiotic for 2 to 6 weeks. IV Co-amoxiclav or cefuroxime plus metronidazole. May be given according to C/S.\n• Surgical intervention if pus is thick or loculated. Surgical decortication of the lung may be needed, if visceral pleura is grossly thickened.\n. Tuberculous empyema:\n• Antitubercular drug\n• Wide bore needle aspiration or intercostal tube drainage\n• Sometimes surgical ablation of pleura.",
+        "marks": 0
+      },
+      {
+        "question": "What are causes of chylothorax (milky or whitish fluid due to lymph)?",
+        "answer": "Injury or obstruction of thoracic duct due to any of the following causes:\n• Traumatic (surgery and trauma to the thoracic duct)\n• Neoplastic (bronchial carcinoma and metastasis)\n• Infective (tuberculosis and filariasis)\n• Lymphoma involving thoracic duct.",
+        "marks": 0
+      },
+      {
+        "question": "How to differentiate between chylothorax and empyema?",
+        "answer": "In both cases, fluid may be cloudy. It is centrifuged and following is observed:\n• If clear, empyema\n• If persistent cloudy or milky, chylothorax.",
+        "marks": 0
+      },
+      {
+        "question": "What is hydrothorax? How to diagnose it clinically?",
+        "answer": "When the pleural effusion is transudative, it is called hydrothorax. It is usually bilateral due to any cause causing transudative pleural effusion.\nClinically this can be diagnosed by:\n• Presence of primary cause like CCF, nephrotic syndrome, cirrhosis of liver, etc.\n• Associated edema which may be generalized, also ascites, pericardial effusion.\n• No history of fever or acute infection.\n• Aspiration of fluid shows transudative in nature (serous in color and protein < 3 g%).",
+        "marks": 0
+      },
+      {
+        "question": "What are the causes of recurrent pleural effusion? How to treat recurrent pleural effusion?",
+        "answer": "Clinical clarification (separate):\nThe answer below is historical study material. Verify current indications, drug doses, contraindications and procedural guidance before clinical use.\n\nOriginal answer (historical):\nAs follows:\n• Bronchial carcinoma\n• Pleural mesothelioma\n• Lymphoma\n• Collagen disease (SLE)\n• All causes of transudate (CCF, nephrotic syndrome, cirrhosis of liver).\n\nTreatment of recurrent pleural effusion is done by pleurodesis in the following way:\n• A plain rubber tube is introduced in the intercostal space, and fluid is removed as far as possible.\nIntroduce the drug, tetracycline (500 mg) or kaolin or talc through the tube, clamp it and keep for\n4 to 8 hours (may be overnight). In malignant pleural effusion, bleomycin 30 to 60 mg is introduced.\n• Patients’ posture should be changed 2 hourly to allow the drug to spread in pleural space.\n• After 4 to 8 hours, remove any remaining fluid and take out the drainage tube at the height of inspiration.\n• The patient usually complains of severe chest pain after pleurodesis. In such case, analgesic should be given.",
+        "marks": 0
+      },
+      {
+        "question": "How can you suspect malignant effusion?",
+        "answer": "As follows:\n• Clincally—elderly emaciated or cachexic patient having clubbing with nicotine stain, palpable lymph node, radiation mark on the chest, etc.\n• Pleural fluid is hemorrhagic and there is rapid accumulation after aspiration.",
+        "marks": 0
+      },
+      {
+        "question": "What are causes of high eosinophil in the pleural fluid (also high in the blood)?",
+        "answer": "As follows:\n• Pulmonary eosinophilia\n• Polyarteritis nodosa\n• Rarely lymphedema.\n\nNote\nHigh eosinophil in the pleural fluid but not in the blood is likely due to pulmonary embolism. High eosinophil in pleural fluid is unlikely to be malignant.",
+        "marks": 0
+      },
+      {
+        "question": "What is subpulmonary pleural effusion?",
+        "answer": "Effusion between the lower surface of lung and upper surface of diaphragm. Confused with subphrenic abscess. Detected by chest X-ray in lateral decubitus position or USG or CT scan.",
+        "marks": 0
+      },
+      {
+        "question": "What is pseudotumor (phantom tumor)?",
+        "answer": "It is the accumulation of fluid in interlobular fissure, usually found along the lateral chest wall.\nChest X-ray shows rounded homogeneous opacity, misdiagnosed as a tumor. It is confirmed by USG (localized or encysted effusion) or CT scan. It disappears with resolution of effusion. It is commonly found in CCF.",
+        "marks": 0
+      },
+      {
+        "question": "What is yellow nail syndrome?",
+        "answer": "It is a congenital disorder characterized by:\n• Nails—yellow, thick, onycholysis\n• Lymphedema of legs\n• Pleural effusion or bronchiectasis.",
+        "marks": 0
+      },
+      {
+        "question": "What are the mechanisms of pleural effusion?",
+        "answer": "Excess pleural fluid accumulation occurs when pleural fluid formation exceeds absorption or normal pleural fluid formation with reduced absorption. Probable mechanisms are:\n• Increased hydrostatic pressure (as in CCF)\n• Reduced plasma colloidal osmotic pressure (as in hypoproteinemia)\n• Involvement of pleura causing increased permeability (as in TB and tumor)\n• Impaired lymphatic drainage of pleural space (as in obstruction of lymphatic system by tumor,\nTB and radiation)\n• Transdiaphragmatic passage of fluid (in liver disease, ascites and acute pancreatitis).",
+        "marks": 0
+      },
+      {
+        "question": "What is the mechanism of tuberculous pleural effusion?",
+        "answer": "Hypersensitivity to tuberculous protein in pleural space.",
+        "marks": 0
+      },
+      {
+        "question": "What are the characteristics of tuberculous pleural effusion?",
+        "answer": "As follows:\n• Straw or amber color\n• Exudative\n• High lymphocyte in pleural fluid\n• AFB is found in 20% cases\n• Culture for AFB is found in one-third cases\n• Pleural biopsy is positive in 80% cases.",
+        "marks": 0
+      },
+      {
+        "question": "What are the causes of low pH and low glucose in pleural fluid?",
+        "answer": "As follows:\n• Infection (empyema)\n• Tuberculosis\n• Advanced malignancy\n• SLE\n• Rheumatoid arthritis\n• Esophageal rupture.",
+        "marks": 0
+      },
+      {
+        "question": "What is the role of pleural fluid amylase?",
+        "answer": "Pleural fluid amylase may be higher than serum amylase in acute pancreatitis, bacterial pneumonia, esophageal rupture and malignancy. It is high in adenocarcinoma of lung and may be useful in differentiating it from mesothelioma.",
+        "marks": 0
+      },
+      {
+        "question": "What is the treatment of pleural effusion?",
+        "answer": "Clinical clarification (separate):\nThe answer below is historical study material. Verify current indications, drug doses, contraindications and procedural guidance before clinical use.\n\nOriginal answer (historical):\nTreatment should be according to cause. For example:\n• If tuberculosis: Full course antitubercular therapy. Prednisolone 20 to 30 mg daily may be given for 4 to 6 weeks, especially in large effusion.\n• If parapneumonic: Aspiration of fluid, may be repeated if necessary. Antibiotic should be given.\nIf complicated case, especially empyema, thoracostomy may be done. Sometimes, if all fails, thoracotomy with decortication may be necessary.",
+        "marks": 0
+      },
+      {
+        "question": "How much fluid may be drawn at a time?",
+        "answer": "Clinical clarification (separate):\nUse ultrasound guidance. BTS advises generally no more than 1.5 L per attempt; stop earlier for chest tightness, pain, persistent cough or worsening breathlessness.\n\nOriginal answer (historical):\nUsually up to 1500 mL. If more is drawn, there may be risk of re-expansion pulmonary edema.\nThe mechanism is because of effusion, lung is compressed and there is ischemia to lung parenchyma and necrosis of pulmonary vessels. If more fluid is drawn, there is rapid expansion of the lung, as no regeneration of necrotic vessels. As a result, more leakage of fluid causing pulmonary edema.",
+        "marks": 0
+      },
+      {
+        "question": "What is the role of steroid in pleural effusion?",
+        "answer": "Clinical clarification (separate):\nDo not treat this historical statement as a routine steroid recommendation. Confirm the cause and use current TB/pleural guidance.\n\nOriginal answer (historical):\nSteroid is mostly given in tubercular pleural effusion. Although its role is controversial, some evidences suggest that it promotes rapid absorption of pleural fluid and gives the patient quick symptomatic relief. It also prevents pleural fibrosis and adhesion. Steroid should be used along with antitubercular therapy.",
+        "marks": 0
+      }
+    ]
+  },
+  {
+    "id": "SV-LONG-RESP-B-008",
+    "title": "Lung abscess",
+    "specialty": "Respiratory Medicine",
+    "scenario": "Chief complaints\n• Cough with profuse foul smelling sputum for … days\n• Hemoptysis for … days\n• Fever for … days\n• Chest pain for … days\n• Malaise, weakness, loss of weight for … days.\n\nTake the history, examine the patient and present the case.",
+    "findings": [],
+    "totalMarks": 0,
+    "status": "draft_pending_clinical_review",
+    "questions": [
+      {
+        "question": "History",
+        "answer": "History of present illness: According to the statement of the patient, he was reasonably well … days ago. Since then, he has been suffering from severe cough with production of copious foul smelling purulent sputum. It is occasionally associated with scanty amount of blood. He also complains of high-grade continuous fever, highest recorded 104°F. The fever is associated with chills and rigors and profuse sweating, subsides only with paracetamol. The patient also complains of right sided chest pain, which is compressive in nature, worse with inspiration and during coughing, but there is no radiation. For the last ... days, he is also suffering from malaise, weakness, anorexia and loss of approximately 15 kg of body weight. His bowel and bladder habits are normal.\nHistory of past illness: He was suffering from pneumonia 6 months ago from which there is complete recovery.\nFamily history: Nothing significant.\nPersonal history: He smokes about 25 cigarettes a day for 25 years. He is also an alcoholic.\nSocioeconomic history: He is a day laborer and lives in a slum area with poor sanitation.\nDrug history: The patient was treated by local physicians with antibiotics, cough syrup and paracetamol, but no improvement.",
+        "marks": 0
+      },
+      {
+        "question": "Examination",
+        "answer": "General Examination\n• The patient looks toxic and emaciated\n• Generalized clubbing is present in all the fingers and toes\n• Moderately anemic\n• No jaundice, cyanosis, koilonychia, leukonychia or edema\n• No thyromegaly or lymphadenopathy\n• Pulse: 110/min\n• BP: 110/75 mm Hg\n• Temperature: 103º F\n• Respiratory rate: 28/min.\n\nSystemic Examination (Supposing right sided)\nInspection:\n• Movement is restricted in the right side of the chest.\n\nPalpation:\n• Trachea is central in position\n• Apex beat is in the left 5th intercostal space in the midclavicular line\n• Vocal fremitus is increased on the right side of the chest\n• Chest expansion is reduced on the right side.\nPercussion:\n• Percussion note is woody dull over right side of chest from … to … intercostal space\n• Upper border of the liver dullness is in the right 5th intercostal space in midclavicular line\n• Cardiac dullness is normal.\nAuscultation:\n• Breath sound is bronchial in … intercostal space on the right side. In other places, it is vesicular.\n• Vocal resonance is increased over the same area.\n• There are coarse crepitations over the right side of the chest in … intercostal space, reduces on coughing.\n\nExamination of the other systems reveals no abnormalities.",
+        "marks": 0
+      },
+      {
+        "question": "Salient features",
+        "answer": "Mr. …, 42 years old, day laborer, normotensive, nondiabetic, smoker and alcoholic, hailing from\n…, presented with severe cough with production of copious foul smelling purulent sputum for … days. It is occasionally associated with scanty amount of blood. He also complains of high grade continuous fever, highest recorded 104°F. The fever is associated with chills and rigors and profuse sweating, subsides only with paracetamol. The patient also complains of right sided chest pain, which is compressive in nature, worse with inspiration and during coughing, but there is no radiation.\nFor the last ... days, he is also suffering from malaise, weakness, anorexia and loss of approximately\n5 kg of body weight. His bowel and bladder habits are normal. He was suffering from pneumonia\n6 months back from which there is complete recovery. He smokes about 25 sticks a day for 25 years.\nHe was treated by local physicians with antibiotics, cough syrups and paracetamol, but no improvement.\nOn examination—general examination (mention as above).\nSystemic examination (mention as above).\n\nMy diagnosis is right sided lung abscess.",
+        "marks": 0
+      },
+      {
+        "question": "What are the differential diagnoses?",
+        "answer": "As follows:\n• Consolidation (during resolution stage)\n• Bronchiectasis\n• Bronchial carcinoma\n• Pulmonary TB.",
+        "marks": 0
+      },
+      {
+        "question": "Why lung abscess and not consolidation?",
+        "answer": "Because:\n• The patient is toxic with high temperature. There is cough with foul smelling purulent sputum.\n• Clubbing is present (it is usually present in 10% cases after 3 weeks.)\nTo be confirmed—chest X-ray should be done (which shows cavity with air fluid level).",
+        "marks": 0
+      },
+      {
+        "question": "With these findings, can it be consolidation only?",
+        "answer": "Yes, it may be during resolution stage.",
+        "marks": 0
+      },
+      {
+        "question": "Could it be bronchiectasis?",
+        "answer": "Yes, because there is clubbing with coarse crepitations. However, in bronchiectasis, crepitations are mostly on the basal area. Also, there is no fever and patient is not toxic in bronchiectasis (until there is secondary infection).\nAlso, in the history of bronchiectasis, there is profuse expectoration of sputum after waking up from sleep in the morning.",
+        "marks": 0
+      },
+      {
+        "question": "What investigations should be done in lung abscess?",
+        "answer": "As follows:\n• CBC (leukocytosis)\n• X-ray chest (cavity with air fluid level)\n• Sputum examination—Gram staining, C/S (both aerobic and anaerobic), AFB, fungus, malignant cells\n• Bronchoscopy (to exclude mass and foreign body)\n• CT or MRI (in some cases)\n• Blood sugar.",
+        "marks": 0
+      },
+      {
+        "question": "What is lung abscess? What are the causes?",
+        "answer": "It is a localized area of suppuration within the lung parenchyma that leads to parenchymal destruction and is manifested radiologically as a cavity with air fluid level.\n\nCauses of lung abscess:\n• Aspiration of nasopharyngeal or oropharyngeal contents, such as in vomiting, anesthesia, tooth extraction, tonsillectomy, unconscious patient, alcoholism and achalasia of cardia. Organisms are aerobic and anaerobic.\n• Specific infections (Streptococcus pneumoniae type 3, Staphylococcus aureus, Klebsiella pneumoniae and fungal). In HIV, Pneumocystis jiroveci, Cryptococcus neoformans and\nRhodococcus equi.\n• Obstruction by bronchial carcinoma, adenoma and foreign body.\n• Infection in pulmonary infarction (by Streptococcus pneumoniae, Staphylococcus aureus,\nHaemophilus influenzae and anaerobic).\n• Spread from liver abscess and subphrenic abscess (due to transdiaphragmatic spread).\n• Hematogenous from other infection as septic emboli (pelvic abscess and salpingitis, right sided endocarditis, IV drug abuse).",
+        "marks": 0
+      },
+      {
+        "question": "How the patient of lung abscess usually presents?",
+        "answer": "As follows\n• Severe cough with profuse foul smelling sputum, may be fetid (anaerobic)\n• Hemoptysis\n• Chest pain (pleuritic)\n• Fever, usually high with chill and rigor, with profuse sweating\n• Malaise, weakness and loss of weight.",
+        "marks": 0
+      },
+      {
+        "question": "What are the physical findings in lung abscess?",
+        "answer": "It depends on site. If deep seated within the lung parenchyma, there may not be any physical findings. If it is near the surface, findings are:\n• Features of consolidation, usually\n• Rarely, features of cavitation\n• Sometimes, combined features of consolidation and cavitation, if large abscess.",
+        "marks": 0
+      },
+      {
+        "question": "What is the common site of lung abscess?",
+        "answer": "As follows:\n. Lung abscess is common in right middle lobe.\n. If it is due to aspiration, then the commonest site depends on the posture of the patient during aspiration.\n• If the patient is lying down, abscess forms in the posterior segment of upper lobe or superior segment of lower lobe\n• If the patient is in upright position, the common site is basal segment.",
+        "marks": 0
+      },
+      {
+        "question": "Why lung abscess is more common on the right side?",
+        "answer": "Lung abscess is more common in right side due to less obliquity of the right major bronchus.",
+        "marks": 0
+      },
+      {
+        "question": "What are the complications of lung abscess?",
+        "answer": "As follows:\n• Pleurisy\n• Empyema\n• Bronchiectasis\n• Fibrosis\n• Septicemia\n• Cerebral abscess (common in parietal lobe or posterior frontal region)\n• Amyloidosis (rare), in chronic cases.",
+        "marks": 0
+      },
+      {
+        "question": "What are the characteristics of sputum in lung abscess?",
+        "answer": "If the sputum is kept in a bottle, there are three layers (as in bronchiectasis):\n• Lower—sediment (epithelial debris and bacteria)\n• Middle—thick liquid\n• Upper—frothy.",
+        "marks": 0
+      },
+      {
+        "question": "What are the other causes of cavitary lesion in lung?",
+        "answer": "As follows:\n• Tuberculosis\n• Cavitating bronchial carcinoma\n• Pulmonary infarction\n• Fungal infection (histoplasmosis)\n• Wegener’s granulomatosis\n• Rheumatoid nodules\n• Consolidation (Streptococcus pneumoniae serotypes 3).",
+        "marks": 0
+      },
+      {
+        "question": "What are the causes of multiple cavitary lesions in the lung?",
+        "answer": "As follows:\n• Tuberculosis\n• Staphylococcal lung abscess (in children)\n• Fungal infection\n• Klebsiella\n• Amebiasis.",
+        "marks": 0
+      },
+      {
+        "question": "What are the causes of multiple lung abscess?",
+        "answer": "As follows:\n• Aspiration of infected material\n• Staphylococcus aureus (in children)\n• Klebsiella infection\n• Fungal infection\n• Amebiasis.",
+        "marks": 0
+      },
+      {
+        "question": "How to treat lung abscess?",
+        "answer": "Clinical clarification (separate):\nThe answer below is historical study material. Verify current indications, drug doses, contraindications and procedural guidance before clinical use.\n\nOriginal answer (historical):\nSputum is sent for C/S and broad-spectrum antibiotic should be started.\n• Broad-spectrum antibiotic—amoxicillin or co-amoxiclav or erythromycin plus metronidazole.\nOr, cefuroxime 1 g IV 6 hourly plus metronidazole 500 mg IV 8 hourly for 5 days, followed by cefaclor plus metronidazole (in 70% cases anaerobic organisms are present, but mixed organisms\n\nare also common).\n• If improves, continue as above. If no response, antibiotic is given according to C/S. Treatment should be continued for 4 to 6 weeks.\n• Postural drainage and chest physiotherapy.\n• If no response to medical therapy (occurs in 1 to 10% cases), percutaneous aspiration (USG or\nCT guided).\n• Sometimes, surgery (lobectomy) may be done.\n• Treatment of the cause, if present.\n\nIndications of surgery:\n• No clinical response\n• Increasing size of the abscess.\n• Massive hemorrhage or hemoptysis.",
+        "marks": 0
+      }
+    ]
+  },
+  {
+    "id": "SV-LONG-RESP-B-009",
+    "title": "Bronchial carcinoma",
+    "specialty": "Respiratory Medicine",
+    "scenario": "Chief complaints\n• Cough with expectoration for … months\n• Occasional haemoptysis for … months\n• Chest pain for … days\n• Weight loss, malaise, weakness, loss of appetite for … days.\n\nTake the history, examine the patient and present the case.",
+    "findings": [],
+    "totalMarks": 0,
+    "status": "draft_pending_clinical_review",
+    "questions": [
+      {
+        "question": "History",
+        "answer": "History of present illness: The patient was well … months ago. Since then, he has been suffering from frequent cough, which is present throughout the day and night. The cough is usually dry, sometimes associated with slight mucoid sputum expectoration. Occasionally, the patient noticed streaks of frank blood with sputum during coughing. There was one episode of massive hemoptysis … days ago. For the last … days, he is also complaining of right sided chest pain, which becomes worse with deep inspiration, coughing and also on lying down on right side. The patient also complains of loss of appetite, substantial loss of weight, weakness and malaise for ... days. His bowel and bladder habits are normal. There is no history of fever, hoarseness of voice, difficulty in deglutition, contact with TB patients.\nHistory of past illness: Nothing significant.\nFamily history: Nothing contributory.\nPersonal history: He smokes about 25 cigarettes per day for 30 years.\nSocioeconomic history: He is a clerk and comes from a middle class family.\nDrug history: He used to take some cough syrup and occasionally antibiotics, the name of which he cannot mention.",
+        "marks": 0
+      },
+      {
+        "question": "Examination",
+        "answer": "General Examination\n• Ill-looking and emaciated\n• Moderately anemic\n• Generalized clubbing present involving all the fingers and toes (mention hypertrophic osteoarthropathy is present or not)\n• Nicotine stain present in right finger nail (mention if any)\n• Right supraclavicular lymph nodes are enlarged, hard in consistency, nontender, fixed with underlying structure and overlying skin\n• No jaundice, cyanosis, edema, koilonychias or leukonychia\n• No thyromegaly\n• Pulse: 84/min\n• BP: 110/70 mm Hg\n• Respiratory rate: 20/min\n• Temperature: Normal.\n\nSystemic Examination (Supposing right sided)\nInspection:\n• Movement is restricted on right upper chest\n• There is radiation mark on the chest (if any).\nPalpation:\n• Trachea is central in position\n• Apex beat is in left 5th intercostal space, just medial to the midclavicular line\n• Vocal fremitus is reduced (or absent) in right upper chest\n• Pleural rub is present (mention where).\n\nPercussion:\n• Percussion note is dull in right upper chest (mention up to which space)\n• Upper border of the liver dullness is in the right 5th intercostal space in the midclavicular line\n• Cardiac dullness is normal.\nAuscultation:\n• Breath sound is reduced (or absent)\n• Vocal resonance is reduced (or absent)\n• Few crepitations (may be present)\n• Pleural rub is present (mention where).\n\nExamination of the other systems reveals no abnormalities.",
+        "marks": 0
+      },
+      {
+        "question": "Salient features",
+        "answer": "Mr …, 52 years old, a clerk, normotensive, nondiabetic, smoker, hailing from …, presented with frequent cough for … months, which is present throughout the day and night. The cough is usually dry, sometimes associated with slight mucoid sputum expectoration. Occasionally, the patient noticed streaks of frank blood with sputum during coughing. There is one episode of massive hemoptysis … days back. For the last … days, he is also complaining of right sided chest pain, which becomes worse with deep inspiration, coughing and also on lying down on right side. The patient also complains of loss of appetite, substantial loss of weight, weakness and malaise for ... days. His bowel and bladder habits are normal. There is no history of fever, hoarseness of voice, difficulty in deglutition, contact with TB patients. He smokes about 25 sticks a day for the last 30 years. He used to take some cough syrup and occasionally antibiotics, the name of which he cannot mention.\nOn examination – general examination (mention as above).\nSystemic examination (mention as above).\n\nMy diagnosis is bronchial carcinoma with metastasis (in right supracalvicular Ln).",
+        "marks": 0
+      },
+      {
+        "question": "Why bronchial carcinoma?",
+        "answer": "The patient is elderly and heavy smoker. There is history of cough with hemoptysis and marked loss of weight. On examination, the patient is emaciated, has generalized clubbing with nicotine stain and examination of chest shows evidence of mass lesion. All the features are suggestive of bronchial carcinoma.",
+        "marks": 0
+      },
+      {
+        "question": "What are your differential diagnoses?",
+        "answer": "As follows:\n• Pulmonary TB\n• Other mass lesion (hydatid cyst, dermoid cyst, neurofibroma).",
+        "marks": 0
+      },
+      {
+        "question": "Why pulmonary TB is not your primary diagnosis?",
+        "answer": "This may be pulmonary tuberculosis, because all the features like cough, hemoptysis and weight loss are present in tuberculosis. However in this case, there is no history of fever or contact with TB patient. The patient has gross clubbing, enlarged supraclavicular lymph node, which is hard in consistency and evidence of mass lesion in chest. All these are against pulmonary tuberculosis.",
+        "marks": 0
+      },
+      {
+        "question": "Why not this is collapse?",
+        "answer": "In collapse, trachea and apex beat are shifted to the same side.",
+        "marks": 0
+      },
+      {
+        "question": "Why not consolidation?",
+        "answer": "In consolidation, there is bronchial breath sound and increased vocal resonance.",
+        "marks": 0
+      },
+      {
+        "question": "What investigations do you suggest in bronchial carcinoma?",
+        "answer": "As follows:\n. X-ray chest P/A view (homogeneous irregular opacity, with sun-ray appearance may be seen.\nThere may be collapse, pleural effusion, hilar lymphadenopathy, widening of mediastinum, raised hemidiaphragm, and rib erosion or destruction).\n. Sputum for malignant cells (exfoliative cytology).\n3. CT scan of chest (MRI is not helpful for primary lesion).\n4. CT guided FNAC.\n5. FNAC (or biopsy) of lymph nodes (if present).\n6. Fiber optic bronchoscopy and biopsy (or bronchial washing and brushing).\n7. PET-CT scan is the investigation of choice (highly sensitive and specific for mediastinal staging).\n8. To see evidence of metastasis: USG of whole abdomen, X-ray skull, isotope bone scan, etc.\nSometimes, CT scan of chest and abdomen, even MRI may be needed.\n9. Others:\n• Complete blood count, ESR\n• If pleural effusion, then fluid cytology. Pleural biopsy may also be done\n• Liver function test, renal function test (before chemotherapy, if needed)\n• Pulmonary function test specially FEV₁ (DLCO below 60% predicted is associated with a mortality rate of 25% due to pulmonary complications).",
+        "marks": 0
+      },
+      {
+        "question": "Why bronchoscopy should be done?",
+        "answer": "Bronchoscopy should be done:\n• To see the mass and to take biopsy for tissue diagnosis. This will guide further management.\n• If the carcinoma involves first 2 centimeter of either main bronchus, it indicates the tumor is inoperable.\n• If carina is wide and there is loss of sharp angle of carina, it indicates presence of enlarged madiastinal lymph nodes (may be malignant or reactive). Biopsy can be taken by passing a needle through bronchial wall.\n• Vocal cord paralysis on the left indicates left recurrent laryngeal nerve palsy and indicates an inoperable case.",
+        "marks": 0
+      },
+      {
+        "question": "Have you examined the eyes of the patient? What did you look for?",
+        "answer": "I have examined the eyes for partial ptosis, miosis and enophthalmos, which indicates Horner’s syndrome. It is commonly found in Pancoast’s tumor. Fundoscopy may show papilledema, if secondary metastasis in the brain.",
+        "marks": 0
+      },
+      {
+        "question": "If sputum shows malignant cells, would you do bronchoscopy and biopsy?",
+        "answer": "Yes, to see histological type. This is helpful for therapy and prognosis. If squamous cell carcinoma, radiotherapy is the treatment. If small cell carcinoma, chemotherapy is necessary.",
+        "marks": 0
+      },
+      {
+        "question": "What are the types of bronchial carcinoma?",
+        "answer": "Two types:\n• Non-small-cell carcinoma in 80%\n• Small-cell carcinoma in 20%.",
+        "marks": 0
+      },
+      {
+        "question": "What are the histological types of bronchial carcinoma?",
+        "answer": "Four types:\n• Squamous cell carcinoma in 35%\n• Small cell carcinoma in 20%\n• Adenocarcinoma in 30%\n• Large cell carcinoma in 15%.\n\nFeatures of adenocarcinoma:\n• Ten percent of bronchial carcinoma\n• Arises from mucous cells in the bronchial epithelium\n• Occurs in the periphery of lung\n• Usually develops in or around old scar\n• More in elderly\n• More in female\n• More in nonsmokers\n• More in far east\n• More in asbestosis\n• Invasion to pleura and mediastinal lymph nodes is common\n• Metastasis to brain, bone and adrenal gland is common.\n\nFeatures of small cell carcinoma:\n• About 20 to 30% of bronchial carcinoma\n• Arises from endocrine cells called Kulchitsky cells. These cells are members of APUD system, which secretes many polypeptide hormones. Some of these hormones act in an autocrine fashion, they feedback on the cells and cause cell growth\n• Highly malignant, rapidly growing, early metastasis and inoperable at presentation\n• Usually responds to chemotherapy and radiotherapy, less likely to be cured by surgery\n• Overall prognosis is poor. Survival is short, 3 months to 1 year.\n\nFeatures of bronchoalveolar cell carcinoma:\n• Found in 1 to 2% of bronchial carcinoma\n• Occurs as peripheral solitary nodule or diffuse nodular lesion of multicentric origin\n• It may be associated with profuse mucoid sputum expectoration.",
+        "marks": 0
+      },
+      {
+        "question": "What are the causes or risk factors of bronchial carcinoma?",
+        "answer": "As follows:\n• Cigarette smoking is the major risk factor. Even passive smoking causes 1.5 times increase in the risk of bronchial carcinoma.\n• Other factors are exposure to asbestos, silica, beryllium, cadmium, chromium, arsenic, iron oxide, radon, radiation, petroleum products and oils, coal tar, products of coal combustion.\n• Adenocarcinoma may develop in nonsmokers and in old scar.",
+        "marks": 0
+      },
+      {
+        "question": "What are the presentations of bronchial carcinoma?",
+        "answer": "Usually in elderly patients with history of smoking:\n. Due to lung lesion:\n• Cough—dry or sputum production. Changing pattern of regular cough in a smoker is highly suspicious. Bovine cough due to left recurrent laryngeal nerve palsy.\n• Hemoptysis, commonly in central lesion. Sometimes, involvement of large blood vessels causes massive hemoptysis.\n• Breathlessness (due to bronchial obstruction, collapse or massive pleural effusion or compression of phrenic nerve causing paralysis of the diaphragm).\n• Chest pain (due to involvement of pleura, rib or chest wall, intercostal nerve and brachial\n\nplexus).\n• Recurrent pneumonia at the same site or pneumonia with slow resolution is highly suspicious.\n• Apical tumor (called Pancoast’s tumor) involves cervical sympathetic chain at or above the stellate ganglia, causing Horner’s syndrome (characterized by ipsilateral partial ptosis, enophthalmos, miosis and anhydrosis of the face). Also, there is pain in shoulder and inner aspect of arm due to the involvement of lower trunk of brachial plexus, called Pancoast’s syndrome.\n. Due to local spread in mediastinum:\n• Hoarseness of voice and a bovine cough (due to involvement of left recurrent laryngeal nerve by left hilar lesion).\n• Dysphagia (esophageal obstruction, also cardiac tamponade).\n• SVC obstruction (with right sided mass or mediastinal lymphadenopathy).\n• If pericardium is invaded, there may be pericardial effusion or arrhythmia.\n• Stridor, when lower trachea, carina and main bronchi are narrowed by primary tumor or compression by subcarinal and paratracheal lymph nodes.\n3. Distant metastasis (in liver, brain, bone, adrenal, contralateral lung and lymph nodes. Metastatic features usually common in adenocarcinoma).\n4. Nonmetastatic extrapulmonary manifestations (see below).\n5. General features of malignancy—anorexia, weight loss, malaise, fatigue.",
+        "marks": 0
+      },
+      {
+        "question": "Why chest pain in bronchial carcinoma?",
+        "answer": "Due to metastasis in the rib or chest wall invasion.",
+        "marks": 0
+      },
+      {
+        "question": "What is Pancoast’s tumor and Pancoast’s syndrome?",
+        "answer": "As follows:\n• Pancoast’s tumor (superior sulcus tumor): It is the tumor that arises from apex of the lung. It may involve the cervical sympathetic chain, causing Horner’s syndrome.\n• Pancoast’s syndrome: This is characterized by pain in the shoulder or inner aspect of arm along the ulnar nerve distribution due to the involvement of lower part of brachial plexus (C8, T1 and\nT2). There may be wasting of small muscles of hand due to C8 and T1 nerve involvement. Local invasion by the tumor may cause pain and tenderness of the first and second ribs with evidence of rib destruction radiologically. Horner’s syndrome may occur due to involvement of the sympathetic pathway as it passes through T1 root. In Pancoast’s syndrome, treatment is by combined surgery and radiotherapy.\n\nNon-metastatic extra-pulmonary manifestations (paraneoplastic syndrome) -\nOccur in 15 to 20% cases of bronchial carcinoma due to secretory products by the tumor. These may precede, coincide or follow after the cancer. Treatment of carcinoma improves the features.\n. Endocrine (10%, usually in small cell carcinoma):\n\n–– SIADH (syndrome of inappropriate ADH, usually in small cell carcinoma)\n–– ACTH secretion causing Cushing’s syndrome (usually in small cell carcinoma)\n–– Carcinoid syndrome (usually in small cell carcinoma)\n–– Hypercalcemia due to release of parathormone-like substance (usually in squamous cell carcinoma)\n–– Gynecomastia due to excess estrogen (in large cell)\n–– Rarely, hypoglycemia and thyrotoxicosis.\n. Neurological (in any type):\n–– Peripheral neuropathy (usually sensorimotor)\n–– Cerebellar degeneration\n–– Cortical degeneration (dementia)\n–– Myelopathy—motor neuron disease like feature\n\n–– Retinal blindness (small cell carcinoma).\n\n3. Musculoskeletal:\n–– Polymyositis or dermatomyositis (in all types)\n–– Myasthenic myopathic syndrome (Eaton-Lambert syndrome)\n–– Clubbing and hypertrophic osteoarthropathy (non-small-cell type).\n\n4. Hematological (in all types):\n–– Migrating thrombophlebitis\n–– DIC\n–– Thrombotic thrombocytopenic purpura\n–– Normocytic normochromic anemia and occasionally, hemolytic\n–– Eosinophilia.\n\n5. Heart (in adenocarcinoma):\n–– Marantic endocarditis (non-bacterial, thrombotic or verrucous endocarditis).\n\n6. Skin (in all types):\n–– Acanthosis nigricans\n–– Dermatomyositis\n–– Herpes zoster.\n\n7.\tRenal:\n–– Nephrotic syndrome due to membranous glomerulonephritis (rare).\n\n8. Metabolic (universal at some stage):\n–– Loss of weight\n–– Lassitude\n–– Anorexia.",
+        "marks": 0
+      },
+      {
+        "question": "How to treat bronchial carcinoma?",
+        "answer": "Clinical clarification (separate):\nThe staging and treatment described below are historical. Modern management depends on current staging, histology, molecular markers, fitness and multidisciplinary review; it may include targeted therapy and immunotherapy.\n\nOriginal answer (historical):\nAs follows:\n. Non-small-cell carcinoma:\n• Surgery should be done, if the tumor is localized to lobe or segment. (It is curative if the stage is T1N0M0)\n• If surgery is not possible, radiotherapy or chemotherapy or combined therapy should be given.\n• In squamous cell type, radiotherapy is advised (it is especially indicated in SVC obstruction, repeated hemoptysis and chest pain caused by chest wall invasion or skeletal metastasis).\n• Chemotherapy is less helpful in non-small-cell type.\n. Small-cell-carcinoma:\n• Even small, metastasis occurs early. Surgery is less helpful. Chemotherapy is usually given.\nRadiotherapy may be added (continuous hyperfractionated accelerated radiotherapy, CHART, in which total dose is given in smaller, but more frequent fractions offer the best survival).\n• Usual chemotherapy—intravenous CDV (cyclophosphamide, doxorubicin and vincristine) or\nCE (cisplatin plus etoposide). Chemotherapy is given every 3 weeks for 3 to 6 cycles.\n3. Other treatments: These are usually palliative.\n• Laser therapy with fiberoptic bronchoscopy.\n• Endobronchial therapy—tracheobronchial stent, cryotherapy, laser, brachytherapy (a radioactive source is placed closed to the tumor).\n• RFT (radiofrequency thermal ablation).\n• Pleural drainage or pleurodesis (in pleural effusion).\n• Drug—steroid to improve appetite, morphine or diamorphine for pain (along with laxatives if constipated). Oral candidiasis should be treated.\n• Short courses of palliative radiotherapy are helpful for bone pain, severe cough or hemoptysis.\n\nThe RFT is helpful in some malignancy, such as bronchial carcinoma and hepatocellular carcinoma.\nIt is done by placing special needle into the tumor under guidance of CT scan. Electric current from radiofrequency current generator is passed through the needle, which results in generation of heat causing destruction of tumor. RFT is helpful, if the tumor size is < 4 cm. Also, sometimes used in large tumor.\nComplications of RFT:\n• Bleeding\n• Pneumothorax\n• Skin burn\n• Secondary infection and lung abscess.\n\nTNM classification of lung cancer (it is for non-small-cell carcinoma):\n• T—extent of primary tumor\n• N—involvement of lymph node\n• M—presence of distant metastasis.\n\nStages for T:\n• Tx—Positive cytology only\n• T1—< 3 cm in diameter\n• T2—> 3 cm in diameter or extends to hilar region or invades visceral pleura or partial atelectasis or extend into main bronchus, but remains 2 cm or more distal to carina\n• T3—Involvement of chest wall, diaphragm, pericardium, mediastinum, pleura, total atelectasis, main bronchus < 2 cm distal to carina\n• T4—Involvement of heart, great vessels, trachea, esophagus, malignant effusion, vertebral body, carina. Separate tumor nodules.\n\nStages for N:\n• N0—No nodal involvement\n• N1—Peribronchial, ipsilateral hilar or intrapulmonary lymph node involvement\n• N2—Ipsilateral mediastinal or subcarinal\n• N3—Contralateral mediastinal, scalene or supraclavicular.\n\nStages for M:\n• M0—No distant metastasis\n• M1—Distant metastasis.",
+        "marks": 0
+      },
+      {
+        "question": "What is the role of staging?",
+        "answer": "Staging is done to see the possibility of surgical resection of the carcinoma. TNM staging is done for non small cell cancer only. In early stage, surgery may be curative. In advanced stages, surgery may not be possible. Small cell carcinoma is treated according to whether it is limited or extensive.",
+        "marks": 0
+      },
+      {
+        "question": "What is the role of surgery in lung carcinoma?",
+        "answer": "Clinical clarification (separate):\nThe answer below is historical study material. Verify current indications, drug doses, contraindications and procedural guidance before clinical use.\n\nOriginal answer (historical):\nIn non-small-cell carcinoma without metastasis, surgery is the treatment of choice. But it has limited role in small cell carcinoma, as more then 90% patient has metastasis at the time of presentation.",
+        "marks": 0
+      },
+      {
+        "question": "What are the contraindications of surgery?",
+        "answer": "Clinical clarification (separate):\nThe answer below is historical study material. Verify current indications, drug doses, contraindications and procedural guidance before clinical use.\n\nOriginal answer (historical):\nAs follows:\n• Distant metastasis (M1)\n• Invasion of central mediastinal structures including heart, great vessels, trachea and esophagus (T4)\n• Malignant pleural effusion (T4)\n• Contralateral mediastinal lymph node involvement (N3)\n• FEV₁ < 0.8 L\n• Poor general condition, severe or unstable cardiac or other medical problem.\n\nNote   Remember the following points:\n• In a fit individual, surgery is not absolutely contraindicated in case of direct extension of tumor into the chest wall, diaphragm, mediastinal pleura or pericardium or to within 2 cm of the main carina.\n• Surgery is rarely appropriate in patients over 65 years as the operative mortality rate exceeds the\n5-year survival rate.",
+        "marks": 0
+      },
+      {
+        "question": "What are the indications of radiotherapy?",
+        "answer": "Clinical clarification (separate):\nThe answer below is historical study material. Verify current indications, drug doses, contraindications and procedural guidance before clinical use.\n\nOriginal answer (historical):\nAs follows:\n. As the main treatment in:\n• Localized tumor where surgery is not possible\n• Along with chemotherapy in small cell carcinoma\n• Before and after surgery in selected patients.\n. As a palliative therapy in:\n• Pain (local or metastasis)\n• Superior vena caval obstruction\n• Pancoast’s tumor\n• Obstruction of trachea and main bronchi\n• Recurrent hemoptysis.",
+        "marks": 0
+      },
+      {
+        "question": "What is the role of chemotherapy?",
+        "answer": "Clinical clarification (separate):\nThe answer below is historical study material. Verify current indications, drug doses, contraindications and procedural guidance before clinical use.\n\nOriginal answer (historical):\nSmall cell carcinoma is usually treated with chemotherapy. Drugs used are cisplatin, etoposide, cyclophosphamide, vinblastine, vindesine, carboplatin. Newer drugs are docetaxel, paclitaxel, irinotecan, vinorelbine, gemcitabine.",
+        "marks": 0
+      },
+      {
+        "question": "What is the prognosis?",
+        "answer": "Clinical clarification (separate):\nThese historical survival estimates are not individual prognoses; outcomes depend on current stage, tumour biology and treatment.\n\nOriginal answer (historical):\nIf it is localized and surgical resection is possible, the prognosis is good. Otherwise:\n• Non-small-cell carcinoma—50% 2 year survival without spread, 10% with spread\n• Small cell carcinoma—median survival is 3 months if untreated, 1 to 1½ year with treatment.\n\nRemember the tumour markers of different tumour\nBiochemical markers of tumor—Some biochemical markers in the serum indicates presence of specific carcinoma. Examples are:\n• a-fetoprotein—HCC, non seminomatous germ cell tumor of gonads\n• b human chorionic gonadotrophin (b-HCG)—choriocarcinoma (100%), hydatidiform mole (97%), ovarian non-seminomatous germ cell tumor (50 to 80%), seminoma, lung cancer\n• Prostate specific antigen (PSA)—carcinoma of prostate\n• Carcinoembryonic antigen (CEA)—colorectal cancer (commonly with liver metastasis)\n• CA-125 (cancer antigen 125)—ovarian cancer (75%), gastrointestinal cancer (10%), lung cancer\n\n(5%), breast (5%)\n• CA-19-9—pancreatic cancer, may be other gastrointestinal cancer\n• CA-15-3—breast cancer\n• Osteopontin—mesothelioma and many other cancers\n• Thyroglobulin—papillary and follicular thyroid carcinoma\n• Calcitonin—medullary carcinoma of thyroid\n• Placental alkaline phosphatase (PLAP)—seminoma (40%), ovarian dysgerminoma (50%)\n• b microglobullin—myeloma, NHL.",
+        "marks": 0
+      }
+    ]
+  },
+  {
+    "id": "SV-LONG-RESP-B-010",
+    "title": "Consolidation",
+    "specialty": "Respiratory Medicine",
+    "scenario": "Chief complaints\n• Fever for … days\n• Cough for … days\n• Chest pain for … days\n• Malaise, generalized bodyache, weakness for ... days.\n\nTake the history, examine the patient and present the case.",
+    "findings": [],
+    "totalMarks": 0,
+    "status": "draft_pending_clinical_review",
+    "questions": [
+      {
+        "question": "History",
+        "answer": "History of present illness: The patient reports that he was well … days ago.\nSince then, he has been suffering from high-grade continued fever, highest recorded temperature is\n040F. The fever is associated with chill and rigor, sometimes with profuse sweating, subsides with paracetamol. The patient also complains of cough for … days, which was initially dry, but for the last few days, the cough is productive with purulent or yellowish sputum. He also complains of left sided chest pain, which is sharp, stabbing in nature, more marked on coughing, and deep inspiration, also on lying on the left side, and there is no radiation of pain. For the last ... days, he is experiencing malaise, generalized bodyache and weakness. There is no history of breathlessness, hemoptysis or contact with TB patient. His bowel and bladder habits are normal. There is no history of traveling, exposure to farm animals or birds.\nHistory of past illness: There is no history of previous lung disease. He is nondiabetic.\nFamily history\nPersonal history\nSocioeconomic history\nDrug history: No history of taking steroid, antibiotic, etc. (immunosuppressive drugs). (Mention according to the patient’s statement).",
+        "marks": 0
+      },
+      {
+        "question": "Examination",
+        "answer": "General examination\n• Ill looking and toxic\n• Pulse: 120/min\n• BP: 110/70 mm Hg\n• Temperature: 104°F\n• Respiratory rate: 30/min\n• Herpes labialis in the right angle of mouth (mention if present)\n• No anemia, jaundice, cyanosis, clubbing, koilonychia, leukonychia and edema\n• No lymphadenopathy or thyromegaly.\n\nSystemic examination\nRespiratory System (supposing in left side)\nInspection:\n• Movement restricted on the left side.\n\nPalpation:\n• Trachea—central in position\n• Apex beat—in the left fifth intercostal space medial to the midclavicular line, normal in character\n• Vocal fremitus- increased over left side from … to ….\n• Chest expansibility—slightly reduced on left side\n• Pleural rub is palpable in the left side (mention if any).\nPercussion:\n• Percussion note is woody dull over … to … spaces on left side of the chest\n• Upper border of liver dullness is in right 5th intercostal space in midclavicular line\n• Area of cardiac dullness—normal.\n\nAuscultation:\n• Breath sound—high pitched bronchial sound over in … spaces in left side\n• Vocal resonance is increased and there is whispering pectoriloquy in the same area\n• (There are few crepitations and pleural rub on the same area, mention if any).\n\nExamination of other systems reveals no abnormalities.",
+        "marks": 0
+      },
+      {
+        "question": "Salient features",
+        "answer": "Mr …, 42 years old, Government service holder, normotensive, nondiabetic, nonsmoker, hailing from …, presented with high grade continued fever for … days. The highest recorded temperature is 104°F. The fever is associated with chill and rigor, sometimes with profuse sweating, subsides with paracetamol. The patient also complains of cough for … days, which was initially dry, but for the last few days, the cough is productive with purulent or yellowish sputum. He also complains of left sided chest pain, which is sharp, stabbing in nature, more marked on coughing, and deep inspiration, also on lying on the left side, and there is no radiation of pain. For the last ... days, he is experiencing malaise, generalized bodyache and weakness. There is no history of breathlessness, hemoptysis or contact with TB patient. His bowel and bladder habits are normal. There is no history of traveling, exposure to firm animals or birds. There is no history of previous lung disease. For his illness he took some paracetamol and cough syrup. No history of taking steroid, antibiotic, etc.\nOn examination – general examination (mention as above).\nSystemic examination (mention as above).\n\nMy diagnosis is left sided consolidation",
+        "marks": 0
+      },
+      {
+        "question": "What are your differential diagnoses?",
+        "answer": "As follows:\n• Lung abscess\n• Bronchiectasis with secondary infection\n• Pleural effusion\n• Pulmonary infarction.",
+        "marks": 0
+      },
+      {
+        "question": "Why not lung abscess?",
+        "answer": "In case of lung abscess, there will be more profuse foul smelling sputum. Clubbing may be present.\nAuscultation may show more coarse crepitations. X-ray will show cavity with air fluid level.",
+        "marks": 0
+      },
+      {
+        "question": "Why not tuberculosis?",
+        "answer": "With short history, very high temperature and signs of consolidation, tuberculosis is unlikely. In case of TB, there will be low grade continued fever with evening rise, weight loss, anorexia, night sweat, etc.",
+        "marks": 0
+      },
+      {
+        "question": "What is the typical character of sputum in consolidation?",
+        "answer": "The sputum is usually rusty.",
+        "marks": 0
+      },
+      {
+        "question": "Why crepitations in consolidation?",
+        "answer": "Because of resolution.",
+        "marks": 0
+      },
+      {
+        "question": "What investigations should be done in consolidation?",
+        "answer": "As follows:\n. Hb%, TC, DC, ESR:\n• In bacterial pneumonia—polymorphonuclear leukocytosis.\n• In atypical pneumonia—normal or slightly increased leukocytes.\n• In viral pneumonia—leukopenia.\n. X-ray chest: Homogenous opacity with air bronchogram (usually found after 12 to 18 hours). If\n\nit is associated with hilar adenopathy, suggestive of Mycoplasma pneumoniae.\n3. Sputum: Gram staining, C/S (aerobic and anaerobic).\n4. Blood C/S (positive in pneumococcal pneumonia).\n5. Arterial blood gas analysis.\n6. Others (according to etiology):\n• Pneumococcal antigen in serum.\n• Mycoplasma antibody detection (agglutination, CFT), Coomb’s test, C/S in special media\n• Antibody against virus, chlamydia, legionella\n• Urinary legionella pneumophila antigen\n• CRP (high).\n\nNote\nChest X-ray may reveal complications, such as pleural effusion and cavitation (found in infection by\nStaphylococcus aureus and pneumococcal serotype 3).",
+        "marks": 0
+      },
+      {
+        "question": "What is consolidation?",
+        "answer": "It means pneumonia which is defined as “inflammation in the lung characterized by accumulation of secretion and inflammatory cells in alveoli”.",
+        "marks": 0
+      },
+      {
+        "question": "What are the types of pneumonia?",
+        "answer": "As follows:\n. Anatomically 2 types:\n• Lobar: Commonly involves one or more lobe.\n• Lobular (bronchopneumonia): It is characterized by nonpatchy alveolar opacity with bronchial and bronchiolar inflammation. Commonly, involves both lower lobes.\n. Clinically 4 types:\n• Community acquired pneumonia (CAP)\n• Nosocomial pneumonia (hospital acquired)\n• Pneumonia in immunocompromised\n• Suppurative and aspiration pneumonia.",
+        "marks": 0
+      },
+      {
+        "question": "What are the causes of community acquired pneumonia (CAP)?",
+        "answer": "It is caused by:\n• Common organism: Streptococcus pneumoniae (50%), Mycoplasma pneumoniae, Chlamydia pneumoniae and Legionella pneumophila.\n• Others: Staphylococcus aureus, Haemophilus influenzae, Chlamydia psittaci, Coxiella burnetii (Q fever), Klebsiella, Actinomyces israelii and viral (influenza, parainfluenza, measles, respiratory syncytial virus in infancy and varicella) infections.\n\nNote   Remember the following points:\n• CAP usually spread by droplet infection and most cases occur in previously healthy individual\n• Physical signs of consolidation develops in 2 days, disappears after 2 weeks\n• Radiological signs develop 12 to 18 hours after the onset and usually disappear within 4 weeks.",
+        "marks": 0
+      },
+      {
+        "question": "What are the precipitating factors of pneumonia?",
+        "answer": "As follows:\n• Streptococcus pneumonia often follows viral infection with influenza or parainfluenza virus\n• Hospitalized ill patient\n• Smoking\n• Alcohol excess\n• Bronchiectasis (e.g. in cystic fibrosis)\n• Bronchial obstruction\n• Immunosuppression\n• IV drug abuser\n• Inhalation from esophageal obstruction.",
+        "marks": 0
+      },
+      {
+        "question": "What are the pathological stages of CAP?",
+        "answer": "Four stages:\n• Stage of congestion—persists for 1 to 2 days\n• Stage of red hepatization (red and solid like liver)—persists for 2 to 4 days\n• Stage of grey hepatization—persists for 4 to 8 days\n• Stage of resolution—8 to 9 days or more.",
+        "marks": 0
+      },
+      {
+        "question": "What are the presentations of lobar pneumonia?",
+        "answer": "The patient may present with:\n• Fever, may be with chill and rigor\n• Cough, initially short, painful and dry. Later on, expectoration (during resolution). Rusty sputum (due to Streptococcus pneumoniae)\n• May be hemoptysis\n• Chest pain, pleuritic (may radiate to shoulder or abdomen)\n• Other features—dyspnea, anorexia, nausea and vomiting.",
+        "marks": 0
+      },
+      {
+        "question": "What are the complications of pneumonia?",
+        "answer": "As follows:\n• Pulmonary—lung abscess, pleurisy, pleural effusion, empyema thoracis, pneumothorax by\nStaphylococcus aureus, fibrosis of lung, collapse, adult respiratory distress syndrome (ARDS), delayed or slow resolution\n• Cardiovascular—pericarditis, myocarditis, endocarditis, arrhythmia, thromboembolic disease and peripheral circulatory failure\n• Neurological—meningism, meningoencephalitis\n• Musculoskeletal—septic arthritis\n• GIT—meteorism (gaseous distension of stomach, intestine or abdomen).\n• Others—septicemia, renal failure, hepatitis, ectopic abscess formation by Staphylococcus aureus.",
+        "marks": 0
+      },
+      {
+        "question": "How to differentiate between bacterial and viral pneumonia?",
+        "answer": "As follows:\n\n1. Onset\nBacterial pneumonia: Abrupt, high fever with chill and rigor\nViral pneumonia: Less abrupt, history of upper respiratory tract infection and low-grade fever, headache and malaise\n\n2. Cough\nBacterial pneumonia: Initially dry, later rusty sputum or purulent\nViral pneumonia: Usually dry (extrathoracic complains are more)\n\n3. Pleuritic chest pain\nBacterial pneumonia: Common.\nViral pneumonia: Less common (respiratory complaints are less common, constitutional symptoms predominate)\n\n4. Physical signs of consolidation\nBacterial pneumonia: Well marked\nViral pneumonia: Minimal\n\n5. Blood count\nBacterial pneumonia: Leukocytosis\nViral pneumonia: Normal or leukopenia.\n\n6. Chest X-ray\nBacterial pneumonia: Lobar or segmental homogeneous opacity with air bronchogram\nViral pneumonia: Mottling or reticular pattern or patchy opacity or streaky\n\n7. C/S\nBacterial pneumonia: Organism found\nViral pneumonia: No organism",
+        "marks": 0
+      },
+      {
+        "question": "What are the causes of slow or delayed resolution of pneumonia?",
+        "answer": "Delayed resolution means when the physical signs persist for more than 2 weeks and radiological features persist for more than 4 weeks after antibiotic therapy. Causes are:\n• Incorrect microbiological diagnosis\n• Fungal, tubercular or atypical pneumonia\n• Improper antibiotic or insufficient dose\n• Bronchial obstruction (bronchial carcinoma, adenoma, foreign body)\n• Empyema or atelectasis\n• Immunocompromised patient (HIV, DM, lymphoma, leukemia, multiple myeloma).\n\nNote     Remember the following points:\n• Physical signs of consolidation may appear within 2 days, and disappear within 2 weeks with proper treatment\n• Radiological opacity appears within 12 to 18 hours, and disappears within 4 weeks with proper treatment\n• If radiological opacity persists after 8 weeks (with treatment), it is called non-resolution",
+        "marks": 0
+      },
+      {
+        "question": "What are the causes of recurrent pneumonia (3 or more separate attack)?",
+        "answer": "As follows:\n• Bronchial obstruction (bronchial carcinoma, adenoma, foreign body)\n• Lung disease (bronchiectasis, lung abscess, cystic fibrosis, sequestrate segment of lung—commonly left lower lobe)\n• Aspiration (achalasia cardia, scleroderma, pharyngeal pouch)\n• Immunocompromised patient (HIV, DM, lymphoma, leukemia, multiple myeloma).",
+        "marks": 0
+      },
+      {
+        "question": "What are the criteria of assessment of severity of CAP?",
+        "answer": "CURB-65 criteria may be used for the assessment of severity of CAP. 1 point is scored for each of the following features:\n• Confusion (mini mental score 8 or less or new disorientation in person, place or time)\n• Urea > 7 mmol/L or > 20 mg/dL\n• Respiratory rate > 30 /min\n• Blood pressure (systolic BP < 90 mm Hg and diastolic BP < 60 mm Hg)\n• Age > 65 years.\n\nThis score is used for management:\n• Score 0 or 1—home treatment\n• Score 2—hospitalization\n• Score 3 or more—manage in hospital, may require ICU.\n\nOther markers of severity of pneumonia\n• Chest X-ray—more than one lobe involved\n• PaO₂ < 8 kPa\n• Low albumin (<35 g/L)\n• White cell count (<4,000/cmm or >20,000/cmm)\n• Blood culture positive.",
+        "marks": 0
+      },
+      {
+        "question": "What are the indications for referral for ITU?",
+        "answer": "As follows:\n• CURB score 4 to 5\n• Persistent hypoxia despite high concentration of oxygen (PO₂ < 8 kPa or 60 mm Hg)\n• Progressive hypercapnia\n• Severe acidosis\n• Shock\n• Depressed consciousness.",
+        "marks": 0
+      },
+      {
+        "question": "What is nosocomial pneumonia? What are the causes and predisposing factors?",
+        "answer": "New episode of pneumonia occurring at least 2 days after admission in the hospital is called nosocomial pneumonia.\nCauses are: If it occurs within 4 to 5 days of admission (early onset), organisms are similar to\nCAP. However, if it occurs later (late onset), common organisms are:\n• Gram-negative enterobacteriaceae (Escherichia coli, Klebsiella and Pseudomonas aeruginosa) are common\n• Staphylococcus aureus including methicillin-resistant Staphylococcus aureus (MRSA)\n• Anaerobic organism.\n\nPredisposing factors:\n• Elderly patient\n• Bed bound, unconscious (e.g. CVA)\n• Postoperative case (thoracic or abdominal surgery)\n• Malignancy\n• Diabetes mellitus\n• Use of steroid, cytotoxic drugs, antibiotics\n• Prolonged anesthesia, intubation, tracheostomy, IV canula\n• Achalasia of cardia, dysphagia due to any cause, vomiting\n• Bulbar or vocal cord palsy\n• Nasogastric intubation\n• Abdominal sepsis, infected emboli.",
+        "marks": 0
+      },
+      {
+        "question": "How to diagnose nosocomial pneumonia?",
+        "answer": "After admission in the hospital, associated with predisposing factors, if the patient develops purulent sputum, fever associated with radiological infiltrate, leukocytosis or leukopenia unexplained increase in oxygen requirement.",
+        "marks": 0
+      },
+      {
+        "question": "How to treat nosocomial pneumonia?",
+        "answer": "Clinical clarification (separate):\nThe answer below is historical study material. Verify current indications, drug doses, contraindications and procedural guidance before clinical use.\n\nOriginal answer (historical):\nEmpirical antibiotic therapy should be started which should cover Gram-negative organisms:\n• A third generation cephalosporin (e.g. cefotaxime) with an aminoglycoside (gentamicin)\n• Meropenem or\n• A monocyclic beta lactam (e.g. aztreonam) and flucloxacillin\n• MRSA is treated with IV vancomycin. When possible, oral therapy may be considered with doxycycline, rifampicin or linezolid\n• If pseudomonas infection is suspected: IV ciprofloxacin or ceftazidime should be given.\n\nNote\nAspiration pneumonia is also common in hospital and involves multiple organism with anaerobe.\nTreatment—IV co-amoxiclav or cefuroxime plus metronidazole.\n\nPhysiotherapy and oxygen therapy, fluid support and monitoring are also essential.",
+        "marks": 0
+      },
+      {
+        "question": "What is bronchopneumonia?",
+        "answer": "It is defined as wide spread diffuse patchy alveolar opacity associated with bronchial and bronchiolar inflammation, often affecting both lower lobes. In children, it occurs as a complication of measles or whooping cough and in elderly, a complication following bronchitis or influenza.",
+        "marks": 0
+      },
+      {
+        "question": "What is typical pneumonia?",
+        "answer": "Typical pneumonia is characterized by high temperature with cough, pleuritic chest pain, features of consolidation, caused by Streptococcus pneumoniae, Staphylococcus aureus, etc. Respiratory symptoms are more with constitutional symptoms.",
+        "marks": 0
+      },
+      {
+        "question": "What is atypical pneumonia?",
+        "answer": "When pneumonia is caused by mycoplasma, legionella, coxiella, chlamydia. In these cases, constitutional symptoms are more than respiratory symptoms. Features are:\n• Gradual onset\n• Dry cough\n• Low grade fever\n• Constitutional symptoms are more than respiratory symptoms (headache, myalgia, fatigue, nausea, vomiting)\n• Less physical finding in the chest.",
+        "marks": 0
+      },
+      {
+        "question": "How to diagnose and treat Mycoplasma pneumoniae?",
+        "answer": "Clinical clarification (separate):\nDo not use the printed rifampicin regimen as routine treatment. Use current organism-specific and local antimicrobial guidance.\n\nOriginal answer (historical):\nIt is common in children and young adult and is usually associated with headache, malaise and severe cough. Physical signs are less marked. Epidemics occur in cycle every 3 to 4 years.\nInvestigations:\n• WBC (normal)\n• Chest X-ray (commonly lower lobe involvement), may show bilateral patchy consolidation\n• Cold agglutinin (positive in 50% cases)\n• Rising antibody titer for Mycoplasma pneumoniae\n• Others (CFT and hemagglutination test).\n\nExtrapulmonary complications of Mycoplasma pneumonia:\n• Maculopapular skin rash, erythema multiforme and Stevens Johnson syndrome\n• Myocarditis and pericarditis\n• Hemolytic anemia (Coombs test may be positive) and thrombocytopenia\n• Meningoencephalitis, GBS and other neurological abnormalities\n• Myalgia and arthralgia\n• Gastrointestinal symptoms like vomiting, diarrhea.\n\nTreatment:\n• Clarithromycin 500 mg twice daily orally or IV or\nErythromycin 500 mg 6 hourly orally or IV for 7 to 10 days\n• Or, Doxycycline 100 mg twice daily\n• Rifampicin 600 mg 12 hourly.\n\nNote\nThe term atypical pneumonia is abandoned",
+        "marks": 0
+      },
+      {
+        "question": "How to diagnose and treat Legionella pneumophila?",
+        "answer": "Clinical clarification (separate):\nDo not use the printed rifampicin regimen as routine treatment. Use current organism-specific and local antimicrobial guidance.\n\nOriginal answer (historical):\nThree patterns of Legionnaires’ disease may occur:\n• Outbreak of infection is usually associated with contaminated water supply or cooling system, or from stagnant water in cistern or shower head.\n• Sporadic case, where source is unknown. It is usually common in middle aged and elderly, more in smokers.\n• Outbreaks may occur in immunocompromised patients as for example those on corticosteroid therapy. Diabetes and CKD also increase risk.\nFeatures are: Initially viral-like illness with high fever, chill and rigor, malaise, myalgia and headache.\nDry cough, which is later productive and purulent. There may be nausea, vomiting, diarrhea and pain abdomen. Mental confusion and other neurological signs, even coma may be present. Occasionally, renal failure and hematuria may be seen.\nInvestigations:\n• WBC—lymphopenia without marked leukocytosis.\n• Chest X-ray—usually shows lobar and then multilobar shadowing. A small pleural effusion may be present. Cavitation is rare\n• Hyponatremia\n• Hypoalbuminemia\n• High serum aminotransferases, creatine phosphokinase\n• Direct immunofluorescent for Legionella in pleural fluid, sputum or bronchial washings. Culture on special media can be done, but takes 3 weeks\n• Legionella serology—4 fold rise is highly suggestive\n• Urine for antigen (highly specific)\n• Urine R/E shows hematuria.\n\nTreatment:\n• Clarithromycin 500 mg twice daily orally or IV or\n\nErythromycin 500 mg 6 hourly orally or IV for 7 to 10 days\n• Rifampicin 600 mg 12 hourly.\nPrognosis: 10% mortality (may be up to 30% in elderly).",
+        "marks": 0
+      },
+      {
+        "question": "How to treat pneumonia?",
+        "answer": "Clinical clarification (separate):\nThe answer below is historical study material. Verify current indications, drug doses, contraindications and procedural guidance before clinical use.\n\nOriginal answer (historical):\nSputum should be sent for C/S and antibiotic should be started. The treatment involves:\n. General treatment—rest, O2 therapy, adequate hydration and chest physiotherapy\n. Antibiotic (empirically with suspicion of cause).\n\nCommunity acquired pneumonia (CAP):\n. Mild CAP:\n• Amoxicillin 500 mg 8 hourly orally or erythromycin 500 mg 6 hourly or clarithromicin 500 mg twice daily or azithromycin 500 mg daily\n• If Staphylococcus aureus is suspected—clarithromycin 500 mg twice daily orally or IV, plus flucloxacillin 1 to 2 g 6 hourly IV\n• If Klebsiella is suspected—ciprofloxacin 200 mg IV 12 hourly, plus gentamycin 60 to 80 mg IV\n8 hourly (see serum creatinine level) or gentamicin plus ceftazidime 1 g IV 8 hourly\nDuration of treatment: 7 to 10 days (up to 14 days):\n• If Mycoplasma, Legionella or atypical organism is suspected—clarithromycin 500 mg twice daily orally or erythromycin 500 mg 6 hourly orally, or tetracycline or doxycycline may be used.\nDuration of treatment: 2 to 3 weeks.\n. Severe CAP:\n• Clarithromycin 500 mg twice daily IV or erythromycin 500 mg 6 hourly IV\n• Plus add one of the following: i. Co-amoxiclav 1 to 2 g 8 hourly IV ii. Cefuroxime 1.5 g 8 hourly IV iii. Ceftriaxone 1 to 2 g IV daily iv. Amoxicillin 1 g 6 hourly IV. v. If Staphylococcus aureus is suspected—flucloxacillin 2 g 6 hourly IV or sodium fusidate is added.",
+        "marks": 0
+      },
+      {
+        "question": "What are the criteria for discharge of a patient with pneumonia from hospital?",
+        "answer": "To discharge, the patient should be clinically stable with no more than one of the following clinical signs:\n• Temperature > 37.8 ºC\n• Heart rate > 100/min\n• Respiratory rate > 24/min\n• Systolic BP < 90 mm Hg\n• SaO₂ < 90%\n• Inability to maintain oral intake\n• Abnormal mental status.",
+        "marks": 0
+      }
+    ]
+  },
+  {
+    "id": "SV-LONG-RESP-B-011",
+    "title": "Pneumothorax",
+    "specialty": "Respiratory Medicine",
+    "scenario": "Chief complaints\n• Breathlessness for … days\n• Right sided chest pain for … days\n• Cough for … days.\n\nTake the history, examine the patient and present the case.",
+    "findings": [],
+    "totalMarks": 0,
+    "status": "draft_pending_clinical_review",
+    "questions": [
+      {
+        "question": "History",
+        "answer": "History of present illness: The patient reports that he was well … days ago.\nSince then, he suddenly felt severe breathlessness associated with pain in right side of his chest.\nBreathlessness is present at rest, more marked on lying on right side and also on lying flat. It is non- progressive, not associated with wheeze and is not relieved by taking rest or drugs. He also complains of right sided chest pain, which is sharp and stabbing in nature, aggravated by deep breathing, coughing, with movement and lying on right side but no radiation. The patient also complains of cough with slight mucoid expectoration but no hemoptysis. There is no history of trauma or fever.\nHistory of past illness: There is no history suggestive of COPD, or chronic bronchitis or bronchial asthma. There is no previous attack of such illness.\nFamily history: Nothing contributory.\nSocioeconomic history: He is a laborer, living in a slum area with poor sanitary facilities.\nPersonal history: He smokes 30 to 40 cigarettes/day for 20 years, but nonalcoholic.",
+        "marks": 0
+      },
+      {
+        "question": "Examination",
+        "answer": "General Examination\n• The patient appears anxious and slightly dyspneic\n• Decubitus: patient prefers to lie on left lateral position\n• He is mildly anemic\n• No jaundice, cyanosis, edema, clubbing, koilonychia or leukonychia\n• No lymphadenopathy or thyromegaly\n• Respiratory rate: 34/min\n• BP: 110/80 mm Hg\n• Pulse: 108/min.\n\nSystemic Examination\nRespiratory System (supposing right side)\nInspection:\n• Restricted movement on right side of the chest\n• Intercostal spaces appear full.\nPalpation:\n• Trachea—deviated to the left\n• Apex beat—in left 6th intercostal space in anterior axillary line (shifted to left), normal in character\n• Vocal fremitus—reduced in right side but normal on the left side\n• Chest expansion—reduced on the right side of the chest.\n\nPercussion:\n• Hyper-resonance in right side (tell where), but normal on the left side\n• Upper border of the liver dullness—in the right 6th intercostal space in the midclavicular line.\nAuscultation:\n• Breath sound—diminished (or absent) on the right side of the chest (tell up to which space), but vesicular on the left side.\n• Vocal resonance—diminished (or absent) on the right side of the chest (tell up to which space), but normal on the left side.\nExamination of other systems reveals nothing abnormal.",
+        "marks": 0
+      },
+      {
+        "question": "Salient features",
+        "answer": "Mr …, 38 years, laborer, normotensive, nondiabetic, heavy smoker, hailing from …, presented with sudden severe breathlessness associated with right sided chest pain for … days. Breathlessness is present in rest, more marked on lying on right side and also on lying flat. It is non-progressive, not associated with wheeze and does not relieve by taking rest or drugs. He also complains of right sided chest pain, which is sharp and stabbing in nature, aggravated by deep breathing, coughing, with movement and lying on right side but no radiation. The patient also complains of cough with slight mucoid expectoration but no hemoptysis. There is no history of trauma or fever. There is no history suggestive of COPD, or chronic bronchitis or bronchial asthma. There is no such illness in the past.\nHe smokes 30 to 40 sticks a day for last 20 years. There is no family history of such illness.\nOn examination, general examination (mention as above).\nSystemic examination (mention as above).\n\nMy diagnosis is right sided pneumothorax",
+        "marks": 0
+      },
+      {
+        "question": "What are your differential diagnoses?",
+        "answer": "As follows:\n• Big pulmonary cavity\n• Giant bullae.",
+        "marks": 0
+      },
+      {
+        "question": "Mention one single investigation for your diagnosis.",
+        "answer": "X-ray chest P/A view.",
+        "marks": 0
+      },
+      {
+        "question": "What investigations do you suggest?",
+        "answer": "As follows:\n• Complete blood count and ESR\n• Chest X-ray P/A view\n• Sometimes, CT scan of chest.",
+        "marks": 0
+      },
+      {
+        "question": "What is pneumothorax?",
+        "answer": "Pneumothorax means presence of air in the pleural cavity.",
+        "marks": 0
+      },
+      {
+        "question": "What is the usual presentation of pneumothorax?",
+        "answer": "The patient usually presents with sudden onset of unilateral pleuritic chest pain and breathlessness.",
+        "marks": 0
+      },
+      {
+        "question": "What are the definitive signs of pneumothorax?",
+        "answer": "Hyper-resonance on percussion and diminished or absent breath sound.",
+        "marks": 0
+      },
+      {
+        "question": "What are the types of pneumothorax?",
+        "answer": "As follows:\n. Spontaneous: It may be primary and secondary\n. Traumatic.",
+        "marks": 0
+      },
+      {
+        "question": "What are the causes of pneumothorax?",
+        "answer": "As follows:\n. Spontaneous: a. Primary: Without underlying lung disease. It is due to:\n• Rupture of apical subpleural bleb due to congenital defect in connective tissue of alveolar\n\nwalls. Common in young, 15 to 30 years of age. M:F ratio is 4:1. The patient is tall, lean and thin, there is 25% chance of recurrence.\n• Rupture of emphysematous bullae or pulmonary end of pleural adhesion. b. Secondary: Occurs in pre-existing lung disease. Causes are:\n• Commonly COPD and tuberculosis.\n• Others—lung abscess, acute severe asthma, bronchial carcinoma, pulmonary infarction, all forms of fibrotic and cystic lung disease, Marfan’s syndrome, Ehlers-Danlos syndrome and eosinophilic granuloma.\n. Traumatic: a. Iatrogenic—during aspiration of pleural fluid, thoracic surgery, lung biopsy or pleural biopsy, positive pressure ventilation, thoracocentesis and subclavian vein catheterization. b. Chest wall injury.\n\nNote   Remember the following points:\n• In young patient, common cause is rupture of subpleural bleb\n• In patient > 40 years of age, common cause is chronic bronchitis with emphysema",
+        "marks": 0
+      },
+      {
+        "question": "What are the types of spontaneous pneumothorax?",
+        "answer": "Three types (anatomical):\n. Closed—communication between the lung and pleural space is sealed off. Intrapleural pressure is less than atmospheric pressure. Trapped air is slowly reabsorbed, lung reexpands in 2 to 4 weeks.\nClosed pneumothorax may be mild, moderate and large.\n. Open—communication between the lung and pleural space persists (bronchopleural fistula).\nIntrapleural pressure and atmospheric pressure are equal throughout the respiratory cycle, which prevents re-expansion of the collapsed lung. Hydropneumothorax develops. Infection is common and empyema develops. Physical examination shows features of hydropneumothorax. Causes are:\n• Rupture of emphysematous bullae\n• Small pleural bleb\n• Tuberculous cavity\n• Lung abscess bursting into pleural cavity.\n3. Valvular—There is a communication between the pleura and the lung which acts as a one-way valve allowing air to enter into the pleural space during inspiration, but does not let air escape on expiration. Intrapleural pressure becomes greater than the atmospheric pressure. It results in compression of the lung, shifting of mediastinum to the opposite side, compression of heart and the opposite lung also. It reduces the venous return by compressing the SVC. There is rapidly progressing breathlessness, cyanosis, shock, etc. It is a medical emergency, death may occur within minutes.\n\nNote   Remember the following:\n\nNormal intrapleural pressure is negative (subatmospheric), usually – 2.5 to – 6.0 mm Hg.",
+        "marks": 0
+      },
+      {
+        "question": "How would you grade pneumothorax?",
+        "answer": "According to British Thoracic Society:\n• Mild—small rim of air around the lung, <20% of the radiographic volume\n• Moderate—lung collapse, >20 to 50% of the radiographic volume\n• Large—lung collapse, >50% of the radiographic volume\n• Tension—pneumothorax with cardiorespiratory distress, features of shock.",
+        "marks": 0
+      },
+      {
+        "question": "What are the causes of recurrent pneumothorax (more than twice)? How to treat?",
+        "answer": "Clinical clarification (separate):\nThe answer below is historical study material. Verify current indications, drug doses, contraindications and procedural guidance before clinical use.\n\nOriginal answer (historical):\nCauses are:\n• Apical subpleural bleb or cyst (congenital)\n• Emphysematous bullae\n• Cystic fibrosis\n• Others—Marfan’s syndrome, catamenial pneumothorax, Ehlers-Danlos syndrome, α₁-antitrypsin deficiency and histiocytosis X, honeycomb lung.\n\nTreatment:\n. Chemical pleurodesis. Done by injecting tetracycline (500 mg), kaolin or talc into the pleural cavity through intercostal tube.\n. Surgical pleurodesis. Done by parietal pleurectomy or pleural abrasion during thoracotomy or thoracoscopy. Indications are:\n• All patients after a second pneumothorax\n• Considered after first episode of secondary pneumothorax, if there is low respiratory reserve\n• Patient who plan to continue activity, where pneumothorax would be particularly dangerous (e.g. flying or diving) should undergo definitive treatment after first episode of primary spontaneous pneumothorax.\n\nNote   Remember the following:\nPleurodesis is avoided in patient with cystic fibrosis, as lung transplantation may be required and pleurodesis may make this condition technically not feasible.",
+        "marks": 0
+      },
+      {
+        "question": "What are the indications of surgery (open thoracotomy)?",
+        "answer": "Clinical clarification (separate):\nThe answer below is historical study material. Verify current indications, drug doses, contraindications and procedural guidance before clinical use.\n\nOriginal answer (historical):\nAs follows:\n• Failure of the lung to re-expand after 5 days of tube thoracotomy\n• Recurrence (usually on third recurrence)\n• Bilateral pneumothorax.",
+        "marks": 0
+      },
+      {
+        "question": "What is coin test?",
+        "answer": "In this test, one coin is placed on the front or back of the chest and struck with edge of another coin. At the same time auscultated on the opposite side of the chest at the same level. There will be a metallic, bell-like sound if pneumothorax is present.",
+        "marks": 0
+      },
+      {
+        "question": "What is catamenial pneumothorax?",
+        "answer": "If pneumothorax develops at the time of menstruation, it is called catamenial pneumothorax. It is usually on the right side, occurs within 48 hours of onset of menstruation, common in 25 to 30 year old female and is due to intrapleural endometriosis.\n\nIt is treated by hormone therapy to suppress ovulation (by progesterone or androgen therapy) or simply by oral contraceptive pills. Sometimes, surgical exploration and pleurodesis may be needed.",
+        "marks": 0
+      },
+      {
+        "question": "What is tension pneumothorax? What are the causes? How to treat?",
+        "answer": "Clinical clarification (separate):\nSuspected tension pneumothorax with instability requires immediate emergency decompression by trained staff; do not delay for imaging or follow the historical positioning and procedural details as a universal protocol.\n\nOriginal answer (historical):\nIt is a valvular-type of pneumothorax, in which there is a communication between lung and pleural cavity with one-way valve, which allows air to enter during inspiration and prevents to leave during expiration. It causes shifting of mediastinum to the opposite side and compresses the heart and opposite lung.\nFeatures of tension pneumothorax:\n• Severe chest pain (pain is worse with cough and relieve on sitting position)\n• Severe and progressively increasing dyspnea\n• Cough\n• Tachypnea, tachycardia, pulsus paradoxus\n• Features of shock (hypotension, central cyanosis and tachycardia)\n• Raised JVP, engorged neck vein due to compression of the heart\n• Shifting of mediastinum to the opposite side.\n\nNote\nCardinal features are progressively increasing dyspnea and features of shock.\n\nCauses of tension pneumothorax:\n• Traumatic\n• Mechanical ventilation at high pressure\n• Rarely, spontaneous pneumothorax.\n\nTreatment:\n• Immediate insertion of wide bore needle in second intercostal space in midclavicular line, with the patient is sitting position.\n• Intrathoracic tube is inserted in fourth, fifth or sixth intercostal space in midaxillary line, and the tip of the tube should be advanced in apical direction. It is connected to a underwater seal or one- way Heimlich valve.\n• The patient should be kept propped up with oxygen inhalation.\n• Morphine 5 to 10 mg subcutaneously.\n• If bubbling ceases, repeat chest X-ray. If the lung re-expands, tube may be removed after 24 hours.\nTube should be removed during expiration or Valsalva maneuver (the tube need not be clamped before removing).\n• If no response or continued bubbling for 5 to 7 days, surgical treatment may be necessary.",
+        "marks": 0
+      },
+      {
+        "question": "How do you know that the water seal drainage is working properly or not?",
+        "answer": "Clinical clarification (separate):\nThe answer below is historical study material. Verify current indications, drug doses, contraindications and procedural guidance before clinical use.\n\nOriginal answer (historical):\nAs follows:\n• Bubbling of air in water\n• During expiration or coughing, more bubbling occurs\n• During inspiration, water column ascends within the tube, which remains under water.",
+        "marks": 0
+      },
+      {
+        "question": "What advice is given to the patient with water seal drainage?",
+        "answer": "Clinical clarification (separate):\nKeep the drainage system below chest level. Follow current pleural-team instructions; do not routinely prescribe balloon inflation or manipulate/clamp a bubbling drain.\n\nOriginal answer (historical):\nNever raise the bottle above the chest wall. The bottle must be kept below the level of thorax.\nThe patient is also advised to inflate air pillows or balloons which will help in the expansion of collapsed lung.",
+        "marks": 0
+      },
+      {
+        "question": "What are the indications of chest tube or IT tube drainage?",
+        "answer": "Clinical clarification (separate):\nThe answer below is historical study material. Verify current indications, drug doses, contraindications and procedural guidance before clinical use.\n\nOriginal answer (historical):\nAs follows:\n• Tension pneumothorax\n• Large second spontaneous pneumothorax if > 50 years\n• Malignant pleural effusion\n• Empyema thoracis or complicated parapneumonic effusion\n• Hydropneumothorax\n• Traumatic hemopneumothorax\n• Postoperatively as for example thoracotomy, esophagectomy, cardiothoracic surgery.",
+        "marks": 0
+      },
+      {
+        "question": "How to follow-up a patient after chest tube insertion?",
+        "answer": "As follows:\n• Bubbling—whether it disappears or persistent (indicates leaking)\n• Blockage of the tube by clot or kinking\n• Malposition\n• Retrograde flow back into the chest.",
+        "marks": 0
+      },
+      {
+        "question": "How to treat pneumothorax?",
+        "answer": "Clinical clarification (separate):\nCurrent pathways depend on symptoms, physiological compromise and the type of pneumothorax, not the historical size categories alone. Use current BTS and local emergency guidance.\n\nOriginal answer (historical):\nDepends on whether it is primary or secondary, open, closed or tension or presence of symptoms.\n. In primary small pneumothorax:\n• Spontaneous resolution occurs. Follow-up at 2-week interval (repeat chest X-ray)\n• Normal activity\n• Avoid strenuous exercise\n. In primary moderate to large with breathlessness: Percutaneous needle aspiration of air (2 to 5 litre. Stop, if resistance to suction is felt or patient coughs).\n3. In secondary pneumothorax: Patient with COPD, even small pneumothorax can cause respiratory failure. Hence, water seal drainage should be given.\n4. Open pneumothorax: Surgery (as is due to bronchopleural fistula).\n5. Tension pneumothorax (described as above).\n\nAdvice to the patient:\n• Must stop smoking\n• Avoid air travel for 6 weeks after normal chest X-ray\n• Diving should be permanently avoided.",
+        "marks": 0
+      },
+      {
+        "question": "If you are working in a remote place and a patient presents with tension pneumothorax, what measures should you take?",
+        "answer": "Clinical clarification (separate):\nThis is an emergency. Use the current emergency decompression protocol and available trained assistance; do not delay treatment or rely on improvised equipment instructions as routine practice.\n\nOriginal answer (historical):\nImmediately I shall insert a wide bore needle (may be cannula/venflon) in the second intercostal space in midclavicular line. This will allow the trapped air to escape (producing an audible hiss). Then\nI shall send the patient to the nearest hospital (do not remove the cannula, tape it securely).",
+        "marks": 0
+      },
+      {
+        "question": "How long the lung takes to re-expand?",
+        "answer": "Air is absorbed at the rate of 1.25% of the total radiographic volume/day. So, if there is 50% lung collapse, it will take 40 days to expand.",
+        "marks": 0
+      },
+      {
+        "question": "What are the possible causes of failure of re-expansion of lung?",
+        "answer": "As follows:\n• Water seal drainage is not working properly or may be blocked.\n• Presence of bronchopleural fistula.\n• A major bronchus may be obstructed.\n• Lung is completely fibrosed with permanent damage.",
+        "marks": 0
+      },
+      {
+        "question": "What is hydropneumothorax? What are the causes? How to manage?",
+        "answer": "Clinical clarification (separate):\nThe answer below is historical study material. Verify current indications, drug doses, contraindications and procedural guidance before clinical use.\n\nOriginal answer (historical):\nWhen there is accumulation of fluid and air in pleural cavity, it is called hydropneumothorax.\nIts causes are:\n• Iatrogenic (during aspiration of pleural fluid)\n• Pulmonary tuberculosis\n• Bronchopleural fistula\n• Trauma (penetrating chest injury and thoracic surgery)\n• Rupture of lung abscess\n• Esophageal rupture\n• Erosion of bronchial carcinoma.\n\nManagement: Water seal drainage and treatment of primary cause.",
+        "marks": 0
+      },
+      {
+        "question": "What is the bedside test of hydropneumothorax?",
+        "answer": "Succusion splash.",
+        "marks": 0
+      },
+      {
+        "question": "What are the signs of hydropneumothorax?",
+        "answer": "In lower part, signs of pleural effusion and in upper part, signs of pneumothorax.",
+        "marks": 0
+      }
+    ]
+  },
+  {
+    "id": "SV-LONG-RESP-B-012",
+    "title": "Collapse of the lung",
+    "specialty": "Respiratory Medicine",
+    "scenario": "Chief complaints\n• Frequent cough for … months\n• Breathlessness for … days\n• Weight loss, malaise, anorexia for … days.\n\nTake the history, examine the patient and present the case.",
+    "findings": [],
+    "totalMarks": 0,
+    "status": "draft_pending_clinical_review",
+    "questions": [
+      {
+        "question": "History",
+        "answer": "History of present illness: The patient reports that he was well … months ago.\n\nSince then, he has been suffering from severe dry cough, which is present throughout the day and night. Cough is worse on lying position, also occasionally it is aggravated on exposure to cold and dust. The patient also complains of breathlessness, which is usually on moderate to severe exertion, but there is no history of orthopnea or paroxysmal nocturnal dyspnea. For the last … days, he also complains of loss of appetite and marked weight loss. There is no history of fever or haemoptysis or contact with\nTB patients.\nHistory of past illness: He was suffering from some lung disease, the nature of which he could not mention.\nFamily history: Nothing significant.\nPersonal history: He smokes about 20 cigarettes/day for 20 years, but nonalcoholic.\nSocioeconomic history: He works in a pillow shop where he sorts cotton and makes pillows and blankets.\nDrug history: Nothing significant.",
+        "marks": 0
+      },
+      {
+        "question": "Examination",
+        "answer": "General Examination\n• The patient is ill-looking and emaciated, dyspneic\n• Mildly anemic\n• Clubbing: There are generalized clubbing involving toes and fingers, but no hypertrophic osteoarthropathy\n• No jaundice, cyanosis koilonychia, leukonychia or edema\n• No lymphadenopathy or thyromegaly\n• Pulse:100/min\n• BP: 100/60 mm Hg\n• Respiratory rate: 28/min.\n\nSystemic Examination\nRespiratory System (supposing right of chest)\nInspection:\n• Restricted movement on the right side\n• Flattening on the upper part and crowding of ribs\n• Drooping of the right shoulder.\n\nPalpation:\n• Trachea: Shifted to the right\n• Apex beat: Shifted to the right (tell where)\n• Vocal fremitus: Reduced (or increased) in the right side (tell up to where).\nPercussion:\n• Dullness in the right upper part of the chest (tell up to where)\n• Upper border of liver dullness is in the right 4th intercostal space in the midclavicular line.\nAuscultation:\n• Breath sound: Bronchial (or reduced) on right side of the chest (tell up to where).\n• Added sound: Some coarse crepitations are found on the right side of the chest (tell which spaces).\n• Vocal resonance: Increased in right upper chest (or decreased), there is whispering pectoriloquy (present, if bronchial sound is present).\n\nNote   Signs of collapse depend on patency of the bronchus:\n• If bronchus is completely obstructed (usually central collapse), all the signs will be collapsed (absent or reduced). Breathsound is diminished or absent. Vocal resonance is diminished or absent.\n• If bronchus is patent (peripheral collapse), there is bronchial sound and increased vocal resonance.\n\nExamination of other systems reveals no abnormalities.",
+        "marks": 0
+      },
+      {
+        "question": "Salient features",
+        "answer": "Mr …, 45 years, cotton sorter, normotensive, nondiabetic, smoker, hailing from …, presented with severe dry cough for … months. The cough is present throughout the day and night. It is worse on lying position, also occasionally it is aggravated on exposure to cold and dust. The patient also complains of breathlessness, which is usually on moderate to severe exertion, but there is no history of orthopnea or paroxysmal nocturnal dyspnea. For last … days, he also complains of loss of appetite and marked weight loss. There is no history of fever or hemoptysis or contact with TB patients. He was suffering from some lung disease, the nature of which he could not mention. He smokes about\n0 sticks/day for 20 years.\nOn examination, general examination (mention as above).\nSystemic examination (mention as above).\n\nMy diagnosis is right sided lung collapse.",
+        "marks": 0
+      },
+      {
+        "question": "What are your differential diagnoses?",
+        "answer": "Fibrosis of the lung.",
+        "marks": 0
+      },
+      {
+        "question": "Why not fibrosis?",
+        "answer": "It may be fibrosis, but there are certain differentiating points. As fibrosis is a chronic process, the following findings are highly suggestive of fibrosis:\n• Flattening of chest on the affected side\n• Crowding of the ribs\n• Drooping of the shoulder\nThese findings may be present in collapse as well, if it is prolonged. All other signs of collapse are same as in fibrosis, but with less degree.",
+        "marks": 0
+      },
+      {
+        "question": "How to confirm your diagnosis?",
+        "answer": "X-ray chest PA view:\n• In collapse: There is homogenous opacity with clear lung margin. Evidence of bronchial obstruction (mass lesion) may be seen, diaphragm may be elevated.\n• In fibrosis: Nonhomogenous opacity, rib crowding and ring shadow due to dilatation of bronchi within fibrosis may be seen.",
+        "marks": 0
+      },
+      {
+        "question": "Why not this is a case of consolidation?",
+        "answer": "In consolidation, trachea and apex beat will not be shifted and percussion is woody dull.",
+        "marks": 0
+      },
+      {
+        "question": "Why not this is a case of pleural effusion?",
+        "answer": "In pleural effusion, trachea and apex beat are shifted to the opposite side.",
+        "marks": 0
+      },
+      {
+        "question": "Why not this is a case of thickened pleura?",
+        "answer": "In thickened pleura, there is no shifting of the trachea and the apex beat.",
+        "marks": 0
+      },
+      {
+        "question": "What investigations should be done in collapse of lung?",
+        "answer": "As follows:\n• CBC\n• Chest X-ray, PA view (homogenous opacity, heart and lung shifted to the affected side), and lateral view, if needed\n• CT scan of chest\n• Bronchoscopy (to see any obstruction, removal of foreign body, aspiration of any material, biopsy).",
+        "marks": 0
+      },
+      {
+        "question": "What are the types of collapse?",
+        "answer": "As follows:\nI. Etiologically:\n. Compression collapse (passive)—due to pleural effusion, pneumothorax and hydropneumothorax.\nTrachea and apex beat are shifted to the opposite side.\n. Absorption collapse (active)—caused by bronchial obstruction due to any cause. Air is absorbed distal to the obstruction and affected part is collapsed. Causes are:\n• Neoplasm (bronchial carcinoma, adenoma)\n• Foreign body (inert object and artificial teeth)\n• Mucous plug (due to bronchial asthma, cystic fibrosis, postoperative)\n• Aspergilloma\n• Pressure on bronchus from outside (enlarged lymph node, aortic aneurysm, pericardial effusion causing collapse of left lung and enlarged left atrium in mitral stenosis)\n• Rarely, congenital collapse due to absence of surfactant.\nII. Anatomically:\n. Central—mass lesion (shows more signs and symptoms).\n. Peripheral—usually small collapse (shows less signs and symptoms).\n\nCauses of collapse according to age:\n• Neonate—congenital due to low or absent surfactant, aspiration of meconium.\n• Children—foreign body.\n• Young—bronchial adenoma and foreign body.\n• Elderly—bronchial carcinoma and foreign body (artificial tooth).",
+        "marks": 0
+      },
+      {
+        "question": "How can you differentiate central and peripheral collapse clinically?",
+        "answer": "As follows:\n• In central collapse—bronchus is completely obstructed. So, breath sound is diminished or absent.\nVocal resonance is diminished or absent.\n• In peripheral collapse—bronchus is patent. So, breath sound is bronchial and vocal resonance is increased.\n\nNote   The most Common cause of collapse:\n• Central – brochial carcinoma or adenoma, enlarged lymph node or foreign body.\n• Peripheral – mucus plugging, bronchial cast.",
+        "marks": 0
+      },
+      {
+        "question": "What is middle lobe syndrome?",
+        "answer": "Middle lobe syndrome is the recurrent or persistent atelectasis of right middle lobe.\nThe right middle lobe originates at an acute angle and is completely surrounded by lymph nodes.\nIt is frequently obstructed by the enlarged lymph nodes due to malignancy or TB causing collapse of the lobe. There may be bronchiectatic changes. Foreign body may also be responsible.\nDiagnosis:\n• CT scan or MRI may be done\n• Bronchoscopy is also helpful.",
+        "marks": 0
+      }
+    ]
+  },
+  {
+    "id": "SV-LONG-RESP-B-013",
+    "title": "Superior vena cava obstruction",
+    "specialty": "Respiratory Medicine",
+    "scenario": "Chief complaints\n• Cough with mild expectoration for … months\n• Loss of appetite and weight loss for … months\n• Gradual swelling of the face and arms for … days\n• Headache for ... days.\n\nTake the history, examine the patient and present the case.",
+    "findings": [],
+    "totalMarks": 0,
+    "status": "draft_pending_clinical_review",
+    "questions": [
+      {
+        "question": "History",
+        "answer": "History of present illness: The patient reports that he was well … months ago.\nSince then, he has been suffering from frequent cough which is present throughout the day and night.\nThe cough is usually dry, sometimes associated with scanty mucoid expectoration. He also noticed small amount of blood with sputum several times. The patient also complains of loss of appetite and substantial weight loss for the same duration. There is no history of fever, chest pain or contact with\nTB patients. For the last … days, he noticed gradual swelling of the face and arms along with shortness of breath, which is more marked on exertion. The patient also complains of headache, mostly the vertex, which is aggravated by cough and movement of the head for the same duration. He denies any change of voice, back pain, yellow coloration of urine and sclera. His bowel and bladder habits are normal.\nHistory of past illness: Nothing significant.\nFamily history: Nothing significant.\nPersonal history: He smokes about 30 cigarettes/day for 25 years, but nonalcoholic.\nSocioeconomic history: Mention according to the patient’s statement.\nDrug history: Nothing significant.",
+        "marks": 0
+      },
+      {
+        "question": "Examination",
+        "answer": "General Examination\n• The patient is dyspneic and emaciated.\n• Face is edematous, red, plethoric and cyanosed.\n• Eyes are red with congested conjunctiva (blood shot eyes), conjunctival edema (chemosis) and periorbital edema.\n• Neck is swollen with engorged, non-pulsatile neck veins.\n• Visible tortuous veins in chest wall and abdomen, flow is downwards.\n• Upper limbs are edematous with prominent engorged veins.\n• Generalized clubbing involving toes and fingers, but no hypertrophic osteoarthropathy.\n• No anemia, jaundice, cyanosis, koilonychia, leukonychia or pedal edema.\n• No lymphadenopathy or thyromegaly.\n• Pulse: 110/min.\n• BP: 90/60 mm Hg.\n• Respiratory rate: 28/min.\n\nSystemic Examination (Supposing right sided)\nInspection:\n• Shape—normal\n• Movement is restricted on right upper chest\n• Dilated veins visible on chest and back, flow is above downward.\nPalpation:\n• Trachea is central in position\n• Apex beat—on left 5th intercostal space, 9 cm from midline, normal in character\n• Vocal fremitus is reduced in right upper chest.\nPercussion:\n• Percussion note is dull in right upper chest\n• Upper border of liver dullness is in the right 5th intercostal space in the midclavicular line\n• Cardiac dullness is normal.\nAuscultation:\n• Breath sound is reduced on right upper chest\n• Vocal resonance is reduced\n• Few crepitations (may be present, mention where).\n\nFundoscopy shows dilated vessels, hemorrhage, exudate, rarely papilledema.\n\nExamination of other systems reveals no abnormalities.",
+        "marks": 0
+      },
+      {
+        "question": "Salient features",
+        "answer": "Mr ..., 65 years old, smoker, normotensive, nondiabetic, hailing from ..., presented with frequent cough for ... months, which is present throughout the day and night. The cough is usually dry, sometimes associated with scanty mucoid expectoration. He also noticed small amount of blood with sputum several times. The patient also complains of loss of appetite and substantial weight loss for the same duration. There is no history of fever, chest pain or contact with TB patients. For the last\n… days, he noticed gradual swelling of the face and arms along with shortness of breath, which is more marked on exertion. The patient also complains of headache, mostly the vertex, which is aggravated by cough and movement of the head for the same duration. He denies any change of voice, back pain, yellow coloration of urine and sclera. His bowel and bladder habits are normal. He smokes about 30 sticks/day for 25 years.\nOn examination, general examination (mention as above).\nSystemic examination (mention as above).\n\nMy diagnosis is superior vena cava obstruction.",
+        "marks": 0
+      },
+      {
+        "question": "What do you think the cause of SVC obstruction in this case?",
+        "answer": "Mention according to the age of the patient:\n• In elderly or middle aged—causes are bronchial carcinoma, lymphoma\n• In young or early age—common cause is lymphoma.",
+        "marks": 0
+      },
+      {
+        "question": "Tell one single investigation which will help the diagnosis of SVC obstruction.",
+        "answer": "Chest X-ray (which may show bronchial carcinoma and lymphoma).",
+        "marks": 0
+      },
+      {
+        "question": "What investigations should be done in SVC obstruction?",
+        "answer": "As follows:\n. Chest X-ray\n. CBC, ESR\n3. Sputum for malignant cells\n4. CT or MRI of chest\n5. Others (according to suspicion of cause or physical findings):\n• If palpable lymph nodes FNAC or biopsy\n• Bronchoscopy and mediastinoscopy, venography and occasionally thoracotomy may be needed\n• Echocardiography in some cases.",
+        "marks": 0
+      },
+      {
+        "question": "What physical findings did you look for to find out the cause of SVC obstruction?",
+        "answer": "As follows:\n• Chest (bronchial carcinoma)\n• Lymph nodes (lymphoma and metastasis)\n• Liver and spleen (lymphoma)\n• Clubbing, nicotine stain (bronchial carcinoma)\n• Thyroid (to see retrosternal thyroid).",
+        "marks": 0
+      },
+      {
+        "question": "What are the presentations of SVC obstruction?",
+        "answer": "The patient may complain of:\n• Breathlessness, cough, hoarseness of voice and dysphagia\n• Flushing, red, puffy and edematous face\n• Headache (early morning), which is severe with coughing. May be syncope, dizziness or blackout, stupor, seizure (due to increased intracranial pressure)\n• Symptoms are aggravated on lying down or bending forward (indicates mediastinal involvement)\n• The patient may have stridor (tracheal compression), hoarseness of voice (recurrent laryngeal nerve involvement), Horner’s syndrome (cervical sympathetic chain involvement).\nFeatures of mediastinal compression—according to the involvement of structure:\n. Trachea: breathlessness, cough, stridor.\n. Esophagus: Dysphagia.\n3. Bronchus: Features of collapse of lung.\n4. Recurrent laryngeal nerve: Hoarseness of voice, bovine cough.\n5. Phrenic nerve: Breathlessness (X-ray chest shows raised diaphragm).\n6. Cervical sympathetic chain involvement: Horner’s syndrome.\n7. SVC:\n• Face is puffy, edematous and red\n• Neck is swollen with engorged, non-pulsatile neck veins\n• Visible tortuous veins in chest wall and abdomen, flow is downwards\n• Upper limbs are edematous with prominent engorged veins.",
+        "marks": 0
+      },
+      {
+        "question": "What are the causes of death in SVC obstruction?",
+        "answer": "Death is due to:\n• Respiratory obstruction\n• Intracranial hemorrhage.",
+        "marks": 0
+      },
+      {
+        "question": "What are the causes of SVC obstruction?",
+        "answer": "As follows:\n. Bronchial carcinoma (common cause, in 75%)\n. Lymphoma (early age, also in elderly)\n3. Other causes:\n• Retrosternal thyroid\n• Thymoma\n• Mediastinal fibrosis (its causes include idiopathic, radiation, methysergide used in migraine and histoplasmosis)\n• Metastasis to the mediastinum\n• Chronic constrictive pericarditis\n• Giant aortic aneurysm\n• Carcinoma of esophagus\n• Rarely thrombosis, invasion by malignancy, germ cell tumor.",
+        "marks": 0
+      },
+      {
+        "question": "What is Pemberton’s test?",
+        "answer": "On lifting the arms over the head for more then 1 minute, there is increased facial plethora or cyanosis, raised JVP (non-pulsatile) and inspiratory stridor.",
+        "marks": 0
+      },
+      {
+        "question": "How will you treat the case?",
+        "answer": "Clinical clarification (separate):\nThe answer below is historical study material. Verify current indications, drug doses, contraindications and procedural guidance before clinical use.\n\nOriginal answer (historical):\nTreatment is according to cause:\n. General treatment:\n• To relieve edema—intravenous frusemide, head should be raised, dexamethasone may be used\n• To relieve severe obstruction—expandable metallic stent may be used (placed in SVC) as palliative measure. Venoplasty may be considered\n• Anticoagulant may be given, if needed\n• Ventilatory support, if needed.\n. Treatment of cause:\n• The most common cause is bronchial carcinoma. Radiotherapy in non-small cell carcinoma and chemotherapy for small cell carcinoma.\n• If lymphoma—treat accordingly (usually chemotherapy).\n\nNote   Remember the following points:\n• SVC obstruction of recent onset is likely to be due to malignancy\n• SVC obstruction of long-standing is due to nonmalignant origin.",
+        "marks": 0
+      }
+    ]
+  },
+  {
+    "id": "SV-LONG-RESP-B-014",
+    "title": "Diffuse parenchymal lung disease",
+    "specialty": "Respiratory Medicine",
+    "scenario": "Chief complaints\n• Breathlessness for … months\n• Cough for … months\n• Weight loss for ... months.\n\nTake the history, examine the patient and present the case.",
+    "findings": [],
+    "totalMarks": 0,
+    "status": "draft_pending_clinical_review",
+    "questions": [
+      {
+        "question": "History",
+        "answer": "History of present illness: The patient reports that he was well … months ago.\n\nSince then, he has been suffering from frequent cough which is usually non-productive, but sometimes with scanty mucoid expectoration. Cough is aggravated on exposure to dust and fume. He also complains of breathlessness. Initially, it was present during moderate to severe exertion, but for the last ... months, it is progressively increasing, becoming worse with mild exertion such as going to toilet, dressing, etc.\nThere is no history of orthopnea or paroxysmal nocturnal dyspnea. He does not give any history of chest pain, hemoptysis, fever, joint swelling or pain, skin rash, oral ulcer. For the last ... months, he is experiencing malaise, marked loss of appetite and body weight. His bowel and bladder habits are normal.\nHe denies any history of contact with birds at home or at work or with tuberculosis patient.\nHistory of past illness: Nothing significant.\nFamily history: Nothing significant.\nPersonal history: He smokes about 15 cigarettes per day for 30 years, nonalcoholic.\nSocioeconomic history: He works in a pillow shop where his job involves sorting cotton and making pillows, blankets, etc.\nDrug history: He used to take cough syrup, salbutamol, aminophylline etc, for his cough.",
+        "marks": 0
+      },
+      {
+        "question": "Examination",
+        "answer": "General Examination\n• The patient is dyspneic\n• There is central cyanosis involving tongue, lips and finger tips\n• Generalized clubbing is present involving all the fingers and toes. But no hypertrophic osteoarthropathy\n• He is mildly anemic\n• No jaundice, koilonychia, leukonychia or edema\n• No lymphadenopathy or thyromegaly\n• Pulse: 78/min\n• BP: 120/80 mm Hg\n• Respiratory rate: 30/min\n• Temperature: Normal.\n\nSystemic Examination\nInspection:\n• Chest expansion on both sides is reduced symmetrically.\n\nPalpation:\n• Trachea is central in position\n• Apical beat is in left 5th intercostal space, just medial to the midclavicular line, normal in character\n• Vocal fremitus is normal on both sides.\nPercussion:\n• Percussion note is resonant over both lung fields\n• Upper border of liver dullness is in right 4th intercostal space in midclavicular line\n• Area of cardiac dullness is normal.\nAuscultation:\n• Breath sound is vesicular with prolonged expiration\n• Bilateral basal end-inspiratory fine crepitations (like unfastening of Velcro) unaltered by coughing is present\n• Vocal resonance is normal.\n\nExamination of other systems reveals no abnormalities.",
+        "marks": 0
+      },
+      {
+        "question": "Salient features",
+        "answer": "Mr …, 45 years old, worker in a pillow shop, normotensive, nondiabetic, smoker, hailing from …, presented with frequent cough for ... months, which is usually non-productive, but sometimes with scanty mucoid expectoration. Cough is aggravated on exposure to dust and fume. He also complains of breathlessness. Initially, it was present during moderate to severe exertion, but for the last ... months, it is progressively increasing, becoming worse with mild exertion such as going to toilet, dressing, etc. There is no history of orthopnea or paroxysmal nocturnal dyspnea. He does not give any history of chest pain, hemoptysis, fever, joint swelling or pain, skin rash, oral ulcer. For the last\n... months, he is experiencing malaise, marked loss of appetite and body weight. His bowel and bladder habits are normal. He denies any history of contact with birds at home or at work or with tuberculosis patient. He smokes about 15 sticks per day for 30 years. He used to take cough syrup, salbutamol, aminophylline, etc. for his cough. There is no family history of such illness.\nOn examination – general examination (mention as above).\nSystemic examination (mention as above).\nMy diagnosis is DPLD (likely to be IPF).",
+        "marks": 0
+      },
+      {
+        "question": "What are your differential diagnoses?",
+        "answer": "As follows:\n• Bilateral bronchiectasis\n• Fibrosis of the lung due to other causes\n• Chronic heart failure.",
+        "marks": 0
+      },
+      {
+        "question": "Why not pulmonary edema?",
+        "answer": "From the history, there is no orthopnea or PND or history suggestive of any cardiac disease. On examination, there is generalized clubbing which is against pulmonary edema.\nAlso, in pulmonary edema, crepitations are usually fine, both present in inspiration and expiration and altered by coughing. But in case of DPLD, it is usually end inspiratory coarse crepitations, unaltered by coughing.",
+        "marks": 0
+      },
+      {
+        "question": "What history did you take to diagnose DPLD?",
+        "answer": "As follows:\n• Onset of the disease—acute or chronic\n• History of connective tissue disease like rheumatoid arthritis, systemic sclerosis, dermatomyositis,\n\nSLE\n• History of drugs\n• Occupational and environmental history.",
+        "marks": 0
+      },
+      {
+        "question": "What are the causes of bilateral basal crepitations?",
+        "answer": "As follows:\n• LVF (fine crepitation, may be altered by coughing, has other evidences of LVF)\n• Bilateral brochiectasis (crepitations both in inspiration and expiration, altered by coughing)\n• DPLD.",
+        "marks": 0
+      },
+      {
+        "question": "What are the causes of clubbing with bilateral basal crepitations?",
+        "answer": "As follows:\n• Bilateral brochiectasis\n• DPLD.",
+        "marks": 0
+      },
+      {
+        "question": "What investigations should be done in IPF (or DPLD)?",
+        "answer": "As follows:\n. Full blood count (shows different changes in different diseases):\n• ESR may be high (polycythemia is rare)\n• Lymphopenia (in sarcoidosis)\n• Eosinophilia (in pulmonary eosinophilia and drug reactions).\n• Neutrophilia (in hypersensitivity pneumonitis).\n. X-ray chest: Initially ground glass appearance, bilateral reticulonodular shadow mainly in lower zone. Lung size may be reduced, diaphragm may be raised. In advanced stage, there may be a honeycomb appearance.\n3. HRCT: Helpful in early diagnosis, even when chest X-ray is normal. Changes are usually bilateral, peripheral and mainly in the lower lobes. There are patchy subpleural reticular abnormality with minimal or no ground glass changes, honeycomb (thick walled cysts 0.5 to 2 cm in terminal and respiratory bronchioles) and traction bronchiectasis.\n4. Pulmonary function tests:\n• Restrictive pattern (FVC and FEV₁ are proportionately low, and ratio is normal or high).\n• Lung volumes are reduced (may be paradoxically preserved in patient with concomitant emphysema).\n• Reduced carbon monoxide (CO) transfer.\n• Peak flow rate may be normal.\n5. Arterial blood gas: Hypoxemia with normal or low PaCO2 (due to hyperventilation).\n6. Bronchoscopy: Bronchoalveolar lavage shows increased number of cells particularly neutrophils and macrophages. There may be increased lymphocytes in sarcoidosis, extrinsic allergic alveolitis and drug induced lung disease. Transbronchial lung biopsy may be needed for confirmation.\n7. Others (according to suspicion of cause):\n• CRP may be raised\n• LDH (high level indicates disease activity in DPLD)\n• For sarcoidosis: Calcium may be elevated. Urinary calcium excretion and liver biopsy may be useful. Serum ACE is an indicator of disease activity. Gallium scanning may be done\n• For autoimmune diseases: Rheumatoid factor and anti-CCP antibodies. RA test and ANA are positive in 30% cases (in low titer)\n• Hypergammaglobulinemia.\n\n8. For confirmation, lung biopsy is the definitive investigation. It is done in selected cases if diagnosis is uncertain. Biopsy is done in the following methods:\n• Transbronchial biopsy\n• Video assisted thoracoscopic (VATS) lung biopsy\n• Open lung biopsy in some cases.\n\nNote\nLung biopsy is not a routine investigation. Typical clinical features and high-resolution CT (HRCT) are sufficient for diagnosis. However, lung biopsy is strongly indicated in young patient.",
+        "marks": 0
+      },
+      {
+        "question": "What is DPLD?",
+        "answer": "DPLD are a heterogenous group of diseases characterized by diffuse lung injury and inflammation that can progress to lung fibrosis. Previously, it was called interstitial lung disease (ILD).",
+        "marks": 0
+      },
+      {
+        "question": "Why is it called DPLD?",
+        "answer": "The term DPLD is preferred than ILD, because the pathological lesion involves the alveoli along with interstitium.",
+        "marks": 0
+      },
+      {
+        "question": "What are the stages of DPLD?",
+        "answer": "As follows:\n• Stage of ground glass opacity\n• Stage of reticulonodular shadow\n• Stage of streaky fibrosis\n• Stage of honeycombing.",
+        "marks": 0
+      },
+      {
+        "question": "Classify DPLS.",
+        "answer": "Six groups:\n. Granulomatous DPLD (e.g sarcoidosis).\n. Granulomatous DPLD with vasculitis (e.g. Wegener’s granulomatosis, Churg Strauss syndrome, microscopic vasculitis).\n3. Idiopathic interstitial pneumonia (IIP): a. Idiopathic pulmonary fibrosis (IPF, also called usual interstitial pneumonia—UIP. It was previously called cryptogenic fibrosing alveolitis 90%) b. Idiopathic interstitial pneumonia other than IPF (10%)\n• Desquamated interstitial pneumonia\n• Acute interstitial pneumonia\n• Nonspecific interstitial pneumonia\n• Respiratory bronchiolitis\n• Cryptogenic organizing pneumonia (COP, also called BOOP—bronchiolitis obliterans organizing pneumonia)\n• Lymphocytic interstitial pneumonia.\n4. Pulmonary autoimmune rheumatic diseases (e.g. rheumatoid arthritis, SLE).\n5. Drugs (busulfan, bleomycin, methotrexate, nitrofurantoin, amiodarone).\n6. Other forms of DPLD, as for example histiocytosis X (Langerhans’ cell histiocytosis),\nGoodpasture’s syndrome, idiopathic pulmonary hemosiderosis, diffuse alveolar hemorrhage, lymphan­gioleiomyomatosis, pulmonary alveolar proteinosis.",
+        "marks": 0
+      },
+      {
+        "question": "What are the presentations with IPF?",
+        "answer": "Patient is usually elderly, uncommon < 50 years\n• Cough, usually dry\n• Progressive breathlessness, usually exertional\n• Arthralgia, cyanosis and finger clubbing (20 to 50% cases).",
+        "marks": 0
+      },
+      {
+        "question": "What is the mechanism of end-inspiratory crepitations in IPF?",
+        "answer": "In IPF, alveoli remain collapsed. During forceful inspiration, sudden opening of collapsed alveoli produces coarse crepitations.",
+        "marks": 0
+      },
+      {
+        "question": "What are the diagnostic criteria of IPF?",
+        "answer": "Clinical clarification (separate):\nThese historical major/minor criteria have been superseded. Diagnosis requires exclusion of alternative causes, HRCT pattern assessment and specialist multidisciplinary discussion.\n\nOriginal answer (historical):\nAs follows:\nMajor criteria:\n. Exclusion of other known causes of DPLD, such as certain drug toxicities, environmental exposures, and connective tissue diseases.\n. Abnormal pulmonary function studies that include evidence of restriction.\n3. Bibasilar reticular abnormalities with minimal ground glass opacities on HRCT scans.\n4. Transbronchial lung biopsy or BAL showing no features to support an alternative diagnosis.\nMinor criteria:\n. Age >50 year, male, smoker.\n. Insidious onset of otherwise unexplained dyspnea on exertion.\n3. Duration of illness >3 months.\n4. Bibasilar, inspiratory crackles (dry or “Velcro”-type in quality).\nIn the immunocompetent adult, the presence of all of the major diagnostic criteria as well as at least three of the four minor criteria increases the likelihood of a correct clinical diagnosis of IPF.",
+        "marks": 0
+      },
+      {
+        "question": "How will you investigate a case of DPLD?",
+        "answer": "As follows:",
+        "marks": 0
+      },
+      {
+        "question": "What are the conditions mimicking DPLD?",
+        "answer": "As follows:\n• Infections: Viral pneumonia, TB, fungal infection, Mycoplasma pneumoniae, Pneumocystis jirovecii and parasites (e.g. filariasis).\n• Malignancy: Leukemia, lymphoma, multiple metastases, lymphatic carcinomatosis, bronchoalveolar carcinoma.\n• Pulmonary edema.\n• Aspiration pneumonitis.",
+        "marks": 0
+      },
+      {
+        "question": "How to treat IPF?",
+        "answer": "Clinical clarification (separate):\nDo not use prednisolone plus azathioprine to modify IPF progression: this historical recommendation is superseded and can be harmful. NICE advises against both for this purpose. Specialist antifibrotic assessment includes pirfenidone or nintedanib where appropriate.\n\nOriginal answer (historical):\nAs follows:\nPrednisolone 0.5 mg/kg with azathioprine 2 to 3 mg/kg is recommended in:\n• Highly symptomatic\n• Rapidly progressive disease\n• Ground glass opacity on CT scan\n• Sustained > 50% fall of FVC over 3 to 6 months.\nAntifibrotic therapy (on trial):\n• Interferon g 1b\n• Pirfenidone\n• Sildenafil\n• Bosentan\n• Etanercept (biological agent)\n• Thalidomide\n• N- acetyl cysteine.\n3 Single lung transplantation in young patient at advanced stage. Survival is 1 year in 60% cases.\nPrednisolone is given for at least 2 months and then tapered to a maintenance dose of 10 to 12.5 mg daily.",
+        "marks": 0
+      },
+      {
+        "question": "What is the prognosis of IPF?",
+        "answer": "Usually 3 to 5 years survival in 50% cases (65% in steroid responder and 25% in steroid non- responder).",
+        "marks": 0
+      },
+      {
+        "question": "What are the complications of IPF?",
+        "answer": "As follows:\n• Pulmonary hypertension and cor pulmonale.\n• Respiratory failure\n• Others—infection and bronchial carcinoma.",
+        "marks": 0
+      },
+      {
+        "question": "What are the differences between IPF (UIP) and COP (BOOP)?",
+        "answer": "As follows:\n\n1. Age\nIPF (UIP): Elderly (55 to 60 years), slightly more in male\nCOP (BOOP): Adult\n\n2. Smoking\nIPF (UIP): Associated\nCOP (BOOP): Not associated\n\n3. Onset\nIPF (UIP): Insidious\nCOP (BOOP): Abrupt\n\n4. Constitutional symptoms (fever, fatigue and weight loss)\nIPF (UIP): Unusual\nCOP (BOOP): Common\n\n5. Finger clubbing\nIPF (UIP): Present\nCOP (BOOP): Absent\n\n6. ESR\nIPF (UIP): May be normal\nCOP (BOOP): Markedly increased\n\n7. Lung function tests\nIPF (UIP): Restrictive with reduced diffusing capacity\nCOP (BOOP): Restrictive but concomitant obstruction in 25% cases\n\n8. Chest X-ray\nIPF (UIP): Diminished lung volume\nCOP (BOOP): Normal lung volume\n\n9. ANA, RA tests\nIPF (UIP): Positive in 30%\nCOP (BOOP): Negative\n\n10. Biopsy\nIPF (UIP): Usually not required for diagnosis\nCOP (BOOP): Required. It typically shows buds of connective tissue (Masson’s bodies)\n\n11. Response to corticosteroid\nIPF (UIP): Poor\nCOP (BOOP): Good in 2/3rd patients\n\n12. Prognosis\nIPF (UIP): Poor, median survival 3 to 5 years\nCOP (BOOP): Good if responsive to steroid. Relapse are common",
+        "marks": 0
+      },
+      {
+        "question": "What is Hamman-Rich syndrome?",
+        "answer": "It is a type of acute form of IPF, occurs in a small proportion of cases.",
+        "marks": 0
+      },
+      {
+        "question": "What are the restrictive and obstructive airway diseases? What are the differences?",
+        "answer": "As follows:\n• Restrictive: DPLD, ankylosing spondylitis and kyphoscoliosis.\n• Obstructive: Emphysema, chronic bronchitis and bronchial asthma.\n\nThe differences are:\n\nAs follows:\n\n1. Both FEV₁ and FVC\nRestrictive: Proportionately reduced\nObstructive: FEV₁ is markedly reduced and FVC also reduced\n\n2. Ratio between FEV₁ and VC\nRestrictive: Normal\nObstructive: Reduced\n\n3. RV\nRestrictive: Reduced or normal\nObstructive: Increased\n\n4. TLC\nRestrictive: Reduced\nObstructive: Increased\n\n5. Ratio between RV and TLC\nRestrictive: Normal or slightly increased\nObstructive: Markedly increased",
+        "marks": 0
+      }
+    ]
+  },
+  {
+    "id": "SV-LONG-RESP-B-015",
+    "title": "Cystic fibrosis",
+    "specialty": "Respiratory Medicine",
+    "scenario": "Chief complaints\n• Severe cough for … days\n• Breathlessness for … days\n• Fever for … days.\n\nTake the history, examine the patient and present the case.",
+    "findings": [],
+    "totalMarks": 0,
+    "status": "draft_pending_clinical_review",
+    "questions": [
+      {
+        "question": "History",
+        "answer": "History of present illness: The patient reports that she was well … days ago.\nSince then, she has been suffering from severe cough which is productive with moderate amount of whitish sputum, which is more in the morning after waking from sleep. She also noticed scanty amount of blood in sputum once. She is also experiencing breathlessness for … days which is not related to physical exertion. There is no history of orthopnea or paroxysmal nocturnal dyspnea. The patient also complains of fever for … days which is high-grade, intermittent, not associated with chill or rigor and subsides with sweating after taking paracetamol. Her appetite, bowel and bladder habits are normal. There is no history of chest pain, headache, sore throat, skin rash. There is no history of contact with tuberculosis patient.\nHistory of past illness: She has been suffering from recurrent respiratory infection and bronchial asthma since her childhood. She took inhaler regularly for asthma. She also had intermittent abdominal pain and loose, bulky stool.\nFamily history: One of her sisters had similar problems with recurrent respiratory tract infection and died at the age of 18 years.\nPersonal history: Mention according to the patient’s statement.\nSocioeconomic history: Mention according to the patient’s statement.\nDrug history: She took paracetamol, cough syrup, and salbutamol inhaler.",
+        "marks": 0
+      },
+      {
+        "question": "Examination",
+        "answer": "General Examination\n• The patient is slightly emaciated.\n• There is generalized clubbing involving both toes and fingers, but no hypertrophic osteoar­ thropathy.\n• No anemia, jaundice, cyanosis, edema, koilonychia or leukonychia.\n• No thyromegaly or lymphadenopathy.\n• Pulse: 84/min.\n• BP: 120/70 mm Hg.\n• Respiratory rate: 26/min.\n• (Examination of the sputum cup: Always look at the cup at the side of the patient, if any).\n\nSystemic Examination\nInspection:\n• Chest movement slightly restricted (mention where). Or, no abnormality.\n\nPalpation:\n• Trachea—Central\n• Apex beat—In left 5th intercostal space 9 cm from the midsternal line\n• Vocal fremitus—Slightly increased on both base\n• Chest expansion—Normal.\nPercussion:\n• Percussion note—Normal\n• Liver and cardiac dullness—In normal area.\nAuscultation:\n• Breath sound—Normal vesicular (may be bronchial over the involved area)\n• There are multiple coarse crepitations on the base of both lungs, both in inspiration and expiration, reduced (or disappeared) after coughing\n• Vocal resonance—Slightly increased (mention where).\n\nExamination of other systems reveals no abnormalities.",
+        "marks": 0
+      },
+      {
+        "question": "Salient features",
+        "answer": "Ms …, 15 years old, student, normotensive, nondiabetic, nonsmoker, hailing from …, presented with severe cough for … days which is productive with moderate amount of whitish sputum, which is more in the morning after waking from sleep. She also noticed scanty amount of blood in sputum once. She is also experiencing breathlessness for … days which is not related to physical exertion.\nThere is no history of orthopnea or paroxysmal nocturnal dyspnea. The patient also complains of fever for … days which is high grade, intermittent, not associated with chill or rigor and subsides with sweating after taking paracetamol. Her appetite, bowel and bladder habits are normal. There is no history of chest pain, headache, sore throat, skin rash. There is no history of contact with tuberculosis patient. She has been suffering from recurrent respiratory infection and bronchial asthma since her childhood. She took inhaler regularly for asthma. She also had intermittent abdominal pain and loose, bulky stool. One of her sister had similar problems with recurrent respiratory tract infection and died at the age of 18 years. She took paracetamol, cough syrup, and salbutamol inhaler.\nOn examination – general examination (mention as above).\nSystemic examination (mention as above).\n\nMy diagnosis is bronchiectasis, more likely due to cystic fibrosis.",
+        "marks": 0
+      },
+      {
+        "question": "What is cystic fibrosis?",
+        "answer": "Cystic fibrosis is an autosomal recessive disease characterized by abnormal transport of chloride and sodium ions across an epithelium, causing thick, viscous secretions and leading to bronchopulmonary infection and pancreatic insufficiency.\nThere is an abnormality in the gene encoding a chloride ion channel in the nasal epithelium, lungs, salivary glands, pancreas, intestine and bile ducts.\nPrevalence is 1/2,500.",
+        "marks": 0
+      },
+      {
+        "question": "What are the clinical features of cystic fibrosis?",
+        "answer": "As follows:\n. Neonate: Failure to thrive, meconium ileus, rectal prolapse.\n. Children and young adult—\n• Respiratory: Cough, wheeze, recurrent infection, bronchiectasis, lung abscess, pneumothorax, lobar collapse, hemoptysis, respiratory failure, cor pulmonale, asthma, otitis media, sinusitis, nasal polyps, etc.\n• Abdominal: Diabetes mellitus, steatorrhea, malabsorption, cholesterol gallstone, secondary biliary cirrhosis and portal hypertension, distal intestinal obstruction syndrome (meconium ileus equivalent syndrome). There is increased incidence of peptic ulceration and gastrointestinal malignancy.\n• Others—male infertility (due to failure of development of vas deferens and epididymis), delayed puberty and skeletal maturity, arthritis, osteoporosis, vasculitis, hypertrophic pulmonary osteoarthropathy, clubbing, stress incontinence due to repeated forced cough. About 20% of female with cystic fibrosis are infertile.",
+        "marks": 0
+      },
+      {
+        "question": "What is distal intestinal obstruction syndrome (meconium ileus equivalent syndrome)?",
+        "answer": "It is a form of small intestinal obstruction occurring during infancy and onwards in a patient with cystic fibrosis, resulting from a combination of steatorrhea and viscid intestinal secretions, causing fecal impaction in ascending colon or in ileocecal junction.",
+        "marks": 0
+      },
+      {
+        "question": "How to diagnose a case of cystic fibrosis?",
+        "answer": "Clinical clarification (separate):\nDiagnosis requires evidence of CFTR dysfunction interpreted with the clinical picture; use an accredited sweat chloride test and specialist genetic assessment. Sweat sodium alone is not the diagnostic standard.\n\nOriginal answer (historical):\nIt is based on clinical history and:\n• Family history of cystic fibrosis.\n• Sweat test—high sweat sodium and chloride concentration over 60 mmol/L.\n• Blood DNA analysis of gene defect.\n• Radiological features of bronchiectasis.\n• Absent vas deferens and epididymis.\n• Blood immunoreactive trypsin levels (for screening purpose).",
+        "marks": 0
+      },
+      {
+        "question": "What other investigations should be done in a patient with cystic fibrosis?",
+        "answer": "As follows:\n• Blood—CBC, liver function tests, creatinine, electrolyte, coagulation study.\n• Vitamin A, D, E levels.\n• Glucose tolerance test (annually).\n• Bacteriology—cough swab, sputum culture.\n• X-ray chest (hyperinflation, bronchiectasis).\n• Ultrasonogram of whole abdomen (fatty liver, cirrhosis, chronic pancreatitis).\n• Spiromery (obstructive defect).\n• Aspergillus serology or skin test.\n• Fecal fat analysis.",
+        "marks": 0
+      },
+      {
+        "question": "How to treat cystic fibrosis?",
+        "answer": "Clinical clarification (separate):\nThe historical list omits CFTR-modulator therapy. Assess genotype, age, licensing and suitability with a specialist CF team. Do not use the listed bowel-obstruction or antibiotic regimens as universal prescriptions.\n\nOriginal answer (historical):\nAs follows:\n. General care:\n• Nutritional support\n• Fat soluble vitamin supplement\n• Strict glucose control\n• Smoking cessation\n• Vaccination with influenza and pneumococcal vaccines\n. For respiratory problems:\n• Regular physiotherapy (postural drainage, active cycle techniques, forced expiratory techniques, etc.).\n• Antibiotic for acute infective exacerbations (oral or IV) and prophylactically (oral flucloxacillin or nebulized colomycin or torbramycin).\n• Symptomatic relief by mucolytic, bronchodilators, inhaled corticosteroid. In some patients, inhalation of recombinant DNAse or hypertonic saline may give some relief.\n• Oxygen therapy, as needed.\n• Pulmonary rehabilitation.\n3. For advanced lung disease: Oxygen, diuretics (for cor pulmonale), non-invasive ventilation, lung or heart-lung transplantation.\n4. For abdominal problems:\n• Pancreatic enzyme replacement.\n• If acute abdomen due to intestinal obstruction—nothing by mouth, IV fluid and nasogastric suction should be given. Acetylcysteine given intravenously or through the nasogastric tube has been shown to be useful in resolving bowel obstruction.\n• Ursodeoxycholic acid for impaired liver function.\n• Liver transplantation may be needed in cirrhosis.\n5. Others: Treatment for osteoporosis, arthritis, sinusitis, vasculitis and infertility.\n6. Genetic counseling.\n\nNote     Remember the following points:\n• Diagnosis of cystic fibrosis should be suspected in any young patient who presents with chronic respiratory and chronic gastrointestinal problem.\n• Gastrointestinal problems, malabsorption and diabetes mellitus in patient with cystic fibrosis is due to pancreatic insufficiency.\n• Fecal elastase is used as a screening test for exocrine pancreatic dysfunction.\n• P. aeruginosa is the most common organism, causing recurrent respiratory infection.\n• Prognosis—median survival is now over 30 years.",
         "marks": 0
       }
     ]

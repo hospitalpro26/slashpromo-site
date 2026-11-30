@@ -555,6 +555,7 @@ public final class LibraryActivity extends Activity {
     private final java.util.Map<String, org.json.JSONArray> stationPacks = new java.util.HashMap<>();
 
     private ToacsCatalog toacsCatalog;
+    private long studyCatalogCheckedAt;
     private Runnable studyBack;
     private static final String STUDY_UPDATE_RESUME = "offlineStudy.resumeAfterUpdate";
 
@@ -585,7 +586,7 @@ public final class LibraryActivity extends Activity {
     }
 
     private void backToPackSection(ToacsCategory category) {
-        if (category == ToacsCategory.CLINICAL_RESP_SECTION_B) sectionBMenu();
+        if (category == ToacsCategory.CLINICAL_RESP_SECTION_B) respiratorySectionBMenu();
         else if (category.isLongCase()) longCasesMenu();
         else if (category.isRadiograph()) xrayMenu();
         else if (category.isCt()) ctMenu();
@@ -594,7 +595,7 @@ public final class LibraryActivity extends Activity {
     }
 
     private String packSectionLabel(ToacsCategory category) {
-        if (category == ToacsCategory.CLINICAL_RESP_SECTION_B) return "Back to Section B";
+        if (category == ToacsCategory.CLINICAL_RESP_SECTION_B) return "Back to Respiratory System";
         if (category.isLongCase()) return "Back to Section A";
         if (category.isRadiograph()) return "Back to X-rays";
         if (category.isCt()) return "Back to CT scans";
@@ -629,8 +630,21 @@ public final class LibraryActivity extends Activity {
 
     private void sectionBMenu() {
         studyScreen("Section B · Long Cases", "Back to FCPS-II Clinical", this::clinicalMenu);
-        body.addView(label("Original practice cases · pending clinical review", 15));
+        menuCard("Respiratory System", "Long cases · history, examination and original viva questions",
+                this::respiratorySectionBMenu, true);
+    }
+
+    private void respiratorySectionBMenu() {
+        studyScreen("Section B · Respiratory System", "Back to Section B", this::sectionBMenu);
+        body.addView(label("Read the history and answer each question before revealing the answer.", 16));
         addToacsCard(new ToacsPackStore(this), ToacsCategory.CLINICAL_RESP_SECTION_B);
+        int screen = generation;
+        TextView notice = label("Check for new stations and revised material here.", 15);
+        body.addView(notice);
+        button("Check for new respiratory stations", () -> checkPublishedStudyUpdates(screen, notice, this::respiratorySectionBMenu));
+        if (studyCatalogCheckedAt == 0 || android.os.SystemClock.elapsedRealtime() - studyCatalogCheckedAt > 120000)
+            checkPublishedStudyUpdates(screen, notice, this::respiratorySectionBMenu);
+        else notice.setText("Published material checked during this session.");
     }
 
     private void bulkToacsMenu(boolean latestOnly) {
@@ -853,17 +867,59 @@ public final class LibraryActivity extends Activity {
     private void addToacsCard(ToacsPackStore store, ToacsCategory category) {
         ToacsCatalog.Entry entry = toacsEntry(category);
         boolean installed = store.hasInstalledFiles(category);
-        String description = installed ? "Downloaded · Available offline" : "Download separately";
+        boolean update = store.updateAvailable(category, entry);
+        String description = installed ? (update ? "Update available · Current material stays available offline"
+                : "Downloaded · Available offline") : "Download separately";
         if (!installed && entry != null)
             description += " · " + android.text.format.Formatter.formatShortFileSize(this, entry.bytes);
         if (!installed && entry == null) description = "Download unavailable";
-        if (entry != null) description = entry.manifest.optInt("stationCount") + " stations · " + description;
+        int count = installed ? store.installedStationCount(category)
+                : entry == null ? 0 : entry.manifest.optInt("stationCount");
+        if (count > 0) description = count + " stations" + (update ? " · " + entry.manifest.optInt("stationCount") + " available" : "") + " · " + description;
         menuCard(category.title, description, () -> toacsCategory(category), installed || entry != null);
     }
 
     private void toacsCategory(ToacsCategory category) {
+        toacsCategory(category, true);
+    }
+
+    private void checkCategoryUpdates(ToacsCategory category, int screen, TextView notice) {
+        checkPublishedStudyUpdates(screen, notice, () -> toacsCategory(category, false));
+    }
+
+    private void checkPublishedStudyUpdates(int screen, TextView notice, Runnable refreshed) {
+        notice.setText("Checking for new stations and revised material…");
+        worker.execute(() -> {
+            try {
+                ToacsCatalog published = ToacsCatalog.fetchLatest();
+                if (!published.includesSupportedPacksFrom(new ToacsCatalog(this)))
+                    throw new IOException("Published catalog is older than the app catalog");
+                runOnUiThread(() -> {
+                    if (isDestroyed() || generation != screen) return;
+                    toacsCatalog = published;
+                    studyCatalogCheckedAt = android.os.SystemClock.elapsedRealtime();
+                    refreshed.run();
+                });
+            } catch (Exception error) {
+                android.util.Log.w("Slashview", "Section update check failed", error);
+                runOnUiThread(() -> {
+                    if (!isDestroyed() && generation == screen)
+                        notice.setText("Could not check for new material. Your downloaded stations are still available. Tap Check for new stations to retry.");
+                });
+            }
+        });
+    }
+
+    private void toacsCategory(ToacsCategory category, boolean checkLatest) {
         studyScreen(category.title, packSectionLabel(category), () -> backToPackSection(category));
         int screen = generation;
+        TextView catalogNotice = label(studyCatalogCheckedAt > 0
+                ? "Published material checked during this session." : "Check for new stations without removing your download.", 15);
+        body.addView(catalogNotice);
+        button("Check for new stations", () -> checkCategoryUpdates(category, screen, catalogNotice));
+        if (checkLatest && (studyCatalogCheckedAt == 0
+                || android.os.SystemClock.elapsedRealtime() - studyCatalogCheckedAt > 120000))
+            checkCategoryUpdates(category, screen, catalogNotice);
         TextView status = label("", 16);
         body.addView(status);
         LinearLayout actions = new LinearLayout(this);
@@ -872,8 +928,12 @@ public final class LibraryActivity extends Activity {
         ToacsDownloadController downloads = new ToacsDownloadController(this);
         ToacsDownloadState state = new ToacsDownloadState(this);
         ToacsCatalog.Entry entry = toacsEntry(category);
-        if (new ToacsPackStore(this).hasInstalledFiles(category)) {
-            status.setText("Downloaded · Available offline");
+        ToacsPackStore store = new ToacsPackStore(this);
+        boolean installed = store.hasInstalledFiles(category);
+        boolean update = store.updateAvailable(category, entry);
+        long pendingId = state.jobId(category);
+        if (installed) {
+            status.setText(store.installedStationCount(category) + " stations downloaded · Available offline");
             addCategoryAction(actions, "Open stations", () -> examPractice(category.id));
             addCategoryAction(actions, "Remove download", () -> new AlertDialog.Builder(this)
                     .setTitle("Remove " + category.title + " download?")
@@ -887,9 +947,15 @@ public final class LibraryActivity extends Activity {
                                     throw new IOException("Cannot clear download");
                                 new ToacsPackInstaller(new ToacsPackStore(this)).remove(category);
                             })).show());
-            return;
+            if (!update && pendingId < 0) return;
+            if (update) {
+                int added = entry.manifest.optInt("stationCount") - store.installedStationCount(category);
+                body.addView(label("Update available · " + entry.manifest.optInt("stationCount") + " stations"
+                        + (added > 0 ? " · " + added + " new" : " · Revised material")
+                        + "\nYour current material and bookmarks remain available until installation succeeds.", 16));
+            }
         }
-        if (entry == null) {
+        if (entry == null && pendingId < 0) {
             status.setText("Download unavailable");
             return;
         }
@@ -897,11 +963,18 @@ public final class LibraryActivity extends Activity {
         ToacsDownloadController.Progress progress = downloads.progress(category);
         switch (progress.status) {
             case android.app.DownloadManager.STATUS_SUCCESSFUL:
-                status.setText("Download ready to install");
+                status.setText(installed ? "Material update ready to install" : "Download ready to install");
                 ToacsCatalog.Entry selected = state.selectedEntry(category);
-                if (selected == null) selected = entry;
+                if (selected == null) {
+                    status.setText("Download metadata unavailable. Discard this transfer and download again; installed material is kept.");
+                    break;
+                }
+                if (installed && selected.manifest.optLong("version") < store.installedRevision(category)) {
+                    status.setText("This transfer is older than your installed material. Discard the transfer to check for a newer update.");
+                    break;
+                }
                 ToacsCatalog.Entry verified = selected;
-                addCategoryAction(actions, "Install", () -> runCategoryAction(category, screen, actions,
+                addCategoryAction(actions, installed ? "Install material update" : "Install", () -> runCategoryAction(category, screen, actions,
                         status, "Verifying and installing…", "Installation failed. The download is available to retry.",
                         () -> new ToacsInstallCoordinator(this).installCompleted(category, id, verified.bytes,
                                 verified.digest, verified.manifest)));
@@ -916,9 +989,14 @@ public final class LibraryActivity extends Activity {
                 refreshCategoryProgress(category, screen, progress.status, status, downloads);
                 return;
             default:
+                if (entry == null || (installed && !update)) {
+                    status.setText(installed ? "Installed material is current. A previous transfer can be discarded." : "Download unavailable");
+                    if (id < 0) return;
+                    break;
+                }
                 status.setText(id < 0 ? android.text.format.Formatter.formatShortFileSize(this, entry.bytes)
                         : "Download incomplete");
-                addCategoryAction(actions, id < 0 ? "Download" : "Retry download",
+                addCategoryAction(actions, installed ? "Download material update" : id < 0 ? "Download" : "Retry download",
                         () -> runCategoryAction(category, screen, actions, status, "Starting download…",
                                 "Could not start the download.", () -> {
                                     if (id >= 0 && !downloads.discardJob(category, id))
@@ -938,7 +1016,7 @@ public final class LibraryActivity extends Activity {
         if (isDestroyed() || generation != screen) return;
         ToacsDownloadController.Progress progress = downloads.progress(category);
         if (progress.status != previousStatus) {
-            toacsCategory(category);
+            toacsCategory(category, false);
             return;
         }
         if (progress.status == android.app.DownloadManager.STATUS_PAUSED) {
@@ -979,7 +1057,8 @@ public final class LibraryActivity extends Activity {
             String message = error;
             runOnUiThread(() -> {
                 if (isDestroyed() || generation != screen) return;
-                toacsCategory(category);
+                stationPacks.remove(category.id);
+                toacsCategory(category, false);
                 if (message != null) Toast.makeText(this, message, Toast.LENGTH_LONG).show();
             });
         });
@@ -1017,7 +1096,9 @@ public final class LibraryActivity extends Activity {
         for (int i = 0; i < stations.length(); i++) {
             final int number = i;
             org.json.JSONObject station = stations.optJSONObject(i);
-            String title = (category.isLongCase() ? "Case " : "Station ") + (i + 1) + (!section.equals("mixed") ? "" : " · " + station.optString("specialty"));
+            String title = (category.isLongCase() ? "Case " : "Station ") + (i + 1)
+                    + (category == ToacsCategory.CLINICAL_RESP_SECTION_B && station.has("title")
+                            ? " · " + station.optString("title") : !section.equals("mixed") ? "" : " · " + station.optString("specialty"));
             button(title + (saved.contains(station.optString("id")) ? " · Saved" : ""),
                     () -> openStation(section, number));
         }
@@ -1282,7 +1363,7 @@ public final class LibraryActivity extends Activity {
         reveal.setAllCaps(false);
         boolean stagedImaging = category.isCt() || category.isMri();
         if (category.isLongCase()) {
-            reveal.setText("Reveal " + question.optString("question").toLowerCase(java.util.Locale.ROOT));
+            reveal.setText("Reveal answer");
         } else if (category == ToacsCategory.INSTRUMENTS && stage == 3) {
             reveal.setText("Reveal safety points");
         } else if (stagedImaging && stage == 1) {
@@ -1293,9 +1374,22 @@ public final class LibraryActivity extends Activity {
             reveal.setText(!section.equals("mixed") ? "Reveal answer" : "Reveal " + keys[stage]);
         }
         body.addView(reveal);
+        LinearLayout answerContainer = new LinearLayout(this);
+        answerContainer.setOrientation(LinearLayout.VERTICAL);
+        answerContainer.setVisibility(View.GONE);
+        body.addView(answerContainer);
+        boolean[] revealed = {false};
         reveal.setOnClickListener(view -> {
-            body.removeView(reveal);
-            addCaseAnswer(body, !section.equals("mixed") ? question.optString("answer") : station.optString(keys[stage]),
+            if (revealed[0]) {
+                boolean show = answerContainer.getVisibility() != View.VISIBLE;
+                answerContainer.setVisibility(show ? View.VISIBLE : View.GONE);
+                reveal.setText(show ? "Hide answer" : "Reveal answer");
+                return;
+            }
+            revealed[0] = true;
+            answerContainer.setVisibility(View.VISIBLE);
+            reveal.setText("Hide answer");
+            addCaseAnswer(answerContainer, !section.equals("mixed") ? question.optString("answer") : station.optString(keys[stage]),
                     category.isLongCase());
             if (stage + 1 < stageCount) {
                 stationPrompt(section, number, station, stage + 1);
