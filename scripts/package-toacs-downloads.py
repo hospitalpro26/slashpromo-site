@@ -22,6 +22,14 @@ for category, count in re.findall(r'\("([a-z]+)", "[^"]+", (\d+)\)', category_so
     stations_data = (assets / station_path).read_bytes()
     stations = json.loads(stations_data)
     assert len(stations) == int(count), station_path
+    if category == "criteria":
+        for station in stations:
+            options = station["challenge"]
+            assert len(options) >= 4, station["id"]
+            assert all(isinstance(option["correct"], bool) for option in options), station["id"]
+            assert {option["correct"] for option in options} == {True, False}, station["id"]
+            texts = {option["text"].strip().casefold() for option in options}
+            assert "" not in texts and len(texts) == len(options), station["id"]
     mri = category in {"spinemri", "brainmri"}
     ct = category in {"brainct", "chestct", "hepatobiliaryct", "renalct"}
     image_key = "mriImage" if mri else "ctImage" if ct else "ecgImage" if category == "ecg" else "xrayImage"

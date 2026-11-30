@@ -12,5 +12,6 @@
   "instruments": 7,
   "clinicalcardio": 8,
   "clinicalresp": 8,
-  "clinicalrespsectionb": 13
+  "clinicalrespsectionb": 13,
+  "criteria": 2
 }

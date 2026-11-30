@@ -12,7 +12,25 @@
       }
     ],
     "recall": "Think 140/90 in clinic and 135/85 at home.",
-    "guideline": "https://doi.org/10.1093/eurheartj/ehae178"
+    "guideline": "https://doi.org/10.1093/eurheartj/ehae178",
+    "challenge": [
+      {
+        "text": "Repeated office BP ≥140/90 mmHg",
+        "correct": true
+      },
+      {
+        "text": "Average home BP ≥135/85 mmHg",
+        "correct": true
+      },
+      {
+        "text": "A single office BP of 125/75 mmHg",
+        "correct": false
+      },
+      {
+        "text": "Resting pulse ≥90/min",
+        "correct": false
+      }
+    ]
   },
   {
     "id": "criteria-mi",
@@ -27,7 +45,25 @@
       }
     ],
     "recall": "Troponin rise/fall plus ischaemia.",
-    "guideline": "https://academic.oup.com/eurheartj/article/44/38/3720/7243210"
+    "guideline": "https://academic.oup.com/eurheartj/article/44/38/3720/7243210",
+    "challenge": [
+      {
+        "text": "Rise or fall in troponin with a result above the 99th percentile",
+        "correct": true
+      },
+      {
+        "text": "Evidence of acute myocardial ischaemia",
+        "correct": true
+      },
+      {
+        "text": "Stable troponin elevation alone",
+        "correct": false
+      },
+      {
+        "text": "An isolated rise in CRP",
+        "correct": false
+      }
+    ]
   },
   {
     "id": "criteria-af",
@@ -42,7 +78,29 @@
       }
     ],
     "recall": "Confirm the rhythm on ECG before labelling clinical AF.",
-    "guideline": "https://www.acilcalisanlari.com/wp-content/uploads/2024/09/2024-AF-kilavuzu-ESC.pdf"
+    "guideline": "https://www.acilcalisanlari.com/wp-content/uploads/2024/09/2024-AF-kilavuzu-ESC.pdf",
+    "challenge": [
+      {
+        "text": "Clinician-confirmed ECG tracing",
+        "correct": true
+      },
+      {
+        "text": "Absent distinct repeating P waves",
+        "correct": true
+      },
+      {
+        "text": "Irregular ventricular intervals with intact AV conduction",
+        "correct": true
+      },
+      {
+        "text": "A regular sinus rhythm",
+        "correct": false
+      },
+      {
+        "text": "Palpitations alone",
+        "correct": false
+      }
+    ]
   },
   {
     "id": "criteria-hf",
@@ -57,7 +115,29 @@
       }
     ],
     "recall": "Symptoms + preserved EF + objective evidence of raised filling pressure.",
-    "guideline": "https://files.mkon.nu/fmfiles/file/1.%20Per%20Lindqvist%20HFpEF%20diagnostik%20final.pdf"
+    "guideline": "https://files.mkon.nu/fmfiles/file/1.%20Per%20Lindqvist%20HFpEF%20diagnostik%20final.pdf",
+    "challenge": [
+      {
+        "text": "Heart failure symptoms with or without signs",
+        "correct": true
+      },
+      {
+        "text": "LVEF ≥50%",
+        "correct": true
+      },
+      {
+        "text": "Objective evidence consistent with raised filling pressures",
+        "correct": true
+      },
+      {
+        "text": "Normal LVEF alone",
+        "correct": false
+      },
+      {
+        "text": "An isolated raised LDL cholesterol",
+        "correct": false
+      }
+    ]
   },
   {
     "id": "criteria-duke",
@@ -72,7 +152,29 @@
       }
     ],
     "recall": "Definite clinical combinations: 2 major, 1 + 3, or 5 minor.",
-    "guideline": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10681650/"
+    "guideline": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10681650/",
+    "challenge": [
+      {
+        "text": "2 major criteria",
+        "correct": true
+      },
+      {
+        "text": "1 major plus 3 minor criteria",
+        "correct": true
+      },
+      {
+        "text": "5 minor criteria",
+        "correct": true
+      },
+      {
+        "text": "1 major criterion alone",
+        "correct": false
+      },
+      {
+        "text": "2 minor criteria alone",
+        "correct": false
+      }
+    ]
   },
   {
     "id": "criteria-asthma",
@@ -87,7 +189,25 @@
       }
     ],
     "recall": "Variable symptoms + variable airflow.",
-    "guideline": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf"
+    "guideline": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf",
+    "challenge": [
+      {
+        "text": "Typical variable respiratory symptoms",
+        "correct": true
+      },
+      {
+        "text": "Objective evidence of variable expiratory airflow",
+        "correct": true
+      },
+      {
+        "text": "A fixed low FEV₁/FVC alone",
+        "correct": false
+      },
+      {
+        "text": "A raised total IgE alone",
+        "correct": false
+      }
+    ]
   },
   {
     "id": "criteria-copd",
@@ -102,7 +222,25 @@
       }
     ],
     "recall": "Use the post-bronchodilator ratio.",
-    "guideline": "https://goldcopd.org/wp-content/uploads/2025/11/GOLD-REPORT-2026-v1.2-20Nov2025_WMV.pdf"
+    "guideline": "https://goldcopd.org/wp-content/uploads/2025/11/GOLD-REPORT-2026-v1.2-20Nov2025_WMV.pdf",
+    "challenge": [
+      {
+        "text": "Compatible clinical context",
+        "correct": true
+      },
+      {
+        "text": "Post-bronchodilator FEV₁/FVC <0.70",
+        "correct": true
+      },
+      {
+        "text": "Low oxygen saturation alone",
+        "correct": false
+      },
+      {
+        "text": "A normal post-bronchodilator FEV₁/FVC",
+        "correct": false
+      }
+    ]
   },
   {
     "id": "criteria-osa",
@@ -117,7 +255,25 @@
       }
     ],
     "recall": "5 with symptoms or associated conditions, or 15 on its own.",
-    "guideline": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5337595/"
+    "guideline": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5337595/",
+    "challenge": [
+      {
+        "text": "Obstructive RDI ≥5/hour with typical symptoms or relevant associated conditions",
+        "correct": true
+      },
+      {
+        "text": "Obstructive RDI ≥15/hour regardless of symptoms",
+        "correct": true
+      },
+      {
+        "text": "Snoring alone",
+        "correct": false
+      },
+      {
+        "text": "A normal sleep study with no obstructive events",
+        "correct": false
+      }
+    ]
   },
   {
     "id": "criteria-pe",
@@ -132,7 +288,29 @@
       }
     ],
     "recall": "Probability → D-dimer when appropriate → imaging if indicated.",
-    "guideline": "https://www.jacc.org/doi/full/10.1016/j.jacc.2025.11.005"
+    "guideline": "https://www.jacc.org/doi/full/10.1016/j.jacc.2025.11.005",
+    "challenge": [
+      {
+        "text": "Estimate clinical pretest probability",
+        "correct": true
+      },
+      {
+        "text": "Use D-dimer for rule-out in appropriate low/intermediate-risk patients",
+        "correct": true
+      },
+      {
+        "text": "Use CTPA or an appropriate V/Q scan when imaging is indicated",
+        "correct": true
+      },
+      {
+        "text": "Diagnose PE solely from a raised D-dimer",
+        "correct": false
+      },
+      {
+        "text": "Exclude PE solely from a normal chest X-ray",
+        "correct": false
+      }
+    ]
   },
   {
     "id": "criteria-pneumonia",
@@ -147,7 +325,25 @@
       }
     ],
     "recall": "Clinical syndrome plus a new infiltrate.",
-    "guideline": "https://www.idsociety.org/globalassets/idsa/practice-guidelines/community-acquired-pneumonia-in-adults/cap-clinical-pathway-overview.pdf"
+    "guideline": "https://www.idsociety.org/globalassets/idsa/practice-guidelines/community-acquired-pneumonia-in-adults/cap-clinical-pathway-overview.pdf",
+    "challenge": [
+      {
+        "text": "Compatible acute respiratory symptoms or signs",
+        "correct": true
+      },
+      {
+        "text": "A new infiltrate on chest imaging",
+        "correct": true
+      },
+      {
+        "text": "An isolated elevated CRP",
+        "correct": false
+      },
+      {
+        "text": "A stable old scar on chest imaging",
+        "correct": false
+      }
+    ]
   },
   {
     "id": "criteria-pancreatitis",
@@ -162,7 +358,29 @@
       }
     ],
     "recall": "Pain, enzymes, imaging: any 2.",
-    "guideline": "https://webfiles.gi.org/links/journals/AJG-Clinical-Guidelines-Highlights-Acute-Pancreatitis-2024-FINAL.pdf"
+    "guideline": "https://webfiles.gi.org/links/journals/AJG-Clinical-Guidelines-Highlights-Acute-Pancreatitis-2024-FINAL.pdf",
+    "challenge": [
+      {
+        "text": "Characteristic upper abdominal pain",
+        "correct": true
+      },
+      {
+        "text": "Lipase or amylase ≥3× ULN",
+        "correct": true
+      },
+      {
+        "text": "Imaging consistent with acute pancreatitis",
+        "correct": true
+      },
+      {
+        "text": "Raised CRP",
+        "correct": false
+      },
+      {
+        "text": "Fever",
+        "correct": false
+      }
+    ]
   },
   {
     "id": "criteria-celiac",
@@ -177,7 +395,33 @@
       }
     ],
     "recall": "Gluten on board → serology → biopsy in most adults.",
-    "guideline": "https://www.guidelinecentral.com/guideline/12960/"
+    "guideline": "https://www.guidelinecentral.com/guideline/12960/",
+    "challenge": [
+      {
+        "text": "Test while eating gluten",
+        "correct": true
+      },
+      {
+        "text": "Start with tTG-IgA and assess total IgA",
+        "correct": true
+      },
+      {
+        "text": "Use IgG-based serology if IgA deficient",
+        "correct": true
+      },
+      {
+        "text": "Obtain duodenal biopsies in most adults",
+        "correct": true
+      },
+      {
+        "text": "Stop gluten before initial testing",
+        "correct": false
+      },
+      {
+        "text": "Confirm solely from improvement after avoiding bread",
+        "correct": false
+      }
+    ]
   },
   {
     "id": "criteria-dh",
@@ -192,7 +436,25 @@
       }
     ],
     "recall": "Sample beside the lesion for immunofluorescence.",
-    "guideline": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8068693/"
+    "guideline": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8068693/",
+    "challenge": [
+      {
+        "text": "Biopsy normal-appearing skin beside a lesion for direct immunofluorescence",
+        "correct": true
+      },
+      {
+        "text": "Look for granular IgA in dermal papillae or near the dermoepidermal junction",
+        "correct": true
+      },
+      {
+        "text": "Linear IgG along the basement membrane",
+        "correct": false
+      },
+      {
+        "text": "Serum total IgA alone",
+        "correct": false
+      }
+    ]
   },
   {
     "id": "criteria-pbc",
@@ -207,7 +469,29 @@
       }
     ],
     "recall": "ALP, antibodies, histology: any 2.",
-    "guideline": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10037524/"
+    "guideline": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10037524/",
+    "challenge": [
+      {
+        "text": "Cholestatic ALP elevation after excluding obstruction",
+        "correct": true
+      },
+      {
+        "text": "AMA or PBC-specific antibodies",
+        "correct": true
+      },
+      {
+        "text": "Characteristic destructive cholangitis on biopsy",
+        "correct": true
+      },
+      {
+        "text": "Positive rheumatoid factor",
+        "correct": false
+      },
+      {
+        "text": "Raised isolated amylase",
+        "correct": false
+      }
+    ]
   },
   {
     "id": "criteria-aih",
@@ -222,7 +506,33 @@
       }
     ],
     "recall": "Antibodies + IgG + biopsy + viral exclusion.",
-    "guideline": "https://gut.bmj.com/content/74/9/1364"
+    "guideline": "https://gut.bmj.com/content/74/9/1364",
+    "challenge": [
+      {
+        "text": "Autoantibodies",
+        "correct": true
+      },
+      {
+        "text": "Serum IgG",
+        "correct": true
+      },
+      {
+        "text": "Liver histology",
+        "correct": true
+      },
+      {
+        "text": "Exclusion of viral hepatitis",
+        "correct": true
+      },
+      {
+        "text": "Serum ferritin",
+        "correct": false
+      },
+      {
+        "text": "Platelet count",
+        "correct": false
+      }
+    ]
   },
   {
     "id": "criteria-sbp",
@@ -237,7 +547,25 @@
       }
     ],
     "recall": "Remember the ascitic neutrophil count: 250.",
-    "guideline": "https://aasldpubs.onlinelibrary.wiley.com/doi/full/10.1002/hep.31884"
+    "guideline": "https://aasldpubs.onlinelibrary.wiley.com/doi/full/10.1002/hep.31884",
+    "challenge": [
+      {
+        "text": "Ascitic neutrophils ≥250 cells/mm³",
+        "correct": true
+      },
+      {
+        "text": "No surgically treatable intra-abdominal source",
+        "correct": true
+      },
+      {
+        "text": "Positive ascitic culture is mandatory",
+        "correct": false
+      },
+      {
+        "text": "Ascitic neutrophils ≥100 cells/mm³ are sufficient",
+        "correct": false
+      }
+    ]
   },
   {
     "id": "criteria-ibs",
@@ -252,7 +580,29 @@
       }
     ],
     "recall": "Rome V: 3 days/month, 2 associations, 3 months, onset ≥6 months ago.",
-    "guideline": "https://theromefoundation.org/rome-v-criteria/"
+    "guideline": "https://theromefoundation.org/rome-v-criteria/",
+    "challenge": [
+      {
+        "text": "Recurrent non-continuous pain or discomfort ≥3 days/month in the last 3 months",
+        "correct": true
+      },
+      {
+        "text": "At least two associations with defecation, stool frequency or stool form",
+        "correct": true
+      },
+      {
+        "text": "Symptom onset ≥6 months before diagnosis",
+        "correct": true
+      },
+      {
+        "text": "Visible blood in stool is required",
+        "correct": false
+      },
+      {
+        "text": "Symptoms must start within the last month",
+        "correct": false
+      }
+    ]
   },
   {
     "id": "criteria-diabetes",
@@ -267,7 +617,33 @@
       }
     ],
     "recall": "6.5, 126, 200, 200 with symptoms.",
-    "guideline": "https://doi.org/10.2337/dci23-0036"
+    "guideline": "https://doi.org/10.2337/dci23-0036",
+    "challenge": [
+      {
+        "text": "A1c ≥6.5%",
+        "correct": true
+      },
+      {
+        "text": "Fasting plasma glucose ≥126 mg/dL",
+        "correct": true
+      },
+      {
+        "text": "2-hour plasma glucose ≥200 mg/dL after 75 g glucose",
+        "correct": true
+      },
+      {
+        "text": "Random plasma glucose ≥200 mg/dL with classic symptoms or hyperglycaemic crisis",
+        "correct": true
+      },
+      {
+        "text": "Fasting glucose 110 mg/dL",
+        "correct": false
+      },
+      {
+        "text": "A1c 5.8%",
+        "correct": false
+      }
+    ]
   },
   {
     "id": "criteria-dka",
@@ -282,7 +658,29 @@
       }
     ],
     "recall": "D–K–A: diabetes/hyperglycaemia, ketones, acidosis.",
-    "guideline": "https://diabetesjournals.org/clinical/article/doi/10.2337/cd25-a006/158045/Section-6-Glycemic-Goals-and-Hypoglycemia"
+    "guideline": "https://diabetesjournals.org/clinical/article/doi/10.2337/cd25-a006/158045/Section-6-Glycemic-Goals-and-Hypoglycemia",
+    "challenge": [
+      {
+        "text": "Known diabetes or glucose ≥200 mg/dL",
+        "correct": true
+      },
+      {
+        "text": "Blood beta-hydroxybutyrate ≥3.0 mmol/L or urine ketones ≥2+",
+        "correct": true
+      },
+      {
+        "text": "pH <7.30 or bicarbonate <18 mmol/L",
+        "correct": true
+      },
+      {
+        "text": "Glucose must be ≥600 mg/dL",
+        "correct": false
+      },
+      {
+        "text": "Hyperosmolality is mandatory",
+        "correct": false
+      }
+    ]
   },
   {
     "id": "criteria-hhs",
@@ -297,7 +695,33 @@
       }
     ],
     "recall": "High glucose and osmolality with limited ketosis and acidosis.",
-    "guideline": "https://diabetesjournals.org/clinical/article/doi/10.2337/cd25-a006/158045/Section-6-Glycemic-Goals-and-Hypoglycemia"
+    "guideline": "https://diabetesjournals.org/clinical/article/doi/10.2337/cd25-a006/158045/Section-6-Glycemic-Goals-and-Hypoglycemia",
+    "challenge": [
+      {
+        "text": "Plasma glucose ≥600 mg/dL",
+        "correct": true
+      },
+      {
+        "text": "Effective osmolality >300 or total osmolality >320 mOsm/kg",
+        "correct": true
+      },
+      {
+        "text": "Beta-hydroxybutyrate <3.0 mmol/L or urine ketones <2+",
+        "correct": true
+      },
+      {
+        "text": "pH ≥7.30 and bicarbonate ≥15 mmol/L",
+        "correct": true
+      },
+      {
+        "text": "Significant ketoacidosis is required",
+        "correct": false
+      },
+      {
+        "text": "Glucose ≥200 mg/dL alone",
+        "correct": false
+      }
+    ]
   },
   {
     "id": "criteria-thyroid",
@@ -312,7 +736,25 @@
       }
     ],
     "recall": "Read TSH together with the circulating hormone levels.",
-    "guideline": "https://www.thyroid.org/wp-content/uploads/2026/01/ATA-Thyroid-Function-Tests.pdf"
+    "guideline": "https://www.thyroid.org/wp-content/uploads/2026/01/ATA-Thyroid-Function-Tests.pdf",
+    "challenge": [
+      {
+        "text": "High TSH with low free T4 in overt primary hypothyroidism",
+        "correct": true
+      },
+      {
+        "text": "Suppressed TSH with high free T4 and/or T3 in overt primary thyrotoxicosis",
+        "correct": true
+      },
+      {
+        "text": "High TSH with normal free T4 proves overt hypothyroidism",
+        "correct": false
+      },
+      {
+        "text": "Low TSH alone proves overt thyrotoxicosis",
+        "correct": false
+      }
+    ]
   },
   {
     "id": "criteria-adrenal",
@@ -327,7 +769,25 @@
       }
     ],
     "recall": "Low cortisol response + high ACTH.",
-    "guideline": "https://www.endocrine.org/clinical-practice-guidelines/primary-adrenal-insufficiency"
+    "guideline": "https://www.endocrine.org/clinical-practice-guidelines/primary-adrenal-insufficiency",
+    "challenge": [
+      {
+        "text": "Assay-appropriate low cortisol response to standard corticotropin stimulation",
+        "correct": true
+      },
+      {
+        "text": "ACTH >2× ULN with established cortisol deficiency",
+        "correct": true
+      },
+      {
+        "text": "Normal cortisol response confirms adrenal insufficiency",
+        "correct": false
+      },
+      {
+        "text": "Low ACTH is typical of primary adrenal failure",
+        "correct": false
+      }
+    ]
   },
   {
     "id": "criteria-sia",
@@ -342,7 +802,37 @@
       }
     ],
     "recall": "Hypotonic serum + inappropriately concentrated urine + euvolaemia.",
-    "guideline": "https://academic.oup.com/ejendo/article/170/3/G1/6668028"
+    "guideline": "https://academic.oup.com/ejendo/article/170/3/G1/6668028",
+    "challenge": [
+      {
+        "text": "Effective serum osmolality <275 mOsm/kg",
+        "correct": true
+      },
+      {
+        "text": "Urine osmolality >100 mOsm/kg",
+        "correct": true
+      },
+      {
+        "text": "Clinical euvolaemia",
+        "correct": true
+      },
+      {
+        "text": "Urine sodium >30 mmol/L with usual intake",
+        "correct": true
+      },
+      {
+        "text": "Exclude important hormonal and renal mimics",
+        "correct": true
+      },
+      {
+        "text": "Mandatory peripheral oedema",
+        "correct": false
+      },
+      {
+        "text": "Urine always maximally dilute",
+        "correct": false
+      }
+    ]
   },
   {
     "id": "criteria-renal",
@@ -357,7 +847,29 @@
       }
     ],
     "recall": "Kidney damage or low GFR for at least 3 months.",
-    "guideline": "https://kdigo.org/guidelines/ckd-evaluation-and-management/"
+    "guideline": "https://kdigo.org/guidelines/ckd-evaluation-and-management/",
+    "challenge": [
+      {
+        "text": "Abnormality present for ≥3 months",
+        "correct": true
+      },
+      {
+        "text": "eGFR <60 mL/min/1.73 m² can qualify",
+        "correct": true
+      },
+      {
+        "text": "Persistent ACR ≥30 mg/g can qualify",
+        "correct": true
+      },
+      {
+        "text": "A single creatinine rise after dehydration establishes CKD",
+        "correct": false
+      },
+      {
+        "text": "eGFR 75 alone establishes CKD",
+        "correct": false
+      }
+    ]
   },
   {
     "id": "criteria-aki",
@@ -372,7 +884,29 @@
       }
     ],
     "recall": "0.3 in 48 hours, 1.5× in 7 days, or low output for 6 hours.",
-    "guideline": "https://www.healthquality.va.gov/guidelines/CD/ckd/CKD-CPG_2025-Guideline_final_20250509.pdf"
+    "guideline": "https://www.healthquality.va.gov/guidelines/CD/ckd/CKD-CPG_2025-Guideline_final_20250509.pdf",
+    "challenge": [
+      {
+        "text": "Creatinine rise ≥0.3 mg/dL within 48 hours",
+        "correct": true
+      },
+      {
+        "text": "Creatinine ≥1.5× baseline within 7 days",
+        "correct": true
+      },
+      {
+        "text": "Urine output <0.5 mL/kg/hour for 6 hours",
+        "correct": true
+      },
+      {
+        "text": "Albuminuria for 3 months",
+        "correct": false
+      },
+      {
+        "text": "Blood urea elevation alone",
+        "correct": false
+      }
+    ]
   },
   {
     "id": "criteria-ra",
@@ -387,7 +921,33 @@
       }
     ],
     "recall": "Synovitis first, then 6/10 across four domains.",
-    "guideline": "https://rheumatology.org/criteria"
+    "guideline": "https://rheumatology.org/criteria",
+    "challenge": [
+      {
+        "text": "Joint distribution",
+        "correct": true
+      },
+      {
+        "text": "RF or anti-CCP serology",
+        "correct": true
+      },
+      {
+        "text": "ESR or CRP",
+        "correct": true
+      },
+      {
+        "text": "Duration of symptoms",
+        "correct": true
+      },
+      {
+        "text": "Serum urate",
+        "correct": false
+      },
+      {
+        "text": "HLA-B27",
+        "correct": false
+      }
+    ]
   },
   {
     "id": "criteria-sle",
@@ -402,7 +962,33 @@
       }
     ],
     "recall": "ANA entry gate → at least one clinical item → ≥10 points.",
-    "guideline": "https://pmc.ncbi.nlm.nih.gov/articles/6827566/"
+    "guideline": "https://pmc.ncbi.nlm.nih.gov/articles/6827566/",
+    "challenge": [
+      {
+        "text": "ANA ≥1:80 or equivalent as the entry criterion",
+        "correct": true
+      },
+      {
+        "text": "At least one clinical criterion",
+        "correct": true
+      },
+      {
+        "text": "Total ≥10 points",
+        "correct": true
+      },
+      {
+        "text": "Count only the highest-weighted item in each domain",
+        "correct": true
+      },
+      {
+        "text": "ANA positivity alone classifies SLE",
+        "correct": false
+      },
+      {
+        "text": "Add every item within the same domain",
+        "correct": false
+      }
+    ]
   },
   {
     "id": "criteria-gout",
@@ -417,7 +1003,25 @@
       }
     ],
     "recall": "Look for needle-shaped, negatively birefringent crystals.",
-    "guideline": "https://ard.bmj.com/content/79/1/31"
+    "guideline": "https://ard.bmj.com/content/79/1/31",
+    "challenge": [
+      {
+        "text": "Monosodium urate crystals in joint fluid or tophus aspirate",
+        "correct": true
+      },
+      {
+        "text": "Needle-shaped, strongly negatively birefringent crystals",
+        "correct": true
+      },
+      {
+        "text": "Rhomboid, positively birefringent crystals",
+        "correct": false
+      },
+      {
+        "text": "A high serum urate alone confirms gout",
+        "correct": false
+      }
+    ]
   },
   {
     "id": "criteria-aps",
@@ -432,7 +1036,29 @@
       }
     ],
     "recall": "For classification: 3 clinical + 3 laboratory points after the entry gate.",
-    "guideline": "https://ard.bmj.com/content/82/10/1258"
+    "guideline": "https://ard.bmj.com/content/82/10/1258",
+    "challenge": [
+      {
+        "text": "A qualifying clinical feature and a positive aPL test within 3 years",
+        "correct": true
+      },
+      {
+        "text": "At least 3 clinical points and 3 laboratory points",
+        "correct": true
+      },
+      {
+        "text": "Persistent positivity uses tests at least 12 weeks apart",
+        "correct": true
+      },
+      {
+        "text": "An isolated positive antibody establishes classification",
+        "correct": false
+      },
+      {
+        "text": "Repeat testing after 48 hours establishes persistence",
+        "correct": false
+      }
+    ]
   },
   {
     "id": "criteria-migraine",
@@ -447,7 +1073,33 @@
       }
     ],
     "recall": "5 attacks, 4–72 hours, 2 pain features.",
-    "guideline": "https://ichd-3.org/1-migraine/1-1-migraine-without-aura/"
+    "guideline": "https://ichd-3.org/1-migraine/1-1-migraine-without-aura/",
+    "challenge": [
+      {
+        "text": "At least 5 attacks",
+        "correct": true
+      },
+      {
+        "text": "Attacks lasting 4–72 hours untreated or unsuccessfully treated",
+        "correct": true
+      },
+      {
+        "text": "At least 2 characteristic pain features",
+        "correct": true
+      },
+      {
+        "text": "Nausea/vomiting or both photophobia and phonophobia",
+        "correct": true
+      },
+      {
+        "text": "Aura is mandatory",
+        "correct": false
+      },
+      {
+        "text": "Attacks must be continuous for a week",
+        "correct": false
+      }
+    ]
   },
   {
     "id": "criteria-epilepsy",
@@ -462,7 +1114,29 @@
       }
     ],
     "recall": "Two seizures, one with high recurrence risk, or an epilepsy syndrome.",
-    "guideline": "https://www.ilae.org/guidelines/guidelines-and-reports/a-practical-clinical-definition-of-epilepsy"
+    "guideline": "https://www.ilae.org/guidelines/guidelines-and-reports/a-practical-clinical-definition-of-epilepsy",
+    "challenge": [
+      {
+        "text": "Two unprovoked or reflex seizures >24 hours apart",
+        "correct": true
+      },
+      {
+        "text": "One qualifying seizure with ≥60% 10-year recurrence risk",
+        "correct": true
+      },
+      {
+        "text": "Diagnosis of an epilepsy syndrome",
+        "correct": true
+      },
+      {
+        "text": "Any one provoked seizure",
+        "correct": false
+      },
+      {
+        "text": "An isolated faint without seizure",
+        "correct": false
+      }
+    ]
   },
   {
     "id": "criteria-mg",
@@ -477,7 +1151,29 @@
       }
     ],
     "recall": "Fatigability first, then serology and neurophysiology.",
-    "guideline": "https://pubmed.ncbi.nlm.nih.gov/33923771/"
+    "guideline": "https://pubmed.ncbi.nlm.nih.gov/33923771/",
+    "challenge": [
+      {
+        "text": "Fluctuating fatigable weakness",
+        "correct": true
+      },
+      {
+        "text": "AChR or MuSK antibody testing",
+        "correct": true
+      },
+      {
+        "text": "Repetitive stimulation or single-fibre EMG when appropriate",
+        "correct": true
+      },
+      {
+        "text": "Elevated creatine kinase is mandatory",
+        "correct": false
+      },
+      {
+        "text": "A fixed sensory level is typical",
+        "correct": false
+      }
+    ]
   },
   {
     "id": "criteria-iron",
@@ -492,7 +1188,29 @@
       }
     ],
     "recall": "Ferritin can rise with inflammation.",
-    "guideline": "https://gastro.org/clinical-guidance/gastrointestinal-evaluation-of-iron-deficiency-anemia/"
+    "guideline": "https://gastro.org/clinical-guidance/gastrointestinal-evaluation-of-iron-deficiency-anemia/",
+    "challenge": [
+      {
+        "text": "Establish anaemia using the appropriate haemoglobin range",
+        "correct": true
+      },
+      {
+        "text": "Ferritin <45 ng/mL supports iron deficiency under the AGA threshold",
+        "correct": true
+      },
+      {
+        "text": "Consider inflammation when interpreting ferritin",
+        "correct": true
+      },
+      {
+        "text": "Elevated CRP proves iron deficiency",
+        "correct": false
+      },
+      {
+        "text": "Low haemoglobin alone establishes iron deficiency",
+        "correct": false
+      }
+    ]
   },
   {
     "id": "criteria-b12",
@@ -507,7 +1225,29 @@
       }
     ],
     "recall": "Borderline result plus symptoms → consider MMA.",
-    "guideline": "https://www.nice.org.uk/guidance/ng239/chapter/Recommendations"
+    "guideline": "https://www.nice.org.uk/guidance/ng239/chapter/Recommendations",
+    "challenge": [
+      {
+        "text": "Total B12 <180 ng/L",
+        "correct": true
+      },
+      {
+        "text": "Active B12 <25 pmol/L",
+        "correct": true
+      },
+      {
+        "text": "Consider MMA for symptomatic patients with borderline B12",
+        "correct": true
+      },
+      {
+        "text": "Macrocytosis is mandatory",
+        "correct": false
+      },
+      {
+        "text": "Serum ferritin confirms B12 deficiency",
+        "correct": false
+      }
+    ]
   },
   {
     "id": "criteria-aiha",
@@ -522,7 +1262,29 @@
       }
     ],
     "recall": "Show haemolysis, then establish the immune mechanism.",
-    "guideline": "https://www.afbmtc-nibmt.org.pk/wp-content/uploads/2023/01/5.-AIHA-Abridged-Guidelines-for-diagnosis-and-management-1-2021.pdf"
+    "guideline": "https://www.afbmtc-nibmt.org.pk/wp-content/uploads/2023/01/5.-AIHA-Abridged-Guidelines-for-diagnosis-and-management-1-2021.pdf",
+    "challenge": [
+      {
+        "text": "Anaemia with biochemical or laboratory evidence of haemolysis",
+        "correct": true
+      },
+      {
+        "text": "Compatible direct antiglobulin test supports immune haemolysis",
+        "correct": true
+      },
+      {
+        "text": "Interpret results in light of transfusion history",
+        "correct": true
+      },
+      {
+        "text": "A raised haptoglobin is typical",
+        "correct": false
+      },
+      {
+        "text": "A positive DAT alone demonstrates active haemolysis",
+        "correct": false
+      }
+    ]
   },
   {
     "id": "criteria-itp",
@@ -537,7 +1299,29 @@
       }
     ],
     "recall": "Isolated thrombocytopenia plus exclusion of alternatives.",
-    "guideline": "https://ashpublications.org/bloodadvances/article/3/22/3780/428877/Updated-international-consensus-report-on-the"
+    "guideline": "https://ashpublications.org/bloodadvances/article/3/22/3780/428877/Updated-international-consensus-report-on-the",
+    "challenge": [
+      {
+        "text": "Isolated platelet count <100 × 10⁹/L",
+        "correct": true
+      },
+      {
+        "text": "Review the blood film and exclude platelet clumping",
+        "correct": true
+      },
+      {
+        "text": "Exclude secondary causes",
+        "correct": true
+      },
+      {
+        "text": "Pancytopenia is a defining feature",
+        "correct": false
+      },
+      {
+        "text": "Positive ANA is required",
+        "correct": false
+      }
+    ]
   },
   {
     "id": "criteria-tb",
@@ -552,7 +1336,29 @@
       }
     ],
     "recall": "Active TB needs microbiological assessment. TST/IGRA assess infection.",
-    "guideline": "https://www.cdc.gov/tb/hcp/testing-diagnosis/index.html"
+    "guideline": "https://www.cdc.gov/tb/hcp/testing-diagnosis/index.html",
+    "challenge": [
+      {
+        "text": "Rapid molecular testing of respiratory samples",
+        "correct": true
+      },
+      {
+        "text": "Mycobacterial culture with susceptibility testing as appropriate",
+        "correct": true
+      },
+      {
+        "text": "A positive culture confirms active disease in context",
+        "correct": true
+      },
+      {
+        "text": "Positive IGRA alone confirms active pulmonary TB",
+        "correct": false
+      },
+      {
+        "text": "One negative molecular test always excludes active TB",
+        "correct": false
+      }
+    ]
   },
   {
     "id": "criteria-meningitis",
@@ -567,7 +1373,33 @@
       }
     ],
     "recall": "CSF pattern supports the diagnosis. Time-critical treatment should not wait for a delayed LP.",
-    "guideline": "https://www.who.int/publications/i/item/9789240108042"
+    "guideline": "https://www.who.int/publications/i/item/9789240108042",
+    "challenge": [
+      {
+        "text": "Neutrophilic CSF pleocytosis",
+        "correct": true
+      },
+      {
+        "text": "Low CSF glucose relative to blood",
+        "correct": true
+      },
+      {
+        "text": "Raised CSF protein",
+        "correct": true
+      },
+      {
+        "text": "CSF Gram stain, culture or PCR can identify the pathogen",
+        "correct": true
+      },
+      {
+        "text": "High CSF glucose is a typical defining feature",
+        "correct": false
+      },
+      {
+        "text": "Normal CSF always excludes early disease",
+        "correct": false
+      }
+    ]
   },
   {
     "id": "criteria-sepsis",
@@ -582,7 +1414,29 @@
       }
     ],
     "recall": "Infection + organ dysfunction. Shock adds vasopressor need and raised lactate.",
-    "guideline": "https://www.bumc.bu.edu/emergencymedicine/files/2016/04/Singer-et-al.-Third-Intnl-Consensus-Definition-Sepsis-Septic-Shock.-JAMA-2016.pdf"
+    "guideline": "https://www.bumc.bu.edu/emergencymedicine/files/2016/04/Singer-et-al.-Third-Intnl-Consensus-Definition-Sepsis-Septic-Shock.-JAMA-2016.pdf",
+    "challenge": [
+      {
+        "text": "Suspected or documented infection with acute SOFA increase ≥2",
+        "correct": true
+      },
+      {
+        "text": "For septic shock, vasopressors to maintain MAP ≥65 mmHg after adequate fluids",
+        "correct": true
+      },
+      {
+        "text": "For septic shock, persistent lactate >2 mmol/L after adequate fluids",
+        "correct": true
+      },
+      {
+        "text": "Fever is mandatory",
+        "correct": false
+      },
+      {
+        "text": "A positive blood culture is mandatory",
+        "correct": false
+      }
+    ]
   },
   {
     "id": "criteria-anaphylaxis",
@@ -597,6 +1451,480 @@
       }
     ],
     "recall": "A compatible severe reaction can occur without a rash.",
-    "guideline": "https://allsa.org/wp-content/uploads/2021/08/WAO-Anaphylaxis-2020.pdf"
+    "guideline": "https://allsa.org/wp-content/uploads/2021/08/WAO-Anaphylaxis-2020.pdf",
+    "challenge": [
+      {
+        "text": "Acute skin or mucosal involvement with respiratory compromise",
+        "correct": true
+      },
+      {
+        "text": "Acute skin or mucosal involvement with hypotension or severe gastrointestinal symptoms in context",
+        "correct": true
+      },
+      {
+        "text": "Acute bronchospasm, laryngeal involvement or hypotension after a known or highly probable allergen can qualify without rash",
+        "correct": true
+      },
+      {
+        "text": "A rash is mandatory",
+        "correct": false
+      },
+      {
+        "text": "Chronic isolated urticaria meets the acute criteria",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "criteria-ortho",
+    "system": "Cardiology",
+    "scenario": "Orthostatic hypotension",
+    "basis": "Classic consensus definition",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "A sustained fall in systolic BP ≥20 mmHg or diastolic BP ≥10 mmHg within 3 minutes of standing or head-up tilt."
+      }
+    ],
+    "recall": "20 systolic or 10 diastolic within 3 minutes.",
+    "guideline": "https://www.nice.org.uk/guidance/ng136/documents/162",
+    "challenge": [
+      {
+        "text": "Systolic fall ≥20 mmHg",
+        "correct": true
+      },
+      {
+        "text": "Diastolic fall ≥10 mmHg",
+        "correct": true
+      },
+      {
+        "text": "Occurs within 3 minutes of standing or tilt",
+        "correct": true
+      },
+      {
+        "text": "A rise in systolic BP",
+        "correct": false
+      },
+      {
+        "text": "Heart rate rise alone",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "criteria-peri",
+    "system": "Cardiology",
+    "scenario": "Acute pericarditis",
+    "basis": "2025 ESC definite pericarditis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "A compatible clinical presentation with more than one additional criterion. These include a pericardial rub, PR depression or widespread ST elevation, raised CRP, new or worsening effusion, or pericardial inflammation on CMR."
+      }
+    ],
+    "recall": "Compatible presentation plus at least two additional criteria.",
+    "guideline": "https://www.escardio.org/static-file/Escardio/Guidelines/Products/Slide%20sets/2025/2025%20official%20slides_MyoPeri.pdf",
+    "challenge": [
+      {
+        "text": "Pericardial rub",
+        "correct": true
+      },
+      {
+        "text": "Widespread ST elevation or PR depression",
+        "correct": true
+      },
+      {
+        "text": "New or worsening pericardial effusion",
+        "correct": true
+      },
+      {
+        "text": "Raised CRP",
+        "correct": true
+      },
+      {
+        "text": "Isolated raised LDL",
+        "correct": false
+      },
+      {
+        "text": "Chronic stable Q waves",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "criteria-bronch",
+    "system": "Respiratory Medicine",
+    "scenario": "Bronchiectasis",
+    "basis": "ERS diagnostic framework",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "Clinically significant bronchiectasis combines compatible symptoms such as persistent productive cough or recurrent respiratory infections with bronchial dilatation on chest CT."
+      }
+    ],
+    "recall": "Chronic respiratory symptoms plus dilated bronchi on CT.",
+    "guideline": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13586304/",
+    "challenge": [
+      {
+        "text": "Compatible chronic respiratory symptoms",
+        "correct": true
+      },
+      {
+        "text": "Bronchial dilatation on CT",
+        "correct": true
+      },
+      {
+        "text": "A normal chest CT confirms the disease",
+        "correct": false
+      },
+      {
+        "text": "Peripheral eosinophilia is mandatory",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "criteria-wilson",
+    "system": "Gastroenterology and Hepatology",
+    "scenario": "Wilson disease",
+    "basis": "EASL–ERN Leipzig score",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "The Leipzig score integrates Kayser–Fleischer rings, neurological signs, ceruloplasmin, urinary or hepatic copper, Coombs-negative haemolysis and ATP7B findings. A score ≥4 establishes the diagnosis in this framework."
+      }
+    ],
+    "recall": "Copper studies, clinical clues and ATP7B findings contribute to the score.",
+    "guideline": "https://easlcampus.eu/sites/default/files/2025-03/EASL-ERN_CPG_on_Wilson%27s_Disease.pdf",
+    "challenge": [
+      {
+        "text": "Kayser–Fleischer rings",
+        "correct": true
+      },
+      {
+        "text": "Coombs-negative haemolysis",
+        "correct": true
+      },
+      {
+        "text": "Urinary copper",
+        "correct": true
+      },
+      {
+        "text": "ATP7B findings",
+        "correct": true
+      },
+      {
+        "text": "Serum ferritin",
+        "correct": false
+      },
+      {
+        "text": "Serum lipase",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "criteria-budd",
+    "system": "Gastroenterology and Hepatology",
+    "scenario": "Budd–Chiari syndrome",
+    "basis": "Hepatic venous outflow imaging",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "Demonstrate hepatic venous outflow obstruction on imaging. Doppler ultrasound is first line. Contrast CT or MRI helps when Doppler is inconclusive or to define the obstruction."
+      }
+    ],
+    "recall": "Show impaired hepatic venous outflow.",
+    "guideline": "https://www.journal-of-hepatology.eu/article/S0168-8278%2825%2902406-7/abstract",
+    "challenge": [
+      {
+        "text": "Hepatic venous outflow obstruction",
+        "correct": true
+      },
+      {
+        "text": "Doppler ultrasound as first-line imaging",
+        "correct": true
+      },
+      {
+        "text": "Contrast CT or MRI when needed",
+        "correct": true
+      },
+      {
+        "text": "Portal vein thrombosis alone",
+        "correct": false
+      },
+      {
+        "text": "Elevated bilirubin alone",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "criteria-uc",
+    "system": "Gastroenterology and Hepatology",
+    "scenario": "Ulcerative colitis",
+    "basis": "ACG clinical and endoscopic diagnosis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "Suspect UC with bloody stools, greater stool frequency or urgency. Exclude infection. Confirm using ileocolonoscopy and mucosal biopsies from affected and unaffected areas when appropriate."
+      }
+    ],
+    "recall": "Symptoms raise suspicion, biopsies and distribution support diagnosis.",
+    "guideline": "https://gi.org/journals-publications/ebgi/alkazzi_aug2025/",
+    "challenge": [
+      {
+        "text": "Exclude infectious causes",
+        "correct": true
+      },
+      {
+        "text": "Assess distribution by ileocolonoscopy",
+        "correct": true
+      },
+      {
+        "text": "Sample affected and unaffected mucosa",
+        "correct": true
+      },
+      {
+        "text": "A positive ASCA is mandatory",
+        "correct": false
+      },
+      {
+        "text": "Faecal calprotectin alone confirms UC",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "criteria-crohn",
+    "system": "Gastroenterology and Hepatology",
+    "scenario": "Crohn disease",
+    "basis": "ACG diagnostic approach",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "Integrate symptoms, ileocolonoscopy with biopsies and small-bowel imaging as appropriate. Document distribution and severity. Segmental, transmural or penetrating disease supports Crohn disease."
+      }
+    ],
+    "recall": "Biopsy and map disease beyond the colon when indicated.",
+    "guideline": "https://www.guidelinecentral.com/guideline/4623548/",
+    "challenge": [
+      {
+        "text": "Ileocolonoscopy with biopsies",
+        "correct": true
+      },
+      {
+        "text": "Small-bowel assessment when appropriate",
+        "correct": true
+      },
+      {
+        "text": "Document disease distribution",
+        "correct": true
+      },
+      {
+        "text": "Granulomas are required in every case",
+        "correct": false
+      },
+      {
+        "text": "Serum CRP alone confirms disease",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "criteria-acro",
+    "system": "Endocrinology",
+    "scenario": "Acromegaly",
+    "basis": "14th Acromegaly Consensus",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "With typical clinical features, IGF-I >1.3× the age-adjusted ULN confirms acromegaly. Repeat IGF-I and consider oral glucose tolerance testing when results are equivocal."
+      }
+    ],
+    "recall": "Typical phenotype plus age-adjusted IGF-I >1.3× ULN.",
+    "guideline": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10837217/",
+    "challenge": [
+      {
+        "text": "Typical acromegaly features",
+        "correct": true
+      },
+      {
+        "text": "Age-adjusted IGF-I >1.3× ULN",
+        "correct": true
+      },
+      {
+        "text": "Repeat testing if results are equivocal",
+        "correct": true
+      },
+      {
+        "text": "Random GH alone establishes diagnosis",
+        "correct": false
+      },
+      {
+        "text": "A pituitary incidentaloma alone confirms disease",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "criteria-phpt",
+    "system": "Endocrinology",
+    "scenario": "Hypercalcaemic primary hyperparathyroidism",
+    "basis": "Fifth International Workshop",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "Elevated albumin-adjusted calcium with elevated or inappropriately normal intact PTH on two occasions at least two weeks apart. Consider familial hypocalciuric hypercalcaemia in the differential."
+      }
+    ],
+    "recall": "High calcium with unsuppressed PTH, twice.",
+    "guideline": "https://academic.oup.com/jbmr/article/37/11/2293/7512381",
+    "challenge": [
+      {
+        "text": "Elevated albumin-adjusted calcium",
+        "correct": true
+      },
+      {
+        "text": "Elevated or inappropriately normal PTH",
+        "correct": true
+      },
+      {
+        "text": "Two measurements at least 2 weeks apart",
+        "correct": true
+      },
+      {
+        "text": "Appropriately suppressed PTH is characteristic",
+        "correct": false
+      },
+      {
+        "text": "Low calcium is required",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "criteria-sjogren",
+    "system": "Rheumatology",
+    "scenario": "Primary Sjögren disease",
+    "basis": "2016 ACR/EULAR classification",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "In eligible patients, score ≥4. Anti-SSA and a qualifying labial salivary gland biopsy score 3 each. Abnormal ocular staining, Schirmer ≤5 mm/5 min and unstimulated salivary flow ≤0.1 mL/min score 1 each."
+      }
+    ],
+    "recall": "3 points for SSA or biopsy, 1 each for objective eye and saliva tests.",
+    "guideline": "https://rheumatology.org/criteria",
+    "challenge": [
+      {
+        "text": "Anti-SSA positivity",
+        "correct": true
+      },
+      {
+        "text": "Qualifying labial salivary gland biopsy",
+        "correct": true
+      },
+      {
+        "text": "Schirmer ≤5 mm in 5 minutes",
+        "correct": true
+      },
+      {
+        "text": "Low unstimulated salivary flow",
+        "correct": true
+      },
+      {
+        "text": "Isolated anti-SSB positivity",
+        "correct": false
+      },
+      {
+        "text": "Raised serum urate",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "criteria-ttp",
+    "system": "Haematology",
+    "scenario": "Thrombotic thrombocytopenic purpura",
+    "basis": "ISTH diagnostic framework",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "Suspect TTP in thrombocytopenia with microangiopathic haemolysis. ADAMTS13 activity <10% strongly supports TTP. Obtain the sample before plasma treatment where possible, without delaying time-critical treatment."
+      }
+    ],
+    "recall": "Thrombocytopenia + microangiopathic haemolysis → check ADAMTS13.",
+    "guideline": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8146131/",
+    "challenge": [
+      {
+        "text": "Thrombocytopenia",
+        "correct": true
+      },
+      {
+        "text": "Microangiopathic haemolytic anaemia",
+        "correct": true
+      },
+      {
+        "text": "ADAMTS13 activity <10%",
+        "correct": true
+      },
+      {
+        "text": "The classic pentad is required",
+        "correct": false
+      },
+      {
+        "text": "Normal ADAMTS13 activity confirms TTP",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "criteria-dengue",
+    "system": "Infectious Diseases and Emergencies",
+    "scenario": "Severe dengue",
+    "basis": "WHO 2009 dengue severity classification",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "In dengue, any of severe plasma leakage with shock or respiratory distress, severe bleeding, or severe organ involvement qualifies as severe dengue."
+      }
+    ],
+    "recall": "Severe leakage, bleeding or organ involvement.",
+    "guideline": "https://www.cdc.gov/dengue/hcp/clinical-signs/guidelines.html",
+    "challenge": [
+      {
+        "text": "Plasma leakage with shock or respiratory distress",
+        "correct": true
+      },
+      {
+        "text": "Severe bleeding",
+        "correct": true
+      },
+      {
+        "text": "Severe organ impairment",
+        "correct": true
+      },
+      {
+        "text": "Fever alone",
+        "correct": false
+      },
+      {
+        "text": "An isolated positive dengue test",
+        "correct": false
+      }
+    ]
   }
 ]
