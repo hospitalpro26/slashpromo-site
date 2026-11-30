@@ -591,7 +591,8 @@ public final class LibraryActivity extends Activity {
     }
 
     private void backToPackSection(ToacsCategory category) {
-        if (category == ToacsCategory.CLINICAL_RESP_SECTION_B) respiratorySectionBMenu();
+        if (category == ToacsCategory.CRITERIA) diagnosticCriteria();
+        else if (category == ToacsCategory.CLINICAL_RESP_SECTION_B) respiratorySectionBMenu();
         else if (category.isLongCase()) longCasesMenu();
         else if (category.isRadiograph()) xrayMenu();
         else if (category.isCt()) ctMenu();
@@ -600,6 +601,7 @@ public final class LibraryActivity extends Activity {
     }
 
     private String packSectionLabel(ToacsCategory category) {
+        if (category == ToacsCategory.CRITERIA) return "Back to Diagnostic Criteria";
         if (category == ToacsCategory.CLINICAL_RESP_SECTION_B) return "Back to Respiratory System";
         if (category.isLongCase()) return "Back to Section A";
         if (category.isRadiograph()) return "Back to X-rays";
@@ -615,7 +617,9 @@ public final class LibraryActivity extends Activity {
 
     private void examMenu() {
         studyScreen("Exam", "Library menu", this::home);
+        addResumeStation();
         button("FCPS II TOACS", this::toacsMenu);
+        button("Diagnostic Criteria", this::diagnosticCriteria);
         button("FCPS-II Clinical", this::clinicalMenu);
     }
 
@@ -692,13 +696,13 @@ public final class LibraryActivity extends Activity {
             long currentRevision = 0;
             if (latestOnly) {
                 for (ToacsCategory category : ToacsCategory.values()) {
-                    if (category.isLongCase() != clinical) continue;
+                    if (category == ToacsCategory.CRITERIA || category.isLongCase() != clinical) continue;
                     ToacsCatalog.Entry entry = catalog.entry(category);
                     if (entry != null) currentRevision = Math.max(currentRevision, entry.manifest.optLong("version"));
                 }
             }
             for (ToacsCategory category : ToacsCategory.values()) {
-                if (category.isLongCase() != clinical) continue;
+                if (category == ToacsCategory.CRITERIA || category.isLongCase() != clinical) continue;
                 ToacsCatalog.Entry entry = catalog.entry(category);
                 if (entry == null) continue;
                 if (store.hasInstalledFiles(category)) {
@@ -841,6 +845,7 @@ public final class LibraryActivity extends Activity {
 
     private void toacsMenu() {
         studyScreen("FCPS II TOACS", "Back to Exam", this::examMenu);
+        addResumeStation();
         studyDownloadAction("Download latest Part II material", true, false);
         studyDownloadAction("Download all FCPS-II TOACS material", false, false);
         TextView categories = label("Categories", 20);
@@ -848,7 +853,7 @@ public final class LibraryActivity extends Activity {
         body.addView(categories);
         ToacsPackStore store = new ToacsPackStore(this);
         for (ToacsCategory category : ToacsCategory.values()) {
-            if (category.isLongCase() || (category.isRadiograph() && category != ToacsCategory.XRAY)) continue;
+            if (category == ToacsCategory.CRITERIA || category.isLongCase() || (category.isRadiograph() && category != ToacsCategory.XRAY)) continue;
             if (category == ToacsCategory.XRAY) {
                 menuCard("X-rays", "General, skull, spine, hip and hand packs", this::xrayMenu, true);
                 continue;
@@ -953,8 +958,11 @@ public final class LibraryActivity extends Activity {
         boolean update = store.updateAvailable(category, entry);
         long pendingId = state.jobId(category);
         if (installed) {
-            status.setText(store.installedStationCount(category) + " stations downloaded · Available offline");
-            addCategoryAction(actions, "Open stations", () -> examPractice(category.id));
+            boolean criteria = category == ToacsCategory.CRITERIA;
+            status.setText(store.installedStationCount(category)
+                    + (criteria ? " criteria cards" : " stations") + " downloaded · Available offline");
+            if (criteria) addCategoryAction(actions, "Open diagnostic criteria", this::diagnosticCriteria);
+            else addCategoryAction(actions, "Open stations", () -> examPractice(category.id));
             addCategoryAction(actions, "Remove download", () -> new AlertDialog.Builder(this)
                     .setTitle("Remove " + category.title + " download?")
                     .setMessage("Station bookmarks are kept.")
@@ -1090,21 +1098,139 @@ public final class LibraryActivity extends Activity {
         return new ToacsPackStore(this).openImage(category, path);
     }
 
-    private void examPractice(String section) {
-        ToacsCategory category = ToacsCategory.fromId(section);
-        studyScreen(category.title, packSectionLabel(category), () -> backToPackSection(category));
-        button("Manage " + category.title + " download", () -> toacsCategory(category));
-        // Refresh on entry so newly installed packs are visible without restarting.
-        stationPacks.remove(section);
-        org.json.JSONArray stations;
+    private org.json.JSONArray loadStudyCards(ToacsCategory category)
+            throws IOException, org.json.JSONException {
         try (InputStream in = new ToacsPackStore(this).openStations(category);
              ByteArrayOutputStream out = new ByteArrayOutputStream()) {
             byte[] buffer = new byte[4096];
             int count;
             while ((count = in.read(buffer)) != -1) out.write(buffer, 0, count);
-            stations = new org.json.JSONArray(out.toString("UTF-8"));
+            return new org.json.JSONArray(out.toString(java.nio.charset.StandardCharsets.UTF_8.name()));
+        }
+    }
+
+    private void diagnosticCriteria() {
+        studyScreen("Diagnostic Criteria", "Back to Exam", this::examMenu);
+        ToacsCategory category = ToacsCategory.CRITERIA;
+        if (!new ToacsPackStore(this).hasInstalledFiles(category)) {
+            body.addView(label("Download the criteria cards to study them offline.", 16));
+            button("Download diagnostic criteria", () -> toacsCategory(category));
+            return;
+        }
+        button("Manage criteria download", () -> toacsCategory(category));
+        try {
+            org.json.JSONArray cards = loadStudyCards(category);
+            java.util.Map<String, java.util.List<org.json.JSONObject>> systems = new java.util.LinkedHashMap<>();
+            for (int i = 0; i < cards.length(); i++) {
+                org.json.JSONObject card = cards.getJSONObject(i);
+                systems.computeIfAbsent(card.getString("system"), key -> new java.util.ArrayList<>()).add(card);
+            }
+            for (java.util.Map.Entry<String, java.util.List<org.json.JSONObject>> system : systems.entrySet()) {
+                String title = system.getKey();
+                java.util.List<org.json.JSONObject> items = system.getValue();
+                menuCard(title, items.size() + " criteria cards", () -> showCriteriaSystem(title, items), true);
+            }
+        } catch (IOException | org.json.JSONException error) {
+            body.addView(label("The criteria pack could not be opened.", 16));
+        }
+    }
+
+    private void showCriteriaSystem(String title, java.util.List<org.json.JSONObject> cards) {
+        studyScreen(title, "Back to Diagnostic Criteria", this::diagnosticCriteria);
+        for (org.json.JSONObject card : cards) {
+            menuCard(card.optString("scenario"), card.optString("basis"),
+                    () -> showCriteriaCard(title, cards, card), true);
+        }
+    }
+
+    private void showCriteriaCard(String system, java.util.List<org.json.JSONObject> cards, org.json.JSONObject card) {
+        studyScreen(card.optString("scenario"), "Back to " + system, () -> showCriteriaSystem(system, cards));
+        body.addView(label(card.optString("basis"), 15));
+        TextView prompt = label("Recall the criteria", 18);
+        prompt.setTextColor(0xffb42318);
+        prompt.setTypeface(null, android.graphics.Typeface.BOLD);
+        body.addView(prompt);
+        Button reveal = new Button(this);
+        reveal.setAllCaps(false);
+        reveal.setText("Reveal criteria");
+        body.addView(reveal);
+
+        LinearLayout answer = new LinearLayout(this);
+        answer.setOrientation(LinearLayout.VERTICAL);
+        answer.setPadding(dp(14), dp(12), dp(14), dp(12));
+        answer.setBackground(dashboardShape(0xffedf4ff, 10));
+        TextView criteria = label(card.optJSONArray("questions").optJSONObject(0).optString("answer"), 17);
+        criteria.setTextColor(0xff1744b6);
+        applyVivaHighlights(criteria);
+        answer.addView(criteria);
+        TextView recall = label("Memory cue", 16);
+        recall.setTypeface(null, android.graphics.Typeface.BOLD);
+        recall.setPadding(0, dp(10), 0, 0);
+        answer.addView(recall);
+        answer.addView(label(card.optString("recall"), 16));
+        TextView source = label(card.optString("guideline"), 14);
+        android.text.util.Linkify.addLinks(source, android.text.util.Linkify.WEB_URLS);
+        answer.addView(source);
+        answer.setVisibility(View.GONE);
+        body.addView(answer);
+
+        reveal.setOnClickListener(view -> {
+            boolean show = answer.getVisibility() != View.VISIBLE;
+            answer.setVisibility(show ? View.VISIBLE : View.GONE);
+            reveal.setText(show ? "Hide criteria" : "Reveal criteria");
+        });
+    }
+
+    private static final String TOACS_RESUME = "offlineStudy.toacsResume.";
+
+    private void addResumeStation() {
+        String section = prefs().getString(TOACS_RESUME + "section", "");
+        String stationId = prefs().getString(TOACS_RESUME + "id", "");
+        if (section.isEmpty() || stationId.isEmpty()) return;
+        ToacsCategory category = ToacsCategory.fromId(section);
+        int question = prefs().getInt(TOACS_RESUME + "question", 0) + 1;
+        menuCard("Resume station", category.title + " · Question " + question,
+                () -> resumeStation(category, stationId), true);
+    }
+
+    private void resumeStation(ToacsCategory category, String stationId) {
+        try {
+            org.json.JSONArray stations = loadStudyCards(category);
+            for (int i = 0; i < stations.length(); i++) {
+                org.json.JSONObject station = stations.getJSONObject(i);
+                if (!stationId.equals(station.optString("id"))) continue;
+                stationPacks.put(category.id, stations);
+                int saved = prefs().getInt(TOACS_RESUME + "question", 0);
+                int stage = 0;
+                if (category == ToacsCategory.MIXED) {
+                    stage = Math.max(0, Math.min(saved, 2));
+                } else {
+                    org.json.JSONArray questions = station.optJSONArray("questions");
+                    org.json.JSONObject question = questions == null ? null : questions.optJSONObject(saved);
+                    if (question != null && question.optString("question").equals(
+                            prefs().getString(TOACS_RESUME + "prompt", ""))) stage = saved;
+                }
+                openStation(category.id, i, stage);
+                return;
+            }
+            Toast.makeText(this, "The saved station is no longer in this pack.", Toast.LENGTH_LONG).show();
+            examPractice(category.id);
+        } catch (IOException | org.json.JSONException error) {
+            Toast.makeText(this, "Download or repair the station pack to resume.", Toast.LENGTH_LONG).show();
+            toacsCategory(category);
+        }
+    }
+
+    private void examPractice(String section) {
+        ToacsCategory category = ToacsCategory.fromId(section);
+        studyScreen(category.title, packSectionLabel(category), () -> backToPackSection(category));
+        button("Manage " + category.title + " download", () -> toacsCategory(category));
+        org.json.JSONArray stations;
+        try {
+            stations = loadStudyCards(category);
             stationPacks.put(section, stations);
         } catch (IOException | org.json.JSONException error) {
+            stationPacks.remove(section);
             body.addView(label("The station pack could not be opened.", 16));
             return;
         }
@@ -1125,6 +1251,10 @@ public final class LibraryActivity extends Activity {
     }
 
     private void openStation(String section, int number) {
+        openStation(section, number, 0);
+    }
+
+    private void openStation(String section, int number, int stage) {
         org.json.JSONArray stations = stationPacks.get(section);
         org.json.JSONObject station = stations.optJSONObject(number);
         ToacsCategory category = ToacsCategory.fromId(section);
@@ -1168,7 +1298,12 @@ public final class LibraryActivity extends Activity {
                 button("Jump to history, examination or viva", () -> showLongCaseSections(stages, category.isLongCase()));
             }
         }
-        stationPrompt(section, number, station, 0);
+        if (stage > 0) button("Restart station", () -> openStation(section, number));
+        TextView prompt = stationPrompt(section, number, station, stage);
+        if (stage > 0 && body.getParent() instanceof ScrollView) {
+            ScrollView scroll = (ScrollView) body.getParent();
+            scroll.post(() -> scroll.scrollTo(0, prompt.getTop()));
+        }
     }
 
     private void showLongCaseSections(org.json.JSONArray stages, boolean formatLongCase) {
@@ -1419,7 +1554,7 @@ public final class LibraryActivity extends Activity {
         }
     }
 
-    private void stationPrompt(String section, int number, org.json.JSONObject station, int stage) {
+    private TextView stationPrompt(String section, int number, org.json.JSONObject station, int stage) {
         String[] prompts = {"What is the most likely diagnosis and why?",
                 "Which investigations would you request?",
                 "How would you manage this patient?"};
@@ -1428,6 +1563,13 @@ public final class LibraryActivity extends Activity {
         org.json.JSONObject question = !section.equals("mixed") ? questions.optJSONObject(stage) : null;
         int stageCount = !section.equals("mixed") ? questions.length() : keys.length;
         ToacsCategory category = ToacsCategory.fromId(section);
+        if (!category.isLongCase()) {
+            prefs().edit().putString(TOACS_RESUME + "section", section)
+                    .putString(TOACS_RESUME + "id", station.optString("id"))
+                    .putInt(TOACS_RESUME + "question", stage)
+                    .putString(TOACS_RESUME + "prompt", question == null ? "" : question.optString("question"))
+                    .apply();
+        }
         TextView prompt = label(category.isLongCase() ? question.optString("question")
                 : !section.equals("mixed") ? question.optString("question") + " (" + question.optInt("marks") + " marks)"
                 : prompts[stage], 18);
@@ -1503,6 +1645,7 @@ public final class LibraryActivity extends Activity {
                 button("Back to all stations", () -> examPractice(section));
             }
         });
+        return prompt;
     }
 
     private void menuScreen(String title){endReading();generation++;layout();button("← Library menu",this::home);body.addView(label(title,24));}
