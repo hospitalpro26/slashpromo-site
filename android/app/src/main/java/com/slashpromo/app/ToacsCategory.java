@@ -32,6 +32,32 @@ enum ToacsCategory {
     TB_EXTRA("tbextra", "TB · Extrapulmonary TB", 16),
     TB_GUIDES("tbguides", "TB · Latest Guidelines", 5),
     TB_RADIOLOGY("tbradiology", "TB · Radiology", 7),
+    HEPA("hepa", "Hepatitis A", 32),
+    HEPB("hepb", "Hepatitis B", 57),
+    HEPC("hepc", "Hepatitis C", 57),
+    HEPD("hepd", "Hepatitis D", 57),
+    HEPE("hepe", "Hepatitis E", 57),
+    HEPHCC("hephcc", "Hepatocellular carcinoma", 32),
+    HEPTRANSPLANT("heptransplant", "Liver transplantation", 32),
+    HEPBIOPSY("hepbiopsy", "Liver biopsy", 32),
+    HEPTIPS("heptips", "TIPS", 32),
+    HEPASCITES("hepascites", "Ascites & hydrothorax", 32),
+    HEPVARICES("hepvarices", "Varices & portal hypertension", 32),
+    HEPENCEPH("hepenceph", "Hepatic encephalopathy", 32),
+    HEPAIH("hepaih", "Autoimmune hepatitis", 32),
+    HEPPBC("heppbc", "Primary biliary cholangitis", 32),
+    HEPPSC("heppsc", "Primary sclerosing cholangitis", 32),
+    HEPMASLD("hepmasld", "MASLD & MASH", 32),
+    HEPALD("hepald", "Alcohol-associated liver disease", 32),
+    HEPWILSON("hepwilson", "Wilson disease", 32),
+    HEPIRON("hepiron", "Haemochromatosis", 32),
+    HEPDILI("hepdili", "Drug-induced liver injury", 32),
+    HEPALF("hepalf", "Acute liver failure", 32),
+    HEPHRS("hephrs", "Hepatorenal syndrome & AKI", 32),
+    HEPSBP("hepsbp", "Spontaneous bacterial peritonitis", 32),
+    HEPCIRRHOSIS("hepcirrhosis", "Cirrhosis & integrated care", 32),
+    HEPVASCULAR("hepvascular", "Budd–Chiari & vascular liver disease", 32),
+    HEPMIXED("hepmixed", "Mixed hepatology exam", 100),
     CRITERIA("criteria", "Diagnostic Criteria", 52);
 
     final String id;
@@ -47,6 +73,8 @@ enum ToacsCategory {
     String stationFileName() {
         return this == MIXED ? "toacs.json" : "toacs-" + id + ".json";
     }
+
+    boolean isHepatology() { return name().startsWith("HEP") && this != HEPATOBILIARYCT; }
 
     boolean isTuberculosis() { return id.startsWith("tb"); }
 

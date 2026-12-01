@@ -1,0 +1,2264 @@
+[
+  {
+    "id": "SV-HEPC-T01",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Hepatitis C · Main topic & pathology",
+    "scenario": "Main topic & pathology",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Main topic & pathology — explain the approach",
+        "answer": "HCV is an RNA virus transmitted mainly through blood exposure. Acute infection may be asymptomatic and can become chronic. Chronic inflammation leads to fibrosis, cirrhosis and HCC. Modern direct-acting antiviral combinations usually achieve cure; cure does not confer immunity and antibody often remains positive."
+      },
+      {
+        "question": "Which result establishes current HCV infection after a reactive antibody test?",
+        "answer": "Detectable HCV RNA. Antibody indicates exposure; RNA establishes viraemia."
+      },
+      {
+        "question": "Why can anti-HCV remain positive after cure?",
+        "answer": "Antibodies often persist. Use RNA, not antibody, to assess cure or reinfection."
+      },
+      {
+        "question": "What defines SVR12 after HCV therapy?",
+        "answer": "Undetectable HCV RNA at least 12 weeks after completion. SVR12 is the standard virological cure endpoint."
+      },
+      {
+        "question": "Is an effective routinely available HCV vaccine established?",
+        "answer": "No. Vaccinate susceptible patients against HAV/HBV, not HCV."
+      },
+      {
+        "question": "Which test is useful after recent exposure before antibodies develop?",
+        "answer": "HCV RNA. RNA becomes detectable earlier than anti-HCV."
+      },
+      {
+        "question": "Should confirmed acute HCV generally wait months for spontaneous clearance before treatment?",
+        "answer": "No, a test-and-treat approach is recommended. Current HCV guidance supports treatment after diagnosis of viraemia."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Which result establishes current HCV infection after a reactive antibody test? → Detectable HCV RNA",
+        "correct": true,
+        "explanation": "Correct answer: Detectable HCV RNA. Antibody indicates exposure; RNA establishes viraemia."
+      },
+      {
+        "text": "Why can anti-HCV remain positive after cure? → All treated patients relapse",
+        "correct": false,
+        "explanation": "Correct answer: Antibodies often persist. Use RNA, not antibody, to assess cure or reinfection."
+      },
+      {
+        "text": "What defines SVR12 after HCV therapy? → Undetectable HCV RNA at least 12 weeks after completion",
+        "correct": true,
+        "explanation": "Correct answer: Undetectable HCV RNA at least 12 weeks after completion. SVR12 is the standard virological cure endpoint."
+      },
+      {
+        "text": "Is an effective routinely available HCV vaccine established? → Yes as part of HBV vaccine",
+        "correct": false,
+        "explanation": "Correct answer: No. Vaccinate susceptible patients against HAV/HBV, not HCV."
+      }
+    ],
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-T02",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Hepatitis C · Investigations & diagnosis",
+    "scenario": "Investigations & diagnosis",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Investigations & diagnosis — explain the approach",
+        "answer": "Use antibody screening with reflex HCV RNA to establish current infection. In recent exposure or immunosuppression, RNA may be needed despite negative antibody. Assess CBC, liver tests, INR when indicated, eGFR, fibrosis/cirrhosis and pregnancy status. Check HBV triple serology and HIV. Review all drugs and supplements. Genotype/resistance testing is regimen- and setting-dependent, not universally required for uncomplicated pangenotypic care."
+      },
+      {
+        "question": "Which pretreatment assessment identifies advanced fibrosis?",
+        "answer": "FIB-4 and/or elastography with clinical assessment. Fibrosis staging determines regimen eligibility and long-term surveillance."
+      },
+      {
+        "question": "Which tests should be included before DAA treatment?",
+        "answer": "HBV serology and HIV testing. Coinfections affect management and HBV reactivation risk."
+      },
+      {
+        "question": "What must be reviewed before prescribing DAAs?",
+        "answer": "All medicines and supplements for interactions. Acid suppressants, anticonvulsants, rifamycins and supplements may interact."
+      },
+      {
+        "question": "Why is rifampicin problematic with many DAAs?",
+        "answer": "It induces drug metabolism and reduces exposure. Strong enzyme/transporter induction can cause treatment failure."
+      },
+      {
+        "question": "What important interaction concerns sofosbuvir and amiodarone?",
+        "answer": "Severe symptomatic bradycardia. Avoid the combination where possible and follow product-specific guidance."
+      },
+      {
+        "question": "What can acid suppression do to velpatasvir absorption?",
+        "answer": "Reduce absorption. Check product instructions before PPIs, H2 blockers or antacids."
+      },
+      {
+        "question": "Does HCV cure provide immunity to reinfection?",
+        "answer": "No. Risk reduction and RNA testing remain important."
+      },
+      {
+        "question": "What is the role of genotype testing in all simplified noncirrhotic pangenotypic treatment?",
+        "answer": "It is not always required. Some regimens and cirrhosis/retreatment settings still require genotype or resistance information."
+      },
+      {
+        "question": "Why does genotype 3 with compensated cirrhosis require regimen-specific assessment?",
+        "answer": "Baseline NS5A resistance may affect SOF/VEL selection. Follow the cirrhosis pathway rather than the noncirrhotic shortcut."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Which pretreatment assessment identifies advanced fibrosis? → FIB-4 and/or elastography with clinical assessment",
+        "correct": true,
+        "explanation": "Correct answer: FIB-4 and/or elastography with clinical assessment. Fibrosis staging determines regimen eligibility and long-term surveillance."
+      },
+      {
+        "text": "Which tests should be included before DAA treatment? → Only ESR",
+        "correct": false,
+        "explanation": "Correct answer: HBV serology and HIV testing. Coinfections affect management and HBV reactivation risk."
+      },
+      {
+        "text": "What must be reviewed before prescribing DAAs? → All medicines and supplements for interactions",
+        "correct": true,
+        "explanation": "Correct answer: All medicines and supplements for interactions. Acid suppressants, anticonvulsants, rifamycins and supplements may interact."
+      },
+      {
+        "text": "Why is rifampicin problematic with many DAAs? → It always raises DAA levels",
+        "correct": false,
+        "explanation": "Correct answer: It induces drug metabolism and reduces exposure. Strong enzyme/transporter induction can cause treatment failure."
+      }
+    ],
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-T03",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Hepatitis C · Exam approach",
+    "scenario": "Exam approach",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Exam approach — explain the approach",
+        "answer": "Confirm viraemia, determine prior treatment and compensated versus decompensated disease, check interactions and select the appropriate pathway. Explain adherence, adverse effects and SVR12 testing. Do not exclude treatment solely for ongoing injection drug use; offer harm reduction. Patients with cirrhosis continue HCC and portal hypertension surveillance after cure."
+      },
+      {
+        "question": "What is a standard simplified regimen for eligible treatment-naive noncirrhotic adults?",
+        "answer": "Glecaprevir/pibrentasvir for 8 weeks with food. G/P is a pangenotypic combination; check eligibility and interactions."
+      },
+      {
+        "question": "What is the standard adult daily G/P dose?",
+        "answer": "300 mg/120 mg. The total daily adult dose is 300/120 mg, taken with food."
+      },
+      {
+        "question": "What is another simplified regimen for eligible noncirrhotic adults?",
+        "answer": "Sofosbuvir/velpatasvir for 12 weeks. SOF/VEL is a pangenotypic two-drug regimen."
+      },
+      {
+        "question": "What is the usual adult SOF/VEL daily dose?",
+        "answer": "400 mg/100 mg. Fixed-dose SOF/VEL is 400/100 mg once daily."
+      },
+      {
+        "question": "Which drug class should be avoided in decompensated cirrhosis?",
+        "answer": "NS3/4A protease inhibitors. Regimens containing a -previr are not recommended with decompensation."
+      },
+      {
+        "question": "Which regimen may a specialist select for ribavirin-eligible decompensated HCV?",
+        "answer": "SOF/VEL plus ribavirin for 12 weeks. Decompensated disease requires specialist and transplant assessment."
+      },
+      {
+        "question": "For ribavirin-ineligible decompensated HCV, a recommended option is?",
+        "answer": "SOF/VEL for 24 weeks. This is outside the simplified pathway."
+      },
+      {
+        "question": "How should a cured patient with continuing exposure risk be screened?",
+        "answer": "Periodic HCV RNA testing. Antibody remains positive and cannot identify reinfection."
+      },
+      {
+        "question": "Is ongoing injection drug use by itself a reason to deny DAA treatment?",
+        "answer": "No. Treat infection while providing harm reduction and adherence support."
+      },
+      {
+        "question": "What intervention reduces HCV transmission among people who inject drugs?",
+        "answer": "Sterile injecting equipment and opioid agonist treatment where appropriate. Harm reduction complements antiviral treatment."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What is a standard simplified regimen for eligible treatment-naive noncirrhotic adults? → Glecaprevir/pibrentasvir for 8 weeks with food",
+        "correct": true,
+        "explanation": "Correct answer: Glecaprevir/pibrentasvir for 8 weeks with food. G/P is a pangenotypic combination; check eligibility and interactions."
+      },
+      {
+        "text": "What is the standard adult daily G/P dose? → 100 mg/40 mg",
+        "correct": false,
+        "explanation": "Correct answer: 300 mg/120 mg. The total daily adult dose is 300/120 mg, taken with food."
+      },
+      {
+        "text": "What is another simplified regimen for eligible noncirrhotic adults? → Sofosbuvir/velpatasvir for 12 weeks",
+        "correct": true,
+        "explanation": "Correct answer: Sofosbuvir/velpatasvir for 12 weeks. SOF/VEL is a pangenotypic two-drug regimen."
+      },
+      {
+        "text": "What is the usual adult SOF/VEL daily dose? → 300 mg/120 mg",
+        "correct": false,
+        "explanation": "Correct answer: 400 mg/100 mg. Fixed-dose SOF/VEL is 400/100 mg once daily."
+      }
+    ],
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-T04",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Hepatitis C · Extrahepatic complications",
+    "scenario": "Extrahepatic complications",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Extrahepatic complications — explain the approach",
+        "answer": "Important associations include mixed cryoglobulinaemic vasculitis (purpura, arthralgia, neuropathy, low C4), MPGN, B-cell lymphoma, porphyria cutanea tarda and lichen planus. Severe renal or systemic vasculitis needs specialist immune therapy alongside antiviral cure. Extrahepatic disease can justify urgent treatment even without advanced liver fibrosis."
+      },
+      {
+        "question": "What explains palpable purpura, arthralgia and glomerulonephritis in HCV?",
+        "answer": "Mixed cryoglobulinaemic vasculitis. Immune-complex disease is a key extrahepatic HCV complication."
+      },
+      {
+        "question": "Which complement result commonly supports HCV cryoglobulinaemia?",
+        "answer": "Low C4. Complement consumption, especially C4, supports the pattern."
+      },
+      {
+        "question": "Which kidney lesion is classically linked to HCV cryoglobulinaemia?",
+        "answer": "Membranoproliferative glomerulonephritis. Immune complexes can produce an MPGN pattern."
+      },
+      {
+        "question": "How is organ-threatening HCV cryoglobulinaemic vasculitis managed?",
+        "answer": "DAAs plus specialist immunotherapy such as rituximab when indicated. Severe renal or systemic disease may need immunosuppression/plasma exchange in addition to viral cure."
+      },
+      {
+        "question": "Which skin disorder is associated with HCV and photosensitive blistering?",
+        "answer": "Porphyria cutanea tarda. PCT and lichen planus are recognized associations."
+      },
+      {
+        "question": "Which haematological malignancy is associated with chronic HCV?",
+        "answer": "B-cell non-Hodgkin lymphoma. Chronic antigenic stimulation contributes to some B-cell lymphomas."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What explains palpable purpura, arthralgia and glomerulonephritis in HCV? → Mixed cryoglobulinaemic vasculitis",
+        "correct": true,
+        "explanation": "Correct answer: Mixed cryoglobulinaemic vasculitis. Immune-complex disease is a key extrahepatic HCV complication."
+      },
+      {
+        "text": "Which complement result commonly supports HCV cryoglobulinaemia? → High C4 in every case",
+        "correct": false,
+        "explanation": "Correct answer: Low C4. Complement consumption, especially C4, supports the pattern."
+      },
+      {
+        "text": "Which kidney lesion is classically linked to HCV cryoglobulinaemia? → Membranoproliferative glomerulonephritis",
+        "correct": true,
+        "explanation": "Correct answer: Membranoproliferative glomerulonephritis. Immune complexes can produce an MPGN pattern."
+      },
+      {
+        "text": "How is organ-threatening HCV cryoglobulinaemic vasculitis managed? → Antihistamines alone",
+        "correct": false,
+        "explanation": "Correct answer: DAAs plus specialist immunotherapy such as rituximab when indicated. Severe renal or systemic disease may need immunosuppression/plasma exchange in addition to viral cure."
+      }
+    ],
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-T05",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Hepatitis C · Treatment",
+    "scenario": "Treatment",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Treatment — explain the approach",
+        "answer": "For eligible treatment-naive adults without cirrhosis, common simplified options are glecaprevir/pibrentasvir 300/120 mg daily with food for 8 weeks or sofosbuvir/velpatasvir 400/100 mg daily for 12 weeks. These are not universal regimens for every patient. Avoid protease inhibitors in decompensated cirrhosis; specialist options include SOF/VEL plus ribavirin for 12 weeks, or SOF/VEL for 24 weeks if ribavirin-ineligible. Review renal function, HBV reactivation and interactions, especially rifampicin, acid suppressants and amiodarone. Confirm SVR ≥12 weeks after completion."
+      },
+      {
+        "question": "What is a standard simplified regimen for eligible treatment-naive noncirrhotic adults?",
+        "answer": "Glecaprevir/pibrentasvir for 8 weeks with food. G/P is a pangenotypic combination; check eligibility and interactions."
+      },
+      {
+        "question": "What is the standard adult daily G/P dose?",
+        "answer": "300 mg/120 mg. The total daily adult dose is 300/120 mg, taken with food."
+      },
+      {
+        "question": "What is another simplified regimen for eligible noncirrhotic adults?",
+        "answer": "Sofosbuvir/velpatasvir for 12 weeks. SOF/VEL is a pangenotypic two-drug regimen."
+      },
+      {
+        "question": "What is the usual adult SOF/VEL daily dose?",
+        "answer": "400 mg/100 mg. Fixed-dose SOF/VEL is 400/100 mg once daily."
+      },
+      {
+        "question": "Which drug class should be avoided in decompensated cirrhosis?",
+        "answer": "NS3/4A protease inhibitors. Regimens containing a -previr are not recommended with decompensation."
+      },
+      {
+        "question": "Which regimen may a specialist select for ribavirin-eligible decompensated HCV?",
+        "answer": "SOF/VEL plus ribavirin for 12 weeks. Decompensated disease requires specialist and transplant assessment."
+      },
+      {
+        "question": "For ribavirin-ineligible decompensated HCV, a recommended option is?",
+        "answer": "SOF/VEL for 24 weeks. This is outside the simplified pathway."
+      },
+      {
+        "question": "Is routine antiviral post-exposure prophylaxis recommended after HCV needlestick exposure?",
+        "answer": "No; arrange baseline and follow-up testing. There is no recommended HCV PEP regimen."
+      },
+      {
+        "question": "What should be done when HCV RNA recurs after SVR?",
+        "answer": "Evaluate reinfection versus relapse and select retreatment accordingly. Exposure history, timing and specialist virology guide retreatment."
+      },
+      {
+        "question": "What should happen if ALT rises during DAAs in an HBsAg-positive patient?",
+        "answer": "Assess HBV reactivation and other causes urgently. HBV DNA monitoring/prophylaxis should be planned before DAAs."
+      },
+      {
+        "question": "How does HIV coinfection affect HCV treatment?",
+        "answer": "Treat HCV while checking antiretroviral interactions. Modern DAA efficacy is high with suitable regimens."
+      },
+      {
+        "question": "Which metabolic issue may occur after DAA initiation in a patient on diabetes medication?",
+        "answer": "Hypoglycaemia as glycaemic control improves. Monitor glucose and adjust diabetes medicines when necessary."
+      },
+      {
+        "question": "Which monitoring issue matters in a patient taking warfarin during HCV treatment?",
+        "answer": "INR may change. Improved hepatic function and interactions can alter anticoagulation requirements."
+      },
+      {
+        "question": "Does severe renal impairment automatically exclude all modern DAA therapy?",
+        "answer": "No; select an appropriate regimen and adjust ribavirin if used. Recommended DAA regimens can be used in kidney disease under current guidance."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What is a standard simplified regimen for eligible treatment-naive noncirrhotic adults? → Glecaprevir/pibrentasvir for 8 weeks with food",
+        "correct": true,
+        "explanation": "Correct answer: Glecaprevir/pibrentasvir for 8 weeks with food. G/P is a pangenotypic combination; check eligibility and interactions."
+      },
+      {
+        "text": "What is the standard adult daily G/P dose? → 100 mg/40 mg",
+        "correct": false,
+        "explanation": "Correct answer: 300 mg/120 mg. The total daily adult dose is 300/120 mg, taken with food."
+      },
+      {
+        "text": "What is another simplified regimen for eligible noncirrhotic adults? → Sofosbuvir/velpatasvir for 12 weeks",
+        "correct": true,
+        "explanation": "Correct answer: Sofosbuvir/velpatasvir for 12 weeks. SOF/VEL is a pangenotypic two-drug regimen."
+      },
+      {
+        "text": "What is the usual adult SOF/VEL daily dose? → 300 mg/120 mg",
+        "correct": false,
+        "explanation": "Correct answer: 400 mg/100 mg. Fixed-dose SOF/VEL is 400/100 mg once daily."
+      }
+    ],
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-T06",
+    "kind": "topic",
+    "section": "pregnancy",
+    "title": "Hepatitis C · Pregnancy",
+    "scenario": "Pregnancy",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Pregnancy — explain the approach",
+        "answer": "Treat before conception when feasible. DAA pregnancy evidence remains limited; AASLD/IDSA allows individual specialist discussion rather than claiming universal safety or an absolute prohibition. Ribavirin is teratogenic: avoid pregnancy during treatment and for 6 months after exposure by a woman or male partner. Assess RNA and liver tests in pregnancy; pruritus/jaundice warrants bile-acid evaluation for ICP. Caesarean delivery is not routinely indicated solely for HCV. Breastfeeding is generally allowed unless nipples are cracked/bleeding, with separate HIV considerations. Exposed infants need recommended RNA follow-up."
+      },
+      {
+        "question": "What is the preferred timing of HCV treatment when planning pregnancy?",
+        "answer": "Before pregnancy when feasible. Preconception cure prevents maternal viraemia during pregnancy."
+      },
+      {
+        "question": "What is the current approach to DAAs during pregnancy?",
+        "answer": "Individual specialist discussion because pregnancy data remain limited. AASLD/IDSA allows individual consideration; routine treatment solely to prevent transmission is not established."
+      },
+      {
+        "question": "Which HCV drug is teratogenic?",
+        "answer": "Ribavirin. Ribavirin must not be used in pregnancy."
+      },
+      {
+        "question": "How long must pregnancy be avoided after ribavirin exposure by a woman or male partner?",
+        "answer": "6 months. The teratogenic risk persists after treatment; follow contraception and testing guidance."
+      },
+      {
+        "question": "Which HCV pregnancy assessment is recommended initially?",
+        "answer": "HCV RNA and liver tests. Assess viraemia and liver disease severity early in antenatal care."
+      },
+      {
+        "question": "A pregnant woman with HCV develops pruritus and jaundice. Which additional diagnosis needs evaluation?",
+        "answer": "Intrahepatic cholestasis of pregnancy. Check bile acids and involve obstetrics; HCV is associated with ICP."
+      },
+      {
+        "question": "Does HCV alone usually prohibit breastfeeding?",
+        "answer": "No, unless nipples are cracked or bleeding; consider HIV guidance separately. Breastfeeding itself is not a proven HCV transmission route."
+      },
+      {
+        "question": "Is caesarean section routinely recommended solely for maternal HCV?",
+        "answer": "No. Delivery mode is based on obstetric indications."
+      },
+      {
+        "question": "Which infant test does CDC recommend at age 2–6 months after perinatal exposure?",
+        "answer": "Nucleic acid testing for HCV RNA. Maternal antibody can persist, so early infant testing uses RNA."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What is the preferred timing of HCV treatment when planning pregnancy? → Before pregnancy when feasible",
+        "correct": true,
+        "explanation": "Correct answer: Before pregnancy when feasible. Preconception cure prevents maternal viraemia during pregnancy."
+      },
+      {
+        "text": "What is the current approach to DAAs during pregnancy? → Routine mandatory treatment for all",
+        "correct": false,
+        "explanation": "Correct answer: Individual specialist discussion because pregnancy data remain limited. AASLD/IDSA allows individual consideration; routine treatment solely to prevent transmission is not established."
+      },
+      {
+        "text": "Which HCV drug is teratogenic? → Ribavirin",
+        "correct": true,
+        "explanation": "Correct answer: Ribavirin. Ribavirin must not be used in pregnancy."
+      },
+      {
+        "text": "How long must pregnancy be avoided after ribavirin exposure by a woman or male partner? → 24 hours",
+        "correct": false,
+        "explanation": "Correct answer: 6 months. The teratogenic risk persists after treatment; follow contraception and testing guidance."
+      }
+    ],
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-T07",
+    "kind": "topic",
+    "section": "guidelines",
+    "title": "Hepatitis C · Guidelines & prevention",
+    "scenario": "Guidelines & prevention",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Guidelines & prevention — explain the approach",
+        "answer": "AASLD/IDSA is living guidance, checked December 2026. Use the correct simplified, cirrhosis, decompensation or retreatment pathway. SVR12 confirms cure; reinfection testing uses RNA rather than antibody. No HCV vaccine or recommended routine antiviral needlestick PEP exists. HCC surveillance remains necessary in established cirrhosis after cure."
+      },
+      {
+        "question": "Which guidance supports this card, and what are its limits?",
+        "answer": "AASLD/IDSA living guidance checked December 2026. Reviewed 1 December 2026. This is a dated study summary, not a claim that every recommendation is universal. Check local availability, contraindications and newer guidance before prescribing.\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/"
+      },
+      {
+        "question": "What happens to HCC risk after SVR in established cirrhosis?",
+        "answer": "It falls but surveillance remains necessary. Cure does not erase advanced fibrosis-related cancer risk."
+      },
+      {
+        "question": "What surveillance is commonly recommended for HCV cirrhosis after cure?",
+        "answer": "Liver ultrasound with AFP every 6 months under AASLD guidance. Continue cirrhosis care even after SVR."
+      },
+      {
+        "question": "Is normal ALT sufficient to exclude chronic HCV?",
+        "answer": "No. Viraemia can persist despite normal transaminases."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What happens to HCC risk after SVR in established cirrhosis? → It falls but surveillance remains necessary",
+        "correct": true,
+        "explanation": "Correct answer: It falls but surveillance remains necessary. Cure does not erase advanced fibrosis-related cancer risk."
+      },
+      {
+        "text": "What surveillance is commonly recommended for HCV cirrhosis after cure? → Annual antibody only",
+        "correct": false,
+        "explanation": "Correct answer: Liver ultrasound with AFP every 6 months under AASLD guidance. Continue cirrhosis care even after SVR."
+      },
+      {
+        "text": "Is normal ALT sufficient to exclude chronic HCV? → No",
+        "correct": true,
+        "explanation": "Correct answer: No. Viraemia can persist despite normal transaminases."
+      },
+      {
+        "text": "What happens to HCC risk after SVR in established cirrhosis? → It becomes zero immediately",
+        "correct": false,
+        "explanation": "Correct answer: It falls but surveillance remains necessary. Cure does not erase advanced fibrosis-related cancer risk."
+      }
+    ],
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-Q001",
+    "kind": "mcq",
+    "title": "Which result establishes current HCV infection after a reactive antibody test?",
+    "scenario": "Which result establishes current HCV infection after a reactive antibody test?",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which result establishes current HCV infection after a reactive antibody test?",
+        "answer": "Detectable HCV RNA. Antibody indicates exposure; RNA establishes viraemia."
+      }
+    ],
+    "options": [
+      {
+        "text": "Detectable HCV RNA",
+        "correct": true
+      },
+      {
+        "text": "Anti-HCV alone",
+        "correct": false
+      },
+      {
+        "text": "Raised ALT alone",
+        "correct": false
+      },
+      {
+        "text": "Anti-HBs",
+        "correct": false
+      }
+    ],
+    "explanation": "Antibody indicates exposure; RNA establishes viraemia.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-Q002",
+    "kind": "mcq",
+    "title": "Why can anti-HCV remain positive after cure?",
+    "scenario": "Why can anti-HCV remain positive after cure?",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Why can anti-HCV remain positive after cure?",
+        "answer": "Antibodies often persist. Use RNA, not antibody, to assess cure or reinfection."
+      }
+    ],
+    "options": [
+      {
+        "text": "Antibodies often persist",
+        "correct": true
+      },
+      {
+        "text": "All treated patients relapse",
+        "correct": false
+      },
+      {
+        "text": "The vaccine produces it",
+        "correct": false
+      },
+      {
+        "text": "RNA must remain positive",
+        "correct": false
+      }
+    ],
+    "explanation": "Use RNA, not antibody, to assess cure or reinfection.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-Q003",
+    "kind": "mcq",
+    "title": "What defines SVR12 after HCV therapy?",
+    "scenario": "What defines SVR12 after HCV therapy?",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What defines SVR12 after HCV therapy?",
+        "answer": "Undetectable HCV RNA at least 12 weeks after completion. SVR12 is the standard virological cure endpoint."
+      }
+    ],
+    "options": [
+      {
+        "text": "Undetectable HCV RNA at least 12 weeks after completion",
+        "correct": true
+      },
+      {
+        "text": "Normal ALT on day 7",
+        "correct": false
+      },
+      {
+        "text": "Negative antibody at 4 weeks",
+        "correct": false
+      },
+      {
+        "text": "Normal ultrasound at completion",
+        "correct": false
+      }
+    ],
+    "explanation": "SVR12 is the standard virological cure endpoint.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-Q004",
+    "kind": "mcq",
+    "title": "What is a standard simplified regimen for eligible treatment-naive noncirrhotic adults?",
+    "scenario": "What is a standard simplified regimen for eligible treatment-naive noncirrhotic adults?",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is a standard simplified regimen for eligible treatment-naive noncirrhotic adults?",
+        "answer": "Glecaprevir/pibrentasvir for 8 weeks with food. G/P is a pangenotypic combination; check eligibility and interactions."
+      }
+    ],
+    "options": [
+      {
+        "text": "Glecaprevir/pibrentasvir for 8 weeks with food",
+        "correct": true
+      },
+      {
+        "text": "Entecavir for 8 weeks",
+        "correct": false
+      },
+      {
+        "text": "Sofosbuvir alone for 4 weeks",
+        "correct": false
+      },
+      {
+        "text": "Ribavirin alone for 12 weeks",
+        "correct": false
+      }
+    ],
+    "explanation": "G/P is a pangenotypic combination; check eligibility and interactions.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-Q005",
+    "kind": "mcq",
+    "title": "What is the standard adult daily G/P dose?",
+    "scenario": "What is the standard adult daily G/P dose?",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the standard adult daily G/P dose?",
+        "answer": "300 mg/120 mg. The total daily adult dose is 300/120 mg, taken with food."
+      }
+    ],
+    "options": [
+      {
+        "text": "300 mg/120 mg",
+        "correct": true
+      },
+      {
+        "text": "100 mg/40 mg",
+        "correct": false
+      },
+      {
+        "text": "400 mg/100 mg",
+        "correct": false
+      },
+      {
+        "text": "90 mg/400 mg",
+        "correct": false
+      }
+    ],
+    "explanation": "The total daily adult dose is 300/120 mg, taken with food.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-Q006",
+    "kind": "mcq",
+    "title": "What is another simplified regimen for eligible noncirrhotic adults?",
+    "scenario": "What is another simplified regimen for eligible noncirrhotic adults?",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is another simplified regimen for eligible noncirrhotic adults?",
+        "answer": "Sofosbuvir/velpatasvir for 12 weeks. SOF/VEL is a pangenotypic two-drug regimen."
+      }
+    ],
+    "options": [
+      {
+        "text": "Sofosbuvir/velpatasvir for 12 weeks",
+        "correct": true
+      },
+      {
+        "text": "Tenofovir for 12 weeks",
+        "correct": false
+      },
+      {
+        "text": "Interferon alone for 2 weeks",
+        "correct": false
+      },
+      {
+        "text": "Velpatasvir alone for 8 weeks",
+        "correct": false
+      }
+    ],
+    "explanation": "SOF/VEL is a pangenotypic two-drug regimen.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-Q007",
+    "kind": "mcq",
+    "title": "What is the usual adult SOF/VEL daily dose?",
+    "scenario": "What is the usual adult SOF/VEL daily dose?",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the usual adult SOF/VEL daily dose?",
+        "answer": "400 mg/100 mg. Fixed-dose SOF/VEL is 400/100 mg once daily."
+      }
+    ],
+    "options": [
+      {
+        "text": "400 mg/100 mg",
+        "correct": true
+      },
+      {
+        "text": "300 mg/120 mg",
+        "correct": false
+      },
+      {
+        "text": "25 mg/200 mg",
+        "correct": false
+      },
+      {
+        "text": "600 mg/50 mg",
+        "correct": false
+      }
+    ],
+    "explanation": "Fixed-dose SOF/VEL is 400/100 mg once daily.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-Q008",
+    "kind": "mcq",
+    "title": "Which drug class should be avoided in decompensated cirrhosis?",
+    "scenario": "Which drug class should be avoided in decompensated cirrhosis?",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which drug class should be avoided in decompensated cirrhosis?",
+        "answer": "NS3/4A protease inhibitors. Regimens containing a -previr are not recommended with decompensation."
+      }
+    ],
+    "options": [
+      {
+        "text": "NS3/4A protease inhibitors",
+        "correct": true
+      },
+      {
+        "text": "All NS5A inhibitors",
+        "correct": false
+      },
+      {
+        "text": "All lactulose preparations",
+        "correct": false
+      },
+      {
+        "text": "All nucleotide analogues",
+        "correct": false
+      }
+    ],
+    "explanation": "Regimens containing a -previr are not recommended with decompensation.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-Q009",
+    "kind": "mcq",
+    "title": "Which regimen may a specialist select for ribavirin-eligible decompensated HCV?",
+    "scenario": "Which regimen may a specialist select for ribavirin-eligible decompensated HCV?",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which regimen may a specialist select for ribavirin-eligible decompensated HCV?",
+        "answer": "SOF/VEL plus ribavirin for 12 weeks. Decompensated disease requires specialist and transplant assessment."
+      }
+    ],
+    "options": [
+      {
+        "text": "SOF/VEL plus ribavirin for 12 weeks",
+        "correct": true
+      },
+      {
+        "text": "G/P for 4 weeks",
+        "correct": false
+      },
+      {
+        "text": "Entecavir alone",
+        "correct": false
+      },
+      {
+        "text": "Ribavirin alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Decompensated disease requires specialist and transplant assessment.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-Q010",
+    "kind": "mcq",
+    "title": "For ribavirin-ineligible decompensated HCV, a recommended option is?",
+    "scenario": "For ribavirin-ineligible decompensated HCV, a recommended option is?",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "For ribavirin-ineligible decompensated HCV, a recommended option is?",
+        "answer": "SOF/VEL for 24 weeks. This is outside the simplified pathway."
+      }
+    ],
+    "options": [
+      {
+        "text": "SOF/VEL for 24 weeks",
+        "correct": true
+      },
+      {
+        "text": "G/P for 24 weeks",
+        "correct": false
+      },
+      {
+        "text": "SOF alone for 6 weeks",
+        "correct": false
+      },
+      {
+        "text": "No antiviral treatment ever",
+        "correct": false
+      }
+    ],
+    "explanation": "This is outside the simplified pathway.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-Q011",
+    "kind": "mcq",
+    "title": "Which pretreatment assessment identifies advanced fibrosis?",
+    "scenario": "Which pretreatment assessment identifies advanced fibrosis?",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which pretreatment assessment identifies advanced fibrosis?",
+        "answer": "FIB-4 and/or elastography with clinical assessment. Fibrosis staging determines regimen eligibility and long-term surveillance."
+      }
+    ],
+    "options": [
+      {
+        "text": "FIB-4 and/or elastography with clinical assessment",
+        "correct": true
+      },
+      {
+        "text": "Anti-HCV titre alone",
+        "correct": false
+      },
+      {
+        "text": "Serum amylase alone",
+        "correct": false
+      },
+      {
+        "text": "Urine dipstick alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Fibrosis staging determines regimen eligibility and long-term surveillance.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-Q012",
+    "kind": "mcq",
+    "title": "Which tests should be included before DAA treatment?",
+    "scenario": "Which tests should be included before DAA treatment?",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which tests should be included before DAA treatment?",
+        "answer": "HBV serology and HIV testing. Coinfections affect management and HBV reactivation risk."
+      }
+    ],
+    "options": [
+      {
+        "text": "HBV serology and HIV testing",
+        "correct": true
+      },
+      {
+        "text": "Only ESR",
+        "correct": false
+      },
+      {
+        "text": "Only anti-HAV IgM",
+        "correct": false
+      },
+      {
+        "text": "Only serum ammonia",
+        "correct": false
+      }
+    ],
+    "explanation": "Coinfections affect management and HBV reactivation risk.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-Q013",
+    "kind": "mcq",
+    "title": "What must be reviewed before prescribing DAAs?",
+    "scenario": "What must be reviewed before prescribing DAAs?",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What must be reviewed before prescribing DAAs?",
+        "answer": "All medicines and supplements for interactions. Acid suppressants, anticonvulsants, rifamycins and supplements may interact."
+      }
+    ],
+    "options": [
+      {
+        "text": "All medicines and supplements for interactions",
+        "correct": true
+      },
+      {
+        "text": "Only antibiotics",
+        "correct": false
+      },
+      {
+        "text": "Only injectable drugs",
+        "correct": false
+      },
+      {
+        "text": "Only the last prescription",
+        "correct": false
+      }
+    ],
+    "explanation": "Acid suppressants, anticonvulsants, rifamycins and supplements may interact.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-Q014",
+    "kind": "mcq",
+    "title": "Why is rifampicin problematic with many DAAs?",
+    "scenario": "Why is rifampicin problematic with many DAAs?",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Why is rifampicin problematic with many DAAs?",
+        "answer": "It induces drug metabolism and reduces exposure. Strong enzyme/transporter induction can cause treatment failure."
+      }
+    ],
+    "options": [
+      {
+        "text": "It induces drug metabolism and reduces exposure",
+        "correct": true
+      },
+      {
+        "text": "It always raises DAA levels",
+        "correct": false
+      },
+      {
+        "text": "It neutralises HCV antibody",
+        "correct": false
+      },
+      {
+        "text": "It causes universal HBV cure",
+        "correct": false
+      }
+    ],
+    "explanation": "Strong enzyme/transporter induction can cause treatment failure.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-Q015",
+    "kind": "mcq",
+    "title": "What important interaction concerns sofosbuvir and amiodarone?",
+    "scenario": "What important interaction concerns sofosbuvir and amiodarone?",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What important interaction concerns sofosbuvir and amiodarone?",
+        "answer": "Severe symptomatic bradycardia. Avoid the combination where possible and follow product-specific guidance."
+      }
+    ],
+    "options": [
+      {
+        "text": "Severe symptomatic bradycardia",
+        "correct": true
+      },
+      {
+        "text": "Guaranteed hypertension",
+        "correct": false
+      },
+      {
+        "text": "Selective deafness",
+        "correct": false
+      },
+      {
+        "text": "Hyperthyroidism in every patient",
+        "correct": false
+      }
+    ],
+    "explanation": "Avoid the combination where possible and follow product-specific guidance.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-Q016",
+    "kind": "mcq",
+    "title": "What can acid suppression do to velpatasvir absorption?",
+    "scenario": "What can acid suppression do to velpatasvir absorption?",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What can acid suppression do to velpatasvir absorption?",
+        "answer": "Reduce absorption. Check product instructions before PPIs, H2 blockers or antacids."
+      }
+    ],
+    "options": [
+      {
+        "text": "Reduce absorption",
+        "correct": true
+      },
+      {
+        "text": "Always double absorption",
+        "correct": false
+      },
+      {
+        "text": "Have no possible effect",
+        "correct": false
+      },
+      {
+        "text": "Convert it to ribavirin",
+        "correct": false
+      }
+    ],
+    "explanation": "Check product instructions before PPIs, H2 blockers or antacids.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-Q017",
+    "kind": "mcq",
+    "title": "Does HCV cure provide immunity to reinfection?",
+    "scenario": "Does HCV cure provide immunity to reinfection?",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Does HCV cure provide immunity to reinfection?",
+        "answer": "No. Risk reduction and RNA testing remain important."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes for life",
+        "correct": false
+      },
+      {
+        "text": "Yes for one decade",
+        "correct": false
+      },
+      {
+        "text": "Only after interferon",
+        "correct": false
+      }
+    ],
+    "explanation": "Risk reduction and RNA testing remain important.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-Q018",
+    "kind": "mcq",
+    "title": "How should a cured patient with continuing exposure risk be screened?",
+    "scenario": "How should a cured patient with continuing exposure risk be screened?",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "How should a cured patient with continuing exposure risk be screened?",
+        "answer": "Periodic HCV RNA testing. Antibody remains positive and cannot identify reinfection."
+      }
+    ],
+    "options": [
+      {
+        "text": "Periodic HCV RNA testing",
+        "correct": true
+      },
+      {
+        "text": "Repeated antibody alone",
+        "correct": false
+      },
+      {
+        "text": "HBsAg alone",
+        "correct": false
+      },
+      {
+        "text": "AFP alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Antibody remains positive and cannot identify reinfection.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-Q019",
+    "kind": "mcq",
+    "title": "Is ongoing injection drug use by itself a reason to deny DAA treatment?",
+    "scenario": "Is ongoing injection drug use by itself a reason to deny DAA treatment?",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Is ongoing injection drug use by itself a reason to deny DAA treatment?",
+        "answer": "No. Treat infection while providing harm reduction and adherence support."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes in every case",
+        "correct": false
+      },
+      {
+        "text": "Only if ALT is normal",
+        "correct": false
+      },
+      {
+        "text": "Only if antibody is positive",
+        "correct": false
+      }
+    ],
+    "explanation": "Treat infection while providing harm reduction and adherence support.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-Q020",
+    "kind": "mcq",
+    "title": "What intervention reduces HCV transmission among people who inject drugs?",
+    "scenario": "What intervention reduces HCV transmission among people who inject drugs?",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What intervention reduces HCV transmission among people who inject drugs?",
+        "answer": "Sterile injecting equipment and opioid agonist treatment where appropriate. Harm reduction complements antiviral treatment."
+      }
+    ],
+    "options": [
+      {
+        "text": "Sterile injecting equipment and opioid agonist treatment where appropriate",
+        "correct": true
+      },
+      {
+        "text": "Shared needles after rinsing",
+        "correct": false
+      },
+      {
+        "text": "Routine antibiotics",
+        "correct": false
+      },
+      {
+        "text": "Avoiding cooked food",
+        "correct": false
+      }
+    ],
+    "explanation": "Harm reduction complements antiviral treatment.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-Q021",
+    "kind": "mcq",
+    "title": "Is an effective routinely available HCV vaccine established?",
+    "scenario": "Is an effective routinely available HCV vaccine established?",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Is an effective routinely available HCV vaccine established?",
+        "answer": "No. Vaccinate susceptible patients against HAV/HBV, not HCV."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes as part of HBV vaccine",
+        "correct": false
+      },
+      {
+        "text": "Yes as part of HAV vaccine",
+        "correct": false
+      },
+      {
+        "text": "Yes after one DAA dose",
+        "correct": false
+      }
+    ],
+    "explanation": "Vaccinate susceptible patients against HAV/HBV, not HCV.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-Q022",
+    "kind": "mcq",
+    "title": "What is the preferred timing of HCV treatment when planning pregnancy?",
+    "scenario": "What is the preferred timing of HCV treatment when planning pregnancy?",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the preferred timing of HCV treatment when planning pregnancy?",
+        "answer": "Before pregnancy when feasible. Preconception cure prevents maternal viraemia during pregnancy."
+      }
+    ],
+    "options": [
+      {
+        "text": "Before pregnancy when feasible",
+        "correct": true
+      },
+      {
+        "text": "Only during labour",
+        "correct": false
+      },
+      {
+        "text": "Never before conception",
+        "correct": false
+      },
+      {
+        "text": "Only after menopause",
+        "correct": false
+      }
+    ],
+    "explanation": "Preconception cure prevents maternal viraemia during pregnancy.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-Q023",
+    "kind": "mcq",
+    "title": "What is the current approach to DAAs during pregnancy?",
+    "scenario": "What is the current approach to DAAs during pregnancy?",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the current approach to DAAs during pregnancy?",
+        "answer": "Individual specialist discussion because pregnancy data remain limited. AASLD/IDSA allows individual consideration; routine treatment solely to prevent transmission is not established."
+      }
+    ],
+    "options": [
+      {
+        "text": "Individual specialist discussion because pregnancy data remain limited",
+        "correct": true
+      },
+      {
+        "text": "Routine mandatory treatment for all",
+        "correct": false
+      },
+      {
+        "text": "Absolute safety established for every regimen",
+        "correct": false
+      },
+      {
+        "text": "Ribavirin is preferred",
+        "correct": false
+      }
+    ],
+    "explanation": "AASLD/IDSA allows individual consideration; routine treatment solely to prevent transmission is not established.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-Q024",
+    "kind": "mcq",
+    "title": "Which HCV drug is teratogenic?",
+    "scenario": "Which HCV drug is teratogenic?",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which HCV drug is teratogenic?",
+        "answer": "Ribavirin. Ribavirin must not be used in pregnancy."
+      }
+    ],
+    "options": [
+      {
+        "text": "Ribavirin",
+        "correct": true
+      },
+      {
+        "text": "Lactulose",
+        "correct": false
+      },
+      {
+        "text": "Tenofovir disoproxil",
+        "correct": false
+      },
+      {
+        "text": "Ursodeoxycholic acid",
+        "correct": false
+      }
+    ],
+    "explanation": "Ribavirin must not be used in pregnancy.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-Q025",
+    "kind": "mcq",
+    "title": "How long must pregnancy be avoided after ribavirin exposure by a woman or male partner?",
+    "scenario": "How long must pregnancy be avoided after ribavirin exposure by a woman or male partner?",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "How long must pregnancy be avoided after ribavirin exposure by a woman or male partner?",
+        "answer": "6 months. The teratogenic risk persists after treatment; follow contraception and testing guidance."
+      }
+    ],
+    "options": [
+      {
+        "text": "6 months",
+        "correct": true
+      },
+      {
+        "text": "24 hours",
+        "correct": false
+      },
+      {
+        "text": "7 days",
+        "correct": false
+      },
+      {
+        "text": "2 weeks",
+        "correct": false
+      }
+    ],
+    "explanation": "The teratogenic risk persists after treatment; follow contraception and testing guidance.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-Q026",
+    "kind": "mcq",
+    "title": "Which HCV pregnancy assessment is recommended initially?",
+    "scenario": "Which HCV pregnancy assessment is recommended initially?",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which HCV pregnancy assessment is recommended initially?",
+        "answer": "HCV RNA and liver tests. Assess viraemia and liver disease severity early in antenatal care."
+      }
+    ],
+    "options": [
+      {
+        "text": "HCV RNA and liver tests",
+        "correct": true
+      },
+      {
+        "text": "AFP alone",
+        "correct": false
+      },
+      {
+        "text": "Ammonia alone",
+        "correct": false
+      },
+      {
+        "text": "Anti-HBs alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Assess viraemia and liver disease severity early in antenatal care.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-Q027",
+    "kind": "mcq",
+    "title": "A pregnant woman with HCV develops pruritus and jaundice. Which additional diagnosis needs evaluation?",
+    "scenario": "A pregnant woman with HCV develops pruritus and jaundice. Which additional diagnosis needs evaluation?",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "A pregnant woman with HCV develops pruritus and jaundice. Which additional diagnosis needs evaluation?",
+        "answer": "Intrahepatic cholestasis of pregnancy. Check bile acids and involve obstetrics; HCV is associated with ICP."
+      }
+    ],
+    "options": [
+      {
+        "text": "Intrahepatic cholestasis of pregnancy",
+        "correct": true
+      },
+      {
+        "text": "HCV vaccine reaction",
+        "correct": false
+      },
+      {
+        "text": "Uncomplicated physiological jaundice",
+        "correct": false
+      },
+      {
+        "text": "Gilbert syndrome without testing",
+        "correct": false
+      }
+    ],
+    "explanation": "Check bile acids and involve obstetrics; HCV is associated with ICP.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-Q028",
+    "kind": "mcq",
+    "title": "Does HCV alone usually prohibit breastfeeding?",
+    "scenario": "Does HCV alone usually prohibit breastfeeding?",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Does HCV alone usually prohibit breastfeeding?",
+        "answer": "No, unless nipples are cracked or bleeding; consider HIV guidance separately. Breastfeeding itself is not a proven HCV transmission route."
+      }
+    ],
+    "options": [
+      {
+        "text": "No, unless nipples are cracked or bleeding; consider HIV guidance separately",
+        "correct": true
+      },
+      {
+        "text": "Yes in all cases",
+        "correct": false
+      },
+      {
+        "text": "Only colostrum is prohibited",
+        "correct": false
+      },
+      {
+        "text": "Only after SVR",
+        "correct": false
+      }
+    ],
+    "explanation": "Breastfeeding itself is not a proven HCV transmission route.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-Q029",
+    "kind": "mcq",
+    "title": "Is caesarean section routinely recommended solely for maternal HCV?",
+    "scenario": "Is caesarean section routinely recommended solely for maternal HCV?",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Is caesarean section routinely recommended solely for maternal HCV?",
+        "answer": "No. Delivery mode is based on obstetric indications."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes for every viraemic mother",
+        "correct": false
+      },
+      {
+        "text": "Yes only if antibody negative",
+        "correct": false
+      },
+      {
+        "text": "Yes after SVR",
+        "correct": false
+      }
+    ],
+    "explanation": "Delivery mode is based on obstetric indications.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-Q030",
+    "kind": "mcq",
+    "title": "Which infant test does CDC recommend at age 2–6 months after perinatal exposure?",
+    "scenario": "Which infant test does CDC recommend at age 2–6 months after perinatal exposure?",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which infant test does CDC recommend at age 2–6 months after perinatal exposure?",
+        "answer": "Nucleic acid testing for HCV RNA. Maternal antibody can persist, so early infant testing uses RNA."
+      }
+    ],
+    "options": [
+      {
+        "text": "Nucleic acid testing for HCV RNA",
+        "correct": true
+      },
+      {
+        "text": "Anti-HCV at birth alone",
+        "correct": false
+      },
+      {
+        "text": "HBV DNA",
+        "correct": false
+      },
+      {
+        "text": "Maternal ALT",
+        "correct": false
+      }
+    ],
+    "explanation": "Maternal antibody can persist, so early infant testing uses RNA.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-Q031",
+    "kind": "mcq",
+    "title": "What explains palpable purpura, arthralgia and glomerulonephritis in HCV?",
+    "scenario": "What explains palpable purpura, arthralgia and glomerulonephritis in HCV?",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What explains palpable purpura, arthralgia and glomerulonephritis in HCV?",
+        "answer": "Mixed cryoglobulinaemic vasculitis. Immune-complex disease is a key extrahepatic HCV complication."
+      }
+    ],
+    "options": [
+      {
+        "text": "Mixed cryoglobulinaemic vasculitis",
+        "correct": true
+      },
+      {
+        "text": "Isolated Gilbert syndrome",
+        "correct": false
+      },
+      {
+        "text": "Acute HAV alone",
+        "correct": false
+      },
+      {
+        "text": "Simple steatosis",
+        "correct": false
+      }
+    ],
+    "explanation": "Immune-complex disease is a key extrahepatic HCV complication.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-Q032",
+    "kind": "mcq",
+    "title": "Which complement result commonly supports HCV cryoglobulinaemia?",
+    "scenario": "Which complement result commonly supports HCV cryoglobulinaemia?",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which complement result commonly supports HCV cryoglobulinaemia?",
+        "answer": "Low C4. Complement consumption, especially C4, supports the pattern."
+      }
+    ],
+    "options": [
+      {
+        "text": "Low C4",
+        "correct": true
+      },
+      {
+        "text": "High C4 in every case",
+        "correct": false
+      },
+      {
+        "text": "Absent total protein",
+        "correct": false
+      },
+      {
+        "text": "High sodium",
+        "correct": false
+      }
+    ],
+    "explanation": "Complement consumption, especially C4, supports the pattern.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-Q033",
+    "kind": "mcq",
+    "title": "Which kidney lesion is classically linked to HCV cryoglobulinaemia?",
+    "scenario": "Which kidney lesion is classically linked to HCV cryoglobulinaemia?",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which kidney lesion is classically linked to HCV cryoglobulinaemia?",
+        "answer": "Membranoproliferative glomerulonephritis. Immune complexes can produce an MPGN pattern."
+      }
+    ],
+    "options": [
+      {
+        "text": "Membranoproliferative glomerulonephritis",
+        "correct": true
+      },
+      {
+        "text": "Minimal-change disease exclusively",
+        "correct": false
+      },
+      {
+        "text": "Renal agenesis",
+        "correct": false
+      },
+      {
+        "text": "Polycystic kidney disease",
+        "correct": false
+      }
+    ],
+    "explanation": "Immune complexes can produce an MPGN pattern.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-Q034",
+    "kind": "mcq",
+    "title": "How is organ-threatening HCV cryoglobulinaemic vasculitis managed?",
+    "scenario": "How is organ-threatening HCV cryoglobulinaemic vasculitis managed?",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "How is organ-threatening HCV cryoglobulinaemic vasculitis managed?",
+        "answer": "DAAs plus specialist immunotherapy such as rituximab when indicated. Severe renal or systemic disease may need immunosuppression/plasma exchange in addition to viral cure."
+      }
+    ],
+    "options": [
+      {
+        "text": "DAAs plus specialist immunotherapy such as rituximab when indicated",
+        "correct": true
+      },
+      {
+        "text": "Antihistamines alone",
+        "correct": false
+      },
+      {
+        "text": "Delay all treatment until antibody clears",
+        "correct": false
+      },
+      {
+        "text": "Vaccination alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Severe renal or systemic disease may need immunosuppression/plasma exchange in addition to viral cure.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-Q035",
+    "kind": "mcq",
+    "title": "Which skin disorder is associated with HCV and photosensitive blistering?",
+    "scenario": "Which skin disorder is associated with HCV and photosensitive blistering?",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which skin disorder is associated with HCV and photosensitive blistering?",
+        "answer": "Porphyria cutanea tarda. PCT and lichen planus are recognized associations."
+      }
+    ],
+    "options": [
+      {
+        "text": "Porphyria cutanea tarda",
+        "correct": true
+      },
+      {
+        "text": "Vitiligo exclusively",
+        "correct": false
+      },
+      {
+        "text": "Scabies",
+        "correct": false
+      },
+      {
+        "text": "Erythema nodosum only",
+        "correct": false
+      }
+    ],
+    "explanation": "PCT and lichen planus are recognized associations.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-Q036",
+    "kind": "mcq",
+    "title": "Which haematological malignancy is associated with chronic HCV?",
+    "scenario": "Which haematological malignancy is associated with chronic HCV?",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which haematological malignancy is associated with chronic HCV?",
+        "answer": "B-cell non-Hodgkin lymphoma. Chronic antigenic stimulation contributes to some B-cell lymphomas."
+      }
+    ],
+    "options": [
+      {
+        "text": "B-cell non-Hodgkin lymphoma",
+        "correct": true
+      },
+      {
+        "text": "Only acute myeloid leukaemia",
+        "correct": false
+      },
+      {
+        "text": "Only Hodgkin lymphoma",
+        "correct": false
+      },
+      {
+        "text": "Only thymoma",
+        "correct": false
+      }
+    ],
+    "explanation": "Chronic antigenic stimulation contributes to some B-cell lymphomas.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-Q037",
+    "kind": "mcq",
+    "title": "What happens to HCC risk after SVR in established cirrhosis?",
+    "scenario": "What happens to HCC risk after SVR in established cirrhosis?",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What happens to HCC risk after SVR in established cirrhosis?",
+        "answer": "It falls but surveillance remains necessary. Cure does not erase advanced fibrosis-related cancer risk."
+      }
+    ],
+    "options": [
+      {
+        "text": "It falls but surveillance remains necessary",
+        "correct": true
+      },
+      {
+        "text": "It becomes zero immediately",
+        "correct": false
+      },
+      {
+        "text": "It doubles in every patient",
+        "correct": false
+      },
+      {
+        "text": "Ultrasound is permanently stopped",
+        "correct": false
+      }
+    ],
+    "explanation": "Cure does not erase advanced fibrosis-related cancer risk.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-Q038",
+    "kind": "mcq",
+    "title": "What surveillance is commonly recommended for HCV cirrhosis after cure?",
+    "scenario": "What surveillance is commonly recommended for HCV cirrhosis after cure?",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What surveillance is commonly recommended for HCV cirrhosis after cure?",
+        "answer": "Liver ultrasound with AFP every 6 months under AASLD guidance. Continue cirrhosis care even after SVR."
+      }
+    ],
+    "options": [
+      {
+        "text": "Liver ultrasound with AFP every 6 months under AASLD guidance",
+        "correct": true
+      },
+      {
+        "text": "Annual antibody only",
+        "correct": false
+      },
+      {
+        "text": "Daily CT",
+        "correct": false
+      },
+      {
+        "text": "No follow-up",
+        "correct": false
+      }
+    ],
+    "explanation": "Continue cirrhosis care even after SVR.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-Q039",
+    "kind": "mcq",
+    "title": "Is normal ALT sufficient to exclude chronic HCV?",
+    "scenario": "Is normal ALT sufficient to exclude chronic HCV?",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Is normal ALT sufficient to exclude chronic HCV?",
+        "answer": "No. Viraemia can persist despite normal transaminases."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes",
+        "correct": false
+      },
+      {
+        "text": "Only if bilirubin is normal",
+        "correct": false
+      },
+      {
+        "text": "Only in women",
+        "correct": false
+      }
+    ],
+    "explanation": "Viraemia can persist despite normal transaminases.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-Q040",
+    "kind": "mcq",
+    "title": "Which test is useful after recent exposure before antibodies develop?",
+    "scenario": "Which test is useful after recent exposure before antibodies develop?",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which test is useful after recent exposure before antibodies develop?",
+        "answer": "HCV RNA. RNA becomes detectable earlier than anti-HCV."
+      }
+    ],
+    "options": [
+      {
+        "text": "HCV RNA",
+        "correct": true
+      },
+      {
+        "text": "Anti-HBs",
+        "correct": false
+      },
+      {
+        "text": "AMA",
+        "correct": false
+      },
+      {
+        "text": "Serum copper",
+        "correct": false
+      }
+    ],
+    "explanation": "RNA becomes detectable earlier than anti-HCV.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-Q041",
+    "kind": "mcq",
+    "title": "Should confirmed acute HCV generally wait months for spontaneous clearance before treatment?",
+    "scenario": "Should confirmed acute HCV generally wait months for spontaneous clearance before treatment?",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Should confirmed acute HCV generally wait months for spontaneous clearance before treatment?",
+        "answer": "No, a test-and-treat approach is recommended. Current HCV guidance supports treatment after diagnosis of viraemia."
+      }
+    ],
+    "options": [
+      {
+        "text": "No, a test-and-treat approach is recommended",
+        "correct": true
+      },
+      {
+        "text": "Yes in every case",
+        "correct": false
+      },
+      {
+        "text": "Only interferon may be used",
+        "correct": false
+      },
+      {
+        "text": "Treatment is never needed",
+        "correct": false
+      }
+    ],
+    "explanation": "Current HCV guidance supports treatment after diagnosis of viraemia.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-Q042",
+    "kind": "mcq",
+    "title": "Is routine antiviral post-exposure prophylaxis recommended after HCV needlestick exposure?",
+    "scenario": "Is routine antiviral post-exposure prophylaxis recommended after HCV needlestick exposure?",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Is routine antiviral post-exposure prophylaxis recommended after HCV needlestick exposure?",
+        "answer": "No; arrange baseline and follow-up testing. There is no recommended HCV PEP regimen."
+      }
+    ],
+    "options": [
+      {
+        "text": "No; arrange baseline and follow-up testing",
+        "correct": true
+      },
+      {
+        "text": "Yes, ribavirin for everyone",
+        "correct": false
+      },
+      {
+        "text": "Yes, HBIG cures HCV",
+        "correct": false
+      },
+      {
+        "text": "Yes, HAV vaccine treats HCV",
+        "correct": false
+      }
+    ],
+    "explanation": "There is no recommended HCV PEP regimen.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-Q043",
+    "kind": "mcq",
+    "title": "What should be done when HCV RNA recurs after SVR?",
+    "scenario": "What should be done when HCV RNA recurs after SVR?",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What should be done when HCV RNA recurs after SVR?",
+        "answer": "Evaluate reinfection versus relapse and select retreatment accordingly. Exposure history, timing and specialist virology guide retreatment."
+      }
+    ],
+    "options": [
+      {
+        "text": "Evaluate reinfection versus relapse and select retreatment accordingly",
+        "correct": true
+      },
+      {
+        "text": "Assume the antibody became infectious",
+        "correct": false
+      },
+      {
+        "text": "Repeat vaccine",
+        "correct": false
+      },
+      {
+        "text": "Ignore the result",
+        "correct": false
+      }
+    ],
+    "explanation": "Exposure history, timing and specialist virology guide retreatment.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-Q044",
+    "kind": "mcq",
+    "title": "What is the role of genotype testing in all simplified noncirrhotic pangenotypic treatment?",
+    "scenario": "What is the role of genotype testing in all simplified noncirrhotic pangenotypic treatment?",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the role of genotype testing in all simplified noncirrhotic pangenotypic treatment?",
+        "answer": "It is not always required. Some regimens and cirrhosis/retreatment settings still require genotype or resistance information."
+      }
+    ],
+    "options": [
+      {
+        "text": "It is not always required",
+        "correct": true
+      },
+      {
+        "text": "Mandatory before any antibody test",
+        "correct": false
+      },
+      {
+        "text": "It replaces fibrosis staging",
+        "correct": false
+      },
+      {
+        "text": "It determines vaccine choice",
+        "correct": false
+      }
+    ],
+    "explanation": "Some regimens and cirrhosis/retreatment settings still require genotype or resistance information.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-Q045",
+    "kind": "mcq",
+    "title": "Why does genotype 3 with compensated cirrhosis require regimen-specific assessment?",
+    "scenario": "Why does genotype 3 with compensated cirrhosis require regimen-specific assessment?",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Why does genotype 3 with compensated cirrhosis require regimen-specific assessment?",
+        "answer": "Baseline NS5A resistance may affect SOF/VEL selection. Follow the cirrhosis pathway rather than the noncirrhotic shortcut."
+      }
+    ],
+    "options": [
+      {
+        "text": "Baseline NS5A resistance may affect SOF/VEL selection",
+        "correct": true
+      },
+      {
+        "text": "All DAAs are prohibited",
+        "correct": false
+      },
+      {
+        "text": "Only HBV drugs work",
+        "correct": false
+      },
+      {
+        "text": "Genotype 3 cannot cause cirrhosis",
+        "correct": false
+      }
+    ],
+    "explanation": "Follow the cirrhosis pathway rather than the noncirrhotic shortcut.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-Q046",
+    "kind": "mcq",
+    "title": "What should happen if ALT rises during DAAs in an HBsAg-positive patient?",
+    "scenario": "What should happen if ALT rises during DAAs in an HBsAg-positive patient?",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What should happen if ALT rises during DAAs in an HBsAg-positive patient?",
+        "answer": "Assess HBV reactivation and other causes urgently. HBV DNA monitoring/prophylaxis should be planned before DAAs."
+      }
+    ],
+    "options": [
+      {
+        "text": "Assess HBV reactivation and other causes urgently",
+        "correct": true
+      },
+      {
+        "text": "Assume inevitable HCV cure",
+        "correct": false
+      },
+      {
+        "text": "Stop all follow-up",
+        "correct": false
+      },
+      {
+        "text": "Give HAV vaccine only",
+        "correct": false
+      }
+    ],
+    "explanation": "HBV DNA monitoring/prophylaxis should be planned before DAAs.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-Q047",
+    "kind": "mcq",
+    "title": "How does HIV coinfection affect HCV treatment?",
+    "scenario": "How does HIV coinfection affect HCV treatment?",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "How does HIV coinfection affect HCV treatment?",
+        "answer": "Treat HCV while checking antiretroviral interactions. Modern DAA efficacy is high with suitable regimens."
+      }
+    ],
+    "options": [
+      {
+        "text": "Treat HCV while checking antiretroviral interactions",
+        "correct": true
+      },
+      {
+        "text": "DAAs are ineffective",
+        "correct": false
+      },
+      {
+        "text": "HCV never causes cirrhosis",
+        "correct": false
+      },
+      {
+        "text": "Stop all ART automatically",
+        "correct": false
+      }
+    ],
+    "explanation": "Modern DAA efficacy is high with suitable regimens.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-Q048",
+    "kind": "mcq",
+    "title": "Which metabolic issue may occur after DAA initiation in a patient on diabetes medication?",
+    "scenario": "Which metabolic issue may occur after DAA initiation in a patient on diabetes medication?",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which metabolic issue may occur after DAA initiation in a patient on diabetes medication?",
+        "answer": "Hypoglycaemia as glycaemic control improves. Monitor glucose and adjust diabetes medicines when necessary."
+      }
+    ],
+    "options": [
+      {
+        "text": "Hypoglycaemia as glycaemic control improves",
+        "correct": true
+      },
+      {
+        "text": "Inevitable ketoacidosis",
+        "correct": false
+      },
+      {
+        "text": "Permanent insulin resistance",
+        "correct": false
+      },
+      {
+        "text": "Universal hypercalcaemia",
+        "correct": false
+      }
+    ],
+    "explanation": "Monitor glucose and adjust diabetes medicines when necessary.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-Q049",
+    "kind": "mcq",
+    "title": "Which monitoring issue matters in a patient taking warfarin during HCV treatment?",
+    "scenario": "Which monitoring issue matters in a patient taking warfarin during HCV treatment?",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which monitoring issue matters in a patient taking warfarin during HCV treatment?",
+        "answer": "INR may change. Improved hepatic function and interactions can alter anticoagulation requirements."
+      }
+    ],
+    "options": [
+      {
+        "text": "INR may change",
+        "correct": true
+      },
+      {
+        "text": "INR can never change",
+        "correct": false
+      },
+      {
+        "text": "Warfarin prevents SVR",
+        "correct": false
+      },
+      {
+        "text": "Antibody replaces INR",
+        "correct": false
+      }
+    ],
+    "explanation": "Improved hepatic function and interactions can alter anticoagulation requirements.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPC-Q050",
+    "kind": "mcq",
+    "title": "Does severe renal impairment automatically exclude all modern DAA therapy?",
+    "scenario": "Does severe renal impairment automatically exclude all modern DAA therapy?",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Does severe renal impairment automatically exclude all modern DAA therapy?",
+        "answer": "No; select an appropriate regimen and adjust ribavirin if used. Recommended DAA regimens can be used in kidney disease under current guidance."
+      }
+    ],
+    "options": [
+      {
+        "text": "No; select an appropriate regimen and adjust ribavirin if used",
+        "correct": true
+      },
+      {
+        "text": "Yes in every case",
+        "correct": false
+      },
+      {
+        "text": "Only interferon is possible",
+        "correct": false
+      },
+      {
+        "text": "No laboratory review is needed",
+        "correct": false
+      }
+    ],
+    "explanation": "Recommended DAA regimens can be used in kidney disease under current guidance.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  }
+]

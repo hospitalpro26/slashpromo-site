@@ -1,0 +1,1261 @@
+[
+  {
+    "id": "SV-HEPA-T01",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Hepatitis A · Main topic & pathology",
+    "scenario": "Main topic & pathology",
+    "system": "Hepatitis A",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Main topic & pathology — explain the approach",
+        "answer": "HAV is a non-enveloped RNA virus spread mainly by the faecal–oral route. Incubation is roughly 15–50 days. Adults more often develop symptomatic jaundice than children. Hepatocyte injury is immune mediated. HAV does not establish chronic infection; prolonged cholestatic or relapsing illness can still occur."
+      },
+      {
+        "question": "A traveller develops jaundice after contaminated food. HAV is mainly transmitted by which route?",
+        "answer": "Faeco-oral. Contaminated food, water and close personal contact transmit HAV."
+      },
+      {
+        "question": "Which viral genome belongs to HAV?",
+        "answer": "Positive-sense RNA. HAV is a picornavirus with an RNA genome."
+      },
+      {
+        "question": "Which long-term outcome is not a feature of HAV?",
+        "answer": "Chronic viral carriage. HAV does not cause chronic infection."
+      },
+      {
+        "question": "HAV frequently causes what presentation in young children?",
+        "answer": "Mild or asymptomatic infection. Symptoms are often more prominent in adults than young children."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "A traveller develops jaundice after contaminated food. HAV is mainly transmitted by which route? → Faeco-oral",
+        "correct": true,
+        "explanation": "Correct answer: Faeco-oral. Contaminated food, water and close personal contact transmit HAV."
+      },
+      {
+        "text": "Which viral genome belongs to HAV? → Double-stranded DNA",
+        "correct": false,
+        "explanation": "Correct answer: Positive-sense RNA. HAV is a picornavirus with an RNA genome."
+      },
+      {
+        "text": "Which long-term outcome is not a feature of HAV? → Chronic viral carriage",
+        "correct": true,
+        "explanation": "Correct answer: Chronic viral carriage. HAV does not cause chronic infection."
+      },
+      {
+        "text": "HAV frequently causes what presentation in young children? → Chronic cirrhosis in most",
+        "correct": false,
+        "explanation": "Correct answer: Mild or asymptomatic infection. Symptoms are often more prominent in adults than young children."
+      }
+    ],
+    "guideline": "CDC clinical care, updated October 2026\nhttps://www.cdc.gov/hepatitis-a/hcp/clinical-care/index.html\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPA-T02",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Hepatitis A · Investigations & diagnosis",
+    "scenario": "Investigations & diagnosis",
+    "system": "Hepatitis A",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Investigations & diagnosis — explain the approach",
+        "answer": "Confirm a compatible acute illness with anti-HAV IgM. Total antibody/IgG indicates previous exposure or vaccination and is not an acute diagnostic test. Assess ALT/AST, bilirubin, ALP, INR, glucose, CBC, electrolytes and creatinine according to severity. Ultrasound is useful if obstruction is possible. Test competing causes rather than interpreting an isolated IgM without context."
+      },
+      {
+        "question": "Which marker supports recent symptomatic hepatitis A?",
+        "answer": "Anti-HAV IgM. IgM is interpreted with symptoms and exposure; indiscriminate testing can mislead."
+      },
+      {
+        "question": "Anti-HAV IgG positive with IgM negative usually indicates what?",
+        "answer": "Past infection or vaccination. IgG indicates immunity and does not identify current acute illness by itself."
+      },
+      {
+        "question": "Which test best reflects acute hepatic synthetic deterioration?",
+        "answer": "PT/INR. INR is an important severity marker; ALT reflects injury rather than function."
+      },
+      {
+        "question": "What does isolated HAV IgM without compatible illness require?",
+        "answer": "Clinical correlation and possible confirmation. False-positive or persistent IgM results can occur."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Which marker supports recent symptomatic hepatitis A? → Anti-HAV IgM",
+        "correct": true,
+        "explanation": "Correct answer: Anti-HAV IgM. IgM is interpreted with symptoms and exposure; indiscriminate testing can mislead."
+      },
+      {
+        "text": "Anti-HAV IgG positive with IgM negative usually indicates what? → Definite acute HAV",
+        "correct": false,
+        "explanation": "Correct answer: Past infection or vaccination. IgG indicates immunity and does not identify current acute illness by itself."
+      },
+      {
+        "text": "Which test best reflects acute hepatic synthetic deterioration? → PT/INR",
+        "correct": true,
+        "explanation": "Correct answer: PT/INR. INR is an important severity marker; ALT reflects injury rather than function."
+      },
+      {
+        "text": "What does isolated HAV IgM without compatible illness require? → Automatic proof of an outbreak",
+        "correct": false,
+        "explanation": "Correct answer: Clinical correlation and possible confirmation. False-positive or persistent IgM results can occur."
+      }
+    ],
+    "guideline": "CDC clinical care, updated October 2026\nhttps://www.cdc.gov/hepatitis-a/hcp/clinical-care/index.html\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPA-T03",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Hepatitis A · Exam approach",
+    "scenario": "Exam approach",
+    "system": "Hepatitis A",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Exam approach — explain the approach",
+        "answer": "Present the syndrome, exposure history and severity first. Ask about contaminated food/water, travel, contacts, medicines and existing liver disease. Examine hydration, jaundice, mental state and chronic liver signs. Distinguish uncomplicated acute hepatitis from acute liver failure: encephalopathy plus INR ≥1.5 needs urgent specialist/transplant-centre care."
+      },
+      {
+        "question": "Which finding requires urgent escalation in HAV?",
+        "answer": "Confusion with rising INR. Encephalopathy and coagulopathy suggest acute liver failure."
+      },
+      {
+        "question": "Which patient is at increased risk of severe HAV?",
+        "answer": "A patient with chronic liver disease. Underlying liver disease reduces physiological reserve."
+      },
+      {
+        "question": "A falling ALT with worsening INR and confusion means what?",
+        "answer": "Possible worsening liver failure. Loss of viable hepatocytes can lower enzymes despite worsening function."
+      },
+      {
+        "question": "Which exposure history particularly supports HAV?",
+        "answer": "A local foodborne jaundice outbreak. Epidemiology helps distinguish enterically transmitted hepatitis."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Which finding requires urgent escalation in HAV? → Confusion with rising INR",
+        "correct": true,
+        "explanation": "Correct answer: Confusion with rising INR. Encephalopathy and coagulopathy suggest acute liver failure."
+      },
+      {
+        "text": "Which patient is at increased risk of severe HAV? → A vaccinated immune adult",
+        "correct": false,
+        "explanation": "Correct answer: A patient with chronic liver disease. Underlying liver disease reduces physiological reserve."
+      },
+      {
+        "text": "A falling ALT with worsening INR and confusion means what? → Possible worsening liver failure",
+        "correct": true,
+        "explanation": "Correct answer: Possible worsening liver failure. Loss of viable hepatocytes can lower enzymes despite worsening function."
+      },
+      {
+        "text": "Which exposure history particularly supports HAV? → Only a remote bone fracture",
+        "correct": false,
+        "explanation": "Correct answer: A local foodborne jaundice outbreak. Epidemiology helps distinguish enterically transmitted hepatitis."
+      }
+    ],
+    "guideline": "CDC clinical care, updated October 2026\nhttps://www.cdc.gov/hepatitis-a/hcp/clinical-care/index.html\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPA-T04",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Hepatitis A · Extrahepatic complications",
+    "scenario": "Extrahepatic complications",
+    "system": "Hepatitis A",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Extrahepatic complications — explain the approach",
+        "answer": "Common problems are dehydration, prolonged cholestasis and relapsing symptoms. Acute liver failure is uncommon but more concerning in older adults or existing liver disease. Rare extrahepatic complications include renal injury and immune phenomena. Persistent abnormalities require reassessment; do not relabel them as chronic HAV."
+      },
+      {
+        "question": "A patient improves then has recurrent HAV symptoms. What is possible?",
+        "answer": "Relapsing acute hepatitis. Relapsing illness can occur without chronic infection."
+      },
+      {
+        "question": "Prolonged itching and jaundice after HAV may represent what?",
+        "answer": "Cholestatic hepatitis A. Exclude obstruction and other causes when the course is atypical."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "A patient improves then has recurrent HAV symptoms. What is possible? → Relapsing acute hepatitis",
+        "correct": true,
+        "explanation": "Correct answer: Relapsing acute hepatitis. Relapsing illness can occur without chronic infection."
+      },
+      {
+        "text": "Prolonged itching and jaundice after HAV may represent what? → Chronic HAV carrier state",
+        "correct": false,
+        "explanation": "Correct answer: Cholestatic hepatitis A. Exclude obstruction and other causes when the course is atypical."
+      },
+      {
+        "text": "A patient improves then has recurrent HAV symptoms. What is possible? → Proof of chronic HAV",
+        "correct": false,
+        "explanation": "Correct answer: Relapsing acute hepatitis. Relapsing illness can occur without chronic infection."
+      },
+      {
+        "text": "A patient improves then has recurrent HAV symptoms. What is possible? → Automatic HCC",
+        "correct": false,
+        "explanation": "Correct answer: Relapsing acute hepatitis. Relapsing illness can occur without chronic infection."
+      }
+    ],
+    "guideline": "CDC clinical care, updated October 2026\nhttps://www.cdc.gov/hepatitis-a/hcp/clinical-care/index.html\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPA-T05",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Hepatitis A · Treatment",
+    "scenario": "Treatment",
+    "system": "Hepatitis A",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Treatment — explain the approach",
+        "answer": "Treatment is supportive: adequate fluids and nutrition, symptom control, medication review and follow-up of liver function. There is no routine HAV antiviral. Avoid alcohol and unnecessary hepatotoxic medicines. Admit for inability to maintain intake, hypoglycaemia, significant coagulopathy, confusion or deterioration. Refer acute liver failure urgently."
+      },
+      {
+        "question": "What is usual treatment for uncomplicated HAV?",
+        "answer": "Hydration and supportive care. There is no established specific antiviral for uncomplicated HAV."
+      },
+      {
+        "question": "What infection-control advice is appropriate for HAV?",
+        "answer": "Hand hygiene and safe food/water. Faeco-oral spread requires hygiene and public-health measures."
+      },
+      {
+        "question": "Which routine intervention is inappropriate in uncomplicated HAV?",
+        "answer": "Corticosteroids for every patient. Routine immunosuppression is not standard HAV management."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What is usual treatment for uncomplicated HAV? → Hydration and supportive care",
+        "correct": true,
+        "explanation": "Correct answer: Hydration and supportive care. There is no established specific antiviral for uncomplicated HAV."
+      },
+      {
+        "text": "What infection-control advice is appropriate for HAV? → Only mosquito nets",
+        "correct": false,
+        "explanation": "Correct answer: Hand hygiene and safe food/water. Faeco-oral spread requires hygiene and public-health measures."
+      },
+      {
+        "text": "Which routine intervention is inappropriate in uncomplicated HAV? → Corticosteroids for every patient",
+        "correct": true,
+        "explanation": "Correct answer: Corticosteroids for every patient. Routine immunosuppression is not standard HAV management."
+      },
+      {
+        "text": "What is usual treatment for uncomplicated HAV? → Tenofovir for everyone",
+        "correct": false,
+        "explanation": "Correct answer: Hydration and supportive care. There is no established specific antiviral for uncomplicated HAV."
+      }
+    ],
+    "guideline": "CDC clinical care, updated October 2026\nhttps://www.cdc.gov/hepatitis-a/hcp/clinical-care/index.html\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPA-T06",
+    "kind": "topic",
+    "section": "pregnancy",
+    "title": "Hepatitis A · Pregnancy",
+    "scenario": "Pregnancy",
+    "system": "Hepatitis A",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Pregnancy — explain the approach",
+        "answer": "Pregnancy does not create a routine indication for antiviral treatment. Use supportive care and coordinate obstetric review when unwell. Inactivated HAV vaccination can be considered when exposure risk warrants it; post-exposure prophylaxis follows risk-based public-health guidance. Assess obstetric and alternative hepatic causes if the course is atypical."
+      },
+      {
+        "question": "Which statement about HAV vaccination in at-risk pregnancy is best?",
+        "answer": "It may be given when indicated. Inactivated HAV vaccination can be used after risk assessment."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Which statement about HAV vaccination in at-risk pregnancy is best? → It may be given when indicated",
+        "correct": true,
+        "explanation": "Correct answer: It may be given when indicated. Inactivated HAV vaccination can be used after risk assessment."
+      },
+      {
+        "text": "Which statement about HAV vaccination in at-risk pregnancy is best? → It is a live vaccine prohibited in all pregnancy",
+        "correct": false,
+        "explanation": "Correct answer: It may be given when indicated. Inactivated HAV vaccination can be used after risk assessment."
+      },
+      {
+        "text": "Which statement about HAV vaccination in at-risk pregnancy is best? → It treats fetal infection",
+        "correct": false,
+        "explanation": "Correct answer: It may be given when indicated. Inactivated HAV vaccination can be used after risk assessment."
+      },
+      {
+        "text": "Which statement about HAV vaccination in at-risk pregnancy is best? → It replaces hygiene",
+        "correct": false,
+        "explanation": "Correct answer: It may be given when indicated. Inactivated HAV vaccination can be used after risk assessment."
+      }
+    ],
+    "guideline": "CDC clinical care, updated October 2026\nhttps://www.cdc.gov/hepatitis-a/hcp/clinical-care/index.html\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPA-T07",
+    "kind": "topic",
+    "section": "guidelines",
+    "title": "Hepatitis A · Guidelines & prevention",
+    "scenario": "Guidelines & prevention",
+    "system": "Hepatitis A",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Guidelines & prevention — explain the approach",
+        "answer": "CDC clinical care was updated in October 2026. After exposure, give indicated prophylaxis as soon as possible within 14 days: vaccine for eligible susceptible people aged ≥12 months; immune globulin for infants or vaccine contraindication, and vaccine plus IG for selected high-risk people. Contact/public-health decisions depend on age, immune status and chronic liver disease."
+      },
+      {
+        "question": "Which guidance supports this card, and what are its limits?",
+        "answer": "CDC clinical care, updated October 2026. Reviewed 1 December 2026. This is a dated study summary, not a claim that every recommendation is universal. Check local availability, contraindications and newer guidance before prescribing.\nhttps://www.cdc.gov/hepatitis-a/hcp/clinical-care/index.html"
+      },
+      {
+        "question": "HAV postexposure prophylaxis should ideally be given within what interval?",
+        "answer": "14 days. Vaccine and/or immunoglobulin are most useful within two weeks."
+      },
+      {
+        "question": "An unvaccinated healthy adult exposed to HAV needs which usual prophylaxis?",
+        "answer": "Hepatitis A vaccine promptly. Use single-antigen HAV vaccine within the postexposure window."
+      },
+      {
+        "question": "An immunocompromised exposed adult may need what in addition to HAV vaccine?",
+        "answer": "Immune globulin. High-risk exposed patients may need passive plus active protection."
+      },
+      {
+        "question": "For an exposed infant under 12 months, the usual US prophylaxis is what?",
+        "answer": "Immune globulin. Age-specific vaccine licensing and immune globulin recommendations apply."
+      },
+      {
+        "question": "Which group should be considered for HAV vaccination because of severe-disease risk?",
+        "answer": "People with chronic liver disease. Vaccination protects vulnerable patients from superimposed acute hepatitis."
+      },
+      {
+        "question": "What is the main role of HAV immune globulin?",
+        "answer": "Short-term passive protection. Immune globulin provides temporary antibody protection."
+      },
+      {
+        "question": "After recovery from confirmed HAV, what is generally expected?",
+        "answer": "Durable immunity. Natural infection usually induces long-lasting protective immunity."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "HAV postexposure prophylaxis should ideally be given within what interval? → 14 days",
+        "correct": true,
+        "explanation": "Correct answer: 14 days. Vaccine and/or immunoglobulin are most useful within two weeks."
+      },
+      {
+        "text": "An unvaccinated healthy adult exposed to HAV needs which usual prophylaxis? → Hepatitis B vaccine only",
+        "correct": false,
+        "explanation": "Correct answer: Hepatitis A vaccine promptly. Use single-antigen HAV vaccine within the postexposure window."
+      },
+      {
+        "text": "An immunocompromised exposed adult may need what in addition to HAV vaccine? → Immune globulin",
+        "correct": true,
+        "explanation": "Correct answer: Immune globulin. High-risk exposed patients may need passive plus active protection."
+      },
+      {
+        "text": "For an exposed infant under 12 months, the usual US prophylaxis is what? → Routine adult HAV vaccine dose",
+        "correct": false,
+        "explanation": "Correct answer: Immune globulin. Age-specific vaccine licensing and immune globulin recommendations apply."
+      }
+    ],
+    "guideline": "CDC clinical care, updated October 2026\nhttps://www.cdc.gov/hepatitis-a/hcp/clinical-care/index.html\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPA-Q001",
+    "kind": "mcq",
+    "title": "A traveller develops jaundice after contaminated food. HAV is mainly transmitted by which route?",
+    "scenario": "A traveller develops jaundice after contaminated food. HAV is mainly transmitted by which route?",
+    "system": "Hepatitis A",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "A traveller develops jaundice after contaminated food. HAV is mainly transmitted by which route?",
+        "answer": "Faeco-oral. Contaminated food, water and close personal contact transmit HAV."
+      }
+    ],
+    "options": [
+      {
+        "text": "Faeco-oral",
+        "correct": true
+      },
+      {
+        "text": "Airborne",
+        "correct": false
+      },
+      {
+        "text": "Sexual blood exposure only",
+        "correct": false
+      },
+      {
+        "text": "Mosquito bite",
+        "correct": false
+      }
+    ],
+    "explanation": "Contaminated food, water and close personal contact transmit HAV.",
+    "guideline": "CDC clinical care, updated October 2026\nhttps://www.cdc.gov/hepatitis-a/hcp/clinical-care/index.html\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPA-Q002",
+    "kind": "mcq",
+    "title": "Which viral genome belongs to HAV?",
+    "scenario": "Which viral genome belongs to HAV?",
+    "system": "Hepatitis A",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which viral genome belongs to HAV?",
+        "answer": "Positive-sense RNA. HAV is a picornavirus with an RNA genome."
+      }
+    ],
+    "options": [
+      {
+        "text": "Positive-sense RNA",
+        "correct": true
+      },
+      {
+        "text": "Double-stranded DNA",
+        "correct": false
+      },
+      {
+        "text": "Retroviral DNA",
+        "correct": false
+      },
+      {
+        "text": "Segmented negative-sense RNA",
+        "correct": false
+      }
+    ],
+    "explanation": "HAV is a picornavirus with an RNA genome.",
+    "guideline": "CDC clinical care, updated October 2026\nhttps://www.cdc.gov/hepatitis-a/hcp/clinical-care/index.html\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPA-Q003",
+    "kind": "mcq",
+    "title": "Which marker supports recent symptomatic hepatitis A?",
+    "scenario": "Which marker supports recent symptomatic hepatitis A?",
+    "system": "Hepatitis A",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which marker supports recent symptomatic hepatitis A?",
+        "answer": "Anti-HAV IgM. IgM is interpreted with symptoms and exposure; indiscriminate testing can mislead."
+      }
+    ],
+    "options": [
+      {
+        "text": "Anti-HAV IgM",
+        "correct": true
+      },
+      {
+        "text": "Anti-HAV IgG alone",
+        "correct": false
+      },
+      {
+        "text": "HBsAg",
+        "correct": false
+      },
+      {
+        "text": "Anti-HBs",
+        "correct": false
+      }
+    ],
+    "explanation": "IgM is interpreted with symptoms and exposure; indiscriminate testing can mislead.",
+    "guideline": "CDC clinical care, updated October 2026\nhttps://www.cdc.gov/hepatitis-a/hcp/clinical-care/index.html\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPA-Q004",
+    "kind": "mcq",
+    "title": "Anti-HAV IgG positive with IgM negative usually indicates what?",
+    "scenario": "Anti-HAV IgG positive with IgM negative usually indicates what?",
+    "system": "Hepatitis A",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Anti-HAV IgG positive with IgM negative usually indicates what?",
+        "answer": "Past infection or vaccination. IgG indicates immunity and does not identify current acute illness by itself."
+      }
+    ],
+    "options": [
+      {
+        "text": "Past infection or vaccination",
+        "correct": true
+      },
+      {
+        "text": "Definite acute HAV",
+        "correct": false
+      },
+      {
+        "text": "Chronic HAV carriage",
+        "correct": false
+      },
+      {
+        "text": "Active HDV",
+        "correct": false
+      }
+    ],
+    "explanation": "IgG indicates immunity and does not identify current acute illness by itself.",
+    "guideline": "CDC clinical care, updated October 2026\nhttps://www.cdc.gov/hepatitis-a/hcp/clinical-care/index.html\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPA-Q005",
+    "kind": "mcq",
+    "title": "Which long-term outcome is not a feature of HAV?",
+    "scenario": "Which long-term outcome is not a feature of HAV?",
+    "system": "Hepatitis A",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which long-term outcome is not a feature of HAV?",
+        "answer": "Chronic viral carriage. HAV does not cause chronic infection."
+      }
+    ],
+    "options": [
+      {
+        "text": "Chronic viral carriage",
+        "correct": true
+      },
+      {
+        "text": "Relapsing hepatitis",
+        "correct": false
+      },
+      {
+        "text": "Prolonged cholestasis",
+        "correct": false
+      },
+      {
+        "text": "Rare acute liver failure",
+        "correct": false
+      }
+    ],
+    "explanation": "HAV does not cause chronic infection.",
+    "guideline": "CDC clinical care, updated October 2026\nhttps://www.cdc.gov/hepatitis-a/hcp/clinical-care/index.html\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPA-Q006",
+    "kind": "mcq",
+    "title": "What is usual treatment for uncomplicated HAV?",
+    "scenario": "What is usual treatment for uncomplicated HAV?",
+    "system": "Hepatitis A",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is usual treatment for uncomplicated HAV?",
+        "answer": "Hydration and supportive care. There is no established specific antiviral for uncomplicated HAV."
+      }
+    ],
+    "options": [
+      {
+        "text": "Hydration and supportive care",
+        "correct": true
+      },
+      {
+        "text": "Tenofovir for everyone",
+        "correct": false
+      },
+      {
+        "text": "Ribavirin routinely",
+        "correct": false
+      },
+      {
+        "text": "Peginterferon routinely",
+        "correct": false
+      }
+    ],
+    "explanation": "There is no established specific antiviral for uncomplicated HAV.",
+    "guideline": "CDC clinical care, updated October 2026\nhttps://www.cdc.gov/hepatitis-a/hcp/clinical-care/index.html\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPA-Q007",
+    "kind": "mcq",
+    "title": "Which finding requires urgent escalation in HAV?",
+    "scenario": "Which finding requires urgent escalation in HAV?",
+    "system": "Hepatitis A",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which finding requires urgent escalation in HAV?",
+        "answer": "Confusion with rising INR. Encephalopathy and coagulopathy suggest acute liver failure."
+      }
+    ],
+    "options": [
+      {
+        "text": "Confusion with rising INR",
+        "correct": true
+      },
+      {
+        "text": "Falling ALT alone with clinical recovery",
+        "correct": false
+      },
+      {
+        "text": "Isolated IgG positivity",
+        "correct": false
+      },
+      {
+        "text": "Normal glucose",
+        "correct": false
+      }
+    ],
+    "explanation": "Encephalopathy and coagulopathy suggest acute liver failure.",
+    "guideline": "CDC clinical care, updated October 2026\nhttps://www.cdc.gov/hepatitis-a/hcp/clinical-care/index.html\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPA-Q008",
+    "kind": "mcq",
+    "title": "Which patient is at increased risk of severe HAV?",
+    "scenario": "Which patient is at increased risk of severe HAV?",
+    "system": "Hepatitis A",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which patient is at increased risk of severe HAV?",
+        "answer": "A patient with chronic liver disease. Underlying liver disease reduces physiological reserve."
+      }
+    ],
+    "options": [
+      {
+        "text": "A patient with chronic liver disease",
+        "correct": true
+      },
+      {
+        "text": "A vaccinated immune adult",
+        "correct": false
+      },
+      {
+        "text": "A person with isolated myopia",
+        "correct": false
+      },
+      {
+        "text": "A healthy person with anti-HAV IgG",
+        "correct": false
+      }
+    ],
+    "explanation": "Underlying liver disease reduces physiological reserve.",
+    "guideline": "CDC clinical care, updated October 2026\nhttps://www.cdc.gov/hepatitis-a/hcp/clinical-care/index.html\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPA-Q009",
+    "kind": "mcq",
+    "title": "HAV postexposure prophylaxis should ideally be given within what interval?",
+    "scenario": "HAV postexposure prophylaxis should ideally be given within what interval?",
+    "system": "Hepatitis A",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "HAV postexposure prophylaxis should ideally be given within what interval?",
+        "answer": "14 days. Vaccine and/or immunoglobulin are most useful within two weeks."
+      }
+    ],
+    "options": [
+      {
+        "text": "14 days",
+        "correct": true
+      },
+      {
+        "text": "6 months",
+        "correct": false
+      },
+      {
+        "text": "1 year",
+        "correct": false
+      },
+      {
+        "text": "After jaundice resolves",
+        "correct": false
+      }
+    ],
+    "explanation": "Vaccine and/or immunoglobulin are most useful within two weeks.",
+    "guideline": "CDC clinical care, updated October 2026\nhttps://www.cdc.gov/hepatitis-a/hcp/clinical-care/index.html\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPA-Q010",
+    "kind": "mcq",
+    "title": "An unvaccinated healthy adult exposed to HAV needs which usual prophylaxis?",
+    "scenario": "An unvaccinated healthy adult exposed to HAV needs which usual prophylaxis?",
+    "system": "Hepatitis A",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "An unvaccinated healthy adult exposed to HAV needs which usual prophylaxis?",
+        "answer": "Hepatitis A vaccine promptly. Use single-antigen HAV vaccine within the postexposure window."
+      }
+    ],
+    "options": [
+      {
+        "text": "Hepatitis A vaccine promptly",
+        "correct": true
+      },
+      {
+        "text": "Hepatitis B vaccine only",
+        "correct": false
+      },
+      {
+        "text": "Tenofovir",
+        "correct": false
+      },
+      {
+        "text": "No action until symptoms",
+        "correct": false
+      }
+    ],
+    "explanation": "Use single-antigen HAV vaccine within the postexposure window.",
+    "guideline": "CDC clinical care, updated October 2026\nhttps://www.cdc.gov/hepatitis-a/hcp/clinical-care/index.html\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPA-Q011",
+    "kind": "mcq",
+    "title": "An immunocompromised exposed adult may need what in addition to HAV vaccine?",
+    "scenario": "An immunocompromised exposed adult may need what in addition to HAV vaccine?",
+    "system": "Hepatitis A",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "An immunocompromised exposed adult may need what in addition to HAV vaccine?",
+        "answer": "Immune globulin. High-risk exposed patients may need passive plus active protection."
+      }
+    ],
+    "options": [
+      {
+        "text": "Immune globulin",
+        "correct": true
+      },
+      {
+        "text": "Ribavirin",
+        "correct": false
+      },
+      {
+        "text": "Lamivudine",
+        "correct": false
+      },
+      {
+        "text": "Prednisolone",
+        "correct": false
+      }
+    ],
+    "explanation": "High-risk exposed patients may need passive plus active protection.",
+    "guideline": "CDC clinical care, updated October 2026\nhttps://www.cdc.gov/hepatitis-a/hcp/clinical-care/index.html\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPA-Q012",
+    "kind": "mcq",
+    "title": "For an exposed infant under 12 months, the usual US prophylaxis is what?",
+    "scenario": "For an exposed infant under 12 months, the usual US prophylaxis is what?",
+    "system": "Hepatitis A",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "For an exposed infant under 12 months, the usual US prophylaxis is what?",
+        "answer": "Immune globulin. Age-specific vaccine licensing and immune globulin recommendations apply."
+      }
+    ],
+    "options": [
+      {
+        "text": "Immune globulin",
+        "correct": true
+      },
+      {
+        "text": "Routine adult HAV vaccine dose",
+        "correct": false
+      },
+      {
+        "text": "Tenofovir",
+        "correct": false
+      },
+      {
+        "text": "No possible prophylaxis",
+        "correct": false
+      }
+    ],
+    "explanation": "Age-specific vaccine licensing and immune globulin recommendations apply.",
+    "guideline": "CDC clinical care, updated October 2026\nhttps://www.cdc.gov/hepatitis-a/hcp/clinical-care/index.html\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPA-Q013",
+    "kind": "mcq",
+    "title": "Which statement about HAV vaccination in at-risk pregnancy is best?",
+    "scenario": "Which statement about HAV vaccination in at-risk pregnancy is best?",
+    "system": "Hepatitis A",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which statement about HAV vaccination in at-risk pregnancy is best?",
+        "answer": "It may be given when indicated. Inactivated HAV vaccination can be used after risk assessment."
+      }
+    ],
+    "options": [
+      {
+        "text": "It may be given when indicated",
+        "correct": true
+      },
+      {
+        "text": "It is a live vaccine prohibited in all pregnancy",
+        "correct": false
+      },
+      {
+        "text": "It treats fetal infection",
+        "correct": false
+      },
+      {
+        "text": "It replaces hygiene",
+        "correct": false
+      }
+    ],
+    "explanation": "Inactivated HAV vaccination can be used after risk assessment.",
+    "guideline": "CDC clinical care, updated October 2026\nhttps://www.cdc.gov/hepatitis-a/hcp/clinical-care/index.html\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPA-Q014",
+    "kind": "mcq",
+    "title": "HAV frequently causes what presentation in young children?",
+    "scenario": "HAV frequently causes what presentation in young children?",
+    "system": "Hepatitis A",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "HAV frequently causes what presentation in young children?",
+        "answer": "Mild or asymptomatic infection. Symptoms are often more prominent in adults than young children."
+      }
+    ],
+    "options": [
+      {
+        "text": "Mild or asymptomatic infection",
+        "correct": true
+      },
+      {
+        "text": "Chronic cirrhosis in most",
+        "correct": false
+      },
+      {
+        "text": "Universal liver failure",
+        "correct": false
+      },
+      {
+        "text": "Persistent viraemia for decades",
+        "correct": false
+      }
+    ],
+    "explanation": "Symptoms are often more prominent in adults than young children.",
+    "guideline": "CDC clinical care, updated October 2026\nhttps://www.cdc.gov/hepatitis-a/hcp/clinical-care/index.html\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPA-Q015",
+    "kind": "mcq",
+    "title": "A patient improves then has recurrent HAV symptoms. What is possible?",
+    "scenario": "A patient improves then has recurrent HAV symptoms. What is possible?",
+    "system": "Hepatitis A",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "A patient improves then has recurrent HAV symptoms. What is possible?",
+        "answer": "Relapsing acute hepatitis. Relapsing illness can occur without chronic infection."
+      }
+    ],
+    "options": [
+      {
+        "text": "Relapsing acute hepatitis",
+        "correct": true
+      },
+      {
+        "text": "Proof of chronic HAV",
+        "correct": false
+      },
+      {
+        "text": "Automatic HCC",
+        "correct": false
+      },
+      {
+        "text": "HBV reactivation proven",
+        "correct": false
+      }
+    ],
+    "explanation": "Relapsing illness can occur without chronic infection.",
+    "guideline": "CDC clinical care, updated October 2026\nhttps://www.cdc.gov/hepatitis-a/hcp/clinical-care/index.html\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPA-Q016",
+    "kind": "mcq",
+    "title": "Prolonged itching and jaundice after HAV may represent what?",
+    "scenario": "Prolonged itching and jaundice after HAV may represent what?",
+    "system": "Hepatitis A",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Prolonged itching and jaundice after HAV may represent what?",
+        "answer": "Cholestatic hepatitis A. Exclude obstruction and other causes when the course is atypical."
+      }
+    ],
+    "options": [
+      {
+        "text": "Cholestatic hepatitis A",
+        "correct": true
+      },
+      {
+        "text": "Chronic HAV carrier state",
+        "correct": false
+      },
+      {
+        "text": "Always a bile-duct stone",
+        "correct": false
+      },
+      {
+        "text": "Always pancreatic cancer",
+        "correct": false
+      }
+    ],
+    "explanation": "Exclude obstruction and other causes when the course is atypical.",
+    "guideline": "CDC clinical care, updated October 2026\nhttps://www.cdc.gov/hepatitis-a/hcp/clinical-care/index.html\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPA-Q017",
+    "kind": "mcq",
+    "title": "Which test best reflects acute hepatic synthetic deterioration?",
+    "scenario": "Which test best reflects acute hepatic synthetic deterioration?",
+    "system": "Hepatitis A",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which test best reflects acute hepatic synthetic deterioration?",
+        "answer": "PT/INR. INR is an important severity marker; ALT reflects injury rather than function."
+      }
+    ],
+    "options": [
+      {
+        "text": "PT/INR",
+        "correct": true
+      },
+      {
+        "text": "ALT alone",
+        "correct": false
+      },
+      {
+        "text": "GGT alone",
+        "correct": false
+      },
+      {
+        "text": "Anti-HAV IgG titre",
+        "correct": false
+      }
+    ],
+    "explanation": "INR is an important severity marker; ALT reflects injury rather than function.",
+    "guideline": "CDC clinical care, updated October 2026\nhttps://www.cdc.gov/hepatitis-a/hcp/clinical-care/index.html\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPA-Q018",
+    "kind": "mcq",
+    "title": "A falling ALT with worsening INR and confusion means what?",
+    "scenario": "A falling ALT with worsening INR and confusion means what?",
+    "system": "Hepatitis A",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "A falling ALT with worsening INR and confusion means what?",
+        "answer": "Possible worsening liver failure. Loss of viable hepatocytes can lower enzymes despite worsening function."
+      }
+    ],
+    "options": [
+      {
+        "text": "Possible worsening liver failure",
+        "correct": true
+      },
+      {
+        "text": "Certain recovery",
+        "correct": false
+      },
+      {
+        "text": "No need for admission",
+        "correct": false
+      },
+      {
+        "text": "Successful vaccination",
+        "correct": false
+      }
+    ],
+    "explanation": "Loss of viable hepatocytes can lower enzymes despite worsening function.",
+    "guideline": "CDC clinical care, updated October 2026\nhttps://www.cdc.gov/hepatitis-a/hcp/clinical-care/index.html\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPA-Q019",
+    "kind": "mcq",
+    "title": "What infection-control advice is appropriate for HAV?",
+    "scenario": "What infection-control advice is appropriate for HAV?",
+    "system": "Hepatitis A",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What infection-control advice is appropriate for HAV?",
+        "answer": "Hand hygiene and safe food/water. Faeco-oral spread requires hygiene and public-health measures."
+      }
+    ],
+    "options": [
+      {
+        "text": "Hand hygiene and safe food/water",
+        "correct": true
+      },
+      {
+        "text": "Only mosquito nets",
+        "correct": false
+      },
+      {
+        "text": "Avoid all outdoor air",
+        "correct": false
+      },
+      {
+        "text": "No contact precautions ever",
+        "correct": false
+      }
+    ],
+    "explanation": "Faeco-oral spread requires hygiene and public-health measures.",
+    "guideline": "CDC clinical care, updated October 2026\nhttps://www.cdc.gov/hepatitis-a/hcp/clinical-care/index.html\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPA-Q020",
+    "kind": "mcq",
+    "title": "Which group should be considered for HAV vaccination because of severe-disease risk?",
+    "scenario": "Which group should be considered for HAV vaccination because of severe-disease risk?",
+    "system": "Hepatitis A",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which group should be considered for HAV vaccination because of severe-disease risk?",
+        "answer": "People with chronic liver disease. Vaccination protects vulnerable patients from superimposed acute hepatitis."
+      }
+    ],
+    "options": [
+      {
+        "text": "People with chronic liver disease",
+        "correct": true
+      },
+      {
+        "text": "Only people with appendicitis",
+        "correct": false
+      },
+      {
+        "text": "Only people with cataract",
+        "correct": false
+      },
+      {
+        "text": "Only people with hypothyroidism",
+        "correct": false
+      }
+    ],
+    "explanation": "Vaccination protects vulnerable patients from superimposed acute hepatitis.",
+    "guideline": "CDC clinical care, updated October 2026\nhttps://www.cdc.gov/hepatitis-a/hcp/clinical-care/index.html\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPA-Q021",
+    "kind": "mcq",
+    "title": "What does isolated HAV IgM without compatible illness require?",
+    "scenario": "What does isolated HAV IgM without compatible illness require?",
+    "system": "Hepatitis A",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What does isolated HAV IgM without compatible illness require?",
+        "answer": "Clinical correlation and possible confirmation. False-positive or persistent IgM results can occur."
+      }
+    ],
+    "options": [
+      {
+        "text": "Clinical correlation and possible confirmation",
+        "correct": true
+      },
+      {
+        "text": "Automatic proof of an outbreak",
+        "correct": false
+      },
+      {
+        "text": "Lifelong antiviral treatment",
+        "correct": false
+      },
+      {
+        "text": "Immediate transplant listing",
+        "correct": false
+      }
+    ],
+    "explanation": "False-positive or persistent IgM results can occur.",
+    "guideline": "CDC clinical care, updated October 2026\nhttps://www.cdc.gov/hepatitis-a/hcp/clinical-care/index.html\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPA-Q022",
+    "kind": "mcq",
+    "title": "Which routine intervention is inappropriate in uncomplicated HAV?",
+    "scenario": "Which routine intervention is inappropriate in uncomplicated HAV?",
+    "system": "Hepatitis A",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which routine intervention is inappropriate in uncomplicated HAV?",
+        "answer": "Corticosteroids for every patient. Routine immunosuppression is not standard HAV management."
+      }
+    ],
+    "options": [
+      {
+        "text": "Corticosteroids for every patient",
+        "correct": true
+      },
+      {
+        "text": "Oral fluids as tolerated",
+        "correct": false
+      },
+      {
+        "text": "Medication review",
+        "correct": false
+      },
+      {
+        "text": "Monitoring when clinically indicated",
+        "correct": false
+      }
+    ],
+    "explanation": "Routine immunosuppression is not standard HAV management.",
+    "guideline": "CDC clinical care, updated October 2026\nhttps://www.cdc.gov/hepatitis-a/hcp/clinical-care/index.html\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPA-Q023",
+    "kind": "mcq",
+    "title": "Which exposure history particularly supports HAV?",
+    "scenario": "Which exposure history particularly supports HAV?",
+    "system": "Hepatitis A",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which exposure history particularly supports HAV?",
+        "answer": "A local foodborne jaundice outbreak. Epidemiology helps distinguish enterically transmitted hepatitis."
+      }
+    ],
+    "options": [
+      {
+        "text": "A local foodborne jaundice outbreak",
+        "correct": true
+      },
+      {
+        "text": "Only a remote bone fracture",
+        "correct": false
+      },
+      {
+        "text": "Only loud noise exposure",
+        "correct": false
+      },
+      {
+        "text": "Only pollen allergy",
+        "correct": false
+      }
+    ],
+    "explanation": "Epidemiology helps distinguish enterically transmitted hepatitis.",
+    "guideline": "CDC clinical care, updated October 2026\nhttps://www.cdc.gov/hepatitis-a/hcp/clinical-care/index.html\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPA-Q024",
+    "kind": "mcq",
+    "title": "What is the main role of HAV immune globulin?",
+    "scenario": "What is the main role of HAV immune globulin?",
+    "system": "Hepatitis A",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the main role of HAV immune globulin?",
+        "answer": "Short-term passive protection. Immune globulin provides temporary antibody protection."
+      }
+    ],
+    "options": [
+      {
+        "text": "Short-term passive protection",
+        "correct": true
+      },
+      {
+        "text": "Eradication of chronic HAV",
+        "correct": false
+      },
+      {
+        "text": "Permanent active immunity",
+        "correct": false
+      },
+      {
+        "text": "Treatment of HCC",
+        "correct": false
+      }
+    ],
+    "explanation": "Immune globulin provides temporary antibody protection.",
+    "guideline": "CDC clinical care, updated October 2026\nhttps://www.cdc.gov/hepatitis-a/hcp/clinical-care/index.html\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPA-Q025",
+    "kind": "mcq",
+    "title": "After recovery from confirmed HAV, what is generally expected?",
+    "scenario": "After recovery from confirmed HAV, what is generally expected?",
+    "system": "Hepatitis A",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "After recovery from confirmed HAV, what is generally expected?",
+        "answer": "Durable immunity. Natural infection usually induces long-lasting protective immunity."
+      }
+    ],
+    "options": [
+      {
+        "text": "Durable immunity",
+        "correct": true
+      },
+      {
+        "text": "Lifelong chronic carriage",
+        "correct": false
+      },
+      {
+        "text": "Routine six-month antivirals",
+        "correct": false
+      },
+      {
+        "text": "Inevitable cirrhosis",
+        "correct": false
+      }
+    ],
+    "explanation": "Natural infection usually induces long-lasting protective immunity.",
+    "guideline": "CDC clinical care, updated October 2026\nhttps://www.cdc.gov/hepatitis-a/hcp/clinical-care/index.html\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  }
+]

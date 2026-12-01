@@ -1,0 +1,1289 @@
+[
+  {
+    "id": "SV-HEPTIPS-T01",
+    "kind": "topic",
+    "section": "topic",
+    "title": "TIPS · Main topic & pathology",
+    "scenario": "Main topic & pathology",
+    "system": "TIPS",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Main topic & pathology — explain the approach",
+        "answer": "TIPS creates a low-resistance intrahepatic portosystemic channel. It treats selected portal hypertensive complications, especially high-risk/refractory bleeding and recurrent/refractory ascites. It does not cure the cause of cirrhosis. Cardiac reserve, encephalopathy risk, infection and hepatic function determine suitability."
+      },
+      {
+        "question": "What does TIPS connect?",
+        "answer": "Portal vein to hepatic venous circulation. The intrahepatic shunt decompresses portal pressure."
+      },
+      {
+        "question": "Which indication is established for selected patients?",
+        "answer": "Refractory variceal bleeding. TIPS is used for portal hypertensive complications."
+      },
+      {
+        "question": "Which ascites scenario may justify TIPS?",
+        "answer": "Recurrent/refractory ascites in a suitable candidate. Selection balances benefit and liver/cardiac reserve."
+      },
+      {
+        "question": "What is a key neurological complication?",
+        "answer": "Hepatic encephalopathy. Increased shunting bypasses hepatic detoxification."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What does TIPS connect? → Portal vein to hepatic venous circulation",
+        "correct": true,
+        "explanation": "Correct answer: Portal vein to hepatic venous circulation. The intrahepatic shunt decompresses portal pressure."
+      },
+      {
+        "text": "Which indication is established for selected patients? → Uncomplicated HAV",
+        "correct": false,
+        "explanation": "Correct answer: Refractory variceal bleeding. TIPS is used for portal hypertensive complications."
+      },
+      {
+        "text": "Which ascites scenario may justify TIPS? → Recurrent/refractory ascites in a suitable candidate",
+        "correct": true,
+        "explanation": "Correct answer: Recurrent/refractory ascites in a suitable candidate. Selection balances benefit and liver/cardiac reserve."
+      },
+      {
+        "text": "What is a key neurological complication? → Guaranteed stroke",
+        "correct": false,
+        "explanation": "Correct answer: Hepatic encephalopathy. Increased shunting bypasses hepatic detoxification."
+      }
+    ],
+    "guideline": "EASL TIPS 2025\nhttps://easlcampus.eu/sites/default/files/2025-04/EASL_CPG_on_TIPS.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTIPS-T02",
+    "kind": "topic",
+    "section": "topic",
+    "title": "TIPS · Investigations & diagnosis",
+    "scenario": "Investigations & diagnosis",
+    "system": "TIPS",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Why is cardiac assessment important before TIPS?",
+        "answer": "Venous return and cardiac workload increase. Cardiac decompensation may follow the procedure."
+      },
+      {
+        "question": "Which condition is a major contraindication?",
+        "answer": "Severe heart failure. Assess cardiac and pulmonary vascular disease."
+      },
+      {
+        "question": "What infection status argues against elective TIPS?",
+        "answer": "Uncontrolled systemic infection. Treat infection before elective intervention."
+      },
+      {
+        "question": "Which HE pattern raises major concern for elective TIPS?",
+        "answer": "Severe recurrent HE despite treatment. Individual risk assessment is essential."
+      },
+      {
+        "question": "Which imaging is useful before TIPS?",
+        "answer": "Cross-sectional vascular imaging and/or Doppler. Map anatomy, thrombosis and lesions."
+      },
+      {
+        "question": "What does covered stent use improve compared with bare stents?",
+        "answer": "Shunt patency. Covered stents reduce dysfunction risk."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Why is cardiac assessment important before TIPS? → Venous return and cardiac workload increase",
+        "correct": true,
+        "explanation": "Correct answer: Venous return and cardiac workload increase. Cardiac decompensation may follow the procedure."
+      },
+      {
+        "text": "Which condition is a major contraindication? → Controlled hypertension alone",
+        "correct": false,
+        "explanation": "Correct answer: Severe heart failure. Assess cardiac and pulmonary vascular disease."
+      },
+      {
+        "text": "What infection status argues against elective TIPS? → Uncontrolled systemic infection",
+        "correct": true,
+        "explanation": "Correct answer: Uncontrolled systemic infection. Treat infection before elective intervention."
+      },
+      {
+        "text": "Which HE pattern raises major concern for elective TIPS? → No HE history",
+        "correct": false,
+        "explanation": "Correct answer: Severe recurrent HE despite treatment. Individual risk assessment is essential."
+      }
+    ],
+    "guideline": "EASL TIPS 2025\nhttps://easlcampus.eu/sites/default/files/2025-04/EASL_CPG_on_TIPS.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTIPS-T03",
+    "kind": "topic",
+    "section": "topic",
+    "title": "TIPS · Exam approach",
+    "scenario": "Exam approach",
+    "system": "TIPS",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Exam approach — explain the approach",
+        "answer": "In the exam: state indication and timing → evaluate liver, cardiac, pulmonary and neurological risk → map vascular anatomy → choose expert intervention → plan HE prevention and patency surveillance. Explain that portal decompression can worsen HE or cardiac failure."
+      },
+      {
+        "question": "What is a common haemodynamic target for variceal bleeding control?",
+        "answer": "Portosystemic gradient below 12 mmHg. Avoid excessive shunting while achieving control."
+      },
+      {
+        "question": "What timing defines pre-emptive TIPS after high-risk bleeding?",
+        "answer": "Within 72 hours, ideally 24. Eligibility follows bleeding-risk criteria."
+      },
+      {
+        "question": "Who is a classic high-risk bleeding candidate?",
+        "answer": "Child C 10–13. Child B above 7 with active bleeding is another key group."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What is a common haemodynamic target for variceal bleeding control? → Portosystemic gradient below 12 mmHg",
+        "correct": true,
+        "explanation": "Correct answer: Portosystemic gradient below 12 mmHg. Avoid excessive shunting while achieving control."
+      },
+      {
+        "text": "What timing defines pre-emptive TIPS after high-risk bleeding? → After 6 months",
+        "correct": false,
+        "explanation": "Correct answer: Within 72 hours, ideally 24. Eligibility follows bleeding-risk criteria."
+      },
+      {
+        "text": "Who is a classic high-risk bleeding candidate? → Child C 10–13",
+        "correct": true,
+        "explanation": "Correct answer: Child C 10–13. Child B above 7 with active bleeding is another key group."
+      },
+      {
+        "text": "What is a common haemodynamic target for variceal bleeding control? → Above 40",
+        "correct": false,
+        "explanation": "Correct answer: Portosystemic gradient below 12 mmHg. Avoid excessive shunting while achieving control."
+      }
+    ],
+    "guideline": "EASL TIPS 2025\nhttps://easlcampus.eu/sites/default/files/2025-04/EASL_CPG_on_TIPS.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTIPS-T04",
+    "kind": "topic",
+    "section": "topic",
+    "title": "TIPS · Complications & safety",
+    "scenario": "Complications & safety",
+    "system": "TIPS",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is a key neurological complication?",
+        "answer": "Hepatic encephalopathy. Increased shunting bypasses hepatic detoxification."
+      },
+      {
+        "question": "Why is cardiac assessment important before TIPS?",
+        "answer": "Venous return and cardiac workload increase. Cardiac decompensation may follow the procedure."
+      },
+      {
+        "question": "Which condition is a major contraindication?",
+        "answer": "Severe heart failure. Assess cardiac and pulmonary vascular disease."
+      },
+      {
+        "question": "What infection status argues against elective TIPS?",
+        "answer": "Uncontrolled systemic infection. Treat infection before elective intervention."
+      },
+      {
+        "question": "What procedure may treat shunt stenosis?",
+        "answer": "Venography with revision when indicated. Interventional radiology evaluates pressure and patency."
+      },
+      {
+        "question": "What may improve refractory post-TIPS HE?",
+        "answer": "Shunt reduction in selected cases. Balance HE control against portal complication recurrence."
+      },
+      {
+        "question": "Which renal effect can occur in selected ascites patients?",
+        "answer": "Improved effective circulation and renal function. Benefits are not universal and selection matters."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What is a key neurological complication? → Hepatic encephalopathy",
+        "correct": true,
+        "explanation": "Correct answer: Hepatic encephalopathy. Increased shunting bypasses hepatic detoxification."
+      },
+      {
+        "text": "Why is cardiac assessment important before TIPS? → TIPS eliminates preload",
+        "correct": false,
+        "explanation": "Correct answer: Venous return and cardiac workload increase. Cardiac decompensation may follow the procedure."
+      },
+      {
+        "text": "Which condition is a major contraindication? → Severe heart failure",
+        "correct": true,
+        "explanation": "Correct answer: Severe heart failure. Assess cardiac and pulmonary vascular disease."
+      },
+      {
+        "text": "What infection status argues against elective TIPS? → Remote treated infection",
+        "correct": false,
+        "explanation": "Correct answer: Uncontrolled systemic infection. Treat infection before elective intervention."
+      }
+    ],
+    "guideline": "EASL TIPS 2025\nhttps://easlcampus.eu/sites/default/files/2025-04/EASL_CPG_on_TIPS.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTIPS-T05",
+    "kind": "topic",
+    "section": "topic",
+    "title": "TIPS · Treatment",
+    "scenario": "Treatment",
+    "system": "TIPS",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is a common haemodynamic target for variceal bleeding control?",
+        "answer": "Portosystemic gradient below 12 mmHg. Avoid excessive shunting while achieving control."
+      },
+      {
+        "question": "What timing defines pre-emptive TIPS after high-risk bleeding?",
+        "answer": "Within 72 hours, ideally 24. Eligibility follows bleeding-risk criteria."
+      },
+      {
+        "question": "Who is a classic high-risk bleeding candidate?",
+        "answer": "Child C 10–13. Child B above 7 with active bleeding is another key group."
+      },
+      {
+        "question": "What does recurrent bleeding after TIPS suggest?",
+        "answer": "Shunt dysfunction or another bleeding source. Assess patency and alternative causes urgently."
+      },
+      {
+        "question": "What procedure may treat shunt stenosis?",
+        "answer": "Venography with revision when indicated. Interventional radiology evaluates pressure and patency."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What is a common haemodynamic target for variceal bleeding control? → Portosystemic gradient below 12 mmHg",
+        "correct": true,
+        "explanation": "Correct answer: Portosystemic gradient below 12 mmHg. Avoid excessive shunting while achieving control."
+      },
+      {
+        "text": "What timing defines pre-emptive TIPS after high-risk bleeding? → After 6 months",
+        "correct": false,
+        "explanation": "Correct answer: Within 72 hours, ideally 24. Eligibility follows bleeding-risk criteria."
+      },
+      {
+        "text": "Who is a classic high-risk bleeding candidate? → Child C 10–13",
+        "correct": true,
+        "explanation": "Correct answer: Child C 10–13. Child B above 7 with active bleeding is another key group."
+      },
+      {
+        "text": "What does recurrent bleeding after TIPS suggest? → Guaranteed normal shunt",
+        "correct": false,
+        "explanation": "Correct answer: Shunt dysfunction or another bleeding source. Assess patency and alternative causes urgently."
+      }
+    ],
+    "guideline": "EASL TIPS 2025\nhttps://easlcampus.eu/sites/default/files/2025-04/EASL_CPG_on_TIPS.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTIPS-T06",
+    "kind": "topic",
+    "section": "topic",
+    "title": "TIPS · Follow-up & special situations",
+    "scenario": "Follow-up & special situations",
+    "system": "TIPS",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Can TIPS be used as a bridge to transplant?",
+        "answer": "Yes. Coordinate with transplant planning."
+      },
+      {
+        "question": "What follow-up can detect shunt dysfunction?",
+        "answer": "Doppler ultrasound with clinical review. Recurrent ascites or bleeding also warrants evaluation."
+      },
+      {
+        "question": "What Doppler schedule is suggested in EASL 2025 guidance?",
+        "answer": "Around 4–6 weeks then generally 6-monthly. Adapt surveillance to indication and local protocol."
+      },
+      {
+        "question": "Why does advanced liver failure increase TIPS risk?",
+        "answer": "Further loss of effective hepatic perfusion may worsen function. Assess bilirubin, MELD and overall reserve."
+      },
+      {
+        "question": "Is a single MELD cutoff an absolute rule for every TIPS indication?",
+        "answer": "No. Urgency, indication and multidisciplinary judgement matter."
+      },
+      {
+        "question": "Which pulmonary condition is a major concern?",
+        "answer": "Significant pulmonary hypertension. Right-heart stress can become dangerous."
+      },
+      {
+        "question": "What education should patients receive after TIPS?",
+        "answer": "Recognize confusion, bleeding, dyspnoea and recurrent distension. Early recognition supports timely review."
+      },
+      {
+        "question": "Does TIPS treat the underlying viral or metabolic cause of cirrhosis?",
+        "answer": "No. Continue disease-specific therapy and surveillance."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Can TIPS be used as a bridge to transplant? → Yes",
+        "correct": true,
+        "explanation": "Correct answer: Yes. Coordinate with transplant planning."
+      },
+      {
+        "text": "What follow-up can detect shunt dysfunction? → Anti-HAV IgG",
+        "correct": false,
+        "explanation": "Correct answer: Doppler ultrasound with clinical review. Recurrent ascites or bleeding also warrants evaluation."
+      },
+      {
+        "text": "What Doppler schedule is suggested in EASL 2025 guidance? → Around 4–6 weeks then generally 6-monthly",
+        "correct": true,
+        "explanation": "Correct answer: Around 4–6 weeks then generally 6-monthly. Adapt surveillance to indication and local protocol."
+      },
+      {
+        "text": "Why does advanced liver failure increase TIPS risk? → It makes the procedure risk-free",
+        "correct": false,
+        "explanation": "Correct answer: Further loss of effective hepatic perfusion may worsen function. Assess bilirubin, MELD and overall reserve."
+      }
+    ],
+    "guideline": "EASL TIPS 2025\nhttps://easlcampus.eu/sites/default/files/2025-04/EASL_CPG_on_TIPS.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTIPS-T07",
+    "kind": "topic",
+    "section": "guidelines",
+    "title": "TIPS · Guidelines & exam pearls",
+    "scenario": "Guidelines & exam pearls",
+    "system": "TIPS",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which guidance supports this card, and what are its limits?",
+        "answer": "EASL TIPS 2025. Reviewed 1 December 2026. This is a dated study summary, not a claim that every recommendation is universal. Check local availability, contraindications and newer guidance before prescribing.\nhttps://easlcampus.eu/sites/default/files/2025-04/EASL_CPG_on_TIPS.pdf"
+      },
+      {
+        "question": "What timing defines pre-emptive TIPS after high-risk bleeding?",
+        "answer": "Within 72 hours, ideally 24. Eligibility follows bleeding-risk criteria."
+      },
+      {
+        "question": "Who is a classic high-risk bleeding candidate?",
+        "answer": "Child C 10–13. Child B above 7 with active bleeding is another key group."
+      },
+      {
+        "question": "What Doppler schedule is suggested in EASL 2025 guidance?",
+        "answer": "Around 4–6 weeks then generally 6-monthly. Adapt surveillance to indication and local protocol."
+      },
+      {
+        "question": "Why does advanced liver failure increase TIPS risk?",
+        "answer": "Further loss of effective hepatic perfusion may worsen function. Assess bilirubin, MELD and overall reserve."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What timing defines pre-emptive TIPS after high-risk bleeding? → Within 72 hours, ideally 24",
+        "correct": true,
+        "explanation": "Correct answer: Within 72 hours, ideally 24. Eligibility follows bleeding-risk criteria."
+      },
+      {
+        "text": "Who is a classic high-risk bleeding candidate? → Every Child A without bleeding",
+        "correct": false,
+        "explanation": "Correct answer: Child C 10–13. Child B above 7 with active bleeding is another key group."
+      },
+      {
+        "text": "What Doppler schedule is suggested in EASL 2025 guidance? → Around 4–6 weeks then generally 6-monthly",
+        "correct": true,
+        "explanation": "Correct answer: Around 4–6 weeks then generally 6-monthly. Adapt surveillance to indication and local protocol."
+      },
+      {
+        "text": "Why does advanced liver failure increase TIPS risk? → It makes the procedure risk-free",
+        "correct": false,
+        "explanation": "Correct answer: Further loss of effective hepatic perfusion may worsen function. Assess bilirubin, MELD and overall reserve."
+      }
+    ],
+    "guideline": "EASL TIPS 2025\nhttps://easlcampus.eu/sites/default/files/2025-04/EASL_CPG_on_TIPS.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTIPS-Q001",
+    "kind": "mcq",
+    "title": "What does TIPS connect?",
+    "scenario": "What does TIPS connect?",
+    "system": "TIPS",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What does TIPS connect?",
+        "answer": "Portal vein to hepatic venous circulation. The intrahepatic shunt decompresses portal pressure."
+      }
+    ],
+    "options": [
+      {
+        "text": "Portal vein to hepatic venous circulation",
+        "correct": true
+      },
+      {
+        "text": "Hepatic artery to bile duct",
+        "correct": false
+      },
+      {
+        "text": "Aorta to stomach",
+        "correct": false
+      },
+      {
+        "text": "Renal vein to bladder",
+        "correct": false
+      }
+    ],
+    "explanation": "The intrahepatic shunt decompresses portal pressure.",
+    "guideline": "EASL TIPS 2025\nhttps://easlcampus.eu/sites/default/files/2025-04/EASL_CPG_on_TIPS.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTIPS-Q002",
+    "kind": "mcq",
+    "title": "Which indication is established for selected patients?",
+    "scenario": "Which indication is established for selected patients?",
+    "system": "TIPS",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which indication is established for selected patients?",
+        "answer": "Refractory variceal bleeding. TIPS is used for portal hypertensive complications."
+      }
+    ],
+    "options": [
+      {
+        "text": "Refractory variceal bleeding",
+        "correct": true
+      },
+      {
+        "text": "Uncomplicated HAV",
+        "correct": false
+      },
+      {
+        "text": "Isolated anti-HBs",
+        "correct": false
+      },
+      {
+        "text": "Every small liver cyst",
+        "correct": false
+      }
+    ],
+    "explanation": "TIPS is used for portal hypertensive complications.",
+    "guideline": "EASL TIPS 2025\nhttps://easlcampus.eu/sites/default/files/2025-04/EASL_CPG_on_TIPS.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTIPS-Q003",
+    "kind": "mcq",
+    "title": "Which ascites scenario may justify TIPS?",
+    "scenario": "Which ascites scenario may justify TIPS?",
+    "system": "TIPS",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which ascites scenario may justify TIPS?",
+        "answer": "Recurrent/refractory ascites in a suitable candidate. Selection balances benefit and liver/cardiac reserve."
+      }
+    ],
+    "options": [
+      {
+        "text": "Recurrent/refractory ascites in a suitable candidate",
+        "correct": true
+      },
+      {
+        "text": "Every first mild episode",
+        "correct": false
+      },
+      {
+        "text": "Malignant ascites universally",
+        "correct": false
+      },
+      {
+        "text": "No portal hypertension",
+        "correct": false
+      }
+    ],
+    "explanation": "Selection balances benefit and liver/cardiac reserve.",
+    "guideline": "EASL TIPS 2025\nhttps://easlcampus.eu/sites/default/files/2025-04/EASL_CPG_on_TIPS.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTIPS-Q004",
+    "kind": "mcq",
+    "title": "What is a key neurological complication?",
+    "scenario": "What is a key neurological complication?",
+    "system": "TIPS",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is a key neurological complication?",
+        "answer": "Hepatic encephalopathy. Increased shunting bypasses hepatic detoxification."
+      }
+    ],
+    "options": [
+      {
+        "text": "Hepatic encephalopathy",
+        "correct": true
+      },
+      {
+        "text": "Guaranteed stroke",
+        "correct": false
+      },
+      {
+        "text": "Multiple sclerosis",
+        "correct": false
+      },
+      {
+        "text": "Migraine in everyone",
+        "correct": false
+      }
+    ],
+    "explanation": "Increased shunting bypasses hepatic detoxification.",
+    "guideline": "EASL TIPS 2025\nhttps://easlcampus.eu/sites/default/files/2025-04/EASL_CPG_on_TIPS.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTIPS-Q005",
+    "kind": "mcq",
+    "title": "Why is cardiac assessment important before TIPS?",
+    "scenario": "Why is cardiac assessment important before TIPS?",
+    "system": "TIPS",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Why is cardiac assessment important before TIPS?",
+        "answer": "Venous return and cardiac workload increase. Cardiac decompensation may follow the procedure."
+      }
+    ],
+    "options": [
+      {
+        "text": "Venous return and cardiac workload increase",
+        "correct": true
+      },
+      {
+        "text": "TIPS eliminates preload",
+        "correct": false
+      },
+      {
+        "text": "It replaces coronary angiography in all",
+        "correct": false
+      },
+      {
+        "text": "It prevents heart failure universally",
+        "correct": false
+      }
+    ],
+    "explanation": "Cardiac decompensation may follow the procedure.",
+    "guideline": "EASL TIPS 2025\nhttps://easlcampus.eu/sites/default/files/2025-04/EASL_CPG_on_TIPS.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTIPS-Q006",
+    "kind": "mcq",
+    "title": "Which condition is a major contraindication?",
+    "scenario": "Which condition is a major contraindication?",
+    "system": "TIPS",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which condition is a major contraindication?",
+        "answer": "Severe heart failure. Assess cardiac and pulmonary vascular disease."
+      }
+    ],
+    "options": [
+      {
+        "text": "Severe heart failure",
+        "correct": true
+      },
+      {
+        "text": "Controlled hypertension alone",
+        "correct": false
+      },
+      {
+        "text": "Previous HAV vaccine",
+        "correct": false
+      },
+      {
+        "text": "Mild stable anaemia",
+        "correct": false
+      }
+    ],
+    "explanation": "Assess cardiac and pulmonary vascular disease.",
+    "guideline": "EASL TIPS 2025\nhttps://easlcampus.eu/sites/default/files/2025-04/EASL_CPG_on_TIPS.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTIPS-Q007",
+    "kind": "mcq",
+    "title": "What infection status argues against elective TIPS?",
+    "scenario": "What infection status argues against elective TIPS?",
+    "system": "TIPS",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What infection status argues against elective TIPS?",
+        "answer": "Uncontrolled systemic infection. Treat infection before elective intervention."
+      }
+    ],
+    "options": [
+      {
+        "text": "Uncontrolled systemic infection",
+        "correct": true
+      },
+      {
+        "text": "Remote treated infection",
+        "correct": false
+      },
+      {
+        "text": "Past vaccination",
+        "correct": false
+      },
+      {
+        "text": "Resolved viral illness",
+        "correct": false
+      }
+    ],
+    "explanation": "Treat infection before elective intervention.",
+    "guideline": "EASL TIPS 2025\nhttps://easlcampus.eu/sites/default/files/2025-04/EASL_CPG_on_TIPS.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTIPS-Q008",
+    "kind": "mcq",
+    "title": "Which HE pattern raises major concern for elective TIPS?",
+    "scenario": "Which HE pattern raises major concern for elective TIPS?",
+    "system": "TIPS",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which HE pattern raises major concern for elective TIPS?",
+        "answer": "Severe recurrent HE despite treatment. Individual risk assessment is essential."
+      }
+    ],
+    "options": [
+      {
+        "text": "Severe recurrent HE despite treatment",
+        "correct": true
+      },
+      {
+        "text": "No HE history",
+        "correct": false
+      },
+      {
+        "text": "One fully reversible remote episode alone",
+        "correct": false
+      },
+      {
+        "text": "Normal cognition",
+        "correct": false
+      }
+    ],
+    "explanation": "Individual risk assessment is essential.",
+    "guideline": "EASL TIPS 2025\nhttps://easlcampus.eu/sites/default/files/2025-04/EASL_CPG_on_TIPS.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTIPS-Q009",
+    "kind": "mcq",
+    "title": "Which imaging is useful before TIPS?",
+    "scenario": "Which imaging is useful before TIPS?",
+    "system": "TIPS",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which imaging is useful before TIPS?",
+        "answer": "Cross-sectional vascular imaging and/or Doppler. Map anatomy, thrombosis and lesions."
+      }
+    ],
+    "options": [
+      {
+        "text": "Cross-sectional vascular imaging and/or Doppler",
+        "correct": true
+      },
+      {
+        "text": "Only skull X-ray",
+        "correct": false
+      },
+      {
+        "text": "Only mammography",
+        "correct": false
+      },
+      {
+        "text": "No imaging",
+        "correct": false
+      }
+    ],
+    "explanation": "Map anatomy, thrombosis and lesions.",
+    "guideline": "EASL TIPS 2025\nhttps://easlcampus.eu/sites/default/files/2025-04/EASL_CPG_on_TIPS.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTIPS-Q010",
+    "kind": "mcq",
+    "title": "What does covered stent use improve compared with bare stents?",
+    "scenario": "What does covered stent use improve compared with bare stents?",
+    "system": "TIPS",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What does covered stent use improve compared with bare stents?",
+        "answer": "Shunt patency. Covered stents reduce dysfunction risk."
+      }
+    ],
+    "options": [
+      {
+        "text": "Shunt patency",
+        "correct": true
+      },
+      {
+        "text": "Guaranteed absence of HE",
+        "correct": false
+      },
+      {
+        "text": "Cure of all cirrhosis",
+        "correct": false
+      },
+      {
+        "text": "Removal of transplant need",
+        "correct": false
+      }
+    ],
+    "explanation": "Covered stents reduce dysfunction risk.",
+    "guideline": "EASL TIPS 2025\nhttps://easlcampus.eu/sites/default/files/2025-04/EASL_CPG_on_TIPS.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTIPS-Q011",
+    "kind": "mcq",
+    "title": "What is a common haemodynamic target for variceal bleeding control?",
+    "scenario": "What is a common haemodynamic target for variceal bleeding control?",
+    "system": "TIPS",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is a common haemodynamic target for variceal bleeding control?",
+        "answer": "Portosystemic gradient below 12 mmHg. Avoid excessive shunting while achieving control."
+      }
+    ],
+    "options": [
+      {
+        "text": "Portosystemic gradient below 12 mmHg",
+        "correct": true
+      },
+      {
+        "text": "Above 40",
+        "correct": false
+      },
+      {
+        "text": "Exactly zero for everyone",
+        "correct": false
+      },
+      {
+        "text": "No pressure measurement",
+        "correct": false
+      }
+    ],
+    "explanation": "Avoid excessive shunting while achieving control.",
+    "guideline": "EASL TIPS 2025\nhttps://easlcampus.eu/sites/default/files/2025-04/EASL_CPG_on_TIPS.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTIPS-Q012",
+    "kind": "mcq",
+    "title": "What timing defines pre-emptive TIPS after high-risk bleeding?",
+    "scenario": "What timing defines pre-emptive TIPS after high-risk bleeding?",
+    "system": "TIPS",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What timing defines pre-emptive TIPS after high-risk bleeding?",
+        "answer": "Within 72 hours, ideally 24. Eligibility follows bleeding-risk criteria."
+      }
+    ],
+    "options": [
+      {
+        "text": "Within 72 hours, ideally 24",
+        "correct": true
+      },
+      {
+        "text": "After 6 months",
+        "correct": false
+      },
+      {
+        "text": "Only after 1 year",
+        "correct": false
+      },
+      {
+        "text": "Before resuscitation",
+        "correct": false
+      }
+    ],
+    "explanation": "Eligibility follows bleeding-risk criteria.",
+    "guideline": "EASL TIPS 2025\nhttps://easlcampus.eu/sites/default/files/2025-04/EASL_CPG_on_TIPS.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTIPS-Q013",
+    "kind": "mcq",
+    "title": "Who is a classic high-risk bleeding candidate?",
+    "scenario": "Who is a classic high-risk bleeding candidate?",
+    "system": "TIPS",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Who is a classic high-risk bleeding candidate?",
+        "answer": "Child C 10–13. Child B above 7 with active bleeding is another key group."
+      }
+    ],
+    "options": [
+      {
+        "text": "Child C 10–13",
+        "correct": true
+      },
+      {
+        "text": "Every Child A without bleeding",
+        "correct": false
+      },
+      {
+        "text": "Only isolated steatosis",
+        "correct": false
+      },
+      {
+        "text": "Only normal INR",
+        "correct": false
+      }
+    ],
+    "explanation": "Child B above 7 with active bleeding is another key group.",
+    "guideline": "EASL TIPS 2025\nhttps://easlcampus.eu/sites/default/files/2025-04/EASL_CPG_on_TIPS.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTIPS-Q014",
+    "kind": "mcq",
+    "title": "Can TIPS be used as a bridge to transplant?",
+    "scenario": "Can TIPS be used as a bridge to transplant?",
+    "system": "TIPS",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Can TIPS be used as a bridge to transplant?",
+        "answer": "Yes. Coordinate with transplant planning."
+      }
+    ],
+    "options": [
+      {
+        "text": "Yes",
+        "correct": true
+      },
+      {
+        "text": "Never",
+        "correct": false
+      },
+      {
+        "text": "Only for HAV",
+        "correct": false
+      },
+      {
+        "text": "Only in healthy donors",
+        "correct": false
+      }
+    ],
+    "explanation": "Coordinate with transplant planning.",
+    "guideline": "EASL TIPS 2025\nhttps://easlcampus.eu/sites/default/files/2025-04/EASL_CPG_on_TIPS.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTIPS-Q015",
+    "kind": "mcq",
+    "title": "What follow-up can detect shunt dysfunction?",
+    "scenario": "What follow-up can detect shunt dysfunction?",
+    "system": "TIPS",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What follow-up can detect shunt dysfunction?",
+        "answer": "Doppler ultrasound with clinical review. Recurrent ascites or bleeding also warrants evaluation."
+      }
+    ],
+    "options": [
+      {
+        "text": "Doppler ultrasound with clinical review",
+        "correct": true
+      },
+      {
+        "text": "Anti-HAV IgG",
+        "correct": false
+      },
+      {
+        "text": "Ammonia alone",
+        "correct": false
+      },
+      {
+        "text": "Urine ketones alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Recurrent ascites or bleeding also warrants evaluation.",
+    "guideline": "EASL TIPS 2025\nhttps://easlcampus.eu/sites/default/files/2025-04/EASL_CPG_on_TIPS.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTIPS-Q016",
+    "kind": "mcq",
+    "title": "What Doppler schedule is suggested in EASL 2025 guidance?",
+    "scenario": "What Doppler schedule is suggested in EASL 2025 guidance?",
+    "system": "TIPS",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What Doppler schedule is suggested in EASL 2025 guidance?",
+        "answer": "Around 4–6 weeks then generally 6-monthly. Adapt surveillance to indication and local protocol."
+      }
+    ],
+    "options": [
+      {
+        "text": "Around 4–6 weeks then generally 6-monthly",
+        "correct": true
+      },
+      {
+        "text": "Every hour lifelong",
+        "correct": false
+      },
+      {
+        "text": "Only once after 10 years",
+        "correct": false
+      },
+      {
+        "text": "Never",
+        "correct": false
+      }
+    ],
+    "explanation": "Adapt surveillance to indication and local protocol.",
+    "guideline": "EASL TIPS 2025\nhttps://easlcampus.eu/sites/default/files/2025-04/EASL_CPG_on_TIPS.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTIPS-Q017",
+    "kind": "mcq",
+    "title": "What does recurrent bleeding after TIPS suggest?",
+    "scenario": "What does recurrent bleeding after TIPS suggest?",
+    "system": "TIPS",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What does recurrent bleeding after TIPS suggest?",
+        "answer": "Shunt dysfunction or another bleeding source. Assess patency and alternative causes urgently."
+      }
+    ],
+    "options": [
+      {
+        "text": "Shunt dysfunction or another bleeding source",
+        "correct": true
+      },
+      {
+        "text": "Guaranteed normal shunt",
+        "correct": false
+      },
+      {
+        "text": "No need for endoscopy",
+        "correct": false
+      },
+      {
+        "text": "Automatic viral relapse",
+        "correct": false
+      }
+    ],
+    "explanation": "Assess patency and alternative causes urgently.",
+    "guideline": "EASL TIPS 2025\nhttps://easlcampus.eu/sites/default/files/2025-04/EASL_CPG_on_TIPS.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTIPS-Q018",
+    "kind": "mcq",
+    "title": "What procedure may treat shunt stenosis?",
+    "scenario": "What procedure may treat shunt stenosis?",
+    "system": "TIPS",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What procedure may treat shunt stenosis?",
+        "answer": "Venography with revision when indicated. Interventional radiology evaluates pressure and patency."
+      }
+    ],
+    "options": [
+      {
+        "text": "Venography with revision when indicated",
+        "correct": true
+      },
+      {
+        "text": "Routine liver biopsy alone",
+        "correct": false
+      },
+      {
+        "text": "Appendicectomy",
+        "correct": false
+      },
+      {
+        "text": "No intervention ever",
+        "correct": false
+      }
+    ],
+    "explanation": "Interventional radiology evaluates pressure and patency.",
+    "guideline": "EASL TIPS 2025\nhttps://easlcampus.eu/sites/default/files/2025-04/EASL_CPG_on_TIPS.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTIPS-Q019",
+    "kind": "mcq",
+    "title": "What may improve refractory post-TIPS HE?",
+    "scenario": "What may improve refractory post-TIPS HE?",
+    "system": "TIPS",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What may improve refractory post-TIPS HE?",
+        "answer": "Shunt reduction in selected cases. Balance HE control against portal complication recurrence."
+      }
+    ],
+    "options": [
+      {
+        "text": "Shunt reduction in selected cases",
+        "correct": true
+      },
+      {
+        "text": "Blindly increasing shunt diameter",
+        "correct": false
+      },
+      {
+        "text": "Stopping all calories",
+        "correct": false
+      },
+      {
+        "text": "High-dose sedatives",
+        "correct": false
+      }
+    ],
+    "explanation": "Balance HE control against portal complication recurrence.",
+    "guideline": "EASL TIPS 2025\nhttps://easlcampus.eu/sites/default/files/2025-04/EASL_CPG_on_TIPS.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTIPS-Q020",
+    "kind": "mcq",
+    "title": "Which renal effect can occur in selected ascites patients?",
+    "scenario": "Which renal effect can occur in selected ascites patients?",
+    "system": "TIPS",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which renal effect can occur in selected ascites patients?",
+        "answer": "Improved effective circulation and renal function. Benefits are not universal and selection matters."
+      }
+    ],
+    "options": [
+      {
+        "text": "Improved effective circulation and renal function",
+        "correct": true
+      },
+      {
+        "text": "Guaranteed renal failure",
+        "correct": false
+      },
+      {
+        "text": "No physiological effect",
+        "correct": false
+      },
+      {
+        "text": "Immediate cure of all CKD",
+        "correct": false
+      }
+    ],
+    "explanation": "Benefits are not universal and selection matters.",
+    "guideline": "EASL TIPS 2025\nhttps://easlcampus.eu/sites/default/files/2025-04/EASL_CPG_on_TIPS.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTIPS-Q021",
+    "kind": "mcq",
+    "title": "Why does advanced liver failure increase TIPS risk?",
+    "scenario": "Why does advanced liver failure increase TIPS risk?",
+    "system": "TIPS",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Why does advanced liver failure increase TIPS risk?",
+        "answer": "Further loss of effective hepatic perfusion may worsen function. Assess bilirubin, MELD and overall reserve."
+      }
+    ],
+    "options": [
+      {
+        "text": "Further loss of effective hepatic perfusion may worsen function",
+        "correct": true
+      },
+      {
+        "text": "It makes the procedure risk-free",
+        "correct": false
+      },
+      {
+        "text": "It prevents HE",
+        "correct": false
+      },
+      {
+        "text": "It guarantees regeneration",
+        "correct": false
+      }
+    ],
+    "explanation": "Assess bilirubin, MELD and overall reserve.",
+    "guideline": "EASL TIPS 2025\nhttps://easlcampus.eu/sites/default/files/2025-04/EASL_CPG_on_TIPS.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTIPS-Q022",
+    "kind": "mcq",
+    "title": "Is a single MELD cutoff an absolute rule for every TIPS indication?",
+    "scenario": "Is a single MELD cutoff an absolute rule for every TIPS indication?",
+    "system": "TIPS",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Is a single MELD cutoff an absolute rule for every TIPS indication?",
+        "answer": "No. Urgency, indication and multidisciplinary judgement matter."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes, the same number everywhere",
+        "correct": false
+      },
+      {
+        "text": "MELD is irrelevant",
+        "correct": false
+      },
+      {
+        "text": "Only age matters",
+        "correct": false
+      }
+    ],
+    "explanation": "Urgency, indication and multidisciplinary judgement matter.",
+    "guideline": "EASL TIPS 2025\nhttps://easlcampus.eu/sites/default/files/2025-04/EASL_CPG_on_TIPS.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTIPS-Q023",
+    "kind": "mcq",
+    "title": "Which pulmonary condition is a major concern?",
+    "scenario": "Which pulmonary condition is a major concern?",
+    "system": "TIPS",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which pulmonary condition is a major concern?",
+        "answer": "Significant pulmonary hypertension. Right-heart stress can become dangerous."
+      }
+    ],
+    "options": [
+      {
+        "text": "Significant pulmonary hypertension",
+        "correct": true
+      },
+      {
+        "text": "Mild allergic rhinitis",
+        "correct": false
+      },
+      {
+        "text": "Remote uncomplicated bronchitis",
+        "correct": false
+      },
+      {
+        "text": "Normal oxygenation",
+        "correct": false
+      }
+    ],
+    "explanation": "Right-heart stress can become dangerous.",
+    "guideline": "EASL TIPS 2025\nhttps://easlcampus.eu/sites/default/files/2025-04/EASL_CPG_on_TIPS.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTIPS-Q024",
+    "kind": "mcq",
+    "title": "What education should patients receive after TIPS?",
+    "scenario": "What education should patients receive after TIPS?",
+    "system": "TIPS",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What education should patients receive after TIPS?",
+        "answer": "Recognize confusion, bleeding, dyspnoea and recurrent distension. Early recognition supports timely review."
+      }
+    ],
+    "options": [
+      {
+        "text": "Recognize confusion, bleeding, dyspnoea and recurrent distension",
+        "correct": true
+      },
+      {
+        "text": "No warning signs needed",
+        "correct": false
+      },
+      {
+        "text": "Stop all follow-up",
+        "correct": false
+      },
+      {
+        "text": "Avoid every protein food",
+        "correct": false
+      }
+    ],
+    "explanation": "Early recognition supports timely review.",
+    "guideline": "EASL TIPS 2025\nhttps://easlcampus.eu/sites/default/files/2025-04/EASL_CPG_on_TIPS.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTIPS-Q025",
+    "kind": "mcq",
+    "title": "Does TIPS treat the underlying viral or metabolic cause of cirrhosis?",
+    "scenario": "Does TIPS treat the underlying viral or metabolic cause of cirrhosis?",
+    "system": "TIPS",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Does TIPS treat the underlying viral or metabolic cause of cirrhosis?",
+        "answer": "No. Continue disease-specific therapy and surveillance."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes",
+        "correct": false
+      },
+      {
+        "text": "Only HBV",
+        "correct": false
+      },
+      {
+        "text": "Only HCV",
+        "correct": false
+      }
+    ],
+    "explanation": "Continue disease-specific therapy and surveillance.",
+    "guideline": "EASL TIPS 2025\nhttps://easlcampus.eu/sites/default/files/2025-04/EASL_CPG_on_TIPS.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  }
+]

@@ -1,0 +1,1277 @@
+[
+  {
+    "id": "SV-HEPWILSON-T01",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Wilson disease · Main topic & pathology",
+    "scenario": "Main topic & pathology",
+    "system": "Wilson disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Main topic & pathology — explain the approach",
+        "answer": "Wilson disease is autosomal recessive ATP7B-related copper accumulation. Presentations are hepatic, neurological, psychiatric or haemolytic. No single test excludes it: combine ceruloplasmin, urine copper, slit-lamp examination, genetics and selected hepatic copper. Lifelong copper-directed treatment and family screening prevent avoidable damage."
+      },
+      {
+        "question": "Which gene is affected in Wilson disease?",
+        "answer": "ATP7B. Impaired copper transport causes accumulation."
+      },
+      {
+        "question": "What is the inheritance pattern?",
+        "answer": "Autosomal recessive. Screen at-risk siblings and family members."
+      },
+      {
+        "question": "Which organs are classically involved?",
+        "answer": "Liver and brain. Psychiatric and haemolytic manifestations also occur."
+      },
+      {
+        "question": "What ocular sign supports Wilson disease?",
+        "answer": "Kayser–Fleischer rings. Slit-lamp assessment is useful."
+      },
+      {
+        "question": "Does absence of Kayser–Fleischer rings exclude hepatic Wilson disease?",
+        "answer": "No. Rings are less frequent in isolated hepatic presentations."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Which gene is affected in Wilson disease? → ATP7B",
+        "correct": true,
+        "explanation": "Correct answer: ATP7B. Impaired copper transport causes accumulation."
+      },
+      {
+        "text": "What is the inheritance pattern? → X-linked dominant",
+        "correct": false,
+        "explanation": "Correct answer: Autosomal recessive. Screen at-risk siblings and family members."
+      },
+      {
+        "text": "Which organs are classically involved? → Liver and brain",
+        "correct": true,
+        "explanation": "Correct answer: Liver and brain. Psychiatric and haemolytic manifestations also occur."
+      },
+      {
+        "text": "What ocular sign supports Wilson disease? → Cherry-red spot",
+        "correct": false,
+        "explanation": "Correct answer: Kayser–Fleischer rings. Slit-lamp assessment is useful."
+      }
+    ],
+    "guideline": "EASL-ERN 2025 and AASLD Wilson guidance\nhttps://doi.org/10.1016/j.jhep.2024.11.007\nhttps://www.aasld.org/practice-guidelines/diagnosis-and-treatment-wilson-disease\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPWILSON-T02",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Wilson disease · Investigations & diagnosis",
+    "scenario": "Investigations & diagnosis",
+    "system": "Wilson disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What serum protein is often low?",
+        "answer": "Ceruloplasmin. Low levels support but do not independently prove Wilson disease."
+      },
+      {
+        "question": "Can ceruloplasmin be normal in Wilson disease?",
+        "answer": "Yes. Inflammation and other factors affect results."
+      },
+      {
+        "question": "Which urine test is useful?",
+        "answer": "24-hour urinary copper. Interpret collection quality and treatment status."
+      },
+      {
+        "question": "What additional tissue test can support diagnosis?",
+        "answer": "Quantitative hepatic copper. Cholestasis and sampling limitations affect interpretation."
+      },
+      {
+        "question": "Which scoring system integrates Wilson diagnostic evidence?",
+        "answer": "Leipzig score. Combine clinical, biochemical and genetic findings."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What serum protein is often low? → Ceruloplasmin",
+        "correct": true,
+        "explanation": "Correct answer: Ceruloplasmin. Low levels support but do not independently prove Wilson disease."
+      },
+      {
+        "text": "Can ceruloplasmin be normal in Wilson disease? → Never",
+        "correct": false,
+        "explanation": "Correct answer: Yes. Inflammation and other factors affect results."
+      },
+      {
+        "text": "Which urine test is useful? → 24-hour urinary copper",
+        "correct": true,
+        "explanation": "Correct answer: 24-hour urinary copper. Interpret collection quality and treatment status."
+      },
+      {
+        "text": "What additional tissue test can support diagnosis? → Only liver sodium",
+        "correct": false,
+        "explanation": "Correct answer: Quantitative hepatic copper. Cholestasis and sampling limitations affect interpretation."
+      }
+    ],
+    "guideline": "EASL-ERN 2025 and AASLD Wilson guidance\nhttps://doi.org/10.1016/j.jhep.2024.11.007\nhttps://www.aasld.org/practice-guidelines/diagnosis-and-treatment-wilson-disease\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPWILSON-T03",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Wilson disease · Exam approach",
+    "scenario": "Exam approach",
+    "system": "Wilson disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Exam approach — explain the approach",
+        "answer": "In the exam: connect liver, neurological, psychiatric and haemolytic features → combine copper tests, eye examination and genetics → apply integrated diagnostic scoring → identify acute liver failure → chelation/zinc according to phenotype → lifelong monitoring and family screening."
+      },
+      {
+        "question": "Which haemolysis pattern may accompany Wilson acute liver failure?",
+        "answer": "Coombs-negative haemolysis. Copper release can cause intravascular haemolysis."
+      },
+      {
+        "question": "What acute liver failure pattern raises Wilson suspicion?",
+        "answer": "Relatively low ALP with high bilirubin and haemolysis. Ratios are clues, not standalone diagnostic rules."
+      },
+      {
+        "question": "What is required in Wilson acute liver failure?",
+        "answer": "Urgent transplant assessment. Medical therapy may not rescue fulminant disease."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Which haemolysis pattern may accompany Wilson acute liver failure? → Coombs-negative haemolysis",
+        "correct": true,
+        "explanation": "Correct answer: Coombs-negative haemolysis. Copper release can cause intravascular haemolysis."
+      },
+      {
+        "text": "What acute liver failure pattern raises Wilson suspicion? → Very high ALP alone proves it",
+        "correct": false,
+        "explanation": "Correct answer: Relatively low ALP with high bilirubin and haemolysis. Ratios are clues, not standalone diagnostic rules."
+      },
+      {
+        "text": "What is required in Wilson acute liver failure? → Urgent transplant assessment",
+        "correct": true,
+        "explanation": "Correct answer: Urgent transplant assessment. Medical therapy may not rescue fulminant disease."
+      },
+      {
+        "text": "Which haemolysis pattern may accompany Wilson acute liver failure? → Always autoimmune Coombs-positive",
+        "correct": false,
+        "explanation": "Correct answer: Coombs-negative haemolysis. Copper release can cause intravascular haemolysis."
+      }
+    ],
+    "guideline": "EASL-ERN 2025 and AASLD Wilson guidance\nhttps://doi.org/10.1016/j.jhep.2024.11.007\nhttps://www.aasld.org/practice-guidelines/diagnosis-and-treatment-wilson-disease\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPWILSON-T04",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Wilson disease · Complications & safety",
+    "scenario": "Complications & safety",
+    "system": "Wilson disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is an important penicillamine adverse effect?",
+        "answer": "Proteinuria or marrow toxicity. Monitor blood counts, urine and renal function."
+      },
+      {
+        "question": "Why is pyridoxine often given with penicillamine?",
+        "answer": "Penicillamine can increase vitamin B6 requirement. Supplementation does not replace monitoring."
+      },
+      {
+        "question": "What neurological issue can occur after starting chelation?",
+        "answer": "Paradoxical neurological worsening. Specialist titration and monitoring are important."
+      },
+      {
+        "question": "What can excessive decoppering cause?",
+        "answer": "Copper deficiency with cytopenias or neurological problems. Review therapy if deficiency is suspected."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What is an important penicillamine adverse effect? → Proteinuria or marrow toxicity",
+        "correct": true,
+        "explanation": "Correct answer: Proteinuria or marrow toxicity. Monitor blood counts, urine and renal function."
+      },
+      {
+        "text": "Why is pyridoxine often given with penicillamine? → It chelates iron",
+        "correct": false,
+        "explanation": "Correct answer: Penicillamine can increase vitamin B6 requirement. Supplementation does not replace monitoring."
+      },
+      {
+        "text": "What neurological issue can occur after starting chelation? → Paradoxical neurological worsening",
+        "correct": true,
+        "explanation": "Correct answer: Paradoxical neurological worsening. Specialist titration and monitoring are important."
+      },
+      {
+        "text": "What can excessive decoppering cause? → Guaranteed HCC cure",
+        "correct": false,
+        "explanation": "Correct answer: Copper deficiency with cytopenias or neurological problems. Review therapy if deficiency is suspected."
+      }
+    ],
+    "guideline": "EASL-ERN 2025 and AASLD Wilson guidance\nhttps://doi.org/10.1016/j.jhep.2024.11.007\nhttps://www.aasld.org/practice-guidelines/diagnosis-and-treatment-wilson-disease\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPWILSON-T05",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Wilson disease · Treatment",
+    "scenario": "Treatment",
+    "system": "Wilson disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which medicines chelate copper?",
+        "answer": "D-penicillamine or trientine. Chelators increase copper excretion."
+      },
+      {
+        "question": "How does zinc help?",
+        "answer": "Reduces intestinal copper absorption. Its role depends on presentation and specialist guidance."
+      },
+      {
+        "question": "Is zinc alone generally sufficient for significant symptomatic hepatic disease?",
+        "answer": "Usually not preferred. Chelation is often required for active hepatic disease."
+      },
+      {
+        "question": "How long is treatment usually needed?",
+        "answer": "Lifelong unless transplantation changes the situation. Stopping can cause severe relapse."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Which medicines chelate copper? → D-penicillamine or trientine",
+        "correct": true,
+        "explanation": "Correct answer: D-penicillamine or trientine. Chelators increase copper excretion."
+      },
+      {
+        "text": "How does zinc help? → Directly dissolves all fibrosis",
+        "correct": false,
+        "explanation": "Correct answer: Reduces intestinal copper absorption. Its role depends on presentation and specialist guidance."
+      },
+      {
+        "text": "Is zinc alone generally sufficient for significant symptomatic hepatic disease? → Usually not preferred",
+        "correct": true,
+        "explanation": "Correct answer: Usually not preferred. Chelation is often required for active hepatic disease."
+      },
+      {
+        "text": "How long is treatment usually needed? → One week",
+        "correct": false,
+        "explanation": "Correct answer: Lifelong unless transplantation changes the situation. Stopping can cause severe relapse."
+      }
+    ],
+    "guideline": "EASL-ERN 2025 and AASLD Wilson guidance\nhttps://doi.org/10.1016/j.jhep.2024.11.007\nhttps://www.aasld.org/practice-guidelines/diagnosis-and-treatment-wilson-disease\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPWILSON-T06",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Wilson disease · Follow-up & special situations",
+    "scenario": "Follow-up & special situations",
+    "system": "Wilson disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What should pregnancy planning involve?",
+        "answer": "Continue appropriately adjusted copper therapy with specialist care. Untreated disease threatens mother and fetus."
+      },
+      {
+        "question": "Which dietary advice is reasonable early in treatment?",
+        "answer": "Avoid very high-copper foods and unsafe copper exposure. Diet supports but does not replace medication."
+      },
+      {
+        "question": "What monitoring assesses treatment adequacy?",
+        "answer": "Clinical status, liver tests and copper indices. Avoid both undertreatment and copper deficiency."
+      },
+      {
+        "question": "What can excessive decoppering cause?",
+        "answer": "Copper deficiency with cytopenias or neurological problems. Review therapy if deficiency is suspected."
+      },
+      {
+        "question": "What should first-degree relatives receive?",
+        "answer": "Appropriate genetic/biochemical screening. Early treatment prevents organ damage."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What should pregnancy planning involve? → Continue appropriately adjusted copper therapy with specialist care",
+        "correct": true,
+        "explanation": "Correct answer: Continue appropriately adjusted copper therapy with specialist care. Untreated disease threatens mother and fetus."
+      },
+      {
+        "text": "Which dietary advice is reasonable early in treatment? → Eliminate all protein",
+        "correct": false,
+        "explanation": "Correct answer: Avoid very high-copper foods and unsafe copper exposure. Diet supports but does not replace medication."
+      },
+      {
+        "text": "What monitoring assesses treatment adequacy? → Clinical status, liver tests and copper indices",
+        "correct": true,
+        "explanation": "Correct answer: Clinical status, liver tests and copper indices. Avoid both undertreatment and copper deficiency."
+      },
+      {
+        "text": "What can excessive decoppering cause? → Guaranteed HCC cure",
+        "correct": false,
+        "explanation": "Correct answer: Copper deficiency with cytopenias or neurological problems. Review therapy if deficiency is suspected."
+      }
+    ],
+    "guideline": "EASL-ERN 2025 and AASLD Wilson guidance\nhttps://doi.org/10.1016/j.jhep.2024.11.007\nhttps://www.aasld.org/practice-guidelines/diagnosis-and-treatment-wilson-disease\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPWILSON-T07",
+    "kind": "topic",
+    "section": "guidelines",
+    "title": "Wilson disease · Guidelines & exam pearls",
+    "scenario": "Guidelines & exam pearls",
+    "system": "Wilson disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which guidance supports this card, and what are its limits?",
+        "answer": "EASL-ERN 2025 and AASLD Wilson guidance. Reviewed 1 December 2026. This is a dated study summary, not a claim that every recommendation is universal. Check local availability, contraindications and newer guidance before prescribing.\nhttps://doi.org/10.1016/j.jhep.2024.11.007\nhttps://www.aasld.org/practice-guidelines/diagnosis-and-treatment-wilson-disease"
+      },
+      {
+        "question": "What serum protein is often low?",
+        "answer": "Ceruloplasmin. Low levels support but do not independently prove Wilson disease."
+      },
+      {
+        "question": "Can ceruloplasmin be normal in Wilson disease?",
+        "answer": "Yes. Inflammation and other factors affect results."
+      },
+      {
+        "question": "Which urine test is useful?",
+        "answer": "24-hour urinary copper. Interpret collection quality and treatment status."
+      },
+      {
+        "question": "What additional tissue test can support diagnosis?",
+        "answer": "Quantitative hepatic copper. Cholestasis and sampling limitations affect interpretation."
+      },
+      {
+        "question": "Which scoring system integrates Wilson diagnostic evidence?",
+        "answer": "Leipzig score. Combine clinical, biochemical and genetic findings."
+      },
+      {
+        "question": "What is required in Wilson acute liver failure?",
+        "answer": "Urgent transplant assessment. Medical therapy may not rescue fulminant disease."
+      },
+      {
+        "question": "Is zinc alone generally sufficient for significant symptomatic hepatic disease?",
+        "answer": "Usually not preferred. Chelation is often required for active hepatic disease."
+      },
+      {
+        "question": "What should pregnancy planning involve?",
+        "answer": "Continue appropriately adjusted copper therapy with specialist care. Untreated disease threatens mother and fetus."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What serum protein is often low? → Ceruloplasmin",
+        "correct": true,
+        "explanation": "Correct answer: Ceruloplasmin. Low levels support but do not independently prove Wilson disease."
+      },
+      {
+        "text": "Can ceruloplasmin be normal in Wilson disease? → Never",
+        "correct": false,
+        "explanation": "Correct answer: Yes. Inflammation and other factors affect results."
+      },
+      {
+        "text": "Which urine test is useful? → 24-hour urinary copper",
+        "correct": true,
+        "explanation": "Correct answer: 24-hour urinary copper. Interpret collection quality and treatment status."
+      },
+      {
+        "text": "What additional tissue test can support diagnosis? → Only liver sodium",
+        "correct": false,
+        "explanation": "Correct answer: Quantitative hepatic copper. Cholestasis and sampling limitations affect interpretation."
+      }
+    ],
+    "guideline": "EASL-ERN 2025 and AASLD Wilson guidance\nhttps://doi.org/10.1016/j.jhep.2024.11.007\nhttps://www.aasld.org/practice-guidelines/diagnosis-and-treatment-wilson-disease\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPWILSON-Q001",
+    "kind": "mcq",
+    "title": "Which gene is affected in Wilson disease?",
+    "scenario": "Which gene is affected in Wilson disease?",
+    "system": "Wilson disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which gene is affected in Wilson disease?",
+        "answer": "ATP7B. Impaired copper transport causes accumulation."
+      }
+    ],
+    "options": [
+      {
+        "text": "ATP7B",
+        "correct": true
+      },
+      {
+        "text": "HFE",
+        "correct": false
+      },
+      {
+        "text": "CFTR",
+        "correct": false
+      },
+      {
+        "text": "ATP7A",
+        "correct": false
+      }
+    ],
+    "explanation": "Impaired copper transport causes accumulation.",
+    "guideline": "EASL-ERN 2025 and AASLD Wilson guidance\nhttps://doi.org/10.1016/j.jhep.2024.11.007\nhttps://www.aasld.org/practice-guidelines/diagnosis-and-treatment-wilson-disease\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPWILSON-Q002",
+    "kind": "mcq",
+    "title": "What is the inheritance pattern?",
+    "scenario": "What is the inheritance pattern?",
+    "system": "Wilson disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the inheritance pattern?",
+        "answer": "Autosomal recessive. Screen at-risk siblings and family members."
+      }
+    ],
+    "options": [
+      {
+        "text": "Autosomal recessive",
+        "correct": true
+      },
+      {
+        "text": "X-linked dominant",
+        "correct": false
+      },
+      {
+        "text": "Mitochondrial",
+        "correct": false
+      },
+      {
+        "text": "Always sporadic",
+        "correct": false
+      }
+    ],
+    "explanation": "Screen at-risk siblings and family members.",
+    "guideline": "EASL-ERN 2025 and AASLD Wilson guidance\nhttps://doi.org/10.1016/j.jhep.2024.11.007\nhttps://www.aasld.org/practice-guidelines/diagnosis-and-treatment-wilson-disease\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPWILSON-Q003",
+    "kind": "mcq",
+    "title": "Which organs are classically involved?",
+    "scenario": "Which organs are classically involved?",
+    "system": "Wilson disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which organs are classically involved?",
+        "answer": "Liver and brain. Psychiatric and haemolytic manifestations also occur."
+      }
+    ],
+    "options": [
+      {
+        "text": "Liver and brain",
+        "correct": true
+      },
+      {
+        "text": "Only lungs",
+        "correct": false
+      },
+      {
+        "text": "Only skin",
+        "correct": false
+      },
+      {
+        "text": "Only thyroid",
+        "correct": false
+      }
+    ],
+    "explanation": "Psychiatric and haemolytic manifestations also occur.",
+    "guideline": "EASL-ERN 2025 and AASLD Wilson guidance\nhttps://doi.org/10.1016/j.jhep.2024.11.007\nhttps://www.aasld.org/practice-guidelines/diagnosis-and-treatment-wilson-disease\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPWILSON-Q004",
+    "kind": "mcq",
+    "title": "What ocular sign supports Wilson disease?",
+    "scenario": "What ocular sign supports Wilson disease?",
+    "system": "Wilson disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What ocular sign supports Wilson disease?",
+        "answer": "Kayser–Fleischer rings. Slit-lamp assessment is useful."
+      }
+    ],
+    "options": [
+      {
+        "text": "Kayser–Fleischer rings",
+        "correct": true
+      },
+      {
+        "text": "Cherry-red spot",
+        "correct": false
+      },
+      {
+        "text": "Blue sclera alone",
+        "correct": false
+      },
+      {
+        "text": "Papilloedema alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Slit-lamp assessment is useful.",
+    "guideline": "EASL-ERN 2025 and AASLD Wilson guidance\nhttps://doi.org/10.1016/j.jhep.2024.11.007\nhttps://www.aasld.org/practice-guidelines/diagnosis-and-treatment-wilson-disease\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPWILSON-Q005",
+    "kind": "mcq",
+    "title": "Does absence of Kayser–Fleischer rings exclude hepatic Wilson disease?",
+    "scenario": "Does absence of Kayser–Fleischer rings exclude hepatic Wilson disease?",
+    "system": "Wilson disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Does absence of Kayser–Fleischer rings exclude hepatic Wilson disease?",
+        "answer": "No. Rings are less frequent in isolated hepatic presentations."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes",
+        "correct": false
+      },
+      {
+        "text": "Only in children",
+        "correct": false
+      },
+      {
+        "text": "Only in women",
+        "correct": false
+      }
+    ],
+    "explanation": "Rings are less frequent in isolated hepatic presentations.",
+    "guideline": "EASL-ERN 2025 and AASLD Wilson guidance\nhttps://doi.org/10.1016/j.jhep.2024.11.007\nhttps://www.aasld.org/practice-guidelines/diagnosis-and-treatment-wilson-disease\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPWILSON-Q006",
+    "kind": "mcq",
+    "title": "What serum protein is often low?",
+    "scenario": "What serum protein is often low?",
+    "system": "Wilson disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What serum protein is often low?",
+        "answer": "Ceruloplasmin. Low levels support but do not independently prove Wilson disease."
+      }
+    ],
+    "options": [
+      {
+        "text": "Ceruloplasmin",
+        "correct": true
+      },
+      {
+        "text": "Albumin always absent",
+        "correct": false
+      },
+      {
+        "text": "IgE",
+        "correct": false
+      },
+      {
+        "text": "Troponin",
+        "correct": false
+      }
+    ],
+    "explanation": "Low levels support but do not independently prove Wilson disease.",
+    "guideline": "EASL-ERN 2025 and AASLD Wilson guidance\nhttps://doi.org/10.1016/j.jhep.2024.11.007\nhttps://www.aasld.org/practice-guidelines/diagnosis-and-treatment-wilson-disease\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPWILSON-Q007",
+    "kind": "mcq",
+    "title": "Can ceruloplasmin be normal in Wilson disease?",
+    "scenario": "Can ceruloplasmin be normal in Wilson disease?",
+    "system": "Wilson disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Can ceruloplasmin be normal in Wilson disease?",
+        "answer": "Yes. Inflammation and other factors affect results."
+      }
+    ],
+    "options": [
+      {
+        "text": "Yes",
+        "correct": true
+      },
+      {
+        "text": "Never",
+        "correct": false
+      },
+      {
+        "text": "Only after transplant",
+        "correct": false
+      },
+      {
+        "text": "Only with vaccination",
+        "correct": false
+      }
+    ],
+    "explanation": "Inflammation and other factors affect results.",
+    "guideline": "EASL-ERN 2025 and AASLD Wilson guidance\nhttps://doi.org/10.1016/j.jhep.2024.11.007\nhttps://www.aasld.org/practice-guidelines/diagnosis-and-treatment-wilson-disease\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPWILSON-Q008",
+    "kind": "mcq",
+    "title": "Which urine test is useful?",
+    "scenario": "Which urine test is useful?",
+    "system": "Wilson disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which urine test is useful?",
+        "answer": "24-hour urinary copper. Interpret collection quality and treatment status."
+      }
+    ],
+    "options": [
+      {
+        "text": "24-hour urinary copper",
+        "correct": true
+      },
+      {
+        "text": "Urine glucose alone",
+        "correct": false
+      },
+      {
+        "text": "Urine sodium alone",
+        "correct": false
+      },
+      {
+        "text": "Urine pregnancy test alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Interpret collection quality and treatment status.",
+    "guideline": "EASL-ERN 2025 and AASLD Wilson guidance\nhttps://doi.org/10.1016/j.jhep.2024.11.007\nhttps://www.aasld.org/practice-guidelines/diagnosis-and-treatment-wilson-disease\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPWILSON-Q009",
+    "kind": "mcq",
+    "title": "What additional tissue test can support diagnosis?",
+    "scenario": "What additional tissue test can support diagnosis?",
+    "system": "Wilson disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What additional tissue test can support diagnosis?",
+        "answer": "Quantitative hepatic copper. Cholestasis and sampling limitations affect interpretation."
+      }
+    ],
+    "options": [
+      {
+        "text": "Quantitative hepatic copper",
+        "correct": true
+      },
+      {
+        "text": "Only liver sodium",
+        "correct": false
+      },
+      {
+        "text": "Only tissue glucose",
+        "correct": false
+      },
+      {
+        "text": "Only potassium staining",
+        "correct": false
+      }
+    ],
+    "explanation": "Cholestasis and sampling limitations affect interpretation.",
+    "guideline": "EASL-ERN 2025 and AASLD Wilson guidance\nhttps://doi.org/10.1016/j.jhep.2024.11.007\nhttps://www.aasld.org/practice-guidelines/diagnosis-and-treatment-wilson-disease\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPWILSON-Q010",
+    "kind": "mcq",
+    "title": "Which scoring system integrates Wilson diagnostic evidence?",
+    "scenario": "Which scoring system integrates Wilson diagnostic evidence?",
+    "system": "Wilson disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which scoring system integrates Wilson diagnostic evidence?",
+        "answer": "Leipzig score. Combine clinical, biochemical and genetic findings."
+      }
+    ],
+    "options": [
+      {
+        "text": "Leipzig score",
+        "correct": true
+      },
+      {
+        "text": "Lille score",
+        "correct": false
+      },
+      {
+        "text": "Wells score",
+        "correct": false
+      },
+      {
+        "text": "Milan criteria",
+        "correct": false
+      }
+    ],
+    "explanation": "Combine clinical, biochemical and genetic findings.",
+    "guideline": "EASL-ERN 2025 and AASLD Wilson guidance\nhttps://doi.org/10.1016/j.jhep.2024.11.007\nhttps://www.aasld.org/practice-guidelines/diagnosis-and-treatment-wilson-disease\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPWILSON-Q011",
+    "kind": "mcq",
+    "title": "Which haemolysis pattern may accompany Wilson acute liver failure?",
+    "scenario": "Which haemolysis pattern may accompany Wilson acute liver failure?",
+    "system": "Wilson disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which haemolysis pattern may accompany Wilson acute liver failure?",
+        "answer": "Coombs-negative haemolysis. Copper release can cause intravascular haemolysis."
+      }
+    ],
+    "options": [
+      {
+        "text": "Coombs-negative haemolysis",
+        "correct": true
+      },
+      {
+        "text": "Always autoimmune Coombs-positive",
+        "correct": false
+      },
+      {
+        "text": "Only iron deficiency",
+        "correct": false
+      },
+      {
+        "text": "Only sickle trait",
+        "correct": false
+      }
+    ],
+    "explanation": "Copper release can cause intravascular haemolysis.",
+    "guideline": "EASL-ERN 2025 and AASLD Wilson guidance\nhttps://doi.org/10.1016/j.jhep.2024.11.007\nhttps://www.aasld.org/practice-guidelines/diagnosis-and-treatment-wilson-disease\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPWILSON-Q012",
+    "kind": "mcq",
+    "title": "What acute liver failure pattern raises Wilson suspicion?",
+    "scenario": "What acute liver failure pattern raises Wilson suspicion?",
+    "system": "Wilson disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What acute liver failure pattern raises Wilson suspicion?",
+        "answer": "Relatively low ALP with high bilirubin and haemolysis. Ratios are clues, not standalone diagnostic rules."
+      }
+    ],
+    "options": [
+      {
+        "text": "Relatively low ALP with high bilirubin and haemolysis",
+        "correct": true
+      },
+      {
+        "text": "Very high ALP alone proves it",
+        "correct": false
+      },
+      {
+        "text": "Normal INR excludes it",
+        "correct": false
+      },
+      {
+        "text": "Only high cholesterol",
+        "correct": false
+      }
+    ],
+    "explanation": "Ratios are clues, not standalone diagnostic rules.",
+    "guideline": "EASL-ERN 2025 and AASLD Wilson guidance\nhttps://doi.org/10.1016/j.jhep.2024.11.007\nhttps://www.aasld.org/practice-guidelines/diagnosis-and-treatment-wilson-disease\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPWILSON-Q013",
+    "kind": "mcq",
+    "title": "What is required in Wilson acute liver failure?",
+    "scenario": "What is required in Wilson acute liver failure?",
+    "system": "Wilson disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is required in Wilson acute liver failure?",
+        "answer": "Urgent transplant assessment. Medical therapy may not rescue fulminant disease."
+      }
+    ],
+    "options": [
+      {
+        "text": "Urgent transplant assessment",
+        "correct": true
+      },
+      {
+        "text": "Wait months for zinc response",
+        "correct": false
+      },
+      {
+        "text": "Routine discharge",
+        "correct": false
+      },
+      {
+        "text": "No specialist care",
+        "correct": false
+      }
+    ],
+    "explanation": "Medical therapy may not rescue fulminant disease.",
+    "guideline": "EASL-ERN 2025 and AASLD Wilson guidance\nhttps://doi.org/10.1016/j.jhep.2024.11.007\nhttps://www.aasld.org/practice-guidelines/diagnosis-and-treatment-wilson-disease\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPWILSON-Q014",
+    "kind": "mcq",
+    "title": "Which medicines chelate copper?",
+    "scenario": "Which medicines chelate copper?",
+    "system": "Wilson disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which medicines chelate copper?",
+        "answer": "D-penicillamine or trientine. Chelators increase copper excretion."
+      }
+    ],
+    "options": [
+      {
+        "text": "D-penicillamine or trientine",
+        "correct": true
+      },
+      {
+        "text": "Entecavir or tenofovir",
+        "correct": false
+      },
+      {
+        "text": "Lactulose or rifaximin",
+        "correct": false
+      },
+      {
+        "text": "Aspirin or ibuprofen",
+        "correct": false
+      }
+    ],
+    "explanation": "Chelators increase copper excretion.",
+    "guideline": "EASL-ERN 2025 and AASLD Wilson guidance\nhttps://doi.org/10.1016/j.jhep.2024.11.007\nhttps://www.aasld.org/practice-guidelines/diagnosis-and-treatment-wilson-disease\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPWILSON-Q015",
+    "kind": "mcq",
+    "title": "How does zinc help?",
+    "scenario": "How does zinc help?",
+    "system": "Wilson disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "How does zinc help?",
+        "answer": "Reduces intestinal copper absorption. Its role depends on presentation and specialist guidance."
+      }
+    ],
+    "options": [
+      {
+        "text": "Reduces intestinal copper absorption",
+        "correct": true
+      },
+      {
+        "text": "Directly dissolves all fibrosis",
+        "correct": false
+      },
+      {
+        "text": "Kills HBV",
+        "correct": false
+      },
+      {
+        "text": "Raises copper absorption",
+        "correct": false
+      }
+    ],
+    "explanation": "Its role depends on presentation and specialist guidance.",
+    "guideline": "EASL-ERN 2025 and AASLD Wilson guidance\nhttps://doi.org/10.1016/j.jhep.2024.11.007\nhttps://www.aasld.org/practice-guidelines/diagnosis-and-treatment-wilson-disease\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPWILSON-Q016",
+    "kind": "mcq",
+    "title": "Is zinc alone generally sufficient for significant symptomatic hepatic disease?",
+    "scenario": "Is zinc alone generally sufficient for significant symptomatic hepatic disease?",
+    "system": "Wilson disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Is zinc alone generally sufficient for significant symptomatic hepatic disease?",
+        "answer": "Usually not preferred. Chelation is often required for active hepatic disease."
+      }
+    ],
+    "options": [
+      {
+        "text": "Usually not preferred",
+        "correct": true
+      },
+      {
+        "text": "Always first choice regardless of severity",
+        "correct": false
+      },
+      {
+        "text": "One dose cures",
+        "correct": false
+      },
+      {
+        "text": "Only vitamins are needed",
+        "correct": false
+      }
+    ],
+    "explanation": "Chelation is often required for active hepatic disease.",
+    "guideline": "EASL-ERN 2025 and AASLD Wilson guidance\nhttps://doi.org/10.1016/j.jhep.2024.11.007\nhttps://www.aasld.org/practice-guidelines/diagnosis-and-treatment-wilson-disease\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPWILSON-Q017",
+    "kind": "mcq",
+    "title": "What is an important penicillamine adverse effect?",
+    "scenario": "What is an important penicillamine adverse effect?",
+    "system": "Wilson disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is an important penicillamine adverse effect?",
+        "answer": "Proteinuria or marrow toxicity. Monitor blood counts, urine and renal function."
+      }
+    ],
+    "options": [
+      {
+        "text": "Proteinuria or marrow toxicity",
+        "correct": true
+      },
+      {
+        "text": "Guaranteed hyperthyroidism",
+        "correct": false
+      },
+      {
+        "text": "Universal deafness",
+        "correct": false
+      },
+      {
+        "text": "No adverse effects",
+        "correct": false
+      }
+    ],
+    "explanation": "Monitor blood counts, urine and renal function.",
+    "guideline": "EASL-ERN 2025 and AASLD Wilson guidance\nhttps://doi.org/10.1016/j.jhep.2024.11.007\nhttps://www.aasld.org/practice-guidelines/diagnosis-and-treatment-wilson-disease\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPWILSON-Q018",
+    "kind": "mcq",
+    "title": "Why is pyridoxine often given with penicillamine?",
+    "scenario": "Why is pyridoxine often given with penicillamine?",
+    "system": "Wilson disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Why is pyridoxine often given with penicillamine?",
+        "answer": "Penicillamine can increase vitamin B6 requirement. Supplementation does not replace monitoring."
+      }
+    ],
+    "options": [
+      {
+        "text": "Penicillamine can increase vitamin B6 requirement",
+        "correct": true
+      },
+      {
+        "text": "It chelates iron",
+        "correct": false
+      },
+      {
+        "text": "It treats HBV",
+        "correct": false
+      },
+      {
+        "text": "It prevents all toxicity",
+        "correct": false
+      }
+    ],
+    "explanation": "Supplementation does not replace monitoring.",
+    "guideline": "EASL-ERN 2025 and AASLD Wilson guidance\nhttps://doi.org/10.1016/j.jhep.2024.11.007\nhttps://www.aasld.org/practice-guidelines/diagnosis-and-treatment-wilson-disease\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPWILSON-Q019",
+    "kind": "mcq",
+    "title": "What neurological issue can occur after starting chelation?",
+    "scenario": "What neurological issue can occur after starting chelation?",
+    "system": "Wilson disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What neurological issue can occur after starting chelation?",
+        "answer": "Paradoxical neurological worsening. Specialist titration and monitoring are important."
+      }
+    ],
+    "options": [
+      {
+        "text": "Paradoxical neurological worsening",
+        "correct": true
+      },
+      {
+        "text": "Guaranteed immediate recovery",
+        "correct": false
+      },
+      {
+        "text": "No possible change",
+        "correct": false
+      },
+      {
+        "text": "Only hearing improvement",
+        "correct": false
+      }
+    ],
+    "explanation": "Specialist titration and monitoring are important.",
+    "guideline": "EASL-ERN 2025 and AASLD Wilson guidance\nhttps://doi.org/10.1016/j.jhep.2024.11.007\nhttps://www.aasld.org/practice-guidelines/diagnosis-and-treatment-wilson-disease\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPWILSON-Q020",
+    "kind": "mcq",
+    "title": "How long is treatment usually needed?",
+    "scenario": "How long is treatment usually needed?",
+    "system": "Wilson disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "How long is treatment usually needed?",
+        "answer": "Lifelong unless transplantation changes the situation. Stopping can cause severe relapse."
+      }
+    ],
+    "options": [
+      {
+        "text": "Lifelong unless transplantation changes the situation",
+        "correct": true
+      },
+      {
+        "text": "One week",
+        "correct": false
+      },
+      {
+        "text": "One month for everyone",
+        "correct": false
+      },
+      {
+        "text": "Until rings fade only",
+        "correct": false
+      }
+    ],
+    "explanation": "Stopping can cause severe relapse.",
+    "guideline": "EASL-ERN 2025 and AASLD Wilson guidance\nhttps://doi.org/10.1016/j.jhep.2024.11.007\nhttps://www.aasld.org/practice-guidelines/diagnosis-and-treatment-wilson-disease\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPWILSON-Q021",
+    "kind": "mcq",
+    "title": "What should pregnancy planning involve?",
+    "scenario": "What should pregnancy planning involve?",
+    "system": "Wilson disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What should pregnancy planning involve?",
+        "answer": "Continue appropriately adjusted copper therapy with specialist care. Untreated disease threatens mother and fetus."
+      }
+    ],
+    "options": [
+      {
+        "text": "Continue appropriately adjusted copper therapy with specialist care",
+        "correct": true
+      },
+      {
+        "text": "Stop all therapy abruptly",
+        "correct": false
+      },
+      {
+        "text": "Use no monitoring",
+        "correct": false
+      },
+      {
+        "text": "Assume pregnancy cures Wilson disease",
+        "correct": false
+      }
+    ],
+    "explanation": "Untreated disease threatens mother and fetus.",
+    "guideline": "EASL-ERN 2025 and AASLD Wilson guidance\nhttps://doi.org/10.1016/j.jhep.2024.11.007\nhttps://www.aasld.org/practice-guidelines/diagnosis-and-treatment-wilson-disease\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPWILSON-Q022",
+    "kind": "mcq",
+    "title": "Which dietary advice is reasonable early in treatment?",
+    "scenario": "Which dietary advice is reasonable early in treatment?",
+    "system": "Wilson disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which dietary advice is reasonable early in treatment?",
+        "answer": "Avoid very high-copper foods and unsafe copper exposure. Diet supports but does not replace medication."
+      }
+    ],
+    "options": [
+      {
+        "text": "Avoid very high-copper foods and unsafe copper exposure",
+        "correct": true
+      },
+      {
+        "text": "Eliminate all protein",
+        "correct": false
+      },
+      {
+        "text": "Only drink copper-containing water",
+        "correct": false
+      },
+      {
+        "text": "No diet review",
+        "correct": false
+      }
+    ],
+    "explanation": "Diet supports but does not replace medication.",
+    "guideline": "EASL-ERN 2025 and AASLD Wilson guidance\nhttps://doi.org/10.1016/j.jhep.2024.11.007\nhttps://www.aasld.org/practice-guidelines/diagnosis-and-treatment-wilson-disease\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPWILSON-Q023",
+    "kind": "mcq",
+    "title": "What monitoring assesses treatment adequacy?",
+    "scenario": "What monitoring assesses treatment adequacy?",
+    "system": "Wilson disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What monitoring assesses treatment adequacy?",
+        "answer": "Clinical status, liver tests and copper indices. Avoid both undertreatment and copper deficiency."
+      }
+    ],
+    "options": [
+      {
+        "text": "Clinical status, liver tests and copper indices",
+        "correct": true
+      },
+      {
+        "text": "Only eye colour",
+        "correct": false
+      },
+      {
+        "text": "Only weight",
+        "correct": false
+      },
+      {
+        "text": "Only anti-HBs",
+        "correct": false
+      }
+    ],
+    "explanation": "Avoid both undertreatment and copper deficiency.",
+    "guideline": "EASL-ERN 2025 and AASLD Wilson guidance\nhttps://doi.org/10.1016/j.jhep.2024.11.007\nhttps://www.aasld.org/practice-guidelines/diagnosis-and-treatment-wilson-disease\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPWILSON-Q024",
+    "kind": "mcq",
+    "title": "What can excessive decoppering cause?",
+    "scenario": "What can excessive decoppering cause?",
+    "system": "Wilson disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What can excessive decoppering cause?",
+        "answer": "Copper deficiency with cytopenias or neurological problems. Review therapy if deficiency is suspected."
+      }
+    ],
+    "options": [
+      {
+        "text": "Copper deficiency with cytopenias or neurological problems",
+        "correct": true
+      },
+      {
+        "text": "Guaranteed HCC cure",
+        "correct": false
+      },
+      {
+        "text": "HBV immunity",
+        "correct": false
+      },
+      {
+        "text": "No adverse effects",
+        "correct": false
+      }
+    ],
+    "explanation": "Review therapy if deficiency is suspected.",
+    "guideline": "EASL-ERN 2025 and AASLD Wilson guidance\nhttps://doi.org/10.1016/j.jhep.2024.11.007\nhttps://www.aasld.org/practice-guidelines/diagnosis-and-treatment-wilson-disease\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPWILSON-Q025",
+    "kind": "mcq",
+    "title": "What should first-degree relatives receive?",
+    "scenario": "What should first-degree relatives receive?",
+    "system": "Wilson disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What should first-degree relatives receive?",
+        "answer": "Appropriate genetic/biochemical screening. Early treatment prevents organ damage."
+      }
+    ],
+    "options": [
+      {
+        "text": "Appropriate genetic/biochemical screening",
+        "correct": true
+      },
+      {
+        "text": "No assessment",
+        "correct": false
+      },
+      {
+        "text": "Only vaccination",
+        "correct": false
+      },
+      {
+        "text": "Only ultrasound once",
+        "correct": false
+      }
+    ],
+    "explanation": "Early treatment prevents organ damage.",
+    "guideline": "EASL-ERN 2025 and AASLD Wilson guidance\nhttps://doi.org/10.1016/j.jhep.2024.11.007\nhttps://www.aasld.org/practice-guidelines/diagnosis-and-treatment-wilson-disease\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  }
+]

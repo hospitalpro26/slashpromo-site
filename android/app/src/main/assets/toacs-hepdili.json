@@ -1,0 +1,1281 @@
+[
+  {
+    "id": "SV-HEPDILI-T01",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Drug-induced liver injury · Main topic & pathology",
+    "scenario": "Main topic & pathology",
+    "system": "Drug-induced liver injury",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Main topic & pathology — explain the approach",
+        "answer": "DILI includes predictable dose-related toxicity and idiosyncratic reactions to drugs, herbs and supplements. Construct an exposure timeline and classify the biochemical pattern with the R ratio. Exclude viral, autoimmune, obstructive and vascular causes. Withdraw the likely culprit, monitor severity and avoid hazardous rechallenge."
+      },
+      {
+        "question": "What is the first step in suspected DILI assessment?",
+        "answer": "Detailed drug, supplement and timing history. Include prescriptions, OTC and traditional remedies."
+      },
+      {
+        "question": "Is there one definitive routine diagnostic biomarker for idiosyncratic DILI?",
+        "answer": "No. Diagnosis relies on pattern, timing and exclusion."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What is the first step in suspected DILI assessment? → Detailed drug, supplement and timing history",
+        "correct": true,
+        "explanation": "Correct answer: Detailed drug, supplement and timing history. Include prescriptions, OTC and traditional remedies."
+      },
+      {
+        "text": "Is there one definitive routine diagnostic biomarker for idiosyncratic DILI? → Yes, ALT alone",
+        "correct": false,
+        "explanation": "Correct answer: No. Diagnosis relies on pattern, timing and exclusion."
+      },
+      {
+        "text": "What is the first step in suspected DILI assessment? → Assume every ALT rise is DILI",
+        "correct": false,
+        "explanation": "Correct answer: Detailed drug, supplement and timing history. Include prescriptions, OTC and traditional remedies."
+      },
+      {
+        "text": "What is the first step in suspected DILI assessment? → Ignore herbal products",
+        "correct": false,
+        "explanation": "Correct answer: Detailed drug, supplement and timing history. Include prescriptions, OTC and traditional remedies."
+      }
+    ],
+    "guideline": "AASLD DILI guidance 2023\nhttps://doi.org/10.1002/hep.32689\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPDILI-T02",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Drug-induced liver injury · Investigations & diagnosis",
+    "scenario": "Investigations & diagnosis",
+    "system": "Drug-induced liver injury",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "How is the R ratio calculated?",
+        "answer": "ALT/ULN divided by ALP/ULN. Use contemporaneous values and each laboratory ULN."
+      },
+      {
+        "question": "What R ratio indicates hepatocellular injury?",
+        "answer": "At least 5. Pattern helps direct the differential."
+      },
+      {
+        "question": "What R ratio indicates cholestatic injury?",
+        "answer": "At most 2. Intermediate values suggest mixed injury."
+      },
+      {
+        "question": "Which range suggests mixed DILI?",
+        "answer": "Above 2 but below 5. Classification may evolve over time."
+      },
+      {
+        "question": "Which infection can closely mimic DILI?",
+        "answer": "Hepatitis E. Include appropriate viral testing."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "How is the R ratio calculated? → ALT/ULN divided by ALP/ULN",
+        "correct": true,
+        "explanation": "Correct answer: ALT/ULN divided by ALP/ULN. Use contemporaneous values and each laboratory ULN."
+      },
+      {
+        "text": "What R ratio indicates hepatocellular injury? → Below 1",
+        "correct": false,
+        "explanation": "Correct answer: At least 5. Pattern helps direct the differential."
+      },
+      {
+        "text": "What R ratio indicates cholestatic injury? → At most 2",
+        "correct": true,
+        "explanation": "Correct answer: At most 2. Intermediate values suggest mixed injury."
+      },
+      {
+        "text": "Which range suggests mixed DILI? → Above 50",
+        "correct": false,
+        "explanation": "Correct answer: Above 2 but below 5. Classification may evolve over time."
+      }
+    ],
+    "guideline": "AASLD DILI guidance 2023\nhttps://doi.org/10.1002/hep.32689\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPDILI-T03",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Drug-induced liver injury · Exam approach",
+    "scenario": "Exam approach",
+    "system": "Drug-induced liver injury",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Exam approach — explain the approach",
+        "answer": "In the exam: build a medication timeline including traditional remedies → calculate R ratio → exclude competing causes including HEV → assess bilirubin/INR/mental state → stop culprit and provide specific antidote where relevant → document avoidance and report serious reactions."
+      },
+      {
+        "question": "What should happen to the likely culprit drug?",
+        "answer": "Stop it when clinically appropriate and arrange alternatives. Balance withdrawal with the original treatment need."
+      },
+      {
+        "question": "Is deliberate rechallenge usually appropriate after severe DILI?",
+        "answer": "No. Re-exposure can cause more severe injury."
+      },
+      {
+        "question": "What does Hy's law broadly identify?",
+        "answer": "Hepatocellular injury with jaundice and no better explanation as a serious risk signal. Typically ALT/AST above 3×ULN and bilirubin above 2×ULN without cholestatic explanation."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What should happen to the likely culprit drug? → Stop it when clinically appropriate and arrange alternatives",
+        "correct": true,
+        "explanation": "Correct answer: Stop it when clinically appropriate and arrange alternatives. Balance withdrawal with the original treatment need."
+      },
+      {
+        "text": "Is deliberate rechallenge usually appropriate after severe DILI? → Yes routinely",
+        "correct": false,
+        "explanation": "Correct answer: No. Re-exposure can cause more severe injury."
+      },
+      {
+        "text": "What does Hy's law broadly identify? → Hepatocellular injury with jaundice and no better explanation as a serious risk signal",
+        "correct": true,
+        "explanation": "Correct answer: Hepatocellular injury with jaundice and no better explanation as a serious risk signal. Typically ALT/AST above 3×ULN and bilirubin above 2×ULN without cholestatic explanation."
+      },
+      {
+        "text": "What should happen to the likely culprit drug? → Double it",
+        "correct": false,
+        "explanation": "Correct answer: Stop it when clinically appropriate and arrange alternatives. Balance withdrawal with the original treatment need."
+      }
+    ],
+    "guideline": "AASLD DILI guidance 2023\nhttps://doi.org/10.1002/hep.32689\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPDILI-T04",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Drug-induced liver injury · Complications & safety",
+    "scenario": "Complications & safety",
+    "system": "Drug-induced liver injury",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which TB drugs are important hepatotoxic agents?",
+        "answer": "Isoniazid, rifampicin and pyrazinamide. Management requires a coordinated TB regimen plan."
+      },
+      {
+        "question": "Which feature suggests DRESS?",
+        "answer": "Rash, eosinophilia and systemic involvement. Stop the culprit and obtain specialist care."
+      },
+      {
+        "question": "When is biopsy useful in DILI?",
+        "answer": "Uncertain diagnosis, prolonged course or suspected autoimmune features. Histology supports but rarely proves the culprit."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Which TB drugs are important hepatotoxic agents? → Isoniazid, rifampicin and pyrazinamide",
+        "correct": true,
+        "explanation": "Correct answer: Isoniazid, rifampicin and pyrazinamide. Management requires a coordinated TB regimen plan."
+      },
+      {
+        "text": "Which feature suggests DRESS? → Isolated low sodium",
+        "correct": false,
+        "explanation": "Correct answer: Rash, eosinophilia and systemic involvement. Stop the culprit and obtain specialist care."
+      },
+      {
+        "text": "When is biopsy useful in DILI? → Uncertain diagnosis, prolonged course or suspected autoimmune features",
+        "correct": true,
+        "explanation": "Correct answer: Uncertain diagnosis, prolonged course or suspected autoimmune features. Histology supports but rarely proves the culprit."
+      },
+      {
+        "text": "Which TB drugs are important hepatotoxic agents? → Ethambutol alone invariably",
+        "correct": false,
+        "explanation": "Correct answer: Isoniazid, rifampicin and pyrazinamide. Management requires a coordinated TB regimen plan."
+      }
+    ],
+    "guideline": "AASLD DILI guidance 2023\nhttps://doi.org/10.1002/hep.32689\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPDILI-T05",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Drug-induced liver injury · Treatment",
+    "scenario": "Treatment",
+    "system": "Drug-induced liver injury",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What should happen to the likely culprit drug?",
+        "answer": "Stop it when clinically appropriate and arrange alternatives. Balance withdrawal with the original treatment need."
+      },
+      {
+        "question": "Is deliberate rechallenge usually appropriate after severe DILI?",
+        "answer": "No. Re-exposure can cause more severe injury."
+      },
+      {
+        "question": "Which common overdose causes predictable dose-related liver injury?",
+        "answer": "Paracetamol. This differs from idiosyncratic DILI."
+      },
+      {
+        "question": "What is the antidote for paracetamol toxicity?",
+        "answer": "N-acetylcysteine. Start promptly when indicated."
+      },
+      {
+        "question": "When is the Rumack–Matthew nomogram applicable?",
+        "answer": "Single acute ingestion with known timing and an appropriately timed level. It is not valid for every exposure pattern."
+      },
+      {
+        "question": "Should a late undetectable paracetamol level exclude toxicity when ALF is compatible?",
+        "answer": "No. The drug may have cleared before liver failure develops."
+      },
+      {
+        "question": "Which antibiotic commonly causes delayed cholestatic DILI?",
+        "answer": "Amoxicillin–clavulanate. Injury may begin after treatment ends."
+      },
+      {
+        "question": "Are corticosteroids indicated for every DILI case?",
+        "answer": "No. Selected immune-mediated or autoimmune-like injury may benefit."
+      },
+      {
+        "question": "What should immune checkpoint inhibitor hepatitis prompt?",
+        "answer": "Oncology/hepatology grading and immune-toxicity management. Severe cases may require immunosuppression."
+      },
+      {
+        "question": "What severity markers require urgent escalation?",
+        "answer": "Rising INR, encephalopathy or worsening jaundice. These may indicate liver failure."
+      },
+      {
+        "question": "What role can NAC have in adult non-paracetamol DILI-related ALF?",
+        "answer": "Consider in selected cases, especially early encephalopathy. Evidence and age-specific recommendations matter."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What should happen to the likely culprit drug? → Stop it when clinically appropriate and arrange alternatives",
+        "correct": true,
+        "explanation": "Correct answer: Stop it when clinically appropriate and arrange alternatives. Balance withdrawal with the original treatment need."
+      },
+      {
+        "text": "Is deliberate rechallenge usually appropriate after severe DILI? → Yes routinely",
+        "correct": false,
+        "explanation": "Correct answer: No. Re-exposure can cause more severe injury."
+      },
+      {
+        "text": "Which common overdose causes predictable dose-related liver injury? → Paracetamol",
+        "correct": true,
+        "explanation": "Correct answer: Paracetamol. This differs from idiosyncratic DILI."
+      },
+      {
+        "text": "What is the antidote for paracetamol toxicity? → Naloxone",
+        "correct": false,
+        "explanation": "Correct answer: N-acetylcysteine. Start promptly when indicated."
+      }
+    ],
+    "guideline": "AASLD DILI guidance 2023\nhttps://doi.org/10.1002/hep.32689\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPDILI-T06",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Drug-induced liver injury · Follow-up & special situations",
+    "scenario": "Follow-up & special situations",
+    "system": "Drug-induced liver injury",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Why document the culprit clearly?",
+        "answer": "Prevent accidental re-exposure. Provide patient-facing drug avoidance advice."
+      },
+      {
+        "question": "What should persistent abnormalities after withdrawal prompt?",
+        "answer": "Reassessment for chronic DILI or another diagnosis. Follow the biochemical and clinical course."
+      },
+      {
+        "question": "What is the role of pharmacovigilance reporting?",
+        "answer": "Improve recognition of serious drug/supplement harm. Report through appropriate confidential systems."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Why document the culprit clearly? → Prevent accidental re-exposure",
+        "correct": true,
+        "explanation": "Correct answer: Prevent accidental re-exposure. Provide patient-facing drug avoidance advice."
+      },
+      {
+        "text": "What should persistent abnormalities after withdrawal prompt? → Assume cure",
+        "correct": false,
+        "explanation": "Correct answer: Reassessment for chronic DILI or another diagnosis. Follow the biochemical and clinical course."
+      },
+      {
+        "text": "What is the role of pharmacovigilance reporting? → Improve recognition of serious drug/supplement harm",
+        "correct": true,
+        "explanation": "Correct answer: Improve recognition of serious drug/supplement harm. Report through appropriate confidential systems."
+      },
+      {
+        "text": "Why document the culprit clearly? → To replace monitoring",
+        "correct": false,
+        "explanation": "Correct answer: Prevent accidental re-exposure. Provide patient-facing drug avoidance advice."
+      }
+    ],
+    "guideline": "AASLD DILI guidance 2023\nhttps://doi.org/10.1002/hep.32689\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPDILI-T07",
+    "kind": "topic",
+    "section": "guidelines",
+    "title": "Drug-induced liver injury · Guidelines & exam pearls",
+    "scenario": "Guidelines & exam pearls",
+    "system": "Drug-induced liver injury",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which guidance supports this card, and what are its limits?",
+        "answer": "AASLD DILI guidance 2023. Reviewed 1 December 2026. This is a dated study summary, not a claim that every recommendation is universal. Check local availability, contraindications and newer guidance before prescribing.\nhttps://doi.org/10.1002/hep.32689"
+      },
+      {
+        "question": "How is the R ratio calculated?",
+        "answer": "ALT/ULN divided by ALP/ULN. Use contemporaneous values and each laboratory ULN."
+      },
+      {
+        "question": "What R ratio indicates hepatocellular injury?",
+        "answer": "At least 5. Pattern helps direct the differential."
+      },
+      {
+        "question": "What R ratio indicates cholestatic injury?",
+        "answer": "At most 2. Intermediate values suggest mixed injury."
+      },
+      {
+        "question": "Which range suggests mixed DILI?",
+        "answer": "Above 2 but below 5. Classification may evolve over time."
+      },
+      {
+        "question": "What does Hy's law broadly identify?",
+        "answer": "Hepatocellular injury with jaundice and no better explanation as a serious risk signal. Typically ALT/AST above 3×ULN and bilirubin above 2×ULN without cholestatic explanation."
+      },
+      {
+        "question": "When is the Rumack–Matthew nomogram applicable?",
+        "answer": "Single acute ingestion with known timing and an appropriately timed level. It is not valid for every exposure pattern."
+      },
+      {
+        "question": "Are corticosteroids indicated for every DILI case?",
+        "answer": "No. Selected immune-mediated or autoimmune-like injury may benefit."
+      },
+      {
+        "question": "What role can NAC have in adult non-paracetamol DILI-related ALF?",
+        "answer": "Consider in selected cases, especially early encephalopathy. Evidence and age-specific recommendations matter."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "How is the R ratio calculated? → ALT/ULN divided by ALP/ULN",
+        "correct": true,
+        "explanation": "Correct answer: ALT/ULN divided by ALP/ULN. Use contemporaneous values and each laboratory ULN."
+      },
+      {
+        "text": "What R ratio indicates hepatocellular injury? → Below 1",
+        "correct": false,
+        "explanation": "Correct answer: At least 5. Pattern helps direct the differential."
+      },
+      {
+        "text": "What R ratio indicates cholestatic injury? → At most 2",
+        "correct": true,
+        "explanation": "Correct answer: At most 2. Intermediate values suggest mixed injury."
+      },
+      {
+        "text": "Which range suggests mixed DILI? → Above 50",
+        "correct": false,
+        "explanation": "Correct answer: Above 2 but below 5. Classification may evolve over time."
+      }
+    ],
+    "guideline": "AASLD DILI guidance 2023\nhttps://doi.org/10.1002/hep.32689\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPDILI-Q001",
+    "kind": "mcq",
+    "title": "What is the first step in suspected DILI assessment?",
+    "scenario": "What is the first step in suspected DILI assessment?",
+    "system": "Drug-induced liver injury",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the first step in suspected DILI assessment?",
+        "answer": "Detailed drug, supplement and timing history. Include prescriptions, OTC and traditional remedies."
+      }
+    ],
+    "options": [
+      {
+        "text": "Detailed drug, supplement and timing history",
+        "correct": true
+      },
+      {
+        "text": "Assume every ALT rise is DILI",
+        "correct": false
+      },
+      {
+        "text": "Ignore herbal products",
+        "correct": false
+      },
+      {
+        "text": "Only ask about injections",
+        "correct": false
+      }
+    ],
+    "explanation": "Include prescriptions, OTC and traditional remedies.",
+    "guideline": "AASLD DILI guidance 2023\nhttps://doi.org/10.1002/hep.32689\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPDILI-Q002",
+    "kind": "mcq",
+    "title": "Is there one definitive routine diagnostic biomarker for idiosyncratic DILI?",
+    "scenario": "Is there one definitive routine diagnostic biomarker for idiosyncratic DILI?",
+    "system": "Drug-induced liver injury",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Is there one definitive routine diagnostic biomarker for idiosyncratic DILI?",
+        "answer": "No. Diagnosis relies on pattern, timing and exclusion."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes, ALT alone",
+        "correct": false
+      },
+      {
+        "text": "Yes, ferritin alone",
+        "correct": false
+      },
+      {
+        "text": "Yes, anti-HBs",
+        "correct": false
+      }
+    ],
+    "explanation": "Diagnosis relies on pattern, timing and exclusion.",
+    "guideline": "AASLD DILI guidance 2023\nhttps://doi.org/10.1002/hep.32689\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPDILI-Q003",
+    "kind": "mcq",
+    "title": "How is the R ratio calculated?",
+    "scenario": "How is the R ratio calculated?",
+    "system": "Drug-induced liver injury",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "How is the R ratio calculated?",
+        "answer": "ALT/ULN divided by ALP/ULN. Use contemporaneous values and each laboratory ULN."
+      }
+    ],
+    "options": [
+      {
+        "text": "ALT/ULN divided by ALP/ULN",
+        "correct": true
+      },
+      {
+        "text": "AST divided by bilirubin",
+        "correct": false
+      },
+      {
+        "text": "Albumin divided by INR",
+        "correct": false
+      },
+      {
+        "text": "Sodium divided by potassium",
+        "correct": false
+      }
+    ],
+    "explanation": "Use contemporaneous values and each laboratory ULN.",
+    "guideline": "AASLD DILI guidance 2023\nhttps://doi.org/10.1002/hep.32689\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPDILI-Q004",
+    "kind": "mcq",
+    "title": "What R ratio indicates hepatocellular injury?",
+    "scenario": "What R ratio indicates hepatocellular injury?",
+    "system": "Drug-induced liver injury",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What R ratio indicates hepatocellular injury?",
+        "answer": "At least 5. Pattern helps direct the differential."
+      }
+    ],
+    "options": [
+      {
+        "text": "At least 5",
+        "correct": true
+      },
+      {
+        "text": "Below 1",
+        "correct": false
+      },
+      {
+        "text": "Exactly 2 only",
+        "correct": false
+      },
+      {
+        "text": "Always zero",
+        "correct": false
+      }
+    ],
+    "explanation": "Pattern helps direct the differential.",
+    "guideline": "AASLD DILI guidance 2023\nhttps://doi.org/10.1002/hep.32689\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPDILI-Q005",
+    "kind": "mcq",
+    "title": "What R ratio indicates cholestatic injury?",
+    "scenario": "What R ratio indicates cholestatic injury?",
+    "system": "Drug-induced liver injury",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What R ratio indicates cholestatic injury?",
+        "answer": "At most 2. Intermediate values suggest mixed injury."
+      }
+    ],
+    "options": [
+      {
+        "text": "At most 2",
+        "correct": true
+      },
+      {
+        "text": "Above 10",
+        "correct": false
+      },
+      {
+        "text": "Above 20",
+        "correct": false
+      },
+      {
+        "text": "Exactly 5 only",
+        "correct": false
+      }
+    ],
+    "explanation": "Intermediate values suggest mixed injury.",
+    "guideline": "AASLD DILI guidance 2023\nhttps://doi.org/10.1002/hep.32689\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPDILI-Q006",
+    "kind": "mcq",
+    "title": "Which range suggests mixed DILI?",
+    "scenario": "Which range suggests mixed DILI?",
+    "system": "Drug-induced liver injury",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which range suggests mixed DILI?",
+        "answer": "Above 2 but below 5. Classification may evolve over time."
+      }
+    ],
+    "options": [
+      {
+        "text": "Above 2 but below 5",
+        "correct": true
+      },
+      {
+        "text": "Above 50",
+        "correct": false
+      },
+      {
+        "text": "Exactly zero",
+        "correct": false
+      },
+      {
+        "text": "Below 0.1",
+        "correct": false
+      }
+    ],
+    "explanation": "Classification may evolve over time.",
+    "guideline": "AASLD DILI guidance 2023\nhttps://doi.org/10.1002/hep.32689\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPDILI-Q007",
+    "kind": "mcq",
+    "title": "Which infection can closely mimic DILI?",
+    "scenario": "Which infection can closely mimic DILI?",
+    "system": "Drug-induced liver injury",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which infection can closely mimic DILI?",
+        "answer": "Hepatitis E. Include appropriate viral testing."
+      }
+    ],
+    "options": [
+      {
+        "text": "Hepatitis E",
+        "correct": true
+      },
+      {
+        "text": "Only influenza",
+        "correct": false
+      },
+      {
+        "text": "Only rabies",
+        "correct": false
+      },
+      {
+        "text": "Only tetanus",
+        "correct": false
+      }
+    ],
+    "explanation": "Include appropriate viral testing.",
+    "guideline": "AASLD DILI guidance 2023\nhttps://doi.org/10.1002/hep.32689\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPDILI-Q008",
+    "kind": "mcq",
+    "title": "What should happen to the likely culprit drug?",
+    "scenario": "What should happen to the likely culprit drug?",
+    "system": "Drug-induced liver injury",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What should happen to the likely culprit drug?",
+        "answer": "Stop it when clinically appropriate and arrange alternatives. Balance withdrawal with the original treatment need."
+      }
+    ],
+    "options": [
+      {
+        "text": "Stop it when clinically appropriate and arrange alternatives",
+        "correct": true
+      },
+      {
+        "text": "Double it",
+        "correct": false
+      },
+      {
+        "text": "Rechallenge immediately",
+        "correct": false
+      },
+      {
+        "text": "Ignore worsening jaundice",
+        "correct": false
+      }
+    ],
+    "explanation": "Balance withdrawal with the original treatment need.",
+    "guideline": "AASLD DILI guidance 2023\nhttps://doi.org/10.1002/hep.32689\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPDILI-Q009",
+    "kind": "mcq",
+    "title": "Is deliberate rechallenge usually appropriate after severe DILI?",
+    "scenario": "Is deliberate rechallenge usually appropriate after severe DILI?",
+    "system": "Drug-induced liver injury",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Is deliberate rechallenge usually appropriate after severe DILI?",
+        "answer": "No. Re-exposure can cause more severe injury."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes routinely",
+        "correct": false
+      },
+      {
+        "text": "Only to prove diagnosis in all",
+        "correct": false
+      },
+      {
+        "text": "Always after jaundice",
+        "correct": false
+      }
+    ],
+    "explanation": "Re-exposure can cause more severe injury.",
+    "guideline": "AASLD DILI guidance 2023\nhttps://doi.org/10.1002/hep.32689\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPDILI-Q010",
+    "kind": "mcq",
+    "title": "What does Hy's law broadly identify?",
+    "scenario": "What does Hy's law broadly identify?",
+    "system": "Drug-induced liver injury",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What does Hy's law broadly identify?",
+        "answer": "Hepatocellular injury with jaundice and no better explanation as a serious risk signal. Typically ALT/AST above 3×ULN and bilirubin above 2×ULN without cholestatic explanation."
+      }
+    ],
+    "options": [
+      {
+        "text": "Hepatocellular injury with jaundice and no better explanation as a serious risk signal",
+        "correct": true
+      },
+      {
+        "text": "Any isolated ALP rise",
+        "correct": false
+      },
+      {
+        "text": "Any low albumin",
+        "correct": false
+      },
+      {
+        "text": "Any positive antibody",
+        "correct": false
+      }
+    ],
+    "explanation": "Typically ALT/AST above 3×ULN and bilirubin above 2×ULN without cholestatic explanation.",
+    "guideline": "AASLD DILI guidance 2023\nhttps://doi.org/10.1002/hep.32689\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPDILI-Q011",
+    "kind": "mcq",
+    "title": "Which common overdose causes predictable dose-related liver injury?",
+    "scenario": "Which common overdose causes predictable dose-related liver injury?",
+    "system": "Drug-induced liver injury",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which common overdose causes predictable dose-related liver injury?",
+        "answer": "Paracetamol. This differs from idiosyncratic DILI."
+      }
+    ],
+    "options": [
+      {
+        "text": "Paracetamol",
+        "correct": true
+      },
+      {
+        "text": "Lactulose",
+        "correct": false
+      },
+      {
+        "text": "Saline",
+        "correct": false
+      },
+      {
+        "text": "Vitamin B12",
+        "correct": false
+      }
+    ],
+    "explanation": "This differs from idiosyncratic DILI.",
+    "guideline": "AASLD DILI guidance 2023\nhttps://doi.org/10.1002/hep.32689\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPDILI-Q012",
+    "kind": "mcq",
+    "title": "What is the antidote for paracetamol toxicity?",
+    "scenario": "What is the antidote for paracetamol toxicity?",
+    "system": "Drug-induced liver injury",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the antidote for paracetamol toxicity?",
+        "answer": "N-acetylcysteine. Start promptly when indicated."
+      }
+    ],
+    "options": [
+      {
+        "text": "N-acetylcysteine",
+        "correct": true
+      },
+      {
+        "text": "Naloxone",
+        "correct": false
+      },
+      {
+        "text": "Flumazenil",
+        "correct": false
+      },
+      {
+        "text": "Atropine",
+        "correct": false
+      }
+    ],
+    "explanation": "Start promptly when indicated.",
+    "guideline": "AASLD DILI guidance 2023\nhttps://doi.org/10.1002/hep.32689\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPDILI-Q013",
+    "kind": "mcq",
+    "title": "When is the Rumack–Matthew nomogram applicable?",
+    "scenario": "When is the Rumack–Matthew nomogram applicable?",
+    "system": "Drug-induced liver injury",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "When is the Rumack–Matthew nomogram applicable?",
+        "answer": "Single acute ingestion with known timing and an appropriately timed level. It is not valid for every exposure pattern."
+      }
+    ],
+    "options": [
+      {
+        "text": "Single acute ingestion with known timing and an appropriately timed level",
+        "correct": true
+      },
+      {
+        "text": "All chronic staggered ingestions",
+        "correct": false
+      },
+      {
+        "text": "Unknown timing always",
+        "correct": false
+      },
+      {
+        "text": "All drug overdoses",
+        "correct": false
+      }
+    ],
+    "explanation": "It is not valid for every exposure pattern.",
+    "guideline": "AASLD DILI guidance 2023\nhttps://doi.org/10.1002/hep.32689\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPDILI-Q014",
+    "kind": "mcq",
+    "title": "Should a late undetectable paracetamol level exclude toxicity when ALF is compatible?",
+    "scenario": "Should a late undetectable paracetamol level exclude toxicity when ALF is compatible?",
+    "system": "Drug-induced liver injury",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Should a late undetectable paracetamol level exclude toxicity when ALF is compatible?",
+        "answer": "No. The drug may have cleared before liver failure develops."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes always",
+        "correct": false
+      },
+      {
+        "text": "Only if jaundiced",
+        "correct": false
+      },
+      {
+        "text": "Only in adults",
+        "correct": false
+      }
+    ],
+    "explanation": "The drug may have cleared before liver failure develops.",
+    "guideline": "AASLD DILI guidance 2023\nhttps://doi.org/10.1002/hep.32689\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPDILI-Q015",
+    "kind": "mcq",
+    "title": "Which antibiotic commonly causes delayed cholestatic DILI?",
+    "scenario": "Which antibiotic commonly causes delayed cholestatic DILI?",
+    "system": "Drug-induced liver injury",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which antibiotic commonly causes delayed cholestatic DILI?",
+        "answer": "Amoxicillin–clavulanate. Injury may begin after treatment ends."
+      }
+    ],
+    "options": [
+      {
+        "text": "Amoxicillin–clavulanate",
+        "correct": true
+      },
+      {
+        "text": "Penicillin always harmless",
+        "correct": false
+      },
+      {
+        "text": "Saline",
+        "correct": false
+      },
+      {
+        "text": "Rifaximin invariably",
+        "correct": false
+      }
+    ],
+    "explanation": "Injury may begin after treatment ends.",
+    "guideline": "AASLD DILI guidance 2023\nhttps://doi.org/10.1002/hep.32689\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPDILI-Q016",
+    "kind": "mcq",
+    "title": "Which TB drugs are important hepatotoxic agents?",
+    "scenario": "Which TB drugs are important hepatotoxic agents?",
+    "system": "Drug-induced liver injury",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which TB drugs are important hepatotoxic agents?",
+        "answer": "Isoniazid, rifampicin and pyrazinamide. Management requires a coordinated TB regimen plan."
+      }
+    ],
+    "options": [
+      {
+        "text": "Isoniazid, rifampicin and pyrazinamide",
+        "correct": true
+      },
+      {
+        "text": "Ethambutol alone invariably",
+        "correct": false
+      },
+      {
+        "text": "All inhalers",
+        "correct": false
+      },
+      {
+        "text": "Only pyridoxine",
+        "correct": false
+      }
+    ],
+    "explanation": "Management requires a coordinated TB regimen plan.",
+    "guideline": "AASLD DILI guidance 2023\nhttps://doi.org/10.1002/hep.32689\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPDILI-Q017",
+    "kind": "mcq",
+    "title": "Which feature suggests DRESS?",
+    "scenario": "Which feature suggests DRESS?",
+    "system": "Drug-induced liver injury",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which feature suggests DRESS?",
+        "answer": "Rash, eosinophilia and systemic involvement. Stop the culprit and obtain specialist care."
+      }
+    ],
+    "options": [
+      {
+        "text": "Rash, eosinophilia and systemic involvement",
+        "correct": true
+      },
+      {
+        "text": "Isolated low sodium",
+        "correct": false
+      },
+      {
+        "text": "Only anti-HBs",
+        "correct": false
+      },
+      {
+        "text": "Only mild itch",
+        "correct": false
+      }
+    ],
+    "explanation": "Stop the culprit and obtain specialist care.",
+    "guideline": "AASLD DILI guidance 2023\nhttps://doi.org/10.1002/hep.32689\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPDILI-Q018",
+    "kind": "mcq",
+    "title": "Are corticosteroids indicated for every DILI case?",
+    "scenario": "Are corticosteroids indicated for every DILI case?",
+    "system": "Drug-induced liver injury",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Are corticosteroids indicated for every DILI case?",
+        "answer": "No. Selected immune-mediated or autoimmune-like injury may benefit."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes universally",
+        "correct": false
+      },
+      {
+        "text": "Only because ALT is raised",
+        "correct": false
+      },
+      {
+        "text": "Always for paracetamol",
+        "correct": false
+      }
+    ],
+    "explanation": "Selected immune-mediated or autoimmune-like injury may benefit.",
+    "guideline": "AASLD DILI guidance 2023\nhttps://doi.org/10.1002/hep.32689\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPDILI-Q019",
+    "kind": "mcq",
+    "title": "What should immune checkpoint inhibitor hepatitis prompt?",
+    "scenario": "What should immune checkpoint inhibitor hepatitis prompt?",
+    "system": "Drug-induced liver injury",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What should immune checkpoint inhibitor hepatitis prompt?",
+        "answer": "Oncology/hepatology grading and immune-toxicity management. Severe cases may require immunosuppression."
+      }
+    ],
+    "options": [
+      {
+        "text": "Oncology/hepatology grading and immune-toxicity management",
+        "correct": true
+      },
+      {
+        "text": "Ignore because immunotherapy is always safe",
+        "correct": false
+      },
+      {
+        "text": "Ribavirin for all",
+        "correct": false
+      },
+      {
+        "text": "No drug review",
+        "correct": false
+      }
+    ],
+    "explanation": "Severe cases may require immunosuppression.",
+    "guideline": "AASLD DILI guidance 2023\nhttps://doi.org/10.1002/hep.32689\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPDILI-Q020",
+    "kind": "mcq",
+    "title": "When is biopsy useful in DILI?",
+    "scenario": "When is biopsy useful in DILI?",
+    "system": "Drug-induced liver injury",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "When is biopsy useful in DILI?",
+        "answer": "Uncertain diagnosis, prolonged course or suspected autoimmune features. Histology supports but rarely proves the culprit."
+      }
+    ],
+    "options": [
+      {
+        "text": "Uncertain diagnosis, prolonged course or suspected autoimmune features",
+        "correct": true
+      },
+      {
+        "text": "Every mild transient enzyme rise",
+        "correct": false
+      },
+      {
+        "text": "Never",
+        "correct": false
+      },
+      {
+        "text": "Only after death",
+        "correct": false
+      }
+    ],
+    "explanation": "Histology supports but rarely proves the culprit.",
+    "guideline": "AASLD DILI guidance 2023\nhttps://doi.org/10.1002/hep.32689\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPDILI-Q021",
+    "kind": "mcq",
+    "title": "What severity markers require urgent escalation?",
+    "scenario": "What severity markers require urgent escalation?",
+    "system": "Drug-induced liver injury",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What severity markers require urgent escalation?",
+        "answer": "Rising INR, encephalopathy or worsening jaundice. These may indicate liver failure."
+      }
+    ],
+    "options": [
+      {
+        "text": "Rising INR, encephalopathy or worsening jaundice",
+        "correct": true
+      },
+      {
+        "text": "Only normal ALT",
+        "correct": false
+      },
+      {
+        "text": "Only positive IgG",
+        "correct": false
+      },
+      {
+        "text": "Only improved appetite",
+        "correct": false
+      }
+    ],
+    "explanation": "These may indicate liver failure.",
+    "guideline": "AASLD DILI guidance 2023\nhttps://doi.org/10.1002/hep.32689\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPDILI-Q022",
+    "kind": "mcq",
+    "title": "What role can NAC have in adult non-paracetamol DILI-related ALF?",
+    "scenario": "What role can NAC have in adult non-paracetamol DILI-related ALF?",
+    "system": "Drug-induced liver injury",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What role can NAC have in adult non-paracetamol DILI-related ALF?",
+        "answer": "Consider in selected cases, especially early encephalopathy. Evidence and age-specific recommendations matter."
+      }
+    ],
+    "options": [
+      {
+        "text": "Consider in selected cases, especially early encephalopathy",
+        "correct": true
+      },
+      {
+        "text": "Guaranteed cure in all ages",
+        "correct": false
+      },
+      {
+        "text": "Never any role",
+        "correct": false
+      },
+      {
+        "text": "Replaces transplant evaluation",
+        "correct": false
+      }
+    ],
+    "explanation": "Evidence and age-specific recommendations matter.",
+    "guideline": "AASLD DILI guidance 2023\nhttps://doi.org/10.1002/hep.32689\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPDILI-Q023",
+    "kind": "mcq",
+    "title": "Why document the culprit clearly?",
+    "scenario": "Why document the culprit clearly?",
+    "system": "Drug-induced liver injury",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Why document the culprit clearly?",
+        "answer": "Prevent accidental re-exposure. Provide patient-facing drug avoidance advice."
+      }
+    ],
+    "options": [
+      {
+        "text": "Prevent accidental re-exposure",
+        "correct": true
+      },
+      {
+        "text": "To replace monitoring",
+        "correct": false
+      },
+      {
+        "text": "To prove all related drugs unsafe automatically",
+        "correct": false
+      },
+      {
+        "text": "Only for billing",
+        "correct": false
+      }
+    ],
+    "explanation": "Provide patient-facing drug avoidance advice.",
+    "guideline": "AASLD DILI guidance 2023\nhttps://doi.org/10.1002/hep.32689\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPDILI-Q024",
+    "kind": "mcq",
+    "title": "What should persistent abnormalities after withdrawal prompt?",
+    "scenario": "What should persistent abnormalities after withdrawal prompt?",
+    "system": "Drug-induced liver injury",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What should persistent abnormalities after withdrawal prompt?",
+        "answer": "Reassessment for chronic DILI or another diagnosis. Follow the biochemical and clinical course."
+      }
+    ],
+    "options": [
+      {
+        "text": "Reassessment for chronic DILI or another diagnosis",
+        "correct": true
+      },
+      {
+        "text": "Assume cure",
+        "correct": false
+      },
+      {
+        "text": "Stop all tests",
+        "correct": false
+      },
+      {
+        "text": "Automatic rechallenge",
+        "correct": false
+      }
+    ],
+    "explanation": "Follow the biochemical and clinical course.",
+    "guideline": "AASLD DILI guidance 2023\nhttps://doi.org/10.1002/hep.32689\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPDILI-Q025",
+    "kind": "mcq",
+    "title": "What is the role of pharmacovigilance reporting?",
+    "scenario": "What is the role of pharmacovigilance reporting?",
+    "system": "Drug-induced liver injury",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the role of pharmacovigilance reporting?",
+        "answer": "Improve recognition of serious drug/supplement harm. Report through appropriate confidential systems."
+      }
+    ],
+    "options": [
+      {
+        "text": "Improve recognition of serious drug/supplement harm",
+        "correct": true
+      },
+      {
+        "text": "Replace clinical care",
+        "correct": false
+      },
+      {
+        "text": "Guarantee causality",
+        "correct": false
+      },
+      {
+        "text": "Publish patient identifiers",
+        "correct": false
+      }
+    ],
+    "explanation": "Report through appropriate confidential systems.",
+    "guideline": "AASLD DILI guidance 2023\nhttps://doi.org/10.1002/hep.32689\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  }
+]

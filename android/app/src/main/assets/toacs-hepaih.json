@@ -1,0 +1,1297 @@
+[
+  {
+    "id": "SV-HEPAIH-T01",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Autoimmune hepatitis · Main topic & pathology",
+    "scenario": "Main topic & pathology",
+    "system": "Autoimmune hepatitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Main topic & pathology — explain the approach",
+        "answer": "AIH is immune-mediated inflammatory liver disease with variable presentation from asymptomatic enzyme elevation to acute liver failure. Diagnosis combines IgG, autoantibodies, histology and exclusion of alternatives. Treat active disease to complete biochemical response while minimizing immunosuppressant harm. Pregnancy planning and acute severe disease require separate decisions."
+      },
+      {
+        "question": "What pattern commonly supports AIH?",
+        "answer": "Raised aminotransferases and IgG. Exclude viral, drug and metabolic causes."
+      },
+      {
+        "question": "Which antibodies are commonly associated with AIH?",
+        "answer": "ANA and smooth-muscle antibodies. Antibodies support but do not independently prove AIH."
+      },
+      {
+        "question": "Which antibody is relatively specific for AIH?",
+        "answer": "Anti-SLA/LP. Serology must be interpreted with histology and exclusions."
+      },
+      {
+        "question": "Which antibody is traditionally associated with type 2 AIH?",
+        "answer": "Anti-LKM1. Traditional types remain exam terminology; current care is not determined by antibody subtype alone."
+      },
+      {
+        "question": "Can AIH be seronegative?",
+        "answer": "Yes. Biopsy and exclusion of alternatives remain important."
+      },
+      {
+        "question": "What histological feature supports AIH?",
+        "answer": "Interface hepatitis with lymphoplasmacytic inflammation. No single histological feature is completely specific."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What pattern commonly supports AIH? → Raised aminotransferases and IgG",
+        "correct": true,
+        "explanation": "Correct answer: Raised aminotransferases and IgG. Exclude viral, drug and metabolic causes."
+      },
+      {
+        "text": "Which antibodies are commonly associated with AIH? → Anti-HBs only",
+        "correct": false,
+        "explanation": "Correct answer: ANA and smooth-muscle antibodies. Antibodies support but do not independently prove AIH."
+      },
+      {
+        "text": "Which antibody is relatively specific for AIH? → Anti-SLA/LP",
+        "correct": true,
+        "explanation": "Correct answer: Anti-SLA/LP. Serology must be interpreted with histology and exclusions."
+      },
+      {
+        "text": "Which antibody is traditionally associated with type 2 AIH? → AMA-M2",
+        "correct": false,
+        "explanation": "Correct answer: Anti-LKM1. Traditional types remain exam terminology; current care is not determined by antibody subtype alone."
+      }
+    ],
+    "guideline": "EASL 2025 and BSG 2025; first-line recommendations differ\nhttps://doi.org/10.1016/j.jhep.2025.03.017\nhttps://doi.org/10.1136/gutjnl-2024-333171\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPAIH-T02",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Autoimmune hepatitis · Investigations & diagnosis",
+    "scenario": "Investigations & diagnosis",
+    "system": "Autoimmune hepatitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What does the simplified IAIHG score include?",
+        "answer": "Antibodies, IgG, histology and absence of viral hepatitis. It supports diagnosis but can miss acute severe presentations."
+      },
+      {
+        "question": "What simplified score supports probable AIH?",
+        "answer": "At least 6. A score of at least 7 supports definite AIH in this system."
+      },
+      {
+        "question": "What testing helps assess thiopurine toxicity risk?",
+        "answer": "TPMT and, where relevant, NUDT15. Normal testing does not remove the need for CBC monitoring."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What does the simplified IAIHG score include? → Antibodies, IgG, histology and absence of viral hepatitis",
+        "correct": true,
+        "explanation": "Correct answer: Antibodies, IgG, histology and absence of viral hepatitis. It supports diagnosis but can miss acute severe presentations."
+      },
+      {
+        "text": "What simplified score supports probable AIH? → 1",
+        "correct": false,
+        "explanation": "Correct answer: At least 6. A score of at least 7 supports definite AIH in this system."
+      },
+      {
+        "text": "What testing helps assess thiopurine toxicity risk? → TPMT and, where relevant, NUDT15",
+        "correct": true,
+        "explanation": "Correct answer: TPMT and, where relevant, NUDT15. Normal testing does not remove the need for CBC monitoring."
+      },
+      {
+        "text": "What does the simplified IAIHG score include? → Only ALT",
+        "correct": false,
+        "explanation": "Correct answer: Antibodies, IgG, histology and absence of viral hepatitis. It supports diagnosis but can miss acute severe presentations."
+      }
+    ],
+    "guideline": "EASL 2025 and BSG 2025; first-line recommendations differ\nhttps://doi.org/10.1016/j.jhep.2025.03.017\nhttps://doi.org/10.1136/gutjnl-2024-333171\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPAIH-T03",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Autoimmune hepatitis · Exam approach",
+    "scenario": "Exam approach",
+    "system": "Autoimmune hepatitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Exam approach — explain the approach",
+        "answer": "In the exam: establish hepatitic pattern and severity → IgG/autoantibodies and viral/drug exclusions → biopsy when appropriate → assess cirrhosis and pregnancy plans → select induction/maintenance therapy → monitor biochemical remission and drug toxicity."
+      },
+      {
+        "question": "What is a principal treatment aim?",
+        "answer": "Normalize aminotransferases and IgG. Complete biochemical response is a key target."
+      },
+      {
+        "question": "What does EASL 2025 recommend for induction in adults?",
+        "answer": "Predniso(lo)ne with azathioprine or MMF, selected appropriately. Regimen choice includes pregnancy plans and disease severity."
+      },
+      {
+        "question": "What is a typical EASL initial predniso(lo)ne range?",
+        "answer": "0.5–1 mg/kg/day according to severity. Taper according to response and toxicity."
+      },
+      {
+        "question": "What azathioprine maintenance range is commonly used?",
+        "answer": "1–2 mg/kg/day. Start cautiously and monitor CBC/LFTs."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What is a principal treatment aim? → Normalize aminotransferases and IgG",
+        "correct": true,
+        "explanation": "Correct answer: Normalize aminotransferases and IgG. Complete biochemical response is a key target."
+      },
+      {
+        "text": "What does EASL 2025 recommend for induction in adults? → Budesonide for every cirrhotic patient",
+        "correct": false,
+        "explanation": "Correct answer: Predniso(lo)ne with azathioprine or MMF, selected appropriately. Regimen choice includes pregnancy plans and disease severity."
+      },
+      {
+        "text": "What is a typical EASL initial predniso(lo)ne range? → 0.5–1 mg/kg/day according to severity",
+        "correct": true,
+        "explanation": "Correct answer: 0.5–1 mg/kg/day according to severity. Taper according to response and toxicity."
+      },
+      {
+        "text": "What azathioprine maintenance range is commonly used? → 20 mg/kg/day",
+        "correct": false,
+        "explanation": "Correct answer: 1–2 mg/kg/day. Start cautiously and monitor CBC/LFTs."
+      }
+    ],
+    "guideline": "EASL 2025 and BSG 2025; first-line recommendations differ\nhttps://doi.org/10.1016/j.jhep.2025.03.017\nhttps://doi.org/10.1136/gutjnl-2024-333171\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPAIH-T04",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Autoimmune hepatitis · Complications & safety",
+    "scenario": "Complications & safety",
+    "system": "Autoimmune hepatitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which azathioprine adverse effect is important?",
+        "answer": "Myelosuppression. Also watch pancreatitis and hepatotoxicity."
+      },
+      {
+        "question": "Which drug is particularly unsuitable when pregnancy is planned?",
+        "answer": "Mycophenolate mofetil. MMF is teratogenic and needs preconception planning."
+      },
+      {
+        "question": "What EASL 2025 change concerns budesonide?",
+        "answer": "No longer recommended as first-line AIH therapy. It is also contraindicated in cirrhosis."
+      },
+      {
+        "question": "Why avoid budesonide in cirrhosis?",
+        "answer": "Portosystemic shunting alters exposure and safety. Use appropriate systemic therapy under specialist care."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Which azathioprine adverse effect is important? → Myelosuppression",
+        "correct": true,
+        "explanation": "Correct answer: Myelosuppression. Also watch pancreatitis and hepatotoxicity."
+      },
+      {
+        "text": "Which drug is particularly unsuitable when pregnancy is planned? → Azathioprine necessarily",
+        "correct": false,
+        "explanation": "Correct answer: Mycophenolate mofetil. MMF is teratogenic and needs preconception planning."
+      },
+      {
+        "text": "What EASL 2025 change concerns budesonide? → No longer recommended as first-line AIH therapy",
+        "correct": true,
+        "explanation": "Correct answer: No longer recommended as first-line AIH therapy. It is also contraindicated in cirrhosis."
+      },
+      {
+        "text": "Why avoid budesonide in cirrhosis? → It becomes a vaccine",
+        "correct": false,
+        "explanation": "Correct answer: Portosystemic shunting alters exposure and safety. Use appropriate systemic therapy under specialist care."
+      }
+    ],
+    "guideline": "EASL 2025 and BSG 2025; first-line recommendations differ\nhttps://doi.org/10.1016/j.jhep.2025.03.017\nhttps://doi.org/10.1136/gutjnl-2024-333171\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPAIH-T05",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Autoimmune hepatitis · Treatment",
+    "scenario": "Treatment",
+    "system": "Autoimmune hepatitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What does EASL 2025 recommend for induction in adults?",
+        "answer": "Predniso(lo)ne with azathioprine or MMF, selected appropriately. Regimen choice includes pregnancy plans and disease severity."
+      },
+      {
+        "question": "What is a typical EASL initial predniso(lo)ne range?",
+        "answer": "0.5–1 mg/kg/day according to severity. Taper according to response and toxicity."
+      },
+      {
+        "question": "What azathioprine maintenance range is commonly used?",
+        "answer": "1–2 mg/kg/day. Start cautiously and monitor CBC/LFTs."
+      },
+      {
+        "question": "What testing helps assess thiopurine toxicity risk?",
+        "answer": "TPMT and, where relevant, NUDT15. Normal testing does not remove the need for CBC monitoring."
+      },
+      {
+        "question": "Which azathioprine adverse effect is important?",
+        "answer": "Myelosuppression. Also watch pancreatitis and hepatotoxicity."
+      },
+      {
+        "question": "Which drug is particularly unsuitable when pregnancy is planned?",
+        "answer": "Mycophenolate mofetil. MMF is teratogenic and needs preconception planning."
+      },
+      {
+        "question": "What EASL 2025 change concerns budesonide?",
+        "answer": "No longer recommended as first-line AIH therapy. It is also contraindicated in cirrhosis."
+      },
+      {
+        "question": "Why avoid budesonide in cirrhosis?",
+        "answer": "Portosystemic shunting alters exposure and safety. Use appropriate systemic therapy under specialist care."
+      },
+      {
+        "question": "What should apparent treatment failure first prompt?",
+        "answer": "Review diagnosis, adherence and drug exposure. Exclude overlap and alternative injury."
+      },
+      {
+        "question": "Which rescue agent may be used by specialists?",
+        "answer": "Tacrolimus. Second-line selection depends on intolerance versus nonresponse."
+      },
+      {
+        "question": "What should acute severe AIH with worsening INR trigger?",
+        "answer": "Urgent transplant-centre involvement and monitored treatment decision. Do not delay transplant evaluation for prolonged ineffective steroids."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What does EASL 2025 recommend for induction in adults? → Predniso(lo)ne with azathioprine or MMF, selected appropriately",
+        "correct": true,
+        "explanation": "Correct answer: Predniso(lo)ne with azathioprine or MMF, selected appropriately. Regimen choice includes pregnancy plans and disease severity."
+      },
+      {
+        "text": "What is a typical EASL initial predniso(lo)ne range? → 0.01 mg/kg weekly",
+        "correct": false,
+        "explanation": "Correct answer: 0.5–1 mg/kg/day according to severity. Taper according to response and toxicity."
+      },
+      {
+        "text": "What azathioprine maintenance range is commonly used? → 1–2 mg/kg/day",
+        "correct": true,
+        "explanation": "Correct answer: 1–2 mg/kg/day. Start cautiously and monitor CBC/LFTs."
+      },
+      {
+        "text": "What testing helps assess thiopurine toxicity risk? → Only blood group",
+        "correct": false,
+        "explanation": "Correct answer: TPMT and, where relevant, NUDT15. Normal testing does not remove the need for CBC monitoring."
+      }
+    ],
+    "guideline": "EASL 2025 and BSG 2025; first-line recommendations differ\nhttps://doi.org/10.1016/j.jhep.2025.03.017\nhttps://doi.org/10.1136/gutjnl-2024-333171\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPAIH-T06",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Autoimmune hepatitis · Follow-up & special situations",
+    "scenario": "Follow-up & special situations",
+    "system": "Autoimmune hepatitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is appropriate in AIH pregnancy when disease control requires it?",
+        "answer": "Continue suitable maintenance such as azathioprine/prednisolone with specialist review. Uncontrolled disease also threatens mother and fetus."
+      },
+      {
+        "question": "When can AIH flare around pregnancy?",
+        "answer": "Especially postpartum. Plan closer post-delivery monitoring."
+      },
+      {
+        "question": "When might treatment withdrawal be considered?",
+        "answer": "Selected patients after sustained complete biochemical remission, usually at least 2 years. Relapse risk is high; individualized assessment and follow-up are essential."
+      },
+      {
+        "question": "Which comorbid diseases should be screened for in AIH?",
+        "answer": "Autoimmune thyroid and coeliac disease. Autoimmune clustering is common."
+      },
+      {
+        "question": "What supportive prevention accompanies prolonged steroids?",
+        "answer": "Bone protection assessment and vaccination planning. Monitor metabolic, ocular and skeletal adverse effects."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What is appropriate in AIH pregnancy when disease control requires it? → Continue suitable maintenance such as azathioprine/prednisolone with specialist review",
+        "correct": true,
+        "explanation": "Correct answer: Continue suitable maintenance such as azathioprine/prednisolone with specialist review. Uncontrolled disease also threatens mother and fetus."
+      },
+      {
+        "text": "When can AIH flare around pregnancy? → Never postpartum",
+        "correct": false,
+        "explanation": "Correct answer: Especially postpartum. Plan closer post-delivery monitoring."
+      },
+      {
+        "text": "When might treatment withdrawal be considered? → Selected patients after sustained complete biochemical remission, usually at least 2 years",
+        "correct": true,
+        "explanation": "Correct answer: Selected patients after sustained complete biochemical remission, usually at least 2 years. Relapse risk is high; individualized assessment and follow-up are essential."
+      },
+      {
+        "text": "Which comorbid diseases should be screened for in AIH? → Only malaria",
+        "correct": false,
+        "explanation": "Correct answer: Autoimmune thyroid and coeliac disease. Autoimmune clustering is common."
+      }
+    ],
+    "guideline": "EASL 2025 and BSG 2025; first-line recommendations differ\nhttps://doi.org/10.1016/j.jhep.2025.03.017\nhttps://doi.org/10.1136/gutjnl-2024-333171\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPAIH-T07",
+    "kind": "topic",
+    "section": "guidelines",
+    "title": "Autoimmune hepatitis · Guidelines & exam pearls",
+    "scenario": "Guidelines & exam pearls",
+    "system": "Autoimmune hepatitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which guidance supports this card, and what are its limits?",
+        "answer": "EASL 2025 and BSG 2025; first-line recommendations differ. Reviewed 1 December 2026. This is a dated study summary, not a claim that every recommendation is universal. Check local availability, contraindications and newer guidance before prescribing.\nhttps://doi.org/10.1016/j.jhep.2025.03.017\nhttps://doi.org/10.1136/gutjnl-2024-333171"
+      },
+      {
+        "question": "What does EASL 2025 recommend for induction in adults?",
+        "answer": "Predniso(lo)ne with azathioprine or MMF, selected appropriately. Regimen choice includes pregnancy plans and disease severity."
+      },
+      {
+        "question": "Which drug is particularly unsuitable when pregnancy is planned?",
+        "answer": "Mycophenolate mofetil. MMF is teratogenic and needs preconception planning."
+      },
+      {
+        "question": "What EASL 2025 change concerns budesonide?",
+        "answer": "No longer recommended as first-line AIH therapy. It is also contraindicated in cirrhosis."
+      },
+      {
+        "question": "Why avoid budesonide in cirrhosis?",
+        "answer": "Portosystemic shunting alters exposure and safety. Use appropriate systemic therapy under specialist care."
+      },
+      {
+        "question": "When might treatment withdrawal be considered?",
+        "answer": "Selected patients after sustained complete biochemical remission, usually at least 2 years. Relapse risk is high; individualized assessment and follow-up are essential."
+      },
+      {
+        "question": "Which comorbid diseases should be screened for in AIH?",
+        "answer": "Autoimmune thyroid and coeliac disease. Autoimmune clustering is common."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What does EASL 2025 recommend for induction in adults? → Predniso(lo)ne with azathioprine or MMF, selected appropriately",
+        "correct": true,
+        "explanation": "Correct answer: Predniso(lo)ne with azathioprine or MMF, selected appropriately. Regimen choice includes pregnancy plans and disease severity."
+      },
+      {
+        "text": "Which drug is particularly unsuitable when pregnancy is planned? → Azathioprine necessarily",
+        "correct": false,
+        "explanation": "Correct answer: Mycophenolate mofetil. MMF is teratogenic and needs preconception planning."
+      },
+      {
+        "text": "What EASL 2025 change concerns budesonide? → No longer recommended as first-line AIH therapy",
+        "correct": true,
+        "explanation": "Correct answer: No longer recommended as first-line AIH therapy. It is also contraindicated in cirrhosis."
+      },
+      {
+        "text": "Why avoid budesonide in cirrhosis? → It becomes a vaccine",
+        "correct": false,
+        "explanation": "Correct answer: Portosystemic shunting alters exposure and safety. Use appropriate systemic therapy under specialist care."
+      }
+    ],
+    "guideline": "EASL 2025 and BSG 2025; first-line recommendations differ\nhttps://doi.org/10.1016/j.jhep.2025.03.017\nhttps://doi.org/10.1136/gutjnl-2024-333171\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPAIH-Q001",
+    "kind": "mcq",
+    "title": "What pattern commonly supports AIH?",
+    "scenario": "What pattern commonly supports AIH?",
+    "system": "Autoimmune hepatitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What pattern commonly supports AIH?",
+        "answer": "Raised aminotransferases and IgG. Exclude viral, drug and metabolic causes."
+      }
+    ],
+    "options": [
+      {
+        "text": "Raised aminotransferases and IgG",
+        "correct": true
+      },
+      {
+        "text": "Isolated low IgG",
+        "correct": false
+      },
+      {
+        "text": "Only unconjugated bilirubin",
+        "correct": false
+      },
+      {
+        "text": "Normal tests in every case",
+        "correct": false
+      }
+    ],
+    "explanation": "Exclude viral, drug and metabolic causes.",
+    "guideline": "EASL 2025 and BSG 2025; first-line recommendations differ\nhttps://doi.org/10.1016/j.jhep.2025.03.017\nhttps://doi.org/10.1136/gutjnl-2024-333171\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPAIH-Q002",
+    "kind": "mcq",
+    "title": "Which antibodies are commonly associated with AIH?",
+    "scenario": "Which antibodies are commonly associated with AIH?",
+    "system": "Autoimmune hepatitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which antibodies are commonly associated with AIH?",
+        "answer": "ANA and smooth-muscle antibodies. Antibodies support but do not independently prove AIH."
+      }
+    ],
+    "options": [
+      {
+        "text": "ANA and smooth-muscle antibodies",
+        "correct": true
+      },
+      {
+        "text": "Anti-HBs only",
+        "correct": false
+      },
+      {
+        "text": "Anti-HAV only",
+        "correct": false
+      },
+      {
+        "text": "Anti-CCP exclusively",
+        "correct": false
+      }
+    ],
+    "explanation": "Antibodies support but do not independently prove AIH.",
+    "guideline": "EASL 2025 and BSG 2025; first-line recommendations differ\nhttps://doi.org/10.1016/j.jhep.2025.03.017\nhttps://doi.org/10.1136/gutjnl-2024-333171\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPAIH-Q003",
+    "kind": "mcq",
+    "title": "Which antibody is relatively specific for AIH?",
+    "scenario": "Which antibody is relatively specific for AIH?",
+    "system": "Autoimmune hepatitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which antibody is relatively specific for AIH?",
+        "answer": "Anti-SLA/LP. Serology must be interpreted with histology and exclusions."
+      }
+    ],
+    "options": [
+      {
+        "text": "Anti-SLA/LP",
+        "correct": true
+      },
+      {
+        "text": "Anti-HBs",
+        "correct": false
+      },
+      {
+        "text": "Anti-HEV IgG",
+        "correct": false
+      },
+      {
+        "text": "Rheumatoid factor alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Serology must be interpreted with histology and exclusions.",
+    "guideline": "EASL 2025 and BSG 2025; first-line recommendations differ\nhttps://doi.org/10.1016/j.jhep.2025.03.017\nhttps://doi.org/10.1136/gutjnl-2024-333171\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPAIH-Q004",
+    "kind": "mcq",
+    "title": "Which antibody is traditionally associated with type 2 AIH?",
+    "scenario": "Which antibody is traditionally associated with type 2 AIH?",
+    "system": "Autoimmune hepatitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which antibody is traditionally associated with type 2 AIH?",
+        "answer": "Anti-LKM1. Traditional types remain exam terminology; current care is not determined by antibody subtype alone."
+      }
+    ],
+    "options": [
+      {
+        "text": "Anti-LKM1",
+        "correct": true
+      },
+      {
+        "text": "AMA-M2",
+        "correct": false
+      },
+      {
+        "text": "Anti-HBs",
+        "correct": false
+      },
+      {
+        "text": "Anti-centromere alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Traditional types remain exam terminology; current care is not determined by antibody subtype alone.",
+    "guideline": "EASL 2025 and BSG 2025; first-line recommendations differ\nhttps://doi.org/10.1016/j.jhep.2025.03.017\nhttps://doi.org/10.1136/gutjnl-2024-333171\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPAIH-Q005",
+    "kind": "mcq",
+    "title": "Can AIH be seronegative?",
+    "scenario": "Can AIH be seronegative?",
+    "system": "Autoimmune hepatitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Can AIH be seronegative?",
+        "answer": "Yes. Biopsy and exclusion of alternatives remain important."
+      }
+    ],
+    "options": [
+      {
+        "text": "Yes",
+        "correct": true
+      },
+      {
+        "text": "Never",
+        "correct": false
+      },
+      {
+        "text": "Only after transplant",
+        "correct": false
+      },
+      {
+        "text": "Only in men",
+        "correct": false
+      }
+    ],
+    "explanation": "Biopsy and exclusion of alternatives remain important.",
+    "guideline": "EASL 2025 and BSG 2025; first-line recommendations differ\nhttps://doi.org/10.1016/j.jhep.2025.03.017\nhttps://doi.org/10.1136/gutjnl-2024-333171\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPAIH-Q006",
+    "kind": "mcq",
+    "title": "What histological feature supports AIH?",
+    "scenario": "What histological feature supports AIH?",
+    "system": "Autoimmune hepatitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What histological feature supports AIH?",
+        "answer": "Interface hepatitis with lymphoplasmacytic inflammation. No single histological feature is completely specific."
+      }
+    ],
+    "options": [
+      {
+        "text": "Interface hepatitis with lymphoplasmacytic inflammation",
+        "correct": true
+      },
+      {
+        "text": "Only steatosis always",
+        "correct": false
+      },
+      {
+        "text": "Only metastatic cells",
+        "correct": false
+      },
+      {
+        "text": "Only bile stones",
+        "correct": false
+      }
+    ],
+    "explanation": "No single histological feature is completely specific.",
+    "guideline": "EASL 2025 and BSG 2025; first-line recommendations differ\nhttps://doi.org/10.1016/j.jhep.2025.03.017\nhttps://doi.org/10.1136/gutjnl-2024-333171\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPAIH-Q007",
+    "kind": "mcq",
+    "title": "What does the simplified IAIHG score include?",
+    "scenario": "What does the simplified IAIHG score include?",
+    "system": "Autoimmune hepatitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What does the simplified IAIHG score include?",
+        "answer": "Antibodies, IgG, histology and absence of viral hepatitis. It supports diagnosis but can miss acute severe presentations."
+      }
+    ],
+    "options": [
+      {
+        "text": "Antibodies, IgG, histology and absence of viral hepatitis",
+        "correct": true
+      },
+      {
+        "text": "Only ALT",
+        "correct": false
+      },
+      {
+        "text": "Only age",
+        "correct": false
+      },
+      {
+        "text": "Only albumin",
+        "correct": false
+      }
+    ],
+    "explanation": "It supports diagnosis but can miss acute severe presentations.",
+    "guideline": "EASL 2025 and BSG 2025; first-line recommendations differ\nhttps://doi.org/10.1016/j.jhep.2025.03.017\nhttps://doi.org/10.1136/gutjnl-2024-333171\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPAIH-Q008",
+    "kind": "mcq",
+    "title": "What simplified score supports probable AIH?",
+    "scenario": "What simplified score supports probable AIH?",
+    "system": "Autoimmune hepatitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What simplified score supports probable AIH?",
+        "answer": "At least 6. A score of at least 7 supports definite AIH in this system."
+      }
+    ],
+    "options": [
+      {
+        "text": "At least 6",
+        "correct": true
+      },
+      {
+        "text": "1",
+        "correct": false
+      },
+      {
+        "text": "2",
+        "correct": false
+      },
+      {
+        "text": "20 only",
+        "correct": false
+      }
+    ],
+    "explanation": "A score of at least 7 supports definite AIH in this system.",
+    "guideline": "EASL 2025 and BSG 2025; first-line recommendations differ\nhttps://doi.org/10.1016/j.jhep.2025.03.017\nhttps://doi.org/10.1136/gutjnl-2024-333171\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPAIH-Q009",
+    "kind": "mcq",
+    "title": "What is a principal treatment aim?",
+    "scenario": "What is a principal treatment aim?",
+    "system": "Autoimmune hepatitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is a principal treatment aim?",
+        "answer": "Normalize aminotransferases and IgG. Complete biochemical response is a key target."
+      }
+    ],
+    "options": [
+      {
+        "text": "Normalize aminotransferases and IgG",
+        "correct": true
+      },
+      {
+        "text": "Only improve appetite",
+        "correct": false
+      },
+      {
+        "text": "Raise ALT",
+        "correct": false
+      },
+      {
+        "text": "Eliminate all antibodies necessarily",
+        "correct": false
+      }
+    ],
+    "explanation": "Complete biochemical response is a key target.",
+    "guideline": "EASL 2025 and BSG 2025; first-line recommendations differ\nhttps://doi.org/10.1016/j.jhep.2025.03.017\nhttps://doi.org/10.1136/gutjnl-2024-333171\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPAIH-Q010",
+    "kind": "mcq",
+    "title": "What does EASL 2025 recommend for induction in adults?",
+    "scenario": "What does EASL 2025 recommend for induction in adults?",
+    "system": "Autoimmune hepatitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What does EASL 2025 recommend for induction in adults?",
+        "answer": "Predniso(lo)ne with azathioprine or MMF, selected appropriately. Regimen choice includes pregnancy plans and disease severity."
+      }
+    ],
+    "options": [
+      {
+        "text": "Predniso(lo)ne with azathioprine or MMF, selected appropriately",
+        "correct": true
+      },
+      {
+        "text": "Budesonide for every cirrhotic patient",
+        "correct": false
+      },
+      {
+        "text": "Ribavirin alone",
+        "correct": false
+      },
+      {
+        "text": "No immunosuppression",
+        "correct": false
+      }
+    ],
+    "explanation": "Regimen choice includes pregnancy plans and disease severity.",
+    "guideline": "EASL 2025 and BSG 2025; first-line recommendations differ\nhttps://doi.org/10.1016/j.jhep.2025.03.017\nhttps://doi.org/10.1136/gutjnl-2024-333171\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPAIH-Q011",
+    "kind": "mcq",
+    "title": "What is a typical EASL initial predniso(lo)ne range?",
+    "scenario": "What is a typical EASL initial predniso(lo)ne range?",
+    "system": "Autoimmune hepatitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is a typical EASL initial predniso(lo)ne range?",
+        "answer": "0.5–1 mg/kg/day according to severity. Taper according to response and toxicity."
+      }
+    ],
+    "options": [
+      {
+        "text": "0.5–1 mg/kg/day according to severity",
+        "correct": true
+      },
+      {
+        "text": "0.01 mg/kg weekly",
+        "correct": false
+      },
+      {
+        "text": "10 g daily",
+        "correct": false
+      },
+      {
+        "text": "One dose only",
+        "correct": false
+      }
+    ],
+    "explanation": "Taper according to response and toxicity.",
+    "guideline": "EASL 2025 and BSG 2025; first-line recommendations differ\nhttps://doi.org/10.1016/j.jhep.2025.03.017\nhttps://doi.org/10.1136/gutjnl-2024-333171\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPAIH-Q012",
+    "kind": "mcq",
+    "title": "What azathioprine maintenance range is commonly used?",
+    "scenario": "What azathioprine maintenance range is commonly used?",
+    "system": "Autoimmune hepatitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What azathioprine maintenance range is commonly used?",
+        "answer": "1–2 mg/kg/day. Start cautiously and monitor CBC/LFTs."
+      }
+    ],
+    "options": [
+      {
+        "text": "1–2 mg/kg/day",
+        "correct": true
+      },
+      {
+        "text": "20 mg/kg/day",
+        "correct": false
+      },
+      {
+        "text": "1 mg weekly",
+        "correct": false
+      },
+      {
+        "text": "100 mg/kg/day",
+        "correct": false
+      }
+    ],
+    "explanation": "Start cautiously and monitor CBC/LFTs.",
+    "guideline": "EASL 2025 and BSG 2025; first-line recommendations differ\nhttps://doi.org/10.1016/j.jhep.2025.03.017\nhttps://doi.org/10.1136/gutjnl-2024-333171\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPAIH-Q013",
+    "kind": "mcq",
+    "title": "What testing helps assess thiopurine toxicity risk?",
+    "scenario": "What testing helps assess thiopurine toxicity risk?",
+    "system": "Autoimmune hepatitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What testing helps assess thiopurine toxicity risk?",
+        "answer": "TPMT and, where relevant, NUDT15. Normal testing does not remove the need for CBC monitoring."
+      }
+    ],
+    "options": [
+      {
+        "text": "TPMT and, where relevant, NUDT15",
+        "correct": true
+      },
+      {
+        "text": "Only blood group",
+        "correct": false
+      },
+      {
+        "text": "Only anti-HAV",
+        "correct": false
+      },
+      {
+        "text": "Only sodium",
+        "correct": false
+      }
+    ],
+    "explanation": "Normal testing does not remove the need for CBC monitoring.",
+    "guideline": "EASL 2025 and BSG 2025; first-line recommendations differ\nhttps://doi.org/10.1016/j.jhep.2025.03.017\nhttps://doi.org/10.1136/gutjnl-2024-333171\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPAIH-Q014",
+    "kind": "mcq",
+    "title": "Which azathioprine adverse effect is important?",
+    "scenario": "Which azathioprine adverse effect is important?",
+    "system": "Autoimmune hepatitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which azathioprine adverse effect is important?",
+        "answer": "Myelosuppression. Also watch pancreatitis and hepatotoxicity."
+      }
+    ],
+    "options": [
+      {
+        "text": "Myelosuppression",
+        "correct": true
+      },
+      {
+        "text": "Guaranteed hyperthyroidism",
+        "correct": false
+      },
+      {
+        "text": "Universal nephrolithiasis",
+        "correct": false
+      },
+      {
+        "text": "Permanent hearing loss",
+        "correct": false
+      }
+    ],
+    "explanation": "Also watch pancreatitis and hepatotoxicity.",
+    "guideline": "EASL 2025 and BSG 2025; first-line recommendations differ\nhttps://doi.org/10.1016/j.jhep.2025.03.017\nhttps://doi.org/10.1136/gutjnl-2024-333171\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPAIH-Q015",
+    "kind": "mcq",
+    "title": "Which drug is particularly unsuitable when pregnancy is planned?",
+    "scenario": "Which drug is particularly unsuitable when pregnancy is planned?",
+    "system": "Autoimmune hepatitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which drug is particularly unsuitable when pregnancy is planned?",
+        "answer": "Mycophenolate mofetil. MMF is teratogenic and needs preconception planning."
+      }
+    ],
+    "options": [
+      {
+        "text": "Mycophenolate mofetil",
+        "correct": true
+      },
+      {
+        "text": "Azathioprine necessarily",
+        "correct": false
+      },
+      {
+        "text": "Prednisolone necessarily",
+        "correct": false
+      },
+      {
+        "text": "Folic acid",
+        "correct": false
+      }
+    ],
+    "explanation": "MMF is teratogenic and needs preconception planning.",
+    "guideline": "EASL 2025 and BSG 2025; first-line recommendations differ\nhttps://doi.org/10.1016/j.jhep.2025.03.017\nhttps://doi.org/10.1136/gutjnl-2024-333171\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPAIH-Q016",
+    "kind": "mcq",
+    "title": "What EASL 2025 change concerns budesonide?",
+    "scenario": "What EASL 2025 change concerns budesonide?",
+    "system": "Autoimmune hepatitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What EASL 2025 change concerns budesonide?",
+        "answer": "No longer recommended as first-line AIH therapy. It is also contraindicated in cirrhosis."
+      }
+    ],
+    "options": [
+      {
+        "text": "No longer recommended as first-line AIH therapy",
+        "correct": true
+      },
+      {
+        "text": "Preferred in all cirrhosis",
+        "correct": false
+      },
+      {
+        "text": "Required in acute liver failure",
+        "correct": false
+      },
+      {
+        "text": "A universal cure",
+        "correct": false
+      }
+    ],
+    "explanation": "It is also contraindicated in cirrhosis.",
+    "guideline": "EASL 2025 and BSG 2025; first-line recommendations differ\nhttps://doi.org/10.1016/j.jhep.2025.03.017\nhttps://doi.org/10.1136/gutjnl-2024-333171\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPAIH-Q017",
+    "kind": "mcq",
+    "title": "Why avoid budesonide in cirrhosis?",
+    "scenario": "Why avoid budesonide in cirrhosis?",
+    "system": "Autoimmune hepatitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Why avoid budesonide in cirrhosis?",
+        "answer": "Portosystemic shunting alters exposure and safety. Use appropriate systemic therapy under specialist care."
+      }
+    ],
+    "options": [
+      {
+        "text": "Portosystemic shunting alters exposure and safety",
+        "correct": true
+      },
+      {
+        "text": "It becomes a vaccine",
+        "correct": false
+      },
+      {
+        "text": "It cannot enter blood",
+        "correct": false
+      },
+      {
+        "text": "It always causes HCV",
+        "correct": false
+      }
+    ],
+    "explanation": "Use appropriate systemic therapy under specialist care.",
+    "guideline": "EASL 2025 and BSG 2025; first-line recommendations differ\nhttps://doi.org/10.1016/j.jhep.2025.03.017\nhttps://doi.org/10.1136/gutjnl-2024-333171\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPAIH-Q018",
+    "kind": "mcq",
+    "title": "What is appropriate in AIH pregnancy when disease control requires it?",
+    "scenario": "What is appropriate in AIH pregnancy when disease control requires it?",
+    "system": "Autoimmune hepatitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is appropriate in AIH pregnancy when disease control requires it?",
+        "answer": "Continue suitable maintenance such as azathioprine/prednisolone with specialist review. Uncontrolled disease also threatens mother and fetus."
+      }
+    ],
+    "options": [
+      {
+        "text": "Continue suitable maintenance such as azathioprine/prednisolone with specialist review",
+        "correct": true
+      },
+      {
+        "text": "Stop all treatment abruptly",
+        "correct": false
+      },
+      {
+        "text": "Use MMF routinely",
+        "correct": false
+      },
+      {
+        "text": "Delay monitoring until delivery",
+        "correct": false
+      }
+    ],
+    "explanation": "Uncontrolled disease also threatens mother and fetus.",
+    "guideline": "EASL 2025 and BSG 2025; first-line recommendations differ\nhttps://doi.org/10.1016/j.jhep.2025.03.017\nhttps://doi.org/10.1136/gutjnl-2024-333171\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPAIH-Q019",
+    "kind": "mcq",
+    "title": "When can AIH flare around pregnancy?",
+    "scenario": "When can AIH flare around pregnancy?",
+    "system": "Autoimmune hepatitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "When can AIH flare around pregnancy?",
+        "answer": "Especially postpartum. Plan closer post-delivery monitoring."
+      }
+    ],
+    "options": [
+      {
+        "text": "Especially postpartum",
+        "correct": true
+      },
+      {
+        "text": "Never postpartum",
+        "correct": false
+      },
+      {
+        "text": "Only before puberty",
+        "correct": false
+      },
+      {
+        "text": "Only with HCV",
+        "correct": false
+      }
+    ],
+    "explanation": "Plan closer post-delivery monitoring.",
+    "guideline": "EASL 2025 and BSG 2025; first-line recommendations differ\nhttps://doi.org/10.1016/j.jhep.2025.03.017\nhttps://doi.org/10.1136/gutjnl-2024-333171\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPAIH-Q020",
+    "kind": "mcq",
+    "title": "When might treatment withdrawal be considered?",
+    "scenario": "When might treatment withdrawal be considered?",
+    "system": "Autoimmune hepatitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "When might treatment withdrawal be considered?",
+        "answer": "Selected patients after sustained complete biochemical remission, usually at least 2 years. Relapse risk is high; individualized assessment and follow-up are essential."
+      }
+    ],
+    "options": [
+      {
+        "text": "Selected patients after sustained complete biochemical remission, usually at least 2 years",
+        "correct": true
+      },
+      {
+        "text": "After 1 normal ALT",
+        "correct": false
+      },
+      {
+        "text": "After 1 week",
+        "correct": false
+      },
+      {
+        "text": "Whenever antibodies persist",
+        "correct": false
+      }
+    ],
+    "explanation": "Relapse risk is high; individualized assessment and follow-up are essential.",
+    "guideline": "EASL 2025 and BSG 2025; first-line recommendations differ\nhttps://doi.org/10.1016/j.jhep.2025.03.017\nhttps://doi.org/10.1136/gutjnl-2024-333171\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPAIH-Q021",
+    "kind": "mcq",
+    "title": "What should apparent treatment failure first prompt?",
+    "scenario": "What should apparent treatment failure first prompt?",
+    "system": "Autoimmune hepatitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What should apparent treatment failure first prompt?",
+        "answer": "Review diagnosis, adherence and drug exposure. Exclude overlap and alternative injury."
+      }
+    ],
+    "options": [
+      {
+        "text": "Review diagnosis, adherence and drug exposure",
+        "correct": true
+      },
+      {
+        "text": "Automatic transplant without review",
+        "correct": false
+      },
+      {
+        "text": "Stop monitoring",
+        "correct": false
+      },
+      {
+        "text": "Assume all cases are incurable",
+        "correct": false
+      }
+    ],
+    "explanation": "Exclude overlap and alternative injury.",
+    "guideline": "EASL 2025 and BSG 2025; first-line recommendations differ\nhttps://doi.org/10.1016/j.jhep.2025.03.017\nhttps://doi.org/10.1136/gutjnl-2024-333171\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPAIH-Q022",
+    "kind": "mcq",
+    "title": "Which rescue agent may be used by specialists?",
+    "scenario": "Which rescue agent may be used by specialists?",
+    "system": "Autoimmune hepatitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which rescue agent may be used by specialists?",
+        "answer": "Tacrolimus. Second-line selection depends on intolerance versus nonresponse."
+      }
+    ],
+    "options": [
+      {
+        "text": "Tacrolimus",
+        "correct": true
+      },
+      {
+        "text": "Acyclovir",
+        "correct": false
+      },
+      {
+        "text": "Metformin as sole AIH treatment",
+        "correct": false
+      },
+      {
+        "text": "Amoxicillin",
+        "correct": false
+      }
+    ],
+    "explanation": "Second-line selection depends on intolerance versus nonresponse.",
+    "guideline": "EASL 2025 and BSG 2025; first-line recommendations differ\nhttps://doi.org/10.1016/j.jhep.2025.03.017\nhttps://doi.org/10.1136/gutjnl-2024-333171\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPAIH-Q023",
+    "kind": "mcq",
+    "title": "What should acute severe AIH with worsening INR trigger?",
+    "scenario": "What should acute severe AIH with worsening INR trigger?",
+    "system": "Autoimmune hepatitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What should acute severe AIH with worsening INR trigger?",
+        "answer": "Urgent transplant-centre involvement and monitored treatment decision. Do not delay transplant evaluation for prolonged ineffective steroids."
+      }
+    ],
+    "options": [
+      {
+        "text": "Urgent transplant-centre involvement and monitored treatment decision",
+        "correct": true
+      },
+      {
+        "text": "Routine review next year",
+        "correct": false
+      },
+      {
+        "text": "Budesonide alone",
+        "correct": false
+      },
+      {
+        "text": "No infection assessment",
+        "correct": false
+      }
+    ],
+    "explanation": "Do not delay transplant evaluation for prolonged ineffective steroids.",
+    "guideline": "EASL 2025 and BSG 2025; first-line recommendations differ\nhttps://doi.org/10.1016/j.jhep.2025.03.017\nhttps://doi.org/10.1136/gutjnl-2024-333171\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPAIH-Q024",
+    "kind": "mcq",
+    "title": "Which comorbid diseases should be screened for in AIH?",
+    "scenario": "Which comorbid diseases should be screened for in AIH?",
+    "system": "Autoimmune hepatitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which comorbid diseases should be screened for in AIH?",
+        "answer": "Autoimmune thyroid and coeliac disease. Autoimmune clustering is common."
+      }
+    ],
+    "options": [
+      {
+        "text": "Autoimmune thyroid and coeliac disease",
+        "correct": true
+      },
+      {
+        "text": "Only malaria",
+        "correct": false
+      },
+      {
+        "text": "Only cataract",
+        "correct": false
+      },
+      {
+        "text": "Only gout",
+        "correct": false
+      }
+    ],
+    "explanation": "Autoimmune clustering is common.",
+    "guideline": "EASL 2025 and BSG 2025; first-line recommendations differ\nhttps://doi.org/10.1016/j.jhep.2025.03.017\nhttps://doi.org/10.1136/gutjnl-2024-333171\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPAIH-Q025",
+    "kind": "mcq",
+    "title": "What supportive prevention accompanies prolonged steroids?",
+    "scenario": "What supportive prevention accompanies prolonged steroids?",
+    "system": "Autoimmune hepatitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What supportive prevention accompanies prolonged steroids?",
+        "answer": "Bone protection assessment and vaccination planning. Monitor metabolic, ocular and skeletal adverse effects."
+      }
+    ],
+    "options": [
+      {
+        "text": "Bone protection assessment and vaccination planning",
+        "correct": true
+      },
+      {
+        "text": "No calcium/vitamin D review",
+        "correct": false
+      },
+      {
+        "text": "Avoid all exercise",
+        "correct": false
+      },
+      {
+        "text": "Ignore infection risk",
+        "correct": false
+      }
+    ],
+    "explanation": "Monitor metabolic, ocular and skeletal adverse effects.",
+    "guideline": "EASL 2025 and BSG 2025; first-line recommendations differ\nhttps://doi.org/10.1016/j.jhep.2025.03.017\nhttps://doi.org/10.1136/gutjnl-2024-333171\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  }
+]

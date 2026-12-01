@@ -1,0 +1,2288 @@
+[
+  {
+    "id": "SV-HEPB-T01",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Hepatitis B · Main topic & pathology",
+    "scenario": "Main topic & pathology",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Main topic & pathology — explain the approach",
+        "answer": "HBV is a partially double-stranded DNA virus that replicates through reverse transcription. Blood, sexual and perinatal transmission are important. Chronic infection is conventionally established by HBsAg persistence for at least 6 months. Risk of chronicity is highest after infection in infancy. Persistent cccDNA explains why current therapy usually suppresses rather than eradicates infection."
+      },
+      {
+        "question": "Which genome characterizes HBV?",
+        "answer": "Partially double-stranded DNA. HBV is a hepadnavirus that replicates through reverse transcription."
+      },
+      {
+        "question": "Persistence of HBsAg for at least how long supports chronic HBV?",
+        "answer": "Six months. Chronicity requires persistent infection or equivalent documented evidence."
+      },
+      {
+        "question": "What does HBeAg usually indicate?",
+        "answer": "Active viral replication. HBeAg often correlates with replication but HBV DNA quantifies viral load."
+      },
+      {
+        "question": "Can HBeAg-negative patients have active hepatitis B?",
+        "answer": "Yes. Precore/core-promoter variants can produce HBeAg-negative active disease."
+      },
+      {
+        "question": "HBV can cause HCC in which setting?",
+        "answer": "With or without cirrhosis. HBV-associated carcinogenesis can occur before cirrhosis."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Which genome characterizes HBV? → Partially double-stranded DNA",
+        "correct": true,
+        "explanation": "Correct answer: Partially double-stranded DNA. HBV is a hepadnavirus that replicates through reverse transcription."
+      },
+      {
+        "text": "Persistence of HBsAg for at least how long supports chronic HBV? → Six hours",
+        "correct": false,
+        "explanation": "Correct answer: Six months. Chronicity requires persistent infection or equivalent documented evidence."
+      },
+      {
+        "text": "What does HBeAg usually indicate? → Active viral replication",
+        "correct": true,
+        "explanation": "Correct answer: Active viral replication. HBeAg often correlates with replication but HBV DNA quantifies viral load."
+      },
+      {
+        "text": "Can HBeAg-negative patients have active hepatitis B? → No",
+        "correct": false,
+        "explanation": "Correct answer: Yes. Precore/core-promoter variants can produce HBeAg-negative active disease."
+      }
+    ],
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-T02",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Hepatitis B · Investigations & diagnosis",
+    "scenario": "Investigations & diagnosis",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Investigations & diagnosis — explain the approach",
+        "answer": "Start with HBsAg, anti-HBs and total anti-HBc. Add IgM anti-HBc for suspected acute infection, recognizing positivity can occur in flares. Stage with HBV DNA, HBeAg/anti-HBe, ALT, bilirubin, albumin, INR, CBC/platelets, renal tests and fibrosis assessment. Screen HCV, HIV and HDV; positive anti-HDV needs RNA. Ultrasound and HCC risk assessment complete baseline staging."
+      },
+      {
+        "question": "Which screening combination is the CDC adult HBV triple panel?",
+        "answer": "HBsAg, anti-HBs and total anti-HBc. The triple panel distinguishes infection, immunity and susceptibility."
+      },
+      {
+        "question": "HBsAg negative, anti-HBc negative and anti-HBs positive suggests what?",
+        "answer": "Vaccine-induced immunity. Vaccination produces anti-HBs without anti-HBc."
+      },
+      {
+        "question": "HBsAg negative, anti-HBc positive and anti-HBs positive suggests what?",
+        "answer": "Resolved natural infection. Anti-HBc records natural exposure; reactivation risk can persist."
+      },
+      {
+        "question": "Which marker is particularly useful during the acute HBV window period?",
+        "answer": "IgM anti-HBc. IgM anti-HBc may be present when HBsAg has disappeared and anti-HBs is not yet detectable."
+      },
+      {
+        "question": "Is IgM anti-HBc absolutely specific for new acute HBV?",
+        "answer": "No; severe chronic flares can also be positive. Interpret titre and clinical history alongside previous results."
+      },
+      {
+        "question": "Which test quantifies HBV replication?",
+        "answer": "HBV DNA. Viral load informs treatment, monitoring and transmission risk."
+      },
+      {
+        "question": "Which finding makes a normal ALT insufficient reassurance?",
+        "answer": "Significant fibrosis or cirrhosis. Disease staging and risk factors matter beyond a single ALT result."
+      },
+      {
+        "question": "A new HBsAg-positive patient needs which coinfection assessment?",
+        "answer": "HCV, HIV and HDV evaluation. Coinfections change prognosis and treatment planning."
+      },
+      {
+        "question": "What confirms active HDV after a positive anti-HDV test?",
+        "answer": "HDV RNA. Antibody shows exposure, whereas RNA demonstrates active infection."
+      },
+      {
+        "question": "Which noninvasive method helps stage HBV fibrosis?",
+        "answer": "Transient elastography. Interpret stiffness with inflammation and other confounders."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Which screening combination is the CDC adult HBV triple panel? → HBsAg, anti-HBs and total anti-HBc",
+        "correct": true,
+        "explanation": "Correct answer: HBsAg, anti-HBs and total anti-HBc. The triple panel distinguishes infection, immunity and susceptibility."
+      },
+      {
+        "text": "HBsAg negative, anti-HBc negative and anti-HBs positive suggests what? → Active chronic HBV",
+        "correct": false,
+        "explanation": "Correct answer: Vaccine-induced immunity. Vaccination produces anti-HBs without anti-HBc."
+      },
+      {
+        "text": "HBsAg negative, anti-HBc positive and anti-HBs positive suggests what? → Resolved natural infection",
+        "correct": true,
+        "explanation": "Correct answer: Resolved natural infection. Anti-HBc records natural exposure; reactivation risk can persist."
+      },
+      {
+        "text": "Which marker is particularly useful during the acute HBV window period? → Anti-HBs alone",
+        "correct": false,
+        "explanation": "Correct answer: IgM anti-HBc. IgM anti-HBc may be present when HBsAg has disappeared and anti-HBs is not yet detectable."
+      }
+    ],
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-T03",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Hepatitis B · Exam approach",
+    "scenario": "Exam approach",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Exam approach — explain the approach",
+        "answer": "An exam answer should separate infection status, activity, fibrosis and treatment eligibility. Do not call HBeAg-negative disease inactive without DNA/ALT and longitudinal assessment. Identify cirrhosis/decompensation, family HCC history, pregnancy, immunosuppression and coinfections. Explain monitoring if treatment is deferred and discuss household/sexual contact vaccination."
+      },
+      {
+        "question": "What is the usual aim of oral HBV treatment?",
+        "answer": "Durable viral suppression and prevention of complications. Suppression improves outcomes but does not reliably eradicate intrahepatic persistence."
+      },
+      {
+        "question": "What best describes HBV functional cure?",
+        "answer": "Sustained HBsAg loss with suppressed viral replication. Functional cure differs from complete sterilizing elimination of cccDNA."
+      },
+      {
+        "question": "Can oral HBV therapy be stopped casually after ALT normalizes?",
+        "answer": "No. Stopping can provoke severe flares; criteria and follow-up are specialist-led."
+      },
+      {
+        "question": "A patient with HBV cirrhosis improves on treatment. What happens to HCC surveillance?",
+        "answer": "It continues when indicated. Antivirals reduce but do not abolish HCC risk."
+      },
+      {
+        "question": "Typical HCC surveillance in an at-risk HBV patient uses what interval?",
+        "answer": "Six months. Ultrasound with or without AFP depends on the guideline; AASLD uses both."
+      },
+      {
+        "question": "WHO 2024 expands HBV treatment eligibility based on which factor?",
+        "answer": "Significant fibrosis even without high ALT. Fibrosis/cirrhosis and risk factors can justify treatment independently of classic thresholds."
+      },
+      {
+        "question": "HBV DNA above 2,000 IU/mL plus persistently raised ALT should prompt what?",
+        "answer": "Treatment eligibility assessment. WHO uses simplified DNA/ALT criteria alongside fibrosis and risk-based routes."
+      },
+      {
+        "question": "A needlestick from an HBV-positive source requires what?",
+        "answer": "Prompt exposure and vaccine-response-based prophylaxis assessment. HBIG and vaccination depend on documented immunity and exposure circumstances."
+      },
+      {
+        "question": "HBV/HIV coinfection treatment should usually include what?",
+        "answer": "Two HBV-active agents within effective ART. Tenofovir plus emtricitabine or lamivudine is commonly used in a full HIV regimen."
+      },
+      {
+        "question": "A low HBV DNA level during severe hepatitis with positive HDV RNA means what?",
+        "answer": "HDV may be driving disease despite suppressed HBV replication. HDV can suppress HBV replication while causing aggressive liver injury."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What is the usual aim of oral HBV treatment? → Durable viral suppression and prevention of complications",
+        "correct": true,
+        "explanation": "Correct answer: Durable viral suppression and prevention of complications. Suppression improves outcomes but does not reliably eradicate intrahepatic persistence."
+      },
+      {
+        "text": "What best describes HBV functional cure? → ALT normalization alone",
+        "correct": false,
+        "explanation": "Correct answer: Sustained HBsAg loss with suppressed viral replication. Functional cure differs from complete sterilizing elimination of cccDNA."
+      },
+      {
+        "text": "Can oral HBV therapy be stopped casually after ALT normalizes? → No",
+        "correct": true,
+        "explanation": "Correct answer: No. Stopping can provoke severe flares; criteria and follow-up are specialist-led."
+      },
+      {
+        "text": "A patient with HBV cirrhosis improves on treatment. What happens to HCC surveillance? → It always stops",
+        "correct": false,
+        "explanation": "Correct answer: It continues when indicated. Antivirals reduce but do not abolish HCC risk."
+      }
+    ],
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-T04",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Hepatitis B · Extrahepatic complications",
+    "scenario": "Extrahepatic complications",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Extrahepatic complications — explain the approach",
+        "answer": "Immune-complex manifestations include polyarteritis nodosa, membranous nephropathy and serum-sickness-like symptoms. Investigate renal impairment/proteinuria and systemic vasculitis. Liver complications include cirrhosis, HCC and reactivation during immunosuppression. HBV can cause HCC without cirrhosis; surveillance eligibility is risk based."
+      },
+      {
+        "question": "Which extrahepatic vasculitis is classically associated with HBV?",
+        "answer": "Polyarteritis nodosa. HBV-associated PAN is an immune-complex medium-vessel vasculitis."
+      },
+      {
+        "question": "Which renal lesion is associated with HBV?",
+        "answer": "Membranous nephropathy. HBV can produce immune-complex glomerular disease."
+      },
+      {
+        "question": "Which prodromal syndrome can accompany acute HBV?",
+        "answer": "Arthralgia and urticarial rash. Immune-complex serum-sickness-like manifestations may precede jaundice."
+      },
+      {
+        "question": "Which immunosuppressive treatment poses high HBV-reactivation risk?",
+        "answer": "Rituximab. B-cell depletion can reactivate even resolved HBV infection."
+      },
+      {
+        "question": "Before rituximab, an anti-HBc-positive patient needs what?",
+        "answer": "HBV risk assessment and prophylaxis planning. Antiviral prophylaxis is commonly indicated with B-cell-depleting therapy."
+      },
+      {
+        "question": "Which drugs are preferred for HBV-reactivation prophylaxis?",
+        "answer": "Entecavir or tenofovir. Use high-barrier agents and regimen-specific duration after immunosuppression."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Which extrahepatic vasculitis is classically associated with HBV? → Polyarteritis nodosa",
+        "correct": true,
+        "explanation": "Correct answer: Polyarteritis nodosa. HBV-associated PAN is an immune-complex medium-vessel vasculitis."
+      },
+      {
+        "text": "Which renal lesion is associated with HBV? → Minimal-change disease exclusively",
+        "correct": false,
+        "explanation": "Correct answer: Membranous nephropathy. HBV can produce immune-complex glomerular disease."
+      },
+      {
+        "text": "Which prodromal syndrome can accompany acute HBV? → Arthralgia and urticarial rash",
+        "correct": true,
+        "explanation": "Correct answer: Arthralgia and urticarial rash. Immune-complex serum-sickness-like manifestations may precede jaundice."
+      },
+      {
+        "text": "Which immunosuppressive treatment poses high HBV-reactivation risk? → Topical emollient",
+        "correct": false,
+        "explanation": "Correct answer: Rituximab. B-cell depletion can reactivate even resolved HBV infection."
+      }
+    ],
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-T05",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Hepatitis B · Treatment",
+    "scenario": "Treatment",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Treatment — explain the approach",
+        "answer": "High-barrier oral agents include TDF, TAF and entecavir. Typical adult doses with appropriate renal status are TDF 300 mg daily, TAF 25 mg daily with food, or entecavir 0.5 mg daily in nucleoside-naive compensated disease; entecavir 1 mg is used in specified resistant/decompensated settings. Adjust for renal function and label. Review bone/renal risk, HIV status and prior lamivudine resistance. Peginterferon is for selected compensated nonpregnant patients, never decompensated cirrhosis. Do not stop long-term therapy casually."
+      },
+      {
+        "question": "Which drug is a preferred high-barrier oral HBV antiviral?",
+        "answer": "Tenofovir. TDF/TAF and entecavir are established potent HBV agents, chosen by clinical context."
+      },
+      {
+        "question": "Usual adult TDF dose with adequate renal function is what?",
+        "answer": "300 mg once daily. Renal function and product-specific dosing must be reviewed."
+      },
+      {
+        "question": "Usual adult TAF dose for HBV is what?",
+        "answer": "25 mg once daily with food. Use the licensed formulation and assess renal, hepatic and interaction restrictions."
+      },
+      {
+        "question": "Usual entecavir dose in a nucleoside-naive compensated adult is what?",
+        "answer": "0.5 mg daily. Higher dosing and renal adjustments apply in particular circumstances."
+      },
+      {
+        "question": "Why is lamivudine usually not preferred for long-term HBV monotherapy?",
+        "answer": "Low barrier to resistance. Long-term resistance is more frequent than with high-barrier agents."
+      },
+      {
+        "question": "Which toxicity deserves attention during TDF therapy?",
+        "answer": "Renal tubular and bone effects. Monitor renal risk, phosphate when indicated and bone health."
+      },
+      {
+        "question": "Which patient should not receive peginterferon for HBV?",
+        "answer": "A patient with decompensated cirrhosis. Interferon can worsen decompensation and is contraindicated in pregnancy."
+      },
+      {
+        "question": "What is the usual aim of oral HBV treatment?",
+        "answer": "Durable viral suppression and prevention of complications. Suppression improves outcomes but does not reliably eradicate intrahepatic persistence."
+      },
+      {
+        "question": "What best describes HBV functional cure?",
+        "answer": "Sustained HBsAg loss with suppressed viral replication. Functional cure differs from complete sterilizing elimination of cccDNA."
+      },
+      {
+        "question": "Can oral HBV therapy be stopped casually after ALT normalizes?",
+        "answer": "No. Stopping can provoke severe flares; criteria and follow-up are specialist-led."
+      },
+      {
+        "question": "Which immunosuppressive treatment poses high HBV-reactivation risk?",
+        "answer": "Rituximab. B-cell depletion can reactivate even resolved HBV infection."
+      },
+      {
+        "question": "Before rituximab, an anti-HBc-positive patient needs what?",
+        "answer": "HBV risk assessment and prophylaxis planning. Antiviral prophylaxis is commonly indicated with B-cell-depleting therapy."
+      },
+      {
+        "question": "Which drugs are preferred for HBV-reactivation prophylaxis?",
+        "answer": "Entecavir or tenofovir. Use high-barrier agents and regimen-specific duration after immunosuppression."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Which drug is a preferred high-barrier oral HBV antiviral? → Tenofovir",
+        "correct": true,
+        "explanation": "Correct answer: Tenofovir. TDF/TAF and entecavir are established potent HBV agents, chosen by clinical context."
+      },
+      {
+        "text": "Usual adult TDF dose with adequate renal function is what? → 30 mg weekly",
+        "correct": false,
+        "explanation": "Correct answer: 300 mg once daily. Renal function and product-specific dosing must be reviewed."
+      },
+      {
+        "text": "Usual adult TAF dose for HBV is what? → 25 mg once daily with food",
+        "correct": true,
+        "explanation": "Correct answer: 25 mg once daily with food. Use the licensed formulation and assess renal, hepatic and interaction restrictions."
+      },
+      {
+        "text": "Usual entecavir dose in a nucleoside-naive compensated adult is what? → 5 mg hourly",
+        "correct": false,
+        "explanation": "Correct answer: 0.5 mg daily. Higher dosing and renal adjustments apply in particular circumstances."
+      }
+    ],
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-T06",
+    "kind": "topic",
+    "section": "pregnancy",
+    "title": "Hepatitis B · Pregnancy",
+    "scenario": "Pregnancy",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Pregnancy — explain the approach",
+        "answer": "First decide whether the mother needs treatment for her own liver disease. For transmission prevention, WHO 2024 recommends TDF when HBV DNA is ≥200,000 IU/mL or HBeAg is positive if DNA is unavailable, preferably from the second trimester; exact timing/duration varies by guideline. TDF has extensive pregnancy experience. EASL 2025 also discusses TAF under appropriate circumstances. Arrange timely neonatal birth-dose vaccine; CDC recommends vaccine plus HBIG within 12 hours for exposed infants, while WHO emphasizes a birth dose within 24 hours. Complete the series and post-vaccination testing. Monitor postpartum flares, including after stopping prophylaxis."
+      },
+      {
+        "question": "Which pregnancy HBV DNA threshold commonly triggers transmission prophylaxis?",
+        "answer": "200,000 IU/mL. Maternal treatment for her own disease is assessed separately."
+      },
+      {
+        "question": "WHO 2024 prefers which maternal prophylactic drug?",
+        "answer": "TDF. TDF has extensive pregnancy experience and a high resistance barrier."
+      },
+      {
+        "question": "WHO 2024 suggests prophylaxis can preferably start when?",
+        "answer": "From the second trimester. Older guidance often cites week 28; label the guideline being applied."
+      },
+      {
+        "question": "If HBV DNA is unavailable, what can guide maternal prophylaxis?",
+        "answer": "HBeAg positivity. WHO permits HBeAg-based assessment and broader prophylaxis consideration when neither test is available."
+      },
+      {
+        "question": "A mother needs long-term HBV therapy for cirrhosis. After delivery, what is best?",
+        "answer": "Continue indicated treatment. Maternal disease treatment is distinct from short prophylaxis solely for transmission."
+      },
+      {
+        "question": "A newborn of an HBsAg-positive mother needs which US immediate prevention?",
+        "answer": "HBV vaccine and HBIG within 12 hours. Infant prophylaxis remains essential even if the mother receives antivirals."
+      },
+      {
+        "question": "What is WHO's universal HBV birth-dose target?",
+        "answer": "Within 24 hours. A timely birth dose is followed by completion of the vaccine series."
+      },
+      {
+        "question": "Should maternal tenofovir routinely prevent breastfeeding?",
+        "answer": "No. Tenofovir-compatible breastfeeding guidance still requires infant immunoprophylaxis."
+      },
+      {
+        "question": "After stopping pregnancy-only HBV prophylaxis, what is essential?",
+        "answer": "Monitoring for postpartum flares. ALT and HBV DNA monitoring detect immune-rebound flares."
+      },
+      {
+        "question": "Is elective caesarean routinely required solely for maternal HBV?",
+        "answer": "No. Delivery mode is based on obstetric indications, with appropriate infant prophylaxis."
+      },
+      {
+        "question": "Postvaccination testing of an exposed infant usually includes what?",
+        "answer": "HBsAg and anti-HBs. Maternal anti-HBc can persist and is not the appropriate infant response test."
+      },
+      {
+        "question": "When is exposed-infant postvaccination serology commonly done under CDC guidance?",
+        "answer": "Age 9–12 months. Timing avoids passive-antibody interference and assesses infection and vaccine response."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Which pregnancy HBV DNA threshold commonly triggers transmission prophylaxis? → 200,000 IU/mL",
+        "correct": true,
+        "explanation": "Correct answer: 200,000 IU/mL. Maternal treatment for her own disease is assessed separately."
+      },
+      {
+        "text": "WHO 2024 prefers which maternal prophylactic drug? → Ribavirin",
+        "correct": false,
+        "explanation": "Correct answer: TDF. TDF has extensive pregnancy experience and a high resistance barrier."
+      },
+      {
+        "text": "WHO 2024 suggests prophylaxis can preferably start when? → From the second trimester",
+        "correct": true,
+        "explanation": "Correct answer: From the second trimester. Older guidance often cites week 28; label the guideline being applied."
+      },
+      {
+        "text": "If HBV DNA is unavailable, what can guide maternal prophylaxis? → AFP alone",
+        "correct": false,
+        "explanation": "Correct answer: HBeAg positivity. WHO permits HBeAg-based assessment and broader prophylaxis consideration when neither test is available."
+      }
+    ],
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-T07",
+    "kind": "topic",
+    "section": "guidelines",
+    "title": "Hepatitis B · Guidelines & prevention",
+    "scenario": "Guidelines & prevention",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Guidelines & prevention — explain the approach",
+        "answer": "WHO 2024 expanded treatment eligibility using fibrosis, DNA/ALT and risk factors, and simplified pregnancy/HDV pathways. EASL 2025 provides a separate detailed algorithm. Cirrhosis, coinfection, immunosuppression and family history can alter decisions; a single DNA threshold is not the whole algorithm. US and European recommendations may differ. Use dated guidance and local Pakistan programme/access requirements. HCC surveillance and reactivation prevention remain necessary despite viral suppression."
+      },
+      {
+        "question": "Which guidance supports this card, and what are its limits?",
+        "answer": "WHO 2024 and EASL 2025; recommendations are labelled by source. Reviewed 1 December 2026. This is a dated study summary, not a claim that every recommendation is universal. Check local availability, contraindications and newer guidance before prescribing.\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext"
+      },
+      {
+        "question": "A patient with HBV cirrhosis improves on treatment. What happens to HCC surveillance?",
+        "answer": "It continues when indicated. Antivirals reduce but do not abolish HCC risk."
+      },
+      {
+        "question": "Typical HCC surveillance in an at-risk HBV patient uses what interval?",
+        "answer": "Six months. Ultrasound with or without AFP depends on the guideline; AASLD uses both."
+      },
+      {
+        "question": "WHO 2024 expands HBV treatment eligibility based on which factor?",
+        "answer": "Significant fibrosis even without high ALT. Fibrosis/cirrhosis and risk factors can justify treatment independently of classic thresholds."
+      },
+      {
+        "question": "HBV DNA above 2,000 IU/mL plus persistently raised ALT should prompt what?",
+        "answer": "Treatment eligibility assessment. WHO uses simplified DNA/ALT criteria alongside fibrosis and risk-based routes."
+      },
+      {
+        "question": "A needlestick from an HBV-positive source requires what?",
+        "answer": "Prompt exposure and vaccine-response-based prophylaxis assessment. HBIG and vaccination depend on documented immunity and exposure circumstances."
+      },
+      {
+        "question": "HBV/HIV coinfection treatment should usually include what?",
+        "answer": "Two HBV-active agents within effective ART. Tenofovir plus emtricitabine or lamivudine is commonly used in a full HIV regimen."
+      },
+      {
+        "question": "A low HBV DNA level during severe hepatitis with positive HDV RNA means what?",
+        "answer": "HDV may be driving disease despite suppressed HBV replication. HDV can suppress HBV replication while causing aggressive liver injury."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "A patient with HBV cirrhosis improves on treatment. What happens to HCC surveillance? → It continues when indicated",
+        "correct": true,
+        "explanation": "Correct answer: It continues when indicated. Antivirals reduce but do not abolish HCC risk."
+      },
+      {
+        "text": "Typical HCC surveillance in an at-risk HBV patient uses what interval? → Every ten years",
+        "correct": false,
+        "explanation": "Correct answer: Six months. Ultrasound with or without AFP depends on the guideline; AASLD uses both."
+      },
+      {
+        "text": "WHO 2024 expands HBV treatment eligibility based on which factor? → Significant fibrosis even without high ALT",
+        "correct": true,
+        "explanation": "Correct answer: Significant fibrosis even without high ALT. Fibrosis/cirrhosis and risk factors can justify treatment independently of classic thresholds."
+      },
+      {
+        "text": "HBV DNA above 2,000 IU/mL plus persistently raised ALT should prompt what? → Automatic discharge",
+        "correct": false,
+        "explanation": "Correct answer: Treatment eligibility assessment. WHO uses simplified DNA/ALT criteria alongside fibrosis and risk-based routes."
+      }
+    ],
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-Q001",
+    "kind": "mcq",
+    "title": "Which genome characterizes HBV?",
+    "scenario": "Which genome characterizes HBV?",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which genome characterizes HBV?",
+        "answer": "Partially double-stranded DNA. HBV is a hepadnavirus that replicates through reverse transcription."
+      }
+    ],
+    "options": [
+      {
+        "text": "Partially double-stranded DNA",
+        "correct": true
+      },
+      {
+        "text": "Positive-sense RNA only",
+        "correct": false
+      },
+      {
+        "text": "Segmented RNA",
+        "correct": false
+      },
+      {
+        "text": "Single-stranded circular RNA",
+        "correct": false
+      }
+    ],
+    "explanation": "HBV is a hepadnavirus that replicates through reverse transcription.",
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-Q002",
+    "kind": "mcq",
+    "title": "Persistence of HBsAg for at least how long supports chronic HBV?",
+    "scenario": "Persistence of HBsAg for at least how long supports chronic HBV?",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Persistence of HBsAg for at least how long supports chronic HBV?",
+        "answer": "Six months. Chronicity requires persistent infection or equivalent documented evidence."
+      }
+    ],
+    "options": [
+      {
+        "text": "Six months",
+        "correct": true
+      },
+      {
+        "text": "Six hours",
+        "correct": false
+      },
+      {
+        "text": "Six days",
+        "correct": false
+      },
+      {
+        "text": "Two weeks",
+        "correct": false
+      }
+    ],
+    "explanation": "Chronicity requires persistent infection or equivalent documented evidence.",
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-Q003",
+    "kind": "mcq",
+    "title": "Which screening combination is the CDC adult HBV triple panel?",
+    "scenario": "Which screening combination is the CDC adult HBV triple panel?",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which screening combination is the CDC adult HBV triple panel?",
+        "answer": "HBsAg, anti-HBs and total anti-HBc. The triple panel distinguishes infection, immunity and susceptibility."
+      }
+    ],
+    "options": [
+      {
+        "text": "HBsAg, anti-HBs and total anti-HBc",
+        "correct": true
+      },
+      {
+        "text": "HBV DNA, AFP and ALT",
+        "correct": false
+      },
+      {
+        "text": "Anti-HAV IgM, HBsAg and ANA",
+        "correct": false
+      },
+      {
+        "text": "HBeAg, AFP and INR",
+        "correct": false
+      }
+    ],
+    "explanation": "The triple panel distinguishes infection, immunity and susceptibility.",
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-Q004",
+    "kind": "mcq",
+    "title": "HBsAg negative, anti-HBc negative and anti-HBs positive suggests what?",
+    "scenario": "HBsAg negative, anti-HBc negative and anti-HBs positive suggests what?",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "HBsAg negative, anti-HBc negative and anti-HBs positive suggests what?",
+        "answer": "Vaccine-induced immunity. Vaccination produces anti-HBs without anti-HBc."
+      }
+    ],
+    "options": [
+      {
+        "text": "Vaccine-induced immunity",
+        "correct": true
+      },
+      {
+        "text": "Active chronic HBV",
+        "correct": false
+      },
+      {
+        "text": "Acute HBV window period",
+        "correct": false
+      },
+      {
+        "text": "HDV superinfection",
+        "correct": false
+      }
+    ],
+    "explanation": "Vaccination produces anti-HBs without anti-HBc.",
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-Q005",
+    "kind": "mcq",
+    "title": "HBsAg negative, anti-HBc positive and anti-HBs positive suggests what?",
+    "scenario": "HBsAg negative, anti-HBc positive and anti-HBs positive suggests what?",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "HBsAg negative, anti-HBc positive and anti-HBs positive suggests what?",
+        "answer": "Resolved natural infection. Anti-HBc records natural exposure; reactivation risk can persist."
+      }
+    ],
+    "options": [
+      {
+        "text": "Resolved natural infection",
+        "correct": true
+      },
+      {
+        "text": "Vaccine immunity only",
+        "correct": false
+      },
+      {
+        "text": "Definite active hepatitis",
+        "correct": false
+      },
+      {
+        "text": "No previous HBV exposure",
+        "correct": false
+      }
+    ],
+    "explanation": "Anti-HBc records natural exposure; reactivation risk can persist.",
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-Q006",
+    "kind": "mcq",
+    "title": "Which marker is particularly useful during the acute HBV window period?",
+    "scenario": "Which marker is particularly useful during the acute HBV window period?",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which marker is particularly useful during the acute HBV window period?",
+        "answer": "IgM anti-HBc. IgM anti-HBc may be present when HBsAg has disappeared and anti-HBs is not yet detectable."
+      }
+    ],
+    "options": [
+      {
+        "text": "IgM anti-HBc",
+        "correct": true
+      },
+      {
+        "text": "Anti-HBs alone",
+        "correct": false
+      },
+      {
+        "text": "AFP",
+        "correct": false
+      },
+      {
+        "text": "Anti-HAV IgG",
+        "correct": false
+      }
+    ],
+    "explanation": "IgM anti-HBc may be present when HBsAg has disappeared and anti-HBs is not yet detectable.",
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-Q007",
+    "kind": "mcq",
+    "title": "Is IgM anti-HBc absolutely specific for new acute HBV?",
+    "scenario": "Is IgM anti-HBc absolutely specific for new acute HBV?",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Is IgM anti-HBc absolutely specific for new acute HBV?",
+        "answer": "No; severe chronic flares can also be positive. Interpret titre and clinical history alongside previous results."
+      }
+    ],
+    "options": [
+      {
+        "text": "No; severe chronic flares can also be positive",
+        "correct": true
+      },
+      {
+        "text": "Yes in every setting",
+        "correct": false
+      },
+      {
+        "text": "It proves vaccination",
+        "correct": false
+      },
+      {
+        "text": "It excludes liver failure",
+        "correct": false
+      }
+    ],
+    "explanation": "Interpret titre and clinical history alongside previous results.",
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-Q008",
+    "kind": "mcq",
+    "title": "What does HBeAg usually indicate?",
+    "scenario": "What does HBeAg usually indicate?",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What does HBeAg usually indicate?",
+        "answer": "Active viral replication. HBeAg often correlates with replication but HBV DNA quantifies viral load."
+      }
+    ],
+    "options": [
+      {
+        "text": "Active viral replication",
+        "correct": true
+      },
+      {
+        "text": "Guaranteed cure",
+        "correct": false
+      },
+      {
+        "text": "Absence of infectivity",
+        "correct": false
+      },
+      {
+        "text": "HCC diagnosis",
+        "correct": false
+      }
+    ],
+    "explanation": "HBeAg often correlates with replication but HBV DNA quantifies viral load.",
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-Q009",
+    "kind": "mcq",
+    "title": "Can HBeAg-negative patients have active hepatitis B?",
+    "scenario": "Can HBeAg-negative patients have active hepatitis B?",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Can HBeAg-negative patients have active hepatitis B?",
+        "answer": "Yes. Precore/core-promoter variants can produce HBeAg-negative active disease."
+      }
+    ],
+    "options": [
+      {
+        "text": "Yes",
+        "correct": true
+      },
+      {
+        "text": "No",
+        "correct": false
+      },
+      {
+        "text": "Only after HAV vaccination",
+        "correct": false
+      },
+      {
+        "text": "Only without HBsAg",
+        "correct": false
+      }
+    ],
+    "explanation": "Precore/core-promoter variants can produce HBeAg-negative active disease.",
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-Q010",
+    "kind": "mcq",
+    "title": "Which test quantifies HBV replication?",
+    "scenario": "Which test quantifies HBV replication?",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which test quantifies HBV replication?",
+        "answer": "HBV DNA. Viral load informs treatment, monitoring and transmission risk."
+      }
+    ],
+    "options": [
+      {
+        "text": "HBV DNA",
+        "correct": true
+      },
+      {
+        "text": "Anti-HBs titre",
+        "correct": false
+      },
+      {
+        "text": "AFP",
+        "correct": false
+      },
+      {
+        "text": "Serum albumin",
+        "correct": false
+      }
+    ],
+    "explanation": "Viral load informs treatment, monitoring and transmission risk.",
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-Q011",
+    "kind": "mcq",
+    "title": "Which finding makes a normal ALT insufficient reassurance?",
+    "scenario": "Which finding makes a normal ALT insufficient reassurance?",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which finding makes a normal ALT insufficient reassurance?",
+        "answer": "Significant fibrosis or cirrhosis. Disease staging and risk factors matter beyond a single ALT result."
+      }
+    ],
+    "options": [
+      {
+        "text": "Significant fibrosis or cirrhosis",
+        "correct": true
+      },
+      {
+        "text": "Normal vision",
+        "correct": false
+      },
+      {
+        "text": "Remote appendicectomy",
+        "correct": false
+      },
+      {
+        "text": "Vaccination scar",
+        "correct": false
+      }
+    ],
+    "explanation": "Disease staging and risk factors matter beyond a single ALT result.",
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-Q012",
+    "kind": "mcq",
+    "title": "A new HBsAg-positive patient needs which coinfection assessment?",
+    "scenario": "A new HBsAg-positive patient needs which coinfection assessment?",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "A new HBsAg-positive patient needs which coinfection assessment?",
+        "answer": "HCV, HIV and HDV evaluation. Coinfections change prognosis and treatment planning."
+      }
+    ],
+    "options": [
+      {
+        "text": "HCV, HIV and HDV evaluation",
+        "correct": true
+      },
+      {
+        "text": "Only HAV IgG forever",
+        "correct": false
+      },
+      {
+        "text": "Only malaria smear",
+        "correct": false
+      },
+      {
+        "text": "No coinfection testing",
+        "correct": false
+      }
+    ],
+    "explanation": "Coinfections change prognosis and treatment planning.",
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-Q013",
+    "kind": "mcq",
+    "title": "What confirms active HDV after a positive anti-HDV test?",
+    "scenario": "What confirms active HDV after a positive anti-HDV test?",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What confirms active HDV after a positive anti-HDV test?",
+        "answer": "HDV RNA. Antibody shows exposure, whereas RNA demonstrates active infection."
+      }
+    ],
+    "options": [
+      {
+        "text": "HDV RNA",
+        "correct": true
+      },
+      {
+        "text": "Anti-HBs alone",
+        "correct": false
+      },
+      {
+        "text": "HBV genotype alone",
+        "correct": false
+      },
+      {
+        "text": "AFP",
+        "correct": false
+      }
+    ],
+    "explanation": "Antibody shows exposure, whereas RNA demonstrates active infection.",
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-Q014",
+    "kind": "mcq",
+    "title": "Which noninvasive method helps stage HBV fibrosis?",
+    "scenario": "Which noninvasive method helps stage HBV fibrosis?",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which noninvasive method helps stage HBV fibrosis?",
+        "answer": "Transient elastography. Interpret stiffness with inflammation and other confounders."
+      }
+    ],
+    "options": [
+      {
+        "text": "Transient elastography",
+        "correct": true
+      },
+      {
+        "text": "ECG alone",
+        "correct": false
+      },
+      {
+        "text": "Chest X-ray",
+        "correct": false
+      },
+      {
+        "text": "Urine dipstick alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Interpret stiffness with inflammation and other confounders.",
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-Q015",
+    "kind": "mcq",
+    "title": "HBV can cause HCC in which setting?",
+    "scenario": "HBV can cause HCC in which setting?",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "HBV can cause HCC in which setting?",
+        "answer": "With or without cirrhosis. HBV-associated carcinogenesis can occur before cirrhosis."
+      }
+    ],
+    "options": [
+      {
+        "text": "With or without cirrhosis",
+        "correct": true
+      },
+      {
+        "text": "Only after transplantation",
+        "correct": false
+      },
+      {
+        "text": "Only with negative HBsAg",
+        "correct": false
+      },
+      {
+        "text": "Only after HCV cure",
+        "correct": false
+      }
+    ],
+    "explanation": "HBV-associated carcinogenesis can occur before cirrhosis.",
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-Q016",
+    "kind": "mcq",
+    "title": "Which extrahepatic vasculitis is classically associated with HBV?",
+    "scenario": "Which extrahepatic vasculitis is classically associated with HBV?",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which extrahepatic vasculitis is classically associated with HBV?",
+        "answer": "Polyarteritis nodosa. HBV-associated PAN is an immune-complex medium-vessel vasculitis."
+      }
+    ],
+    "options": [
+      {
+        "text": "Polyarteritis nodosa",
+        "correct": true
+      },
+      {
+        "text": "Giant-cell arteritis exclusively",
+        "correct": false
+      },
+      {
+        "text": "Takayasu disease exclusively",
+        "correct": false
+      },
+      {
+        "text": "Kawasaki disease exclusively",
+        "correct": false
+      }
+    ],
+    "explanation": "HBV-associated PAN is an immune-complex medium-vessel vasculitis.",
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-Q017",
+    "kind": "mcq",
+    "title": "Which renal lesion is associated with HBV?",
+    "scenario": "Which renal lesion is associated with HBV?",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which renal lesion is associated with HBV?",
+        "answer": "Membranous nephropathy. HBV can produce immune-complex glomerular disease."
+      }
+    ],
+    "options": [
+      {
+        "text": "Membranous nephropathy",
+        "correct": true
+      },
+      {
+        "text": "Minimal-change disease exclusively",
+        "correct": false
+      },
+      {
+        "text": "Renal cell carcinoma exclusively",
+        "correct": false
+      },
+      {
+        "text": "Polycystic kidney disease",
+        "correct": false
+      }
+    ],
+    "explanation": "HBV can produce immune-complex glomerular disease.",
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-Q018",
+    "kind": "mcq",
+    "title": "Which prodromal syndrome can accompany acute HBV?",
+    "scenario": "Which prodromal syndrome can accompany acute HBV?",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which prodromal syndrome can accompany acute HBV?",
+        "answer": "Arthralgia and urticarial rash. Immune-complex serum-sickness-like manifestations may precede jaundice."
+      }
+    ],
+    "options": [
+      {
+        "text": "Arthralgia and urticarial rash",
+        "correct": true
+      },
+      {
+        "text": "Isolated cataract",
+        "correct": false
+      },
+      {
+        "text": "Permanent deafness in every case",
+        "correct": false
+      },
+      {
+        "text": "Only diarrhoea without systemic signs",
+        "correct": false
+      }
+    ],
+    "explanation": "Immune-complex serum-sickness-like manifestations may precede jaundice.",
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-Q019",
+    "kind": "mcq",
+    "title": "Which drug is a preferred high-barrier oral HBV antiviral?",
+    "scenario": "Which drug is a preferred high-barrier oral HBV antiviral?",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which drug is a preferred high-barrier oral HBV antiviral?",
+        "answer": "Tenofovir. TDF/TAF and entecavir are established potent HBV agents, chosen by clinical context."
+      }
+    ],
+    "options": [
+      {
+        "text": "Tenofovir",
+        "correct": true
+      },
+      {
+        "text": "Acyclovir",
+        "correct": false
+      },
+      {
+        "text": "Oseltamivir",
+        "correct": false
+      },
+      {
+        "text": "Amoxicillin",
+        "correct": false
+      }
+    ],
+    "explanation": "TDF/TAF and entecavir are established potent HBV agents, chosen by clinical context.",
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-Q020",
+    "kind": "mcq",
+    "title": "Usual adult TDF dose with adequate renal function is what?",
+    "scenario": "Usual adult TDF dose with adequate renal function is what?",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Usual adult TDF dose with adequate renal function is what?",
+        "answer": "300 mg once daily. Renal function and product-specific dosing must be reviewed."
+      }
+    ],
+    "options": [
+      {
+        "text": "300 mg once daily",
+        "correct": true
+      },
+      {
+        "text": "30 mg weekly",
+        "correct": false
+      },
+      {
+        "text": "3 g daily",
+        "correct": false
+      },
+      {
+        "text": "300 mg hourly",
+        "correct": false
+      }
+    ],
+    "explanation": "Renal function and product-specific dosing must be reviewed.",
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-Q021",
+    "kind": "mcq",
+    "title": "Usual adult TAF dose for HBV is what?",
+    "scenario": "Usual adult TAF dose for HBV is what?",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Usual adult TAF dose for HBV is what?",
+        "answer": "25 mg once daily with food. Use the licensed formulation and assess renal, hepatic and interaction restrictions."
+      }
+    ],
+    "options": [
+      {
+        "text": "25 mg once daily with food",
+        "correct": true
+      },
+      {
+        "text": "250 mg daily",
+        "correct": false
+      },
+      {
+        "text": "2.5 g weekly",
+        "correct": false
+      },
+      {
+        "text": "1 mg monthly",
+        "correct": false
+      }
+    ],
+    "explanation": "Use the licensed formulation and assess renal, hepatic and interaction restrictions.",
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-Q022",
+    "kind": "mcq",
+    "title": "Usual entecavir dose in a nucleoside-naive compensated adult is what?",
+    "scenario": "Usual entecavir dose in a nucleoside-naive compensated adult is what?",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Usual entecavir dose in a nucleoside-naive compensated adult is what?",
+        "answer": "0.5 mg daily. Higher dosing and renal adjustments apply in particular circumstances."
+      }
+    ],
+    "options": [
+      {
+        "text": "0.5 mg daily",
+        "correct": true
+      },
+      {
+        "text": "5 mg hourly",
+        "correct": false
+      },
+      {
+        "text": "50 mg daily",
+        "correct": false
+      },
+      {
+        "text": "0.05 mg weekly",
+        "correct": false
+      }
+    ],
+    "explanation": "Higher dosing and renal adjustments apply in particular circumstances.",
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-Q023",
+    "kind": "mcq",
+    "title": "Why is lamivudine usually not preferred for long-term HBV monotherapy?",
+    "scenario": "Why is lamivudine usually not preferred for long-term HBV monotherapy?",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Why is lamivudine usually not preferred for long-term HBV monotherapy?",
+        "answer": "Low barrier to resistance. Long-term resistance is more frequent than with high-barrier agents."
+      }
+    ],
+    "options": [
+      {
+        "text": "Low barrier to resistance",
+        "correct": true
+      },
+      {
+        "text": "No activity against HBV",
+        "correct": false
+      },
+      {
+        "text": "Universal renal failure after one dose",
+        "correct": false
+      },
+      {
+        "text": "It is a vaccine",
+        "correct": false
+      }
+    ],
+    "explanation": "Long-term resistance is more frequent than with high-barrier agents.",
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-Q024",
+    "kind": "mcq",
+    "title": "Which toxicity deserves attention during TDF therapy?",
+    "scenario": "Which toxicity deserves attention during TDF therapy?",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which toxicity deserves attention during TDF therapy?",
+        "answer": "Renal tubular and bone effects. Monitor renal risk, phosphate when indicated and bone health."
+      }
+    ],
+    "options": [
+      {
+        "text": "Renal tubular and bone effects",
+        "correct": true
+      },
+      {
+        "text": "Optic neuritis as its defining toxicity",
+        "correct": false
+      },
+      {
+        "text": "Permanent alopecia in everyone",
+        "correct": false
+      },
+      {
+        "text": "Ototoxicity in everyone",
+        "correct": false
+      }
+    ],
+    "explanation": "Monitor renal risk, phosphate when indicated and bone health.",
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-Q025",
+    "kind": "mcq",
+    "title": "Which patient should not receive peginterferon for HBV?",
+    "scenario": "Which patient should not receive peginterferon for HBV?",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which patient should not receive peginterferon for HBV?",
+        "answer": "A patient with decompensated cirrhosis. Interferon can worsen decompensation and is contraindicated in pregnancy."
+      }
+    ],
+    "options": [
+      {
+        "text": "A patient with decompensated cirrhosis",
+        "correct": true
+      },
+      {
+        "text": "An otherwise eligible compensated patient",
+        "correct": false
+      },
+      {
+        "text": "A patient with no contraindication",
+        "correct": false
+      },
+      {
+        "text": "A selected patient seeking finite therapy",
+        "correct": false
+      }
+    ],
+    "explanation": "Interferon can worsen decompensation and is contraindicated in pregnancy.",
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-Q026",
+    "kind": "mcq",
+    "title": "What is the usual aim of oral HBV treatment?",
+    "scenario": "What is the usual aim of oral HBV treatment?",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the usual aim of oral HBV treatment?",
+        "answer": "Durable viral suppression and prevention of complications. Suppression improves outcomes but does not reliably eradicate intrahepatic persistence."
+      }
+    ],
+    "options": [
+      {
+        "text": "Durable viral suppression and prevention of complications",
+        "correct": true
+      },
+      {
+        "text": "Immediate removal of all cccDNA",
+        "correct": false
+      },
+      {
+        "text": "Guaranteed HCC elimination",
+        "correct": false
+      },
+      {
+        "text": "Instant anti-HBs conversion",
+        "correct": false
+      }
+    ],
+    "explanation": "Suppression improves outcomes but does not reliably eradicate intrahepatic persistence.",
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-Q027",
+    "kind": "mcq",
+    "title": "What best describes HBV functional cure?",
+    "scenario": "What best describes HBV functional cure?",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What best describes HBV functional cure?",
+        "answer": "Sustained HBsAg loss with suppressed viral replication. Functional cure differs from complete sterilizing elimination of cccDNA."
+      }
+    ],
+    "options": [
+      {
+        "text": "Sustained HBsAg loss with suppressed viral replication",
+        "correct": true
+      },
+      {
+        "text": "ALT normalization alone",
+        "correct": false
+      },
+      {
+        "text": "HBeAg positivity",
+        "correct": false
+      },
+      {
+        "text": "One missed dose without symptoms",
+        "correct": false
+      }
+    ],
+    "explanation": "Functional cure differs from complete sterilizing elimination of cccDNA.",
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-Q028",
+    "kind": "mcq",
+    "title": "Can oral HBV therapy be stopped casually after ALT normalizes?",
+    "scenario": "Can oral HBV therapy be stopped casually after ALT normalizes?",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Can oral HBV therapy be stopped casually after ALT normalizes?",
+        "answer": "No. Stopping can provoke severe flares; criteria and follow-up are specialist-led."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes in every patient",
+        "correct": false
+      },
+      {
+        "text": "Yes after one month",
+        "correct": false
+      },
+      {
+        "text": "Only the patient decides without monitoring",
+        "correct": false
+      }
+    ],
+    "explanation": "Stopping can provoke severe flares; criteria and follow-up are specialist-led.",
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-Q029",
+    "kind": "mcq",
+    "title": "A patient with HBV cirrhosis improves on treatment. What happens to HCC surveillance?",
+    "scenario": "A patient with HBV cirrhosis improves on treatment. What happens to HCC surveillance?",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "A patient with HBV cirrhosis improves on treatment. What happens to HCC surveillance?",
+        "answer": "It continues when indicated. Antivirals reduce but do not abolish HCC risk."
+      }
+    ],
+    "options": [
+      {
+        "text": "It continues when indicated",
+        "correct": true
+      },
+      {
+        "text": "It always stops",
+        "correct": false
+      },
+      {
+        "text": "AFP alone replaces imaging",
+        "correct": false
+      },
+      {
+        "text": "No future liver assessment is needed",
+        "correct": false
+      }
+    ],
+    "explanation": "Antivirals reduce but do not abolish HCC risk.",
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-Q030",
+    "kind": "mcq",
+    "title": "Typical HCC surveillance in an at-risk HBV patient uses what interval?",
+    "scenario": "Typical HCC surveillance in an at-risk HBV patient uses what interval?",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Typical HCC surveillance in an at-risk HBV patient uses what interval?",
+        "answer": "Six months. Ultrasound with or without AFP depends on the guideline; AASLD uses both."
+      }
+    ],
+    "options": [
+      {
+        "text": "Six months",
+        "correct": true
+      },
+      {
+        "text": "Every ten years",
+        "correct": false
+      },
+      {
+        "text": "Every ten days routinely",
+        "correct": false
+      },
+      {
+        "text": "Once in a lifetime",
+        "correct": false
+      }
+    ],
+    "explanation": "Ultrasound with or without AFP depends on the guideline; AASLD uses both.",
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-Q031",
+    "kind": "mcq",
+    "title": "WHO 2024 expands HBV treatment eligibility based on which factor?",
+    "scenario": "WHO 2024 expands HBV treatment eligibility based on which factor?",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "WHO 2024 expands HBV treatment eligibility based on which factor?",
+        "answer": "Significant fibrosis even without high ALT. Fibrosis/cirrhosis and risk factors can justify treatment independently of classic thresholds."
+      }
+    ],
+    "options": [
+      {
+        "text": "Significant fibrosis even without high ALT",
+        "correct": true
+      },
+      {
+        "text": "Only jaundice",
+        "correct": false
+      },
+      {
+        "text": "Only age over 80",
+        "correct": false
+      },
+      {
+        "text": "Only a positive anti-HBs",
+        "correct": false
+      }
+    ],
+    "explanation": "Fibrosis/cirrhosis and risk factors can justify treatment independently of classic thresholds.",
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-Q032",
+    "kind": "mcq",
+    "title": "HBV DNA above 2,000 IU/mL plus persistently raised ALT should prompt what?",
+    "scenario": "HBV DNA above 2,000 IU/mL plus persistently raised ALT should prompt what?",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "HBV DNA above 2,000 IU/mL plus persistently raised ALT should prompt what?",
+        "answer": "Treatment eligibility assessment. WHO uses simplified DNA/ALT criteria alongside fibrosis and risk-based routes."
+      }
+    ],
+    "options": [
+      {
+        "text": "Treatment eligibility assessment",
+        "correct": true
+      },
+      {
+        "text": "Automatic discharge",
+        "correct": false
+      },
+      {
+        "text": "HAV vaccination as sole management",
+        "correct": false
+      },
+      {
+        "text": "Ignore unless HBeAg positive",
+        "correct": false
+      }
+    ],
+    "explanation": "WHO uses simplified DNA/ALT criteria alongside fibrosis and risk-based routes.",
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-Q033",
+    "kind": "mcq",
+    "title": "Which immunosuppressive treatment poses high HBV-reactivation risk?",
+    "scenario": "Which immunosuppressive treatment poses high HBV-reactivation risk?",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which immunosuppressive treatment poses high HBV-reactivation risk?",
+        "answer": "Rituximab. B-cell depletion can reactivate even resolved HBV infection."
+      }
+    ],
+    "options": [
+      {
+        "text": "Rituximab",
+        "correct": true
+      },
+      {
+        "text": "Topical emollient",
+        "correct": false
+      },
+      {
+        "text": "Oral iron",
+        "correct": false
+      },
+      {
+        "text": "Paracetamol at appropriate doses",
+        "correct": false
+      }
+    ],
+    "explanation": "B-cell depletion can reactivate even resolved HBV infection.",
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-Q034",
+    "kind": "mcq",
+    "title": "Before rituximab, an anti-HBc-positive patient needs what?",
+    "scenario": "Before rituximab, an anti-HBc-positive patient needs what?",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Before rituximab, an anti-HBc-positive patient needs what?",
+        "answer": "HBV risk assessment and prophylaxis planning. Antiviral prophylaxis is commonly indicated with B-cell-depleting therapy."
+      }
+    ],
+    "options": [
+      {
+        "text": "HBV risk assessment and prophylaxis planning",
+        "correct": true
+      },
+      {
+        "text": "Only ALT once after chemotherapy",
+        "correct": false
+      },
+      {
+        "text": "No action if anti-HBs positive",
+        "correct": false
+      },
+      {
+        "text": "HAV treatment",
+        "correct": false
+      }
+    ],
+    "explanation": "Antiviral prophylaxis is commonly indicated with B-cell-depleting therapy.",
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-Q035",
+    "kind": "mcq",
+    "title": "Which drugs are preferred for HBV-reactivation prophylaxis?",
+    "scenario": "Which drugs are preferred for HBV-reactivation prophylaxis?",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which drugs are preferred for HBV-reactivation prophylaxis?",
+        "answer": "Entecavir or tenofovir. Use high-barrier agents and regimen-specific duration after immunosuppression."
+      }
+    ],
+    "options": [
+      {
+        "text": "Entecavir or tenofovir",
+        "correct": true
+      },
+      {
+        "text": "Acyclovir alone",
+        "correct": false
+      },
+      {
+        "text": "Ribavirin alone",
+        "correct": false
+      },
+      {
+        "text": "Interferon in all patients",
+        "correct": false
+      }
+    ],
+    "explanation": "Use high-barrier agents and regimen-specific duration after immunosuppression.",
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-Q036",
+    "kind": "mcq",
+    "title": "Which pregnancy HBV DNA threshold commonly triggers transmission prophylaxis?",
+    "scenario": "Which pregnancy HBV DNA threshold commonly triggers transmission prophylaxis?",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which pregnancy HBV DNA threshold commonly triggers transmission prophylaxis?",
+        "answer": "200,000 IU/mL. Maternal treatment for her own disease is assessed separately."
+      }
+    ],
+    "options": [
+      {
+        "text": "200,000 IU/mL",
+        "correct": true
+      },
+      {
+        "text": "200 IU/mL for every patient",
+        "correct": false
+      },
+      {
+        "text": "2 IU/mL",
+        "correct": false
+      },
+      {
+        "text": "20 million IU/mL only",
+        "correct": false
+      }
+    ],
+    "explanation": "Maternal treatment for her own disease is assessed separately.",
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-Q037",
+    "kind": "mcq",
+    "title": "WHO 2024 prefers which maternal prophylactic drug?",
+    "scenario": "WHO 2024 prefers which maternal prophylactic drug?",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "WHO 2024 prefers which maternal prophylactic drug?",
+        "answer": "TDF. TDF has extensive pregnancy experience and a high resistance barrier."
+      }
+    ],
+    "options": [
+      {
+        "text": "TDF",
+        "correct": true
+      },
+      {
+        "text": "Ribavirin",
+        "correct": false
+      },
+      {
+        "text": "Peginterferon",
+        "correct": false
+      },
+      {
+        "text": "Adefovir as first choice",
+        "correct": false
+      }
+    ],
+    "explanation": "TDF has extensive pregnancy experience and a high resistance barrier.",
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-Q038",
+    "kind": "mcq",
+    "title": "WHO 2024 suggests prophylaxis can preferably start when?",
+    "scenario": "WHO 2024 suggests prophylaxis can preferably start when?",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "WHO 2024 suggests prophylaxis can preferably start when?",
+        "answer": "From the second trimester. Older guidance often cites week 28; label the guideline being applied."
+      }
+    ],
+    "options": [
+      {
+        "text": "From the second trimester",
+        "correct": true
+      },
+      {
+        "text": "Only after delivery",
+        "correct": false
+      },
+      {
+        "text": "Only after neonatal jaundice",
+        "correct": false
+      },
+      {
+        "text": "Only before conception in all cases",
+        "correct": false
+      }
+    ],
+    "explanation": "Older guidance often cites week 28; label the guideline being applied.",
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-Q039",
+    "kind": "mcq",
+    "title": "If HBV DNA is unavailable, what can guide maternal prophylaxis?",
+    "scenario": "If HBV DNA is unavailable, what can guide maternal prophylaxis?",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "If HBV DNA is unavailable, what can guide maternal prophylaxis?",
+        "answer": "HBeAg positivity. WHO permits HBeAg-based assessment and broader prophylaxis consideration when neither test is available."
+      }
+    ],
+    "options": [
+      {
+        "text": "HBeAg positivity",
+        "correct": true
+      },
+      {
+        "text": "AFP alone",
+        "correct": false
+      },
+      {
+        "text": "Platelet count alone",
+        "correct": false
+      },
+      {
+        "text": "Anti-HAV IgG",
+        "correct": false
+      }
+    ],
+    "explanation": "WHO permits HBeAg-based assessment and broader prophylaxis consideration when neither test is available.",
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-Q040",
+    "kind": "mcq",
+    "title": "A mother needs long-term HBV therapy for cirrhosis. After delivery, what is best?",
+    "scenario": "A mother needs long-term HBV therapy for cirrhosis. After delivery, what is best?",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "A mother needs long-term HBV therapy for cirrhosis. After delivery, what is best?",
+        "answer": "Continue indicated treatment. Maternal disease treatment is distinct from short prophylaxis solely for transmission."
+      }
+    ],
+    "options": [
+      {
+        "text": "Continue indicated treatment",
+        "correct": true
+      },
+      {
+        "text": "Stop automatically",
+        "correct": false
+      },
+      {
+        "text": "Replace with HAV vaccine",
+        "correct": false
+      },
+      {
+        "text": "Wait for a flare",
+        "correct": false
+      }
+    ],
+    "explanation": "Maternal disease treatment is distinct from short prophylaxis solely for transmission.",
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-Q041",
+    "kind": "mcq",
+    "title": "A newborn of an HBsAg-positive mother needs which US immediate prevention?",
+    "scenario": "A newborn of an HBsAg-positive mother needs which US immediate prevention?",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "A newborn of an HBsAg-positive mother needs which US immediate prevention?",
+        "answer": "HBV vaccine and HBIG within 12 hours. Infant prophylaxis remains essential even if the mother receives antivirals."
+      }
+    ],
+    "options": [
+      {
+        "text": "HBV vaccine and HBIG within 12 hours",
+        "correct": true
+      },
+      {
+        "text": "Only maternal tenofovir",
+        "correct": false
+      },
+      {
+        "text": "Only HAV vaccine",
+        "correct": false
+      },
+      {
+        "text": "Delay until six months",
+        "correct": false
+      }
+    ],
+    "explanation": "Infant prophylaxis remains essential even if the mother receives antivirals.",
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-Q042",
+    "kind": "mcq",
+    "title": "What is WHO's universal HBV birth-dose target?",
+    "scenario": "What is WHO's universal HBV birth-dose target?",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is WHO's universal HBV birth-dose target?",
+        "answer": "Within 24 hours. A timely birth dose is followed by completion of the vaccine series."
+      }
+    ],
+    "options": [
+      {
+        "text": "Within 24 hours",
+        "correct": true
+      },
+      {
+        "text": "At school entry only",
+        "correct": false
+      },
+      {
+        "text": "At age one year only",
+        "correct": false
+      },
+      {
+        "text": "After antibody testing at six months",
+        "correct": false
+      }
+    ],
+    "explanation": "A timely birth dose is followed by completion of the vaccine series.",
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-Q043",
+    "kind": "mcq",
+    "title": "Should maternal tenofovir routinely prevent breastfeeding?",
+    "scenario": "Should maternal tenofovir routinely prevent breastfeeding?",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Should maternal tenofovir routinely prevent breastfeeding?",
+        "answer": "No. Tenofovir-compatible breastfeeding guidance still requires infant immunoprophylaxis."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes in every case",
+        "correct": false
+      },
+      {
+        "text": "Only if infant vaccinated",
+        "correct": false
+      },
+      {
+        "text": "Breastfeeding treats HBV",
+        "correct": false
+      }
+    ],
+    "explanation": "Tenofovir-compatible breastfeeding guidance still requires infant immunoprophylaxis.",
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-Q044",
+    "kind": "mcq",
+    "title": "After stopping pregnancy-only HBV prophylaxis, what is essential?",
+    "scenario": "After stopping pregnancy-only HBV prophylaxis, what is essential?",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "After stopping pregnancy-only HBV prophylaxis, what is essential?",
+        "answer": "Monitoring for postpartum flares. ALT and HBV DNA monitoring detect immune-rebound flares."
+      }
+    ],
+    "options": [
+      {
+        "text": "Monitoring for postpartum flares",
+        "correct": true
+      },
+      {
+        "text": "No follow-up",
+        "correct": false
+      },
+      {
+        "text": "Immediate interferon for everyone",
+        "correct": false
+      },
+      {
+        "text": "Repeated HAV IgG only",
+        "correct": false
+      }
+    ],
+    "explanation": "ALT and HBV DNA monitoring detect immune-rebound flares.",
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-Q045",
+    "kind": "mcq",
+    "title": "Is elective caesarean routinely required solely for maternal HBV?",
+    "scenario": "Is elective caesarean routinely required solely for maternal HBV?",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Is elective caesarean routinely required solely for maternal HBV?",
+        "answer": "No. Delivery mode is based on obstetric indications, with appropriate infant prophylaxis."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes for every positive HBsAg",
+        "correct": false
+      },
+      {
+        "text": "It replaces vaccination",
+        "correct": false
+      },
+      {
+        "text": "It cures maternal HBV",
+        "correct": false
+      }
+    ],
+    "explanation": "Delivery mode is based on obstetric indications, with appropriate infant prophylaxis.",
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-Q046",
+    "kind": "mcq",
+    "title": "Postvaccination testing of an exposed infant usually includes what?",
+    "scenario": "Postvaccination testing of an exposed infant usually includes what?",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Postvaccination testing of an exposed infant usually includes what?",
+        "answer": "HBsAg and anti-HBs. Maternal anti-HBc can persist and is not the appropriate infant response test."
+      }
+    ],
+    "options": [
+      {
+        "text": "HBsAg and anti-HBs",
+        "correct": true
+      },
+      {
+        "text": "Anti-HBc only",
+        "correct": false
+      },
+      {
+        "text": "AFP and ANA",
+        "correct": false
+      },
+      {
+        "text": "HBV genotype only",
+        "correct": false
+      }
+    ],
+    "explanation": "Maternal anti-HBc can persist and is not the appropriate infant response test.",
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-Q047",
+    "kind": "mcq",
+    "title": "When is exposed-infant postvaccination serology commonly done under CDC guidance?",
+    "scenario": "When is exposed-infant postvaccination serology commonly done under CDC guidance?",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "When is exposed-infant postvaccination serology commonly done under CDC guidance?",
+        "answer": "Age 9–12 months. Timing avoids passive-antibody interference and assesses infection and vaccine response."
+      }
+    ],
+    "options": [
+      {
+        "text": "Age 9–12 months",
+        "correct": true
+      },
+      {
+        "text": "At birth before prophylaxis only",
+        "correct": false
+      },
+      {
+        "text": "At age ten years only",
+        "correct": false
+      },
+      {
+        "text": "Daily for a week",
+        "correct": false
+      }
+    ],
+    "explanation": "Timing avoids passive-antibody interference and assesses infection and vaccine response.",
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-Q048",
+    "kind": "mcq",
+    "title": "A needlestick from an HBV-positive source requires what?",
+    "scenario": "A needlestick from an HBV-positive source requires what?",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "A needlestick from an HBV-positive source requires what?",
+        "answer": "Prompt exposure and vaccine-response-based prophylaxis assessment. HBIG and vaccination depend on documented immunity and exposure circumstances."
+      }
+    ],
+    "options": [
+      {
+        "text": "Prompt exposure and vaccine-response-based prophylaxis assessment",
+        "correct": true
+      },
+      {
+        "text": "Wait for jaundice",
+        "correct": false
+      },
+      {
+        "text": "Routine ribavirin",
+        "correct": false
+      },
+      {
+        "text": "No action if asymptomatic",
+        "correct": false
+      }
+    ],
+    "explanation": "HBIG and vaccination depend on documented immunity and exposure circumstances.",
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-Q049",
+    "kind": "mcq",
+    "title": "HBV/HIV coinfection treatment should usually include what?",
+    "scenario": "HBV/HIV coinfection treatment should usually include what?",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "HBV/HIV coinfection treatment should usually include what?",
+        "answer": "Two HBV-active agents within effective ART. Tenofovir plus emtricitabine or lamivudine is commonly used in a full HIV regimen."
+      }
+    ],
+    "options": [
+      {
+        "text": "Two HBV-active agents within effective ART",
+        "correct": true
+      },
+      {
+        "text": "Entecavir alone as HIV therapy",
+        "correct": false
+      },
+      {
+        "text": "Lamivudine monotherapy",
+        "correct": false
+      },
+      {
+        "text": "Interferon instead of ART",
+        "correct": false
+      }
+    ],
+    "explanation": "Tenofovir plus emtricitabine or lamivudine is commonly used in a full HIV regimen.",
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPB-Q050",
+    "kind": "mcq",
+    "title": "A low HBV DNA level during severe hepatitis with positive HDV RNA means what?",
+    "scenario": "A low HBV DNA level during severe hepatitis with positive HDV RNA means what?",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "A low HBV DNA level during severe hepatitis with positive HDV RNA means what?",
+        "answer": "HDV may be driving disease despite suppressed HBV replication. HDV can suppress HBV replication while causing aggressive liver injury."
+      }
+    ],
+    "options": [
+      {
+        "text": "HDV may be driving disease despite suppressed HBV replication",
+        "correct": true
+      },
+      {
+        "text": "HDV is excluded",
+        "correct": false
+      },
+      {
+        "text": "The patient is cured",
+        "correct": false
+      },
+      {
+        "text": "No fibrosis assessment is needed",
+        "correct": false
+      }
+    ],
+    "explanation": "HDV can suppress HBV replication while causing aggressive liver injury.",
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  }
+]

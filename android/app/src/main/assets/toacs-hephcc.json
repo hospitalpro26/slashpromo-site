@@ -1,0 +1,1297 @@
+[
+  {
+    "id": "SV-HEPHCC-T01",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Hepatocellular carcinoma · Main topic & pathology",
+    "scenario": "Main topic & pathology",
+    "system": "Hepatocellular carcinoma",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Main topic & pathology — explain the approach",
+        "answer": "HCC is a primary hepatocyte malignancy arising most often in chronic liver disease. Separate surveillance, diagnosis, staging and treatment. Tumour burden alone is insufficient: liver reserve and performance status determine what is safe. Use a multidisciplinary pathway spanning ablation, resection, transplantation, arterial therapy and systemic treatment."
+      },
+      {
+        "question": "Which background commonly predisposes to HCC?",
+        "answer": "Cirrhosis. Multiple chronic liver diseases increase risk."
+      },
+      {
+        "question": "Can HBV cause HCC without cirrhosis?",
+        "answer": "Yes. HBV has direct oncogenic effects."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Which background commonly predisposes to HCC? → Cirrhosis",
+        "correct": true,
+        "explanation": "Correct answer: Cirrhosis. Multiple chronic liver diseases increase risk."
+      },
+      {
+        "text": "Can HBV cause HCC without cirrhosis? → Never",
+        "correct": false,
+        "explanation": "Correct answer: Yes. HBV has direct oncogenic effects."
+      },
+      {
+        "text": "Which background commonly predisposes to HCC? → Isolated Gilbert syndrome",
+        "correct": false,
+        "explanation": "Correct answer: Cirrhosis. Multiple chronic liver diseases increase risk."
+      },
+      {
+        "text": "Which background commonly predisposes to HCC? → Simple hepatic cyst alone",
+        "correct": false,
+        "explanation": "Correct answer: Cirrhosis. Multiple chronic liver diseases increase risk."
+      }
+    ],
+    "guideline": "EASL HCC 2025 and AASLD HCC 2023\nhttps://doi.org/10.1016/j.jhep.2024.08.028\nhttps://doi.org/10.1097/HEP.0000000000000466\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHCC-T02",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Hepatocellular carcinoma · Investigations & diagnosis",
+    "scenario": "Investigations & diagnosis",
+    "system": "Hepatocellular carcinoma",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is a standard AASLD surveillance interval in eligible patients?",
+        "answer": "Every 6 months. Surveillance aims to detect treatable early disease."
+      },
+      {
+        "question": "Which tests are commonly used for surveillance?",
+        "answer": "Ultrasound and AFP. Poor ultrasound visualization may require alternative imaging."
+      },
+      {
+        "question": "Does normal AFP exclude HCC?",
+        "answer": "No. Many HCCs do not elevate AFP."
+      },
+      {
+        "question": "What should a suspicious liver nodule at least 1 cm prompt?",
+        "answer": "Multiphasic CT or contrast MRI. Characterize enhancement and stage disease."
+      },
+      {
+        "question": "Which enhancement pattern is typical of HCC in an at-risk liver?",
+        "answer": "Arterial hyperenhancement with appropriate washout. Use validated imaging criteria and lesion size context."
+      },
+      {
+        "question": "Can imaging-only HCC criteria be applied indiscriminately to all healthy livers?",
+        "answer": "No. Outside validated at-risk populations, tissue diagnosis may be required."
+      },
+      {
+        "question": "When is biopsy especially useful?",
+        "answer": "Indeterminate imaging or diagnosis outside validated imaging criteria. Consider sampling limitations and procedural risk."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What is a standard AASLD surveillance interval in eligible patients? → Every 6 months",
+        "correct": true,
+        "explanation": "Correct answer: Every 6 months. Surveillance aims to detect treatable early disease."
+      },
+      {
+        "text": "Which tests are commonly used for surveillance? → Biopsy every month",
+        "correct": false,
+        "explanation": "Correct answer: Ultrasound and AFP. Poor ultrasound visualization may require alternative imaging."
+      },
+      {
+        "text": "Does normal AFP exclude HCC? → No",
+        "correct": true,
+        "explanation": "Correct answer: No. Many HCCs do not elevate AFP."
+      },
+      {
+        "text": "What should a suspicious liver nodule at least 1 cm prompt? → Only repeat antibody",
+        "correct": false,
+        "explanation": "Correct answer: Multiphasic CT or contrast MRI. Characterize enhancement and stage disease."
+      }
+    ],
+    "guideline": "EASL HCC 2025 and AASLD HCC 2023\nhttps://doi.org/10.1016/j.jhep.2024.08.028\nhttps://doi.org/10.1097/HEP.0000000000000466\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHCC-T03",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Hepatocellular carcinoma · Exam approach",
+    "scenario": "Exam approach",
+    "system": "Hepatocellular carcinoma",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Exam approach — explain the approach",
+        "answer": "In the exam: identify an at-risk patient → confirm with multiphasic imaging or appropriate biopsy → stage tumour, liver reserve and performance status → discuss MDT options → plan recurrence/HCC follow-up. Do not diagnose or exclude HCC from AFP alone."
+      },
+      {
+        "question": "What does BCLC staging integrate?",
+        "answer": "Tumour burden, liver function and performance status. Treatment depends on both cancer and liver reserve."
+      },
+      {
+        "question": "Which option may cure suitable early HCC?",
+        "answer": "Resection. Ablation and transplantation are other curative approaches."
+      },
+      {
+        "question": "What liver factor limits resection?",
+        "answer": "Poor reserve or clinically significant portal hypertension. Preserve adequate functioning remnant."
+      },
+      {
+        "question": "Which treatment is useful for selected small early tumours?",
+        "answer": "Thermal ablation. Suitability depends on size, location and expertise."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What does BCLC staging integrate? → Tumour burden, liver function and performance status",
+        "correct": true,
+        "explanation": "Correct answer: Tumour burden, liver function and performance status. Treatment depends on both cancer and liver reserve."
+      },
+      {
+        "text": "Which option may cure suitable early HCC? → Lactulose alone",
+        "correct": false,
+        "explanation": "Correct answer: Resection. Ablation and transplantation are other curative approaches."
+      },
+      {
+        "text": "What liver factor limits resection? → Poor reserve or clinically significant portal hypertension",
+        "correct": true,
+        "explanation": "Correct answer: Poor reserve or clinically significant portal hypertension. Preserve adequate functioning remnant."
+      },
+      {
+        "text": "Which treatment is useful for selected small early tumours? → Routine whole-liver biopsy",
+        "correct": false,
+        "explanation": "Correct answer: Thermal ablation. Suitability depends on size, location and expertise."
+      }
+    ],
+    "guideline": "EASL HCC 2025 and AASLD HCC 2023\nhttps://doi.org/10.1016/j.jhep.2024.08.028\nhttps://doi.org/10.1097/HEP.0000000000000466\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHCC-T04",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Hepatocellular carcinoma · Complications & safety",
+    "scenario": "Complications & safety",
+    "system": "Hepatocellular carcinoma",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which disease feature often shifts management toward systemic therapy?",
+        "answer": "Macrovascular invasion or extrahepatic spread. Use multidisciplinary staging and liver assessment."
+      },
+      {
+        "question": "Before atezolizumab–bevacizumab, what bleeding issue needs assessment?",
+        "answer": "Varices and bleeding risk. Bevacizumab increases bleeding concern; manage high-risk varices."
+      },
+      {
+        "question": "Are all systemic HCC regimens suitable for decompensated cirrhosis?",
+        "answer": "No. Evidence is strongest in selected preserved-function populations."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Which disease feature often shifts management toward systemic therapy? → Macrovascular invasion or extrahepatic spread",
+        "correct": true,
+        "explanation": "Correct answer: Macrovascular invasion or extrahepatic spread. Use multidisciplinary staging and liver assessment."
+      },
+      {
+        "text": "Before atezolizumab–bevacizumab, what bleeding issue needs assessment? → Only dental colour",
+        "correct": false,
+        "explanation": "Correct answer: Varices and bleeding risk. Bevacizumab increases bleeding concern; manage high-risk varices."
+      },
+      {
+        "text": "Are all systemic HCC regimens suitable for decompensated cirrhosis? → No",
+        "correct": true,
+        "explanation": "Correct answer: No. Evidence is strongest in selected preserved-function populations."
+      },
+      {
+        "text": "Which disease feature often shifts management toward systemic therapy? → A single tiny curable lesion alone",
+        "correct": false,
+        "explanation": "Correct answer: Macrovascular invasion or extrahepatic spread. Use multidisciplinary staging and liver assessment."
+      }
+    ],
+    "guideline": "EASL HCC 2025 and AASLD HCC 2023\nhttps://doi.org/10.1016/j.jhep.2024.08.028\nhttps://doi.org/10.1097/HEP.0000000000000466\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHCC-T05",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Hepatocellular carcinoma · Treatment",
+    "scenario": "Treatment",
+    "system": "Hepatocellular carcinoma",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which option may cure suitable early HCC?",
+        "answer": "Resection. Ablation and transplantation are other curative approaches."
+      },
+      {
+        "question": "What liver factor limits resection?",
+        "answer": "Poor reserve or clinically significant portal hypertension. Preserve adequate functioning remnant."
+      },
+      {
+        "question": "Which treatment is useful for selected small early tumours?",
+        "answer": "Thermal ablation. Suitability depends on size, location and expertise."
+      },
+      {
+        "question": "What are classic Milan transplant criteria?",
+        "answer": "One lesion ≤5 cm or up to 3 each ≤3 cm, without vascular invasion or metastases. Centres may use additional validated criteria and downstaging."
+      },
+      {
+        "question": "What does downstaging aim to achieve?",
+        "answer": "Bring tumour burden into accepted transplant limits. Response and tumour biology guide candidacy."
+      },
+      {
+        "question": "Which treatment is commonly used for suitable intermediate-stage HCC?",
+        "answer": "Transarterial chemoembolization. Avoid inappropriate TACE in poor reserve or unsuitable vascular disease."
+      },
+      {
+        "question": "What is radioembolization?",
+        "answer": "Selective arterial delivery of radioactive microspheres. It is a locoregional option in selected patients."
+      },
+      {
+        "question": "Why continue HBV antiviral therapy during HCC care when indicated?",
+        "answer": "Suppress HBV and reduce hepatic complications/reactivation. Treat virus and malignancy in parallel."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Which option may cure suitable early HCC? → Resection",
+        "correct": true,
+        "explanation": "Correct answer: Resection. Ablation and transplantation are other curative approaches."
+      },
+      {
+        "text": "What liver factor limits resection? → Normal INR",
+        "correct": false,
+        "explanation": "Correct answer: Poor reserve or clinically significant portal hypertension. Preserve adequate functioning remnant."
+      },
+      {
+        "text": "Which treatment is useful for selected small early tumours? → Thermal ablation",
+        "correct": true,
+        "explanation": "Correct answer: Thermal ablation. Suitability depends on size, location and expertise."
+      },
+      {
+        "text": "What are classic Milan transplant criteria? → Any number of lesions",
+        "correct": false,
+        "explanation": "Correct answer: One lesion ≤5 cm or up to 3 each ≤3 cm, without vascular invasion or metastases. Centres may use additional validated criteria and downstaging."
+      }
+    ],
+    "guideline": "EASL HCC 2025 and AASLD HCC 2023\nhttps://doi.org/10.1016/j.jhep.2024.08.028\nhttps://doi.org/10.1097/HEP.0000000000000466\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHCC-T06",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Hepatocellular carcinoma · Follow-up & special situations",
+    "scenario": "Follow-up & special situations",
+    "system": "Hepatocellular carcinoma",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Does SVR after HCV treatment end surveillance in established cirrhosis?",
+        "answer": "No. Residual HCC risk persists."
+      },
+      {
+        "question": "Which finding excludes standard Milan eligibility?",
+        "answer": "Extrahepatic metastasis. Metastatic disease changes treatment goals."
+      },
+      {
+        "question": "Why is multidisciplinary review central?",
+        "answer": "Integrates transplant, surgery, radiology and oncology options. Repeated reassessment can change suitable treatment."
+      },
+      {
+        "question": "What is required after apparently curative HCC treatment?",
+        "answer": "Structured recurrence surveillance. Recurrence risk remains substantial."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Does SVR after HCV treatment end surveillance in established cirrhosis? → No",
+        "correct": true,
+        "explanation": "Correct answer: No. Residual HCC risk persists."
+      },
+      {
+        "text": "Which finding excludes standard Milan eligibility? → One 2-cm lesion",
+        "correct": false,
+        "explanation": "Correct answer: Extrahepatic metastasis. Metastatic disease changes treatment goals."
+      },
+      {
+        "text": "Why is multidisciplinary review central? → Integrates transplant, surgery, radiology and oncology options",
+        "correct": true,
+        "explanation": "Correct answer: Integrates transplant, surgery, radiology and oncology options. Repeated reassessment can change suitable treatment."
+      },
+      {
+        "text": "What is required after apparently curative HCC treatment? → No follow-up",
+        "correct": false,
+        "explanation": "Correct answer: Structured recurrence surveillance. Recurrence risk remains substantial."
+      }
+    ],
+    "guideline": "EASL HCC 2025 and AASLD HCC 2023\nhttps://doi.org/10.1016/j.jhep.2024.08.028\nhttps://doi.org/10.1097/HEP.0000000000000466\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHCC-T07",
+    "kind": "topic",
+    "section": "guidelines",
+    "title": "Hepatocellular carcinoma · Guidelines & exam pearls",
+    "scenario": "Guidelines & exam pearls",
+    "system": "Hepatocellular carcinoma",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which guidance supports this card, and what are its limits?",
+        "answer": "EASL HCC 2025 and AASLD HCC 2023. Reviewed 1 December 2026. This is a dated study summary, not a claim that every recommendation is universal. Check local availability, contraindications and newer guidance before prescribing.\nhttps://doi.org/10.1016/j.jhep.2024.08.028\nhttps://doi.org/10.1097/HEP.0000000000000466"
+      },
+      {
+        "question": "What is a standard AASLD surveillance interval in eligible patients?",
+        "answer": "Every 6 months. Surveillance aims to detect treatable early disease."
+      },
+      {
+        "question": "Which tests are commonly used for surveillance?",
+        "answer": "Ultrasound and AFP. Poor ultrasound visualization may require alternative imaging."
+      },
+      {
+        "question": "Does normal AFP exclude HCC?",
+        "answer": "No. Many HCCs do not elevate AFP."
+      },
+      {
+        "question": "What should a suspicious liver nodule at least 1 cm prompt?",
+        "answer": "Multiphasic CT or contrast MRI. Characterize enhancement and stage disease."
+      },
+      {
+        "question": "Which enhancement pattern is typical of HCC in an at-risk liver?",
+        "answer": "Arterial hyperenhancement with appropriate washout. Use validated imaging criteria and lesion size context."
+      },
+      {
+        "question": "Can imaging-only HCC criteria be applied indiscriminately to all healthy livers?",
+        "answer": "No. Outside validated at-risk populations, tissue diagnosis may be required."
+      },
+      {
+        "question": "When is biopsy especially useful?",
+        "answer": "Indeterminate imaging or diagnosis outside validated imaging criteria. Consider sampling limitations and procedural risk."
+      },
+      {
+        "question": "What are classic Milan transplant criteria?",
+        "answer": "One lesion ≤5 cm or up to 3 each ≤3 cm, without vascular invasion or metastases. Centres may use additional validated criteria and downstaging."
+      },
+      {
+        "question": "Which disease feature often shifts management toward systemic therapy?",
+        "answer": "Macrovascular invasion or extrahepatic spread. Use multidisciplinary staging and liver assessment."
+      },
+      {
+        "question": "Before atezolizumab–bevacizumab, what bleeding issue needs assessment?",
+        "answer": "Varices and bleeding risk. Bevacizumab increases bleeding concern; manage high-risk varices."
+      },
+      {
+        "question": "Are all systemic HCC regimens suitable for decompensated cirrhosis?",
+        "answer": "No. Evidence is strongest in selected preserved-function populations."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What is a standard AASLD surveillance interval in eligible patients? → Every 6 months",
+        "correct": true,
+        "explanation": "Correct answer: Every 6 months. Surveillance aims to detect treatable early disease."
+      },
+      {
+        "text": "Which tests are commonly used for surveillance? → Biopsy every month",
+        "correct": false,
+        "explanation": "Correct answer: Ultrasound and AFP. Poor ultrasound visualization may require alternative imaging."
+      },
+      {
+        "text": "Does normal AFP exclude HCC? → No",
+        "correct": true,
+        "explanation": "Correct answer: No. Many HCCs do not elevate AFP."
+      },
+      {
+        "text": "What should a suspicious liver nodule at least 1 cm prompt? → Only repeat antibody",
+        "correct": false,
+        "explanation": "Correct answer: Multiphasic CT or contrast MRI. Characterize enhancement and stage disease."
+      }
+    ],
+    "guideline": "EASL HCC 2025 and AASLD HCC 2023\nhttps://doi.org/10.1016/j.jhep.2024.08.028\nhttps://doi.org/10.1097/HEP.0000000000000466\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHCC-Q001",
+    "kind": "mcq",
+    "title": "Which background commonly predisposes to HCC?",
+    "scenario": "Which background commonly predisposes to HCC?",
+    "system": "Hepatocellular carcinoma",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which background commonly predisposes to HCC?",
+        "answer": "Cirrhosis. Multiple chronic liver diseases increase risk."
+      }
+    ],
+    "options": [
+      {
+        "text": "Cirrhosis",
+        "correct": true
+      },
+      {
+        "text": "Isolated Gilbert syndrome",
+        "correct": false
+      },
+      {
+        "text": "Simple hepatic cyst alone",
+        "correct": false
+      },
+      {
+        "text": "Resolved HAV alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Multiple chronic liver diseases increase risk.",
+    "guideline": "EASL HCC 2025 and AASLD HCC 2023\nhttps://doi.org/10.1016/j.jhep.2024.08.028\nhttps://doi.org/10.1097/HEP.0000000000000466\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHCC-Q002",
+    "kind": "mcq",
+    "title": "Can HBV cause HCC without cirrhosis?",
+    "scenario": "Can HBV cause HCC without cirrhosis?",
+    "system": "Hepatocellular carcinoma",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Can HBV cause HCC without cirrhosis?",
+        "answer": "Yes. HBV has direct oncogenic effects."
+      }
+    ],
+    "options": [
+      {
+        "text": "Yes",
+        "correct": true
+      },
+      {
+        "text": "Never",
+        "correct": false
+      },
+      {
+        "text": "Only after transplant",
+        "correct": false
+      },
+      {
+        "text": "Only with HEV",
+        "correct": false
+      }
+    ],
+    "explanation": "HBV has direct oncogenic effects.",
+    "guideline": "EASL HCC 2025 and AASLD HCC 2023\nhttps://doi.org/10.1016/j.jhep.2024.08.028\nhttps://doi.org/10.1097/HEP.0000000000000466\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHCC-Q003",
+    "kind": "mcq",
+    "title": "What is a standard AASLD surveillance interval in eligible patients?",
+    "scenario": "What is a standard AASLD surveillance interval in eligible patients?",
+    "system": "Hepatocellular carcinoma",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is a standard AASLD surveillance interval in eligible patients?",
+        "answer": "Every 6 months. Surveillance aims to detect treatable early disease."
+      }
+    ],
+    "options": [
+      {
+        "text": "Every 6 months",
+        "correct": true
+      },
+      {
+        "text": "Every 10 years",
+        "correct": false
+      },
+      {
+        "text": "Daily CT",
+        "correct": false
+      },
+      {
+        "text": "Only when pain develops",
+        "correct": false
+      }
+    ],
+    "explanation": "Surveillance aims to detect treatable early disease.",
+    "guideline": "EASL HCC 2025 and AASLD HCC 2023\nhttps://doi.org/10.1016/j.jhep.2024.08.028\nhttps://doi.org/10.1097/HEP.0000000000000466\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHCC-Q004",
+    "kind": "mcq",
+    "title": "Which tests are commonly used for surveillance?",
+    "scenario": "Which tests are commonly used for surveillance?",
+    "system": "Hepatocellular carcinoma",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which tests are commonly used for surveillance?",
+        "answer": "Ultrasound and AFP. Poor ultrasound visualization may require alternative imaging."
+      }
+    ],
+    "options": [
+      {
+        "text": "Ultrasound and AFP",
+        "correct": true
+      },
+      {
+        "text": "Biopsy every month",
+        "correct": false
+      },
+      {
+        "text": "ERCP alone",
+        "correct": false
+      },
+      {
+        "text": "Ammonia alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Poor ultrasound visualization may require alternative imaging.",
+    "guideline": "EASL HCC 2025 and AASLD HCC 2023\nhttps://doi.org/10.1016/j.jhep.2024.08.028\nhttps://doi.org/10.1097/HEP.0000000000000466\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHCC-Q005",
+    "kind": "mcq",
+    "title": "Does normal AFP exclude HCC?",
+    "scenario": "Does normal AFP exclude HCC?",
+    "system": "Hepatocellular carcinoma",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Does normal AFP exclude HCC?",
+        "answer": "No. Many HCCs do not elevate AFP."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes",
+        "correct": false
+      },
+      {
+        "text": "Only in HBV",
+        "correct": false
+      },
+      {
+        "text": "Only after age 50",
+        "correct": false
+      }
+    ],
+    "explanation": "Many HCCs do not elevate AFP.",
+    "guideline": "EASL HCC 2025 and AASLD HCC 2023\nhttps://doi.org/10.1016/j.jhep.2024.08.028\nhttps://doi.org/10.1097/HEP.0000000000000466\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHCC-Q006",
+    "kind": "mcq",
+    "title": "What should a suspicious liver nodule at least 1 cm prompt?",
+    "scenario": "What should a suspicious liver nodule at least 1 cm prompt?",
+    "system": "Hepatocellular carcinoma",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What should a suspicious liver nodule at least 1 cm prompt?",
+        "answer": "Multiphasic CT or contrast MRI. Characterize enhancement and stage disease."
+      }
+    ],
+    "options": [
+      {
+        "text": "Multiphasic CT or contrast MRI",
+        "correct": true
+      },
+      {
+        "text": "Only repeat antibody",
+        "correct": false
+      },
+      {
+        "text": "Immediate reassurance",
+        "correct": false
+      },
+      {
+        "text": "Routine antibiotics",
+        "correct": false
+      }
+    ],
+    "explanation": "Characterize enhancement and stage disease.",
+    "guideline": "EASL HCC 2025 and AASLD HCC 2023\nhttps://doi.org/10.1016/j.jhep.2024.08.028\nhttps://doi.org/10.1097/HEP.0000000000000466\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHCC-Q007",
+    "kind": "mcq",
+    "title": "Which enhancement pattern is typical of HCC in an at-risk liver?",
+    "scenario": "Which enhancement pattern is typical of HCC in an at-risk liver?",
+    "system": "Hepatocellular carcinoma",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which enhancement pattern is typical of HCC in an at-risk liver?",
+        "answer": "Arterial hyperenhancement with appropriate washout. Use validated imaging criteria and lesion size context."
+      }
+    ],
+    "options": [
+      {
+        "text": "Arterial hyperenhancement with appropriate washout",
+        "correct": true
+      },
+      {
+        "text": "Only delayed uniform enhancement",
+        "correct": false
+      },
+      {
+        "text": "No vascularity always",
+        "correct": false
+      },
+      {
+        "text": "Gas in every lesion",
+        "correct": false
+      }
+    ],
+    "explanation": "Use validated imaging criteria and lesion size context.",
+    "guideline": "EASL HCC 2025 and AASLD HCC 2023\nhttps://doi.org/10.1016/j.jhep.2024.08.028\nhttps://doi.org/10.1097/HEP.0000000000000466\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHCC-Q008",
+    "kind": "mcq",
+    "title": "Can imaging-only HCC criteria be applied indiscriminately to all healthy livers?",
+    "scenario": "Can imaging-only HCC criteria be applied indiscriminately to all healthy livers?",
+    "system": "Hepatocellular carcinoma",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Can imaging-only HCC criteria be applied indiscriminately to all healthy livers?",
+        "answer": "No. Outside validated at-risk populations, tissue diagnosis may be required."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes always",
+        "correct": false
+      },
+      {
+        "text": "Only ultrasound is needed",
+        "correct": false
+      },
+      {
+        "text": "AFP alone is enough",
+        "correct": false
+      }
+    ],
+    "explanation": "Outside validated at-risk populations, tissue diagnosis may be required.",
+    "guideline": "EASL HCC 2025 and AASLD HCC 2023\nhttps://doi.org/10.1016/j.jhep.2024.08.028\nhttps://doi.org/10.1097/HEP.0000000000000466\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHCC-Q009",
+    "kind": "mcq",
+    "title": "When is biopsy especially useful?",
+    "scenario": "When is biopsy especially useful?",
+    "system": "Hepatocellular carcinoma",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "When is biopsy especially useful?",
+        "answer": "Indeterminate imaging or diagnosis outside validated imaging criteria. Consider sampling limitations and procedural risk."
+      }
+    ],
+    "options": [
+      {
+        "text": "Indeterminate imaging or diagnosis outside validated imaging criteria",
+        "correct": true
+      },
+      {
+        "text": "Every classic lesion necessarily",
+        "correct": false
+      },
+      {
+        "text": "Never",
+        "correct": false
+      },
+      {
+        "text": "Only when AFP is normal",
+        "correct": false
+      }
+    ],
+    "explanation": "Consider sampling limitations and procedural risk.",
+    "guideline": "EASL HCC 2025 and AASLD HCC 2023\nhttps://doi.org/10.1016/j.jhep.2024.08.028\nhttps://doi.org/10.1097/HEP.0000000000000466\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHCC-Q010",
+    "kind": "mcq",
+    "title": "What does BCLC staging integrate?",
+    "scenario": "What does BCLC staging integrate?",
+    "system": "Hepatocellular carcinoma",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What does BCLC staging integrate?",
+        "answer": "Tumour burden, liver function and performance status. Treatment depends on both cancer and liver reserve."
+      }
+    ],
+    "options": [
+      {
+        "text": "Tumour burden, liver function and performance status",
+        "correct": true
+      },
+      {
+        "text": "Only AFP",
+        "correct": false
+      },
+      {
+        "text": "Only age",
+        "correct": false
+      },
+      {
+        "text": "Only viral genotype",
+        "correct": false
+      }
+    ],
+    "explanation": "Treatment depends on both cancer and liver reserve.",
+    "guideline": "EASL HCC 2025 and AASLD HCC 2023\nhttps://doi.org/10.1016/j.jhep.2024.08.028\nhttps://doi.org/10.1097/HEP.0000000000000466\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHCC-Q011",
+    "kind": "mcq",
+    "title": "Which option may cure suitable early HCC?",
+    "scenario": "Which option may cure suitable early HCC?",
+    "system": "Hepatocellular carcinoma",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which option may cure suitable early HCC?",
+        "answer": "Resection. Ablation and transplantation are other curative approaches."
+      }
+    ],
+    "options": [
+      {
+        "text": "Resection",
+        "correct": true
+      },
+      {
+        "text": "Lactulose alone",
+        "correct": false
+      },
+      {
+        "text": "Ribavirin alone",
+        "correct": false
+      },
+      {
+        "text": "Diuretics alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Ablation and transplantation are other curative approaches.",
+    "guideline": "EASL HCC 2025 and AASLD HCC 2023\nhttps://doi.org/10.1016/j.jhep.2024.08.028\nhttps://doi.org/10.1097/HEP.0000000000000466\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHCC-Q012",
+    "kind": "mcq",
+    "title": "What liver factor limits resection?",
+    "scenario": "What liver factor limits resection?",
+    "system": "Hepatocellular carcinoma",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What liver factor limits resection?",
+        "answer": "Poor reserve or clinically significant portal hypertension. Preserve adequate functioning remnant."
+      }
+    ],
+    "options": [
+      {
+        "text": "Poor reserve or clinically significant portal hypertension",
+        "correct": true
+      },
+      {
+        "text": "Normal INR",
+        "correct": false
+      },
+      {
+        "text": "Normal bilirubin",
+        "correct": false
+      },
+      {
+        "text": "No fibrosis",
+        "correct": false
+      }
+    ],
+    "explanation": "Preserve adequate functioning remnant.",
+    "guideline": "EASL HCC 2025 and AASLD HCC 2023\nhttps://doi.org/10.1016/j.jhep.2024.08.028\nhttps://doi.org/10.1097/HEP.0000000000000466\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHCC-Q013",
+    "kind": "mcq",
+    "title": "Which treatment is useful for selected small early tumours?",
+    "scenario": "Which treatment is useful for selected small early tumours?",
+    "system": "Hepatocellular carcinoma",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which treatment is useful for selected small early tumours?",
+        "answer": "Thermal ablation. Suitability depends on size, location and expertise."
+      }
+    ],
+    "options": [
+      {
+        "text": "Thermal ablation",
+        "correct": true
+      },
+      {
+        "text": "Routine whole-liver biopsy",
+        "correct": false
+      },
+      {
+        "text": "Antibiotics alone",
+        "correct": false
+      },
+      {
+        "text": "ERCP",
+        "correct": false
+      }
+    ],
+    "explanation": "Suitability depends on size, location and expertise.",
+    "guideline": "EASL HCC 2025 and AASLD HCC 2023\nhttps://doi.org/10.1016/j.jhep.2024.08.028\nhttps://doi.org/10.1097/HEP.0000000000000466\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHCC-Q014",
+    "kind": "mcq",
+    "title": "What are classic Milan transplant criteria?",
+    "scenario": "What are classic Milan transplant criteria?",
+    "system": "Hepatocellular carcinoma",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What are classic Milan transplant criteria?",
+        "answer": "One lesion ≤5 cm or up to 3 each ≤3 cm, without vascular invasion or metastases. Centres may use additional validated criteria and downstaging."
+      }
+    ],
+    "options": [
+      {
+        "text": "One lesion ≤5 cm or up to 3 each ≤3 cm, without vascular invasion or metastases",
+        "correct": true
+      },
+      {
+        "text": "Any number of lesions",
+        "correct": false
+      },
+      {
+        "text": "One lesion 20 cm",
+        "correct": false
+      },
+      {
+        "text": "Any extrahepatic spread",
+        "correct": false
+      }
+    ],
+    "explanation": "Centres may use additional validated criteria and downstaging.",
+    "guideline": "EASL HCC 2025 and AASLD HCC 2023\nhttps://doi.org/10.1016/j.jhep.2024.08.028\nhttps://doi.org/10.1097/HEP.0000000000000466\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHCC-Q015",
+    "kind": "mcq",
+    "title": "What does downstaging aim to achieve?",
+    "scenario": "What does downstaging aim to achieve?",
+    "system": "Hepatocellular carcinoma",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What does downstaging aim to achieve?",
+        "answer": "Bring tumour burden into accepted transplant limits. Response and tumour biology guide candidacy."
+      }
+    ],
+    "options": [
+      {
+        "text": "Bring tumour burden into accepted transplant limits",
+        "correct": true
+      },
+      {
+        "text": "Raise AFP deliberately",
+        "correct": false
+      },
+      {
+        "text": "Create metastases",
+        "correct": false
+      },
+      {
+        "text": "Replace staging",
+        "correct": false
+      }
+    ],
+    "explanation": "Response and tumour biology guide candidacy.",
+    "guideline": "EASL HCC 2025 and AASLD HCC 2023\nhttps://doi.org/10.1016/j.jhep.2024.08.028\nhttps://doi.org/10.1097/HEP.0000000000000466\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHCC-Q016",
+    "kind": "mcq",
+    "title": "Which treatment is commonly used for suitable intermediate-stage HCC?",
+    "scenario": "Which treatment is commonly used for suitable intermediate-stage HCC?",
+    "system": "Hepatocellular carcinoma",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which treatment is commonly used for suitable intermediate-stage HCC?",
+        "answer": "Transarterial chemoembolization. Avoid inappropriate TACE in poor reserve or unsuitable vascular disease."
+      }
+    ],
+    "options": [
+      {
+        "text": "Transarterial chemoembolization",
+        "correct": true
+      },
+      {
+        "text": "Lactulose",
+        "correct": false
+      },
+      {
+        "text": "HBIG alone",
+        "correct": false
+      },
+      {
+        "text": "Routine steroids",
+        "correct": false
+      }
+    ],
+    "explanation": "Avoid inappropriate TACE in poor reserve or unsuitable vascular disease.",
+    "guideline": "EASL HCC 2025 and AASLD HCC 2023\nhttps://doi.org/10.1016/j.jhep.2024.08.028\nhttps://doi.org/10.1097/HEP.0000000000000466\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHCC-Q017",
+    "kind": "mcq",
+    "title": "What is radioembolization?",
+    "scenario": "What is radioembolization?",
+    "system": "Hepatocellular carcinoma",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is radioembolization?",
+        "answer": "Selective arterial delivery of radioactive microspheres. It is a locoregional option in selected patients."
+      }
+    ],
+    "options": [
+      {
+        "text": "Selective arterial delivery of radioactive microspheres",
+        "correct": true
+      },
+      {
+        "text": "Whole-body external radiation only",
+        "correct": false
+      },
+      {
+        "text": "Oral chemotherapy",
+        "correct": false
+      },
+      {
+        "text": "Portal vein vaccination",
+        "correct": false
+      }
+    ],
+    "explanation": "It is a locoregional option in selected patients.",
+    "guideline": "EASL HCC 2025 and AASLD HCC 2023\nhttps://doi.org/10.1016/j.jhep.2024.08.028\nhttps://doi.org/10.1097/HEP.0000000000000466\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHCC-Q018",
+    "kind": "mcq",
+    "title": "Which disease feature often shifts management toward systemic therapy?",
+    "scenario": "Which disease feature often shifts management toward systemic therapy?",
+    "system": "Hepatocellular carcinoma",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which disease feature often shifts management toward systemic therapy?",
+        "answer": "Macrovascular invasion or extrahepatic spread. Use multidisciplinary staging and liver assessment."
+      }
+    ],
+    "options": [
+      {
+        "text": "Macrovascular invasion or extrahepatic spread",
+        "correct": true
+      },
+      {
+        "text": "A single tiny curable lesion alone",
+        "correct": false
+      },
+      {
+        "text": "Normal AFP",
+        "correct": false
+      },
+      {
+        "text": "Resolved HAV",
+        "correct": false
+      }
+    ],
+    "explanation": "Use multidisciplinary staging and liver assessment.",
+    "guideline": "EASL HCC 2025 and AASLD HCC 2023\nhttps://doi.org/10.1016/j.jhep.2024.08.028\nhttps://doi.org/10.1097/HEP.0000000000000466\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHCC-Q019",
+    "kind": "mcq",
+    "title": "Before atezolizumab–bevacizumab, what bleeding issue needs assessment?",
+    "scenario": "Before atezolizumab–bevacizumab, what bleeding issue needs assessment?",
+    "system": "Hepatocellular carcinoma",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Before atezolizumab–bevacizumab, what bleeding issue needs assessment?",
+        "answer": "Varices and bleeding risk. Bevacizumab increases bleeding concern; manage high-risk varices."
+      }
+    ],
+    "options": [
+      {
+        "text": "Varices and bleeding risk",
+        "correct": true
+      },
+      {
+        "text": "Only dental colour",
+        "correct": false
+      },
+      {
+        "text": "Only urine pH",
+        "correct": false
+      },
+      {
+        "text": "Only anti-HAV",
+        "correct": false
+      }
+    ],
+    "explanation": "Bevacizumab increases bleeding concern; manage high-risk varices.",
+    "guideline": "EASL HCC 2025 and AASLD HCC 2023\nhttps://doi.org/10.1016/j.jhep.2024.08.028\nhttps://doi.org/10.1097/HEP.0000000000000466\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHCC-Q020",
+    "kind": "mcq",
+    "title": "Are all systemic HCC regimens suitable for decompensated cirrhosis?",
+    "scenario": "Are all systemic HCC regimens suitable for decompensated cirrhosis?",
+    "system": "Hepatocellular carcinoma",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Are all systemic HCC regimens suitable for decompensated cirrhosis?",
+        "answer": "No. Evidence is strongest in selected preserved-function populations."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes",
+        "correct": false
+      },
+      {
+        "text": "Only dose matters",
+        "correct": false
+      },
+      {
+        "text": "Liver function is irrelevant",
+        "correct": false
+      }
+    ],
+    "explanation": "Evidence is strongest in selected preserved-function populations.",
+    "guideline": "EASL HCC 2025 and AASLD HCC 2023\nhttps://doi.org/10.1016/j.jhep.2024.08.028\nhttps://doi.org/10.1097/HEP.0000000000000466\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHCC-Q021",
+    "kind": "mcq",
+    "title": "Why continue HBV antiviral therapy during HCC care when indicated?",
+    "scenario": "Why continue HBV antiviral therapy during HCC care when indicated?",
+    "system": "Hepatocellular carcinoma",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Why continue HBV antiviral therapy during HCC care when indicated?",
+        "answer": "Suppress HBV and reduce hepatic complications/reactivation. Treat virus and malignancy in parallel."
+      }
+    ],
+    "options": [
+      {
+        "text": "Suppress HBV and reduce hepatic complications/reactivation",
+        "correct": true
+      },
+      {
+        "text": "It replaces cancer treatment",
+        "correct": false
+      },
+      {
+        "text": "It shrinks every tumour",
+        "correct": false
+      },
+      {
+        "text": "It eliminates staging",
+        "correct": false
+      }
+    ],
+    "explanation": "Treat virus and malignancy in parallel.",
+    "guideline": "EASL HCC 2025 and AASLD HCC 2023\nhttps://doi.org/10.1016/j.jhep.2024.08.028\nhttps://doi.org/10.1097/HEP.0000000000000466\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHCC-Q022",
+    "kind": "mcq",
+    "title": "Does SVR after HCV treatment end surveillance in established cirrhosis?",
+    "scenario": "Does SVR after HCV treatment end surveillance in established cirrhosis?",
+    "system": "Hepatocellular carcinoma",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Does SVR after HCV treatment end surveillance in established cirrhosis?",
+        "answer": "No. Residual HCC risk persists."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes immediately",
+        "correct": false
+      },
+      {
+        "text": "Only if AFP is normal",
+        "correct": false
+      },
+      {
+        "text": "Only if ALT is normal",
+        "correct": false
+      }
+    ],
+    "explanation": "Residual HCC risk persists.",
+    "guideline": "EASL HCC 2025 and AASLD HCC 2023\nhttps://doi.org/10.1016/j.jhep.2024.08.028\nhttps://doi.org/10.1097/HEP.0000000000000466\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHCC-Q023",
+    "kind": "mcq",
+    "title": "Which finding excludes standard Milan eligibility?",
+    "scenario": "Which finding excludes standard Milan eligibility?",
+    "system": "Hepatocellular carcinoma",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which finding excludes standard Milan eligibility?",
+        "answer": "Extrahepatic metastasis. Metastatic disease changes treatment goals."
+      }
+    ],
+    "options": [
+      {
+        "text": "Extrahepatic metastasis",
+        "correct": true
+      },
+      {
+        "text": "One 2-cm lesion",
+        "correct": false
+      },
+      {
+        "text": "Two 2-cm lesions",
+        "correct": false
+      },
+      {
+        "text": "No vascular invasion",
+        "correct": false
+      }
+    ],
+    "explanation": "Metastatic disease changes treatment goals.",
+    "guideline": "EASL HCC 2025 and AASLD HCC 2023\nhttps://doi.org/10.1016/j.jhep.2024.08.028\nhttps://doi.org/10.1097/HEP.0000000000000466\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHCC-Q024",
+    "kind": "mcq",
+    "title": "Why is multidisciplinary review central?",
+    "scenario": "Why is multidisciplinary review central?",
+    "system": "Hepatocellular carcinoma",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Why is multidisciplinary review central?",
+        "answer": "Integrates transplant, surgery, radiology and oncology options. Repeated reassessment can change suitable treatment."
+      }
+    ],
+    "options": [
+      {
+        "text": "Integrates transplant, surgery, radiology and oncology options",
+        "correct": true
+      },
+      {
+        "text": "It replaces diagnostic evidence",
+        "correct": false
+      },
+      {
+        "text": "Only one therapy exists",
+        "correct": false
+      },
+      {
+        "text": "Age alone decides",
+        "correct": false
+      }
+    ],
+    "explanation": "Repeated reassessment can change suitable treatment.",
+    "guideline": "EASL HCC 2025 and AASLD HCC 2023\nhttps://doi.org/10.1016/j.jhep.2024.08.028\nhttps://doi.org/10.1097/HEP.0000000000000466\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHCC-Q025",
+    "kind": "mcq",
+    "title": "What is required after apparently curative HCC treatment?",
+    "scenario": "What is required after apparently curative HCC treatment?",
+    "system": "Hepatocellular carcinoma",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is required after apparently curative HCC treatment?",
+        "answer": "Structured recurrence surveillance. Recurrence risk remains substantial."
+      }
+    ],
+    "options": [
+      {
+        "text": "Structured recurrence surveillance",
+        "correct": true
+      },
+      {
+        "text": "No follow-up",
+        "correct": false
+      },
+      {
+        "text": "Only antibody testing",
+        "correct": false
+      },
+      {
+        "text": "Only symptom-based review",
+        "correct": false
+      }
+    ],
+    "explanation": "Recurrence risk remains substantial.",
+    "guideline": "EASL HCC 2025 and AASLD HCC 2023\nhttps://doi.org/10.1016/j.jhep.2024.08.028\nhttps://doi.org/10.1097/HEP.0000000000000466\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  }
+]

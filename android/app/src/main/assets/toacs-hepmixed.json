@@ -1,0 +1,3602 @@
+[
+  {
+    "id": "SV-HEPMIXED-Q001",
+    "kind": "mcq",
+    "title": "A traveller develops jaundice after contaminated food. HAV is mainly transmitted by which route?",
+    "scenario": "A traveller develops jaundice after contaminated food. HAV is mainly transmitted by which route?",
+    "system": "Hepatitis A",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "A traveller develops jaundice after contaminated food. HAV is mainly transmitted by which route?",
+        "answer": "Faeco-oral. Contaminated food, water and close personal contact transmit HAV."
+      }
+    ],
+    "options": [
+      {
+        "text": "Faeco-oral",
+        "correct": true
+      },
+      {
+        "text": "Airborne",
+        "correct": false
+      },
+      {
+        "text": "Sexual blood exposure only",
+        "correct": false
+      },
+      {
+        "text": "Mosquito bite",
+        "correct": false
+      }
+    ],
+    "explanation": "Contaminated food, water and close personal contact transmit HAV.",
+    "guideline": "CDC clinical care, updated October 2026\nhttps://www.cdc.gov/hepatitis-a/hcp/clinical-care/index.html\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPA-Q001"
+  },
+  {
+    "id": "SV-HEPMIXED-Q002",
+    "kind": "mcq",
+    "title": "Which finding requires urgent escalation in HAV?",
+    "scenario": "Which finding requires urgent escalation in HAV?",
+    "system": "Hepatitis A",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which finding requires urgent escalation in HAV?",
+        "answer": "Confusion with rising INR. Encephalopathy and coagulopathy suggest acute liver failure."
+      }
+    ],
+    "options": [
+      {
+        "text": "Confusion with rising INR",
+        "correct": true
+      },
+      {
+        "text": "Falling ALT alone with clinical recovery",
+        "correct": false
+      },
+      {
+        "text": "Isolated IgG positivity",
+        "correct": false
+      },
+      {
+        "text": "Normal glucose",
+        "correct": false
+      }
+    ],
+    "explanation": "Encephalopathy and coagulopathy suggest acute liver failure.",
+    "guideline": "CDC clinical care, updated October 2026\nhttps://www.cdc.gov/hepatitis-a/hcp/clinical-care/index.html\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPA-Q007"
+  },
+  {
+    "id": "SV-HEPMIXED-Q003",
+    "kind": "mcq",
+    "title": "Which statement about HAV vaccination in at-risk pregnancy is best?",
+    "scenario": "Which statement about HAV vaccination in at-risk pregnancy is best?",
+    "system": "Hepatitis A",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which statement about HAV vaccination in at-risk pregnancy is best?",
+        "answer": "It may be given when indicated. Inactivated HAV vaccination can be used after risk assessment."
+      }
+    ],
+    "options": [
+      {
+        "text": "It may be given when indicated",
+        "correct": true
+      },
+      {
+        "text": "It is a live vaccine prohibited in all pregnancy",
+        "correct": false
+      },
+      {
+        "text": "It treats fetal infection",
+        "correct": false
+      },
+      {
+        "text": "It replaces hygiene",
+        "correct": false
+      }
+    ],
+    "explanation": "Inactivated HAV vaccination can be used after risk assessment.",
+    "guideline": "CDC clinical care, updated October 2026\nhttps://www.cdc.gov/hepatitis-a/hcp/clinical-care/index.html\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPA-Q013"
+  },
+  {
+    "id": "SV-HEPMIXED-Q004",
+    "kind": "mcq",
+    "title": "What does isolated HAV IgM without compatible illness require?",
+    "scenario": "What does isolated HAV IgM without compatible illness require?",
+    "system": "Hepatitis A",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What does isolated HAV IgM without compatible illness require?",
+        "answer": "Clinical correlation and possible confirmation. False-positive or persistent IgM results can occur."
+      }
+    ],
+    "options": [
+      {
+        "text": "Clinical correlation and possible confirmation",
+        "correct": true
+      },
+      {
+        "text": "Automatic proof of an outbreak",
+        "correct": false
+      },
+      {
+        "text": "Lifelong antiviral treatment",
+        "correct": false
+      },
+      {
+        "text": "Immediate transplant listing",
+        "correct": false
+      }
+    ],
+    "explanation": "False-positive or persistent IgM results can occur.",
+    "guideline": "CDC clinical care, updated October 2026\nhttps://www.cdc.gov/hepatitis-a/hcp/clinical-care/index.html\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPA-Q021"
+  },
+  {
+    "id": "SV-HEPMIXED-Q005",
+    "kind": "mcq",
+    "title": "Which genome characterizes HBV?",
+    "scenario": "Which genome characterizes HBV?",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which genome characterizes HBV?",
+        "answer": "Partially double-stranded DNA. HBV is a hepadnavirus that replicates through reverse transcription."
+      }
+    ],
+    "options": [
+      {
+        "text": "Partially double-stranded DNA",
+        "correct": true
+      },
+      {
+        "text": "Positive-sense RNA only",
+        "correct": false
+      },
+      {
+        "text": "Segmented RNA",
+        "correct": false
+      },
+      {
+        "text": "Single-stranded circular RNA",
+        "correct": false
+      }
+    ],
+    "explanation": "HBV is a hepadnavirus that replicates through reverse transcription.",
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPB-Q001"
+  },
+  {
+    "id": "SV-HEPMIXED-Q006",
+    "kind": "mcq",
+    "title": "Is IgM anti-HBc absolutely specific for new acute HBV?",
+    "scenario": "Is IgM anti-HBc absolutely specific for new acute HBV?",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Is IgM anti-HBc absolutely specific for new acute HBV?",
+        "answer": "No; severe chronic flares can also be positive. Interpret titre and clinical history alongside previous results."
+      }
+    ],
+    "options": [
+      {
+        "text": "No; severe chronic flares can also be positive",
+        "correct": true
+      },
+      {
+        "text": "Yes in every setting",
+        "correct": false
+      },
+      {
+        "text": "It proves vaccination",
+        "correct": false
+      },
+      {
+        "text": "It excludes liver failure",
+        "correct": false
+      }
+    ],
+    "explanation": "Interpret titre and clinical history alongside previous results.",
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPB-Q007"
+  },
+  {
+    "id": "SV-HEPMIXED-Q007",
+    "kind": "mcq",
+    "title": "What confirms active HDV after a positive anti-HDV test?",
+    "scenario": "What confirms active HDV after a positive anti-HDV test?",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What confirms active HDV after a positive anti-HDV test?",
+        "answer": "HDV RNA. Antibody shows exposure, whereas RNA demonstrates active infection."
+      }
+    ],
+    "options": [
+      {
+        "text": "HDV RNA",
+        "correct": true
+      },
+      {
+        "text": "Anti-HBs alone",
+        "correct": false
+      },
+      {
+        "text": "HBV genotype alone",
+        "correct": false
+      },
+      {
+        "text": "AFP",
+        "correct": false
+      }
+    ],
+    "explanation": "Antibody shows exposure, whereas RNA demonstrates active infection.",
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPB-Q013"
+  },
+  {
+    "id": "SV-HEPMIXED-Q008",
+    "kind": "mcq",
+    "title": "Usual adult TAF dose for HBV is what?",
+    "scenario": "Usual adult TAF dose for HBV is what?",
+    "system": "Hepatitis B",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Usual adult TAF dose for HBV is what?",
+        "answer": "25 mg once daily with food. Use the licensed formulation and assess renal, hepatic and interaction restrictions."
+      }
+    ],
+    "options": [
+      {
+        "text": "25 mg once daily with food",
+        "correct": true
+      },
+      {
+        "text": "250 mg daily",
+        "correct": false
+      },
+      {
+        "text": "2.5 g weekly",
+        "correct": false
+      },
+      {
+        "text": "1 mg monthly",
+        "correct": false
+      }
+    ],
+    "explanation": "Use the licensed formulation and assess renal, hepatic and interaction restrictions.",
+    "guideline": "WHO 2024 and EASL 2025; recommendations are labelled by source\nhttps://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPB-Q021"
+  },
+  {
+    "id": "SV-HEPMIXED-Q009",
+    "kind": "mcq",
+    "title": "Which result establishes current HCV infection after a reactive antibody test?",
+    "scenario": "Which result establishes current HCV infection after a reactive antibody test?",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which result establishes current HCV infection after a reactive antibody test?",
+        "answer": "Detectable HCV RNA. Antibody indicates exposure; RNA establishes viraemia."
+      }
+    ],
+    "options": [
+      {
+        "text": "Detectable HCV RNA",
+        "correct": true
+      },
+      {
+        "text": "Anti-HCV alone",
+        "correct": false
+      },
+      {
+        "text": "Raised ALT alone",
+        "correct": false
+      },
+      {
+        "text": "Anti-HBs",
+        "correct": false
+      }
+    ],
+    "explanation": "Antibody indicates exposure; RNA establishes viraemia.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPC-Q001"
+  },
+  {
+    "id": "SV-HEPMIXED-Q010",
+    "kind": "mcq",
+    "title": "What is the usual adult SOF/VEL daily dose?",
+    "scenario": "What is the usual adult SOF/VEL daily dose?",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the usual adult SOF/VEL daily dose?",
+        "answer": "400 mg/100 mg. Fixed-dose SOF/VEL is 400/100 mg once daily."
+      }
+    ],
+    "options": [
+      {
+        "text": "400 mg/100 mg",
+        "correct": true
+      },
+      {
+        "text": "300 mg/120 mg",
+        "correct": false
+      },
+      {
+        "text": "25 mg/200 mg",
+        "correct": false
+      },
+      {
+        "text": "600 mg/50 mg",
+        "correct": false
+      }
+    ],
+    "explanation": "Fixed-dose SOF/VEL is 400/100 mg once daily.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPC-Q007"
+  },
+  {
+    "id": "SV-HEPMIXED-Q011",
+    "kind": "mcq",
+    "title": "What must be reviewed before prescribing DAAs?",
+    "scenario": "What must be reviewed before prescribing DAAs?",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What must be reviewed before prescribing DAAs?",
+        "answer": "All medicines and supplements for interactions. Acid suppressants, anticonvulsants, rifamycins and supplements may interact."
+      }
+    ],
+    "options": [
+      {
+        "text": "All medicines and supplements for interactions",
+        "correct": true
+      },
+      {
+        "text": "Only antibiotics",
+        "correct": false
+      },
+      {
+        "text": "Only injectable drugs",
+        "correct": false
+      },
+      {
+        "text": "Only the last prescription",
+        "correct": false
+      }
+    ],
+    "explanation": "Acid suppressants, anticonvulsants, rifamycins and supplements may interact.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPC-Q013"
+  },
+  {
+    "id": "SV-HEPMIXED-Q012",
+    "kind": "mcq",
+    "title": "Is an effective routinely available HCV vaccine established?",
+    "scenario": "Is an effective routinely available HCV vaccine established?",
+    "system": "Hepatitis C",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Is an effective routinely available HCV vaccine established?",
+        "answer": "No. Vaccinate susceptible patients against HAV/HBV, not HCV."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes as part of HBV vaccine",
+        "correct": false
+      },
+      {
+        "text": "Yes as part of HAV vaccine",
+        "correct": false
+      },
+      {
+        "text": "Yes after one DAA dose",
+        "correct": false
+      }
+    ],
+    "explanation": "Vaccinate susceptible patients against HAV/HBV, not HCV.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPC-Q021"
+  },
+  {
+    "id": "SV-HEPMIXED-Q013",
+    "kind": "mcq",
+    "title": "Which virus is required for production of infectious HDV particles?",
+    "scenario": "Which virus is required for production of infectious HDV particles?",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which virus is required for production of infectious HDV particles?",
+        "answer": "HBV. HDV uses hepatitis B surface antigen as its envelope."
+      }
+    ],
+    "options": [
+      {
+        "text": "HBV",
+        "correct": true
+      },
+      {
+        "text": "HAV",
+        "correct": false
+      },
+      {
+        "text": "HCV",
+        "correct": false
+      },
+      {
+        "text": "HEV",
+        "correct": false
+      }
+    ],
+    "explanation": "HDV uses hepatitis B surface antigen as its envelope.",
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPD-Q001"
+  },
+  {
+    "id": "SV-HEPMIXED-Q014",
+    "kind": "mcq",
+    "title": "Which test confirms active HDV replication?",
+    "scenario": "Which test confirms active HDV replication?",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which test confirms active HDV replication?",
+        "answer": "HDV RNA. Antibody can reflect past exposure; RNA confirms viraemia."
+      }
+    ],
+    "options": [
+      {
+        "text": "HDV RNA",
+        "correct": true
+      },
+      {
+        "text": "Anti-HDV alone",
+        "correct": false
+      },
+      {
+        "text": "HBV DNA alone",
+        "correct": false
+      },
+      {
+        "text": "ALT alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Antibody can reflect past exposure; RNA confirms viraemia.",
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPD-Q007"
+  },
+  {
+    "id": "SV-HEPMIXED-Q015",
+    "kind": "mcq",
+    "title": "Which route transmits HDV efficiently?",
+    "scenario": "Which route transmits HDV efficiently?",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which route transmits HDV efficiently?",
+        "answer": "Blood exposure. Transmission resembles HBV and includes sexual exposure."
+      }
+    ],
+    "options": [
+      {
+        "text": "Blood exposure",
+        "correct": true
+      },
+      {
+        "text": "Cooked food",
+        "correct": false
+      },
+      {
+        "text": "Mosquito bites",
+        "correct": false
+      },
+      {
+        "text": "Airborne droplets",
+        "correct": false
+      }
+    ],
+    "explanation": "Transmission resembles HBV and includes sexual exposure.",
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPD-Q013"
+  },
+  {
+    "id": "SV-HEPMIXED-Q016",
+    "kind": "mcq",
+    "title": "What is bulevirtide's main mechanism?",
+    "scenario": "What is bulevirtide's main mechanism?",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is bulevirtide's main mechanism?",
+        "answer": "Blocks NTCP-mediated viral entry. Entry blockade limits infection of additional hepatocytes."
+      }
+    ],
+    "options": [
+      {
+        "text": "Blocks NTCP-mediated viral entry",
+        "correct": true
+      },
+      {
+        "text": "Inhibits gastric acid",
+        "correct": false
+      },
+      {
+        "text": "Destroys all cccDNA",
+        "correct": false
+      },
+      {
+        "text": "Acts as a vaccine",
+        "correct": false
+      }
+    ],
+    "explanation": "Entry blockade limits infection of additional hepatocytes.",
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPD-Q021"
+  },
+  {
+    "id": "SV-HEPMIXED-Q017",
+    "kind": "mcq",
+    "title": "What is the usual route of epidemic HEV transmission?",
+    "scenario": "What is the usual route of epidemic HEV transmission?",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the usual route of epidemic HEV transmission?",
+        "answer": "Faecal–oral through contaminated water. Unsafe water drives large outbreaks."
+      }
+    ],
+    "options": [
+      {
+        "text": "Faecal–oral through contaminated water",
+        "correct": true
+      },
+      {
+        "text": "Airborne spread",
+        "correct": false
+      },
+      {
+        "text": "Mosquito bites",
+        "correct": false
+      },
+      {
+        "text": "Intact skin contact",
+        "correct": false
+      }
+    ],
+    "explanation": "Unsafe water drives large outbreaks.",
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPE-Q001"
+  },
+  {
+    "id": "SV-HEPMIXED-Q018",
+    "kind": "mcq",
+    "title": "Which test directly demonstrates HEV replication?",
+    "scenario": "Which test directly demonstrates HEV replication?",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which test directly demonstrates HEV replication?",
+        "answer": "HEV RNA. RNA is especially important in immunosuppression."
+      }
+    ],
+    "options": [
+      {
+        "text": "HEV RNA",
+        "correct": true
+      },
+      {
+        "text": "Anti-HEV IgG alone",
+        "correct": false
+      },
+      {
+        "text": "ALT alone",
+        "correct": false
+      },
+      {
+        "text": "AFP",
+        "correct": false
+      }
+    ],
+    "explanation": "RNA is especially important in immunosuppression.",
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPE-Q007"
+  },
+  {
+    "id": "SV-HEPMIXED-Q019",
+    "kind": "mcq",
+    "title": "Which genotypes account for most recognized chronic HEV infection?",
+    "scenario": "Which genotypes account for most recognized chronic HEV infection?",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which genotypes account for most recognized chronic HEV infection?",
+        "answer": "3 and 4. Chronicity is chiefly described with zoonotic genotypes in immunosuppression."
+      }
+    ],
+    "options": [
+      {
+        "text": "3 and 4",
+        "correct": true
+      },
+      {
+        "text": "Only 1",
+        "correct": false
+      },
+      {
+        "text": "Only 2",
+        "correct": false
+      },
+      {
+        "text": "No genotype can persist",
+        "correct": false
+      }
+    ],
+    "explanation": "Chronicity is chiefly described with zoonotic genotypes in immunosuppression.",
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPE-Q013"
+  },
+  {
+    "id": "SV-HEPMIXED-Q020",
+    "kind": "mcq",
+    "title": "Is ribavirin appropriate for HEV during pregnancy?",
+    "scenario": "Is ribavirin appropriate for HEV during pregnancy?",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Is ribavirin appropriate for HEV during pregnancy?",
+        "answer": "No, it is teratogenic. Pregnancy care is supportive with timely escalation."
+      }
+    ],
+    "options": [
+      {
+        "text": "No, it is teratogenic",
+        "correct": true
+      },
+      {
+        "text": "Yes routinely",
+        "correct": false
+      },
+      {
+        "text": "Only during the third trimester",
+        "correct": false
+      },
+      {
+        "text": "Only if jaundice is absent",
+        "correct": false
+      }
+    ],
+    "explanation": "Pregnancy care is supportive with timely escalation.",
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPE-Q021"
+  },
+  {
+    "id": "SV-HEPMIXED-Q021",
+    "kind": "mcq",
+    "title": "Which background commonly predisposes to HCC?",
+    "scenario": "Which background commonly predisposes to HCC?",
+    "system": "Hepatocellular carcinoma",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which background commonly predisposes to HCC?",
+        "answer": "Cirrhosis. Multiple chronic liver diseases increase risk."
+      }
+    ],
+    "options": [
+      {
+        "text": "Cirrhosis",
+        "correct": true
+      },
+      {
+        "text": "Isolated Gilbert syndrome",
+        "correct": false
+      },
+      {
+        "text": "Simple hepatic cyst alone",
+        "correct": false
+      },
+      {
+        "text": "Resolved HAV alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Multiple chronic liver diseases increase risk.",
+    "guideline": "EASL HCC 2025 and AASLD HCC 2023\nhttps://doi.org/10.1016/j.jhep.2024.08.028\nhttps://doi.org/10.1097/HEP.0000000000000466\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPHCC-Q001"
+  },
+  {
+    "id": "SV-HEPMIXED-Q022",
+    "kind": "mcq",
+    "title": "Which enhancement pattern is typical of HCC in an at-risk liver?",
+    "scenario": "Which enhancement pattern is typical of HCC in an at-risk liver?",
+    "system": "Hepatocellular carcinoma",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which enhancement pattern is typical of HCC in an at-risk liver?",
+        "answer": "Arterial hyperenhancement with appropriate washout. Use validated imaging criteria and lesion size context."
+      }
+    ],
+    "options": [
+      {
+        "text": "Arterial hyperenhancement with appropriate washout",
+        "correct": true
+      },
+      {
+        "text": "Only delayed uniform enhancement",
+        "correct": false
+      },
+      {
+        "text": "No vascularity always",
+        "correct": false
+      },
+      {
+        "text": "Gas in every lesion",
+        "correct": false
+      }
+    ],
+    "explanation": "Use validated imaging criteria and lesion size context.",
+    "guideline": "EASL HCC 2025 and AASLD HCC 2023\nhttps://doi.org/10.1016/j.jhep.2024.08.028\nhttps://doi.org/10.1097/HEP.0000000000000466\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPHCC-Q007"
+  },
+  {
+    "id": "SV-HEPMIXED-Q023",
+    "kind": "mcq",
+    "title": "Which treatment is useful for selected small early tumours?",
+    "scenario": "Which treatment is useful for selected small early tumours?",
+    "system": "Hepatocellular carcinoma",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which treatment is useful for selected small early tumours?",
+        "answer": "Thermal ablation. Suitability depends on size, location and expertise."
+      }
+    ],
+    "options": [
+      {
+        "text": "Thermal ablation",
+        "correct": true
+      },
+      {
+        "text": "Routine whole-liver biopsy",
+        "correct": false
+      },
+      {
+        "text": "Antibiotics alone",
+        "correct": false
+      },
+      {
+        "text": "ERCP",
+        "correct": false
+      }
+    ],
+    "explanation": "Suitability depends on size, location and expertise.",
+    "guideline": "EASL HCC 2025 and AASLD HCC 2023\nhttps://doi.org/10.1016/j.jhep.2024.08.028\nhttps://doi.org/10.1097/HEP.0000000000000466\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPHCC-Q013"
+  },
+  {
+    "id": "SV-HEPMIXED-Q024",
+    "kind": "mcq",
+    "title": "Why continue HBV antiviral therapy during HCC care when indicated?",
+    "scenario": "Why continue HBV antiviral therapy during HCC care when indicated?",
+    "system": "Hepatocellular carcinoma",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Why continue HBV antiviral therapy during HCC care when indicated?",
+        "answer": "Suppress HBV and reduce hepatic complications/reactivation. Treat virus and malignancy in parallel."
+      }
+    ],
+    "options": [
+      {
+        "text": "Suppress HBV and reduce hepatic complications/reactivation",
+        "correct": true
+      },
+      {
+        "text": "It replaces cancer treatment",
+        "correct": false
+      },
+      {
+        "text": "It shrinks every tumour",
+        "correct": false
+      },
+      {
+        "text": "It eliminates staging",
+        "correct": false
+      }
+    ],
+    "explanation": "Treat virus and malignancy in parallel.",
+    "guideline": "EASL HCC 2025 and AASLD HCC 2023\nhttps://doi.org/10.1016/j.jhep.2024.08.028\nhttps://doi.org/10.1097/HEP.0000000000000466\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPHCC-Q021"
+  },
+  {
+    "id": "SV-HEPMIXED-Q025",
+    "kind": "mcq",
+    "title": "Which event should prompt transplant referral in cirrhosis?",
+    "scenario": "Which event should prompt transplant referral in cirrhosis?",
+    "system": "Liver transplantation",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which event should prompt transplant referral in cirrhosis?",
+        "answer": "First significant decompensation. Referral need not wait for terminal illness."
+      }
+    ],
+    "options": [
+      {
+        "text": "First significant decompensation",
+        "correct": true
+      },
+      {
+        "text": "Only isolated anti-HBs",
+        "correct": false
+      },
+      {
+        "text": "Only uncomplicated HAV",
+        "correct": false
+      },
+      {
+        "text": "Only mild steatosis",
+        "correct": false
+      }
+    ],
+    "explanation": "Referral need not wait for terminal illness.",
+    "guideline": "AASLD transplant resources; ACG alcohol-associated liver disease 2024\nhttps://www.aasld.org/practice-guidelines/liver-transplantation-adult\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPTRANSPLANT-Q001"
+  },
+  {
+    "id": "SV-HEPMIXED-Q026",
+    "kind": "mcq",
+    "title": "What infection issue generally delays transplantation?",
+    "scenario": "What infection issue generally delays transplantation?",
+    "system": "Liver transplantation",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What infection issue generally delays transplantation?",
+        "answer": "Uncontrolled active infection. Stabilize infection before transplantation when feasible."
+      }
+    ],
+    "options": [
+      {
+        "text": "Uncontrolled active infection",
+        "correct": true
+      },
+      {
+        "text": "Remote cured infection",
+        "correct": false
+      },
+      {
+        "text": "Past HAV vaccination",
+        "correct": false
+      },
+      {
+        "text": "Positive anti-HBs",
+        "correct": false
+      }
+    ],
+    "explanation": "Stabilize infection before transplantation when feasible.",
+    "guideline": "AASLD transplant resources; ACG alcohol-associated liver disease 2024\nhttps://www.aasld.org/practice-guidelines/liver-transplantation-adult\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPTRANSPLANT-Q007"
+  },
+  {
+    "id": "SV-HEPMIXED-Q027",
+    "kind": "mcq",
+    "title": "What is a common maintenance immunosuppressant?",
+    "scenario": "What is a common maintenance immunosuppressant?",
+    "system": "Liver transplantation",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is a common maintenance immunosuppressant?",
+        "answer": "Tacrolimus. Regimens are individualized and often combined."
+      }
+    ],
+    "options": [
+      {
+        "text": "Tacrolimus",
+        "correct": true
+      },
+      {
+        "text": "Lactulose alone",
+        "correct": false
+      },
+      {
+        "text": "Tenofovir alone",
+        "correct": false
+      },
+      {
+        "text": "Ribavirin alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Regimens are individualized and often combined.",
+    "guideline": "AASLD transplant resources; ACG alcohol-associated liver disease 2024\nhttps://www.aasld.org/practice-guidelines/liver-transplantation-adult\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPTRANSPLANT-Q013"
+  },
+  {
+    "id": "SV-HEPMIXED-Q028",
+    "kind": "mcq",
+    "title": "Can HCV be treated after transplantation?",
+    "scenario": "Can HCV be treated after transplantation?",
+    "system": "Liver transplantation",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Can HCV be treated after transplantation?",
+        "answer": "Yes, with interaction-aware DAAs. Check calcineurin-inhibitor interactions."
+      }
+    ],
+    "options": [
+      {
+        "text": "Yes, with interaction-aware DAAs",
+        "correct": true
+      },
+      {
+        "text": "Never",
+        "correct": false
+      },
+      {
+        "text": "Only with lifelong interferon",
+        "correct": false
+      },
+      {
+        "text": "Only by retransplantation",
+        "correct": false
+      }
+    ],
+    "explanation": "Check calcineurin-inhibitor interactions.",
+    "guideline": "AASLD transplant resources; ACG alcohol-associated liver disease 2024\nhttps://www.aasld.org/practice-guidelines/liver-transplantation-adult\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPTRANSPLANT-Q021"
+  },
+  {
+    "id": "SV-HEPMIXED-Q029",
+    "kind": "mcq",
+    "title": "When is liver biopsy most useful?",
+    "scenario": "When is liver biopsy most useful?",
+    "system": "Liver biopsy",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "When is liver biopsy most useful?",
+        "answer": "When histology is likely to change diagnosis or management. Use noninvasive tests where adequate."
+      }
+    ],
+    "options": [
+      {
+        "text": "When histology is likely to change diagnosis or management",
+        "correct": true
+      },
+      {
+        "text": "Every mildly raised ALT automatically",
+        "correct": false
+      },
+      {
+        "text": "Every positive anti-HBs",
+        "correct": false
+      },
+      {
+        "text": "Every simple cyst",
+        "correct": false
+      }
+    ],
+    "explanation": "Use noninvasive tests where adequate.",
+    "guideline": "BSG/RCR/RCP liver biopsy guideline 2020, reviewed 2024\nhttps://www.bsg.org.uk/clinical-resource/guidelines-on-the-use-of-liver-biopsy/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPBIOPSY-Q001"
+  },
+  {
+    "id": "SV-HEPMIXED-Q030",
+    "kind": "mcq",
+    "title": "What does INR alone poorly predict in cirrhosis?",
+    "scenario": "What does INR alone poorly predict in cirrhosis?",
+    "system": "Liver biopsy",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What does INR alone poorly predict in cirrhosis?",
+        "answer": "Procedural bleeding risk. Haemostasis is rebalanced and complex."
+      }
+    ],
+    "options": [
+      {
+        "text": "Procedural bleeding risk",
+        "correct": true
+      },
+      {
+        "text": "Presence of anti-HBs",
+        "correct": false
+      },
+      {
+        "text": "Blood group",
+        "correct": false
+      },
+      {
+        "text": "HCV genotype",
+        "correct": false
+      }
+    ],
+    "explanation": "Haemostasis is rebalanced and complex.",
+    "guideline": "BSG/RCR/RCP liver biopsy guideline 2020, reviewed 2024\nhttps://www.bsg.org.uk/clinical-resource/guidelines-on-the-use-of-liver-biopsy/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPBIOPSY-Q007"
+  },
+  {
+    "id": "SV-HEPMIXED-Q031",
+    "kind": "mcq",
+    "title": "Is biopsy mandatory for typical AMA-positive cholestatic PBC?",
+    "scenario": "Is biopsy mandatory for typical AMA-positive cholestatic PBC?",
+    "system": "Liver biopsy",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Is biopsy mandatory for typical AMA-positive cholestatic PBC?",
+        "answer": "Usually no. Biopsy is useful for atypical disease or overlap."
+      }
+    ],
+    "options": [
+      {
+        "text": "Usually no",
+        "correct": true
+      },
+      {
+        "text": "Yes in every case",
+        "correct": false
+      },
+      {
+        "text": "Only if ALP normal",
+        "correct": false
+      },
+      {
+        "text": "Only after treatment",
+        "correct": false
+      }
+    ],
+    "explanation": "Biopsy is useful for atypical disease or overlap.",
+    "guideline": "BSG/RCR/RCP liver biopsy guideline 2020, reviewed 2024\nhttps://www.bsg.org.uk/clinical-resource/guidelines-on-the-use-of-liver-biopsy/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPBIOPSY-Q013"
+  },
+  {
+    "id": "SV-HEPMIXED-Q032",
+    "kind": "mcq",
+    "title": "Can a negative biopsy fully exclude a focal tumour?",
+    "scenario": "Can a negative biopsy fully exclude a focal tumour?",
+    "system": "Liver biopsy",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Can a negative biopsy fully exclude a focal tumour?",
+        "answer": "No. Sampling may miss the lesion."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes always",
+        "correct": false
+      },
+      {
+        "text": "Only if AFP normal",
+        "correct": false
+      },
+      {
+        "text": "Only if lesion small",
+        "correct": false
+      }
+    ],
+    "explanation": "Sampling may miss the lesion.",
+    "guideline": "BSG/RCR/RCP liver biopsy guideline 2020, reviewed 2024\nhttps://www.bsg.org.uk/clinical-resource/guidelines-on-the-use-of-liver-biopsy/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPBIOPSY-Q021"
+  },
+  {
+    "id": "SV-HEPMIXED-Q033",
+    "kind": "mcq",
+    "title": "What does TIPS connect?",
+    "scenario": "What does TIPS connect?",
+    "system": "TIPS",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What does TIPS connect?",
+        "answer": "Portal vein to hepatic venous circulation. The intrahepatic shunt decompresses portal pressure."
+      }
+    ],
+    "options": [
+      {
+        "text": "Portal vein to hepatic venous circulation",
+        "correct": true
+      },
+      {
+        "text": "Hepatic artery to bile duct",
+        "correct": false
+      },
+      {
+        "text": "Aorta to stomach",
+        "correct": false
+      },
+      {
+        "text": "Renal vein to bladder",
+        "correct": false
+      }
+    ],
+    "explanation": "The intrahepatic shunt decompresses portal pressure.",
+    "guideline": "EASL TIPS 2025\nhttps://easlcampus.eu/sites/default/files/2025-04/EASL_CPG_on_TIPS.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPTIPS-Q001"
+  },
+  {
+    "id": "SV-HEPMIXED-Q034",
+    "kind": "mcq",
+    "title": "What infection status argues against elective TIPS?",
+    "scenario": "What infection status argues against elective TIPS?",
+    "system": "TIPS",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What infection status argues against elective TIPS?",
+        "answer": "Uncontrolled systemic infection. Treat infection before elective intervention."
+      }
+    ],
+    "options": [
+      {
+        "text": "Uncontrolled systemic infection",
+        "correct": true
+      },
+      {
+        "text": "Remote treated infection",
+        "correct": false
+      },
+      {
+        "text": "Past vaccination",
+        "correct": false
+      },
+      {
+        "text": "Resolved viral illness",
+        "correct": false
+      }
+    ],
+    "explanation": "Treat infection before elective intervention.",
+    "guideline": "EASL TIPS 2025\nhttps://easlcampus.eu/sites/default/files/2025-04/EASL_CPG_on_TIPS.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPTIPS-Q007"
+  },
+  {
+    "id": "SV-HEPMIXED-Q035",
+    "kind": "mcq",
+    "title": "Who is a classic high-risk bleeding candidate?",
+    "scenario": "Who is a classic high-risk bleeding candidate?",
+    "system": "TIPS",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Who is a classic high-risk bleeding candidate?",
+        "answer": "Child C 10–13. Child B above 7 with active bleeding is another key group."
+      }
+    ],
+    "options": [
+      {
+        "text": "Child C 10–13",
+        "correct": true
+      },
+      {
+        "text": "Every Child A without bleeding",
+        "correct": false
+      },
+      {
+        "text": "Only isolated steatosis",
+        "correct": false
+      },
+      {
+        "text": "Only normal INR",
+        "correct": false
+      }
+    ],
+    "explanation": "Child B above 7 with active bleeding is another key group.",
+    "guideline": "EASL TIPS 2025\nhttps://easlcampus.eu/sites/default/files/2025-04/EASL_CPG_on_TIPS.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPTIPS-Q013"
+  },
+  {
+    "id": "SV-HEPMIXED-Q036",
+    "kind": "mcq",
+    "title": "Why does advanced liver failure increase TIPS risk?",
+    "scenario": "Why does advanced liver failure increase TIPS risk?",
+    "system": "TIPS",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Why does advanced liver failure increase TIPS risk?",
+        "answer": "Further loss of effective hepatic perfusion may worsen function. Assess bilirubin, MELD and overall reserve."
+      }
+    ],
+    "options": [
+      {
+        "text": "Further loss of effective hepatic perfusion may worsen function",
+        "correct": true
+      },
+      {
+        "text": "It makes the procedure risk-free",
+        "correct": false
+      },
+      {
+        "text": "It prevents HE",
+        "correct": false
+      },
+      {
+        "text": "It guarantees regeneration",
+        "correct": false
+      }
+    ],
+    "explanation": "Assess bilirubin, MELD and overall reserve.",
+    "guideline": "EASL TIPS 2025\nhttps://easlcampus.eu/sites/default/files/2025-04/EASL_CPG_on_TIPS.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPTIPS-Q021"
+  },
+  {
+    "id": "SV-HEPMIXED-Q037",
+    "kind": "mcq",
+    "title": "What is the first diagnostic procedure for new accessible ascites?",
+    "scenario": "What is the first diagnostic procedure for new accessible ascites?",
+    "system": "Ascites & hydrothorax",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the first diagnostic procedure for new accessible ascites?",
+        "answer": "Diagnostic paracentesis. Establish cause and exclude infection."
+      }
+    ],
+    "options": [
+      {
+        "text": "Diagnostic paracentesis",
+        "correct": true
+      },
+      {
+        "text": "Empirical steroids",
+        "correct": false
+      },
+      {
+        "text": "Immediate TIPS for all",
+        "correct": false
+      },
+      {
+        "text": "AFP alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Establish cause and exclude infection.",
+    "guideline": "AASLD ascites/SBP guidance 2021; HRS updates are in the HRS module\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPASCITES-Q001"
+  },
+  {
+    "id": "SV-HEPMIXED-Q038",
+    "kind": "mcq",
+    "title": "How should ascitic fluid be cultured?",
+    "scenario": "How should ascitic fluid be cultured?",
+    "system": "Ascites & hydrothorax",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "How should ascitic fluid be cultured?",
+        "answer": "Bedside inoculation into blood culture bottles. This improves microbiological yield."
+      }
+    ],
+    "options": [
+      {
+        "text": "Bedside inoculation into blood culture bottles",
+        "correct": true
+      },
+      {
+        "text": "Only a dry swab",
+        "correct": false
+      },
+      {
+        "text": "Freeze without culture",
+        "correct": false
+      },
+      {
+        "text": "Wait for antibiotics to finish",
+        "correct": false
+      }
+    ],
+    "explanation": "This improves microbiological yield.",
+    "guideline": "AASLD ascites/SBP guidance 2021; HRS updates are in the HRS module\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPASCITES-Q007"
+  },
+  {
+    "id": "SV-HEPMIXED-Q039",
+    "kind": "mcq",
+    "title": "Which adverse effect is characteristic of spironolactone?",
+    "scenario": "Which adverse effect is characteristic of spironolactone?",
+    "system": "Ascites & hydrothorax",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which adverse effect is characteristic of spironolactone?",
+        "answer": "Hyperkalaemia and gynaecomastia. Monitor potassium and tolerability."
+      }
+    ],
+    "options": [
+      {
+        "text": "Hyperkalaemia and gynaecomastia",
+        "correct": true
+      },
+      {
+        "text": "Severe hypokalaemia invariably",
+        "correct": false
+      },
+      {
+        "text": "Ototoxicity exclusively",
+        "correct": false
+      },
+      {
+        "text": "Hypoglycaemia universally",
+        "correct": false
+      }
+    ],
+    "explanation": "Monitor potassium and tolerability.",
+    "guideline": "AASLD ascites/SBP guidance 2021; HRS updates are in the HRS module\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPASCITES-Q013"
+  },
+  {
+    "id": "SV-HEPMIXED-Q040",
+    "kind": "mcq",
+    "title": "What should new AKI during diuretics prompt?",
+    "scenario": "What should new AKI during diuretics prompt?",
+    "system": "Ascites & hydrothorax",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What should new AKI during diuretics prompt?",
+        "answer": "Stop/reassess diuretics and evaluate volume, infection and nephrotoxins. Identify reversible causes promptly."
+      }
+    ],
+    "options": [
+      {
+        "text": "Stop/reassess diuretics and evaluate volume, infection and nephrotoxins",
+        "correct": true
+      },
+      {
+        "text": "Automatically double diuretics",
+        "correct": false
+      },
+      {
+        "text": "Ignore creatinine",
+        "correct": false
+      },
+      {
+        "text": "Give NSAIDs",
+        "correct": false
+      }
+    ],
+    "explanation": "Identify reversible causes promptly.",
+    "guideline": "AASLD ascites/SBP guidance 2021; HRS updates are in the HRS module\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPASCITES-Q021"
+  },
+  {
+    "id": "SV-HEPMIXED-Q041",
+    "kind": "mcq",
+    "title": "Which pressure state drives oesophageal varices?",
+    "scenario": "Which pressure state drives oesophageal varices?",
+    "system": "Varices & portal hypertension",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which pressure state drives oesophageal varices?",
+        "answer": "Portal hypertension. Collateral veins form under increased portal pressure."
+      }
+    ],
+    "options": [
+      {
+        "text": "Portal hypertension",
+        "correct": true
+      },
+      {
+        "text": "Systemic hypotension alone",
+        "correct": false
+      },
+      {
+        "text": "Low portal pressure",
+        "correct": false
+      },
+      {
+        "text": "Isolated hypercalcaemia",
+        "correct": false
+      }
+    ],
+    "explanation": "Collateral veins form under increased portal pressure.",
+    "guideline": "AASLD portal hypertension guidance 2024\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPVARICES-Q001"
+  },
+  {
+    "id": "SV-HEPMIXED-Q042",
+    "kind": "mcq",
+    "title": "What is the first priority in suspected acute variceal bleeding?",
+    "scenario": "What is the first priority in suspected acute variceal bleeding?",
+    "system": "Varices & portal hypertension",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the first priority in suspected acute variceal bleeding?",
+        "answer": "Resuscitation and airway assessment. Stabilize before definitive endoscopic care."
+      }
+    ],
+    "options": [
+      {
+        "text": "Resuscitation and airway assessment",
+        "correct": true
+      },
+      {
+        "text": "Outpatient ultrasound next month",
+        "correct": false
+      },
+      {
+        "text": "Immediate oral iron alone",
+        "correct": false
+      },
+      {
+        "text": "Routine discharge",
+        "correct": false
+      }
+    ],
+    "explanation": "Stabilize before definitive endoscopic care.",
+    "guideline": "AASLD portal hypertension guidance 2024\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPVARICES-Q007"
+  },
+  {
+    "id": "SV-HEPMIXED-Q043",
+    "kind": "mcq",
+    "title": "When should endoscopy generally occur after stabilization?",
+    "scenario": "When should endoscopy generally occur after stabilization?",
+    "system": "Varices & portal hypertension",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "When should endoscopy generally occur after stabilization?",
+        "answer": "Within 12 hours. Urgent assessment enables haemostasis."
+      }
+    ],
+    "options": [
+      {
+        "text": "Within 12 hours",
+        "correct": true
+      },
+      {
+        "text": "After 3 weeks",
+        "correct": false
+      },
+      {
+        "text": "Only after haemoglobin normalizes",
+        "correct": false
+      },
+      {
+        "text": "Never during admission",
+        "correct": false
+      }
+    ],
+    "explanation": "Urgent assessment enables haemostasis.",
+    "guideline": "AASLD portal hypertension guidance 2024\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPVARICES-Q013"
+  },
+  {
+    "id": "SV-HEPMIXED-Q044",
+    "kind": "mcq",
+    "title": "When should NSBBs be reduced or held in decompensated disease?",
+    "scenario": "When should NSBBs be reduced or held in decompensated disease?",
+    "system": "Varices & portal hypertension",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "When should NSBBs be reduced or held in decompensated disease?",
+        "answer": "Persistent hypotension or HRS-AKI. Reassess and restart if haemodynamics recover."
+      }
+    ],
+    "options": [
+      {
+        "text": "Persistent hypotension or HRS-AKI",
+        "correct": true
+      },
+      {
+        "text": "Any positive HBsAg",
+        "correct": false
+      },
+      {
+        "text": "Any stable platelet reduction",
+        "correct": false
+      },
+      {
+        "text": "Any history of vaccination",
+        "correct": false
+      }
+    ],
+    "explanation": "Reassess and restart if haemodynamics recover.",
+    "guideline": "AASLD portal hypertension guidance 2024\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPVARICES-Q021"
+  },
+  {
+    "id": "SV-HEPMIXED-Q045",
+    "kind": "mcq",
+    "title": "What is hepatic encephalopathy?",
+    "scenario": "What is hepatic encephalopathy?",
+    "system": "Hepatic encephalopathy",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is hepatic encephalopathy?",
+        "answer": "Brain dysfunction from liver insufficiency or portosystemic shunting. Alternative causes of altered consciousness must be excluded."
+      }
+    ],
+    "options": [
+      {
+        "text": "Brain dysfunction from liver insufficiency or portosystemic shunting",
+        "correct": true
+      },
+      {
+        "text": "Every delirium in a jaundiced patient",
+        "correct": false
+      },
+      {
+        "text": "A primary brain tumour",
+        "correct": false
+      },
+      {
+        "text": "Isolated peripheral neuropathy",
+        "correct": false
+      }
+    ],
+    "explanation": "Alternative causes of altered consciousness must be excluded.",
+    "guideline": "ACG hepatic encephalopathy 2026; established AASLD/EASL principles\nhttps://doi.org/10.14309/AJG.0000000000003899\nhttps://www.aasld.org/practice-guidelines/hepatic-encephalopathy\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPENCEPH-Q001"
+  },
+  {
+    "id": "SV-HEPMIXED-Q046",
+    "kind": "mcq",
+    "title": "What stool target is usual with maintenance lactulose?",
+    "scenario": "What stool target is usual with maintenance lactulose?",
+    "system": "Hepatic encephalopathy",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What stool target is usual with maintenance lactulose?",
+        "answer": "2–3 soft stools daily. Excess diarrhoea causes dehydration and may worsen HE."
+      }
+    ],
+    "options": [
+      {
+        "text": "2–3 soft stools daily",
+        "correct": true
+      },
+      {
+        "text": "10 watery stools hourly",
+        "correct": false
+      },
+      {
+        "text": "No stool for a week",
+        "correct": false
+      },
+      {
+        "text": "One stool monthly",
+        "correct": false
+      }
+    ],
+    "explanation": "Excess diarrhoea causes dehydration and may worsen HE.",
+    "guideline": "ACG hepatic encephalopathy 2026; established AASLD/EASL principles\nhttps://doi.org/10.14309/AJG.0000000000003899\nhttps://www.aasld.org/practice-guidelines/hepatic-encephalopathy\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPENCEPH-Q007"
+  },
+  {
+    "id": "SV-HEPMIXED-Q047",
+    "kind": "mcq",
+    "title": "When is airway protection especially important?",
+    "scenario": "When is airway protection especially important?",
+    "system": "Hepatic encephalopathy",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "When is airway protection especially important?",
+        "answer": "Severe HE with inability to protect the airway. Grade III–IV disease needs monitored critical care assessment."
+      }
+    ],
+    "options": [
+      {
+        "text": "Severe HE with inability to protect the airway",
+        "correct": true
+      },
+      {
+        "text": "Any isolated mild insomnia",
+        "correct": false
+      },
+      {
+        "text": "Only high ALT",
+        "correct": false
+      },
+      {
+        "text": "Only constipation",
+        "correct": false
+      }
+    ],
+    "explanation": "Grade III–IV disease needs monitored critical care assessment.",
+    "guideline": "ACG hepatic encephalopathy 2026; established AASLD/EASL principles\nhttps://doi.org/10.14309/AJG.0000000000003899\nhttps://www.aasld.org/practice-guidelines/hepatic-encephalopathy\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPENCEPH-Q013"
+  },
+  {
+    "id": "SV-HEPMIXED-Q048",
+    "kind": "mcq",
+    "title": "Which procedure can precipitate HE by increasing shunting?",
+    "scenario": "Which procedure can precipitate HE by increasing shunting?",
+    "system": "Hepatic encephalopathy",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which procedure can precipitate HE by increasing shunting?",
+        "answer": "TIPS. Selection and prevention planning matter before TIPS."
+      }
+    ],
+    "options": [
+      {
+        "text": "TIPS",
+        "correct": true
+      },
+      {
+        "text": "Diagnostic paracentesis itself invariably",
+        "correct": false
+      },
+      {
+        "text": "Vaccination",
+        "correct": false
+      },
+      {
+        "text": "Simple ultrasound",
+        "correct": false
+      }
+    ],
+    "explanation": "Selection and prevention planning matter before TIPS.",
+    "guideline": "ACG hepatic encephalopathy 2026; established AASLD/EASL principles\nhttps://doi.org/10.14309/AJG.0000000000003899\nhttps://www.aasld.org/practice-guidelines/hepatic-encephalopathy\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPENCEPH-Q021"
+  },
+  {
+    "id": "SV-HEPMIXED-Q049",
+    "kind": "mcq",
+    "title": "What pattern commonly supports AIH?",
+    "scenario": "What pattern commonly supports AIH?",
+    "system": "Autoimmune hepatitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What pattern commonly supports AIH?",
+        "answer": "Raised aminotransferases and IgG. Exclude viral, drug and metabolic causes."
+      }
+    ],
+    "options": [
+      {
+        "text": "Raised aminotransferases and IgG",
+        "correct": true
+      },
+      {
+        "text": "Isolated low IgG",
+        "correct": false
+      },
+      {
+        "text": "Only unconjugated bilirubin",
+        "correct": false
+      },
+      {
+        "text": "Normal tests in every case",
+        "correct": false
+      }
+    ],
+    "explanation": "Exclude viral, drug and metabolic causes.",
+    "guideline": "EASL 2025 and BSG 2025; first-line recommendations differ\nhttps://doi.org/10.1016/j.jhep.2025.03.017\nhttps://doi.org/10.1136/gutjnl-2024-333171\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPAIH-Q001"
+  },
+  {
+    "id": "SV-HEPMIXED-Q050",
+    "kind": "mcq",
+    "title": "What does the simplified IAIHG score include?",
+    "scenario": "What does the simplified IAIHG score include?",
+    "system": "Autoimmune hepatitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What does the simplified IAIHG score include?",
+        "answer": "Antibodies, IgG, histology and absence of viral hepatitis. It supports diagnosis but can miss acute severe presentations."
+      }
+    ],
+    "options": [
+      {
+        "text": "Antibodies, IgG, histology and absence of viral hepatitis",
+        "correct": true
+      },
+      {
+        "text": "Only ALT",
+        "correct": false
+      },
+      {
+        "text": "Only age",
+        "correct": false
+      },
+      {
+        "text": "Only albumin",
+        "correct": false
+      }
+    ],
+    "explanation": "It supports diagnosis but can miss acute severe presentations.",
+    "guideline": "EASL 2025 and BSG 2025; first-line recommendations differ\nhttps://doi.org/10.1016/j.jhep.2025.03.017\nhttps://doi.org/10.1136/gutjnl-2024-333171\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPAIH-Q007"
+  },
+  {
+    "id": "SV-HEPMIXED-Q051",
+    "kind": "mcq",
+    "title": "What testing helps assess thiopurine toxicity risk?",
+    "scenario": "What testing helps assess thiopurine toxicity risk?",
+    "system": "Autoimmune hepatitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What testing helps assess thiopurine toxicity risk?",
+        "answer": "TPMT and, where relevant, NUDT15. Normal testing does not remove the need for CBC monitoring."
+      }
+    ],
+    "options": [
+      {
+        "text": "TPMT and, where relevant, NUDT15",
+        "correct": true
+      },
+      {
+        "text": "Only blood group",
+        "correct": false
+      },
+      {
+        "text": "Only anti-HAV",
+        "correct": false
+      },
+      {
+        "text": "Only sodium",
+        "correct": false
+      }
+    ],
+    "explanation": "Normal testing does not remove the need for CBC monitoring.",
+    "guideline": "EASL 2025 and BSG 2025; first-line recommendations differ\nhttps://doi.org/10.1016/j.jhep.2025.03.017\nhttps://doi.org/10.1136/gutjnl-2024-333171\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPAIH-Q013"
+  },
+  {
+    "id": "SV-HEPMIXED-Q052",
+    "kind": "mcq",
+    "title": "What should apparent treatment failure first prompt?",
+    "scenario": "What should apparent treatment failure first prompt?",
+    "system": "Autoimmune hepatitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What should apparent treatment failure first prompt?",
+        "answer": "Review diagnosis, adherence and drug exposure. Exclude overlap and alternative injury."
+      }
+    ],
+    "options": [
+      {
+        "text": "Review diagnosis, adherence and drug exposure",
+        "correct": true
+      },
+      {
+        "text": "Automatic transplant without review",
+        "correct": false
+      },
+      {
+        "text": "Stop monitoring",
+        "correct": false
+      },
+      {
+        "text": "Assume all cases are incurable",
+        "correct": false
+      }
+    ],
+    "explanation": "Exclude overlap and alternative injury.",
+    "guideline": "EASL 2025 and BSG 2025; first-line recommendations differ\nhttps://doi.org/10.1016/j.jhep.2025.03.017\nhttps://doi.org/10.1136/gutjnl-2024-333171\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPAIH-Q021"
+  },
+  {
+    "id": "SV-HEPMIXED-Q053",
+    "kind": "mcq",
+    "title": "Which structure is primarily injured in PBC?",
+    "scenario": "Which structure is primarily injured in PBC?",
+    "system": "Primary biliary cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which structure is primarily injured in PBC?",
+        "answer": "Small intrahepatic bile ducts. Autoimmune cholangiopathy causes chronic cholestasis."
+      }
+    ],
+    "options": [
+      {
+        "text": "Small intrahepatic bile ducts",
+        "correct": true
+      },
+      {
+        "text": "Main pancreatic duct",
+        "correct": false
+      },
+      {
+        "text": "Renal tubules",
+        "correct": false
+      },
+      {
+        "text": "Hepatic artery alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Autoimmune cholangiopathy causes chronic cholestasis.",
+    "guideline": "AASLD PBC guidance plus November 2025 obeticholic-acid withdrawal statement\nhttps://www.aasld.org/practice-guidelines/primary-biliary-cholangitis\nhttps://www.aasld.org/statement-aasld-aasld-acknowledges-withdrawal-obeticholic-acid-primary-biliary-cholangitis-and\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPPBC-Q001"
+  },
+  {
+    "id": "SV-HEPMIXED-Q054",
+    "kind": "mcq",
+    "title": "What initial imaging helps exclude obstruction?",
+    "scenario": "What initial imaging helps exclude obstruction?",
+    "system": "Primary biliary cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What initial imaging helps exclude obstruction?",
+        "answer": "Ultrasound. Cholestatic tests require structural assessment."
+      }
+    ],
+    "options": [
+      {
+        "text": "Ultrasound",
+        "correct": true
+      },
+      {
+        "text": "EEG",
+        "correct": false
+      },
+      {
+        "text": "Skull X-ray",
+        "correct": false
+      },
+      {
+        "text": "Spirometry",
+        "correct": false
+      }
+    ],
+    "explanation": "Cholestatic tests require structural assessment.",
+    "guideline": "AASLD PBC guidance plus November 2025 obeticholic-acid withdrawal statement\nhttps://www.aasld.org/practice-guidelines/primary-biliary-cholangitis\nhttps://www.aasld.org/statement-aasld-aasld-acknowledges-withdrawal-obeticholic-acid-primary-biliary-cholangitis-and\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPPBC-Q007"
+  },
+  {
+    "id": "SV-HEPMIXED-Q055",
+    "kind": "mcq",
+    "title": "Does UDCA reliably resolve all pruritus?",
+    "scenario": "Does UDCA reliably resolve all pruritus?",
+    "system": "Primary biliary cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Does UDCA reliably resolve all pruritus?",
+        "answer": "No. Symptom treatment may be needed separately."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes always",
+        "correct": false
+      },
+      {
+        "text": "Only after one tablet",
+        "correct": false
+      },
+      {
+        "text": "Only if AMA disappears",
+        "correct": false
+      }
+    ],
+    "explanation": "Symptom treatment may be needed separately.",
+    "guideline": "AASLD PBC guidance plus November 2025 obeticholic-acid withdrawal statement\nhttps://www.aasld.org/practice-guidelines/primary-biliary-cholangitis\nhttps://www.aasld.org/statement-aasld-aasld-acknowledges-withdrawal-obeticholic-acid-primary-biliary-cholangitis-and\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPPBC-Q013"
+  },
+  {
+    "id": "SV-HEPMIXED-Q056",
+    "kind": "mcq",
+    "title": "What changed about obeticholic acid in 2025 US guidance context?",
+    "scenario": "What changed about obeticholic acid in 2025 US guidance context?",
+    "system": "Primary biliary cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What changed about obeticholic acid in 2025 US guidance context?",
+        "answer": "Market withdrawal requires reassessing older treatment algorithms. AASLD acknowledged withdrawal in November 2025."
+      }
+    ],
+    "options": [
+      {
+        "text": "Market withdrawal requires reassessing older treatment algorithms",
+        "correct": true
+      },
+      {
+        "text": "It became mandatory first-line",
+        "correct": false
+      },
+      {
+        "text": "It replaced UDCA globally",
+        "correct": false
+      },
+      {
+        "text": "It became a vaccine",
+        "correct": false
+      }
+    ],
+    "explanation": "AASLD acknowledged withdrawal in November 2025.",
+    "guideline": "AASLD PBC guidance plus November 2025 obeticholic-acid withdrawal statement\nhttps://www.aasld.org/practice-guidelines/primary-biliary-cholangitis\nhttps://www.aasld.org/statement-aasld-aasld-acknowledges-withdrawal-obeticholic-acid-primary-biliary-cholangitis-and\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPPBC-Q021"
+  },
+  {
+    "id": "SV-HEPMIXED-Q057",
+    "kind": "mcq",
+    "title": "What characterizes PSC?",
+    "scenario": "What characterizes PSC?",
+    "system": "Primary sclerosing cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What characterizes PSC?",
+        "answer": "Inflammatory fibrosis and stricturing of bile ducts. Large and/or small ducts may be involved."
+      }
+    ],
+    "options": [
+      {
+        "text": "Inflammatory fibrosis and stricturing of bile ducts",
+        "correct": true
+      },
+      {
+        "text": "Only fatty hepatocytes",
+        "correct": false
+      },
+      {
+        "text": "Only portal vein clot",
+        "correct": false
+      },
+      {
+        "text": "Only hepatocyte iron",
+        "correct": false
+      }
+    ],
+    "explanation": "Large and/or small ducts may be involved.",
+    "guideline": "AASLD PSC/cholangiocarcinoma 2022 guidance\nhttps://doi.org/10.1002/hep.32771\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPPSC-Q001"
+  },
+  {
+    "id": "SV-HEPMIXED-Q058",
+    "kind": "mcq",
+    "title": "Is p-ANCA diagnostic by itself?",
+    "scenario": "Is p-ANCA diagnostic by itself?",
+    "system": "Primary sclerosing cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Is p-ANCA diagnostic by itself?",
+        "answer": "No. Autoantibodies lack sufficient specificity."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes",
+        "correct": false
+      },
+      {
+        "text": "Only if high titre",
+        "correct": false
+      },
+      {
+        "text": "Only in men",
+        "correct": false
+      }
+    ],
+    "explanation": "Autoantibodies lack sufficient specificity.",
+    "guideline": "AASLD PSC/cholangiocarcinoma 2022 guidance\nhttps://doi.org/10.1002/hep.32771\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPPSC-Q007"
+  },
+  {
+    "id": "SV-HEPMIXED-Q059",
+    "kind": "mcq",
+    "title": "What prophylaxis is important around ERCP in PSC?",
+    "scenario": "What prophylaxis is important around ERCP in PSC?",
+    "system": "Primary sclerosing cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What prophylaxis is important around ERCP in PSC?",
+        "answer": "Antibiotics according to protocol. Incomplete drainage increases cholangitis risk."
+      }
+    ],
+    "options": [
+      {
+        "text": "Antibiotics according to protocol",
+        "correct": true
+      },
+      {
+        "text": "Ribavirin",
+        "correct": false
+      },
+      {
+        "text": "HBIG",
+        "correct": false
+      },
+      {
+        "text": "No infection planning",
+        "correct": false
+      }
+    ],
+    "explanation": "Incomplete drainage increases cholangitis risk.",
+    "guideline": "AASLD PSC/cholangiocarcinoma 2022 guidance\nhttps://doi.org/10.1002/hep.32771\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPPSC-Q013"
+  },
+  {
+    "id": "SV-HEPMIXED-Q060",
+    "kind": "mcq",
+    "title": "Which gallbladder finding deserves careful assessment?",
+    "scenario": "Which gallbladder finding deserves careful assessment?",
+    "system": "Primary sclerosing cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which gallbladder finding deserves careful assessment?",
+        "answer": "Polyp or mass. Malignancy risk changes management thresholds."
+      }
+    ],
+    "options": [
+      {
+        "text": "Polyp or mass",
+        "correct": true
+      },
+      {
+        "text": "Normal fasting gallbladder",
+        "correct": false
+      },
+      {
+        "text": "No gallbladder abnormality",
+        "correct": false
+      },
+      {
+        "text": "Only prior vaccination",
+        "correct": false
+      }
+    ],
+    "explanation": "Malignancy risk changes management thresholds.",
+    "guideline": "AASLD PSC/cholangiocarcinoma 2022 guidance\nhttps://doi.org/10.1002/hep.32771\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPPSC-Q021"
+  },
+  {
+    "id": "SV-HEPMIXED-Q061",
+    "kind": "mcq",
+    "title": "What does MASLD require?",
+    "scenario": "What does MASLD require?",
+    "system": "MASLD & MASH",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What does MASLD require?",
+        "answer": "Hepatic steatosis with at least one cardiometabolic risk factor. Assess alcohol exposure and other causes as well."
+      }
+    ],
+    "options": [
+      {
+        "text": "Hepatic steatosis with at least one cardiometabolic risk factor",
+        "correct": true
+      },
+      {
+        "text": "Positive HBsAg alone",
+        "correct": false
+      },
+      {
+        "text": "Any jaundice",
+        "correct": false
+      },
+      {
+        "text": "Only alcohol dependence",
+        "correct": false
+      }
+    ],
+    "explanation": "Assess alcohol exposure and other causes as well.",
+    "guideline": "EASL/EASD/EASO 2024; FDA/US product updates checked December 2026\nhttps://doi.org/10.1159/000539371\nhttps://www.fda.gov/drugs/news-events-human-drugs/fda-approves-treatment-serious-liver-disease-known-mash\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e67ea09f-a840-439c-86c8-f98585f978b2\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPMASLD-Q001"
+  },
+  {
+    "id": "SV-HEPMIXED-Q062",
+    "kind": "mcq",
+    "title": "Why interpret FIB-4 cautiously in acute illness?",
+    "scenario": "Why interpret FIB-4 cautiously in acute illness?",
+    "system": "MASLD & MASH",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Why interpret FIB-4 cautiously in acute illness?",
+        "answer": "Transient enzyme/platelet changes distort it. Use stable clinical data and age-adjusted interpretation."
+      }
+    ],
+    "options": [
+      {
+        "text": "Transient enzyme/platelet changes distort it",
+        "correct": true
+      },
+      {
+        "text": "It measures only glucose",
+        "correct": false
+      },
+      {
+        "text": "It is always perfect",
+        "correct": false
+      },
+      {
+        "text": "It replaces all imaging",
+        "correct": false
+      }
+    ],
+    "explanation": "Use stable clinical data and age-adjusted interpretation.",
+    "guideline": "EASL/EASD/EASO 2024; FDA/US product updates checked December 2026\nhttps://doi.org/10.1159/000539371\nhttps://www.fda.gov/drugs/news-events-human-drugs/fda-approves-treatment-serious-liver-disease-known-mash\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e67ea09f-a840-439c-86c8-f98585f978b2\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPMASLD-Q007"
+  },
+  {
+    "id": "SV-HEPMIXED-Q063",
+    "kind": "mcq",
+    "title": "Does exercise help even without major weight loss?",
+    "scenario": "Does exercise help even without major weight loss?",
+    "system": "MASLD & MASH",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Does exercise help even without major weight loss?",
+        "answer": "Yes. Aerobic and resistance activity improve metabolic health."
+      }
+    ],
+    "options": [
+      {
+        "text": "Yes",
+        "correct": true
+      },
+      {
+        "text": "No",
+        "correct": false
+      },
+      {
+        "text": "Only elite sport",
+        "correct": false
+      },
+      {
+        "text": "Only bed rest",
+        "correct": false
+      }
+    ],
+    "explanation": "Aerobic and resistance activity improve metabolic health.",
+    "guideline": "EASL/EASD/EASO 2024; FDA/US product updates checked December 2026\nhttps://doi.org/10.1159/000539371\nhttps://www.fda.gov/drugs/news-events-human-drugs/fda-approves-treatment-serious-liver-disease-known-mash\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e67ea09f-a840-439c-86c8-f98585f978b2\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPMASLD-Q013"
+  },
+  {
+    "id": "SV-HEPMIXED-Q064",
+    "kind": "mcq",
+    "title": "Which condition makes routine bariatric surgery particularly high risk?",
+    "scenario": "Which condition makes routine bariatric surgery particularly high risk?",
+    "system": "MASLD & MASH",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which condition makes routine bariatric surgery particularly high risk?",
+        "answer": "Decompensated cirrhosis. Consider only specialized pathways when appropriate."
+      }
+    ],
+    "options": [
+      {
+        "text": "Decompensated cirrhosis",
+        "correct": true
+      },
+      {
+        "text": "Mild obesity alone",
+        "correct": false
+      },
+      {
+        "text": "Normal liver tests",
+        "correct": false
+      },
+      {
+        "text": "No fibrosis",
+        "correct": false
+      }
+    ],
+    "explanation": "Consider only specialized pathways when appropriate.",
+    "guideline": "EASL/EASD/EASO 2024; FDA/US product updates checked December 2026\nhttps://doi.org/10.1159/000539371\nhttps://www.fda.gov/drugs/news-events-human-drugs/fda-approves-treatment-serious-liver-disease-known-mash\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e67ea09f-a840-439c-86c8-f98585f978b2\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPMASLD-Q021"
+  },
+  {
+    "id": "SV-HEPMIXED-Q065",
+    "kind": "mcq",
+    "title": "What is the most important long-term intervention in alcohol-associated liver disease?",
+    "scenario": "What is the most important long-term intervention in alcohol-associated liver disease?",
+    "system": "Alcohol-associated liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the most important long-term intervention in alcohol-associated liver disease?",
+        "answer": "Sustained abstinence with alcohol-use-disorder care. Treat both liver disease and alcohol dependence."
+      }
+    ],
+    "options": [
+      {
+        "text": "Sustained abstinence with alcohol-use-disorder care",
+        "correct": true
+      },
+      {
+        "text": "Steroids for everyone",
+        "correct": false
+      },
+      {
+        "text": "Only vitamins",
+        "correct": false
+      },
+      {
+        "text": "No behavioural support",
+        "correct": false
+      }
+    ],
+    "explanation": "Treat both liver disease and alcohol dependence.",
+    "guideline": "ACG alcohol-associated liver disease 2024\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPALD-Q001"
+  },
+  {
+    "id": "SV-HEPMIXED-Q066",
+    "kind": "mcq",
+    "title": "What historical Maddrey discriminant-function threshold indicates severe disease?",
+    "scenario": "What historical Maddrey discriminant-function threshold indicates severe disease?",
+    "system": "Alcohol-associated liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What historical Maddrey discriminant-function threshold indicates severe disease?",
+        "answer": "At least 32. Use with clinical judgement and current guidance."
+      }
+    ],
+    "options": [
+      {
+        "text": "At least 32",
+        "correct": true
+      },
+      {
+        "text": "2",
+        "correct": false
+      },
+      {
+        "text": "5",
+        "correct": false
+      },
+      {
+        "text": "1000",
+        "correct": false
+      }
+    ],
+    "explanation": "Use with clinical judgement and current guidance.",
+    "guideline": "ACG alcohol-associated liver disease 2024\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPALD-Q007"
+  },
+  {
+    "id": "SV-HEPMIXED-Q067",
+    "kind": "mcq",
+    "title": "Is pentoxifylline recommended as effective routine therapy?",
+    "scenario": "Is pentoxifylline recommended as effective routine therapy?",
+    "system": "Alcohol-associated liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Is pentoxifylline recommended as effective routine therapy?",
+        "answer": "No. Current guidance does not support routine use."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes first-line",
+        "correct": false
+      },
+      {
+        "text": "Only with every steroid dose",
+        "correct": false
+      },
+      {
+        "text": "It cures cirrhosis",
+        "correct": false
+      }
+    ],
+    "explanation": "Current guidance does not support routine use.",
+    "guideline": "ACG alcohol-associated liver disease 2024\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPALD-Q013"
+  },
+  {
+    "id": "SV-HEPMIXED-Q068",
+    "kind": "mcq",
+    "title": "Which comorbidity can amplify alcohol-related liver injury?",
+    "scenario": "Which comorbidity can amplify alcohol-related liver injury?",
+    "system": "Alcohol-associated liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which comorbidity can amplify alcohol-related liver injury?",
+        "answer": "Obesity/metabolic dysfunction. Multiple liver insults interact."
+      }
+    ],
+    "options": [
+      {
+        "text": "Obesity/metabolic dysfunction",
+        "correct": true
+      },
+      {
+        "text": "Corrected myopia",
+        "correct": false
+      },
+      {
+        "text": "Past appendicectomy",
+        "correct": false
+      },
+      {
+        "text": "Mild eczema",
+        "correct": false
+      }
+    ],
+    "explanation": "Multiple liver insults interact.",
+    "guideline": "ACG alcohol-associated liver disease 2024\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPALD-Q021"
+  },
+  {
+    "id": "SV-HEPMIXED-Q069",
+    "kind": "mcq",
+    "title": "Which gene is affected in Wilson disease?",
+    "scenario": "Which gene is affected in Wilson disease?",
+    "system": "Wilson disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which gene is affected in Wilson disease?",
+        "answer": "ATP7B. Impaired copper transport causes accumulation."
+      }
+    ],
+    "options": [
+      {
+        "text": "ATP7B",
+        "correct": true
+      },
+      {
+        "text": "HFE",
+        "correct": false
+      },
+      {
+        "text": "CFTR",
+        "correct": false
+      },
+      {
+        "text": "ATP7A",
+        "correct": false
+      }
+    ],
+    "explanation": "Impaired copper transport causes accumulation.",
+    "guideline": "EASL-ERN 2025 and AASLD Wilson guidance\nhttps://doi.org/10.1016/j.jhep.2024.11.007\nhttps://www.aasld.org/practice-guidelines/diagnosis-and-treatment-wilson-disease\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPWILSON-Q001"
+  },
+  {
+    "id": "SV-HEPMIXED-Q070",
+    "kind": "mcq",
+    "title": "Can ceruloplasmin be normal in Wilson disease?",
+    "scenario": "Can ceruloplasmin be normal in Wilson disease?",
+    "system": "Wilson disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Can ceruloplasmin be normal in Wilson disease?",
+        "answer": "Yes. Inflammation and other factors affect results."
+      }
+    ],
+    "options": [
+      {
+        "text": "Yes",
+        "correct": true
+      },
+      {
+        "text": "Never",
+        "correct": false
+      },
+      {
+        "text": "Only after transplant",
+        "correct": false
+      },
+      {
+        "text": "Only with vaccination",
+        "correct": false
+      }
+    ],
+    "explanation": "Inflammation and other factors affect results.",
+    "guideline": "EASL-ERN 2025 and AASLD Wilson guidance\nhttps://doi.org/10.1016/j.jhep.2024.11.007\nhttps://www.aasld.org/practice-guidelines/diagnosis-and-treatment-wilson-disease\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPWILSON-Q007"
+  },
+  {
+    "id": "SV-HEPMIXED-Q071",
+    "kind": "mcq",
+    "title": "What is required in Wilson acute liver failure?",
+    "scenario": "What is required in Wilson acute liver failure?",
+    "system": "Wilson disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is required in Wilson acute liver failure?",
+        "answer": "Urgent transplant assessment. Medical therapy may not rescue fulminant disease."
+      }
+    ],
+    "options": [
+      {
+        "text": "Urgent transplant assessment",
+        "correct": true
+      },
+      {
+        "text": "Wait months for zinc response",
+        "correct": false
+      },
+      {
+        "text": "Routine discharge",
+        "correct": false
+      },
+      {
+        "text": "No specialist care",
+        "correct": false
+      }
+    ],
+    "explanation": "Medical therapy may not rescue fulminant disease.",
+    "guideline": "EASL-ERN 2025 and AASLD Wilson guidance\nhttps://doi.org/10.1016/j.jhep.2024.11.007\nhttps://www.aasld.org/practice-guidelines/diagnosis-and-treatment-wilson-disease\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPWILSON-Q013"
+  },
+  {
+    "id": "SV-HEPMIXED-Q072",
+    "kind": "mcq",
+    "title": "What should pregnancy planning involve?",
+    "scenario": "What should pregnancy planning involve?",
+    "system": "Wilson disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What should pregnancy planning involve?",
+        "answer": "Continue appropriately adjusted copper therapy with specialist care. Untreated disease threatens mother and fetus."
+      }
+    ],
+    "options": [
+      {
+        "text": "Continue appropriately adjusted copper therapy with specialist care",
+        "correct": true
+      },
+      {
+        "text": "Stop all therapy abruptly",
+        "correct": false
+      },
+      {
+        "text": "Use no monitoring",
+        "correct": false
+      },
+      {
+        "text": "Assume pregnancy cures Wilson disease",
+        "correct": false
+      }
+    ],
+    "explanation": "Untreated disease threatens mother and fetus.",
+    "guideline": "EASL-ERN 2025 and AASLD Wilson guidance\nhttps://doi.org/10.1016/j.jhep.2024.11.007\nhttps://www.aasld.org/practice-guidelines/diagnosis-and-treatment-wilson-disease\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPWILSON-Q021"
+  },
+  {
+    "id": "SV-HEPMIXED-Q073",
+    "kind": "mcq",
+    "title": "Which gene commonly causes HFE haemochromatosis?",
+    "scenario": "Which gene commonly causes HFE haemochromatosis?",
+    "system": "Haemochromatosis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which gene commonly causes HFE haemochromatosis?",
+        "answer": "HFE. C282Y homozygosity is a major genotype in European ancestry."
+      }
+    ],
+    "options": [
+      {
+        "text": "HFE",
+        "correct": true
+      },
+      {
+        "text": "ATP7B",
+        "correct": false
+      },
+      {
+        "text": "CFTR",
+        "correct": false
+      },
+      {
+        "text": "FBN1",
+        "correct": false
+      }
+    ],
+    "explanation": "C282Y homozygosity is a major genotype in European ancestry.",
+    "guideline": "EASL haemochromatosis 2022\nhttps://doi.org/10.1016/j.jhep.2022.03.033\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPIRON-Q001"
+  },
+  {
+    "id": "SV-HEPMIXED-Q074",
+    "kind": "mcq",
+    "title": "Which joint pattern is characteristic?",
+    "scenario": "Which joint pattern is characteristic?",
+    "system": "Haemochromatosis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which joint pattern is characteristic?",
+        "answer": "Second/third MCP arthropathy. Chondrocalcinosis may accompany iron overload."
+      }
+    ],
+    "options": [
+      {
+        "text": "Second/third MCP arthropathy",
+        "correct": true
+      },
+      {
+        "text": "Only first toe invariably",
+        "correct": false
+      },
+      {
+        "text": "Only TMJ",
+        "correct": false
+      },
+      {
+        "text": "No joint disease",
+        "correct": false
+      }
+    ],
+    "explanation": "Chondrocalcinosis may accompany iron overload.",
+    "guideline": "EASL haemochromatosis 2022\nhttps://doi.org/10.1016/j.jhep.2022.03.033\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPIRON-Q007"
+  },
+  {
+    "id": "SV-HEPMIXED-Q075",
+    "kind": "mcq",
+    "title": "What must be checked during phlebotomy?",
+    "scenario": "What must be checked during phlebotomy?",
+    "system": "Haemochromatosis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What must be checked during phlebotomy?",
+        "answer": "Haemoglobin and tolerance. Adjust frequency to avoid anaemia."
+      }
+    ],
+    "options": [
+      {
+        "text": "Haemoglobin and tolerance",
+        "correct": true
+      },
+      {
+        "text": "Only eye colour",
+        "correct": false
+      },
+      {
+        "text": "Only anti-HBs",
+        "correct": false
+      },
+      {
+        "text": "Only glucose once",
+        "correct": false
+      }
+    ],
+    "explanation": "Adjust frequency to avoid anaemia.",
+    "guideline": "EASL haemochromatosis 2022\nhttps://doi.org/10.1016/j.jhep.2022.03.033\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPIRON-Q013"
+  },
+  {
+    "id": "SV-HEPMIXED-Q076",
+    "kind": "mcq",
+    "title": "Which finding suggests secondary iron overload?",
+    "scenario": "Which finding suggests secondary iron overload?",
+    "system": "Haemochromatosis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which finding suggests secondary iron overload?",
+        "answer": "Repeated transfusions. Iron-loading anaemias require different management."
+      }
+    ],
+    "options": [
+      {
+        "text": "Repeated transfusions",
+        "correct": true
+      },
+      {
+        "text": "Only a single vaccine",
+        "correct": false
+      },
+      {
+        "text": "Only HAV recovery",
+        "correct": false
+      },
+      {
+        "text": "Only mild itch",
+        "correct": false
+      }
+    ],
+    "explanation": "Iron-loading anaemias require different management.",
+    "guideline": "EASL haemochromatosis 2022\nhttps://doi.org/10.1016/j.jhep.2022.03.033\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPIRON-Q021"
+  },
+  {
+    "id": "SV-HEPMIXED-Q077",
+    "kind": "mcq",
+    "title": "What is the first step in suspected DILI assessment?",
+    "scenario": "What is the first step in suspected DILI assessment?",
+    "system": "Drug-induced liver injury",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the first step in suspected DILI assessment?",
+        "answer": "Detailed drug, supplement and timing history. Include prescriptions, OTC and traditional remedies."
+      }
+    ],
+    "options": [
+      {
+        "text": "Detailed drug, supplement and timing history",
+        "correct": true
+      },
+      {
+        "text": "Assume every ALT rise is DILI",
+        "correct": false
+      },
+      {
+        "text": "Ignore herbal products",
+        "correct": false
+      },
+      {
+        "text": "Only ask about injections",
+        "correct": false
+      }
+    ],
+    "explanation": "Include prescriptions, OTC and traditional remedies.",
+    "guideline": "AASLD DILI guidance 2023\nhttps://doi.org/10.1002/hep.32689\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPDILI-Q001"
+  },
+  {
+    "id": "SV-HEPMIXED-Q078",
+    "kind": "mcq",
+    "title": "Which infection can closely mimic DILI?",
+    "scenario": "Which infection can closely mimic DILI?",
+    "system": "Drug-induced liver injury",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which infection can closely mimic DILI?",
+        "answer": "Hepatitis E. Include appropriate viral testing."
+      }
+    ],
+    "options": [
+      {
+        "text": "Hepatitis E",
+        "correct": true
+      },
+      {
+        "text": "Only influenza",
+        "correct": false
+      },
+      {
+        "text": "Only rabies",
+        "correct": false
+      },
+      {
+        "text": "Only tetanus",
+        "correct": false
+      }
+    ],
+    "explanation": "Include appropriate viral testing.",
+    "guideline": "AASLD DILI guidance 2023\nhttps://doi.org/10.1002/hep.32689\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPDILI-Q007"
+  },
+  {
+    "id": "SV-HEPMIXED-Q079",
+    "kind": "mcq",
+    "title": "When is the Rumack–Matthew nomogram applicable?",
+    "scenario": "When is the Rumack–Matthew nomogram applicable?",
+    "system": "Drug-induced liver injury",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "When is the Rumack–Matthew nomogram applicable?",
+        "answer": "Single acute ingestion with known timing and an appropriately timed level. It is not valid for every exposure pattern."
+      }
+    ],
+    "options": [
+      {
+        "text": "Single acute ingestion with known timing and an appropriately timed level",
+        "correct": true
+      },
+      {
+        "text": "All chronic staggered ingestions",
+        "correct": false
+      },
+      {
+        "text": "Unknown timing always",
+        "correct": false
+      },
+      {
+        "text": "All drug overdoses",
+        "correct": false
+      }
+    ],
+    "explanation": "It is not valid for every exposure pattern.",
+    "guideline": "AASLD DILI guidance 2023\nhttps://doi.org/10.1002/hep.32689\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPDILI-Q013"
+  },
+  {
+    "id": "SV-HEPMIXED-Q080",
+    "kind": "mcq",
+    "title": "What severity markers require urgent escalation?",
+    "scenario": "What severity markers require urgent escalation?",
+    "system": "Drug-induced liver injury",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What severity markers require urgent escalation?",
+        "answer": "Rising INR, encephalopathy or worsening jaundice. These may indicate liver failure."
+      }
+    ],
+    "options": [
+      {
+        "text": "Rising INR, encephalopathy or worsening jaundice",
+        "correct": true
+      },
+      {
+        "text": "Only normal ALT",
+        "correct": false
+      },
+      {
+        "text": "Only positive IgG",
+        "correct": false
+      },
+      {
+        "text": "Only improved appetite",
+        "correct": false
+      }
+    ],
+    "explanation": "These may indicate liver failure.",
+    "guideline": "AASLD DILI guidance 2023\nhttps://doi.org/10.1002/hep.32689\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPDILI-Q021"
+  },
+  {
+    "id": "SV-HEPMIXED-Q081",
+    "kind": "mcq",
+    "title": "What defines acute liver failure broadly?",
+    "scenario": "What defines acute liver failure broadly?",
+    "system": "Acute liver failure",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What defines acute liver failure broadly?",
+        "answer": "Acute liver injury with INR ≥1.5 and encephalopathy without pre-existing cirrhosis. The usual time course is under 26 weeks, with recognized exceptions."
+      }
+    ],
+    "options": [
+      {
+        "text": "Acute liver injury with INR ≥1.5 and encephalopathy without pre-existing cirrhosis",
+        "correct": true
+      },
+      {
+        "text": "Any ALT rise",
+        "correct": false
+      },
+      {
+        "text": "Jaundice alone",
+        "correct": false
+      },
+      {
+        "text": "Ascites alone",
+        "correct": false
+      }
+    ],
+    "explanation": "The usual time course is under 26 weeks, with recognized exceptions.",
+    "guideline": "AASLD acute liver failure resources and transplant review\nhttps://www.aasld.org/liver-fellow-network/core-series/back-basics/defining-and-managing-acute-liver-failure\nhttps://doi.org/10.1002/lt.26503\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPALF-Q001"
+  },
+  {
+    "id": "SV-HEPMIXED-Q082",
+    "kind": "mcq",
+    "title": "Which infection is particularly important in pregnant patients in endemic settings?",
+    "scenario": "Which infection is particularly important in pregnant patients in endemic settings?",
+    "system": "Acute liver failure",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which infection is particularly important in pregnant patients in endemic settings?",
+        "answer": "HEV. Also assess obstetric liver disorders."
+      }
+    ],
+    "options": [
+      {
+        "text": "HEV",
+        "correct": true
+      },
+      {
+        "text": "Only rhinovirus",
+        "correct": false
+      },
+      {
+        "text": "Only rubella",
+        "correct": false
+      },
+      {
+        "text": "Only influenza",
+        "correct": false
+      }
+    ],
+    "explanation": "Also assess obstetric liver disorders.",
+    "guideline": "AASLD acute liver failure resources and transplant review\nhttps://www.aasld.org/liver-fellow-network/core-series/back-basics/defining-and-managing-acute-liver-failure\nhttps://doi.org/10.1002/lt.26503\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPALF-Q007"
+  },
+  {
+    "id": "SV-HEPMIXED-Q083",
+    "kind": "mcq",
+    "title": "What is a major neurological complication?",
+    "scenario": "What is a major neurological complication?",
+    "system": "Acute liver failure",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is a major neurological complication?",
+        "answer": "Cerebral oedema. Severe encephalopathy requires expert neurocritical care."
+      }
+    ],
+    "options": [
+      {
+        "text": "Cerebral oedema",
+        "correct": true
+      },
+      {
+        "text": "Only peripheral neuropathy",
+        "correct": false
+      },
+      {
+        "text": "Only cataract",
+        "correct": false
+      },
+      {
+        "text": "Only tinnitus",
+        "correct": false
+      }
+    ],
+    "explanation": "Severe encephalopathy requires expert neurocritical care.",
+    "guideline": "AASLD acute liver failure resources and transplant review\nhttps://www.aasld.org/liver-fellow-network/core-series/back-basics/defining-and-managing-acute-liver-failure\nhttps://doi.org/10.1002/lt.26503\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPALF-Q013"
+  },
+  {
+    "id": "SV-HEPMIXED-Q084",
+    "kind": "mcq",
+    "title": "Are King's College criteria perfectly sensitive?",
+    "scenario": "Are King's College criteria perfectly sensitive?",
+    "system": "Acute liver failure",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Are King's College criteria perfectly sensitive?",
+        "answer": "No. Early referral should not wait for criteria fulfillment."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes",
+        "correct": false
+      },
+      {
+        "text": "Only if age under 40",
+        "correct": false
+      },
+      {
+        "text": "Only in HBV",
+        "correct": false
+      }
+    ],
+    "explanation": "Early referral should not wait for criteria fulfillment.",
+    "guideline": "AASLD acute liver failure resources and transplant review\nhttps://www.aasld.org/liver-fellow-network/core-series/back-basics/defining-and-managing-acute-liver-failure\nhttps://doi.org/10.1002/lt.26503\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPALF-Q021"
+  },
+  {
+    "id": "SV-HEPMIXED-Q085",
+    "kind": "mcq",
+    "title": "What setting is required for HRS-AKI under ADQI/ICA 2024 criteria?",
+    "scenario": "What setting is required for HRS-AKI under ADQI/ICA 2024 criteria?",
+    "system": "Hepatorenal syndrome & AKI",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What setting is required for HRS-AKI under ADQI/ICA 2024 criteria?",
+        "answer": "Cirrhosis with ascites. HRS is a specific cirrhosis-associated AKI phenotype."
+      }
+    ],
+    "options": [
+      {
+        "text": "Cirrhosis with ascites",
+        "correct": true
+      },
+      {
+        "text": "Any isolated ALT rise",
+        "correct": false
+      },
+      {
+        "text": "Only kidney stones",
+        "correct": false
+      },
+      {
+        "text": "HBsAg positivity alone",
+        "correct": false
+      }
+    ],
+    "explanation": "HRS is a specific cirrhosis-associated AKI phenotype.",
+    "guideline": "ADQI/ICA 2024 consensus; replaces mandatory 48-hour albumin challenge\nhttps://doi.org/10.1016/j.jhep.2024.03.031\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPHRS-Q001"
+  },
+  {
+    "id": "SV-HEPMIXED-Q086",
+    "kind": "mcq",
+    "title": "Which alternative primary cause must be considered?",
+    "scenario": "Which alternative primary cause must be considered?",
+    "system": "Hepatorenal syndrome & AKI",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which alternative primary cause must be considered?",
+        "answer": "Septic shock or nephrotoxic tubular injury. HRS is not a label for all AKI in cirrhosis."
+      }
+    ],
+    "options": [
+      {
+        "text": "Septic shock or nephrotoxic tubular injury",
+        "correct": true
+      },
+      {
+        "text": "Corrected myopia",
+        "correct": false
+      },
+      {
+        "text": "Vaccination alone",
+        "correct": false
+      },
+      {
+        "text": "Mild eczema",
+        "correct": false
+      }
+    ],
+    "explanation": "HRS is not a label for all AKI in cirrhosis.",
+    "guideline": "ADQI/ICA 2024 consensus; replaces mandatory 48-hour albumin challenge\nhttps://doi.org/10.1016/j.jhep.2024.03.031\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPHRS-Q007"
+  },
+  {
+    "id": "SV-HEPMIXED-Q087",
+    "kind": "mcq",
+    "title": "What does renal ultrasound help exclude?",
+    "scenario": "What does renal ultrasound help exclude?",
+    "system": "Hepatorenal syndrome & AKI",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What does renal ultrasound help exclude?",
+        "answer": "Urinary obstruction. Imaging complements urine and clinical assessment."
+      }
+    ],
+    "options": [
+      {
+        "text": "Urinary obstruction",
+        "correct": true
+      },
+      {
+        "text": "Every case of HRS",
+        "correct": false
+      },
+      {
+        "text": "All glomerulonephritis",
+        "correct": false
+      },
+      {
+        "text": "All sepsis",
+        "correct": false
+      }
+    ],
+    "explanation": "Imaging complements urine and clinical assessment.",
+    "guideline": "ADQI/ICA 2024 consensus; replaces mandatory 48-hour albumin challenge\nhttps://doi.org/10.1016/j.jhep.2024.03.031\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPHRS-Q013"
+  },
+  {
+    "id": "SV-HEPMIXED-Q088",
+    "kind": "mcq",
+    "title": "What is a meaningful treatment response?",
+    "scenario": "What is a meaningful treatment response?",
+    "system": "Hepatorenal syndrome & AKI",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is a meaningful treatment response?",
+        "answer": "Improvement in creatinine toward baseline. Follow kidney function, urine output and clinical state."
+      }
+    ],
+    "options": [
+      {
+        "text": "Improvement in creatinine toward baseline",
+        "correct": true
+      },
+      {
+        "text": "Anti-HBs positivity",
+        "correct": false
+      },
+      {
+        "text": "AFP reduction alone",
+        "correct": false
+      },
+      {
+        "text": "Higher ammonia",
+        "correct": false
+      }
+    ],
+    "explanation": "Follow kidney function, urine output and clinical state.",
+    "guideline": "ADQI/ICA 2024 consensus; replaces mandatory 48-hour albumin challenge\nhttps://doi.org/10.1016/j.jhep.2024.03.031\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPHRS-Q021"
+  },
+  {
+    "id": "SV-HEPMIXED-Q089",
+    "kind": "mcq",
+    "title": "What defines SBP?",
+    "scenario": "What defines SBP?",
+    "system": "Spontaneous bacterial peritonitis",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What defines SBP?",
+        "answer": "Infected ascites without a surgically treatable source. Exclude secondary peritonitis when the pattern is atypical."
+      }
+    ],
+    "options": [
+      {
+        "text": "Infected ascites without a surgically treatable source",
+        "correct": true
+      },
+      {
+        "text": "Any abdominal pain",
+        "correct": false
+      },
+      {
+        "text": "All low-SAAG ascites",
+        "correct": false
+      },
+      {
+        "text": "Any positive blood culture",
+        "correct": false
+      }
+    ],
+    "explanation": "Exclude secondary peritonitis when the pattern is atypical.",
+    "guideline": "AASLD ascites/SBP 2021; use local antimicrobial resistance guidance\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPSBP-Q001"
+  },
+  {
+    "id": "SV-HEPMIXED-Q090",
+    "kind": "mcq",
+    "title": "What is bacterascites?",
+    "scenario": "What is bacterascites?",
+    "system": "Spontaneous bacterial peritonitis",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is bacterascites?",
+        "answer": "Positive culture with PMN below 250. Symptoms and repeat sampling guide treatment."
+      }
+    ],
+    "options": [
+      {
+        "text": "Positive culture with PMN below 250",
+        "correct": true
+      },
+      {
+        "text": "PMN above 1000 necessarily",
+        "correct": false
+      },
+      {
+        "text": "Bloody fluid alone",
+        "correct": false
+      },
+      {
+        "text": "High SAAG alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Symptoms and repeat sampling guide treatment.",
+    "guideline": "AASLD ascites/SBP 2021; use local antimicrobial resistance guidance\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPSBP-Q007"
+  },
+  {
+    "id": "SV-HEPMIXED-Q091",
+    "kind": "mcq",
+    "title": "What is the classic SBP albumin regimen?",
+    "scenario": "What is the classic SBP albumin regimen?",
+    "system": "Spontaneous bacterial peritonitis",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the classic SBP albumin regimen?",
+        "answer": "1.5 g/kg day 1 and 1 g/kg day 3. Assess volume tolerance and guideline eligibility."
+      }
+    ],
+    "options": [
+      {
+        "text": "1.5 g/kg day 1 and 1 g/kg day 3",
+        "correct": true
+      },
+      {
+        "text": "1 mg/kg once",
+        "correct": false
+      },
+      {
+        "text": "10 g/kg hourly",
+        "correct": false
+      },
+      {
+        "text": "No day 3 dose ever",
+        "correct": false
+      }
+    ],
+    "explanation": "Assess volume tolerance and guideline eligibility.",
+    "guideline": "AASLD ascites/SBP 2021; use local antimicrobial resistance guidance\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPSBP-Q013"
+  },
+  {
+    "id": "SV-HEPMIXED-Q092",
+    "kind": "mcq",
+    "title": "Who may qualify for primary SBP prophylaxis?",
+    "scenario": "Who may qualify for primary SBP prophylaxis?",
+    "system": "Spontaneous bacterial peritonitis",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Who may qualify for primary SBP prophylaxis?",
+        "answer": "Selected low-protein ascites with advanced liver or renal dysfunction. Balance benefit against antimicrobial resistance and adverse effects."
+      }
+    ],
+    "options": [
+      {
+        "text": "Selected low-protein ascites with advanced liver or renal dysfunction",
+        "correct": true
+      },
+      {
+        "text": "Everyone with fatty liver",
+        "correct": false
+      },
+      {
+        "text": "Every healthy adult",
+        "correct": false
+      },
+      {
+        "text": "All HAV cases",
+        "correct": false
+      }
+    ],
+    "explanation": "Balance benefit against antimicrobial resistance and adverse effects.",
+    "guideline": "AASLD ascites/SBP 2021; use local antimicrobial resistance guidance\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPSBP-Q021"
+  },
+  {
+    "id": "SV-HEPMIXED-Q093",
+    "kind": "mcq",
+    "title": "What is cirrhosis pathologically?",
+    "scenario": "What is cirrhosis pathologically?",
+    "system": "Cirrhosis & integrated care",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is cirrhosis pathologically?",
+        "answer": "Diffuse fibrosis with regenerative nodules and architectural distortion. It leads to portal hypertension and functional impairment."
+      }
+    ],
+    "options": [
+      {
+        "text": "Diffuse fibrosis with regenerative nodules and architectural distortion",
+        "correct": true
+      },
+      {
+        "text": "Only steatosis",
+        "correct": false
+      },
+      {
+        "text": "Only acute inflammation",
+        "correct": false
+      },
+      {
+        "text": "Only a focal cyst",
+        "correct": false
+      }
+    ],
+    "explanation": "It leads to portal hypertension and functional impairment.",
+    "guideline": "AASLD cirrhosis complication guidance; date-specific sources in linked modules\nhttps://www.aasld.org/practice-guidelines\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPCIRRHOSIS-Q001"
+  },
+  {
+    "id": "SV-HEPMIXED-Q094",
+    "kind": "mcq",
+    "title": "Which Child-Pugh class is most severe?",
+    "scenario": "Which Child-Pugh class is most severe?",
+    "system": "Cirrhosis & integrated care",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which Child-Pugh class is most severe?",
+        "answer": "C. Scores 10–15 constitute class C."
+      }
+    ],
+    "options": [
+      {
+        "text": "C",
+        "correct": true
+      },
+      {
+        "text": "A",
+        "correct": false
+      },
+      {
+        "text": "B is always worse than C",
+        "correct": false
+      },
+      {
+        "text": "All are identical",
+        "correct": false
+      }
+    ],
+    "explanation": "Scores 10–15 constitute class C.",
+    "guideline": "AASLD cirrhosis complication guidance; date-specific sources in linked modules\nhttps://www.aasld.org/practice-guidelines\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPCIRRHOSIS-Q007"
+  },
+  {
+    "id": "SV-HEPMIXED-Q095",
+    "kind": "mcq",
+    "title": "What nutritional protein target is commonly used?",
+    "scenario": "What nutritional protein target is commonly used?",
+    "system": "Cirrhosis & integrated care",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What nutritional protein target is commonly used?",
+        "answer": "About 1.2–1.5 g/kg/day. Individualize for nutritional and renal context."
+      }
+    ],
+    "options": [
+      {
+        "text": "About 1.2–1.5 g/kg/day",
+        "correct": true
+      },
+      {
+        "text": "Zero",
+        "correct": false
+      },
+      {
+        "text": "0.1 g/kg",
+        "correct": false
+      },
+      {
+        "text": "10 g/kg",
+        "correct": false
+      }
+    ],
+    "explanation": "Individualize for nutritional and renal context.",
+    "guideline": "AASLD cirrhosis complication guidance; date-specific sources in linked modules\nhttps://www.aasld.org/practice-guidelines\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPCIRRHOSIS-Q013"
+  },
+  {
+    "id": "SV-HEPMIXED-Q096",
+    "kind": "mcq",
+    "title": "Does elevated INR mean protection from thrombosis?",
+    "scenario": "Does elevated INR mean protection from thrombosis?",
+    "system": "Cirrhosis & integrated care",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Does elevated INR mean protection from thrombosis?",
+        "answer": "No. Cirrhosis can cause both bleeding and thrombosis."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes always",
+        "correct": false
+      },
+      {
+        "text": "Only if above 2",
+        "correct": false
+      },
+      {
+        "text": "Only with low platelets",
+        "correct": false
+      }
+    ],
+    "explanation": "Cirrhosis can cause both bleeding and thrombosis.",
+    "guideline": "AASLD cirrhosis complication guidance; date-specific sources in linked modules\nhttps://www.aasld.org/practice-guidelines\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPCIRRHOSIS-Q021"
+  },
+  {
+    "id": "SV-HEPMIXED-Q097",
+    "kind": "mcq",
+    "title": "What is Budd–Chiari syndrome?",
+    "scenario": "What is Budd–Chiari syndrome?",
+    "system": "Budd–Chiari & vascular liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is Budd–Chiari syndrome?",
+        "answer": "Hepatic venous outflow obstruction excluding cardiac/pericardial causes. Obstruction can involve hepatic veins or hepatic IVC."
+      }
+    ],
+    "options": [
+      {
+        "text": "Hepatic venous outflow obstruction excluding cardiac/pericardial causes",
+        "correct": true
+      },
+      {
+        "text": "Portal vein thrombosis alone",
+        "correct": false
+      },
+      {
+        "text": "Bile duct obstruction",
+        "correct": false
+      },
+      {
+        "text": "Hepatic artery aneurysm alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Obstruction can involve hepatic veins or hepatic IVC.",
+    "guideline": "EASL vascular liver disease guideline published November 2025\nhttps://doi.org/10.1016/j.jhep.2025.08.001\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPVASCULAR-Q001"
+  },
+  {
+    "id": "SV-HEPMIXED-Q098",
+    "kind": "mcq",
+    "title": "Which acquired thrombophilia can cause Budd–Chiari?",
+    "scenario": "Which acquired thrombophilia can cause Budd–Chiari?",
+    "system": "Budd–Chiari & vascular liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which acquired thrombophilia can cause Budd–Chiari?",
+        "answer": "Antiphospholipid syndrome. Confirm APS with appropriate persistent antibody testing."
+      }
+    ],
+    "options": [
+      {
+        "text": "Antiphospholipid syndrome",
+        "correct": true
+      },
+      {
+        "text": "Gilbert syndrome",
+        "correct": false
+      },
+      {
+        "text": "PBC alone",
+        "correct": false
+      },
+      {
+        "text": "Lactose intolerance",
+        "correct": false
+      }
+    ],
+    "explanation": "Confirm APS with appropriate persistent antibody testing.",
+    "guideline": "EASL vascular liver disease guideline published November 2025\nhttps://doi.org/10.1016/j.jhep.2025.08.001\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPVASCULAR-Q007"
+  },
+  {
+    "id": "SV-HEPMIXED-Q099",
+    "kind": "mcq",
+    "title": "How does portal vein thrombosis differ from Budd–Chiari?",
+    "scenario": "How does portal vein thrombosis differ from Budd–Chiari?",
+    "system": "Budd–Chiari & vascular liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "How does portal vein thrombosis differ from Budd–Chiari?",
+        "answer": "It obstructs portal inflow rather than hepatic venous outflow. Anatomical distinction guides investigation."
+      }
+    ],
+    "options": [
+      {
+        "text": "It obstructs portal inflow rather than hepatic venous outflow",
+        "correct": true
+      },
+      {
+        "text": "It is identical",
+        "correct": false
+      },
+      {
+        "text": "It only affects bile ducts",
+        "correct": false
+      },
+      {
+        "text": "It is always arterial",
+        "correct": false
+      }
+    ],
+    "explanation": "Anatomical distinction guides investigation.",
+    "guideline": "EASL vascular liver disease guideline published November 2025\nhttps://doi.org/10.1016/j.jhep.2025.08.001\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPVASCULAR-Q013"
+  },
+  {
+    "id": "SV-HEPMIXED-Q100",
+    "kind": "mcq",
+    "title": "What is portosinusoidal vascular disorder associated with?",
+    "scenario": "What is portosinusoidal vascular disorder associated with?",
+    "system": "Budd–Chiari & vascular liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is portosinusoidal vascular disorder associated with?",
+        "answer": "Portal hypertension without typical cirrhosis in some patients. Expert histology and exclusion of other causes may be needed."
+      }
+    ],
+    "options": [
+      {
+        "text": "Portal hypertension without typical cirrhosis in some patients",
+        "correct": true
+      },
+      {
+        "text": "Only acute HAV",
+        "correct": false
+      },
+      {
+        "text": "Only HCC metastasis",
+        "correct": false
+      },
+      {
+        "text": "No portal complications",
+        "correct": false
+      }
+    ],
+    "explanation": "Expert histology and exclusion of other causes may be needed.",
+    "guideline": "EASL vascular liver disease guideline published November 2025\nhttps://doi.org/10.1016/j.jhep.2025.08.001\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.",
+    "sourceId": "SV-HEPVASCULAR-Q021"
+  }
+]

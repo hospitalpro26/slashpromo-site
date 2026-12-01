@@ -591,7 +591,8 @@ public final class LibraryActivity extends Activity {
     }
 
     private void backToPackSection(ToacsCategory category) {
-        if (category.isTuberculosis()) tuberculosisMenu();
+        if (category.isHepatology()) hepatologyCategory(category);
+        else if (category.isTuberculosis()) tuberculosisMenu();
         else if (category == ToacsCategory.CRITERIA) diagnosticCriteria();
         else if (category == ToacsCategory.CLINICAL_RESP_SECTION_B) respiratorySectionBMenu();
         else if (category.isLongCase()) longCasesMenu();
@@ -602,6 +603,7 @@ public final class LibraryActivity extends Activity {
     }
 
     private String packSectionLabel(ToacsCategory category) {
+        if (category.isHepatology()) return "Back to " + category.title;
         if (category.isTuberculosis()) return "Back to Tuberculosis";
         if (category == ToacsCategory.CRITERIA) return "Back to Diagnostic Criteria";
         if (category == ToacsCategory.CLINICAL_RESP_SECTION_B) return "Back to Respiratory System";
@@ -623,6 +625,7 @@ public final class LibraryActivity extends Activity {
         button("FCPS II TOACS", this::toacsMenu);
         button("Diagnostic Criteria", this::diagnosticCriteria);
         button("Tuberculosis", this::tuberculosisMenu);
+        menuCard("Hepatology", "Viral hepatitis · Liver disease · Procedures · Exam practice", this::hepatologyMenu, true);
         button("FCPS-II Clinical", this::clinicalMenu);
     }
 
@@ -662,8 +665,12 @@ public final class LibraryActivity extends Activity {
     }
 
     private void bulkStudyMenu(boolean latestOnly, boolean clinical) {
-        String section = clinical ? "FCPS-II Clinical" : "FCPS II TOACS";
-        Runnable openSection = clinical ? this::clinicalMenu : this::toacsMenu;
+        bulkStudyMenu(latestOnly, clinical, false);
+    }
+
+    private void bulkStudyMenu(boolean latestOnly, boolean clinical, boolean hepatology) {
+        String section = hepatology ? "Hepatology" : clinical ? "FCPS-II Clinical" : "FCPS II TOACS";
+        Runnable openSection = hepatology ? this::hepatologyDownloads : clinical ? this::clinicalMenu : this::toacsMenu;
         studyScreen((latestOnly ? "Latest " : "All ") + section + " material", "Back to " + section, openSection);
         int screen = generation;
         TextView status = label("Checking published study packs…", 16);
@@ -699,18 +706,18 @@ public final class LibraryActivity extends Activity {
             long currentRevision = 0;
             if (latestOnly) {
                 for (ToacsCategory category : ToacsCategory.values()) {
-                    if (category.isTuberculosis() || category == ToacsCategory.CRITERIA || category.isLongCase() != clinical) continue;
+                    if (hepatology ? !category.isHepatology() : (category.isHepatology() || category.isTuberculosis() || category == ToacsCategory.CRITERIA || category.isLongCase() != clinical)) continue;
                     ToacsCatalog.Entry entry = catalog.entry(category);
                     if (entry != null) currentRevision = Math.max(currentRevision, entry.manifest.optLong("version"));
                 }
             }
             for (ToacsCategory category : ToacsCategory.values()) {
-                if (category.isTuberculosis() || category == ToacsCategory.CRITERIA || category.isLongCase() != clinical) continue;
+                if (hepatology ? !category.isHepatology() : (category.isHepatology() || category.isTuberculosis() || category == ToacsCategory.CRITERIA || category.isLongCase() != clinical)) continue;
                 ToacsCatalog.Entry entry = catalog.entry(category);
                 if (entry == null) continue;
                 if (store.hasInstalledFiles(category)) {
                     if (!store.updateAvailable(category, entry)) continue;
-                } else if (latestOnly && entry.manifest.optLong("version") < currentRevision) {
+                } else if (latestOnly && (hepatology || entry.manifest.optLong("version") < currentRevision)) {
                     continue;
                 }
                 plan.put(category, entry);
@@ -725,15 +732,15 @@ public final class LibraryActivity extends Activity {
                 toacsCatalog = verifiedCatalog;
                 if (catalogFallback) {
                     body.addView(label("Showing packs from this app release. The live catalog could not be verified.", 15));
-                    button("Refresh published packs", () -> bulkStudyMenu(latestOnly, clinical));
+                    button("Refresh published packs", () -> bulkStudyMenu(latestOnly, clinical, hepatology));
                 }
                 if (updateRequired || suggestUpdate) {
                     body.addView(label(updateRequired
                             ? "Update Slashview first to download the newest study packs. Reopen the app after installing the update to return here."
                             : "A newer Slashview version is available. You can still download compatible study packs.", 15));
-                    button(updateRequired ? "Update app to unlock new packs" : "Update app now", () -> updateForStudyPacks(latestOnly, clinical));
+                    button(updateRequired ? "Update app to unlock new packs" : "Update app now", () -> { if (hepatology) startActivity(new Intent(this, UpdateActivity.class)); else updateForStudyPacks(latestOnly, clinical); });
                 } else if (catalogFallback) {
-                    button("Check for an app update", () -> updateForStudyPacks(latestOnly, clinical));
+                    button("Check for an app update", () -> { if (hepatology) startActivity(new Intent(this, UpdateActivity.class)); else updateForStudyPacks(latestOnly, clinical); });
                 }
                 if (plan.isEmpty()) {
                     status.setText(updateRequired ? "App update required for additional packs."
@@ -856,7 +863,7 @@ public final class LibraryActivity extends Activity {
         body.addView(categories);
         ToacsPackStore store = new ToacsPackStore(this);
         for (ToacsCategory category : ToacsCategory.values()) {
-            if (category.isTuberculosis() || category == ToacsCategory.CRITERIA || category.isLongCase() || (category.isRadiograph() && category != ToacsCategory.XRAY)) continue;
+            if (category.isHepatology() || category.isTuberculosis() || category == ToacsCategory.CRITERIA || category.isLongCase() || (category.isRadiograph() && category != ToacsCategory.XRAY)) continue;
             if (category == ToacsCategory.XRAY) {
                 menuCard("X-rays", "General, skull, spine, hip and hand packs", this::xrayMenu, true);
                 continue;
@@ -963,8 +970,9 @@ public final class LibraryActivity extends Activity {
         if (installed) {
             boolean criteria = category == ToacsCategory.CRITERIA;
             status.setText(store.installedStationCount(category)
-                    + (criteria ? " criteria cards" : " stations") + " downloaded · Available offline");
-            if (category.isTuberculosis()) addCategoryAction(actions, "Open TB section", () -> tbSection(category));
+                    + (category.isHepatology() ? " study / practice items" : criteria ? " criteria cards" : " stations") + " downloaded · Available offline");
+            if (category.isHepatology()) addCategoryAction(actions, "Open Hepatology topic", () -> hepatologyCategory(category));
+            else if (category.isTuberculosis()) addCategoryAction(actions, "Open TB section", () -> tbSection(category));
             else if (criteria) addCategoryAction(actions, "Open diagnostic criteria", this::diagnosticCriteria);
             else addCategoryAction(actions, "Open stations", () -> examPractice(category.id));
             addCategoryAction(actions, "Remove download", () -> new AlertDialog.Builder(this)
@@ -1113,6 +1121,200 @@ public final class LibraryActivity extends Activity {
         }
     }
 
+    private java.util.List<ToacsCategory> hepatologyCategories() {
+        java.util.List<ToacsCategory> categories = new java.util.ArrayList<>();
+        for (ToacsCategory category : ToacsCategory.values()) if (category.isHepatology()) categories.add(category);
+        return categories;
+    }
+
+    private void hepatologyHero(String title, String detail) {
+        LinearLayout panel = new LinearLayout(this); panel.setOrientation(LinearLayout.VERTICAL);
+        panel.setPadding(dp(18), dp(18), dp(18), dp(18));
+        panel.setBackground(new android.graphics.drawable.GradientDrawable(
+                android.graphics.drawable.GradientDrawable.Orientation.TL_BR,
+                new int[]{0xff123c85, 0xff087d88}));
+        TextView heading = label(title, 24); heading.setTextColor(Color.WHITE);
+        heading.setTypeface(null, android.graphics.Typeface.BOLD); panel.addView(heading);
+        TextView subtitle = label(detail, 16); subtitle.setTextColor(0xffe6f7ff); panel.addView(subtitle);
+        LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(-1, -2);
+        size.setMargins(0, dp(6), 0, dp(16)); body.addView(panel, size);
+    }
+
+    private void hepatologyMenu() {
+        studyScreen("Hepatology", "Back to Exam", this::examMenu);
+        hepatologyHero("Understand. Recall. Apply.", "25 core areas · 175 study cards & recall games · 725 unique MCQs");
+        body.addView(label("Study by topic, practise with explanations, or test yourself across the whole subject.", 16));
+        String last = prefs().getString("offlineStudy.hep.resume.category", "");
+        String id = prefs().getString("offlineStudy.hep.resume.id", "");
+        for (ToacsCategory category : hepatologyCategories()) if (category.id.equals(last) && !id.isEmpty())
+            menuCard("Continue learning", category.title + " · Return to your last item", () -> hepatologyResume(category, id), true);
+        menuCard("Mixed hepatology exam", "100 questions selected across all 25 banks", () -> hepatologyCategory(ToacsCategory.HEPMIXED), true);
+        menuCard("Guideline desk", "Dated recommendations · Pregnancy · Drug safety", this::hepatologyGuidelines, true);
+        button("Manage downloads", this::hepatologyDownloads);
+        String[] groups = {"Viral hepatitis", "Cirrhosis & emergencies", "Liver diseases", "Procedures & cancer"};
+        for (String group : groups) {
+            TextView heading = label(group, 21); heading.setTypeface(null, android.graphics.Typeface.BOLD);
+            heading.setTextColor(0xff123c85); body.addView(heading);
+            for (ToacsCategory category : hepatologyCategories()) {
+                if (!hepatologyGroup(category).equals(group)) continue;
+                boolean installed = new ToacsPackStore(this).hasInstalledFiles(category);
+                int count = category.bundledStationCount - 7;
+                menuCard(category.title, count + " MCQs · 7 study/game cards · " + (installed ? "Offline ready" : "Download when needed"),
+                        () -> hepatologyCategory(category), true);
+            }
+        }
+    }
+
+    private String hepatologyGroup(ToacsCategory category) {
+        switch (category) {
+            case HEPA: case HEPB: case HEPC: case HEPD: case HEPE: return "Viral hepatitis";
+            case HEPCIRRHOSIS: case HEPASCITES: case HEPVARICES: case HEPENCEPH:
+            case HEPALF: case HEPHRS: case HEPSBP: return "Cirrhosis & emergencies";
+            case HEPHCC: case HEPTRANSPLANT: case HEPBIOPSY: case HEPTIPS: return "Procedures & cancer";
+            case HEPMIXED: return "Mixed exam";
+            default: return "Liver diseases";
+        }
+    }
+
+    private void hepatologyGuidelines() {
+        studyScreen("Guideline desk", "Back to Hepatology", this::hepatologyMenu);
+        hepatologyHero("Know the recommendation", "Sources and editions checked 1 December 2026");
+        body.addView(label("International guidance is labelled by source. Drug approval, dose and access can differ by country. Each card links its references.", 16));
+        for (ToacsCategory category : hepatologyCategories()) if (category != ToacsCategory.HEPMIXED)
+            menuCard(category.title, "Open guidance and exam pearls", () -> hepatologyList(category, "guidelines"), true);
+    }
+
+    private void hepatologyDownloads() {
+        studyScreen("Manage Hepatology downloads", "Back to Hepatology", this::hepatologyMenu);
+        body.addView(label("Each topic includes its reading cards, games and MCQs. App updates do not download study material. Removing a pack keeps bookmarks and progress.", 16));
+        button("Download all Hepatology material", () -> bulkStudyMenu(false, false, true));
+        button("Update my downloaded Hepatology packs", () -> bulkStudyMenu(true, false, true));
+        for (ToacsCategory category : hepatologyCategories()) {
+            boolean installed = new ToacsPackStore(this).hasInstalledFiles(category);
+            menuCard(category.title, installed ? "Installed · Update or remove" : "Download / resume / retry",
+                    () -> toacsCategory(category), true);
+        }
+    }
+
+    private void hepatologyCategory(ToacsCategory category) {
+        studyScreen(category.title, "Back to Hepatology", this::hepatologyMenu);
+        boolean mixed = category == ToacsCategory.HEPMIXED;
+        hepatologyHero(category.title, mixed ? "100-question mixed revision · Drawn from the topic banks"
+                : "Read the approach. Recall the facts. Apply them in MCQs.");
+        boolean installed = new ToacsPackStore(this).hasInstalledFiles(category);
+        button(installed ? "Manage download / check updates" : "Download this topic", () -> toacsCategory(category));
+        if (!installed) {
+            body.addView(label("Download once to use this section offline. Pending downloads can be resumed from Manage downloads.", 16));
+            return;
+        }
+        try {
+            java.util.List<org.json.JSONObject> cards = tbCards(category);
+            int total = 0, answered = 0, correct = 0;
+            for (org.json.JSONObject card : cards) if ("mcq".equals(card.optString("kind"))) {
+                total++;
+                int score = prefs().getInt("offlineStudy.hep.result." + card.optString("id"), -1);
+                if (score >= 0) { answered++; if (score == 1) correct++; }
+            }
+            body.addView(label(answered + " / " + total + " answered · " + correct + " correct on latest attempts", 16));
+        } catch (Exception error) { body.addView(label("Use Manage download to repair this pack.", 16)); return; }
+        if (!mixed) {
+            menuCard("Study topics", "Red questions · Blue reveal answers · Treatment as a separate topic", () -> hepatologyList(category, "topic"), true);
+            menuCard("Recall games", "Select correct facts and spot the exam traps", () -> hepatologyList(category, "games"), true);
+            menuCard("Guidelines", "Dated recommendations and source links", () -> hepatologyList(category, "guidelines"), true);
+            if (hepatologyGroup(category).equals("Viral hepatitis"))
+                menuCard("Pregnancy", "Maternal care · Drug safety · Infant prevention", () -> hepatologyList(category, "pregnancy"), true);
+        }
+        menuCard("MCQ practice", "Four options · Shuffled choices · Explanations · Saved progress", () -> hepatologyList(category, "mcq"), true);
+        button("Retry incorrect MCQs", () -> hepatologyList(category, "wrong"));
+        button("Unanswered MCQs", () -> hepatologyList(category, "unanswered"));
+        String last = prefs().getString("offlineStudy.hep.resume.category", "");
+        String id = prefs().getString("offlineStudy.hep.resume.id", "");
+        if (category.id.equals(last) && !id.isEmpty()) button("Resume last item", () -> hepatologyResume(category, id));
+    }
+
+    private java.util.List<org.json.JSONObject> hepatologyCards(ToacsCategory category, String mode) throws Exception {
+        java.util.List<org.json.JSONObject> result = new java.util.ArrayList<>();
+        for (org.json.JSONObject card : tbCards(category)) {
+            boolean mcq = "mcq".equals(card.optString("kind"));
+            int score = prefs().getInt("offlineStudy.hep.result." + card.optString("id"), -1);
+            boolean include;
+            switch (mode) {
+                case "mcq": include = mcq; break;
+                case "wrong": include = mcq && score == 0; break;
+                case "unanswered": include = mcq && score < 0; break;
+                case "guidelines": include = "guidelines".equals(card.optString("section")); break;
+                case "pregnancy": include = "pregnancy".equals(card.optString("section")); break;
+                case "games": include = !mcq && card.has("challenge"); break;
+                default: include = !mcq;
+            }
+            if (include) result.add(card);
+        }
+        return result;
+    }
+
+    private void hepatologyResume(ToacsCategory category, String id) {
+        if (!new ToacsPackStore(this).hasInstalledFiles(category)) { toacsCategory(category); return; }
+        try {
+            // A previously incorrect/unanswered question may now be correct. Resume by
+            // identity in the full relevant bank instead of losing it from a filter.
+            String mode = prefs().getString("offlineStudy.hep.resume.mode", "topic");
+            for (org.json.JSONObject card : tbCards(category)) if (id.equals(card.optString("id"))) {
+                if ("mcq".equals(card.optString("kind"))) mode = "mcq";
+                java.util.List<org.json.JSONObject> cards = hepatologyCards(category, mode);
+                for (int i = 0; i < cards.size(); i++) if (id.equals(cards.get(i).optString("id"))) {
+                    tbItem(category, cards, i, mode); return;
+                }
+            }
+            hepatologyCategory(category);
+        } catch (Exception error) { toacsCategory(category); }
+    }
+
+    private void hepatologyList(ToacsCategory category, String mode) {
+        if (!new ToacsPackStore(this).hasInstalledFiles(category)) { toacsCategory(category); return; }
+        studyScreen(category.title, "Back to topic hub", () -> hepatologyCategory(category));
+        String caption = "games".equals(mode) ? "Recall games" : "wrong".equals(mode) ? "Incorrect answers"
+                : "unanswered".equals(mode) ? "Unanswered MCQs" : "mcq".equals(mode) ? "MCQ practice"
+                : "guidelines".equals(mode) ? "Guidelines" : "pregnancy".equals(mode) ? "Pregnancy" : "Study topics";
+        TextView heading = label(caption, 20); heading.setTextColor(0xff087d88); body.addView(heading);
+        try {
+            java.util.List<org.json.JSONObject> cards = hepatologyCards(category, mode);
+            body.addView(label(cards.size() + " items · Available offline", 15));
+            if (cards.isEmpty()) { body.addView(label("No items in this view yet. Try the full MCQ bank.", 16)); return; }
+            button("Shuffle this practice", () -> {
+                java.util.List<org.json.JSONObject> shuffled = new java.util.ArrayList<>(cards);
+                java.util.Collections.shuffle(shuffled); tbItem(category, shuffled, 0, mode);
+            });
+            EditText search = new EditText(this); search.setHint("Search this section"); body.addView(search);
+            CheckBox savedOnly = new CheckBox(this); savedOnly.setText("Bookmarked only"); body.addView(savedOnly);
+            LinearLayout results = new LinearLayout(this); results.setOrientation(LinearLayout.VERTICAL); body.addView(results);
+            Runnable render = () -> {
+                results.removeAllViews(); String query = search.getText().toString().trim().toLowerCase(java.util.Locale.ROOT);
+                java.util.Set<String> saved = prefs().getStringSet(TOACS_SAVED, java.util.Collections.emptySet());
+                for (int i = 0; i < cards.size(); i++) {
+                    final int index = i; org.json.JSONObject card = cards.get(i);
+                    String title = card.optString("title"); String id = card.optString("id");
+                    if (!(title + " " + card.optString("system")).toLowerCase(java.util.Locale.ROOT).contains(query)) continue;
+                    if (savedOnly.isChecked() && !saved.contains(id)) continue;
+                    Button row = new Button(this); row.setAllCaps(false); row.setMinHeight(dp(56));
+                    int score = prefs().getInt("offlineStudy.hep.result." + id, -1);
+                    row.setText((i + 1) + ". " + title + (saved.contains(id) ? " · Saved" : "")
+                            + (score == 1 ? " · Correct" : score == 0 ? " · Review" : ""));
+                    row.setOnClickListener(v -> tbItem(category, cards, index, mode)); results.addView(row);
+                }
+                if (results.getChildCount() == 0) results.addView(label("No matching items.", 16));
+            };
+            search.addTextChangedListener(new android.text.TextWatcher() {
+                public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+                public void onTextChanged(CharSequence s, int start, int before, int count) { render.run(); }
+                public void afterTextChanged(android.text.Editable s) {}
+            });
+            savedOnly.setOnCheckedChangeListener((v, checked) -> render.run()); render.run();
+        } catch (Exception error) {
+            body.addView(label("Could not read this pack. Use Manage download to repair it.", 16));
+            button("Manage download", () -> toacsCategory(category));
+        }
+    }
+
     private ToacsCategory[] tbCategories() {
         return new ToacsCategory[]{ToacsCategory.TB_MCQS, ToacsCategory.TB_TOPICS,
                 ToacsCategory.TB_EXTRA, ToacsCategory.TB_GUIDES, ToacsCategory.TB_RADIOLOGY};
@@ -1212,13 +1414,25 @@ public final class LibraryActivity extends Activity {
     }
 
     private void tbItem(ToacsCategory category, java.util.List<org.json.JSONObject> cards, int index) {
+        tbItem(category, cards, index, "all");
+    }
+
+    private void learningList(ToacsCategory category, String mode) {
+        if (category.isHepatology()) hepatologyList(category, mode); else tbSection(category);
+    }
+
+    private String learningPrefix(ToacsCategory category) {
+        return category.isHepatology() ? "offlineStudy.hep." : "offlineStudy.tb.";
+    }
+
+    private void tbItem(ToacsCategory category, java.util.List<org.json.JSONObject> cards, int index, String mode) {
         org.json.JSONObject card = cards.get(index); String id = card.optString("id");
-        prefs().edit().putString("offlineStudy.tb.resume.category", category.id).putString("offlineStudy.tb.resume.id", id).apply();
-        studyScreen(card.optString("title", "TB practice"), "Back to " + category.title, () -> tbSection(category));
+        prefs().edit().putString(learningPrefix(category) + "resume.category", category.id).putString(learningPrefix(category) + "resume.id", id).putString(learningPrefix(category) + "resume.mode", mode).apply();
+        studyScreen(card.optString("title", "Study practice"), "Back to " + category.title, () -> learningList(category, mode));
         body.addView(label((index + 1) + " of " + cards.size() + " · " + card.optString("system"), 15));
-        if (index > 0) button("Previous", () -> tbItem(category, cards, index - 1));
-        if (index + 1 < cards.size()) button("Next", () -> tbItem(category, cards, index + 1));
-        else button("Finish review", () -> tbSection(category));
+        if (index > 0) button("Previous", () -> tbItem(category, cards, index - 1, mode));
+        if (index + 1 < cards.size()) button("Next", () -> tbItem(category, cards, index + 1, mode));
+        else button("Finish review", () -> learningList(category, mode));
         Button save = new Button(this); save.setAllCaps(false);
         save.setText(prefs().getStringSet(TOACS_SAVED, java.util.Collections.emptySet()).contains(id) ? "Remove bookmark" : "Bookmark");
         save.setOnClickListener(v -> {
@@ -1227,11 +1441,18 @@ public final class LibraryActivity extends Activity {
             prefs().edit().putStringSet(TOACS_SAVED, saved).apply();
             save.setText(saved.contains(id) ? "Remove bookmark" : "Bookmark");
         }); body.addView(save);
+        if ("games".equals(mode) && card.has("challenge")) {
+            showCriteriaChallenge(card.optJSONArray("challenge"), card, () -> tbItem(category, cards, index, mode));
+            button("Read this topic", () -> tbItem(category, cards, index, "topic"));
+            TextView source = label(card.optString("guideline"), 14);
+            android.text.util.Linkify.addLinks(source, android.text.util.Linkify.WEB_URLS); body.addView(source);
+            return;
+        }
         if (category.hasImages()) {
             body.addView(label(card.optString("scenario"), 17));
             button("Open clinical image · pinch to zoom", () -> openClinicalImage(category, card, "TB radiology"));
         }
-        if (category == ToacsCategory.TB_MCQS) {
+        if (card.has("options")) {
             TextView question = label(card.optString("scenario"), 19); question.setTextColor(0xffb42318); body.addView(question);
             android.widget.RadioGroup choices = new android.widget.RadioGroup(this);
             java.util.List<org.json.JSONObject> options = new java.util.ArrayList<>();
@@ -1252,10 +1473,10 @@ public final class LibraryActivity extends Activity {
                 boolean right = options.get((Integer) selected.getTag()).optBoolean("correct");
                 String answer = ""; for (org.json.JSONObject option : options) if (option.optBoolean("correct")) answer = option.optString("text");
                 feedback.setText((right ? "Correct. " : "Not quite. ") + "Answer: " + answer + "\n\n" + card.optString("explanation"));
-                prefs().edit().putInt("offlineStudy.tb.result." + id, right ? 1 : 0).apply();
+                prefs().edit().putInt(learningPrefix(category) + "result." + id, right ? 1 : 0).apply();
                 submit.setEnabled(false); for (int i = 0; i < choices.getChildCount(); i++) choices.getChildAt(i).setEnabled(false);
             });
-            button("Try again", () -> tbItem(category, cards, index));
+            button("Try again", () -> tbItem(category, cards, index, mode));
         } else {
             org.json.JSONArray questions = card.optJSONArray("questions");
             for (int i = 0; i < questions.length(); i++) {
@@ -1266,8 +1487,8 @@ public final class LibraryActivity extends Activity {
                 reveal.setOnClickListener(v -> { boolean show = answer.getVisibility() != View.VISIBLE; answer.setVisibility(show ? View.VISIBLE : View.GONE); reveal.setText(show ? "Hide answer" : "Reveal answer"); });
             }
             if (card.has("challenge")) button("Play recall challenge", () -> {
-                studyScreen(card.optString("title"), "Back to topic", () -> tbItem(category, cards, index));
-                showCriteriaChallenge(card.optJSONArray("challenge"), card, () -> tbItem(category, cards, index));
+                studyScreen(card.optString("title"), "Back to topic", () -> tbItem(category, cards, index, mode));
+                showCriteriaChallenge(card.optJSONArray("challenge"), card, () -> tbItem(category, cards, index, mode));
             });
         }
         TextView reference = label("Reviewed 1 December 2026 · Educational revision\n" + card.optString("guideline"), 14);

@@ -1,0 +1,1281 @@
+[
+  {
+    "id": "SV-HEPENCEPH-T01",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Hepatic encephalopathy · Main topic & pathology",
+    "scenario": "Main topic & pathology",
+    "system": "Hepatic encephalopathy",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Main topic & pathology — explain the approach",
+        "answer": "HE is a clinical neuropsychiatric syndrome caused by liver insufficiency or portosystemic shunting. Never attribute every delirium to the liver. Check glucose, infection, bleeding, constipation, medicines, renal function and electrolytes. Treat precipitants, use lactulose and indicated rifaximin, and protect nutrition and the airway."
+      },
+      {
+        "question": "What is hepatic encephalopathy?",
+        "answer": "Brain dysfunction from liver insufficiency or portosystemic shunting. Alternative causes of altered consciousness must be excluded."
+      },
+      {
+        "question": "Which sign supports overt HE but is not specific?",
+        "answer": "Asterixis. Asterixis also occurs in other metabolic encephalopathies."
+      },
+      {
+        "question": "Which common trigger should be sought?",
+        "answer": "Infection. Also seek bleeding, constipation, dehydration and sedatives."
+      },
+      {
+        "question": "Why can gastrointestinal bleeding precipitate HE?",
+        "answer": "Increased intestinal nitrogen load. Digested blood increases substrate for ammonia generation."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What is hepatic encephalopathy? → Brain dysfunction from liver insufficiency or portosystemic shunting",
+        "correct": true,
+        "explanation": "Correct answer: Brain dysfunction from liver insufficiency or portosystemic shunting. Alternative causes of altered consciousness must be excluded."
+      },
+      {
+        "text": "Which sign supports overt HE but is not specific? → Kayser–Fleischer ring",
+        "correct": false,
+        "explanation": "Correct answer: Asterixis. Asterixis also occurs in other metabolic encephalopathies."
+      },
+      {
+        "text": "Which common trigger should be sought? → Infection",
+        "correct": true,
+        "explanation": "Correct answer: Infection. Also seek bleeding, constipation, dehydration and sedatives."
+      },
+      {
+        "text": "Why can gastrointestinal bleeding precipitate HE? → It removes all ammonia",
+        "correct": false,
+        "explanation": "Correct answer: Increased intestinal nitrogen load. Digested blood increases substrate for ammonia generation."
+      }
+    ],
+    "guideline": "ACG hepatic encephalopathy 2026; established AASLD/EASL principles\nhttps://doi.org/10.14309/AJG.0000000000003899\nhttps://www.aasld.org/practice-guidelines/hepatic-encephalopathy\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPENCEPH-T02",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Hepatic encephalopathy · Investigations & diagnosis",
+    "scenario": "Investigations & diagnosis",
+    "system": "Hepatic encephalopathy",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Does a high ammonia level alone diagnose HE?",
+        "answer": "No. HE is a clinical diagnosis with competing causes assessed."
+      },
+      {
+        "question": "What should a normal ammonia result in suspected HE prompt?",
+        "answer": "Reconsider the diagnosis. A normal value lowers confidence and warrants reassessment."
+      },
+      {
+        "question": "Which test is urgent in any altered patient?",
+        "answer": "Bedside glucose. Hypoglycaemia is a reversible emergency."
+      },
+      {
+        "question": "When is airway protection especially important?",
+        "answer": "Severe HE with inability to protect the airway. Grade III–IV disease needs monitored critical care assessment."
+      },
+      {
+        "question": "Why is a late-evening snack useful in cirrhosis?",
+        "answer": "Reduces prolonged fasting and catabolism. Nutrition helps preserve muscle ammonia handling."
+      },
+      {
+        "question": "How is covert HE assessed?",
+        "answer": "Validated psychometric or neurophysiological testing. Subtle impairment may affect driving and work safety."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Does a high ammonia level alone diagnose HE? → No",
+        "correct": true,
+        "explanation": "Correct answer: No. HE is a clinical diagnosis with competing causes assessed."
+      },
+      {
+        "text": "What should a normal ammonia result in suspected HE prompt? → Ignore all other diagnoses",
+        "correct": false,
+        "explanation": "Correct answer: Reconsider the diagnosis. A normal value lowers confidence and warrants reassessment."
+      },
+      {
+        "text": "Which test is urgent in any altered patient? → Bedside glucose",
+        "correct": true,
+        "explanation": "Correct answer: Bedside glucose. Hypoglycaemia is a reversible emergency."
+      },
+      {
+        "text": "When is airway protection especially important? → Any isolated mild insomnia",
+        "correct": false,
+        "explanation": "Correct answer: Severe HE with inability to protect the airway. Grade III–IV disease needs monitored critical care assessment."
+      }
+    ],
+    "guideline": "ACG hepatic encephalopathy 2026; established AASLD/EASL principles\nhttps://doi.org/10.14309/AJG.0000000000003899\nhttps://www.aasld.org/practice-guidelines/hepatic-encephalopathy\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPENCEPH-T03",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Hepatic encephalopathy · Exam approach",
+    "scenario": "Exam approach",
+    "system": "Hepatic encephalopathy",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Exam approach — explain the approach",
+        "answer": "In the exam: assess airway and glucose → grade mental state → exclude alternative neurological/metabolic causes → identify triggers → lactulose to 2–3 soft stools/day and indicated rifaximin → nutrition, recurrence prevention and transplant/caregiver planning."
+      },
+      {
+        "question": "What is the first management principle?",
+        "answer": "Identify and correct precipitants. Treat the cause alongside ammonia-lowering therapy."
+      },
+      {
+        "question": "Which medicine is first-line for overt HE?",
+        "answer": "Lactulose. Titrate to clinical response and stool output."
+      },
+      {
+        "question": "What stool target is usual with maintenance lactulose?",
+        "answer": "2–3 soft stools daily. Excess diarrhoea causes dehydration and may worsen HE."
+      },
+      {
+        "question": "Which add-on reduces recurrent overt HE?",
+        "answer": "Rifaximin. Rifaximin complements lactulose for recurrence prevention."
+      },
+      {
+        "question": "What is the common adult rifaximin dose for HE recurrence prevention?",
+        "answer": "550 mg twice daily. Follow local formulation and prescribing guidance."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What is the first management principle? → Identify and correct precipitants",
+        "correct": true,
+        "explanation": "Correct answer: Identify and correct precipitants. Treat the cause alongside ammonia-lowering therapy."
+      },
+      {
+        "text": "Which medicine is first-line for overt HE? → Loperamide",
+        "correct": false,
+        "explanation": "Correct answer: Lactulose. Titrate to clinical response and stool output."
+      },
+      {
+        "text": "What stool target is usual with maintenance lactulose? → 2–3 soft stools daily",
+        "correct": true,
+        "explanation": "Correct answer: 2–3 soft stools daily. Excess diarrhoea causes dehydration and may worsen HE."
+      },
+      {
+        "text": "Which add-on reduces recurrent overt HE? → Rifampicin",
+        "correct": false,
+        "explanation": "Correct answer: Rifaximin. Rifaximin complements lactulose for recurrence prevention."
+      }
+    ],
+    "guideline": "ACG hepatic encephalopathy 2026; established AASLD/EASL principles\nhttps://doi.org/10.14309/AJG.0000000000003899\nhttps://www.aasld.org/practice-guidelines/hepatic-encephalopathy\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPENCEPH-T04",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Hepatic encephalopathy · Complications & safety",
+    "scenario": "Complications & safety",
+    "system": "Hepatic encephalopathy",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which drug class commonly worsens HE risk?",
+        "answer": "Benzodiazepines. Sedatives may precipitate or mimic encephalopathy."
+      },
+      {
+        "question": "Which electrolyte disturbance can precipitate HE?",
+        "answer": "Hypokalaemia. Correct diuretic-related and other metabolic abnormalities."
+      },
+      {
+        "question": "What does West Haven grade II commonly include?",
+        "answer": "Disorientation to time and asterixis. Clinical grading helps assess severity."
+      },
+      {
+        "question": "What defines grade IV HE?",
+        "answer": "Coma. Urgent airway and intensive care management is needed."
+      },
+      {
+        "question": "Which procedure can precipitate HE by increasing shunting?",
+        "answer": "TIPS. Selection and prevention planning matter before TIPS."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Which drug class commonly worsens HE risk? → Benzodiazepines",
+        "correct": true,
+        "explanation": "Correct answer: Benzodiazepines. Sedatives may precipitate or mimic encephalopathy."
+      },
+      {
+        "text": "Which electrolyte disturbance can precipitate HE? → Normal potassium",
+        "correct": false,
+        "explanation": "Correct answer: Hypokalaemia. Correct diuretic-related and other metabolic abnormalities."
+      },
+      {
+        "text": "What does West Haven grade II commonly include? → Disorientation to time and asterixis",
+        "correct": true,
+        "explanation": "Correct answer: Disorientation to time and asterixis. Clinical grading helps assess severity."
+      },
+      {
+        "text": "What defines grade IV HE? → Mild sleep reversal",
+        "correct": false,
+        "explanation": "Correct answer: Coma. Urgent airway and intensive care management is needed."
+      }
+    ],
+    "guideline": "ACG hepatic encephalopathy 2026; established AASLD/EASL principles\nhttps://doi.org/10.14309/AJG.0000000000003899\nhttps://www.aasld.org/practice-guidelines/hepatic-encephalopathy\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPENCEPH-T05",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Hepatic encephalopathy · Treatment",
+    "scenario": "Treatment",
+    "system": "Hepatic encephalopathy",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the first management principle?",
+        "answer": "Identify and correct precipitants. Treat the cause alongside ammonia-lowering therapy."
+      },
+      {
+        "question": "Which medicine is first-line for overt HE?",
+        "answer": "Lactulose. Titrate to clinical response and stool output."
+      },
+      {
+        "question": "What stool target is usual with maintenance lactulose?",
+        "answer": "2–3 soft stools daily. Excess diarrhoea causes dehydration and may worsen HE."
+      },
+      {
+        "question": "Which add-on reduces recurrent overt HE?",
+        "answer": "Rifaximin. Rifaximin complements lactulose for recurrence prevention."
+      },
+      {
+        "question": "What is the common adult rifaximin dose for HE recurrence prevention?",
+        "answer": "550 mg twice daily. Follow local formulation and prescribing guidance."
+      },
+      {
+        "question": "What does ACG 2026 advise for selected decompensated patients undergoing elective TIPS?",
+        "answer": "Periprocedural rifaximin beginning about 14 days before and continuing at least 6 months. This is a dated guideline recommendation; individualize with the TIPS team."
+      },
+      {
+        "question": "What may be considered for refractory HE from a large spontaneous shunt?",
+        "answer": "Specialist shunt embolization in selected patients. Portal pressure and liver reserve affect suitability."
+      },
+      {
+        "question": "What may be required for severe refractory post-TIPS HE?",
+        "answer": "TIPS reduction or other specialist intervention. Balance encephalopathy against recurrence of portal hypertensive complications."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What is the first management principle? → Identify and correct precipitants",
+        "correct": true,
+        "explanation": "Correct answer: Identify and correct precipitants. Treat the cause alongside ammonia-lowering therapy."
+      },
+      {
+        "text": "Which medicine is first-line for overt HE? → Loperamide",
+        "correct": false,
+        "explanation": "Correct answer: Lactulose. Titrate to clinical response and stool output."
+      },
+      {
+        "text": "What stool target is usual with maintenance lactulose? → 2–3 soft stools daily",
+        "correct": true,
+        "explanation": "Correct answer: 2–3 soft stools daily. Excess diarrhoea causes dehydration and may worsen HE."
+      },
+      {
+        "text": "Which add-on reduces recurrent overt HE? → Rifampicin",
+        "correct": false,
+        "explanation": "Correct answer: Rifaximin. Rifaximin complements lactulose for recurrence prevention."
+      }
+    ],
+    "guideline": "ACG hepatic encephalopathy 2026; established AASLD/EASL principles\nhttps://doi.org/10.14309/AJG.0000000000003899\nhttps://www.aasld.org/practice-guidelines/hepatic-encephalopathy\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPENCEPH-T06",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Hepatic encephalopathy · Follow-up & special situations",
+    "scenario": "Follow-up & special situations",
+    "system": "Hepatic encephalopathy",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Is chronic protein restriction recommended?",
+        "answer": "No. Aim for adequate nutrition, commonly 1.2–1.5 g/kg/day in cirrhosis."
+      },
+      {
+        "question": "Why is a late-evening snack useful in cirrhosis?",
+        "answer": "Reduces prolonged fasting and catabolism. Nutrition helps preserve muscle ammonia handling."
+      },
+      {
+        "question": "What should recurrent HE trigger beyond medication adjustment?",
+        "answer": "Transplant evaluation and caregiver safety planning. Recurrent HE is a marker of decompensated disease."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Is chronic protein restriction recommended? → No",
+        "correct": true,
+        "explanation": "Correct answer: No. Aim for adequate nutrition, commonly 1.2–1.5 g/kg/day in cirrhosis."
+      },
+      {
+        "text": "Why is a late-evening snack useful in cirrhosis? → Raises portal pressure deliberately",
+        "correct": false,
+        "explanation": "Correct answer: Reduces prolonged fasting and catabolism. Nutrition helps preserve muscle ammonia handling."
+      },
+      {
+        "text": "What should recurrent HE trigger beyond medication adjustment? → Transplant evaluation and caregiver safety planning",
+        "correct": true,
+        "explanation": "Correct answer: Transplant evaluation and caregiver safety planning. Recurrent HE is a marker of decompensated disease."
+      },
+      {
+        "text": "Is chronic protein restriction recommended? → Yes, eliminate protein",
+        "correct": false,
+        "explanation": "Correct answer: No. Aim for adequate nutrition, commonly 1.2–1.5 g/kg/day in cirrhosis."
+      }
+    ],
+    "guideline": "ACG hepatic encephalopathy 2026; established AASLD/EASL principles\nhttps://doi.org/10.14309/AJG.0000000000003899\nhttps://www.aasld.org/practice-guidelines/hepatic-encephalopathy\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPENCEPH-T07",
+    "kind": "topic",
+    "section": "guidelines",
+    "title": "Hepatic encephalopathy · Guidelines & exam pearls",
+    "scenario": "Guidelines & exam pearls",
+    "system": "Hepatic encephalopathy",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which guidance supports this card, and what are its limits?",
+        "answer": "ACG hepatic encephalopathy 2026; established AASLD/EASL principles. Reviewed 1 December 2026. This is a dated study summary, not a claim that every recommendation is universal. Check local availability, contraindications and newer guidance before prescribing.\nhttps://doi.org/10.14309/AJG.0000000000003899\nhttps://www.aasld.org/practice-guidelines/hepatic-encephalopathy"
+      },
+      {
+        "question": "Does a high ammonia level alone diagnose HE?",
+        "answer": "No. HE is a clinical diagnosis with competing causes assessed."
+      },
+      {
+        "question": "What should a normal ammonia result in suspected HE prompt?",
+        "answer": "Reconsider the diagnosis. A normal value lowers confidence and warrants reassessment."
+      },
+      {
+        "question": "Is chronic protein restriction recommended?",
+        "answer": "No. Aim for adequate nutrition, commonly 1.2–1.5 g/kg/day in cirrhosis."
+      },
+      {
+        "question": "What does ACG 2026 advise for selected decompensated patients undergoing elective TIPS?",
+        "answer": "Periprocedural rifaximin beginning about 14 days before and continuing at least 6 months. This is a dated guideline recommendation; individualize with the TIPS team."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Does a high ammonia level alone diagnose HE? → No",
+        "correct": true,
+        "explanation": "Correct answer: No. HE is a clinical diagnosis with competing causes assessed."
+      },
+      {
+        "text": "What should a normal ammonia result in suspected HE prompt? → Ignore all other diagnoses",
+        "correct": false,
+        "explanation": "Correct answer: Reconsider the diagnosis. A normal value lowers confidence and warrants reassessment."
+      },
+      {
+        "text": "Is chronic protein restriction recommended? → No",
+        "correct": true,
+        "explanation": "Correct answer: No. Aim for adequate nutrition, commonly 1.2–1.5 g/kg/day in cirrhosis."
+      },
+      {
+        "text": "What does ACG 2026 advise for selected decompensated patients undergoing elective TIPS? → No prophylaxis can ever be considered",
+        "correct": false,
+        "explanation": "Correct answer: Periprocedural rifaximin beginning about 14 days before and continuing at least 6 months. This is a dated guideline recommendation; individualize with the TIPS team."
+      }
+    ],
+    "guideline": "ACG hepatic encephalopathy 2026; established AASLD/EASL principles\nhttps://doi.org/10.14309/AJG.0000000000003899\nhttps://www.aasld.org/practice-guidelines/hepatic-encephalopathy\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPENCEPH-Q001",
+    "kind": "mcq",
+    "title": "What is hepatic encephalopathy?",
+    "scenario": "What is hepatic encephalopathy?",
+    "system": "Hepatic encephalopathy",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is hepatic encephalopathy?",
+        "answer": "Brain dysfunction from liver insufficiency or portosystemic shunting. Alternative causes of altered consciousness must be excluded."
+      }
+    ],
+    "options": [
+      {
+        "text": "Brain dysfunction from liver insufficiency or portosystemic shunting",
+        "correct": true
+      },
+      {
+        "text": "Every delirium in a jaundiced patient",
+        "correct": false
+      },
+      {
+        "text": "A primary brain tumour",
+        "correct": false
+      },
+      {
+        "text": "Isolated peripheral neuropathy",
+        "correct": false
+      }
+    ],
+    "explanation": "Alternative causes of altered consciousness must be excluded.",
+    "guideline": "ACG hepatic encephalopathy 2026; established AASLD/EASL principles\nhttps://doi.org/10.14309/AJG.0000000000003899\nhttps://www.aasld.org/practice-guidelines/hepatic-encephalopathy\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPENCEPH-Q002",
+    "kind": "mcq",
+    "title": "Which sign supports overt HE but is not specific?",
+    "scenario": "Which sign supports overt HE but is not specific?",
+    "system": "Hepatic encephalopathy",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which sign supports overt HE but is not specific?",
+        "answer": "Asterixis. Asterixis also occurs in other metabolic encephalopathies."
+      }
+    ],
+    "options": [
+      {
+        "text": "Asterixis",
+        "correct": true
+      },
+      {
+        "text": "Kayser–Fleischer ring",
+        "correct": false
+      },
+      {
+        "text": "Clubbing alone",
+        "correct": false
+      },
+      {
+        "text": "Xanthelasma",
+        "correct": false
+      }
+    ],
+    "explanation": "Asterixis also occurs in other metabolic encephalopathies.",
+    "guideline": "ACG hepatic encephalopathy 2026; established AASLD/EASL principles\nhttps://doi.org/10.14309/AJG.0000000000003899\nhttps://www.aasld.org/practice-guidelines/hepatic-encephalopathy\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPENCEPH-Q003",
+    "kind": "mcq",
+    "title": "Which common trigger should be sought?",
+    "scenario": "Which common trigger should be sought?",
+    "system": "Hepatic encephalopathy",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which common trigger should be sought?",
+        "answer": "Infection. Also seek bleeding, constipation, dehydration and sedatives."
+      }
+    ],
+    "options": [
+      {
+        "text": "Infection",
+        "correct": true
+      },
+      {
+        "text": "HBV vaccination",
+        "correct": false
+      },
+      {
+        "text": "Normal sleep",
+        "correct": false
+      },
+      {
+        "text": "Corrected myopia",
+        "correct": false
+      }
+    ],
+    "explanation": "Also seek bleeding, constipation, dehydration and sedatives.",
+    "guideline": "ACG hepatic encephalopathy 2026; established AASLD/EASL principles\nhttps://doi.org/10.14309/AJG.0000000000003899\nhttps://www.aasld.org/practice-guidelines/hepatic-encephalopathy\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPENCEPH-Q004",
+    "kind": "mcq",
+    "title": "Why can gastrointestinal bleeding precipitate HE?",
+    "scenario": "Why can gastrointestinal bleeding precipitate HE?",
+    "system": "Hepatic encephalopathy",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Why can gastrointestinal bleeding precipitate HE?",
+        "answer": "Increased intestinal nitrogen load. Digested blood increases substrate for ammonia generation."
+      }
+    ],
+    "options": [
+      {
+        "text": "Increased intestinal nitrogen load",
+        "correct": true
+      },
+      {
+        "text": "It removes all ammonia",
+        "correct": false
+      },
+      {
+        "text": "It cures shunting",
+        "correct": false
+      },
+      {
+        "text": "It raises albumin rapidly",
+        "correct": false
+      }
+    ],
+    "explanation": "Digested blood increases substrate for ammonia generation.",
+    "guideline": "ACG hepatic encephalopathy 2026; established AASLD/EASL principles\nhttps://doi.org/10.14309/AJG.0000000000003899\nhttps://www.aasld.org/practice-guidelines/hepatic-encephalopathy\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPENCEPH-Q005",
+    "kind": "mcq",
+    "title": "What is the first management principle?",
+    "scenario": "What is the first management principle?",
+    "system": "Hepatic encephalopathy",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the first management principle?",
+        "answer": "Identify and correct precipitants. Treat the cause alongside ammonia-lowering therapy."
+      }
+    ],
+    "options": [
+      {
+        "text": "Identify and correct precipitants",
+        "correct": true
+      },
+      {
+        "text": "Treat ammonia number alone",
+        "correct": false
+      },
+      {
+        "text": "Restrict all protein indefinitely",
+        "correct": false
+      },
+      {
+        "text": "Ignore glucose",
+        "correct": false
+      }
+    ],
+    "explanation": "Treat the cause alongside ammonia-lowering therapy.",
+    "guideline": "ACG hepatic encephalopathy 2026; established AASLD/EASL principles\nhttps://doi.org/10.14309/AJG.0000000000003899\nhttps://www.aasld.org/practice-guidelines/hepatic-encephalopathy\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPENCEPH-Q006",
+    "kind": "mcq",
+    "title": "Which medicine is first-line for overt HE?",
+    "scenario": "Which medicine is first-line for overt HE?",
+    "system": "Hepatic encephalopathy",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which medicine is first-line for overt HE?",
+        "answer": "Lactulose. Titrate to clinical response and stool output."
+      }
+    ],
+    "options": [
+      {
+        "text": "Lactulose",
+        "correct": true
+      },
+      {
+        "text": "Loperamide",
+        "correct": false
+      },
+      {
+        "text": "Diazepam",
+        "correct": false
+      },
+      {
+        "text": "Ibuprofen",
+        "correct": false
+      }
+    ],
+    "explanation": "Titrate to clinical response and stool output.",
+    "guideline": "ACG hepatic encephalopathy 2026; established AASLD/EASL principles\nhttps://doi.org/10.14309/AJG.0000000000003899\nhttps://www.aasld.org/practice-guidelines/hepatic-encephalopathy\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPENCEPH-Q007",
+    "kind": "mcq",
+    "title": "What stool target is usual with maintenance lactulose?",
+    "scenario": "What stool target is usual with maintenance lactulose?",
+    "system": "Hepatic encephalopathy",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What stool target is usual with maintenance lactulose?",
+        "answer": "2–3 soft stools daily. Excess diarrhoea causes dehydration and may worsen HE."
+      }
+    ],
+    "options": [
+      {
+        "text": "2–3 soft stools daily",
+        "correct": true
+      },
+      {
+        "text": "10 watery stools hourly",
+        "correct": false
+      },
+      {
+        "text": "No stool for a week",
+        "correct": false
+      },
+      {
+        "text": "One stool monthly",
+        "correct": false
+      }
+    ],
+    "explanation": "Excess diarrhoea causes dehydration and may worsen HE.",
+    "guideline": "ACG hepatic encephalopathy 2026; established AASLD/EASL principles\nhttps://doi.org/10.14309/AJG.0000000000003899\nhttps://www.aasld.org/practice-guidelines/hepatic-encephalopathy\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPENCEPH-Q008",
+    "kind": "mcq",
+    "title": "Which add-on reduces recurrent overt HE?",
+    "scenario": "Which add-on reduces recurrent overt HE?",
+    "system": "Hepatic encephalopathy",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which add-on reduces recurrent overt HE?",
+        "answer": "Rifaximin. Rifaximin complements lactulose for recurrence prevention."
+      }
+    ],
+    "options": [
+      {
+        "text": "Rifaximin",
+        "correct": true
+      },
+      {
+        "text": "Rifampicin",
+        "correct": false
+      },
+      {
+        "text": "Ribavirin",
+        "correct": false
+      },
+      {
+        "text": "Rituximab routinely",
+        "correct": false
+      }
+    ],
+    "explanation": "Rifaximin complements lactulose for recurrence prevention.",
+    "guideline": "ACG hepatic encephalopathy 2026; established AASLD/EASL principles\nhttps://doi.org/10.14309/AJG.0000000000003899\nhttps://www.aasld.org/practice-guidelines/hepatic-encephalopathy\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPENCEPH-Q009",
+    "kind": "mcq",
+    "title": "What is the common adult rifaximin dose for HE recurrence prevention?",
+    "scenario": "What is the common adult rifaximin dose for HE recurrence prevention?",
+    "system": "Hepatic encephalopathy",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the common adult rifaximin dose for HE recurrence prevention?",
+        "answer": "550 mg twice daily. Follow local formulation and prescribing guidance."
+      }
+    ],
+    "options": [
+      {
+        "text": "550 mg twice daily",
+        "correct": true
+      },
+      {
+        "text": "50 mg once weekly",
+        "correct": false
+      },
+      {
+        "text": "1 g hourly",
+        "correct": false
+      },
+      {
+        "text": "5 mg daily",
+        "correct": false
+      }
+    ],
+    "explanation": "Follow local formulation and prescribing guidance.",
+    "guideline": "ACG hepatic encephalopathy 2026; established AASLD/EASL principles\nhttps://doi.org/10.14309/AJG.0000000000003899\nhttps://www.aasld.org/practice-guidelines/hepatic-encephalopathy\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPENCEPH-Q010",
+    "kind": "mcq",
+    "title": "Does a high ammonia level alone diagnose HE?",
+    "scenario": "Does a high ammonia level alone diagnose HE?",
+    "system": "Hepatic encephalopathy",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Does a high ammonia level alone diagnose HE?",
+        "answer": "No. HE is a clinical diagnosis with competing causes assessed."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes always",
+        "correct": false
+      },
+      {
+        "text": "Only if ALT is high",
+        "correct": false
+      },
+      {
+        "text": "Only after TIPS",
+        "correct": false
+      }
+    ],
+    "explanation": "HE is a clinical diagnosis with competing causes assessed.",
+    "guideline": "ACG hepatic encephalopathy 2026; established AASLD/EASL principles\nhttps://doi.org/10.14309/AJG.0000000000003899\nhttps://www.aasld.org/practice-guidelines/hepatic-encephalopathy\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPENCEPH-Q011",
+    "kind": "mcq",
+    "title": "What should a normal ammonia result in suspected HE prompt?",
+    "scenario": "What should a normal ammonia result in suspected HE prompt?",
+    "system": "Hepatic encephalopathy",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What should a normal ammonia result in suspected HE prompt?",
+        "answer": "Reconsider the diagnosis. A normal value lowers confidence and warrants reassessment."
+      }
+    ],
+    "options": [
+      {
+        "text": "Reconsider the diagnosis",
+        "correct": true
+      },
+      {
+        "text": "Ignore all other diagnoses",
+        "correct": false
+      },
+      {
+        "text": "Automatic liver transplant",
+        "correct": false
+      },
+      {
+        "text": "Double sedatives",
+        "correct": false
+      }
+    ],
+    "explanation": "A normal value lowers confidence and warrants reassessment.",
+    "guideline": "ACG hepatic encephalopathy 2026; established AASLD/EASL principles\nhttps://doi.org/10.14309/AJG.0000000000003899\nhttps://www.aasld.org/practice-guidelines/hepatic-encephalopathy\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPENCEPH-Q012",
+    "kind": "mcq",
+    "title": "Which test is urgent in any altered patient?",
+    "scenario": "Which test is urgent in any altered patient?",
+    "system": "Hepatic encephalopathy",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which test is urgent in any altered patient?",
+        "answer": "Bedside glucose. Hypoglycaemia is a reversible emergency."
+      }
+    ],
+    "options": [
+      {
+        "text": "Bedside glucose",
+        "correct": true
+      },
+      {
+        "text": "AFP only",
+        "correct": false
+      },
+      {
+        "text": "Anti-HBs only",
+        "correct": false
+      },
+      {
+        "text": "Ferritin only",
+        "correct": false
+      }
+    ],
+    "explanation": "Hypoglycaemia is a reversible emergency.",
+    "guideline": "ACG hepatic encephalopathy 2026; established AASLD/EASL principles\nhttps://doi.org/10.14309/AJG.0000000000003899\nhttps://www.aasld.org/practice-guidelines/hepatic-encephalopathy\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPENCEPH-Q013",
+    "kind": "mcq",
+    "title": "When is airway protection especially important?",
+    "scenario": "When is airway protection especially important?",
+    "system": "Hepatic encephalopathy",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "When is airway protection especially important?",
+        "answer": "Severe HE with inability to protect the airway. Grade III–IV disease needs monitored critical care assessment."
+      }
+    ],
+    "options": [
+      {
+        "text": "Severe HE with inability to protect the airway",
+        "correct": true
+      },
+      {
+        "text": "Any isolated mild insomnia",
+        "correct": false
+      },
+      {
+        "text": "Only high ALT",
+        "correct": false
+      },
+      {
+        "text": "Only constipation",
+        "correct": false
+      }
+    ],
+    "explanation": "Grade III–IV disease needs monitored critical care assessment.",
+    "guideline": "ACG hepatic encephalopathy 2026; established AASLD/EASL principles\nhttps://doi.org/10.14309/AJG.0000000000003899\nhttps://www.aasld.org/practice-guidelines/hepatic-encephalopathy\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPENCEPH-Q014",
+    "kind": "mcq",
+    "title": "Which drug class commonly worsens HE risk?",
+    "scenario": "Which drug class commonly worsens HE risk?",
+    "system": "Hepatic encephalopathy",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which drug class commonly worsens HE risk?",
+        "answer": "Benzodiazepines. Sedatives may precipitate or mimic encephalopathy."
+      }
+    ],
+    "options": [
+      {
+        "text": "Benzodiazepines",
+        "correct": true
+      },
+      {
+        "text": "All vaccines",
+        "correct": false
+      },
+      {
+        "text": "All antivirals",
+        "correct": false
+      },
+      {
+        "text": "All topical emollients",
+        "correct": false
+      }
+    ],
+    "explanation": "Sedatives may precipitate or mimic encephalopathy.",
+    "guideline": "ACG hepatic encephalopathy 2026; established AASLD/EASL principles\nhttps://doi.org/10.14309/AJG.0000000000003899\nhttps://www.aasld.org/practice-guidelines/hepatic-encephalopathy\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPENCEPH-Q015",
+    "kind": "mcq",
+    "title": "Is chronic protein restriction recommended?",
+    "scenario": "Is chronic protein restriction recommended?",
+    "system": "Hepatic encephalopathy",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Is chronic protein restriction recommended?",
+        "answer": "No. Aim for adequate nutrition, commonly 1.2–1.5 g/kg/day in cirrhosis."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes, eliminate protein",
+        "correct": false
+      },
+      {
+        "text": "Only plant protein must be stopped",
+        "correct": false
+      },
+      {
+        "text": "Only after recovery",
+        "correct": false
+      }
+    ],
+    "explanation": "Aim for adequate nutrition, commonly 1.2–1.5 g/kg/day in cirrhosis.",
+    "guideline": "ACG hepatic encephalopathy 2026; established AASLD/EASL principles\nhttps://doi.org/10.14309/AJG.0000000000003899\nhttps://www.aasld.org/practice-guidelines/hepatic-encephalopathy\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPENCEPH-Q016",
+    "kind": "mcq",
+    "title": "Why is a late-evening snack useful in cirrhosis?",
+    "scenario": "Why is a late-evening snack useful in cirrhosis?",
+    "system": "Hepatic encephalopathy",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Why is a late-evening snack useful in cirrhosis?",
+        "answer": "Reduces prolonged fasting and catabolism. Nutrition helps preserve muscle ammonia handling."
+      }
+    ],
+    "options": [
+      {
+        "text": "Reduces prolonged fasting and catabolism",
+        "correct": true
+      },
+      {
+        "text": "Raises portal pressure deliberately",
+        "correct": false
+      },
+      {
+        "text": "Replaces all meals",
+        "correct": false
+      },
+      {
+        "text": "Cures HCV",
+        "correct": false
+      }
+    ],
+    "explanation": "Nutrition helps preserve muscle ammonia handling.",
+    "guideline": "ACG hepatic encephalopathy 2026; established AASLD/EASL principles\nhttps://doi.org/10.14309/AJG.0000000000003899\nhttps://www.aasld.org/practice-guidelines/hepatic-encephalopathy\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPENCEPH-Q017",
+    "kind": "mcq",
+    "title": "Which electrolyte disturbance can precipitate HE?",
+    "scenario": "Which electrolyte disturbance can precipitate HE?",
+    "system": "Hepatic encephalopathy",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which electrolyte disturbance can precipitate HE?",
+        "answer": "Hypokalaemia. Correct diuretic-related and other metabolic abnormalities."
+      }
+    ],
+    "options": [
+      {
+        "text": "Hypokalaemia",
+        "correct": true
+      },
+      {
+        "text": "Normal potassium",
+        "correct": false
+      },
+      {
+        "text": "Normal sodium",
+        "correct": false
+      },
+      {
+        "text": "Normal calcium",
+        "correct": false
+      }
+    ],
+    "explanation": "Correct diuretic-related and other metabolic abnormalities.",
+    "guideline": "ACG hepatic encephalopathy 2026; established AASLD/EASL principles\nhttps://doi.org/10.14309/AJG.0000000000003899\nhttps://www.aasld.org/practice-guidelines/hepatic-encephalopathy\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPENCEPH-Q018",
+    "kind": "mcq",
+    "title": "What does West Haven grade II commonly include?",
+    "scenario": "What does West Haven grade II commonly include?",
+    "system": "Hepatic encephalopathy",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What does West Haven grade II commonly include?",
+        "answer": "Disorientation to time and asterixis. Clinical grading helps assess severity."
+      }
+    ],
+    "options": [
+      {
+        "text": "Disorientation to time and asterixis",
+        "correct": true
+      },
+      {
+        "text": "Normal cognition by definition",
+        "correct": false
+      },
+      {
+        "text": "Deep coma only",
+        "correct": false
+      },
+      {
+        "text": "Only isolated headache",
+        "correct": false
+      }
+    ],
+    "explanation": "Clinical grading helps assess severity.",
+    "guideline": "ACG hepatic encephalopathy 2026; established AASLD/EASL principles\nhttps://doi.org/10.14309/AJG.0000000000003899\nhttps://www.aasld.org/practice-guidelines/hepatic-encephalopathy\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPENCEPH-Q019",
+    "kind": "mcq",
+    "title": "What defines grade IV HE?",
+    "scenario": "What defines grade IV HE?",
+    "system": "Hepatic encephalopathy",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What defines grade IV HE?",
+        "answer": "Coma. Urgent airway and intensive care management is needed."
+      }
+    ],
+    "options": [
+      {
+        "text": "Coma",
+        "correct": true
+      },
+      {
+        "text": "Mild sleep reversal",
+        "correct": false
+      },
+      {
+        "text": "Isolated tremor",
+        "correct": false
+      },
+      {
+        "text": "Normal orientation",
+        "correct": false
+      }
+    ],
+    "explanation": "Urgent airway and intensive care management is needed.",
+    "guideline": "ACG hepatic encephalopathy 2026; established AASLD/EASL principles\nhttps://doi.org/10.14309/AJG.0000000000003899\nhttps://www.aasld.org/practice-guidelines/hepatic-encephalopathy\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPENCEPH-Q020",
+    "kind": "mcq",
+    "title": "How is covert HE assessed?",
+    "scenario": "How is covert HE assessed?",
+    "system": "Hepatic encephalopathy",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "How is covert HE assessed?",
+        "answer": "Validated psychometric or neurophysiological testing. Subtle impairment may affect driving and work safety."
+      }
+    ],
+    "options": [
+      {
+        "text": "Validated psychometric or neurophysiological testing",
+        "correct": true
+      },
+      {
+        "text": "ALT alone",
+        "correct": false
+      },
+      {
+        "text": "Antibody titres",
+        "correct": false
+      },
+      {
+        "text": "Routine biopsy alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Subtle impairment may affect driving and work safety.",
+    "guideline": "ACG hepatic encephalopathy 2026; established AASLD/EASL principles\nhttps://doi.org/10.14309/AJG.0000000000003899\nhttps://www.aasld.org/practice-guidelines/hepatic-encephalopathy\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPENCEPH-Q021",
+    "kind": "mcq",
+    "title": "Which procedure can precipitate HE by increasing shunting?",
+    "scenario": "Which procedure can precipitate HE by increasing shunting?",
+    "system": "Hepatic encephalopathy",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which procedure can precipitate HE by increasing shunting?",
+        "answer": "TIPS. Selection and prevention planning matter before TIPS."
+      }
+    ],
+    "options": [
+      {
+        "text": "TIPS",
+        "correct": true
+      },
+      {
+        "text": "Diagnostic paracentesis itself invariably",
+        "correct": false
+      },
+      {
+        "text": "Vaccination",
+        "correct": false
+      },
+      {
+        "text": "Simple ultrasound",
+        "correct": false
+      }
+    ],
+    "explanation": "Selection and prevention planning matter before TIPS.",
+    "guideline": "ACG hepatic encephalopathy 2026; established AASLD/EASL principles\nhttps://doi.org/10.14309/AJG.0000000000003899\nhttps://www.aasld.org/practice-guidelines/hepatic-encephalopathy\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPENCEPH-Q022",
+    "kind": "mcq",
+    "title": "What does ACG 2026 advise for selected decompensated patients undergoing elective TIPS?",
+    "scenario": "What does ACG 2026 advise for selected decompensated patients undergoing elective TIPS?",
+    "system": "Hepatic encephalopathy",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What does ACG 2026 advise for selected decompensated patients undergoing elective TIPS?",
+        "answer": "Periprocedural rifaximin beginning about 14 days before and continuing at least 6 months. This is a dated guideline recommendation; individualize with the TIPS team."
+      }
+    ],
+    "options": [
+      {
+        "text": "Periprocedural rifaximin beginning about 14 days before and continuing at least 6 months",
+        "correct": true
+      },
+      {
+        "text": "No prophylaxis can ever be considered",
+        "correct": false
+      },
+      {
+        "text": "Ribavirin prophylaxis",
+        "correct": false
+      },
+      {
+        "text": "Routine protein starvation",
+        "correct": false
+      }
+    ],
+    "explanation": "This is a dated guideline recommendation; individualize with the TIPS team.",
+    "guideline": "ACG hepatic encephalopathy 2026; established AASLD/EASL principles\nhttps://doi.org/10.14309/AJG.0000000000003899\nhttps://www.aasld.org/practice-guidelines/hepatic-encephalopathy\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPENCEPH-Q023",
+    "kind": "mcq",
+    "title": "What may be considered for refractory HE from a large spontaneous shunt?",
+    "scenario": "What may be considered for refractory HE from a large spontaneous shunt?",
+    "system": "Hepatic encephalopathy",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What may be considered for refractory HE from a large spontaneous shunt?",
+        "answer": "Specialist shunt embolization in selected patients. Portal pressure and liver reserve affect suitability."
+      }
+    ],
+    "options": [
+      {
+        "text": "Specialist shunt embolization in selected patients",
+        "correct": true
+      },
+      {
+        "text": "Automatic embolization in all cirrhosis",
+        "correct": false
+      },
+      {
+        "text": "No imaging",
+        "correct": false
+      },
+      {
+        "text": "High-dose diazepam",
+        "correct": false
+      }
+    ],
+    "explanation": "Portal pressure and liver reserve affect suitability.",
+    "guideline": "ACG hepatic encephalopathy 2026; established AASLD/EASL principles\nhttps://doi.org/10.14309/AJG.0000000000003899\nhttps://www.aasld.org/practice-guidelines/hepatic-encephalopathy\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPENCEPH-Q024",
+    "kind": "mcq",
+    "title": "What may be required for severe refractory post-TIPS HE?",
+    "scenario": "What may be required for severe refractory post-TIPS HE?",
+    "system": "Hepatic encephalopathy",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What may be required for severe refractory post-TIPS HE?",
+        "answer": "TIPS reduction or other specialist intervention. Balance encephalopathy against recurrence of portal hypertensive complications."
+      }
+    ],
+    "options": [
+      {
+        "text": "TIPS reduction or other specialist intervention",
+        "correct": true
+      },
+      {
+        "text": "Blindly enlarge the shunt",
+        "correct": false
+      },
+      {
+        "text": "Stop all nutrition",
+        "correct": false
+      },
+      {
+        "text": "Give NSAIDs",
+        "correct": false
+      }
+    ],
+    "explanation": "Balance encephalopathy against recurrence of portal hypertensive complications.",
+    "guideline": "ACG hepatic encephalopathy 2026; established AASLD/EASL principles\nhttps://doi.org/10.14309/AJG.0000000000003899\nhttps://www.aasld.org/practice-guidelines/hepatic-encephalopathy\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPENCEPH-Q025",
+    "kind": "mcq",
+    "title": "What should recurrent HE trigger beyond medication adjustment?",
+    "scenario": "What should recurrent HE trigger beyond medication adjustment?",
+    "system": "Hepatic encephalopathy",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What should recurrent HE trigger beyond medication adjustment?",
+        "answer": "Transplant evaluation and caregiver safety planning. Recurrent HE is a marker of decompensated disease."
+      }
+    ],
+    "options": [
+      {
+        "text": "Transplant evaluation and caregiver safety planning",
+        "correct": true
+      },
+      {
+        "text": "Permanent discharge from follow-up",
+        "correct": false
+      },
+      {
+        "text": "Assume dementia without assessment",
+        "correct": false
+      },
+      {
+        "text": "Only vitamin C",
+        "correct": false
+      }
+    ],
+    "explanation": "Recurrent HE is a marker of decompensated disease.",
+    "guideline": "ACG hepatic encephalopathy 2026; established AASLD/EASL principles\nhttps://doi.org/10.14309/AJG.0000000000003899\nhttps://www.aasld.org/practice-guidelines/hepatic-encephalopathy\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  }
+]

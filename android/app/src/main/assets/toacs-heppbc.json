@@ -1,0 +1,1281 @@
+[
+  {
+    "id": "SV-HEPPBC-T01",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Primary biliary cholangitis · Main topic & pathology",
+    "scenario": "Main topic & pathology",
+    "system": "Primary biliary cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Main topic & pathology — explain the approach",
+        "answer": "PBC is chronic autoimmune small-duct cholangiopathy. Cholestatic tests plus specific antibodies often establish the diagnosis without biopsy. UDCA is foundational disease-modifying treatment; itch, fatigue, bone health and advanced disease require additional care. Older obeticholic-acid algorithms must be revisited after its 2025 US withdrawal."
+      },
+      {
+        "question": "Which structure is primarily injured in PBC?",
+        "answer": "Small intrahepatic bile ducts. Autoimmune cholangiopathy causes chronic cholestasis."
+      },
+      {
+        "question": "Which enzyme pattern is typical?",
+        "answer": "Predominant ALP elevation. Exclude extrahepatic obstruction."
+      },
+      {
+        "question": "Which antibody is characteristic?",
+        "answer": "AMA-M2. AMA supports diagnosis in the appropriate cholestatic context."
+      },
+      {
+        "question": "Which antibodies support AMA-negative PBC?",
+        "answer": "Anti-gp210 or anti-sp100. PBC-specific ANA can aid diagnosis."
+      },
+      {
+        "question": "Which immunoglobulin is often raised?",
+        "answer": "IgM. Raised IgM is supportive, not diagnostic alone."
+      },
+      {
+        "question": "What are common symptoms?",
+        "answer": "Pruritus and fatigue. Some patients are asymptomatic at diagnosis."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Which structure is primarily injured in PBC? → Small intrahepatic bile ducts",
+        "correct": true,
+        "explanation": "Correct answer: Small intrahepatic bile ducts. Autoimmune cholangiopathy causes chronic cholestasis."
+      },
+      {
+        "text": "Which enzyme pattern is typical? → Only isolated CK rise",
+        "correct": false,
+        "explanation": "Correct answer: Predominant ALP elevation. Exclude extrahepatic obstruction."
+      },
+      {
+        "text": "Which antibody is characteristic? → AMA-M2",
+        "correct": true,
+        "explanation": "Correct answer: AMA-M2. AMA supports diagnosis in the appropriate cholestatic context."
+      },
+      {
+        "text": "Which antibodies support AMA-negative PBC? → Anti-HAV alone",
+        "correct": false,
+        "explanation": "Correct answer: Anti-gp210 or anti-sp100. PBC-specific ANA can aid diagnosis."
+      }
+    ],
+    "guideline": "AASLD PBC guidance plus November 2025 obeticholic-acid withdrawal statement\nhttps://www.aasld.org/practice-guidelines/primary-biliary-cholangitis\nhttps://www.aasld.org/statement-aasld-aasld-acknowledges-withdrawal-obeticholic-acid-primary-biliary-cholangitis-and\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPBC-T02",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Primary biliary cholangitis · Investigations & diagnosis",
+    "scenario": "Investigations & diagnosis",
+    "system": "Primary biliary cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What initial imaging helps exclude obstruction?",
+        "answer": "Ultrasound. Cholestatic tests require structural assessment."
+      },
+      {
+        "question": "How many of the three standard domains usually establish PBC?",
+        "answer": "Two. Domains are cholestasis, specific antibodies and compatible histology."
+      },
+      {
+        "question": "Is biopsy required with typical cholestasis and AMA positivity?",
+        "answer": "Usually no. Use biopsy for atypical features or overlap."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What initial imaging helps exclude obstruction? → Ultrasound",
+        "correct": true,
+        "explanation": "Correct answer: Ultrasound. Cholestatic tests require structural assessment."
+      },
+      {
+        "text": "How many of the three standard domains usually establish PBC? → All three always",
+        "correct": false,
+        "explanation": "Correct answer: Two. Domains are cholestasis, specific antibodies and compatible histology."
+      },
+      {
+        "text": "Is biopsy required with typical cholestasis and AMA positivity? → Usually no",
+        "correct": true,
+        "explanation": "Correct answer: Usually no. Use biopsy for atypical features or overlap."
+      },
+      {
+        "text": "What initial imaging helps exclude obstruction? → EEG",
+        "correct": false,
+        "explanation": "Correct answer: Ultrasound. Cholestatic tests require structural assessment."
+      }
+    ],
+    "guideline": "AASLD PBC guidance plus November 2025 obeticholic-acid withdrawal statement\nhttps://www.aasld.org/practice-guidelines/primary-biliary-cholangitis\nhttps://www.aasld.org/statement-aasld-aasld-acknowledges-withdrawal-obeticholic-acid-primary-biliary-cholangitis-and\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPBC-T03",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Primary biliary cholangitis · Exam approach",
+    "scenario": "Exam approach",
+    "system": "Primary biliary cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Exam approach — explain the approach",
+        "answer": "In the exam: cholestatic pattern → ultrasound to exclude obstruction → AMA/PBC-specific ANA → apply two-of-three diagnostic domains → UDCA 13–15 mg/kg/day → assess response and symptoms → bone, cancer and transplant risk management."
+      },
+      {
+        "question": "What is first-line disease-modifying therapy?",
+        "answer": "Ursodeoxycholic acid. UDCA improves biochemical and clinical outcomes."
+      },
+      {
+        "question": "What is the UDCA daily dose?",
+        "answer": "13–15 mg/kg. Dose by body weight."
+      },
+      {
+        "question": "When is biochemical response commonly assessed for risk stratification?",
+        "answer": "Around 12 months. ALP and bilirubin help identify inadequate response."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What is first-line disease-modifying therapy? → Ursodeoxycholic acid",
+        "correct": true,
+        "explanation": "Correct answer: Ursodeoxycholic acid. UDCA improves biochemical and clinical outcomes."
+      },
+      {
+        "text": "What is the UDCA daily dose? → 1 mg/kg weekly",
+        "correct": false,
+        "explanation": "Correct answer: 13–15 mg/kg. Dose by body weight."
+      },
+      {
+        "text": "When is biochemical response commonly assessed for risk stratification? → Around 12 months",
+        "correct": true,
+        "explanation": "Correct answer: Around 12 months. ALP and bilirubin help identify inadequate response."
+      },
+      {
+        "text": "What is first-line disease-modifying therapy? → Ribavirin",
+        "correct": false,
+        "explanation": "Correct answer: Ursodeoxycholic acid. UDCA improves biochemical and clinical outcomes."
+      }
+    ],
+    "guideline": "AASLD PBC guidance plus November 2025 obeticholic-acid withdrawal statement\nhttps://www.aasld.org/practice-guidelines/primary-biliary-cholangitis\nhttps://www.aasld.org/statement-aasld-aasld-acknowledges-withdrawal-obeticholic-acid-primary-biliary-cholangitis-and\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPBC-T04",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Primary biliary cholangitis · Complications & safety",
+    "scenario": "Complications & safety",
+    "system": "Primary biliary cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Does UDCA reliably resolve all pruritus?",
+        "answer": "No. Symptom treatment may be needed separately."
+      },
+      {
+        "question": "Which second-line antipruritic needs liver monitoring?",
+        "answer": "Rifampicin. Rifampicin can cause hepatotoxicity and interactions."
+      },
+      {
+        "question": "Which complication warrants bone assessment?",
+        "answer": "Osteoporosis. Chronic cholestasis and other risks affect bone health."
+      },
+      {
+        "question": "What vitamin problem can occur in advanced cholestasis?",
+        "answer": "Fat-soluble vitamin deficiency. Assess A, D, E and K when indicated."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Does UDCA reliably resolve all pruritus? → No",
+        "correct": true,
+        "explanation": "Correct answer: No. Symptom treatment may be needed separately."
+      },
+      {
+        "text": "Which second-line antipruritic needs liver monitoring? → Plain emollient",
+        "correct": false,
+        "explanation": "Correct answer: Rifampicin. Rifampicin can cause hepatotoxicity and interactions."
+      },
+      {
+        "text": "Which complication warrants bone assessment? → Osteoporosis",
+        "correct": true,
+        "explanation": "Correct answer: Osteoporosis. Chronic cholestasis and other risks affect bone health."
+      },
+      {
+        "text": "What vitamin problem can occur in advanced cholestasis? → Guaranteed vitamin B12 excess",
+        "correct": false,
+        "explanation": "Correct answer: Fat-soluble vitamin deficiency. Assess A, D, E and K when indicated."
+      }
+    ],
+    "guideline": "AASLD PBC guidance plus November 2025 obeticholic-acid withdrawal statement\nhttps://www.aasld.org/practice-guidelines/primary-biliary-cholangitis\nhttps://www.aasld.org/statement-aasld-aasld-acknowledges-withdrawal-obeticholic-acid-primary-biliary-cholangitis-and\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPBC-T05",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Primary biliary cholangitis · Treatment",
+    "scenario": "Treatment",
+    "system": "Primary biliary cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is first-line disease-modifying therapy?",
+        "answer": "Ursodeoxycholic acid. UDCA improves biochemical and clinical outcomes."
+      },
+      {
+        "question": "What is the UDCA daily dose?",
+        "answer": "13–15 mg/kg. Dose by body weight."
+      },
+      {
+        "question": "When is biochemical response commonly assessed for risk stratification?",
+        "answer": "Around 12 months. ALP and bilirubin help identify inadequate response."
+      },
+      {
+        "question": "Does UDCA reliably resolve all pruritus?",
+        "answer": "No. Symptom treatment may be needed separately."
+      },
+      {
+        "question": "What is a common first-line antipruritic?",
+        "answer": "Cholestyramine. Separate it from other medicines to avoid absorption interference."
+      },
+      {
+        "question": "Why separate cholestyramine from UDCA and other drugs?",
+        "answer": "It can reduce their absorption. Follow product-specific timing, often several hours apart."
+      },
+      {
+        "question": "Which second-line antipruritic needs liver monitoring?",
+        "answer": "Rifampicin. Rifampicin can cause hepatotoxicity and interactions."
+      },
+      {
+        "question": "Which autoimmune association is common?",
+        "answer": "Sjögren syndrome. Thyroid disease and systemic sclerosis may also coexist."
+      },
+      {
+        "question": "What changed about obeticholic acid in 2025 US guidance context?",
+        "answer": "Market withdrawal requires reassessing older treatment algorithms. AASLD acknowledged withdrawal in November 2025."
+      },
+      {
+        "question": "Which newer drug classes/options may be considered for inadequate UDCA response where approved?",
+        "answer": "PPAR agonist therapies with label-specific selection. Verify local approval, cirrhosis restrictions and current evidence."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What is first-line disease-modifying therapy? → Ursodeoxycholic acid",
+        "correct": true,
+        "explanation": "Correct answer: Ursodeoxycholic acid. UDCA improves biochemical and clinical outcomes."
+      },
+      {
+        "text": "What is the UDCA daily dose? → 1 mg/kg weekly",
+        "correct": false,
+        "explanation": "Correct answer: 13–15 mg/kg. Dose by body weight."
+      },
+      {
+        "text": "When is biochemical response commonly assessed for risk stratification? → Around 12 months",
+        "correct": true,
+        "explanation": "Correct answer: Around 12 months. ALP and bilirubin help identify inadequate response."
+      },
+      {
+        "text": "Does UDCA reliably resolve all pruritus? → Yes always",
+        "correct": false,
+        "explanation": "Correct answer: No. Symptom treatment may be needed separately."
+      }
+    ],
+    "guideline": "AASLD PBC guidance plus November 2025 obeticholic-acid withdrawal statement\nhttps://www.aasld.org/practice-guidelines/primary-biliary-cholangitis\nhttps://www.aasld.org/statement-aasld-aasld-acknowledges-withdrawal-obeticholic-acid-primary-biliary-cholangitis-and\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPBC-T06",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Primary biliary cholangitis · Follow-up & special situations",
+    "scenario": "Follow-up & special situations",
+    "system": "Primary biliary cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What should marked hepatitic activity or high IgG prompt?",
+        "answer": "Evaluate AIH overlap. Overlap may require immunosuppression as well as UDCA."
+      },
+      {
+        "question": "Who with PBC requires HCC surveillance?",
+        "answer": "Patients with cirrhosis, and other guideline-defined higher-risk groups. Risk is not eliminated by biochemical response."
+      },
+      {
+        "question": "When should transplant be considered?",
+        "answer": "Decompensation or severe refractory symptoms in selected patients. Referral depends on severity and quality-of-life indications."
+      },
+      {
+        "question": "Does isolated AMA positivity with normal liver tests automatically require a PBC diagnosis?",
+        "answer": "No. Follow clinically and biochemically rather than overdiagnosing."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What should marked hepatitic activity or high IgG prompt? → Evaluate AIH overlap",
+        "correct": true,
+        "explanation": "Correct answer: Evaluate AIH overlap. Overlap may require immunosuppression as well as UDCA."
+      },
+      {
+        "text": "Who with PBC requires HCC surveillance? → Every healthy contact",
+        "correct": false,
+        "explanation": "Correct answer: Patients with cirrhosis, and other guideline-defined higher-risk groups. Risk is not eliminated by biochemical response."
+      },
+      {
+        "text": "When should transplant be considered? → Decompensation or severe refractory symptoms in selected patients",
+        "correct": true,
+        "explanation": "Correct answer: Decompensation or severe refractory symptoms in selected patients. Referral depends on severity and quality-of-life indications."
+      },
+      {
+        "text": "Does isolated AMA positivity with normal liver tests automatically require a PBC diagnosis? → Yes always",
+        "correct": false,
+        "explanation": "Correct answer: No. Follow clinically and biochemically rather than overdiagnosing."
+      }
+    ],
+    "guideline": "AASLD PBC guidance plus November 2025 obeticholic-acid withdrawal statement\nhttps://www.aasld.org/practice-guidelines/primary-biliary-cholangitis\nhttps://www.aasld.org/statement-aasld-aasld-acknowledges-withdrawal-obeticholic-acid-primary-biliary-cholangitis-and\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPBC-T07",
+    "kind": "topic",
+    "section": "guidelines",
+    "title": "Primary biliary cholangitis · Guidelines & exam pearls",
+    "scenario": "Guidelines & exam pearls",
+    "system": "Primary biliary cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which guidance supports this card, and what are its limits?",
+        "answer": "AASLD PBC guidance plus November 2025 obeticholic-acid withdrawal statement. Reviewed 1 December 2026. This is a dated study summary, not a claim that every recommendation is universal. Check local availability, contraindications and newer guidance before prescribing.\nhttps://www.aasld.org/practice-guidelines/primary-biliary-cholangitis\nhttps://www.aasld.org/statement-aasld-aasld-acknowledges-withdrawal-obeticholic-acid-primary-biliary-cholangitis-and"
+      },
+      {
+        "question": "What is first-line disease-modifying therapy?",
+        "answer": "Ursodeoxycholic acid. UDCA improves biochemical and clinical outcomes."
+      },
+      {
+        "question": "What is the UDCA daily dose?",
+        "answer": "13–15 mg/kg. Dose by body weight."
+      },
+      {
+        "question": "When is biochemical response commonly assessed for risk stratification?",
+        "answer": "Around 12 months. ALP and bilirubin help identify inadequate response."
+      },
+      {
+        "question": "What changed about obeticholic acid in 2025 US guidance context?",
+        "answer": "Market withdrawal requires reassessing older treatment algorithms. AASLD acknowledged withdrawal in November 2025."
+      },
+      {
+        "question": "Which newer drug classes/options may be considered for inadequate UDCA response where approved?",
+        "answer": "PPAR agonist therapies with label-specific selection. Verify local approval, cirrhosis restrictions and current evidence."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What is first-line disease-modifying therapy? → Ursodeoxycholic acid",
+        "correct": true,
+        "explanation": "Correct answer: Ursodeoxycholic acid. UDCA improves biochemical and clinical outcomes."
+      },
+      {
+        "text": "What is the UDCA daily dose? → 1 mg/kg weekly",
+        "correct": false,
+        "explanation": "Correct answer: 13–15 mg/kg. Dose by body weight."
+      },
+      {
+        "text": "When is biochemical response commonly assessed for risk stratification? → Around 12 months",
+        "correct": true,
+        "explanation": "Correct answer: Around 12 months. ALP and bilirubin help identify inadequate response."
+      },
+      {
+        "text": "What changed about obeticholic acid in 2025 US guidance context? → It became mandatory first-line",
+        "correct": false,
+        "explanation": "Correct answer: Market withdrawal requires reassessing older treatment algorithms. AASLD acknowledged withdrawal in November 2025."
+      }
+    ],
+    "guideline": "AASLD PBC guidance plus November 2025 obeticholic-acid withdrawal statement\nhttps://www.aasld.org/practice-guidelines/primary-biliary-cholangitis\nhttps://www.aasld.org/statement-aasld-aasld-acknowledges-withdrawal-obeticholic-acid-primary-biliary-cholangitis-and\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPBC-Q001",
+    "kind": "mcq",
+    "title": "Which structure is primarily injured in PBC?",
+    "scenario": "Which structure is primarily injured in PBC?",
+    "system": "Primary biliary cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which structure is primarily injured in PBC?",
+        "answer": "Small intrahepatic bile ducts. Autoimmune cholangiopathy causes chronic cholestasis."
+      }
+    ],
+    "options": [
+      {
+        "text": "Small intrahepatic bile ducts",
+        "correct": true
+      },
+      {
+        "text": "Main pancreatic duct",
+        "correct": false
+      },
+      {
+        "text": "Renal tubules",
+        "correct": false
+      },
+      {
+        "text": "Hepatic artery alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Autoimmune cholangiopathy causes chronic cholestasis.",
+    "guideline": "AASLD PBC guidance plus November 2025 obeticholic-acid withdrawal statement\nhttps://www.aasld.org/practice-guidelines/primary-biliary-cholangitis\nhttps://www.aasld.org/statement-aasld-aasld-acknowledges-withdrawal-obeticholic-acid-primary-biliary-cholangitis-and\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPBC-Q002",
+    "kind": "mcq",
+    "title": "Which enzyme pattern is typical?",
+    "scenario": "Which enzyme pattern is typical?",
+    "system": "Primary biliary cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which enzyme pattern is typical?",
+        "answer": "Predominant ALP elevation. Exclude extrahepatic obstruction."
+      }
+    ],
+    "options": [
+      {
+        "text": "Predominant ALP elevation",
+        "correct": true
+      },
+      {
+        "text": "Only isolated CK rise",
+        "correct": false
+      },
+      {
+        "text": "Only low bilirubin",
+        "correct": false
+      },
+      {
+        "text": "Only hyperamylasaemia",
+        "correct": false
+      }
+    ],
+    "explanation": "Exclude extrahepatic obstruction.",
+    "guideline": "AASLD PBC guidance plus November 2025 obeticholic-acid withdrawal statement\nhttps://www.aasld.org/practice-guidelines/primary-biliary-cholangitis\nhttps://www.aasld.org/statement-aasld-aasld-acknowledges-withdrawal-obeticholic-acid-primary-biliary-cholangitis-and\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPBC-Q003",
+    "kind": "mcq",
+    "title": "Which antibody is characteristic?",
+    "scenario": "Which antibody is characteristic?",
+    "system": "Primary biliary cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which antibody is characteristic?",
+        "answer": "AMA-M2. AMA supports diagnosis in the appropriate cholestatic context."
+      }
+    ],
+    "options": [
+      {
+        "text": "AMA-M2",
+        "correct": true
+      },
+      {
+        "text": "Anti-HBs",
+        "correct": false
+      },
+      {
+        "text": "Anti-HEV IgG",
+        "correct": false
+      },
+      {
+        "text": "Anti-dsDNA alone",
+        "correct": false
+      }
+    ],
+    "explanation": "AMA supports diagnosis in the appropriate cholestatic context.",
+    "guideline": "AASLD PBC guidance plus November 2025 obeticholic-acid withdrawal statement\nhttps://www.aasld.org/practice-guidelines/primary-biliary-cholangitis\nhttps://www.aasld.org/statement-aasld-aasld-acknowledges-withdrawal-obeticholic-acid-primary-biliary-cholangitis-and\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPBC-Q004",
+    "kind": "mcq",
+    "title": "Which antibodies support AMA-negative PBC?",
+    "scenario": "Which antibodies support AMA-negative PBC?",
+    "system": "Primary biliary cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which antibodies support AMA-negative PBC?",
+        "answer": "Anti-gp210 or anti-sp100. PBC-specific ANA can aid diagnosis."
+      }
+    ],
+    "options": [
+      {
+        "text": "Anti-gp210 or anti-sp100",
+        "correct": true
+      },
+      {
+        "text": "Anti-HAV alone",
+        "correct": false
+      },
+      {
+        "text": "Anti-HBs alone",
+        "correct": false
+      },
+      {
+        "text": "Anti-CCP alone",
+        "correct": false
+      }
+    ],
+    "explanation": "PBC-specific ANA can aid diagnosis.",
+    "guideline": "AASLD PBC guidance plus November 2025 obeticholic-acid withdrawal statement\nhttps://www.aasld.org/practice-guidelines/primary-biliary-cholangitis\nhttps://www.aasld.org/statement-aasld-aasld-acknowledges-withdrawal-obeticholic-acid-primary-biliary-cholangitis-and\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPBC-Q005",
+    "kind": "mcq",
+    "title": "Which immunoglobulin is often raised?",
+    "scenario": "Which immunoglobulin is often raised?",
+    "system": "Primary biliary cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which immunoglobulin is often raised?",
+        "answer": "IgM. Raised IgM is supportive, not diagnostic alone."
+      }
+    ],
+    "options": [
+      {
+        "text": "IgM",
+        "correct": true
+      },
+      {
+        "text": "IgE exclusively",
+        "correct": false
+      },
+      {
+        "text": "IgD exclusively",
+        "correct": false
+      },
+      {
+        "text": "None ever",
+        "correct": false
+      }
+    ],
+    "explanation": "Raised IgM is supportive, not diagnostic alone.",
+    "guideline": "AASLD PBC guidance plus November 2025 obeticholic-acid withdrawal statement\nhttps://www.aasld.org/practice-guidelines/primary-biliary-cholangitis\nhttps://www.aasld.org/statement-aasld-aasld-acknowledges-withdrawal-obeticholic-acid-primary-biliary-cholangitis-and\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPBC-Q006",
+    "kind": "mcq",
+    "title": "What are common symptoms?",
+    "scenario": "What are common symptoms?",
+    "system": "Primary biliary cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What are common symptoms?",
+        "answer": "Pruritus and fatigue. Some patients are asymptomatic at diagnosis."
+      }
+    ],
+    "options": [
+      {
+        "text": "Pruritus and fatigue",
+        "correct": true
+      },
+      {
+        "text": "Only haemoptysis",
+        "correct": false
+      },
+      {
+        "text": "Only renal colic",
+        "correct": false
+      },
+      {
+        "text": "Only seizures",
+        "correct": false
+      }
+    ],
+    "explanation": "Some patients are asymptomatic at diagnosis.",
+    "guideline": "AASLD PBC guidance plus November 2025 obeticholic-acid withdrawal statement\nhttps://www.aasld.org/practice-guidelines/primary-biliary-cholangitis\nhttps://www.aasld.org/statement-aasld-aasld-acknowledges-withdrawal-obeticholic-acid-primary-biliary-cholangitis-and\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPBC-Q007",
+    "kind": "mcq",
+    "title": "What initial imaging helps exclude obstruction?",
+    "scenario": "What initial imaging helps exclude obstruction?",
+    "system": "Primary biliary cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What initial imaging helps exclude obstruction?",
+        "answer": "Ultrasound. Cholestatic tests require structural assessment."
+      }
+    ],
+    "options": [
+      {
+        "text": "Ultrasound",
+        "correct": true
+      },
+      {
+        "text": "EEG",
+        "correct": false
+      },
+      {
+        "text": "Skull X-ray",
+        "correct": false
+      },
+      {
+        "text": "Spirometry",
+        "correct": false
+      }
+    ],
+    "explanation": "Cholestatic tests require structural assessment.",
+    "guideline": "AASLD PBC guidance plus November 2025 obeticholic-acid withdrawal statement\nhttps://www.aasld.org/practice-guidelines/primary-biliary-cholangitis\nhttps://www.aasld.org/statement-aasld-aasld-acknowledges-withdrawal-obeticholic-acid-primary-biliary-cholangitis-and\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPBC-Q008",
+    "kind": "mcq",
+    "title": "How many of the three standard domains usually establish PBC?",
+    "scenario": "How many of the three standard domains usually establish PBC?",
+    "system": "Primary biliary cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "How many of the three standard domains usually establish PBC?",
+        "answer": "Two. Domains are cholestasis, specific antibodies and compatible histology."
+      }
+    ],
+    "options": [
+      {
+        "text": "Two",
+        "correct": true
+      },
+      {
+        "text": "All three always",
+        "correct": false
+      },
+      {
+        "text": "None",
+        "correct": false
+      },
+      {
+        "text": "Only one symptom",
+        "correct": false
+      }
+    ],
+    "explanation": "Domains are cholestasis, specific antibodies and compatible histology.",
+    "guideline": "AASLD PBC guidance plus November 2025 obeticholic-acid withdrawal statement\nhttps://www.aasld.org/practice-guidelines/primary-biliary-cholangitis\nhttps://www.aasld.org/statement-aasld-aasld-acknowledges-withdrawal-obeticholic-acid-primary-biliary-cholangitis-and\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPBC-Q009",
+    "kind": "mcq",
+    "title": "Is biopsy required with typical cholestasis and AMA positivity?",
+    "scenario": "Is biopsy required with typical cholestasis and AMA positivity?",
+    "system": "Primary biliary cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Is biopsy required with typical cholestasis and AMA positivity?",
+        "answer": "Usually no. Use biopsy for atypical features or overlap."
+      }
+    ],
+    "options": [
+      {
+        "text": "Usually no",
+        "correct": true
+      },
+      {
+        "text": "Always",
+        "correct": false
+      },
+      {
+        "text": "Only in every woman",
+        "correct": false
+      },
+      {
+        "text": "Only after UDCA",
+        "correct": false
+      }
+    ],
+    "explanation": "Use biopsy for atypical features or overlap.",
+    "guideline": "AASLD PBC guidance plus November 2025 obeticholic-acid withdrawal statement\nhttps://www.aasld.org/practice-guidelines/primary-biliary-cholangitis\nhttps://www.aasld.org/statement-aasld-aasld-acknowledges-withdrawal-obeticholic-acid-primary-biliary-cholangitis-and\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPBC-Q010",
+    "kind": "mcq",
+    "title": "What is first-line disease-modifying therapy?",
+    "scenario": "What is first-line disease-modifying therapy?",
+    "system": "Primary biliary cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is first-line disease-modifying therapy?",
+        "answer": "Ursodeoxycholic acid. UDCA improves biochemical and clinical outcomes."
+      }
+    ],
+    "options": [
+      {
+        "text": "Ursodeoxycholic acid",
+        "correct": true
+      },
+      {
+        "text": "Ribavirin",
+        "correct": false
+      },
+      {
+        "text": "Entecavir",
+        "correct": false
+      },
+      {
+        "text": "High-dose prednisone for all",
+        "correct": false
+      }
+    ],
+    "explanation": "UDCA improves biochemical and clinical outcomes.",
+    "guideline": "AASLD PBC guidance plus November 2025 obeticholic-acid withdrawal statement\nhttps://www.aasld.org/practice-guidelines/primary-biliary-cholangitis\nhttps://www.aasld.org/statement-aasld-aasld-acknowledges-withdrawal-obeticholic-acid-primary-biliary-cholangitis-and\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPBC-Q011",
+    "kind": "mcq",
+    "title": "What is the UDCA daily dose?",
+    "scenario": "What is the UDCA daily dose?",
+    "system": "Primary biliary cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the UDCA daily dose?",
+        "answer": "13–15 mg/kg. Dose by body weight."
+      }
+    ],
+    "options": [
+      {
+        "text": "13–15 mg/kg",
+        "correct": true
+      },
+      {
+        "text": "1 mg/kg weekly",
+        "correct": false
+      },
+      {
+        "text": "100 mg/kg",
+        "correct": false
+      },
+      {
+        "text": "Fixed 50 mg for everyone",
+        "correct": false
+      }
+    ],
+    "explanation": "Dose by body weight.",
+    "guideline": "AASLD PBC guidance plus November 2025 obeticholic-acid withdrawal statement\nhttps://www.aasld.org/practice-guidelines/primary-biliary-cholangitis\nhttps://www.aasld.org/statement-aasld-aasld-acknowledges-withdrawal-obeticholic-acid-primary-biliary-cholangitis-and\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPBC-Q012",
+    "kind": "mcq",
+    "title": "When is biochemical response commonly assessed for risk stratification?",
+    "scenario": "When is biochemical response commonly assessed for risk stratification?",
+    "system": "Primary biliary cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "When is biochemical response commonly assessed for risk stratification?",
+        "answer": "Around 12 months. ALP and bilirubin help identify inadequate response."
+      }
+    ],
+    "options": [
+      {
+        "text": "Around 12 months",
+        "correct": true
+      },
+      {
+        "text": "Only after 20 years",
+        "correct": false
+      },
+      {
+        "text": "After one dose only",
+        "correct": false
+      },
+      {
+        "text": "Never",
+        "correct": false
+      }
+    ],
+    "explanation": "ALP and bilirubin help identify inadequate response.",
+    "guideline": "AASLD PBC guidance plus November 2025 obeticholic-acid withdrawal statement\nhttps://www.aasld.org/practice-guidelines/primary-biliary-cholangitis\nhttps://www.aasld.org/statement-aasld-aasld-acknowledges-withdrawal-obeticholic-acid-primary-biliary-cholangitis-and\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPBC-Q013",
+    "kind": "mcq",
+    "title": "Does UDCA reliably resolve all pruritus?",
+    "scenario": "Does UDCA reliably resolve all pruritus?",
+    "system": "Primary biliary cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Does UDCA reliably resolve all pruritus?",
+        "answer": "No. Symptom treatment may be needed separately."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes always",
+        "correct": false
+      },
+      {
+        "text": "Only after one tablet",
+        "correct": false
+      },
+      {
+        "text": "Only if AMA disappears",
+        "correct": false
+      }
+    ],
+    "explanation": "Symptom treatment may be needed separately.",
+    "guideline": "AASLD PBC guidance plus November 2025 obeticholic-acid withdrawal statement\nhttps://www.aasld.org/practice-guidelines/primary-biliary-cholangitis\nhttps://www.aasld.org/statement-aasld-aasld-acknowledges-withdrawal-obeticholic-acid-primary-biliary-cholangitis-and\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPBC-Q014",
+    "kind": "mcq",
+    "title": "What is a common first-line antipruritic?",
+    "scenario": "What is a common first-line antipruritic?",
+    "system": "Primary biliary cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is a common first-line antipruritic?",
+        "answer": "Cholestyramine. Separate it from other medicines to avoid absorption interference."
+      }
+    ],
+    "options": [
+      {
+        "text": "Cholestyramine",
+        "correct": true
+      },
+      {
+        "text": "Loperamide",
+        "correct": false
+      },
+      {
+        "text": "Ribavirin",
+        "correct": false
+      },
+      {
+        "text": "Aspirin",
+        "correct": false
+      }
+    ],
+    "explanation": "Separate it from other medicines to avoid absorption interference.",
+    "guideline": "AASLD PBC guidance plus November 2025 obeticholic-acid withdrawal statement\nhttps://www.aasld.org/practice-guidelines/primary-biliary-cholangitis\nhttps://www.aasld.org/statement-aasld-aasld-acknowledges-withdrawal-obeticholic-acid-primary-biliary-cholangitis-and\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPBC-Q015",
+    "kind": "mcq",
+    "title": "Why separate cholestyramine from UDCA and other drugs?",
+    "scenario": "Why separate cholestyramine from UDCA and other drugs?",
+    "system": "Primary biliary cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Why separate cholestyramine from UDCA and other drugs?",
+        "answer": "It can reduce their absorption. Follow product-specific timing, often several hours apart."
+      }
+    ],
+    "options": [
+      {
+        "text": "It can reduce their absorption",
+        "correct": true
+      },
+      {
+        "text": "It always raises drug levels",
+        "correct": false
+      },
+      {
+        "text": "It changes blood group",
+        "correct": false
+      },
+      {
+        "text": "It cures all cholestasis",
+        "correct": false
+      }
+    ],
+    "explanation": "Follow product-specific timing, often several hours apart.",
+    "guideline": "AASLD PBC guidance plus November 2025 obeticholic-acid withdrawal statement\nhttps://www.aasld.org/practice-guidelines/primary-biliary-cholangitis\nhttps://www.aasld.org/statement-aasld-aasld-acknowledges-withdrawal-obeticholic-acid-primary-biliary-cholangitis-and\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPBC-Q016",
+    "kind": "mcq",
+    "title": "Which second-line antipruritic needs liver monitoring?",
+    "scenario": "Which second-line antipruritic needs liver monitoring?",
+    "system": "Primary biliary cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which second-line antipruritic needs liver monitoring?",
+        "answer": "Rifampicin. Rifampicin can cause hepatotoxicity and interactions."
+      }
+    ],
+    "options": [
+      {
+        "text": "Rifampicin",
+        "correct": true
+      },
+      {
+        "text": "Plain emollient",
+        "correct": false
+      },
+      {
+        "text": "Saline",
+        "correct": false
+      },
+      {
+        "text": "Vitamin D",
+        "correct": false
+      }
+    ],
+    "explanation": "Rifampicin can cause hepatotoxicity and interactions.",
+    "guideline": "AASLD PBC guidance plus November 2025 obeticholic-acid withdrawal statement\nhttps://www.aasld.org/practice-guidelines/primary-biliary-cholangitis\nhttps://www.aasld.org/statement-aasld-aasld-acknowledges-withdrawal-obeticholic-acid-primary-biliary-cholangitis-and\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPBC-Q017",
+    "kind": "mcq",
+    "title": "Which complication warrants bone assessment?",
+    "scenario": "Which complication warrants bone assessment?",
+    "system": "Primary biliary cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which complication warrants bone assessment?",
+        "answer": "Osteoporosis. Chronic cholestasis and other risks affect bone health."
+      }
+    ],
+    "options": [
+      {
+        "text": "Osteoporosis",
+        "correct": true
+      },
+      {
+        "text": "Only gout",
+        "correct": false
+      },
+      {
+        "text": "Only scurvy",
+        "correct": false
+      },
+      {
+        "text": "Only acromegaly",
+        "correct": false
+      }
+    ],
+    "explanation": "Chronic cholestasis and other risks affect bone health.",
+    "guideline": "AASLD PBC guidance plus November 2025 obeticholic-acid withdrawal statement\nhttps://www.aasld.org/practice-guidelines/primary-biliary-cholangitis\nhttps://www.aasld.org/statement-aasld-aasld-acknowledges-withdrawal-obeticholic-acid-primary-biliary-cholangitis-and\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPBC-Q018",
+    "kind": "mcq",
+    "title": "What vitamin problem can occur in advanced cholestasis?",
+    "scenario": "What vitamin problem can occur in advanced cholestasis?",
+    "system": "Primary biliary cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What vitamin problem can occur in advanced cholestasis?",
+        "answer": "Fat-soluble vitamin deficiency. Assess A, D, E and K when indicated."
+      }
+    ],
+    "options": [
+      {
+        "text": "Fat-soluble vitamin deficiency",
+        "correct": true
+      },
+      {
+        "text": "Guaranteed vitamin B12 excess",
+        "correct": false
+      },
+      {
+        "text": "Only vitamin C excess",
+        "correct": false
+      },
+      {
+        "text": "No nutritional effects",
+        "correct": false
+      }
+    ],
+    "explanation": "Assess A, D, E and K when indicated.",
+    "guideline": "AASLD PBC guidance plus November 2025 obeticholic-acid withdrawal statement\nhttps://www.aasld.org/practice-guidelines/primary-biliary-cholangitis\nhttps://www.aasld.org/statement-aasld-aasld-acknowledges-withdrawal-obeticholic-acid-primary-biliary-cholangitis-and\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPBC-Q019",
+    "kind": "mcq",
+    "title": "Which autoimmune association is common?",
+    "scenario": "Which autoimmune association is common?",
+    "system": "Primary biliary cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which autoimmune association is common?",
+        "answer": "Sjögren syndrome. Thyroid disease and systemic sclerosis may also coexist."
+      }
+    ],
+    "options": [
+      {
+        "text": "Sjögren syndrome",
+        "correct": true
+      },
+      {
+        "text": "Only HIV",
+        "correct": false
+      },
+      {
+        "text": "Only malaria",
+        "correct": false
+      },
+      {
+        "text": "Only asthma",
+        "correct": false
+      }
+    ],
+    "explanation": "Thyroid disease and systemic sclerosis may also coexist.",
+    "guideline": "AASLD PBC guidance plus November 2025 obeticholic-acid withdrawal statement\nhttps://www.aasld.org/practice-guidelines/primary-biliary-cholangitis\nhttps://www.aasld.org/statement-aasld-aasld-acknowledges-withdrawal-obeticholic-acid-primary-biliary-cholangitis-and\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPBC-Q020",
+    "kind": "mcq",
+    "title": "What should marked hepatitic activity or high IgG prompt?",
+    "scenario": "What should marked hepatitic activity or high IgG prompt?",
+    "system": "Primary biliary cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What should marked hepatitic activity or high IgG prompt?",
+        "answer": "Evaluate AIH overlap. Overlap may require immunosuppression as well as UDCA."
+      }
+    ],
+    "options": [
+      {
+        "text": "Evaluate AIH overlap",
+        "correct": true
+      },
+      {
+        "text": "Assume uncomplicated PBC without review",
+        "correct": false
+      },
+      {
+        "text": "Stop UDCA automatically",
+        "correct": false
+      },
+      {
+        "text": "Ignore biopsy",
+        "correct": false
+      }
+    ],
+    "explanation": "Overlap may require immunosuppression as well as UDCA.",
+    "guideline": "AASLD PBC guidance plus November 2025 obeticholic-acid withdrawal statement\nhttps://www.aasld.org/practice-guidelines/primary-biliary-cholangitis\nhttps://www.aasld.org/statement-aasld-aasld-acknowledges-withdrawal-obeticholic-acid-primary-biliary-cholangitis-and\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPBC-Q021",
+    "kind": "mcq",
+    "title": "What changed about obeticholic acid in 2025 US guidance context?",
+    "scenario": "What changed about obeticholic acid in 2025 US guidance context?",
+    "system": "Primary biliary cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What changed about obeticholic acid in 2025 US guidance context?",
+        "answer": "Market withdrawal requires reassessing older treatment algorithms. AASLD acknowledged withdrawal in November 2025."
+      }
+    ],
+    "options": [
+      {
+        "text": "Market withdrawal requires reassessing older treatment algorithms",
+        "correct": true
+      },
+      {
+        "text": "It became mandatory first-line",
+        "correct": false
+      },
+      {
+        "text": "It replaced UDCA globally",
+        "correct": false
+      },
+      {
+        "text": "It became a vaccine",
+        "correct": false
+      }
+    ],
+    "explanation": "AASLD acknowledged withdrawal in November 2025.",
+    "guideline": "AASLD PBC guidance plus November 2025 obeticholic-acid withdrawal statement\nhttps://www.aasld.org/practice-guidelines/primary-biliary-cholangitis\nhttps://www.aasld.org/statement-aasld-aasld-acknowledges-withdrawal-obeticholic-acid-primary-biliary-cholangitis-and\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPBC-Q022",
+    "kind": "mcq",
+    "title": "Which newer drug classes/options may be considered for inadequate UDCA response where approved?",
+    "scenario": "Which newer drug classes/options may be considered for inadequate UDCA response where approved?",
+    "system": "Primary biliary cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which newer drug classes/options may be considered for inadequate UDCA response where approved?",
+        "answer": "PPAR agonist therapies with label-specific selection. Verify local approval, cirrhosis restrictions and current evidence."
+      }
+    ],
+    "options": [
+      {
+        "text": "PPAR agonist therapies with label-specific selection",
+        "correct": true
+      },
+      {
+        "text": "All antibiotics interchangeably",
+        "correct": false
+      },
+      {
+        "text": "Ribavirin alone",
+        "correct": false
+      },
+      {
+        "text": "Interferon for all",
+        "correct": false
+      }
+    ],
+    "explanation": "Verify local approval, cirrhosis restrictions and current evidence.",
+    "guideline": "AASLD PBC guidance plus November 2025 obeticholic-acid withdrawal statement\nhttps://www.aasld.org/practice-guidelines/primary-biliary-cholangitis\nhttps://www.aasld.org/statement-aasld-aasld-acknowledges-withdrawal-obeticholic-acid-primary-biliary-cholangitis-and\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPBC-Q023",
+    "kind": "mcq",
+    "title": "Who with PBC requires HCC surveillance?",
+    "scenario": "Who with PBC requires HCC surveillance?",
+    "system": "Primary biliary cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Who with PBC requires HCC surveillance?",
+        "answer": "Patients with cirrhosis, and other guideline-defined higher-risk groups. Risk is not eliminated by biochemical response."
+      }
+    ],
+    "options": [
+      {
+        "text": "Patients with cirrhosis, and other guideline-defined higher-risk groups",
+        "correct": true
+      },
+      {
+        "text": "Every healthy contact",
+        "correct": false
+      },
+      {
+        "text": "Only AMA-negative children",
+        "correct": false
+      },
+      {
+        "text": "No one",
+        "correct": false
+      }
+    ],
+    "explanation": "Risk is not eliminated by biochemical response.",
+    "guideline": "AASLD PBC guidance plus November 2025 obeticholic-acid withdrawal statement\nhttps://www.aasld.org/practice-guidelines/primary-biliary-cholangitis\nhttps://www.aasld.org/statement-aasld-aasld-acknowledges-withdrawal-obeticholic-acid-primary-biliary-cholangitis-and\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPBC-Q024",
+    "kind": "mcq",
+    "title": "When should transplant be considered?",
+    "scenario": "When should transplant be considered?",
+    "system": "Primary biliary cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "When should transplant be considered?",
+        "answer": "Decompensation or severe refractory symptoms in selected patients. Referral depends on severity and quality-of-life indications."
+      }
+    ],
+    "options": [
+      {
+        "text": "Decompensation or severe refractory symptoms in selected patients",
+        "correct": true
+      },
+      {
+        "text": "Any positive AMA alone",
+        "correct": false
+      },
+      {
+        "text": "Any mild fatigue alone",
+        "correct": false
+      },
+      {
+        "text": "After one UDCA dose",
+        "correct": false
+      }
+    ],
+    "explanation": "Referral depends on severity and quality-of-life indications.",
+    "guideline": "AASLD PBC guidance plus November 2025 obeticholic-acid withdrawal statement\nhttps://www.aasld.org/practice-guidelines/primary-biliary-cholangitis\nhttps://www.aasld.org/statement-aasld-aasld-acknowledges-withdrawal-obeticholic-acid-primary-biliary-cholangitis-and\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPBC-Q025",
+    "kind": "mcq",
+    "title": "Does isolated AMA positivity with normal liver tests automatically require a PBC diagnosis?",
+    "scenario": "Does isolated AMA positivity with normal liver tests automatically require a PBC diagnosis?",
+    "system": "Primary biliary cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Does isolated AMA positivity with normal liver tests automatically require a PBC diagnosis?",
+        "answer": "No. Follow clinically and biochemically rather than overdiagnosing."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes always",
+        "correct": false
+      },
+      {
+        "text": "Only if male",
+        "correct": false
+      },
+      {
+        "text": "Only if young",
+        "correct": false
+      }
+    ],
+    "explanation": "Follow clinically and biochemically rather than overdiagnosing.",
+    "guideline": "AASLD PBC guidance plus November 2025 obeticholic-acid withdrawal statement\nhttps://www.aasld.org/practice-guidelines/primary-biliary-cholangitis\nhttps://www.aasld.org/statement-aasld-aasld-acknowledges-withdrawal-obeticholic-acid-primary-biliary-cholangitis-and\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  }
+]

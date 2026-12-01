@@ -1,0 +1,2248 @@
+[
+  {
+    "id": "SV-HEPE-T01",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Hepatitis E · Main topic & pathology",
+    "scenario": "Main topic & pathology",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Main topic & pathology — explain the approach",
+        "answer": "HEV is an RNA virus. Genotypes 1/2 cause predominantly human waterborne infection; 3/4 are often zoonotic through undercooked meat. Most acute infections resolve, but immunosuppressed people can develop chronic infection. Pregnancy-associated severe disease is particularly important in genotype-1 endemic settings."
+      },
+      {
+        "question": "What is the usual route of epidemic HEV transmission?",
+        "answer": "Faecal–oral through contaminated water. Unsafe water drives large outbreaks."
+      },
+      {
+        "question": "Which HEV genotypes classically cause waterborne outbreaks in humans?",
+        "answer": "1 and 2. Genotypes 1/2 are associated with sanitation-related epidemics."
+      },
+      {
+        "question": "Which exposure is linked to zoonotic HEV in many high-income settings?",
+        "answer": "Undercooked pork or game. Genotypes 3/4 can be foodborne and zoonotic."
+      },
+      {
+        "question": "Which genome type does HEV have?",
+        "answer": "Positive-sense single-stranded RNA. HEV is an RNA virus."
+      },
+      {
+        "question": "What symptom pattern commonly suggests acute hepatitis E?",
+        "answer": "Prodrome followed by jaundice and dark urine. The syndrome overlaps other acute viral hepatitides."
+      },
+      {
+        "question": "In an immunosuppressed patient, persistent HEV RNA beyond what interval supports chronic infection and treatment consideration?",
+        "answer": "3 months. EASL uses persistent replication beyond 3 months for practical management."
+      },
+      {
+        "question": "Which patients are at greatest risk of chronic HEV?",
+        "answer": "Immunosuppressed patients, especially organ recipients. Most immunocompetent infections resolve spontaneously."
+      },
+      {
+        "question": "Which genotypes account for most recognized chronic HEV infection?",
+        "answer": "3 and 4. Chronicity is chiefly described with zoonotic genotypes in immunosuppression."
+      },
+      {
+        "question": "Can chronic HEV progress to cirrhosis?",
+        "answer": "Yes. Fibrosis progression may be rapid in immunocompromised patients."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What is the usual route of epidemic HEV transmission? → Faecal–oral through contaminated water",
+        "correct": true,
+        "explanation": "Correct answer: Faecal–oral through contaminated water. Unsafe water drives large outbreaks."
+      },
+      {
+        "text": "Which HEV genotypes classically cause waterborne outbreaks in humans? → Only 3",
+        "correct": false,
+        "explanation": "Correct answer: 1 and 2. Genotypes 1/2 are associated with sanitation-related epidemics."
+      },
+      {
+        "text": "Which exposure is linked to zoonotic HEV in many high-income settings? → Undercooked pork or game",
+        "correct": true,
+        "explanation": "Correct answer: Undercooked pork or game. Genotypes 3/4 can be foodborne and zoonotic."
+      },
+      {
+        "text": "Which genome type does HEV have? → Double-stranded DNA",
+        "correct": false,
+        "explanation": "Correct answer: Positive-sense single-stranded RNA. HEV is an RNA virus."
+      }
+    ],
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-T02",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Hepatitis E · Investigations & diagnosis",
+    "scenario": "Investigations & diagnosis",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Investigations & diagnosis — explain the approach",
+        "answer": "Test anti-HEV IgM in compatible acute hepatitis and use HEV RNA when available, especially with immunosuppression, uncertain serology or persistent disease. IgG alone does not prove current infection. Assess INR, glucose, renal function and mental state as well as liver enzymes. HEV can mimic drug injury or trigger decompensation in pre-existing liver disease."
+      },
+      {
+        "question": "Which antibody supports recent HEV infection in an appropriate clinical setting?",
+        "answer": "Anti-HEV IgM. Interpret IgM with clinical context and assay limitations."
+      },
+      {
+        "question": "Which test directly demonstrates HEV replication?",
+        "answer": "HEV RNA. RNA is especially important in immunosuppression."
+      },
+      {
+        "question": "Does anti-HEV IgG alone prove current infection?",
+        "answer": "No. IgG commonly indicates previous exposure."
+      },
+      {
+        "question": "Why can serology miss HEV in transplant recipients?",
+        "answer": "Impaired antibody responses. Request RNA when clinical suspicion persists."
+      },
+      {
+        "question": "An immunosuppressed patient has unexplained persistent ALT elevation. Which often overlooked virus should be tested?",
+        "answer": "HEV. Chronic HEV can be clinically subtle."
+      },
+      {
+        "question": "Which laboratory test is crucial for severity assessment?",
+        "answer": "INR. INR assesses synthetic dysfunction; combine with glucose and mental status."
+      },
+      {
+        "question": "Which finding suggests acute liver failure in acute HEV?",
+        "answer": "Encephalopathy with coagulopathy. Urgent specialist/transplant-centre care is required."
+      },
+      {
+        "question": "Which haematological complication is especially relevant in G6PD deficiency with acute hepatitis?",
+        "answer": "Haemolysis. A sudden haemoglobin fall warrants evaluation for haemolysis."
+      },
+      {
+        "question": "Why should HEV be excluded in suspected drug-induced liver injury?",
+        "answer": "Acute HEV can mimic DILI. Medication timing alone is insufficient for diagnosis."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Which antibody supports recent HEV infection in an appropriate clinical setting? → Anti-HEV IgM",
+        "correct": true,
+        "explanation": "Correct answer: Anti-HEV IgM. Interpret IgM with clinical context and assay limitations."
+      },
+      {
+        "text": "Which test directly demonstrates HEV replication? → Anti-HEV IgG alone",
+        "correct": false,
+        "explanation": "Correct answer: HEV RNA. RNA is especially important in immunosuppression."
+      },
+      {
+        "text": "Does anti-HEV IgG alone prove current infection? → No",
+        "correct": true,
+        "explanation": "Correct answer: No. IgG commonly indicates previous exposure."
+      },
+      {
+        "text": "Why can serology miss HEV in transplant recipients? → HEV has no RNA",
+        "correct": false,
+        "explanation": "Correct answer: Impaired antibody responses. Request RNA when clinical suspicion persists."
+      }
+    ],
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-T03",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Hepatitis E · Exam approach",
+    "scenario": "Exam approach",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Exam approach — explain the approach",
+        "answer": "Ask about unsafe water, travel, undercooked pork/game, transfusion and immunosuppression. Identify pregnancy and chronic liver disease early. Separate uncomplicated acute hepatitis, acute liver failure and persistent infection. In an immunosuppressed patient, RNA persisting beyond 3 months supports chronic infection and treatment consideration."
+      },
+      {
+        "question": "What is standard care for uncomplicated acute HEV?",
+        "answer": "Supportive care and monitoring. Most acute infections are self-limited."
+      },
+      {
+        "question": "Which medicine is not a routine treatment for acute HEV?",
+        "answer": "Tenofovir. HBV polymerase inhibitors do not constitute HEV therapy."
+      },
+      {
+        "question": "Which laboratory test is crucial for severity assessment?",
+        "answer": "INR. INR assesses synthetic dysfunction; combine with glucose and mental status."
+      },
+      {
+        "question": "Which finding suggests acute liver failure in acute HEV?",
+        "answer": "Encephalopathy with coagulopathy. Urgent specialist/transplant-centre care is required."
+      },
+      {
+        "question": "What effect can acute HEV have in established cirrhosis?",
+        "answer": "Trigger acute-on-chronic liver failure. Underlying liver disease increases risk from acute infection."
+      },
+      {
+        "question": "Does normal bilirubin exclude chronic HEV?",
+        "answer": "No. Persistent infection may cause mild or asymptomatic enzyme elevations."
+      },
+      {
+        "question": "What should follow clinical recovery when chronicity risk exists?",
+        "answer": "Document viral clearance with appropriate follow-up. RNA-based follow-up distinguishes recovery from persistent infection."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What is standard care for uncomplicated acute HEV? → Supportive care and monitoring",
+        "correct": true,
+        "explanation": "Correct answer: Supportive care and monitoring. Most acute infections are self-limited."
+      },
+      {
+        "text": "Which medicine is not a routine treatment for acute HEV? → Oral fluids when tolerated",
+        "correct": false,
+        "explanation": "Correct answer: Tenofovir. HBV polymerase inhibitors do not constitute HEV therapy."
+      },
+      {
+        "text": "Which laboratory test is crucial for severity assessment? → INR",
+        "correct": true,
+        "explanation": "Correct answer: INR. INR assesses synthetic dysfunction; combine with glucose and mental status."
+      },
+      {
+        "text": "Which finding suggests acute liver failure in acute HEV? → Isolated mild ALT elevation",
+        "correct": false,
+        "explanation": "Correct answer: Encephalopathy with coagulopathy. Urgent specialist/transplant-centre care is required."
+      }
+    ],
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-T04",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Hepatitis E · Extrahepatic complications",
+    "scenario": "Extrahepatic complications",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Extrahepatic complications — explain the approach",
+        "answer": "Neurological associations include neuralgic amyotrophy and Guillain–Barré syndrome; renal and haematological complications can occur. G6PD deficiency can complicate acute hepatitis with haemolysis. Chronic HEV may rapidly progress to fibrosis in transplant recipients. Do not assume mild jaundice means low risk in immunosuppression."
+      },
+      {
+        "question": "Which neurological syndrome is associated with HEV?",
+        "answer": "Neuralgic amyotrophy. HEV can present with painful shoulder weakness and other neurological complications."
+      },
+      {
+        "question": "Which acute neuropathy has been reported with HEV?",
+        "answer": "Guillain–Barré syndrome. Investigate neurological symptoms even when hepatitis is mild."
+      },
+      {
+        "question": "Which renal manifestation can accompany HEV?",
+        "answer": "Glomerulonephritis. Extrahepatic immune-mediated complications are recognized."
+      },
+      {
+        "question": "Which haematological complication is especially relevant in G6PD deficiency with acute hepatitis?",
+        "answer": "Haemolysis. A sudden haemoglobin fall warrants evaluation for haemolysis."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Which neurological syndrome is associated with HEV? → Neuralgic amyotrophy",
+        "correct": true,
+        "explanation": "Correct answer: Neuralgic amyotrophy. HEV can present with painful shoulder weakness and other neurological complications."
+      },
+      {
+        "text": "Which acute neuropathy has been reported with HEV? → Only inherited neuropathy",
+        "correct": false,
+        "explanation": "Correct answer: Guillain–Barré syndrome. Investigate neurological symptoms even when hepatitis is mild."
+      },
+      {
+        "text": "Which renal manifestation can accompany HEV? → Glomerulonephritis",
+        "correct": true,
+        "explanation": "Correct answer: Glomerulonephritis. Extrahepatic immune-mediated complications are recognized."
+      },
+      {
+        "text": "Which haematological complication is especially relevant in G6PD deficiency with acute hepatitis? → Polycythaemia vera",
+        "correct": false,
+        "explanation": "Correct answer: Haemolysis. A sudden haemoglobin fall warrants evaluation for haemolysis."
+      }
+    ],
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-T05",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Hepatitis E · Treatment",
+    "scenario": "Treatment",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Treatment — explain the approach",
+        "answer": "Uncomplicated acute HEV receives supportive care. Severe acute disease or acute-on-chronic failure needs specialist escalation; ribavirin is sometimes considered in selected nonpregnant severe cases, not routinely for all. For chronic infection, safely reduce immunosuppression with the transplant team when possible. Persistent infection may receive specialist ribavirin, often initially 12 weeks, adjusted to haemoglobin and renal function. Check serum and stool RNA before stopping; persistence/relapse may require longer treatment. Ribavirin causes haemolytic anaemia and is teratogenic."
+      },
+      {
+        "question": "What is a first management consideration for chronic HEV in an organ recipient?",
+        "answer": "Reduce immunosuppression if safely feasible with transplant team. Balancing viral clearance and rejection risk requires specialist care."
+      },
+      {
+        "question": "What antiviral is commonly used for persistent chronic HEV in nonpregnant patients?",
+        "answer": "Ribavirin. This is specialist off-label treatment with blood and renal monitoring."
+      },
+      {
+        "question": "What is a common initial ribavirin duration for chronic HEV under EASL guidance?",
+        "answer": "12 weeks. Virological response and relapse determine extension or retreatment."
+      },
+      {
+        "question": "Why is there no single fixed ribavirin dose for every chronic HEV patient?",
+        "answer": "Dose depends on renal function, haemoglobin and tolerance. Individualize treatment under specialist supervision."
+      },
+      {
+        "question": "Which adverse effect is especially important during ribavirin?",
+        "answer": "Haemolytic anaemia. Monitor CBC and adjust treatment when necessary."
+      },
+      {
+        "question": "Why must renal function be considered with ribavirin?",
+        "answer": "Renal impairment increases exposure and toxicity. Dose adjustment and close monitoring may be needed."
+      },
+      {
+        "question": "Which tests should assess response at the planned end of HEV ribavirin therapy?",
+        "answer": "HEV RNA in serum and stool. Persistent stool shedding can predict relapse."
+      },
+      {
+        "question": "What may be appropriate if HEV RNA remains detectable after 12 weeks?",
+        "answer": "Extend specialist ribavirin treatment and reassess. Guidance allows additional treatment, often another 3 months."
+      },
+      {
+        "question": "What does recurrent HEV RNA after stopping treatment suggest?",
+        "answer": "Virological relapse or reinfection requiring review. Review adherence, immune status and treatment options."
+      },
+      {
+        "question": "Why is interferon generally avoided after kidney transplantation?",
+        "answer": "Risk of graft rejection. Interferon use is highly restricted and specialist-led."
+      },
+      {
+        "question": "Is sofosbuvir an established reliable replacement for ribavirin in chronic HEV?",
+        "answer": "No. Evidence does not support routine substitution."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What is a first management consideration for chronic HEV in an organ recipient? → Reduce immunosuppression if safely feasible with transplant team",
+        "correct": true,
+        "explanation": "Correct answer: Reduce immunosuppression if safely feasible with transplant team. Balancing viral clearance and rejection risk requires specialist care."
+      },
+      {
+        "text": "What antiviral is commonly used for persistent chronic HEV in nonpregnant patients? → Entecavir",
+        "correct": false,
+        "explanation": "Correct answer: Ribavirin. This is specialist off-label treatment with blood and renal monitoring."
+      },
+      {
+        "text": "What is a common initial ribavirin duration for chronic HEV under EASL guidance? → 12 weeks",
+        "correct": true,
+        "explanation": "Correct answer: 12 weeks. Virological response and relapse determine extension or retreatment."
+      },
+      {
+        "text": "Why is there no single fixed ribavirin dose for every chronic HEV patient? → Dose depends only on eye colour",
+        "correct": false,
+        "explanation": "Correct answer: Dose depends on renal function, haemoglobin and tolerance. Individualize treatment under specialist supervision."
+      }
+    ],
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-T06",
+    "kind": "topic",
+    "section": "pregnancy",
+    "title": "Hepatitis E · Pregnancy",
+    "scenario": "Pregnancy",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Pregnancy — explain the approach",
+        "answer": "Symptomatic HEV during pregnancy warrants early hospital assessment, especially in later trimesters. Monitor INR, glucose, renal function, mental state and fetus; involve obstetrics and a liver/transplant centre for deterioration. Ribavirin is contraindicated. Consider HELLP and acute fatty liver of pregnancy in the differential. Delivery timing is individualized and does not replace liver-failure care."
+      },
+      {
+        "question": "Which pregnancy period carries especially severe HEV risk in endemic outbreaks?",
+        "answer": "Second and third trimesters. Severe disease is particularly associated with genotype 1 in pregnancy."
+      },
+      {
+        "question": "What should symptomatic HEV in pregnancy prompt?",
+        "answer": "Early hospital and obstetric–hepatology assessment. Maternal deterioration can be rapid."
+      },
+      {
+        "question": "Is ribavirin appropriate for HEV during pregnancy?",
+        "answer": "No, it is teratogenic. Pregnancy care is supportive with timely escalation."
+      },
+      {
+        "question": "Which obstetric complications may accompany severe maternal HEV?",
+        "answer": "Fetal loss and preterm birth. Maternal and fetal monitoring are both important."
+      },
+      {
+        "question": "Can HEV be transmitted vertically?",
+        "answer": "Yes. Perinatal infection has been described."
+      },
+      {
+        "question": "Should delivery timing in severe HEV follow one universal rule?",
+        "answer": "No; individual multidisciplinary obstetric decisions. Delivery does not replace management of acute liver failure."
+      },
+      {
+        "question": "Which other pregnancy liver disorder belongs in the differential of jaundice and coagulopathy?",
+        "answer": "Acute fatty liver of pregnancy. Also assess HELLP, biliary disease and other viral causes."
+      },
+      {
+        "question": "Which feature particularly raises HELLP syndrome in the differential?",
+        "answer": "Haemolysis and low platelets with elevated liver enzymes. Obstetric assessment must not stop at a positive viral test."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Which pregnancy period carries especially severe HEV risk in endemic outbreaks? → Second and third trimesters",
+        "correct": true,
+        "explanation": "Correct answer: Second and third trimesters. Severe disease is particularly associated with genotype 1 in pregnancy."
+      },
+      {
+        "text": "What should symptomatic HEV in pregnancy prompt? → Routine discharge regardless of INR",
+        "correct": false,
+        "explanation": "Correct answer: Early hospital and obstetric–hepatology assessment. Maternal deterioration can be rapid."
+      },
+      {
+        "text": "Is ribavirin appropriate for HEV during pregnancy? → No, it is teratogenic",
+        "correct": true,
+        "explanation": "Correct answer: No, it is teratogenic. Pregnancy care is supportive with timely escalation."
+      },
+      {
+        "text": "Which obstetric complications may accompany severe maternal HEV? → Guaranteed healthy term delivery",
+        "correct": false,
+        "explanation": "Correct answer: Fetal loss and preterm birth. Maternal and fetal monitoring are both important."
+      }
+    ],
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-T07",
+    "kind": "topic",
+    "section": "guidelines",
+    "title": "Hepatitis E · Guidelines & prevention",
+    "scenario": "Guidelines & prevention",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Guidelines & prevention — explain the approach",
+        "answer": "WHO updated its HEV fact sheet in July 2026; the EASL 2018 specialist guideline remains a cited framework for chronic infection. Prevention centres on safe water, sanitation and thoroughly cooked meat. HEV vaccine licensing/access is country-specific, not universal. HAV/HBV vaccines do not protect against HEV. Confirm local availability before recommending vaccination."
+      },
+      {
+        "question": "Which guidance supports this card, and what are its limits?",
+        "answer": "WHO fact sheet July 2026; EASL HEV guideline 2018. Reviewed 1 December 2026. This is a dated study summary, not a claim that every recommendation is universal. Check local availability, contraindications and newer guidance before prescribing.\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf"
+      },
+      {
+        "question": "Which preventive public-health measure is central in endemic HEV?",
+        "answer": "Safe water and sanitation. Water safety prevents faecal–oral transmission."
+      },
+      {
+        "question": "How should pork and game be prepared to reduce zoonotic HEV risk?",
+        "answer": "Thoroughly cooked. Avoid raw or undercooked high-risk meat, especially in immunosuppression."
+      },
+      {
+        "question": "Is an HEV vaccine available universally in routine immunization programmes?",
+        "answer": "No; licensing and access are limited by country. A recombinant vaccine is licensed in some settings; verify local access."
+      },
+      {
+        "question": "Does HAV vaccination protect against HEV?",
+        "answer": "No. These are distinct viruses and vaccines."
+      },
+      {
+        "question": "Can HEV transmission occur through blood products?",
+        "answer": "Yes. Transfusion-associated transmission is recognized."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Which preventive public-health measure is central in endemic HEV? → Safe water and sanitation",
+        "correct": true,
+        "explanation": "Correct answer: Safe water and sanitation. Water safety prevents faecal–oral transmission."
+      },
+      {
+        "text": "How should pork and game be prepared to reduce zoonotic HEV risk? → Only lightly warmed",
+        "correct": false,
+        "explanation": "Correct answer: Thoroughly cooked. Avoid raw or undercooked high-risk meat, especially in immunosuppression."
+      },
+      {
+        "text": "Is an HEV vaccine available universally in routine immunization programmes? → No; licensing and access are limited by country",
+        "correct": true,
+        "explanation": "Correct answer: No; licensing and access are limited by country. A recombinant vaccine is licensed in some settings; verify local access."
+      },
+      {
+        "text": "Does HAV vaccination protect against HEV? → Yes fully",
+        "correct": false,
+        "explanation": "Correct answer: No. These are distinct viruses and vaccines."
+      }
+    ],
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-Q001",
+    "kind": "mcq",
+    "title": "What is the usual route of epidemic HEV transmission?",
+    "scenario": "What is the usual route of epidemic HEV transmission?",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the usual route of epidemic HEV transmission?",
+        "answer": "Faecal–oral through contaminated water. Unsafe water drives large outbreaks."
+      }
+    ],
+    "options": [
+      {
+        "text": "Faecal–oral through contaminated water",
+        "correct": true
+      },
+      {
+        "text": "Airborne spread",
+        "correct": false
+      },
+      {
+        "text": "Mosquito bites",
+        "correct": false
+      },
+      {
+        "text": "Intact skin contact",
+        "correct": false
+      }
+    ],
+    "explanation": "Unsafe water drives large outbreaks.",
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-Q002",
+    "kind": "mcq",
+    "title": "Which HEV genotypes classically cause waterborne outbreaks in humans?",
+    "scenario": "Which HEV genotypes classically cause waterborne outbreaks in humans?",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which HEV genotypes classically cause waterborne outbreaks in humans?",
+        "answer": "1 and 2. Genotypes 1/2 are associated with sanitation-related epidemics."
+      }
+    ],
+    "options": [
+      {
+        "text": "1 and 2",
+        "correct": true
+      },
+      {
+        "text": "Only 3",
+        "correct": false
+      },
+      {
+        "text": "Only 4",
+        "correct": false
+      },
+      {
+        "text": "Only 7",
+        "correct": false
+      }
+    ],
+    "explanation": "Genotypes 1/2 are associated with sanitation-related epidemics.",
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-Q003",
+    "kind": "mcq",
+    "title": "Which exposure is linked to zoonotic HEV in many high-income settings?",
+    "scenario": "Which exposure is linked to zoonotic HEV in many high-income settings?",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which exposure is linked to zoonotic HEV in many high-income settings?",
+        "answer": "Undercooked pork or game. Genotypes 3/4 can be foodborne and zoonotic."
+      }
+    ],
+    "options": [
+      {
+        "text": "Undercooked pork or game",
+        "correct": true
+      },
+      {
+        "text": "Pasteurized milk exclusively",
+        "correct": false
+      },
+      {
+        "text": "Boiled water",
+        "correct": false
+      },
+      {
+        "text": "Vaccinated household contacts",
+        "correct": false
+      }
+    ],
+    "explanation": "Genotypes 3/4 can be foodborne and zoonotic.",
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-Q004",
+    "kind": "mcq",
+    "title": "Which genome type does HEV have?",
+    "scenario": "Which genome type does HEV have?",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which genome type does HEV have?",
+        "answer": "Positive-sense single-stranded RNA. HEV is an RNA virus."
+      }
+    ],
+    "options": [
+      {
+        "text": "Positive-sense single-stranded RNA",
+        "correct": true
+      },
+      {
+        "text": "Double-stranded DNA",
+        "correct": false
+      },
+      {
+        "text": "Segmented DNA",
+        "correct": false
+      },
+      {
+        "text": "Negative-sense DNA",
+        "correct": false
+      }
+    ],
+    "explanation": "HEV is an RNA virus.",
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-Q005",
+    "kind": "mcq",
+    "title": "What symptom pattern commonly suggests acute hepatitis E?",
+    "scenario": "What symptom pattern commonly suggests acute hepatitis E?",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What symptom pattern commonly suggests acute hepatitis E?",
+        "answer": "Prodrome followed by jaundice and dark urine. The syndrome overlaps other acute viral hepatitides."
+      }
+    ],
+    "options": [
+      {
+        "text": "Prodrome followed by jaundice and dark urine",
+        "correct": true
+      },
+      {
+        "text": "Isolated painless haematuria",
+        "correct": false
+      },
+      {
+        "text": "Chronic wheeze alone",
+        "correct": false
+      },
+      {
+        "text": "Sudden unilateral deafness only",
+        "correct": false
+      }
+    ],
+    "explanation": "The syndrome overlaps other acute viral hepatitides.",
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-Q006",
+    "kind": "mcq",
+    "title": "Which antibody supports recent HEV infection in an appropriate clinical setting?",
+    "scenario": "Which antibody supports recent HEV infection in an appropriate clinical setting?",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which antibody supports recent HEV infection in an appropriate clinical setting?",
+        "answer": "Anti-HEV IgM. Interpret IgM with clinical context and assay limitations."
+      }
+    ],
+    "options": [
+      {
+        "text": "Anti-HEV IgM",
+        "correct": true
+      },
+      {
+        "text": "Anti-HEV IgG alone",
+        "correct": false
+      },
+      {
+        "text": "Anti-HBs",
+        "correct": false
+      },
+      {
+        "text": "AMA",
+        "correct": false
+      }
+    ],
+    "explanation": "Interpret IgM with clinical context and assay limitations.",
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-Q007",
+    "kind": "mcq",
+    "title": "Which test directly demonstrates HEV replication?",
+    "scenario": "Which test directly demonstrates HEV replication?",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which test directly demonstrates HEV replication?",
+        "answer": "HEV RNA. RNA is especially important in immunosuppression."
+      }
+    ],
+    "options": [
+      {
+        "text": "HEV RNA",
+        "correct": true
+      },
+      {
+        "text": "Anti-HEV IgG alone",
+        "correct": false
+      },
+      {
+        "text": "ALT alone",
+        "correct": false
+      },
+      {
+        "text": "AFP",
+        "correct": false
+      }
+    ],
+    "explanation": "RNA is especially important in immunosuppression.",
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-Q008",
+    "kind": "mcq",
+    "title": "Does anti-HEV IgG alone prove current infection?",
+    "scenario": "Does anti-HEV IgG alone prove current infection?",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Does anti-HEV IgG alone prove current infection?",
+        "answer": "No. IgG commonly indicates previous exposure."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes always",
+        "correct": false
+      },
+      {
+        "text": "Only in men",
+        "correct": false
+      },
+      {
+        "text": "Only during pregnancy",
+        "correct": false
+      }
+    ],
+    "explanation": "IgG commonly indicates previous exposure.",
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-Q009",
+    "kind": "mcq",
+    "title": "Why can serology miss HEV in transplant recipients?",
+    "scenario": "Why can serology miss HEV in transplant recipients?",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Why can serology miss HEV in transplant recipients?",
+        "answer": "Impaired antibody responses. Request RNA when clinical suspicion persists."
+      }
+    ],
+    "options": [
+      {
+        "text": "Impaired antibody responses",
+        "correct": true
+      },
+      {
+        "text": "HEV has no RNA",
+        "correct": false
+      },
+      {
+        "text": "ALT destroys antibodies",
+        "correct": false
+      },
+      {
+        "text": "Transplants prevent infection",
+        "correct": false
+      }
+    ],
+    "explanation": "Request RNA when clinical suspicion persists.",
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-Q010",
+    "kind": "mcq",
+    "title": "An immunosuppressed patient has unexplained persistent ALT elevation. Which often overlooked virus should be tested?",
+    "scenario": "An immunosuppressed patient has unexplained persistent ALT elevation. Which often overlooked virus should be tested?",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "An immunosuppressed patient has unexplained persistent ALT elevation. Which often overlooked virus should be tested?",
+        "answer": "HEV. Chronic HEV can be clinically subtle."
+      }
+    ],
+    "options": [
+      {
+        "text": "HEV",
+        "correct": true
+      },
+      {
+        "text": "Only influenza",
+        "correct": false
+      },
+      {
+        "text": "Only measles",
+        "correct": false
+      },
+      {
+        "text": "Only rabies",
+        "correct": false
+      }
+    ],
+    "explanation": "Chronic HEV can be clinically subtle.",
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-Q011",
+    "kind": "mcq",
+    "title": "In an immunosuppressed patient, persistent HEV RNA beyond what interval supports chronic infection and treatment consideration?",
+    "scenario": "In an immunosuppressed patient, persistent HEV RNA beyond what interval supports chronic infection and treatment consideration?",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "In an immunosuppressed patient, persistent HEV RNA beyond what interval supports chronic infection and treatment consideration?",
+        "answer": "3 months. EASL uses persistent replication beyond 3 months for practical management."
+      }
+    ],
+    "options": [
+      {
+        "text": "3 months",
+        "correct": true
+      },
+      {
+        "text": "24 hours",
+        "correct": false
+      },
+      {
+        "text": "7 days",
+        "correct": false
+      },
+      {
+        "text": "10 years",
+        "correct": false
+      }
+    ],
+    "explanation": "EASL uses persistent replication beyond 3 months for practical management.",
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-Q012",
+    "kind": "mcq",
+    "title": "Which patients are at greatest risk of chronic HEV?",
+    "scenario": "Which patients are at greatest risk of chronic HEV?",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which patients are at greatest risk of chronic HEV?",
+        "answer": "Immunosuppressed patients, especially organ recipients. Most immunocompetent infections resolve spontaneously."
+      }
+    ],
+    "options": [
+      {
+        "text": "Immunosuppressed patients, especially organ recipients",
+        "correct": true
+      },
+      {
+        "text": "All healthy children equally",
+        "correct": false
+      },
+      {
+        "text": "Only vaccinated adults",
+        "correct": false
+      },
+      {
+        "text": "Only people with isolated Gilbert syndrome",
+        "correct": false
+      }
+    ],
+    "explanation": "Most immunocompetent infections resolve spontaneously.",
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-Q013",
+    "kind": "mcq",
+    "title": "Which genotypes account for most recognized chronic HEV infection?",
+    "scenario": "Which genotypes account for most recognized chronic HEV infection?",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which genotypes account for most recognized chronic HEV infection?",
+        "answer": "3 and 4. Chronicity is chiefly described with zoonotic genotypes in immunosuppression."
+      }
+    ],
+    "options": [
+      {
+        "text": "3 and 4",
+        "correct": true
+      },
+      {
+        "text": "Only 1",
+        "correct": false
+      },
+      {
+        "text": "Only 2",
+        "correct": false
+      },
+      {
+        "text": "No genotype can persist",
+        "correct": false
+      }
+    ],
+    "explanation": "Chronicity is chiefly described with zoonotic genotypes in immunosuppression.",
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-Q014",
+    "kind": "mcq",
+    "title": "Can chronic HEV progress to cirrhosis?",
+    "scenario": "Can chronic HEV progress to cirrhosis?",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Can chronic HEV progress to cirrhosis?",
+        "answer": "Yes. Fibrosis progression may be rapid in immunocompromised patients."
+      }
+    ],
+    "options": [
+      {
+        "text": "Yes",
+        "correct": true
+      },
+      {
+        "text": "No",
+        "correct": false
+      },
+      {
+        "text": "Only if HBV is also present",
+        "correct": false
+      },
+      {
+        "text": "Only after 50 years",
+        "correct": false
+      }
+    ],
+    "explanation": "Fibrosis progression may be rapid in immunocompromised patients.",
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-Q015",
+    "kind": "mcq",
+    "title": "What is standard care for uncomplicated acute HEV?",
+    "scenario": "What is standard care for uncomplicated acute HEV?",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is standard care for uncomplicated acute HEV?",
+        "answer": "Supportive care and monitoring. Most acute infections are self-limited."
+      }
+    ],
+    "options": [
+      {
+        "text": "Supportive care and monitoring",
+        "correct": true
+      },
+      {
+        "text": "Ribavirin for every patient",
+        "correct": false
+      },
+      {
+        "text": "Entecavir routinely",
+        "correct": false
+      },
+      {
+        "text": "Interferon for all",
+        "correct": false
+      }
+    ],
+    "explanation": "Most acute infections are self-limited.",
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-Q016",
+    "kind": "mcq",
+    "title": "Which medicine is not a routine treatment for acute HEV?",
+    "scenario": "Which medicine is not a routine treatment for acute HEV?",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which medicine is not a routine treatment for acute HEV?",
+        "answer": "Tenofovir. HBV polymerase inhibitors do not constitute HEV therapy."
+      }
+    ],
+    "options": [
+      {
+        "text": "Tenofovir",
+        "correct": true
+      },
+      {
+        "text": "Oral fluids when tolerated",
+        "correct": false
+      },
+      {
+        "text": "Antiemetic selected appropriately",
+        "correct": false
+      },
+      {
+        "text": "Glucose replacement when required",
+        "correct": false
+      }
+    ],
+    "explanation": "HBV polymerase inhibitors do not constitute HEV therapy.",
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-Q017",
+    "kind": "mcq",
+    "title": "Which laboratory test is crucial for severity assessment?",
+    "scenario": "Which laboratory test is crucial for severity assessment?",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which laboratory test is crucial for severity assessment?",
+        "answer": "INR. INR assesses synthetic dysfunction; combine with glucose and mental status."
+      }
+    ],
+    "options": [
+      {
+        "text": "INR",
+        "correct": true
+      },
+      {
+        "text": "Anti-HEV IgG titre alone",
+        "correct": false
+      },
+      {
+        "text": "Serum cholesterol alone",
+        "correct": false
+      },
+      {
+        "text": "ESR alone",
+        "correct": false
+      }
+    ],
+    "explanation": "INR assesses synthetic dysfunction; combine with glucose and mental status.",
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-Q018",
+    "kind": "mcq",
+    "title": "Which finding suggests acute liver failure in acute HEV?",
+    "scenario": "Which finding suggests acute liver failure in acute HEV?",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which finding suggests acute liver failure in acute HEV?",
+        "answer": "Encephalopathy with coagulopathy. Urgent specialist/transplant-centre care is required."
+      }
+    ],
+    "options": [
+      {
+        "text": "Encephalopathy with coagulopathy",
+        "correct": true
+      },
+      {
+        "text": "Isolated mild ALT elevation",
+        "correct": false
+      },
+      {
+        "text": "Anti-HEV IgG alone",
+        "correct": false
+      },
+      {
+        "text": "Normal INR with pruritus",
+        "correct": false
+      }
+    ],
+    "explanation": "Urgent specialist/transplant-centre care is required.",
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-Q019",
+    "kind": "mcq",
+    "title": "Which pregnancy period carries especially severe HEV risk in endemic outbreaks?",
+    "scenario": "Which pregnancy period carries especially severe HEV risk in endemic outbreaks?",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which pregnancy period carries especially severe HEV risk in endemic outbreaks?",
+        "answer": "Second and third trimesters. Severe disease is particularly associated with genotype 1 in pregnancy."
+      }
+    ],
+    "options": [
+      {
+        "text": "Second and third trimesters",
+        "correct": true
+      },
+      {
+        "text": "Only before conception",
+        "correct": false
+      },
+      {
+        "text": "Only the first week",
+        "correct": false
+      },
+      {
+        "text": "Risk is identical in all reports",
+        "correct": false
+      }
+    ],
+    "explanation": "Severe disease is particularly associated with genotype 1 in pregnancy.",
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-Q020",
+    "kind": "mcq",
+    "title": "What should symptomatic HEV in pregnancy prompt?",
+    "scenario": "What should symptomatic HEV in pregnancy prompt?",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What should symptomatic HEV in pregnancy prompt?",
+        "answer": "Early hospital and obstetric–hepatology assessment. Maternal deterioration can be rapid."
+      }
+    ],
+    "options": [
+      {
+        "text": "Early hospital and obstetric–hepatology assessment",
+        "correct": true
+      },
+      {
+        "text": "Routine discharge regardless of INR",
+        "correct": false
+      },
+      {
+        "text": "Ribavirin immediately",
+        "correct": false
+      },
+      {
+        "text": "Delay review until delivery",
+        "correct": false
+      }
+    ],
+    "explanation": "Maternal deterioration can be rapid.",
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-Q021",
+    "kind": "mcq",
+    "title": "Is ribavirin appropriate for HEV during pregnancy?",
+    "scenario": "Is ribavirin appropriate for HEV during pregnancy?",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Is ribavirin appropriate for HEV during pregnancy?",
+        "answer": "No, it is teratogenic. Pregnancy care is supportive with timely escalation."
+      }
+    ],
+    "options": [
+      {
+        "text": "No, it is teratogenic",
+        "correct": true
+      },
+      {
+        "text": "Yes routinely",
+        "correct": false
+      },
+      {
+        "text": "Only during the third trimester",
+        "correct": false
+      },
+      {
+        "text": "Only if jaundice is absent",
+        "correct": false
+      }
+    ],
+    "explanation": "Pregnancy care is supportive with timely escalation.",
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-Q022",
+    "kind": "mcq",
+    "title": "Which obstetric complications may accompany severe maternal HEV?",
+    "scenario": "Which obstetric complications may accompany severe maternal HEV?",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which obstetric complications may accompany severe maternal HEV?",
+        "answer": "Fetal loss and preterm birth. Maternal and fetal monitoring are both important."
+      }
+    ],
+    "options": [
+      {
+        "text": "Fetal loss and preterm birth",
+        "correct": true
+      },
+      {
+        "text": "Guaranteed healthy term delivery",
+        "correct": false
+      },
+      {
+        "text": "Only macrosomia",
+        "correct": false
+      },
+      {
+        "text": "No fetal risk",
+        "correct": false
+      }
+    ],
+    "explanation": "Maternal and fetal monitoring are both important.",
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-Q023",
+    "kind": "mcq",
+    "title": "Can HEV be transmitted vertically?",
+    "scenario": "Can HEV be transmitted vertically?",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Can HEV be transmitted vertically?",
+        "answer": "Yes. Perinatal infection has been described."
+      }
+    ],
+    "options": [
+      {
+        "text": "Yes",
+        "correct": true
+      },
+      {
+        "text": "Never",
+        "correct": false
+      },
+      {
+        "text": "Only by breastfeeding",
+        "correct": false
+      },
+      {
+        "text": "Only after vaccination",
+        "correct": false
+      }
+    ],
+    "explanation": "Perinatal infection has been described.",
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-Q024",
+    "kind": "mcq",
+    "title": "Should delivery timing in severe HEV follow one universal rule?",
+    "scenario": "Should delivery timing in severe HEV follow one universal rule?",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Should delivery timing in severe HEV follow one universal rule?",
+        "answer": "No; individual multidisciplinary obstetric decisions. Delivery does not replace management of acute liver failure."
+      }
+    ],
+    "options": [
+      {
+        "text": "No; individual multidisciplinary obstetric decisions",
+        "correct": true
+      },
+      {
+        "text": "Immediate caesarean cures every case",
+        "correct": false
+      },
+      {
+        "text": "Always delay until 42 weeks",
+        "correct": false
+      },
+      {
+        "text": "Never involve obstetrics",
+        "correct": false
+      }
+    ],
+    "explanation": "Delivery does not replace management of acute liver failure.",
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-Q025",
+    "kind": "mcq",
+    "title": "Which other pregnancy liver disorder belongs in the differential of jaundice and coagulopathy?",
+    "scenario": "Which other pregnancy liver disorder belongs in the differential of jaundice and coagulopathy?",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which other pregnancy liver disorder belongs in the differential of jaundice and coagulopathy?",
+        "answer": "Acute fatty liver of pregnancy. Also assess HELLP, biliary disease and other viral causes."
+      }
+    ],
+    "options": [
+      {
+        "text": "Acute fatty liver of pregnancy",
+        "correct": true
+      },
+      {
+        "text": "Only Gilbert syndrome",
+        "correct": false
+      },
+      {
+        "text": "Only simple constipation",
+        "correct": false
+      },
+      {
+        "text": "Only physiological anaemia",
+        "correct": false
+      }
+    ],
+    "explanation": "Also assess HELLP, biliary disease and other viral causes.",
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-Q026",
+    "kind": "mcq",
+    "title": "Which feature particularly raises HELLP syndrome in the differential?",
+    "scenario": "Which feature particularly raises HELLP syndrome in the differential?",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which feature particularly raises HELLP syndrome in the differential?",
+        "answer": "Haemolysis and low platelets with elevated liver enzymes. Obstetric assessment must not stop at a positive viral test."
+      }
+    ],
+    "options": [
+      {
+        "text": "Haemolysis and low platelets with elevated liver enzymes",
+        "correct": true
+      },
+      {
+        "text": "Isolated anti-HEV IgG",
+        "correct": false
+      },
+      {
+        "text": "Low bile acids",
+        "correct": false
+      },
+      {
+        "text": "Normal blood pressure excludes it absolutely",
+        "correct": false
+      }
+    ],
+    "explanation": "Obstetric assessment must not stop at a positive viral test.",
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-Q027",
+    "kind": "mcq",
+    "title": "What is a first management consideration for chronic HEV in an organ recipient?",
+    "scenario": "What is a first management consideration for chronic HEV in an organ recipient?",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is a first management consideration for chronic HEV in an organ recipient?",
+        "answer": "Reduce immunosuppression if safely feasible with transplant team. Balancing viral clearance and rejection risk requires specialist care."
+      }
+    ],
+    "options": [
+      {
+        "text": "Reduce immunosuppression if safely feasible with transplant team",
+        "correct": true
+      },
+      {
+        "text": "Abruptly stop all immunosuppression alone",
+        "correct": false
+      },
+      {
+        "text": "Give HBIG only",
+        "correct": false
+      },
+      {
+        "text": "Ignore mild ALT elevation",
+        "correct": false
+      }
+    ],
+    "explanation": "Balancing viral clearance and rejection risk requires specialist care.",
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-Q028",
+    "kind": "mcq",
+    "title": "What antiviral is commonly used for persistent chronic HEV in nonpregnant patients?",
+    "scenario": "What antiviral is commonly used for persistent chronic HEV in nonpregnant patients?",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What antiviral is commonly used for persistent chronic HEV in nonpregnant patients?",
+        "answer": "Ribavirin. This is specialist off-label treatment with blood and renal monitoring."
+      }
+    ],
+    "options": [
+      {
+        "text": "Ribavirin",
+        "correct": true
+      },
+      {
+        "text": "Entecavir",
+        "correct": false
+      },
+      {
+        "text": "Acyclovir",
+        "correct": false
+      },
+      {
+        "text": "Oseltamivir",
+        "correct": false
+      }
+    ],
+    "explanation": "This is specialist off-label treatment with blood and renal monitoring.",
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-Q029",
+    "kind": "mcq",
+    "title": "What is a common initial ribavirin duration for chronic HEV under EASL guidance?",
+    "scenario": "What is a common initial ribavirin duration for chronic HEV under EASL guidance?",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is a common initial ribavirin duration for chronic HEV under EASL guidance?",
+        "answer": "12 weeks. Virological response and relapse determine extension or retreatment."
+      }
+    ],
+    "options": [
+      {
+        "text": "12 weeks",
+        "correct": true
+      },
+      {
+        "text": "3 days",
+        "correct": false
+      },
+      {
+        "text": "1 week",
+        "correct": false
+      },
+      {
+        "text": "Lifetime for everyone",
+        "correct": false
+      }
+    ],
+    "explanation": "Virological response and relapse determine extension or retreatment.",
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-Q030",
+    "kind": "mcq",
+    "title": "Why is there no single fixed ribavirin dose for every chronic HEV patient?",
+    "scenario": "Why is there no single fixed ribavirin dose for every chronic HEV patient?",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Why is there no single fixed ribavirin dose for every chronic HEV patient?",
+        "answer": "Dose depends on renal function, haemoglobin and tolerance. Individualize treatment under specialist supervision."
+      }
+    ],
+    "options": [
+      {
+        "text": "Dose depends on renal function, haemoglobin and tolerance",
+        "correct": true
+      },
+      {
+        "text": "Dose depends only on eye colour",
+        "correct": false
+      },
+      {
+        "text": "It has no toxicity",
+        "correct": false
+      },
+      {
+        "text": "All adults require 2 g daily",
+        "correct": false
+      }
+    ],
+    "explanation": "Individualize treatment under specialist supervision.",
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-Q031",
+    "kind": "mcq",
+    "title": "Which adverse effect is especially important during ribavirin?",
+    "scenario": "Which adverse effect is especially important during ribavirin?",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which adverse effect is especially important during ribavirin?",
+        "answer": "Haemolytic anaemia. Monitor CBC and adjust treatment when necessary."
+      }
+    ],
+    "options": [
+      {
+        "text": "Haemolytic anaemia",
+        "correct": true
+      },
+      {
+        "text": "Guaranteed thrombocytosis",
+        "correct": false
+      },
+      {
+        "text": "Universal hypernatremia",
+        "correct": false
+      },
+      {
+        "text": "Permanent blindness in all",
+        "correct": false
+      }
+    ],
+    "explanation": "Monitor CBC and adjust treatment when necessary.",
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-Q032",
+    "kind": "mcq",
+    "title": "Why must renal function be considered with ribavirin?",
+    "scenario": "Why must renal function be considered with ribavirin?",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Why must renal function be considered with ribavirin?",
+        "answer": "Renal impairment increases exposure and toxicity. Dose adjustment and close monitoring may be needed."
+      }
+    ],
+    "options": [
+      {
+        "text": "Renal impairment increases exposure and toxicity",
+        "correct": true
+      },
+      {
+        "text": "It makes ribavirin inactive",
+        "correct": false
+      },
+      {
+        "text": "It prevents anaemia",
+        "correct": false
+      },
+      {
+        "text": "It eliminates monitoring",
+        "correct": false
+      }
+    ],
+    "explanation": "Dose adjustment and close monitoring may be needed.",
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-Q033",
+    "kind": "mcq",
+    "title": "Which tests should assess response at the planned end of HEV ribavirin therapy?",
+    "scenario": "Which tests should assess response at the planned end of HEV ribavirin therapy?",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which tests should assess response at the planned end of HEV ribavirin therapy?",
+        "answer": "HEV RNA in serum and stool. Persistent stool shedding can predict relapse."
+      }
+    ],
+    "options": [
+      {
+        "text": "HEV RNA in serum and stool",
+        "correct": true
+      },
+      {
+        "text": "Anti-HEV IgG alone",
+        "correct": false
+      },
+      {
+        "text": "AFP alone",
+        "correct": false
+      },
+      {
+        "text": "HBsAg alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Persistent stool shedding can predict relapse.",
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-Q034",
+    "kind": "mcq",
+    "title": "What may be appropriate if HEV RNA remains detectable after 12 weeks?",
+    "scenario": "What may be appropriate if HEV RNA remains detectable after 12 weeks?",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What may be appropriate if HEV RNA remains detectable after 12 weeks?",
+        "answer": "Extend specialist ribavirin treatment and reassess. Guidance allows additional treatment, often another 3 months."
+      }
+    ],
+    "options": [
+      {
+        "text": "Extend specialist ribavirin treatment and reassess",
+        "correct": true
+      },
+      {
+        "text": "Declare cure because ALT is normal",
+        "correct": false
+      },
+      {
+        "text": "Stop all follow-up",
+        "correct": false
+      },
+      {
+        "text": "Give HBV vaccine as treatment",
+        "correct": false
+      }
+    ],
+    "explanation": "Guidance allows additional treatment, often another 3 months.",
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-Q035",
+    "kind": "mcq",
+    "title": "What does recurrent HEV RNA after stopping treatment suggest?",
+    "scenario": "What does recurrent HEV RNA after stopping treatment suggest?",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What does recurrent HEV RNA after stopping treatment suggest?",
+        "answer": "Virological relapse or reinfection requiring review. Review adherence, immune status and treatment options."
+      }
+    ],
+    "options": [
+      {
+        "text": "Virological relapse or reinfection requiring review",
+        "correct": true
+      },
+      {
+        "text": "Guaranteed laboratory cure",
+        "correct": false
+      },
+      {
+        "text": "Normal antibody maturation only",
+        "correct": false
+      },
+      {
+        "text": "No clinical significance",
+        "correct": false
+      }
+    ],
+    "explanation": "Review adherence, immune status and treatment options.",
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-Q036",
+    "kind": "mcq",
+    "title": "Why is interferon generally avoided after kidney transplantation?",
+    "scenario": "Why is interferon generally avoided after kidney transplantation?",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Why is interferon generally avoided after kidney transplantation?",
+        "answer": "Risk of graft rejection. Interferon use is highly restricted and specialist-led."
+      }
+    ],
+    "options": [
+      {
+        "text": "Risk of graft rejection",
+        "correct": true
+      },
+      {
+        "text": "It never affects immunity",
+        "correct": false
+      },
+      {
+        "text": "It cures all rejection",
+        "correct": false
+      },
+      {
+        "text": "It replaces immunosuppression",
+        "correct": false
+      }
+    ],
+    "explanation": "Interferon use is highly restricted and specialist-led.",
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-Q037",
+    "kind": "mcq",
+    "title": "Is sofosbuvir an established reliable replacement for ribavirin in chronic HEV?",
+    "scenario": "Is sofosbuvir an established reliable replacement for ribavirin in chronic HEV?",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Is sofosbuvir an established reliable replacement for ribavirin in chronic HEV?",
+        "answer": "No. Evidence does not support routine substitution."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes for all patients",
+        "correct": false
+      },
+      {
+        "text": "Yes as a single dose",
+        "correct": false
+      },
+      {
+        "text": "Only with HAV vaccine",
+        "correct": false
+      }
+    ],
+    "explanation": "Evidence does not support routine substitution.",
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-Q038",
+    "kind": "mcq",
+    "title": "Which neurological syndrome is associated with HEV?",
+    "scenario": "Which neurological syndrome is associated with HEV?",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which neurological syndrome is associated with HEV?",
+        "answer": "Neuralgic amyotrophy. HEV can present with painful shoulder weakness and other neurological complications."
+      }
+    ],
+    "options": [
+      {
+        "text": "Neuralgic amyotrophy",
+        "correct": true
+      },
+      {
+        "text": "Only Parkinson disease",
+        "correct": false
+      },
+      {
+        "text": "Only migraine aura",
+        "correct": false
+      },
+      {
+        "text": "Only Huntington disease",
+        "correct": false
+      }
+    ],
+    "explanation": "HEV can present with painful shoulder weakness and other neurological complications.",
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-Q039",
+    "kind": "mcq",
+    "title": "Which acute neuropathy has been reported with HEV?",
+    "scenario": "Which acute neuropathy has been reported with HEV?",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which acute neuropathy has been reported with HEV?",
+        "answer": "Guillain–Barré syndrome. Investigate neurological symptoms even when hepatitis is mild."
+      }
+    ],
+    "options": [
+      {
+        "text": "Guillain–Barré syndrome",
+        "correct": true
+      },
+      {
+        "text": "Only inherited neuropathy",
+        "correct": false
+      },
+      {
+        "text": "Only carpal tunnel",
+        "correct": false
+      },
+      {
+        "text": "Only motor neuron disease",
+        "correct": false
+      }
+    ],
+    "explanation": "Investigate neurological symptoms even when hepatitis is mild.",
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-Q040",
+    "kind": "mcq",
+    "title": "Which renal manifestation can accompany HEV?",
+    "scenario": "Which renal manifestation can accompany HEV?",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which renal manifestation can accompany HEV?",
+        "answer": "Glomerulonephritis. Extrahepatic immune-mediated complications are recognized."
+      }
+    ],
+    "options": [
+      {
+        "text": "Glomerulonephritis",
+        "correct": true
+      },
+      {
+        "text": "Renal agenesis",
+        "correct": false
+      },
+      {
+        "text": "Polycystic kidneys caused overnight",
+        "correct": false
+      },
+      {
+        "text": "Only kidney stones",
+        "correct": false
+      }
+    ],
+    "explanation": "Extrahepatic immune-mediated complications are recognized.",
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-Q041",
+    "kind": "mcq",
+    "title": "Which haematological complication is especially relevant in G6PD deficiency with acute hepatitis?",
+    "scenario": "Which haematological complication is especially relevant in G6PD deficiency with acute hepatitis?",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which haematological complication is especially relevant in G6PD deficiency with acute hepatitis?",
+        "answer": "Haemolysis. A sudden haemoglobin fall warrants evaluation for haemolysis."
+      }
+    ],
+    "options": [
+      {
+        "text": "Haemolysis",
+        "correct": true
+      },
+      {
+        "text": "Polycythaemia vera",
+        "correct": false
+      },
+      {
+        "text": "Essential thrombocythaemia",
+        "correct": false
+      },
+      {
+        "text": "Haemophilia A",
+        "correct": false
+      }
+    ],
+    "explanation": "A sudden haemoglobin fall warrants evaluation for haemolysis.",
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-Q042",
+    "kind": "mcq",
+    "title": "Why should HEV be excluded in suspected drug-induced liver injury?",
+    "scenario": "Why should HEV be excluded in suspected drug-induced liver injury?",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Why should HEV be excluded in suspected drug-induced liver injury?",
+        "answer": "Acute HEV can mimic DILI. Medication timing alone is insufficient for diagnosis."
+      }
+    ],
+    "options": [
+      {
+        "text": "Acute HEV can mimic DILI",
+        "correct": true
+      },
+      {
+        "text": "HEV always prevents DILI",
+        "correct": false
+      },
+      {
+        "text": "Positive IgG proves DILI",
+        "correct": false
+      },
+      {
+        "text": "Every DILI is HEV",
+        "correct": false
+      }
+    ],
+    "explanation": "Medication timing alone is insufficient for diagnosis.",
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-Q043",
+    "kind": "mcq",
+    "title": "What effect can acute HEV have in established cirrhosis?",
+    "scenario": "What effect can acute HEV have in established cirrhosis?",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What effect can acute HEV have in established cirrhosis?",
+        "answer": "Trigger acute-on-chronic liver failure. Underlying liver disease increases risk from acute infection."
+      }
+    ],
+    "options": [
+      {
+        "text": "Trigger acute-on-chronic liver failure",
+        "correct": true
+      },
+      {
+        "text": "Guarantee fibrosis reversal",
+        "correct": false
+      },
+      {
+        "text": "Prevent varices",
+        "correct": false
+      },
+      {
+        "text": "Normalize all liver tests",
+        "correct": false
+      }
+    ],
+    "explanation": "Underlying liver disease increases risk from acute infection.",
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-Q044",
+    "kind": "mcq",
+    "title": "Which preventive public-health measure is central in endemic HEV?",
+    "scenario": "Which preventive public-health measure is central in endemic HEV?",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which preventive public-health measure is central in endemic HEV?",
+        "answer": "Safe water and sanitation. Water safety prevents faecal–oral transmission."
+      }
+    ],
+    "options": [
+      {
+        "text": "Safe water and sanitation",
+        "correct": true
+      },
+      {
+        "text": "Routine antivirals for all residents",
+        "correct": false
+      },
+      {
+        "text": "Avoiding all fruit permanently",
+        "correct": false
+      },
+      {
+        "text": "Mosquito nets alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Water safety prevents faecal–oral transmission.",
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-Q045",
+    "kind": "mcq",
+    "title": "How should pork and game be prepared to reduce zoonotic HEV risk?",
+    "scenario": "How should pork and game be prepared to reduce zoonotic HEV risk?",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "How should pork and game be prepared to reduce zoonotic HEV risk?",
+        "answer": "Thoroughly cooked. Avoid raw or undercooked high-risk meat, especially in immunosuppression."
+      }
+    ],
+    "options": [
+      {
+        "text": "Thoroughly cooked",
+        "correct": true
+      },
+      {
+        "text": "Only lightly warmed",
+        "correct": false
+      },
+      {
+        "text": "Rinsed then eaten raw",
+        "correct": false
+      },
+      {
+        "text": "Frozen briefly as the sole measure",
+        "correct": false
+      }
+    ],
+    "explanation": "Avoid raw or undercooked high-risk meat, especially in immunosuppression.",
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-Q046",
+    "kind": "mcq",
+    "title": "Is an HEV vaccine available universally in routine immunization programmes?",
+    "scenario": "Is an HEV vaccine available universally in routine immunization programmes?",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Is an HEV vaccine available universally in routine immunization programmes?",
+        "answer": "No; licensing and access are limited by country. A recombinant vaccine is licensed in some settings; verify local access."
+      }
+    ],
+    "options": [
+      {
+        "text": "No; licensing and access are limited by country",
+        "correct": true
+      },
+      {
+        "text": "Yes worldwide",
+        "correct": false
+      },
+      {
+        "text": "No vaccine exists anywhere",
+        "correct": false
+      },
+      {
+        "text": "It is the same as HBV vaccine",
+        "correct": false
+      }
+    ],
+    "explanation": "A recombinant vaccine is licensed in some settings; verify local access.",
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-Q047",
+    "kind": "mcq",
+    "title": "Does HAV vaccination protect against HEV?",
+    "scenario": "Does HAV vaccination protect against HEV?",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Does HAV vaccination protect against HEV?",
+        "answer": "No. These are distinct viruses and vaccines."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes fully",
+        "correct": false
+      },
+      {
+        "text": "Only in pregnancy",
+        "correct": false
+      },
+      {
+        "text": "Only with a booster",
+        "correct": false
+      }
+    ],
+    "explanation": "These are distinct viruses and vaccines.",
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-Q048",
+    "kind": "mcq",
+    "title": "Can HEV transmission occur through blood products?",
+    "scenario": "Can HEV transmission occur through blood products?",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Can HEV transmission occur through blood products?",
+        "answer": "Yes. Transfusion-associated transmission is recognized."
+      }
+    ],
+    "options": [
+      {
+        "text": "Yes",
+        "correct": true
+      },
+      {
+        "text": "Never",
+        "correct": false
+      },
+      {
+        "text": "Only if blood is boiled",
+        "correct": false
+      },
+      {
+        "text": "Only in HBV coinfection",
+        "correct": false
+      }
+    ],
+    "explanation": "Transfusion-associated transmission is recognized.",
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-Q049",
+    "kind": "mcq",
+    "title": "Does normal bilirubin exclude chronic HEV?",
+    "scenario": "Does normal bilirubin exclude chronic HEV?",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Does normal bilirubin exclude chronic HEV?",
+        "answer": "No. Persistent infection may cause mild or asymptomatic enzyme elevations."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes always",
+        "correct": false
+      },
+      {
+        "text": "Only after transplantation",
+        "correct": false
+      },
+      {
+        "text": "Only in young adults",
+        "correct": false
+      }
+    ],
+    "explanation": "Persistent infection may cause mild or asymptomatic enzyme elevations.",
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPE-Q050",
+    "kind": "mcq",
+    "title": "What should follow clinical recovery when chronicity risk exists?",
+    "scenario": "What should follow clinical recovery when chronicity risk exists?",
+    "system": "Hepatitis E",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What should follow clinical recovery when chronicity risk exists?",
+        "answer": "Document viral clearance with appropriate follow-up. RNA-based follow-up distinguishes recovery from persistent infection."
+      }
+    ],
+    "options": [
+      {
+        "text": "Document viral clearance with appropriate follow-up",
+        "correct": true
+      },
+      {
+        "text": "Assume cure from improved appetite alone",
+        "correct": false
+      },
+      {
+        "text": "Repeat only IgG forever",
+        "correct": false
+      },
+      {
+        "text": "Stop transplant follow-up",
+        "correct": false
+      }
+    ],
+    "explanation": "RNA-based follow-up distinguishes recovery from persistent infection.",
+    "guideline": "WHO fact sheet July 2026; EASL HEV guideline 2018\nhttps://www.who.int/news-room/fact-sheets/detail/hepatitis-e\nhttps://easl.eu/wp-content/uploads/2018/10/EASL-CPG-hepatitis-E-virus-infection.pdf\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  }
+]
