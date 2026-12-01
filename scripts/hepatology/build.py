@@ -8,6 +8,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 HERE=Path(__file__).resolve().parent
 ASSETS=ROOT/'android/app/src/main/assets'
+RIBAVIRIN_LABEL='https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=35f99f76-f2ef-4a81-91ff-285419664be3'
 META={
 'hepa':('Hepatitis A','Viral hepatitis','https://www.cdc.gov/hepatitis-a/hcp/clinical-care/index.html','CDC clinical care, updated October 2026'),
 'hepb':('Hepatitis B','Viral hepatitis','https://www.who.int/publications/b/71432\nhttps://www.journal-of-hepatology.eu/article/S0168-8278(25)00174-6/fulltext','WHO 2024 and EASL 2025; recommendations are labelled by source'),
@@ -70,7 +71,7 @@ NOTES={
 'Confirm viraemia, determine prior treatment and compensated versus decompensated disease, check interactions and select the appropriate pathway. Explain adherence, adverse effects and SVR12 testing. Do not exclude treatment solely for ongoing injection drug use; offer harm reduction. Patients with cirrhosis continue HCC and portal hypertension surveillance after cure.',
 'Important associations include mixed cryoglobulinaemic vasculitis (purpura, arthralgia, neuropathy, low C4), MPGN, B-cell lymphoma, porphyria cutanea tarda and lichen planus. Severe renal or systemic vasculitis needs specialist immune therapy alongside antiviral cure. Extrahepatic disease can justify urgent treatment even without advanced liver fibrosis.',
 'For eligible treatment-naive adults without cirrhosis, common simplified options are glecaprevir/pibrentasvir 300/120 mg daily with food for 8 weeks or sofosbuvir/velpatasvir 400/100 mg daily for 12 weeks. These are not universal regimens for every patient. Avoid protease inhibitors in decompensated cirrhosis; specialist options include SOF/VEL plus ribavirin for 12 weeks, or SOF/VEL for 24 weeks if ribavirin-ineligible. Review renal function, HBV reactivation and interactions, especially rifampicin, acid suppressants and amiodarone. Confirm SVR ≥12 weeks after completion.',
-'Treat before conception when feasible. DAA pregnancy evidence remains limited; AASLD/IDSA allows individual specialist discussion rather than claiming universal safety or an absolute prohibition. Ribavirin is teratogenic: avoid pregnancy during treatment and for 6 months after exposure by a woman or male partner. Assess RNA and liver tests in pregnancy; pruritus/jaundice warrants bile-acid evaluation for ICP. Caesarean delivery is not routinely indicated solely for HCV. Breastfeeding is generally allowed unless nipples are cracked/bleeding, with separate HIV considerations. Exposed infants need recommended RNA follow-up.',
+'Treat before conception when feasible. DAA pregnancy evidence remains limited; AASLD/IDSA allows individual specialist discussion rather than claiming universal safety or an absolute prohibition. Ribavirin is contraindicated in pregnancy. AASLD/IDSA describes teratogenic risk for up to 6 months after stopping, for patients who took ribavirin and female partners of treated men. One U.S. capsule label instructs effective contraception during treatment and after stopping for 9 months in female patients or 6 months in female partners of treated men. For clinical counselling, check the locally approved label for the actual product. Assess RNA and liver tests in pregnancy; pruritus/jaundice warrants bile-acid evaluation for ICP. Caesarean delivery is not routinely indicated solely for HCV. Breastfeeding is generally allowed unless nipples are cracked/bleeding, with separate HIV considerations. Exposed infants need recommended RNA follow-up.',
 'AASLD/IDSA is living guidance, checked December 2026. Use the correct simplified, cirrhosis, decompensation or retreatment pathway. SVR12 confirms cure; reinfection testing uses RNA rather than antibody. No HCV vaccine or recommended routine antiviral needlestick PEP exists. HCC surveillance remains necessary in established cirrhosis after cure.'
 ],
 'hepd':[
@@ -183,7 +184,7 @@ def compile_packs(write=True):
   for i,(stem,answer,opts,explanation) in enumerate(rows,1):
    mcqs.append(dict(id=f'SV-{cat.upper()}-Q{i:03}',kind='mcq',title=stem,scenario=stem,system=name,cluster=cluster,
       findings=[],questions=[dict(question=stem,answer=answer+'. '+explanation)],
-      options=[dict(text=o,correct=j==0) for j,o in enumerate(opts)],explanation=explanation,guideline=source))
+      options=[dict(text=o,correct=j==0) for j,o in enumerate(opts)],explanation=explanation,guideline=source+'\n'+RIBAVIRIN_LABEL if cat=='hepc' and i==25 else source))
   headings=['Main topic & pathology','Investigations & diagnosis','Exam approach','Extrahepatic complications','Treatment','Pregnancy','Guidelines & prevention'] if cat in NOTES else ['Main topic & pathology','Investigations & diagnosis','Exam approach','Complications & safety','Treatment','Follow-up & special situations','Guidelines & exam pearls']
   topics=[]
   for n,(heading,spec) in enumerate(zip(headings,GROUPS[cat])):
@@ -210,7 +211,7 @@ def compile_packs(write=True):
    assert len(game)>=4 and {o['correct'] for o in game}=={True,False},cat
    topics.append(dict(id=f'SV-{cat.upper()}-T{n+1:02}',kind='topic',section='guidelines' if n==6 else 'pregnancy' if n==5 and cat in NOTES else 'topic',
        title=name+' · '+heading,scenario=heading,system=name,cluster=cluster,findings=[],questions=questions,
-       challengePrompt='Select every correct pairing. Some options deliberately contain an exam trap.',challenge=game,guideline=source))
+       challengePrompt='Select every correct pairing. Some options deliberately contain an exam trap.',challenge=game,guideline=source+'\n'+RIBAVIRIN_LABEL if cat=='hepc' and (n==5 or 25 in indices(spec)) else source))
   packs[cat]=topics+mcqs; counts[cat]=len(packs[cat]); all_mcqs.extend(mcqs)
  mixed=[]
  for cat,cards in packs.items():
