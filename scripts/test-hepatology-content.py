@@ -43,4 +43,15 @@ assert topics==175 and unique_mcqs==725 and len(expected['hepmixed'])==100
 text=json.dumps(expected,ensure_ascii=False)
 for fact in ('8.5 mg','2 mg once daily','48-hour albumin','200,000','0.45','13–15 mg/kg','6 months','2025 US withdrawal'):
  assert fact in text,fact
+hepc = {card['id']: card for card in expected['hepc']}
+pregnancy = hepc['SV-HEPC-T06']
+ribavirin = hepc['SV-HEPC-Q025']
+assert 'According to AASLD/IDSA HCV Guidance' in ribavirin['scenario']
+assert [o['text'] for o in ribavirin['options'] if o['correct']] == ['Up to 6 months']
+for card in (pregnancy, ribavirin):
+ assert module.RIBAVIRIN_LABEL in card['guideline']
+ assert '9 months' in card['questions'][0]['answer'] and 'locally approved label' in card['questions'][0]['answer']
+assert any('According to AASLD/IDSA HCV Guidance' in option['text'] and
+           '9 months' in option['explanation'] for option in pregnancy['challenge'])
+assert all(card['sourceId'] != ribavirin['id'] for card in expected['hepmixed'])
 print('PASS Hepatology: 26 reproducible packs, 175 topic/game cards, 725 unique MCQs and 100 curated mixed questions')
