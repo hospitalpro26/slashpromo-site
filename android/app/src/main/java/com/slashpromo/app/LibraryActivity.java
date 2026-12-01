@@ -2428,6 +2428,7 @@ public final class LibraryActivity extends Activity {
         row=dashboardRow();dashboardTile(row,"▣","Scan book","Camera & OCR",0xff17866e,this::batchScanner,true);
         row=dashboardRow();dashboardTile(row,"⌕","Read & search","Topics & chapters",0xff1744b6,this::readingMenu,ready);dashboardTile(row,"★","Revision","Notes & highlights",0xffb67524,this::revisionMenu,ready);
         row=dashboardRow();dashboardTile(row,"▥","Manage books","Details & rename",0xff1744b6,this::booksMenu,true);dashboardTile(row,"↻","Updates","Check new version",0xff17866e,()->startActivity(new Intent(this,UpdateActivity.class)),true);
+        menuCard("Nearby Chat","Message a nearby Android phone without internet",()->startActivity(new Intent(this,NearbyChatActivity.class)),true);
         row=dashboardRow();dashboardTile(row,"?","Help & Support","Contact and privacy",0xff1744b6,()->startActivity(new Intent(this,SupportActivity.class)),true);dashboardTile(row,"◎","Online account","Google registration • 3 months free",0xff7949bb,()->startActivity(new Intent(this,AccountPreviewActivity.class)),true);
         LinearLayout nav=new LinearLayout(this);nav.setBackgroundColor(0xffffffff);nav.setElevation(dp(6));nav.setPadding(0,0,0,dp(8));root.addView(nav,new LinearLayout.LayoutParams(-1,-2));dashboardNav(nav,"⌂","Home",this::home,true);dashboardNav(nav,"▤","Library",this::smartLibrary,true);dashboardNav(nav,"★","Study",this::revisionMenu,ready);
     }
