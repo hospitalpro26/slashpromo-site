@@ -3,9 +3,14 @@ package com.slashpromo.app;
 import android.Manifest;
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.bluetooth.BluetoothManager;
+import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.net.Uri;
+import android.net.wifi.WifiManager;
 import android.os.Build;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.text.InputFilter;
 import android.view.View;
 import android.widget.Button;
@@ -16,12 +21,14 @@ import android.widget.TextView;
 
 import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GoogleApiAvailability;
+import com.google.android.gms.common.api.ApiException;
 import com.google.android.gms.nearby.Nearby;
 import com.google.android.gms.nearby.connection.AdvertisingOptions;
 import com.google.android.gms.nearby.connection.ConnectionInfo;
 import com.google.android.gms.nearby.connection.ConnectionLifecycleCallback;
 import com.google.android.gms.nearby.connection.ConnectionResolution;
 import com.google.android.gms.nearby.connection.ConnectionsClient;
+import com.google.android.gms.nearby.connection.ConnectionsStatusCodes;
 import com.google.android.gms.nearby.connection.DiscoveredEndpointInfo;
 import com.google.android.gms.nearby.connection.DiscoveryOptions;
 import com.google.android.gms.nearby.connection.EndpointDiscoveryCallback;
@@ -61,6 +68,7 @@ public final class NearbyChatActivity extends Activity {
     private Button host;
     private Button find;
     private Button end;
+    private Button appSettings;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -85,6 +93,11 @@ public final class NearbyChatActivity extends Activity {
         layout.addView(host);
         layout.addView(find);
         layout.addView(end);
+        appSettings = button("Open app permissions", () -> startActivity(new Intent(
+                Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                Uri.fromParts("package", getPackageName(), null))));
+        appSettings.setVisibility(View.GONE);
+        layout.addView(appSettings);
 
         peerList = new LinearLayout(this);
         peerList.setOrientation(LinearLayout.VERTICAL);
@@ -147,6 +160,7 @@ public final class NearbyChatActivity extends Activity {
 
     private void begin(boolean hosting) {
         if (requestingPermissions || connections != null) return;
+        appSettings.setVisibility(View.GONE);
         if (Build.VERSION.SDK_INT < 33) {
             status.setText("Nearby Chat requires Android 13 or later.");
             return;
@@ -174,31 +188,83 @@ public final class NearbyChatActivity extends Activity {
         if (hasPermissions()) {
             startSession(pendingHost);
         } else {
-            status.setText("Allow nearby device access in Android settings to use Nearby Chat.");
+            showPermissionHelp("");
         }
+    }
+
+    private void showPermissionHelp(String detail) {
+        status.setText("Allow Nearby devices in Slashview’s app permissions, then try again." + detail);
+        appSettings.setVisibility(View.VISIBLE);
     }
 
     private void startSession(boolean hosting) {
         int current = ++session;
-        connections = Nearby.getConnectionsClient(this);
-        updateControls(true);
-        String serviceId = getPackageName() + ".nearbychat.v1";
-        if (hosting) {
-            status.setText("Hosting. Ask the other person to tap Find a host.");
-            connections.startAdvertising("Slashview chat", serviceId, lifecycle(current),
-                    new AdvertisingOptions.Builder().setStrategy(STRATEGY).build())
-                    .addOnFailureListener(this, error -> startFailed(current));
-        } else {
-            status.setText("Looking for a host…");
-            connections.startDiscovery(serviceId, discovery(current),
-                    new DiscoveryOptions.Builder().setStrategy(STRATEGY).build())
-                    .addOnFailureListener(this, error -> startFailed(current));
+        try {
+            BluetoothManager bluetooth = getSystemService(BluetoothManager.class);
+            if (bluetooth == null || bluetooth.getAdapter() == null) {
+                status.setText("This phone has no Bluetooth adapter for Nearby Chat.");
+                return;
+            }
+            if (!bluetooth.getAdapter().isEnabled()) {
+                status.setText("Turn Bluetooth on, then try again.");
+                return;
+            }
+            WifiManager wifi = getApplicationContext().getSystemService(WifiManager.class);
+            if (wifi != null && !wifi.isWifiEnabled()) {
+                status.setText("Turn Wi-Fi on, then try again. You can leave it disconnected from the internet.");
+                return;
+            }
+
+            connections = Nearby.getConnectionsClient(this);
+            updateControls(true);
+            String serviceId = getPackageName() + ".nearbychat.v1";
+            if (hosting) {
+                status.setText("Starting host…");
+                connections.startAdvertising("Slashview chat", serviceId, lifecycle(current),
+                        new AdvertisingOptions.Builder().setStrategy(STRATEGY).build())
+                        .addOnSuccessListener(this, ignored -> {
+                            if (current == session && endpoint == null) {
+                                status.setText("Hosting. Ask the other person to tap Find a host.");
+                            }
+                        })
+                        .addOnFailureListener(this, error -> startFailed(current, true, error));
+            } else {
+                status.setText("Starting search…");
+                connections.startDiscovery(serviceId, discovery(current),
+                        new DiscoveryOptions.Builder().setStrategy(STRATEGY).build())
+                        .addOnSuccessListener(this, ignored -> {
+                            if (current == session && endpoint == null) {
+                                status.setText("Looking for a host…");
+                            }
+                        })
+                        .addOnFailureListener(this, error -> startFailed(current, false, error));
+            }
+        } catch (SecurityException error) {
+            startFailed(current, hosting, error);
         }
     }
 
-    private void startFailed(int current) {
-        if (current == session) {
-            reset("Could not start Nearby Chat. Check Bluetooth, Wi-Fi and nearby device permissions.");
+    private void startFailed(int current, boolean hosting, Exception error) {
+        if (current != session) return;
+        String action = hosting ? "Could not host chat." : "Could not search for a host.";
+        if (error instanceof ApiException) {
+            int code = ((ApiException) error).getStatusCode();
+            String reason = ConnectionsStatusCodes.getStatusCodeString(code);
+            String detail = "\nNearby status: " + reason + " (" + code + ")";
+            reset(action + " Try again with Bluetooth and Wi-Fi on." + detail);
+            switch (code) {
+                case ConnectionsStatusCodes.MISSING_PERMISSION_BLUETOOTH_CONNECT:
+                case ConnectionsStatusCodes.MISSING_PERMISSION_BLUETOOTH_SCAN:
+                case ConnectionsStatusCodes.MISSING_PERMISSION_BLUETOOTH_ADVERTISE:
+                case ConnectionsStatusCodes.MISSING_PERMISSION_NEARBY_WIFI_DEVICES:
+                    showPermissionHelp(detail);
+                    break;
+                default:
+                    break;
+            }
+        } else {
+            reset(action + " Try again.");
+            if (error instanceof SecurityException) showPermissionHelp("");
         }
     }
 
