@@ -28,55 +28,69 @@ final class MessageCentre {
     private final TextView status;
     private final AccountClient client;
     private final ExecutorService worker;
+    private final boolean notifications;
     private boolean owner;
     private boolean sent;
     private boolean loading;
 
     MessageCentre(Activity activity, LinearLayout parent, TextView status,
-                  AccountClient client, ExecutorService worker) {
+                  AccountClient client, ExecutorService worker, boolean notifications) {
         this.activity = activity;
         this.status = status;
         this.client = client;
         this.worker = worker;
+        this.notifications = notifications;
         panel = new LinearLayout(activity);
         panel.setOrientation(LinearLayout.VERTICAL);
         parent.addView(panel);
     }
 
     void open() {
-        if (panel.getChildCount() == 0) button("Retry loading inbox", () -> inbox(0));
+        if (panel.getChildCount() == 0) button("Retry", () -> inbox(0));
         inbox(0);
     }
 
     private void inbox(long before) {
         String suffix = cursor(before);
-        if (sent) suffix += before == 0 ? "?sent=1" : "&sent=1";
+        if (notifications) suffix += suffix.isEmpty() ? "?notifications=1" : "&notifications=1";
+        if (sent) suffix += suffix.isEmpty() ? "?sent=1" : "&sent=1";
         request(API + suffix, null, data -> {
-            owner = data.optBoolean("owner");
             panel.removeAllViews();
+            if (notifications && !data.optBoolean("notificationsSupported")) {
+                text("Notifications are unavailable. Try again later.");
+                button("Retry", this::open);
+                return;
+            }
+            owner = data.optBoolean("owner");
             text(sent ? "Sent" : "Inbox");
             button("Refresh", this::open);
-            button(sent ? "View inbox" : "View sent", () -> {
+            if (!notifications || owner) button(sent ? "View inbox" : "View sent", () -> {
                 sent = !sent;
                 open();
             });
-            button(owner ? "Message a member" : "New message", () -> {
-                if (owner) findMember("");
-                else compose("", "", "", "", false);
-            });
-            if (owner) button("Broadcast to members", () -> compose("", "", "Broadcast to all approved members", "", true));
+            if (owner || !notifications) {
+                String label = notifications ? "Notify one member" : owner ? "Message a member" : "New message";
+                button(label, () -> {
+                    if (owner) findMember("");
+                    else compose("", "", "", "", false);
+                });
+            }
+            if (owner) {
+                button(notifications ? "Notify all members" : "Broadcast to members",
+                        () -> compose("", "", "All approved members", "", true));
+            }
             JSONArray threads = data.optJSONArray("threads");
-            if (threads.length() == 0) text("No conversations on this page.");
+            if (threads.length() == 0) text(notifications ? "No notifications on this page." : "No conversations on this page.");
             for (int i = 0; i < threads.length(); i++) {
                 JSONObject thread = threads.optJSONObject(i);
                 String member = thread.optString("member_name");
                 int unread = thread.optInt("unread");
-                String title = thread.optString("subject") + (owner ? " · " + member : "");
+                String title = threadTitle(thread) + (owner ? " · " + member : "");
                 button(title + (unread > 0 ? " · " + unread + " unread" : ""),
                         () -> conversation(thread.optString("id"), 0));
             }
             long next = data.optLong("next");
-            if (next > 0) button("Older conversations", () -> inbox(next));
+            if (next > 0) button(notifications ? "Older notifications" : "Older conversations", () -> inbox(next));
         });
     }
 
@@ -123,7 +137,7 @@ final class MessageCentre {
         request(API + "/" + id + cursor(before), null, data -> {
             panel.removeAllViews();
             button("Back to inbox", this::open);
-            String subject = data.optJSONObject("thread").optString("subject");
+            String subject = threadTitle(data.optJSONObject("thread"));
             text(subject);
             button("Refresh conversation", () -> conversation(id, 0));
             long next = data.optLong("next");
@@ -153,6 +167,11 @@ final class MessageCentre {
         });
     }
 
+    private static String threadTitle(JSONObject thread) {
+        return thread.isNull("notification_title") ? thread.optString("subject")
+                : thread.optString("notification_title");
+    }
+
     private void compose(String thread, String recipient, String title, String query, boolean broadcast) {
         panel.removeAllViews();
         boolean reply = !thread.isEmpty();
@@ -163,8 +182,10 @@ final class MessageCentre {
         });
         if (!title.isEmpty()) text(title);
         text("Messages are stored by Slashview for support. Avoid sharing passwords, payment details or patient information.");
+        boolean notification = notifications && !reply;
+        EditText notificationTitle = notification ? field("Notification title", false, 80) : null;
         Spinner subject = new Spinner(activity);
-        if (!reply) {
+        if (!reply && !notification) {
             ArrayAdapter<String> adapter = new ArrayAdapter<>(activity,
                     android.R.layout.simple_spinner_item, SUBJECTS);
             adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
@@ -174,14 +195,25 @@ final class MessageCentre {
         }
         EditText draft = field("Message (up to 2,000 characters)", true, 2000);
         String[] lastPayload = {"", ""};
-        button("Send", () -> {
+        button(notification ? "Send notification" : "Send", () -> {
             String body = draft.getText().toString().trim();
             if (body.isEmpty()) {
                 status.setText("Enter a message.");
                 return;
             }
-            JSONObject message = reply ? payload("body", body)
-                    : payload("body", body, "subject", subject.getSelectedItem().toString(), "recipient", recipient);
+            JSONObject message = payload("body", body);
+            if (!reply) {
+                put(message, "subject", notification ? "Other" : subject.getSelectedItem().toString());
+                put(message, "recipient", recipient);
+            }
+            if (notification) {
+                String headline = notificationTitle.getText().toString().trim();
+                if (headline.isEmpty()) {
+                    status.setText("Enter a notification title.");
+                    return;
+                }
+                put(message, "notificationTitle", headline);
+            }
             String snapshot = message.toString();
             if (!snapshot.equals(lastPayload[0])) {
                 lastPayload[0] = snapshot;
@@ -190,10 +222,10 @@ final class MessageCentre {
             put(message, "id", lastPayload[1]);
             if (broadcast) {
                 put(message, "confirmed", true);
-                new AlertDialog.Builder(activity).setTitle("Send broadcast?")
+                new AlertDialog.Builder(activity).setTitle(notification ? "Notify all members?" : "Send broadcast?")
                         .setMessage("Each approved member will receive a private copy.")
                         .setNegativeButton("Cancel", null)
-                        .setPositiveButton("Send broadcast", (dialog, which) ->
+                        .setPositiveButton(notification ? "Send notification" : "Send broadcast", (dialog, which) ->
                                 request(API + "/broadcast", message, response -> {
                                     panel.removeAllViews();
                                     text("Sent to " + response.optInt("recipient_count") + " members.");

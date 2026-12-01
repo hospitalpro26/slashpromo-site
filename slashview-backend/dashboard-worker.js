@@ -152,6 +152,13 @@ async function issueCode(env,account,purpose){
 const messageSubjects = new Set(["Complaint", "Suggestion", "Feedback", "Renewal", "Other"]);
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
+function notificationTitle(input) {
+ if (!Object.hasOwn(input,"notificationTitle")) return null;
+ if (typeof input.notificationTitle !== "string") return undefined;
+ const title = input.notificationTitle.trim();
+ return title.length >= 1 && title.length <= 80 ? title : undefined;
+}
+
 async function messageCentre(req, env, account, owner, route) {
  const db = env.DB;
  const author = owner ? "admin" : "member";
@@ -163,20 +170,22 @@ async function messageCentre(req, env, account, owner, route) {
   if (input?.confirmed !== true || !uuid.test(input.id || "") || !messageSubjects.has(input.subject) || !body || body.length > 2000) {
    return json({error:"Choose a subject, enter a message and confirm the broadcast"},400);
   }
+  const title = notificationTitle(input);
+  if (title === undefined) return json({error:"Enter a notification title of 1–80 characters"},400);
   if (await limited(db,"broadcast:"+account.id,5,3600)) return json({error:"Broadcast limit reached. Try again later."},429);
   const now = new Date().toISOString();
   const open = "SELECT id FROM message_broadcasts WHERE id=? AND owner_id=? AND recipient_count IS NULL";
   const recipients = "SELECT thread_id,account_id FROM message_broadcast_targets WHERE broadcast_id IN ("+open+")";
   await db.batch([
-   db.prepare("INSERT INTO message_broadcasts(id,owner_id,subject,body) VALUES (?,?,?,?) ON CONFLICT(id) DO NOTHING").bind(input.id,account.id,input.subject,body),
+   db.prepare("INSERT INTO message_broadcasts(id,owner_id,subject,body,notification_title) VALUES (?,?,?,?,?) ON CONFLICT(id) DO NOTHING").bind(input.id,account.id,input.subject,body,title),
    db.prepare(`INSERT INTO message_broadcast_targets(broadcast_id,account_id,thread_id)
     SELECT b.id,a.id,lower(hex(randomblob(4))||'-'||hex(randomblob(2))||'-'||hex(randomblob(2))||'-'||hex(randomblob(2))||'-'||hex(randomblob(6)))
     FROM accounts a CROSS JOIN (${open}) b WHERE a.id<>? AND a.status='approved' AND a.email_verified_at IS NOT NULL`).bind(input.id,account.id,account.id),
-   db.prepare(`INSERT INTO message_threads(id,account_id,subject,created_at) SELECT thread_id,account_id,?,? FROM (${recipients})`).bind(input.subject,now,input.id,account.id),
+   db.prepare(`INSERT INTO message_threads(id,account_id,subject,created_at,notification_title) SELECT thread_id,account_id,?,?,? FROM (${recipients})`).bind(input.subject,now,title,input.id,account.id),
    db.prepare(`INSERT INTO messages(id,thread_id,author,body,created_at) SELECT thread_id,thread_id,'admin',?,? FROM (${recipients})`).bind(body,now,input.id,account.id),
    db.prepare("UPDATE message_broadcasts SET recipient_count=(SELECT count(*) FROM message_broadcast_targets WHERE broadcast_id=?) WHERE id=? AND owner_id=? AND recipient_count IS NULL").bind(input.id,input.id,account.id)
   ]);
-  const saved = await db.prepare("SELECT recipient_count FROM message_broadcasts WHERE id=? AND owner_id=? AND subject=? AND body=?").bind(input.id,account.id,input.subject,body).first();
+  const saved = await db.prepare("SELECT recipient_count FROM message_broadcasts WHERE id=? AND owner_id=? AND subject=? AND body=? AND notification_title IS ?").bind(input.id,account.id,input.subject,body,title).first();
   return saved ? json({recipient_count:saved.recipient_count},201) : json({error:"Could not send the broadcast"},409);
  }
  if (route === "/members" && req.method === "GET") {
@@ -190,18 +199,19 @@ async function messageCentre(req, env, account, owner, route) {
   const params = new URL(req.url).searchParams;
   const before = Number(params.get("before") || Number.MAX_SAFE_INTEGER);
   const sent = params.get("sent") === "1";
+  const notifications = params.get("notifications") === "1";
   if (!Number.isSafeInteger(before) || before < 1) return json({error:"Invalid cursor"},400);
-  const {results} = await db.prepare(`SELECT t.id,t.subject,${owner ? "a.name AS member_name," : ""}
+  const {results} = await db.prepare(`SELECT t.id,t.subject,t.notification_title,${owner ? "a.name AS member_name," : ""}
     max(m.sequence) AS latest,max(m.created_at) AS updated_at,
     sum(CASE WHEN m.author=? AND m.read_at IS NULL THEN 1 ELSE 0 END) AS unread
     FROM message_threads t JOIN accounts a ON a.id=t.account_id JOIN messages m ON m.thread_id=t.id
-    WHERE (?=1 OR t.account_id=?) GROUP BY t.id HAVING max(m.sequence)<? AND (?=0 OR sum(m.author=?)>0) ORDER BY latest DESC LIMIT 31`)
-    .bind(incoming,owner?1:0,account.id,before,sent?1:0,author).all();
-  return json({threads:results.slice(0,30),next:results.length>30?results[29].latest:null,owner});
+    WHERE (?=1 OR t.account_id=?) AND (?=0 OR t.notification_title IS NOT NULL) GROUP BY t.id HAVING max(m.sequence)<? AND (?=0 OR sum(m.author=?)>0) ORDER BY latest DESC LIMIT 31`)
+    .bind(incoming,owner?1:0,account.id,notifications?1:0,before,sent?1:0,author).all();
+  return json({threads:results.slice(0,30),next:results.length>30?results[29].latest:null,owner,notificationsSupported:true});
  }
  const thread = route.slice(1);
  if (uuid.test(thread)) {
-  const record = await db.prepare("SELECT id,subject FROM message_threads WHERE id=? AND (?=1 OR account_id=?)").bind(thread,owner?1:0,account.id).first();
+  const record = await db.prepare("SELECT id,subject,notification_title FROM message_threads WHERE id=? AND (?=1 OR account_id=?)").bind(thread,owner?1:0,account.id).first();
   if (!record) return json({error:"Conversation not found"},404);
   if (req.method === "GET") {
    const before = Number(new URL(req.url).searchParams.get("before") || Number.MAX_SAFE_INTEGER);
@@ -223,13 +233,16 @@ async function messageCentre(req, env, account, owner, route) {
  const now = new Date().toISOString();
  if (route === "") {
   if (!messageSubjects.has(input.subject)) return json({error:"Choose a subject"},400);
+  const title = notificationTitle(input);
+  if (title !== null && !owner) return json({error:"Forbidden"},403);
+  if (title === undefined) return json({error:"Enter a notification title of 1–80 characters"},400);
   const recipient = owner ? input.recipient : account.id;
   if (typeof recipient !== "string" || !/^[0-9a-f]{32}$/.test(recipient) || (owner && recipient === account.id)) return json({error:"Choose a member"},400);
   await db.batch([
-   db.prepare("INSERT INTO message_threads (id,account_id,subject,created_at) SELECT ?,id,?,? FROM accounts WHERE id=? AND status='approved' AND email_verified_at IS NOT NULL ON CONFLICT(id) DO NOTHING").bind(input.id,input.subject,now,recipient),
-   db.prepare("INSERT INTO messages (id,thread_id,author,body,created_at) SELECT ?,id,?,?,? FROM message_threads WHERE id=? AND account_id=? AND subject=? AND NOT EXISTS(SELECT 1 FROM messages WHERE thread_id=?) ON CONFLICT(id) DO NOTHING").bind(input.id,author,body,now,input.id,recipient,input.subject,input.id)
+   db.prepare("INSERT INTO message_threads (id,account_id,subject,created_at,notification_title) SELECT ?,id,?,?,? FROM accounts WHERE id=? AND status='approved' AND email_verified_at IS NOT NULL ON CONFLICT(id) DO NOTHING").bind(input.id,input.subject,now,title,recipient),
+   db.prepare("INSERT INTO messages (id,thread_id,author,body,created_at) SELECT ?,id,?,?,? FROM message_threads WHERE id=? AND account_id=? AND subject=? AND notification_title IS ? AND NOT EXISTS(SELECT 1 FROM messages WHERE thread_id=?) ON CONFLICT(id) DO NOTHING").bind(input.id,author,body,now,input.id,recipient,input.subject,title,input.id)
   ]);
-  const saved = await db.prepare("SELECT m.id FROM messages m JOIN message_threads t ON t.id=m.thread_id WHERE m.id=? AND m.thread_id=? AND m.author=? AND m.body=? AND t.account_id=? AND t.subject=?").bind(input.id,input.id,author,body,recipient,input.subject).first();
+  const saved = await db.prepare("SELECT m.id FROM messages m JOIN message_threads t ON t.id=m.thread_id WHERE m.id=? AND m.thread_id=? AND m.author=? AND m.body=? AND t.account_id=? AND t.subject=? AND t.notification_title IS ?").bind(input.id,input.id,author,body,recipient,input.subject,title).first();
   return saved ? json({id:saved.id},201) : json({error:"Could not start the conversation"},409);
  }
  await db.prepare("INSERT INTO messages (id,thread_id,author,body,created_at) VALUES (?,?,?,?,?) ON CONFLICT(id) DO NOTHING").bind(input.id,thread,author,body,now).run();
