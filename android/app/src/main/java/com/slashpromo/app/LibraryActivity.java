@@ -1757,9 +1757,9 @@ public final class LibraryActivity extends Activity {
                 packSectionLabel(category), () -> backToPackSection(category));
         if (!category.isLongCase()) {
             button("View additional questions", () -> showAdditionalQuestions(station));
-            org.json.JSONObject management = station.optJSONObject("management");
+            org.json.JSONObject management = station.optJSONObject(
+                    category == ToacsCategory.MIXED ? "additionalManagement" : "management");
             if (management != null) button("Management", () -> showStationManagement(management));
-
         }
         button("All stations", () -> examPractice(section));
         if (number > 0) button("Previous station", () -> openStation(section, number - 1));
