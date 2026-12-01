@@ -28,6 +28,18 @@ for category, count in re.findall(r'\("([a-z]+)", "[^"]+", (\d+)\)', category_so
     stations_data = (assets / station_path).read_bytes()
     stations = json.loads(stations_data)
     assert len(stations) == int(count), station_path
+    if category == "gastroenterology":
+        assert len({station["id"] for station in stations}) == len(stations)
+        for station in stations:
+            management = station["management"]
+            assert management["topic"].strip() and management["summary"].strip(), station["id"]
+            assert len(management["detail"]) >= 3, station["id"]
+            for section in management["detail"]:
+                title, body = section.split("\n", 1)
+                assert title.strip() and body.strip(), station["id"]
+            assert management["references"] and all(
+                url.startswith("https://") for url in management["references"]
+            ), station["id"]
     if category == "criteria":
         for station in stations:
             options = station["challenge"]
