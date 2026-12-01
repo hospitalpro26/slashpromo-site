@@ -1144,13 +1144,13 @@ public final class LibraryActivity extends Activity {
         studyScreen("Hepatology", "Back to Exam", this::examMenu);
         hepatologyHero("Understand. Recall. Apply.", "25 core areas · 175 study cards & recall games · 725 unique MCQs");
         body.addView(label("Study by topic, practise with explanations, or test yourself across the whole subject.", 16));
+        button("Manage downloads", this::hepatologyDownloads);
         String last = prefs().getString("offlineStudy.hep.resume.category", "");
         String id = prefs().getString("offlineStudy.hep.resume.id", "");
         for (ToacsCategory category : hepatologyCategories()) if (category.id.equals(last) && !id.isEmpty())
             menuCard("Continue learning", category.title + " · Return to your last item", () -> hepatologyResume(category, id), true);
         menuCard("Mixed hepatology exam", "100 questions selected across all 25 banks", () -> hepatologyCategory(ToacsCategory.HEPMIXED), true);
         menuCard("Guideline desk", "Dated recommendations · Pregnancy · Drug safety", this::hepatologyGuidelines, true);
-        button("Manage downloads", this::hepatologyDownloads);
         String[] groups = {"Viral hepatitis", "Cirrhosis & emergencies", "Liver diseases", "Procedures & cancer"};
         for (String group : groups) {
             TextView heading = label(group, 21); heading.setTypeface(null, android.graphics.Typeface.BOLD);
@@ -1227,6 +1227,7 @@ public final class LibraryActivity extends Activity {
         menuCard("MCQ practice", "Four options · Shuffled choices · Explanations · Saved progress", () -> hepatologyList(category, "mcq"), true);
         button("Retry incorrect MCQs", () -> hepatologyList(category, "wrong"));
         button("Unanswered MCQs", () -> hepatologyList(category, "unanswered"));
+        button("Manage downloads", this::hepatologyDownloads);
         String last = prefs().getString("offlineStudy.hep.resume.category", "");
         String id = prefs().getString("offlineStudy.hep.resume.id", "");
         if (category.id.equals(last) && !id.isEmpty()) button("Resume last item", () -> hepatologyResume(category, id));
@@ -1327,9 +1328,15 @@ public final class LibraryActivity extends Activity {
         button("Manage TB downloads", this::tbDownloads);
         String resumeCategory = prefs().getString("offlineStudy.tb.resume.category", "");
         String resumeId = prefs().getString("offlineStudy.tb.resume.id", "");
-        for (ToacsCategory category : tbCategories()) {
-            if (category.id.equals(resumeCategory) && !resumeId.isEmpty())
+        ToacsCategory[] categories = tbCategories();
+        if (!resumeId.isEmpty()) {
+            for (ToacsCategory category : categories) {
+                if (!category.id.equals(resumeCategory)) continue;
                 button("Resume last TB item", () -> tbResume(category, resumeId));
+                break;
+            }
+        }
+        for (ToacsCategory category : categories) {
             boolean installed = new ToacsPackStore(this).hasInstalledFiles(category);
             menuCard(category.title.replace("TB · ", ""), installed ? "Available offline" : "Tap to download",
                     () -> tbSection(category), true);
