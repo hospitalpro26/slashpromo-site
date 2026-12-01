@@ -19,6 +19,30 @@ public class AccountPreviewActivity extends Activity {
  private android.os.CancellationSignal googleCancel;
  private int dp(int n){return Math.round(n*getResources().getDisplayMetrics().density);}
  private void label(String s,int size){TextView t=new TextView(this);t.setText(s);t.setTextSize(size);body.addView(t);}
+ private void newOwnerControl(String key,String title,Runnable open){
+  android.content.SharedPreferences seen=getSharedPreferences("owner_controls",MODE_PRIVATE);
+  LinearLayout row=new LinearLayout(this);
+  row.setGravity(android.view.Gravity.CENTER_VERTICAL);
+  body.addView(row);
+  Button control=new Button(this);
+  control.setAllCaps(false);
+  control.setText(title);
+  row.addView(control,new LinearLayout.LayoutParams(0,LinearLayout.LayoutParams.WRAP_CONTENT,1));
+  if(!seen.getBoolean(key,false)){
+   TextView badge=new TextView(this);
+   badge.setText("New");
+   badge.setTextColor(0xFF173E78);
+   badge.setBackgroundColor(0xFFDDEBFF);
+   badge.setPadding(dp(8),dp(3),dp(8),dp(3));
+   LinearLayout.LayoutParams badgeLayout=new LinearLayout.LayoutParams(-2,-2);
+   badgeLayout.setMarginStart(dp(8));
+   row.addView(badge,badgeLayout);
+  }
+  control.setOnClickListener(v->{
+   seen.edit().putBoolean(key,true).apply();
+   open.run();
+  });
+ }
  private EditText field(String hint,int type){EditText e=new EditText(this);e.setHint(hint);e.setInputType(type);e.setSaveEnabled(false);e.setImportantForAutofill(android.view.View.IMPORTANT_FOR_AUTOFILL_NO);body.addView(e);return e;}
  private Button button(String s,Runnable r){Button b=new Button(this);b.setText(s);b.setAllCaps(false);b.setOnClickListener(v->r.run());body.addView(b);return b;}
  private JSONObject data(Object... pairs){JSONObject o=new JSONObject();try{for(int i=0;i<pairs.length;i+=2)o.put((String)pairs[i],pairs[i+1]);}catch(Exception e){throw new IllegalArgumentException(e);}return o;}
@@ -59,9 +83,12 @@ public class AccountPreviewActivity extends Activity {
   int emailType=InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS;
   int passType=InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_VARIATION_PASSWORD;
   TextView status=new TextView(this);status.setTextSize(16);status.setPadding(0,dp(12),0,dp(12));body.addView(status);
-  if(mode.equals("Message Centre")){
-   new MessageCentre(this,body,status,client,worker).open();
+  boolean ownerNotifications=mode.equals("Owner notifications");
+  if(mode.equals("Message Centre")||mode.equals("Notifications")||ownerNotifications){
+   if(ownerNotifications)button("Back to Owner Centre",()->screen("Owner Centre"));
+   new MessageCentre(this,body,status,client,worker,!mode.equals("Message Centre")).open();
   }else if(mode.equals("Owner Centre")){
+   newOwnerControl("member_notifications","Notifications",()->screen("Owner notifications"));
    label("Screenshots",18);
    label("Choose whether screenshots and screen recording are allowed in updated apps. Devices sync online and keep the last setting offline.",14);
    TextView policyStatus=new TextView(this);policyStatus.setTextSize(16);body.addView(policyStatus);
@@ -98,7 +125,7 @@ public class AccountPreviewActivity extends Activity {
    Button google=button("Continue with Google",()->{});google.setEnabled(AccountClient.ENABLED&&!GOOGLE_CLIENT_ID.isEmpty());google.setOnClickListener(v->googleSignIn(google,status));
    label("Register with Google for automatic approval and three months free. Email/password registration is not yet available.",14);
   }
-  button("Register",()->screen("Register"));button("Sign in",()->screen("Sign in"));button("Verify email",()->screen("Verify email"));button("Forgot password",()->screen("Reset password"));button("Membership",()->screen("Membership"));button("Message Centre",()->screen("Message Centre")).setEnabled(AccountClient.ENABLED);button("Help & Support",()->startActivity(new android.content.Intent(this,SupportActivity.class)));button("Return to library",this::finish);
+  button("Register",()->screen("Register"));button("Sign in",()->screen("Sign in"));button("Verify email",()->screen("Verify email"));button("Forgot password",()->screen("Reset password"));button("Membership",()->screen("Membership"));button("Message Centre",()->screen("Message Centre")).setEnabled(AccountClient.ENABLED);if(!ownerNotifications&&!mode.equals("Owner Centre")&&!mode.equals("Notifications"))button("Notifications",()->screen("Notifications")).setEnabled(AccountClient.ENABLED);button("Help & Support",()->startActivity(new android.content.Intent(this,SupportActivity.class)));button("Return to library",this::finish);
  }
  private void showOwnerMembers(org.json.JSONArray recent,Button refresh,TextView status){
   ownerMembers.removeAllViews();
