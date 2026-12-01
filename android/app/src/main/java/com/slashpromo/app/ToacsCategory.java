@@ -58,7 +58,7 @@ enum ToacsCategory {
     HEPCIRRHOSIS("hepcirrhosis", "Cirrhosis & integrated care", 32),
     HEPVASCULAR("hepvascular", "Budd–Chiari & vascular liver disease", 32),
     HEPMIXED("hepmixed", "Mixed hepatology exam", 100),
-    CRITERIA("criteria", "Diagnostic Criteria", 52);
+    CRITERIA("criteria", "Diagnostic Criteria", 53);
 
     final String id;
     final String title;

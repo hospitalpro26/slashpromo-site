@@ -1587,6 +1587,48 @@
     ]
   },
   {
+    "id": "criteria-truelove-witts",
+    "system": "Gastroenterology and Hepatology",
+    "scenario": "Truelove and Witts criteria — acute severe ulcerative colitis",
+    "basis": "Adult UC severity assessment · BSG 2025",
+    "findings": [],
+    "questions": [
+      {
+        "question": "How do you identify acute severe ulcerative colitis in an adult?",
+        "answer": "At least 6 bloody stools in 24 hours AND at least one sign of systemic toxicity:\n• Pulse >90 beats/min\n• Temperature >37.8 °C\n• Haemoglobin <10.5 g/dL (<105 g/L)\n• ESR >30 mm/h\n\nA commonly used modification uses CRP >30 mg/L in place of ESR. The criteria grade the severity of a suspected or established UC flare. Adults meeting the criteria require hospital admission for assessment and intensive management."
+      }
+    ],
+    "recall": "Six bloody stools plus one systemic marker. Remember pulse 90, temperature 37.8, haemoglobin 10.5 and ESR 30.",
+    "guideline": "https://gut.bmj.com/content/74/Suppl_2/s1",
+    "challengePrompt": "An adult with ulcerative colitis has the findings below. Select the two findings that together meet the Truelove and Witts criteria for acute severe ulcerative colitis.",
+    "challenge": [
+      {
+        "text": "6 bloody stools in the past 24 hours",
+        "correct": true
+      },
+      {
+        "text": "Temperature 37.6 °C",
+        "correct": false
+      },
+      {
+        "text": "Pulse 104 beats/min",
+        "correct": true
+      },
+      {
+        "text": "Haemoglobin 11.2 g/dL",
+        "correct": false
+      },
+      {
+        "text": "ESR 24 mm/h",
+        "correct": false
+      },
+      {
+        "text": "CRP 22 mg/L",
+        "correct": false
+      }
+    ]
+  },
+  {
     "id": "criteria-wilson",
     "system": "Gastroenterology and Hepatology",
     "scenario": "Wilson disease",
