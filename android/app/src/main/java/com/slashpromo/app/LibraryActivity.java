@@ -1750,6 +1750,9 @@ public final class LibraryActivity extends Activity {
                 packSectionLabel(category), () -> backToPackSection(category));
         if (!category.isLongCase()) {
             button("View additional questions", () -> showAdditionalQuestions(station));
+            org.json.JSONObject management = station.optJSONObject("management");
+            if (management != null) button("Management", () -> showStationManagement(management));
+
         }
         button("All stations", () -> examPractice(section));
         if (number > 0) button("Previous station", () -> openStation(section, number - 1));
@@ -1820,6 +1823,55 @@ public final class LibraryActivity extends Activity {
                             .setPositiveButton("Close", null).show();
                 })
                 .setNegativeButton("Close", null).show();
+    }
+
+    private void showStationManagement(org.json.JSONObject management) {
+        new AlertDialog.Builder(this).setTitle(management.optString("topic"))
+                .setItems(new String[]{"TOACS summary", "Detailed management"}, (dialog, index) ->
+                        showStationManagementText(management, index == 1))
+                .setNegativeButton("Close", null).show();
+    }
+
+    private void showStationManagementText(org.json.JSONObject management, boolean detailed) {
+        LinearLayout content = new LinearLayout(this);
+        content.setOrientation(LinearLayout.VERTICAL);
+        content.setPadding(dp(24), dp(12), dp(24), dp(12));
+        if (detailed) {
+            org.json.JSONArray sections = management.optJSONArray("detail");
+            for (int i = 0; sections != null && i < sections.length(); i++) {
+                String section = sections.optString(i);
+                int separator = section.indexOf('\n');
+                if (separator < 0) {
+                    content.addView(label(section, 16));
+                    continue;
+                }
+                TextView heading = label(section.substring(0, separator), 18);
+                heading.setTypeface(null, android.graphics.Typeface.BOLD);
+                heading.setPadding(0, dp(12), 0, dp(4));
+                content.addView(heading);
+                content.addView(label(section.substring(separator + 1), 16));
+            }
+            org.json.JSONArray references = management.optJSONArray("references");
+            if (references != null && references.length() > 0) {
+                TextView sources = label("Guideline and dosing references", 18);
+                sources.setTypeface(null, android.graphics.Typeface.BOLD);
+                sources.setPadding(0, dp(16), 0, dp(4));
+                content.addView(sources);
+                for (int i = 0; i < references.length(); i++) {
+                    TextView reference = label(references.optString(i), 14);
+                    android.text.util.Linkify.addLinks(reference, android.text.util.Linkify.WEB_URLS);
+                    content.addView(reference);
+                }
+            }
+        } else {
+            content.addView(label(management.optString("summary"), 17));
+        }
+        ScrollView scroll = new ScrollView(this);
+        scroll.addView(content);
+        new AlertDialog.Builder(this).setTitle(detailed ? "Detailed management" : "TOACS summary")
+                .setView(scroll)
+                .setNegativeButton("Management", (dialog, which) -> showStationManagement(management))
+                .setPositiveButton("Close", null).show();
     }
 
     private void showAdditionalQuestions(org.json.JSONObject station) {
