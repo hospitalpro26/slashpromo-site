@@ -391,7 +391,7 @@
     "questions": [
       {
         "question": "Pregnancy — explain the approach",
-        "answer": "Treat before conception when feasible. DAA pregnancy evidence remains limited; AASLD/IDSA allows individual specialist discussion rather than claiming universal safety or an absolute prohibition. Ribavirin is teratogenic: avoid pregnancy during treatment and for 6 months after exposure by a woman or male partner. Assess RNA and liver tests in pregnancy; pruritus/jaundice warrants bile-acid evaluation for ICP. Caesarean delivery is not routinely indicated solely for HCV. Breastfeeding is generally allowed unless nipples are cracked/bleeding, with separate HIV considerations. Exposed infants need recommended RNA follow-up."
+        "answer": "Treat before conception when feasible. DAA pregnancy evidence remains limited; AASLD/IDSA allows individual specialist discussion rather than claiming universal safety or an absolute prohibition. Ribavirin is contraindicated in pregnancy. AASLD/IDSA describes teratogenic risk for up to 6 months after stopping, for patients who took ribavirin and female partners of treated men. One U.S. capsule label instructs effective contraception during treatment and after stopping for 9 months in female patients or 6 months in female partners of treated men. For clinical counselling, check the locally approved label for the actual product. Assess RNA and liver tests in pregnancy; pruritus/jaundice warrants bile-acid evaluation for ICP. Caesarean delivery is not routinely indicated solely for HCV. Breastfeeding is generally allowed unless nipples are cracked/bleeding, with separate HIV considerations. Exposed infants need recommended RNA follow-up."
       },
       {
         "question": "What is the preferred timing of HCV treatment when planning pregnancy?",
@@ -406,8 +406,8 @@
         "answer": "Ribavirin. Ribavirin must not be used in pregnancy."
       },
       {
-        "question": "How long must pregnancy be avoided after ribavirin exposure by a woman or male partner?",
-        "answer": "6 months. The teratogenic risk persists after treatment; follow contraception and testing guidance."
+        "question": "According to AASLD/IDSA HCV Guidance, how long after stopping ribavirin can teratogenic risk persist?",
+        "answer": "Up to 6 months. The guidance applies this interval to patients who took ribavirin and female partners of treated men. One U.S. capsule label instead specifies contraception for 9 months after treatment for female patients, and 6 months for female partners of treated men. Check the locally approved label for the actual product when counselling patients."
       },
       {
         "question": "Which HCV pregnancy assessment is recommended initially?",
@@ -448,12 +448,12 @@
         "explanation": "Correct answer: Ribavirin. Ribavirin must not be used in pregnancy."
       },
       {
-        "text": "How long must pregnancy be avoided after ribavirin exposure by a woman or male partner? → 24 hours",
+        "text": "According to AASLD/IDSA HCV Guidance, how long after stopping ribavirin can teratogenic risk persist? → 24 hours",
         "correct": false,
-        "explanation": "Correct answer: 6 months. The teratogenic risk persists after treatment; follow contraception and testing guidance."
+        "explanation": "Correct answer: Up to 6 months. The guidance applies this interval to patients who took ribavirin and female partners of treated men. One U.S. capsule label instead specifies contraception for 9 months after treatment for female patients, and 6 months for female partners of treated men. Check the locally approved label for the actual product when counselling patients."
       }
     ],
-    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=35f99f76-f2ef-4a81-91ff-285419664be3"
   },
   {
     "id": "SV-HEPC-T07",
@@ -1354,20 +1354,20 @@
   {
     "id": "SV-HEPC-Q025",
     "kind": "mcq",
-    "title": "How long must pregnancy be avoided after ribavirin exposure by a woman or male partner?",
-    "scenario": "How long must pregnancy be avoided after ribavirin exposure by a woman or male partner?",
+    "title": "According to AASLD/IDSA HCV Guidance, how long after stopping ribavirin can teratogenic risk persist?",
+    "scenario": "According to AASLD/IDSA HCV Guidance, how long after stopping ribavirin can teratogenic risk persist?",
     "system": "Hepatitis C",
     "cluster": "Viral hepatitis",
     "findings": [],
     "questions": [
       {
-        "question": "How long must pregnancy be avoided after ribavirin exposure by a woman or male partner?",
-        "answer": "6 months. The teratogenic risk persists after treatment; follow contraception and testing guidance."
+        "question": "According to AASLD/IDSA HCV Guidance, how long after stopping ribavirin can teratogenic risk persist?",
+        "answer": "Up to 6 months. The guidance applies this interval to patients who took ribavirin and female partners of treated men. One U.S. capsule label instead specifies contraception for 9 months after treatment for female patients, and 6 months for female partners of treated men. Check the locally approved label for the actual product when counselling patients."
       }
     ],
     "options": [
       {
-        "text": "6 months",
+        "text": "Up to 6 months",
         "correct": true
       },
       {
@@ -1383,8 +1383,8 @@
         "correct": false
       }
     ],
-    "explanation": "The teratogenic risk persists after treatment; follow contraception and testing guidance.",
-    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+    "explanation": "The guidance applies this interval to patients who took ribavirin and female partners of treated men. One U.S. capsule label instead specifies contraception for 9 months after treatment for female patients, and 6 months for female partners of treated men. Check the locally approved label for the actual product when counselling patients.",
+    "guideline": "AASLD/IDSA living guidance checked December 2026\nhttps://www.hcvguidelines.org/guidance/simplified-hcv-treatment-for-treatment-naive-adults-without-cirrhosis/\nhttps://www.hcvguidelines.org/guidance/hcv-in-pregnancy/\nhttps://www.hcvguidelines.org/guidance/patients-with-decompensated-cirrhosis/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing.\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=35f99f76-f2ef-4a81-91ff-285419664be3"
   },
   {
     "id": "SV-HEPC-Q026",
