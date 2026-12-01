@@ -1,0 +1,1293 @@
+[
+  {
+    "id": "SV-HEPALD-T01",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Alcohol-associated liver disease · Main topic & pathology",
+    "scenario": "Main topic & pathology",
+    "system": "Alcohol-associated liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Main topic & pathology — explain the approach",
+        "answer": "Alcohol-associated liver disease spans steatosis, hepatitis and cirrhosis. Treat alcohol-use disorder and liver injury together. Acute jaundice after substantial exposure requires exclusion of infection and competing causes, severity scoring and nutritional support. Steroids are restricted to suitable severe hepatitis and stopped for nonresponse."
+      },
+      {
+        "question": "What is the most important long-term intervention in alcohol-associated liver disease?",
+        "answer": "Sustained abstinence with alcohol-use-disorder care. Treat both liver disease and alcohol dependence."
+      },
+      {
+        "question": "Which spectrum belongs to alcohol-associated liver disease?",
+        "answer": "Steatosis, hepatitis and cirrhosis. Severity ranges widely."
+      },
+      {
+        "question": "Which enzyme pattern supports alcohol-associated hepatitis?",
+        "answer": "AST greater than ALT, often ratio above 1.5. Pattern supports but does not prove the diagnosis."
+      },
+      {
+        "question": "What presentation is typical of alcohol-associated hepatitis?",
+        "answer": "Recent jaundice after substantial alcohol exposure. Exclude competing causes and assess severity."
+      },
+      {
+        "question": "What bilirubin level is part of common clinical diagnostic criteria?",
+        "answer": "Above 3 mg/dL. Interpret with exposure history and enzyme pattern."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What is the most important long-term intervention in alcohol-associated liver disease? → Sustained abstinence with alcohol-use-disorder care",
+        "correct": true,
+        "explanation": "Correct answer: Sustained abstinence with alcohol-use-disorder care. Treat both liver disease and alcohol dependence."
+      },
+      {
+        "text": "Which spectrum belongs to alcohol-associated liver disease? → Only simple cysts",
+        "correct": false,
+        "explanation": "Correct answer: Steatosis, hepatitis and cirrhosis. Severity ranges widely."
+      },
+      {
+        "text": "Which enzyme pattern supports alcohol-associated hepatitis? → AST greater than ALT, often ratio above 1.5",
+        "correct": true,
+        "explanation": "Correct answer: AST greater than ALT, often ratio above 1.5. Pattern supports but does not prove the diagnosis."
+      },
+      {
+        "text": "What presentation is typical of alcohol-associated hepatitis? → Only painless haematuria",
+        "correct": false,
+        "explanation": "Correct answer: Recent jaundice after substantial alcohol exposure. Exclude competing causes and assess severity."
+      }
+    ],
+    "guideline": "ACG alcohol-associated liver disease 2024\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALD-T02",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Alcohol-associated liver disease · Investigations & diagnosis",
+    "scenario": "Investigations & diagnosis",
+    "system": "Alcohol-associated liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which score helps identify severe alcohol-associated hepatitis?",
+        "answer": "MELD. ACG uses MELD above 20 for severe disease."
+      },
+      {
+        "question": "What historical Maddrey discriminant-function threshold indicates severe disease?",
+        "answer": "At least 32. Use with clinical judgement and current guidance."
+      },
+      {
+        "question": "What must be sought before corticosteroids?",
+        "answer": "Infection and contraindications. Uncontrolled sepsis, bleeding and other complications alter eligibility."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Which score helps identify severe alcohol-associated hepatitis? → MELD",
+        "correct": true,
+        "explanation": "Correct answer: MELD. ACG uses MELD above 20 for severe disease."
+      },
+      {
+        "text": "What historical Maddrey discriminant-function threshold indicates severe disease? → 2",
+        "correct": false,
+        "explanation": "Correct answer: At least 32. Use with clinical judgement and current guidance."
+      },
+      {
+        "text": "What must be sought before corticosteroids? → Infection and contraindications",
+        "correct": true,
+        "explanation": "Correct answer: Infection and contraindications. Uncontrolled sepsis, bleeding and other complications alter eligibility."
+      },
+      {
+        "text": "Which score helps identify severe alcohol-associated hepatitis? → Wells score",
+        "correct": false,
+        "explanation": "Correct answer: MELD. ACG uses MELD above 20 for severe disease."
+      }
+    ],
+    "guideline": "ACG alcohol-associated liver disease 2024\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALD-T03",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Alcohol-associated liver disease · Exam approach",
+    "scenario": "Exam approach",
+    "system": "Alcohol-associated liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Exam approach — explain the approach",
+        "answer": "In the exam: quantify exposure nonjudgmentally → identify withdrawal, infection and decompensation → assess MELD/severity → nutrition and thiamine → selected steroid treatment with Lille review at day 4/7 → sustained abstinence support and timely transplant consideration."
+      },
+      {
+        "question": "What is a usual prednisolone regimen in eligible severe hepatitis?",
+        "answer": "40 mg daily for up to 28 days with response review. Do not continue ineffective therapy blindly."
+      },
+      {
+        "question": "Which score evaluates early steroid response?",
+        "answer": "Lille score. It incorporates bilirubin change and other variables."
+      },
+      {
+        "question": "When is Lille commonly assessed?",
+        "answer": "Day 4 or 7. Early review limits futile steroid exposure."
+      },
+      {
+        "question": "What Lille result suggests stopping steroids for nonresponse?",
+        "answer": "Above 0.45. Consider alternative support and transplant evaluation."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What is a usual prednisolone regimen in eligible severe hepatitis? → 40 mg daily for up to 28 days with response review",
+        "correct": true,
+        "explanation": "Correct answer: 40 mg daily for up to 28 days with response review. Do not continue ineffective therapy blindly."
+      },
+      {
+        "text": "Which score evaluates early steroid response? → FIB-4 alone",
+        "correct": false,
+        "explanation": "Correct answer: Lille score. It incorporates bilirubin change and other variables."
+      },
+      {
+        "text": "When is Lille commonly assessed? → Day 4 or 7",
+        "correct": true,
+        "explanation": "Correct answer: Day 4 or 7. Early review limits futile steroid exposure."
+      },
+      {
+        "text": "What Lille result suggests stopping steroids for nonresponse? → Below 0.01",
+        "correct": false,
+        "explanation": "Correct answer: Above 0.45. Consider alternative support and transplant evaluation."
+      }
+    ],
+    "guideline": "ACG alcohol-associated liver disease 2024\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALD-T04",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Alcohol-associated liver disease · Complications & safety",
+    "scenario": "Complications & safety",
+    "system": "Alcohol-associated liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Why is thiamine important?",
+        "answer": "Prevent/treat Wernicke encephalopathy. Give promptly, especially with malnutrition; do not delay lifesaving glucose."
+      },
+      {
+        "question": "What is appropriate for alcohol withdrawal?",
+        "answer": "Monitored symptom-based treatment with liver-aware drug selection. Withdrawal and HE can coexist or mimic each other."
+      },
+      {
+        "question": "Which benzodiazepines may be preferred in significant liver disease when needed for withdrawal?",
+        "answer": "Lorazepam or oxazepam. Use careful dosing and surveillance for oversedation."
+      },
+      {
+        "question": "Which comorbidity can amplify alcohol-related liver injury?",
+        "answer": "Obesity/metabolic dysfunction. Multiple liver insults interact."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Why is thiamine important? → Prevent/treat Wernicke encephalopathy",
+        "correct": true,
+        "explanation": "Correct answer: Prevent/treat Wernicke encephalopathy. Give promptly, especially with malnutrition; do not delay lifesaving glucose."
+      },
+      {
+        "text": "What is appropriate for alcohol withdrawal? → Ignore agitation",
+        "correct": false,
+        "explanation": "Correct answer: Monitored symptom-based treatment with liver-aware drug selection. Withdrawal and HE can coexist or mimic each other."
+      },
+      {
+        "text": "Which benzodiazepines may be preferred in significant liver disease when needed for withdrawal? → Lorazepam or oxazepam",
+        "correct": true,
+        "explanation": "Correct answer: Lorazepam or oxazepam. Use careful dosing and surveillance for oversedation."
+      },
+      {
+        "text": "Which comorbidity can amplify alcohol-related liver injury? → Corrected myopia",
+        "correct": false,
+        "explanation": "Correct answer: Obesity/metabolic dysfunction. Multiple liver insults interact."
+      }
+    ],
+    "guideline": "ACG alcohol-associated liver disease 2024\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALD-T05",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Alcohol-associated liver disease · Treatment",
+    "scenario": "Treatment",
+    "system": "Alcohol-associated liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is a usual prednisolone regimen in eligible severe hepatitis?",
+        "answer": "40 mg daily for up to 28 days with response review. Do not continue ineffective therapy blindly."
+      },
+      {
+        "question": "Which score evaluates early steroid response?",
+        "answer": "Lille score. It incorporates bilirubin change and other variables."
+      },
+      {
+        "question": "When is Lille commonly assessed?",
+        "answer": "Day 4 or 7. Early review limits futile steroid exposure."
+      },
+      {
+        "question": "What Lille result suggests stopping steroids for nonresponse?",
+        "answer": "Above 0.45. Consider alternative support and transplant evaluation."
+      },
+      {
+        "question": "Is pentoxifylline recommended as effective routine therapy?",
+        "answer": "No. Current guidance does not support routine use."
+      },
+      {
+        "question": "What adjunct may be considered with steroids in severe hepatitis?",
+        "answer": "Short-course IV N-acetylcysteine. ACG discusses a 5-day course in eligible patients."
+      },
+      {
+        "question": "What nutrition principle applies?",
+        "answer": "Adequate calories and protein. Malnutrition worsens outcomes."
+      },
+      {
+        "question": "What should severe hepatitis unresponsive to treatment prompt?",
+        "answer": "Early transplant-centre assessment in selected patients. Selection includes medical and psychosocial assessment."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What is a usual prednisolone regimen in eligible severe hepatitis? → 40 mg daily for up to 28 days with response review",
+        "correct": true,
+        "explanation": "Correct answer: 40 mg daily for up to 28 days with response review. Do not continue ineffective therapy blindly."
+      },
+      {
+        "text": "Which score evaluates early steroid response? → FIB-4 alone",
+        "correct": false,
+        "explanation": "Correct answer: Lille score. It incorporates bilirubin change and other variables."
+      },
+      {
+        "text": "When is Lille commonly assessed? → Day 4 or 7",
+        "correct": true,
+        "explanation": "Correct answer: Day 4 or 7. Early review limits futile steroid exposure."
+      },
+      {
+        "text": "What Lille result suggests stopping steroids for nonresponse? → Below 0.01",
+        "correct": false,
+        "explanation": "Correct answer: Above 0.45. Consider alternative support and transplant evaluation."
+      }
+    ],
+    "guideline": "ACG alcohol-associated liver disease 2024\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALD-T06",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Alcohol-associated liver disease · Follow-up & special situations",
+    "scenario": "Follow-up & special situations",
+    "system": "Alcohol-associated liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Is a fixed abstinence duration alone sufficient for transplant selection?",
+        "answer": "No. Use comprehensive individualized evaluation."
+      },
+      {
+        "question": "Which comorbidity can amplify alcohol-related liver injury?",
+        "answer": "Obesity/metabolic dysfunction. Multiple liver insults interact."
+      },
+      {
+        "question": "Does abstinence remain useful after cirrhosis develops?",
+        "answer": "Yes. It can improve outcomes even in advanced disease."
+      },
+      {
+        "question": "What screening tool can identify harmful alcohol use?",
+        "answer": "AUDIT-C. Use nonjudgmental assessment and quantify intake."
+      },
+      {
+        "question": "What biomarker may support recent alcohol exposure?",
+        "answer": "Phosphatidylethanol. Interpret biomarkers with consent, context and limitations."
+      },
+      {
+        "question": "What ongoing care is needed in alcohol-associated cirrhosis?",
+        "answer": "HCC/portal hypertension surveillance and relapse-prevention support. Cause treatment and cirrhosis care remain complementary."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Is a fixed abstinence duration alone sufficient for transplant selection? → No",
+        "correct": true,
+        "explanation": "Correct answer: No. Use comprehensive individualized evaluation."
+      },
+      {
+        "text": "Which comorbidity can amplify alcohol-related liver injury? → Corrected myopia",
+        "correct": false,
+        "explanation": "Correct answer: Obesity/metabolic dysfunction. Multiple liver insults interact."
+      },
+      {
+        "text": "Does abstinence remain useful after cirrhosis develops? → Yes",
+        "correct": true,
+        "explanation": "Correct answer: Yes. It can improve outcomes even in advanced disease."
+      },
+      {
+        "text": "What screening tool can identify harmful alcohol use? → APGAR",
+        "correct": false,
+        "explanation": "Correct answer: AUDIT-C. Use nonjudgmental assessment and quantify intake."
+      }
+    ],
+    "guideline": "ACG alcohol-associated liver disease 2024\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALD-T07",
+    "kind": "topic",
+    "section": "guidelines",
+    "title": "Alcohol-associated liver disease · Guidelines & exam pearls",
+    "scenario": "Guidelines & exam pearls",
+    "system": "Alcohol-associated liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which guidance supports this card, and what are its limits?",
+        "answer": "ACG alcohol-associated liver disease 2024. Reviewed 1 December 2026. This is a dated study summary, not a claim that every recommendation is universal. Check local availability, contraindications and newer guidance before prescribing.\nhttps://doi.org/10.14309/ajg.0000000000002572"
+      },
+      {
+        "question": "Which score helps identify severe alcohol-associated hepatitis?",
+        "answer": "MELD. ACG uses MELD above 20 for severe disease."
+      },
+      {
+        "question": "Which score evaluates early steroid response?",
+        "answer": "Lille score. It incorporates bilirubin change and other variables."
+      },
+      {
+        "question": "When is Lille commonly assessed?",
+        "answer": "Day 4 or 7. Early review limits futile steroid exposure."
+      },
+      {
+        "question": "What Lille result suggests stopping steroids for nonresponse?",
+        "answer": "Above 0.45. Consider alternative support and transplant evaluation."
+      },
+      {
+        "question": "Is pentoxifylline recommended as effective routine therapy?",
+        "answer": "No. Current guidance does not support routine use."
+      },
+      {
+        "question": "What adjunct may be considered with steroids in severe hepatitis?",
+        "answer": "Short-course IV N-acetylcysteine. ACG discusses a 5-day course in eligible patients."
+      },
+      {
+        "question": "What should severe hepatitis unresponsive to treatment prompt?",
+        "answer": "Early transplant-centre assessment in selected patients. Selection includes medical and psychosocial assessment."
+      },
+      {
+        "question": "Is a fixed abstinence duration alone sufficient for transplant selection?",
+        "answer": "No. Use comprehensive individualized evaluation."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Which score helps identify severe alcohol-associated hepatitis? → MELD",
+        "correct": true,
+        "explanation": "Correct answer: MELD. ACG uses MELD above 20 for severe disease."
+      },
+      {
+        "text": "Which score evaluates early steroid response? → FIB-4 alone",
+        "correct": false,
+        "explanation": "Correct answer: Lille score. It incorporates bilirubin change and other variables."
+      },
+      {
+        "text": "When is Lille commonly assessed? → Day 4 or 7",
+        "correct": true,
+        "explanation": "Correct answer: Day 4 or 7. Early review limits futile steroid exposure."
+      },
+      {
+        "text": "What Lille result suggests stopping steroids for nonresponse? → Below 0.01",
+        "correct": false,
+        "explanation": "Correct answer: Above 0.45. Consider alternative support and transplant evaluation."
+      }
+    ],
+    "guideline": "ACG alcohol-associated liver disease 2024\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALD-Q001",
+    "kind": "mcq",
+    "title": "What is the most important long-term intervention in alcohol-associated liver disease?",
+    "scenario": "What is the most important long-term intervention in alcohol-associated liver disease?",
+    "system": "Alcohol-associated liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the most important long-term intervention in alcohol-associated liver disease?",
+        "answer": "Sustained abstinence with alcohol-use-disorder care. Treat both liver disease and alcohol dependence."
+      }
+    ],
+    "options": [
+      {
+        "text": "Sustained abstinence with alcohol-use-disorder care",
+        "correct": true
+      },
+      {
+        "text": "Steroids for everyone",
+        "correct": false
+      },
+      {
+        "text": "Only vitamins",
+        "correct": false
+      },
+      {
+        "text": "No behavioural support",
+        "correct": false
+      }
+    ],
+    "explanation": "Treat both liver disease and alcohol dependence.",
+    "guideline": "ACG alcohol-associated liver disease 2024\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALD-Q002",
+    "kind": "mcq",
+    "title": "Which spectrum belongs to alcohol-associated liver disease?",
+    "scenario": "Which spectrum belongs to alcohol-associated liver disease?",
+    "system": "Alcohol-associated liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which spectrum belongs to alcohol-associated liver disease?",
+        "answer": "Steatosis, hepatitis and cirrhosis. Severity ranges widely."
+      }
+    ],
+    "options": [
+      {
+        "text": "Steatosis, hepatitis and cirrhosis",
+        "correct": true
+      },
+      {
+        "text": "Only simple cysts",
+        "correct": false
+      },
+      {
+        "text": "Only HBV",
+        "correct": false
+      },
+      {
+        "text": "Only haemolysis",
+        "correct": false
+      }
+    ],
+    "explanation": "Severity ranges widely.",
+    "guideline": "ACG alcohol-associated liver disease 2024\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALD-Q003",
+    "kind": "mcq",
+    "title": "Which enzyme pattern supports alcohol-associated hepatitis?",
+    "scenario": "Which enzyme pattern supports alcohol-associated hepatitis?",
+    "system": "Alcohol-associated liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which enzyme pattern supports alcohol-associated hepatitis?",
+        "answer": "AST greater than ALT, often ratio above 1.5. Pattern supports but does not prove the diagnosis."
+      }
+    ],
+    "options": [
+      {
+        "text": "AST greater than ALT, often ratio above 1.5",
+        "correct": true
+      },
+      {
+        "text": "ALT always above 5000",
+        "correct": false
+      },
+      {
+        "text": "Normal bilirubin required",
+        "correct": false
+      },
+      {
+        "text": "ALP always zero",
+        "correct": false
+      }
+    ],
+    "explanation": "Pattern supports but does not prove the diagnosis.",
+    "guideline": "ACG alcohol-associated liver disease 2024\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALD-Q004",
+    "kind": "mcq",
+    "title": "What presentation is typical of alcohol-associated hepatitis?",
+    "scenario": "What presentation is typical of alcohol-associated hepatitis?",
+    "system": "Alcohol-associated liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What presentation is typical of alcohol-associated hepatitis?",
+        "answer": "Recent jaundice after substantial alcohol exposure. Exclude competing causes and assess severity."
+      }
+    ],
+    "options": [
+      {
+        "text": "Recent jaundice after substantial alcohol exposure",
+        "correct": true
+      },
+      {
+        "text": "Only painless haematuria",
+        "correct": false
+      },
+      {
+        "text": "Only wheeze",
+        "correct": false
+      },
+      {
+        "text": "Only isolated headache",
+        "correct": false
+      }
+    ],
+    "explanation": "Exclude competing causes and assess severity.",
+    "guideline": "ACG alcohol-associated liver disease 2024\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALD-Q005",
+    "kind": "mcq",
+    "title": "What bilirubin level is part of common clinical diagnostic criteria?",
+    "scenario": "What bilirubin level is part of common clinical diagnostic criteria?",
+    "system": "Alcohol-associated liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What bilirubin level is part of common clinical diagnostic criteria?",
+        "answer": "Above 3 mg/dL. Interpret with exposure history and enzyme pattern."
+      }
+    ],
+    "options": [
+      {
+        "text": "Above 3 mg/dL",
+        "correct": true
+      },
+      {
+        "text": "Always below 0.5",
+        "correct": false
+      },
+      {
+        "text": "Exactly zero",
+        "correct": false
+      },
+      {
+        "text": "Above 100 only",
+        "correct": false
+      }
+    ],
+    "explanation": "Interpret with exposure history and enzyme pattern.",
+    "guideline": "ACG alcohol-associated liver disease 2024\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALD-Q006",
+    "kind": "mcq",
+    "title": "Which score helps identify severe alcohol-associated hepatitis?",
+    "scenario": "Which score helps identify severe alcohol-associated hepatitis?",
+    "system": "Alcohol-associated liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which score helps identify severe alcohol-associated hepatitis?",
+        "answer": "MELD. ACG uses MELD above 20 for severe disease."
+      }
+    ],
+    "options": [
+      {
+        "text": "MELD",
+        "correct": true
+      },
+      {
+        "text": "Wells score",
+        "correct": false
+      },
+      {
+        "text": "CURB-65 alone",
+        "correct": false
+      },
+      {
+        "text": "CHA2DS2-VASc",
+        "correct": false
+      }
+    ],
+    "explanation": "ACG uses MELD above 20 for severe disease.",
+    "guideline": "ACG alcohol-associated liver disease 2024\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALD-Q007",
+    "kind": "mcq",
+    "title": "What historical Maddrey discriminant-function threshold indicates severe disease?",
+    "scenario": "What historical Maddrey discriminant-function threshold indicates severe disease?",
+    "system": "Alcohol-associated liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What historical Maddrey discriminant-function threshold indicates severe disease?",
+        "answer": "At least 32. Use with clinical judgement and current guidance."
+      }
+    ],
+    "options": [
+      {
+        "text": "At least 32",
+        "correct": true
+      },
+      {
+        "text": "2",
+        "correct": false
+      },
+      {
+        "text": "5",
+        "correct": false
+      },
+      {
+        "text": "1000",
+        "correct": false
+      }
+    ],
+    "explanation": "Use with clinical judgement and current guidance.",
+    "guideline": "ACG alcohol-associated liver disease 2024\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALD-Q008",
+    "kind": "mcq",
+    "title": "What must be sought before corticosteroids?",
+    "scenario": "What must be sought before corticosteroids?",
+    "system": "Alcohol-associated liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What must be sought before corticosteroids?",
+        "answer": "Infection and contraindications. Uncontrolled sepsis, bleeding and other complications alter eligibility."
+      }
+    ],
+    "options": [
+      {
+        "text": "Infection and contraindications",
+        "correct": true
+      },
+      {
+        "text": "Only anti-HBs",
+        "correct": false
+      },
+      {
+        "text": "Only cholesterol",
+        "correct": false
+      },
+      {
+        "text": "Only blood group",
+        "correct": false
+      }
+    ],
+    "explanation": "Uncontrolled sepsis, bleeding and other complications alter eligibility.",
+    "guideline": "ACG alcohol-associated liver disease 2024\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALD-Q009",
+    "kind": "mcq",
+    "title": "What is a usual prednisolone regimen in eligible severe hepatitis?",
+    "scenario": "What is a usual prednisolone regimen in eligible severe hepatitis?",
+    "system": "Alcohol-associated liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is a usual prednisolone regimen in eligible severe hepatitis?",
+        "answer": "40 mg daily for up to 28 days with response review. Do not continue ineffective therapy blindly."
+      }
+    ],
+    "options": [
+      {
+        "text": "40 mg daily for up to 28 days with response review",
+        "correct": true
+      },
+      {
+        "text": "400 mg hourly",
+        "correct": false
+      },
+      {
+        "text": "1 mg weekly",
+        "correct": false
+      },
+      {
+        "text": "One dose only",
+        "correct": false
+      }
+    ],
+    "explanation": "Do not continue ineffective therapy blindly.",
+    "guideline": "ACG alcohol-associated liver disease 2024\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALD-Q010",
+    "kind": "mcq",
+    "title": "Which score evaluates early steroid response?",
+    "scenario": "Which score evaluates early steroid response?",
+    "system": "Alcohol-associated liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which score evaluates early steroid response?",
+        "answer": "Lille score. It incorporates bilirubin change and other variables."
+      }
+    ],
+    "options": [
+      {
+        "text": "Lille score",
+        "correct": true
+      },
+      {
+        "text": "FIB-4 alone",
+        "correct": false
+      },
+      {
+        "text": "APGAR",
+        "correct": false
+      },
+      {
+        "text": "Wells",
+        "correct": false
+      }
+    ],
+    "explanation": "It incorporates bilirubin change and other variables.",
+    "guideline": "ACG alcohol-associated liver disease 2024\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALD-Q011",
+    "kind": "mcq",
+    "title": "When is Lille commonly assessed?",
+    "scenario": "When is Lille commonly assessed?",
+    "system": "Alcohol-associated liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "When is Lille commonly assessed?",
+        "answer": "Day 4 or 7. Early review limits futile steroid exposure."
+      }
+    ],
+    "options": [
+      {
+        "text": "Day 4 or 7",
+        "correct": true
+      },
+      {
+        "text": "After 2 years",
+        "correct": false
+      },
+      {
+        "text": "Before any treatment only",
+        "correct": false
+      },
+      {
+        "text": "Every hour",
+        "correct": false
+      }
+    ],
+    "explanation": "Early review limits futile steroid exposure.",
+    "guideline": "ACG alcohol-associated liver disease 2024\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALD-Q012",
+    "kind": "mcq",
+    "title": "What Lille result suggests stopping steroids for nonresponse?",
+    "scenario": "What Lille result suggests stopping steroids for nonresponse?",
+    "system": "Alcohol-associated liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What Lille result suggests stopping steroids for nonresponse?",
+        "answer": "Above 0.45. Consider alternative support and transplant evaluation."
+      }
+    ],
+    "options": [
+      {
+        "text": "Above 0.45",
+        "correct": true
+      },
+      {
+        "text": "Below 0.01",
+        "correct": false
+      },
+      {
+        "text": "Exactly zero",
+        "correct": false
+      },
+      {
+        "text": "Any normal bilirubin",
+        "correct": false
+      }
+    ],
+    "explanation": "Consider alternative support and transplant evaluation.",
+    "guideline": "ACG alcohol-associated liver disease 2024\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALD-Q013",
+    "kind": "mcq",
+    "title": "Is pentoxifylline recommended as effective routine therapy?",
+    "scenario": "Is pentoxifylline recommended as effective routine therapy?",
+    "system": "Alcohol-associated liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Is pentoxifylline recommended as effective routine therapy?",
+        "answer": "No. Current guidance does not support routine use."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes first-line",
+        "correct": false
+      },
+      {
+        "text": "Only with every steroid dose",
+        "correct": false
+      },
+      {
+        "text": "It cures cirrhosis",
+        "correct": false
+      }
+    ],
+    "explanation": "Current guidance does not support routine use.",
+    "guideline": "ACG alcohol-associated liver disease 2024\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALD-Q014",
+    "kind": "mcq",
+    "title": "What adjunct may be considered with steroids in severe hepatitis?",
+    "scenario": "What adjunct may be considered with steroids in severe hepatitis?",
+    "system": "Alcohol-associated liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What adjunct may be considered with steroids in severe hepatitis?",
+        "answer": "Short-course IV N-acetylcysteine. ACG discusses a 5-day course in eligible patients."
+      }
+    ],
+    "options": [
+      {
+        "text": "Short-course IV N-acetylcysteine",
+        "correct": true
+      },
+      {
+        "text": "Ribavirin for everyone",
+        "correct": false
+      },
+      {
+        "text": "HBIG",
+        "correct": false
+      },
+      {
+        "text": "Daily liver biopsy",
+        "correct": false
+      }
+    ],
+    "explanation": "ACG discusses a 5-day course in eligible patients.",
+    "guideline": "ACG alcohol-associated liver disease 2024\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALD-Q015",
+    "kind": "mcq",
+    "title": "Why is thiamine important?",
+    "scenario": "Why is thiamine important?",
+    "system": "Alcohol-associated liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Why is thiamine important?",
+        "answer": "Prevent/treat Wernicke encephalopathy. Give promptly, especially with malnutrition; do not delay lifesaving glucose."
+      }
+    ],
+    "options": [
+      {
+        "text": "Prevent/treat Wernicke encephalopathy",
+        "correct": true
+      },
+      {
+        "text": "Cure HCV",
+        "correct": false
+      },
+      {
+        "text": "Replace all nutrition",
+        "correct": false
+      },
+      {
+        "text": "Prevent every seizure",
+        "correct": false
+      }
+    ],
+    "explanation": "Give promptly, especially with malnutrition; do not delay lifesaving glucose.",
+    "guideline": "ACG alcohol-associated liver disease 2024\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALD-Q016",
+    "kind": "mcq",
+    "title": "What is appropriate for alcohol withdrawal?",
+    "scenario": "What is appropriate for alcohol withdrawal?",
+    "system": "Alcohol-associated liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is appropriate for alcohol withdrawal?",
+        "answer": "Monitored symptom-based treatment with liver-aware drug selection. Withdrawal and HE can coexist or mimic each other."
+      }
+    ],
+    "options": [
+      {
+        "text": "Monitored symptom-based treatment with liver-aware drug selection",
+        "correct": true
+      },
+      {
+        "text": "Ignore agitation",
+        "correct": false
+      },
+      {
+        "text": "Unlimited unsupervised sedatives",
+        "correct": false
+      },
+      {
+        "text": "Stop all fluids",
+        "correct": false
+      }
+    ],
+    "explanation": "Withdrawal and HE can coexist or mimic each other.",
+    "guideline": "ACG alcohol-associated liver disease 2024\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALD-Q017",
+    "kind": "mcq",
+    "title": "Which benzodiazepines may be preferred in significant liver disease when needed for withdrawal?",
+    "scenario": "Which benzodiazepines may be preferred in significant liver disease when needed for withdrawal?",
+    "system": "Alcohol-associated liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which benzodiazepines may be preferred in significant liver disease when needed for withdrawal?",
+        "answer": "Lorazepam or oxazepam. Use careful dosing and surveillance for oversedation."
+      }
+    ],
+    "options": [
+      {
+        "text": "Lorazepam or oxazepam",
+        "correct": true
+      },
+      {
+        "text": "Long-acting agents indiscriminately",
+        "correct": false
+      },
+      {
+        "text": "No monitoring required",
+        "correct": false
+      },
+      {
+        "text": "Any dose is safe",
+        "correct": false
+      }
+    ],
+    "explanation": "Use careful dosing and surveillance for oversedation.",
+    "guideline": "ACG alcohol-associated liver disease 2024\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALD-Q018",
+    "kind": "mcq",
+    "title": "What nutrition principle applies?",
+    "scenario": "What nutrition principle applies?",
+    "system": "Alcohol-associated liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What nutrition principle applies?",
+        "answer": "Adequate calories and protein. Malnutrition worsens outcomes."
+      }
+    ],
+    "options": [
+      {
+        "text": "Adequate calories and protein",
+        "correct": true
+      },
+      {
+        "text": "Prolonged fasting",
+        "correct": false
+      },
+      {
+        "text": "No protein",
+        "correct": false
+      },
+      {
+        "text": "Only sugary drinks",
+        "correct": false
+      }
+    ],
+    "explanation": "Malnutrition worsens outcomes.",
+    "guideline": "ACG alcohol-associated liver disease 2024\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALD-Q019",
+    "kind": "mcq",
+    "title": "What should severe hepatitis unresponsive to treatment prompt?",
+    "scenario": "What should severe hepatitis unresponsive to treatment prompt?",
+    "system": "Alcohol-associated liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What should severe hepatitis unresponsive to treatment prompt?",
+        "answer": "Early transplant-centre assessment in selected patients. Selection includes medical and psychosocial assessment."
+      }
+    ],
+    "options": [
+      {
+        "text": "Early transplant-centre assessment in selected patients",
+        "correct": true
+      },
+      {
+        "text": "Wait for mandatory deterioration",
+        "correct": false
+      },
+      {
+        "text": "No further options",
+        "correct": false
+      },
+      {
+        "text": "Unlimited steroids",
+        "correct": false
+      }
+    ],
+    "explanation": "Selection includes medical and psychosocial assessment.",
+    "guideline": "ACG alcohol-associated liver disease 2024\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALD-Q020",
+    "kind": "mcq",
+    "title": "Is a fixed abstinence duration alone sufficient for transplant selection?",
+    "scenario": "Is a fixed abstinence duration alone sufficient for transplant selection?",
+    "system": "Alcohol-associated liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Is a fixed abstinence duration alone sufficient for transplant selection?",
+        "answer": "No. Use comprehensive individualized evaluation."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes everywhere",
+        "correct": false
+      },
+      {
+        "text": "No assessment needed",
+        "correct": false
+      },
+      {
+        "text": "Only age matters",
+        "correct": false
+      }
+    ],
+    "explanation": "Use comprehensive individualized evaluation.",
+    "guideline": "ACG alcohol-associated liver disease 2024\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALD-Q021",
+    "kind": "mcq",
+    "title": "Which comorbidity can amplify alcohol-related liver injury?",
+    "scenario": "Which comorbidity can amplify alcohol-related liver injury?",
+    "system": "Alcohol-associated liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which comorbidity can amplify alcohol-related liver injury?",
+        "answer": "Obesity/metabolic dysfunction. Multiple liver insults interact."
+      }
+    ],
+    "options": [
+      {
+        "text": "Obesity/metabolic dysfunction",
+        "correct": true
+      },
+      {
+        "text": "Corrected myopia",
+        "correct": false
+      },
+      {
+        "text": "Past appendicectomy",
+        "correct": false
+      },
+      {
+        "text": "Mild eczema",
+        "correct": false
+      }
+    ],
+    "explanation": "Multiple liver insults interact.",
+    "guideline": "ACG alcohol-associated liver disease 2024\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALD-Q022",
+    "kind": "mcq",
+    "title": "Does abstinence remain useful after cirrhosis develops?",
+    "scenario": "Does abstinence remain useful after cirrhosis develops?",
+    "system": "Alcohol-associated liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Does abstinence remain useful after cirrhosis develops?",
+        "answer": "Yes. It can improve outcomes even in advanced disease."
+      }
+    ],
+    "options": [
+      {
+        "text": "Yes",
+        "correct": true
+      },
+      {
+        "text": "No",
+        "correct": false
+      },
+      {
+        "text": "Only before fibrosis",
+        "correct": false
+      },
+      {
+        "text": "Only in men",
+        "correct": false
+      }
+    ],
+    "explanation": "It can improve outcomes even in advanced disease.",
+    "guideline": "ACG alcohol-associated liver disease 2024\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALD-Q023",
+    "kind": "mcq",
+    "title": "What screening tool can identify harmful alcohol use?",
+    "scenario": "What screening tool can identify harmful alcohol use?",
+    "system": "Alcohol-associated liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What screening tool can identify harmful alcohol use?",
+        "answer": "AUDIT-C. Use nonjudgmental assessment and quantify intake."
+      }
+    ],
+    "options": [
+      {
+        "text": "AUDIT-C",
+        "correct": true
+      },
+      {
+        "text": "APGAR",
+        "correct": false
+      },
+      {
+        "text": "Wells",
+        "correct": false
+      },
+      {
+        "text": "Milan criteria",
+        "correct": false
+      }
+    ],
+    "explanation": "Use nonjudgmental assessment and quantify intake.",
+    "guideline": "ACG alcohol-associated liver disease 2024\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALD-Q024",
+    "kind": "mcq",
+    "title": "What biomarker may support recent alcohol exposure?",
+    "scenario": "What biomarker may support recent alcohol exposure?",
+    "system": "Alcohol-associated liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What biomarker may support recent alcohol exposure?",
+        "answer": "Phosphatidylethanol. Interpret biomarkers with consent, context and limitations."
+      }
+    ],
+    "options": [
+      {
+        "text": "Phosphatidylethanol",
+        "correct": true
+      },
+      {
+        "text": "Anti-HBs",
+        "correct": false
+      },
+      {
+        "text": "AFP",
+        "correct": false
+      },
+      {
+        "text": "AMA",
+        "correct": false
+      }
+    ],
+    "explanation": "Interpret biomarkers with consent, context and limitations.",
+    "guideline": "ACG alcohol-associated liver disease 2024\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALD-Q025",
+    "kind": "mcq",
+    "title": "What ongoing care is needed in alcohol-associated cirrhosis?",
+    "scenario": "What ongoing care is needed in alcohol-associated cirrhosis?",
+    "system": "Alcohol-associated liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What ongoing care is needed in alcohol-associated cirrhosis?",
+        "answer": "HCC/portal hypertension surveillance and relapse-prevention support. Cause treatment and cirrhosis care remain complementary."
+      }
+    ],
+    "options": [
+      {
+        "text": "HCC/portal hypertension surveillance and relapse-prevention support",
+        "correct": true
+      },
+      {
+        "text": "Only a one-time steroid course",
+        "correct": false
+      },
+      {
+        "text": "No follow-up after abstinence",
+        "correct": false
+      },
+      {
+        "text": "Only antibody tests",
+        "correct": false
+      }
+    ],
+    "explanation": "Cause treatment and cirrhosis care remain complementary.",
+    "guideline": "ACG alcohol-associated liver disease 2024\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  }
+]

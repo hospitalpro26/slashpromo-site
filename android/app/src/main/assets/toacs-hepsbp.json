@@ -1,0 +1,1289 @@
+[
+  {
+    "id": "SV-HEPSBP-T01",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Spontaneous bacterial peritonitis · Main topic & pathology",
+    "scenario": "Main topic & pathology",
+    "system": "Spontaneous bacterial peritonitis",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Main topic & pathology — explain the approach",
+        "answer": "SBP is infected ascites without a surgically treatable abdominal source. It can be silent or present as AKI or encephalopathy. An ascitic PMN count ≥250 cells/mm³ triggers prompt treatment even with negative culture. Choose antibiotics for local resistance, use albumin in appropriate patients and distinguish secondary peritonitis."
+      },
+      {
+        "question": "What defines SBP?",
+        "answer": "Infected ascites without a surgically treatable source. Exclude secondary peritonitis when the pattern is atypical."
+      },
+      {
+        "question": "What PMN threshold warrants treatment?",
+        "answer": "At least 250 cells/mm³. Do not wait for culture confirmation."
+      },
+      {
+        "question": "Can SBP occur without fever or pain?",
+        "answer": "Yes. Encephalopathy or AKI may be the presentation."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What defines SBP? → Infected ascites without a surgically treatable source",
+        "correct": true,
+        "explanation": "Correct answer: Infected ascites without a surgically treatable source. Exclude secondary peritonitis when the pattern is atypical."
+      },
+      {
+        "text": "What PMN threshold warrants treatment? → 25",
+        "correct": false,
+        "explanation": "Correct answer: At least 250 cells/mm³. Do not wait for culture confirmation."
+      },
+      {
+        "text": "Can SBP occur without fever or pain? → Yes",
+        "correct": true,
+        "explanation": "Correct answer: Yes. Encephalopathy or AKI may be the presentation."
+      },
+      {
+        "text": "What defines SBP? → Any abdominal pain",
+        "correct": false,
+        "explanation": "Correct answer: Infected ascites without a surgically treatable source. Exclude secondary peritonitis when the pattern is atypical."
+      }
+    ],
+    "guideline": "AASLD ascites/SBP 2021; use local antimicrobial resistance guidance\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPSBP-T02",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Spontaneous bacterial peritonitis · Investigations & diagnosis",
+    "scenario": "Investigations & diagnosis",
+    "system": "Spontaneous bacterial peritonitis",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What test is essential in hospitalized cirrhosis with ascites?",
+        "answer": "Diagnostic paracentesis. Early sampling enables prompt treatment."
+      },
+      {
+        "question": "What improves ascitic culture yield?",
+        "answer": "Bedside blood-culture bottle inoculation. Collect before antibiotics when feasible without delaying care."
+      },
+      {
+        "question": "How is culture-negative neutrocytic ascites managed?",
+        "answer": "Treat as SBP. A negative culture does not exclude infection."
+      },
+      {
+        "question": "What is bacterascites?",
+        "answer": "Positive culture with PMN below 250. Symptoms and repeat sampling guide treatment."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What test is essential in hospitalized cirrhosis with ascites? → Diagnostic paracentesis",
+        "correct": true,
+        "explanation": "Correct answer: Diagnostic paracentesis. Early sampling enables prompt treatment."
+      },
+      {
+        "text": "What improves ascitic culture yield? → Dry swab",
+        "correct": false,
+        "explanation": "Correct answer: Bedside blood-culture bottle inoculation. Collect before antibiotics when feasible without delaying care."
+      },
+      {
+        "text": "How is culture-negative neutrocytic ascites managed? → Treat as SBP",
+        "correct": true,
+        "explanation": "Correct answer: Treat as SBP. A negative culture does not exclude infection."
+      },
+      {
+        "text": "What is bacterascites? → PMN above 1000 necessarily",
+        "correct": false,
+        "explanation": "Correct answer: Positive culture with PMN below 250. Symptoms and repeat sampling guide treatment."
+      }
+    ],
+    "guideline": "AASLD ascites/SBP 2021; use local antimicrobial resistance guidance\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPSBP-T03",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Spontaneous bacterial peritonitis · Exam approach",
+    "scenario": "Exam approach",
+    "system": "Spontaneous bacterial peritonitis",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Exam approach — explain the approach",
+        "answer": "In the exam: sample ascites early → PMN ≥250 means treat → culture before antibiotics when feasible → resistance-aware antibiotics and indicated albumin → reassess response and exclude a secondary source → prophylaxis and transplant evaluation after recovery."
+      },
+      {
+        "question": "What is appropriate for asymptomatic bacterascites?",
+        "answer": "Repeat paracentesis and clinical reassessment. It may resolve or progress."
+      },
+      {
+        "question": "Which empirical antibiotic may suit community-acquired SBP with low resistance risk?",
+        "answer": "A third-generation cephalosporin. Local susceptibility and recent antibiotic exposure matter."
+      },
+      {
+        "question": "How should nosocomial SBP antibiotics be selected?",
+        "answer": "According to local resistance and severity. Hospital-acquired disease may need broader initial coverage."
+      },
+      {
+        "question": "What should happen when cultures return?",
+        "answer": "Narrow or adapt antibiotics to results. Stewardship and clinical response guide treatment."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What is appropriate for asymptomatic bacterascites? → Repeat paracentesis and clinical reassessment",
+        "correct": true,
+        "explanation": "Correct answer: Repeat paracentesis and clinical reassessment. It may resolve or progress."
+      },
+      {
+        "text": "Which empirical antibiotic may suit community-acquired SBP with low resistance risk? → Acyclovir",
+        "correct": false,
+        "explanation": "Correct answer: A third-generation cephalosporin. Local susceptibility and recent antibiotic exposure matter."
+      },
+      {
+        "text": "How should nosocomial SBP antibiotics be selected? → According to local resistance and severity",
+        "correct": true,
+        "explanation": "Correct answer: According to local resistance and severity. Hospital-acquired disease may need broader initial coverage."
+      },
+      {
+        "text": "What should happen when cultures return? → Ignore susceptibility",
+        "correct": false,
+        "explanation": "Correct answer: Narrow or adapt antibiotics to results. Stewardship and clinical response guide treatment."
+      }
+    ],
+    "guideline": "AASLD ascites/SBP 2021; use local antimicrobial resistance guidance\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPSBP-T04",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Spontaneous bacterial peritonitis · Complications & safety",
+    "scenario": "Complications & safety",
+    "system": "Spontaneous bacterial peritonitis",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which finding indicates high renal-risk SBP?",
+        "answer": "Elevated creatinine or BUN. Renal impairment strengthens the albumin indication."
+      },
+      {
+        "question": "When is repeat paracentesis particularly useful?",
+        "answer": "Poor response or concern for resistant/secondary infection. Often reassess around 48 hours in uncertain response."
+      },
+      {
+        "question": "What PMN trend suggests an adequate early antibiotic response?",
+        "answer": "Fall of at least about 25% by 48 hours. Interpret with symptoms and culture data."
+      },
+      {
+        "question": "Which culture pattern suggests secondary peritonitis?",
+        "answer": "Polymicrobial growth. Search for perforation or another source."
+      },
+      {
+        "question": "Which fluid pattern supports secondary peritonitis?",
+        "answer": "Low glucose and high LDH/protein. Runyon-type features support, but do not replace imaging and judgement."
+      },
+      {
+        "question": "What is required when secondary peritonitis is suspected?",
+        "answer": "Urgent imaging and source-control assessment. A treatable source must not be missed."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Which finding indicates high renal-risk SBP? → Elevated creatinine or BUN",
+        "correct": true,
+        "explanation": "Correct answer: Elevated creatinine or BUN. Renal impairment strengthens the albumin indication."
+      },
+      {
+        "text": "When is repeat paracentesis particularly useful? → Never",
+        "correct": false,
+        "explanation": "Correct answer: Poor response or concern for resistant/secondary infection. Often reassess around 48 hours in uncertain response."
+      },
+      {
+        "text": "What PMN trend suggests an adequate early antibiotic response? → Fall of at least about 25% by 48 hours",
+        "correct": true,
+        "explanation": "Correct answer: Fall of at least about 25% by 48 hours. Interpret with symptoms and culture data."
+      },
+      {
+        "text": "Which culture pattern suggests secondary peritonitis? → Single typical enteric organism only",
+        "correct": false,
+        "explanation": "Correct answer: Polymicrobial growth. Search for perforation or another source."
+      }
+    ],
+    "guideline": "AASLD ascites/SBP 2021; use local antimicrobial resistance guidance\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPSBP-T05",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Spontaneous bacterial peritonitis · Treatment",
+    "scenario": "Treatment",
+    "system": "Spontaneous bacterial peritonitis",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which empirical antibiotic may suit community-acquired SBP with low resistance risk?",
+        "answer": "A third-generation cephalosporin. Local susceptibility and recent antibiotic exposure matter."
+      },
+      {
+        "question": "How should nosocomial SBP antibiotics be selected?",
+        "answer": "According to local resistance and severity. Hospital-acquired disease may need broader initial coverage."
+      },
+      {
+        "question": "What should happen when cultures return?",
+        "answer": "Narrow or adapt antibiotics to results. Stewardship and clinical response guide treatment."
+      },
+      {
+        "question": "Why is albumin used in high-risk SBP?",
+        "answer": "Reduce renal failure and mortality. Benefit is greatest with renal dysfunction or severe jaundice."
+      },
+      {
+        "question": "What is the classic SBP albumin regimen?",
+        "answer": "1.5 g/kg day 1 and 1 g/kg day 3. Assess volume tolerance and guideline eligibility."
+      },
+      {
+        "question": "What is required when secondary peritonitis is suspected?",
+        "answer": "Urgent imaging and source-control assessment. A treatable source must not be missed."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Which empirical antibiotic may suit community-acquired SBP with low resistance risk? → A third-generation cephalosporin",
+        "correct": true,
+        "explanation": "Correct answer: A third-generation cephalosporin. Local susceptibility and recent antibiotic exposure matter."
+      },
+      {
+        "text": "How should nosocomial SBP antibiotics be selected? → Always the narrowest oral agent regardless of shock",
+        "correct": false,
+        "explanation": "Correct answer: According to local resistance and severity. Hospital-acquired disease may need broader initial coverage."
+      },
+      {
+        "text": "What should happen when cultures return? → Narrow or adapt antibiotics to results",
+        "correct": true,
+        "explanation": "Correct answer: Narrow or adapt antibiotics to results. Stewardship and clinical response guide treatment."
+      },
+      {
+        "text": "Why is albumin used in high-risk SBP? → Sterilize fluid directly",
+        "correct": false,
+        "explanation": "Correct answer: Reduce renal failure and mortality. Benefit is greatest with renal dysfunction or severe jaundice."
+      }
+    ],
+    "guideline": "AASLD ascites/SBP 2021; use local antimicrobial resistance guidance\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPSBP-T06",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Spontaneous bacterial peritonitis · Follow-up & special situations",
+    "scenario": "Follow-up & special situations",
+    "system": "Spontaneous bacterial peritonitis",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is recommended after recovery from SBP?",
+        "answer": "Secondary antibiotic prophylaxis when appropriate. Choose agent according to resistance, contraindications and local policy."
+      },
+      {
+        "question": "Who may qualify for primary SBP prophylaxis?",
+        "answer": "Selected low-protein ascites with advanced liver or renal dysfunction. Balance benefit against antimicrobial resistance and adverse effects."
+      },
+      {
+        "question": "Which acute event warrants short-course antibiotic prophylaxis in cirrhosis?",
+        "answer": "Upper GI bleeding. Bleeding is a distinct high-risk setting."
+      },
+      {
+        "question": "What underlying intervention should SBP prompt consideration of?",
+        "answer": "Liver transplant evaluation. SBP marks advanced decompensation."
+      },
+      {
+        "question": "Which additional complication should be monitored during SBP?",
+        "answer": "HRS-AKI. Track creatinine, urine output and haemodynamics."
+      },
+      {
+        "question": "Does prophylaxis eliminate the need to sample new symptomatic ascites?",
+        "answer": "No. Breakthrough and resistant infections still occur."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What is recommended after recovery from SBP? → Secondary antibiotic prophylaxis when appropriate",
+        "correct": true,
+        "explanation": "Correct answer: Secondary antibiotic prophylaxis when appropriate. Choose agent according to resistance, contraindications and local policy."
+      },
+      {
+        "text": "Who may qualify for primary SBP prophylaxis? → Everyone with fatty liver",
+        "correct": false,
+        "explanation": "Correct answer: Selected low-protein ascites with advanced liver or renal dysfunction. Balance benefit against antimicrobial resistance and adverse effects."
+      },
+      {
+        "text": "Which acute event warrants short-course antibiotic prophylaxis in cirrhosis? → Upper GI bleeding",
+        "correct": true,
+        "explanation": "Correct answer: Upper GI bleeding. Bleeding is a distinct high-risk setting."
+      },
+      {
+        "text": "What underlying intervention should SBP prompt consideration of? → Automatic nephrectomy",
+        "correct": false,
+        "explanation": "Correct answer: Liver transplant evaluation. SBP marks advanced decompensation."
+      }
+    ],
+    "guideline": "AASLD ascites/SBP 2021; use local antimicrobial resistance guidance\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPSBP-T07",
+    "kind": "topic",
+    "section": "guidelines",
+    "title": "Spontaneous bacterial peritonitis · Guidelines & exam pearls",
+    "scenario": "Guidelines & exam pearls",
+    "system": "Spontaneous bacterial peritonitis",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which guidance supports this card, and what are its limits?",
+        "answer": "AASLD ascites/SBP 2021; use local antimicrobial resistance guidance. Reviewed 1 December 2026. This is a dated study summary, not a claim that every recommendation is universal. Check local availability, contraindications and newer guidance before prescribing.\nhttps://doi.org/10.1002/hep.31884"
+      },
+      {
+        "question": "What PMN threshold warrants treatment?",
+        "answer": "At least 250 cells/mm³. Do not wait for culture confirmation."
+      },
+      {
+        "question": "How is culture-negative neutrocytic ascites managed?",
+        "answer": "Treat as SBP. A negative culture does not exclude infection."
+      },
+      {
+        "question": "What is appropriate for asymptomatic bacterascites?",
+        "answer": "Repeat paracentesis and clinical reassessment. It may resolve or progress."
+      },
+      {
+        "question": "Why is albumin used in high-risk SBP?",
+        "answer": "Reduce renal failure and mortality. Benefit is greatest with renal dysfunction or severe jaundice."
+      },
+      {
+        "question": "What is the classic SBP albumin regimen?",
+        "answer": "1.5 g/kg day 1 and 1 g/kg day 3. Assess volume tolerance and guideline eligibility."
+      },
+      {
+        "question": "What is recommended after recovery from SBP?",
+        "answer": "Secondary antibiotic prophylaxis when appropriate. Choose agent according to resistance, contraindications and local policy."
+      },
+      {
+        "question": "Who may qualify for primary SBP prophylaxis?",
+        "answer": "Selected low-protein ascites with advanced liver or renal dysfunction. Balance benefit against antimicrobial resistance and adverse effects."
+      },
+      {
+        "question": "Which acute event warrants short-course antibiotic prophylaxis in cirrhosis?",
+        "answer": "Upper GI bleeding. Bleeding is a distinct high-risk setting."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What PMN threshold warrants treatment? → At least 250 cells/mm³",
+        "correct": true,
+        "explanation": "Correct answer: At least 250 cells/mm³. Do not wait for culture confirmation."
+      },
+      {
+        "text": "How is culture-negative neutrocytic ascites managed? → Ignore it",
+        "correct": false,
+        "explanation": "Correct answer: Treat as SBP. A negative culture does not exclude infection."
+      },
+      {
+        "text": "What is appropriate for asymptomatic bacterascites? → Repeat paracentesis and clinical reassessment",
+        "correct": true,
+        "explanation": "Correct answer: Repeat paracentesis and clinical reassessment. It may resolve or progress."
+      },
+      {
+        "text": "Why is albumin used in high-risk SBP? → Sterilize fluid directly",
+        "correct": false,
+        "explanation": "Correct answer: Reduce renal failure and mortality. Benefit is greatest with renal dysfunction or severe jaundice."
+      }
+    ],
+    "guideline": "AASLD ascites/SBP 2021; use local antimicrobial resistance guidance\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPSBP-Q001",
+    "kind": "mcq",
+    "title": "What defines SBP?",
+    "scenario": "What defines SBP?",
+    "system": "Spontaneous bacterial peritonitis",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What defines SBP?",
+        "answer": "Infected ascites without a surgically treatable source. Exclude secondary peritonitis when the pattern is atypical."
+      }
+    ],
+    "options": [
+      {
+        "text": "Infected ascites without a surgically treatable source",
+        "correct": true
+      },
+      {
+        "text": "Any abdominal pain",
+        "correct": false
+      },
+      {
+        "text": "All low-SAAG ascites",
+        "correct": false
+      },
+      {
+        "text": "Any positive blood culture",
+        "correct": false
+      }
+    ],
+    "explanation": "Exclude secondary peritonitis when the pattern is atypical.",
+    "guideline": "AASLD ascites/SBP 2021; use local antimicrobial resistance guidance\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPSBP-Q002",
+    "kind": "mcq",
+    "title": "What PMN threshold warrants treatment?",
+    "scenario": "What PMN threshold warrants treatment?",
+    "system": "Spontaneous bacterial peritonitis",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What PMN threshold warrants treatment?",
+        "answer": "At least 250 cells/mm³. Do not wait for culture confirmation."
+      }
+    ],
+    "options": [
+      {
+        "text": "At least 250 cells/mm³",
+        "correct": true
+      },
+      {
+        "text": "25",
+        "correct": false
+      },
+      {
+        "text": "2500 only",
+        "correct": false
+      },
+      {
+        "text": "Any RBC count",
+        "correct": false
+      }
+    ],
+    "explanation": "Do not wait for culture confirmation.",
+    "guideline": "AASLD ascites/SBP 2021; use local antimicrobial resistance guidance\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPSBP-Q003",
+    "kind": "mcq",
+    "title": "Can SBP occur without fever or pain?",
+    "scenario": "Can SBP occur without fever or pain?",
+    "system": "Spontaneous bacterial peritonitis",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Can SBP occur without fever or pain?",
+        "answer": "Yes. Encephalopathy or AKI may be the presentation."
+      }
+    ],
+    "options": [
+      {
+        "text": "Yes",
+        "correct": true
+      },
+      {
+        "text": "No",
+        "correct": false
+      },
+      {
+        "text": "Only after surgery",
+        "correct": false
+      },
+      {
+        "text": "Only with high ALT",
+        "correct": false
+      }
+    ],
+    "explanation": "Encephalopathy or AKI may be the presentation.",
+    "guideline": "AASLD ascites/SBP 2021; use local antimicrobial resistance guidance\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPSBP-Q004",
+    "kind": "mcq",
+    "title": "What test is essential in hospitalized cirrhosis with ascites?",
+    "scenario": "What test is essential in hospitalized cirrhosis with ascites?",
+    "system": "Spontaneous bacterial peritonitis",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What test is essential in hospitalized cirrhosis with ascites?",
+        "answer": "Diagnostic paracentesis. Early sampling enables prompt treatment."
+      }
+    ],
+    "options": [
+      {
+        "text": "Diagnostic paracentesis",
+        "correct": true
+      },
+      {
+        "text": "Only AFP",
+        "correct": false
+      },
+      {
+        "text": "Only anti-HAV",
+        "correct": false
+      },
+      {
+        "text": "Only CT without fluid testing",
+        "correct": false
+      }
+    ],
+    "explanation": "Early sampling enables prompt treatment.",
+    "guideline": "AASLD ascites/SBP 2021; use local antimicrobial resistance guidance\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPSBP-Q005",
+    "kind": "mcq",
+    "title": "What improves ascitic culture yield?",
+    "scenario": "What improves ascitic culture yield?",
+    "system": "Spontaneous bacterial peritonitis",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What improves ascitic culture yield?",
+        "answer": "Bedside blood-culture bottle inoculation. Collect before antibiotics when feasible without delaying care."
+      }
+    ],
+    "options": [
+      {
+        "text": "Bedside blood-culture bottle inoculation",
+        "correct": true
+      },
+      {
+        "text": "Dry swab",
+        "correct": false
+      },
+      {
+        "text": "Delayed freezing",
+        "correct": false
+      },
+      {
+        "text": "Sampling after a full antibiotic course",
+        "correct": false
+      }
+    ],
+    "explanation": "Collect before antibiotics when feasible without delaying care.",
+    "guideline": "AASLD ascites/SBP 2021; use local antimicrobial resistance guidance\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPSBP-Q006",
+    "kind": "mcq",
+    "title": "How is culture-negative neutrocytic ascites managed?",
+    "scenario": "How is culture-negative neutrocytic ascites managed?",
+    "system": "Spontaneous bacterial peritonitis",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "How is culture-negative neutrocytic ascites managed?",
+        "answer": "Treat as SBP. A negative culture does not exclude infection."
+      }
+    ],
+    "options": [
+      {
+        "text": "Treat as SBP",
+        "correct": true
+      },
+      {
+        "text": "Ignore it",
+        "correct": false
+      },
+      {
+        "text": "Vaccinate only",
+        "correct": false
+      },
+      {
+        "text": "Treat only after 1 month",
+        "correct": false
+      }
+    ],
+    "explanation": "A negative culture does not exclude infection.",
+    "guideline": "AASLD ascites/SBP 2021; use local antimicrobial resistance guidance\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPSBP-Q007",
+    "kind": "mcq",
+    "title": "What is bacterascites?",
+    "scenario": "What is bacterascites?",
+    "system": "Spontaneous bacterial peritonitis",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is bacterascites?",
+        "answer": "Positive culture with PMN below 250. Symptoms and repeat sampling guide treatment."
+      }
+    ],
+    "options": [
+      {
+        "text": "Positive culture with PMN below 250",
+        "correct": true
+      },
+      {
+        "text": "PMN above 1000 necessarily",
+        "correct": false
+      },
+      {
+        "text": "Bloody fluid alone",
+        "correct": false
+      },
+      {
+        "text": "High SAAG alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Symptoms and repeat sampling guide treatment.",
+    "guideline": "AASLD ascites/SBP 2021; use local antimicrobial resistance guidance\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPSBP-Q008",
+    "kind": "mcq",
+    "title": "What is appropriate for asymptomatic bacterascites?",
+    "scenario": "What is appropriate for asymptomatic bacterascites?",
+    "system": "Spontaneous bacterial peritonitis",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is appropriate for asymptomatic bacterascites?",
+        "answer": "Repeat paracentesis and clinical reassessment. It may resolve or progress."
+      }
+    ],
+    "options": [
+      {
+        "text": "Repeat paracentesis and clinical reassessment",
+        "correct": true
+      },
+      {
+        "text": "Always ignore forever",
+        "correct": false
+      },
+      {
+        "text": "Immediate surgery in all",
+        "correct": false
+      },
+      {
+        "text": "Steroids",
+        "correct": false
+      }
+    ],
+    "explanation": "It may resolve or progress.",
+    "guideline": "AASLD ascites/SBP 2021; use local antimicrobial resistance guidance\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPSBP-Q009",
+    "kind": "mcq",
+    "title": "Which empirical antibiotic may suit community-acquired SBP with low resistance risk?",
+    "scenario": "Which empirical antibiotic may suit community-acquired SBP with low resistance risk?",
+    "system": "Spontaneous bacterial peritonitis",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which empirical antibiotic may suit community-acquired SBP with low resistance risk?",
+        "answer": "A third-generation cephalosporin. Local susceptibility and recent antibiotic exposure matter."
+      }
+    ],
+    "options": [
+      {
+        "text": "A third-generation cephalosporin",
+        "correct": true
+      },
+      {
+        "text": "Acyclovir",
+        "correct": false
+      },
+      {
+        "text": "Ribavirin",
+        "correct": false
+      },
+      {
+        "text": "Metronidazole alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Local susceptibility and recent antibiotic exposure matter.",
+    "guideline": "AASLD ascites/SBP 2021; use local antimicrobial resistance guidance\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPSBP-Q010",
+    "kind": "mcq",
+    "title": "How should nosocomial SBP antibiotics be selected?",
+    "scenario": "How should nosocomial SBP antibiotics be selected?",
+    "system": "Spontaneous bacterial peritonitis",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "How should nosocomial SBP antibiotics be selected?",
+        "answer": "According to local resistance and severity. Hospital-acquired disease may need broader initial coverage."
+      }
+    ],
+    "options": [
+      {
+        "text": "According to local resistance and severity",
+        "correct": true
+      },
+      {
+        "text": "Always the narrowest oral agent regardless of shock",
+        "correct": false
+      },
+      {
+        "text": "Never cover resistant organisms",
+        "correct": false
+      },
+      {
+        "text": "Use antifungals alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Hospital-acquired disease may need broader initial coverage.",
+    "guideline": "AASLD ascites/SBP 2021; use local antimicrobial resistance guidance\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPSBP-Q011",
+    "kind": "mcq",
+    "title": "What should happen when cultures return?",
+    "scenario": "What should happen when cultures return?",
+    "system": "Spontaneous bacterial peritonitis",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What should happen when cultures return?",
+        "answer": "Narrow or adapt antibiotics to results. Stewardship and clinical response guide treatment."
+      }
+    ],
+    "options": [
+      {
+        "text": "Narrow or adapt antibiotics to results",
+        "correct": true
+      },
+      {
+        "text": "Ignore susceptibility",
+        "correct": false
+      },
+      {
+        "text": "Always add ten drugs",
+        "correct": false
+      },
+      {
+        "text": "Stop despite ongoing sepsis",
+        "correct": false
+      }
+    ],
+    "explanation": "Stewardship and clinical response guide treatment.",
+    "guideline": "AASLD ascites/SBP 2021; use local antimicrobial resistance guidance\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPSBP-Q012",
+    "kind": "mcq",
+    "title": "Why is albumin used in high-risk SBP?",
+    "scenario": "Why is albumin used in high-risk SBP?",
+    "system": "Spontaneous bacterial peritonitis",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Why is albumin used in high-risk SBP?",
+        "answer": "Reduce renal failure and mortality. Benefit is greatest with renal dysfunction or severe jaundice."
+      }
+    ],
+    "options": [
+      {
+        "text": "Reduce renal failure and mortality",
+        "correct": true
+      },
+      {
+        "text": "Sterilize fluid directly",
+        "correct": false
+      },
+      {
+        "text": "Replace antibiotics",
+        "correct": false
+      },
+      {
+        "text": "Cure HBV",
+        "correct": false
+      }
+    ],
+    "explanation": "Benefit is greatest with renal dysfunction or severe jaundice.",
+    "guideline": "AASLD ascites/SBP 2021; use local antimicrobial resistance guidance\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPSBP-Q013",
+    "kind": "mcq",
+    "title": "What is the classic SBP albumin regimen?",
+    "scenario": "What is the classic SBP albumin regimen?",
+    "system": "Spontaneous bacterial peritonitis",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the classic SBP albumin regimen?",
+        "answer": "1.5 g/kg day 1 and 1 g/kg day 3. Assess volume tolerance and guideline eligibility."
+      }
+    ],
+    "options": [
+      {
+        "text": "1.5 g/kg day 1 and 1 g/kg day 3",
+        "correct": true
+      },
+      {
+        "text": "1 mg/kg once",
+        "correct": false
+      },
+      {
+        "text": "10 g/kg hourly",
+        "correct": false
+      },
+      {
+        "text": "No day 3 dose ever",
+        "correct": false
+      }
+    ],
+    "explanation": "Assess volume tolerance and guideline eligibility.",
+    "guideline": "AASLD ascites/SBP 2021; use local antimicrobial resistance guidance\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPSBP-Q014",
+    "kind": "mcq",
+    "title": "Which finding indicates high renal-risk SBP?",
+    "scenario": "Which finding indicates high renal-risk SBP?",
+    "system": "Spontaneous bacterial peritonitis",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which finding indicates high renal-risk SBP?",
+        "answer": "Elevated creatinine or BUN. Renal impairment strengthens the albumin indication."
+      }
+    ],
+    "options": [
+      {
+        "text": "Elevated creatinine or BUN",
+        "correct": true
+      },
+      {
+        "text": "Normal renal function alone",
+        "correct": false
+      },
+      {
+        "text": "Normal bilirubin",
+        "correct": false
+      },
+      {
+        "text": "Low ALT alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Renal impairment strengthens the albumin indication.",
+    "guideline": "AASLD ascites/SBP 2021; use local antimicrobial resistance guidance\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPSBP-Q015",
+    "kind": "mcq",
+    "title": "When is repeat paracentesis particularly useful?",
+    "scenario": "When is repeat paracentesis particularly useful?",
+    "system": "Spontaneous bacterial peritonitis",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "When is repeat paracentesis particularly useful?",
+        "answer": "Poor response or concern for resistant/secondary infection. Often reassess around 48 hours in uncertain response."
+      }
+    ],
+    "options": [
+      {
+        "text": "Poor response or concern for resistant/secondary infection",
+        "correct": true
+      },
+      {
+        "text": "Never",
+        "correct": false
+      },
+      {
+        "text": "Only after 1 year",
+        "correct": false
+      },
+      {
+        "text": "Only if antibody clears",
+        "correct": false
+      }
+    ],
+    "explanation": "Often reassess around 48 hours in uncertain response.",
+    "guideline": "AASLD ascites/SBP 2021; use local antimicrobial resistance guidance\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPSBP-Q016",
+    "kind": "mcq",
+    "title": "What PMN trend suggests an adequate early antibiotic response?",
+    "scenario": "What PMN trend suggests an adequate early antibiotic response?",
+    "system": "Spontaneous bacterial peritonitis",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What PMN trend suggests an adequate early antibiotic response?",
+        "answer": "Fall of at least about 25% by 48 hours. Interpret with symptoms and culture data."
+      }
+    ],
+    "options": [
+      {
+        "text": "Fall of at least about 25% by 48 hours",
+        "correct": true
+      },
+      {
+        "text": "A tenfold rise",
+        "correct": false
+      },
+      {
+        "text": "No change always reassuring",
+        "correct": false
+      },
+      {
+        "text": "Only RBC reduction",
+        "correct": false
+      }
+    ],
+    "explanation": "Interpret with symptoms and culture data.",
+    "guideline": "AASLD ascites/SBP 2021; use local antimicrobial resistance guidance\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPSBP-Q017",
+    "kind": "mcq",
+    "title": "Which culture pattern suggests secondary peritonitis?",
+    "scenario": "Which culture pattern suggests secondary peritonitis?",
+    "system": "Spontaneous bacterial peritonitis",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which culture pattern suggests secondary peritonitis?",
+        "answer": "Polymicrobial growth. Search for perforation or another source."
+      }
+    ],
+    "options": [
+      {
+        "text": "Polymicrobial growth",
+        "correct": true
+      },
+      {
+        "text": "Single typical enteric organism only",
+        "correct": false
+      },
+      {
+        "text": "Negative culture alone",
+        "correct": false
+      },
+      {
+        "text": "No growth with clinical improvement",
+        "correct": false
+      }
+    ],
+    "explanation": "Search for perforation or another source.",
+    "guideline": "AASLD ascites/SBP 2021; use local antimicrobial resistance guidance\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPSBP-Q018",
+    "kind": "mcq",
+    "title": "Which fluid pattern supports secondary peritonitis?",
+    "scenario": "Which fluid pattern supports secondary peritonitis?",
+    "system": "Spontaneous bacterial peritonitis",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which fluid pattern supports secondary peritonitis?",
+        "answer": "Low glucose and high LDH/protein. Runyon-type features support, but do not replace imaging and judgement."
+      }
+    ],
+    "options": [
+      {
+        "text": "Low glucose and high LDH/protein",
+        "correct": true
+      },
+      {
+        "text": "Very low protein alone",
+        "correct": false
+      },
+      {
+        "text": "Normal glucose proves it",
+        "correct": false
+      },
+      {
+        "text": "High SAAG excludes it",
+        "correct": false
+      }
+    ],
+    "explanation": "Runyon-type features support, but do not replace imaging and judgement.",
+    "guideline": "AASLD ascites/SBP 2021; use local antimicrobial resistance guidance\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPSBP-Q019",
+    "kind": "mcq",
+    "title": "What is required when secondary peritonitis is suspected?",
+    "scenario": "What is required when secondary peritonitis is suspected?",
+    "system": "Spontaneous bacterial peritonitis",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is required when secondary peritonitis is suspected?",
+        "answer": "Urgent imaging and source-control assessment. A treatable source must not be missed."
+      }
+    ],
+    "options": [
+      {
+        "text": "Urgent imaging and source-control assessment",
+        "correct": true
+      },
+      {
+        "text": "Antibiotics alone indefinitely",
+        "correct": false
+      },
+      {
+        "text": "Routine discharge",
+        "correct": false
+      },
+      {
+        "text": "No surgical opinion",
+        "correct": false
+      }
+    ],
+    "explanation": "A treatable source must not be missed.",
+    "guideline": "AASLD ascites/SBP 2021; use local antimicrobial resistance guidance\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPSBP-Q020",
+    "kind": "mcq",
+    "title": "What is recommended after recovery from SBP?",
+    "scenario": "What is recommended after recovery from SBP?",
+    "system": "Spontaneous bacterial peritonitis",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is recommended after recovery from SBP?",
+        "answer": "Secondary antibiotic prophylaxis when appropriate. Choose agent according to resistance, contraindications and local policy."
+      }
+    ],
+    "options": [
+      {
+        "text": "Secondary antibiotic prophylaxis when appropriate",
+        "correct": true
+      },
+      {
+        "text": "No follow-up",
+        "correct": false
+      },
+      {
+        "text": "Routine steroids",
+        "correct": false
+      },
+      {
+        "text": "HCV vaccine",
+        "correct": false
+      }
+    ],
+    "explanation": "Choose agent according to resistance, contraindications and local policy.",
+    "guideline": "AASLD ascites/SBP 2021; use local antimicrobial resistance guidance\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPSBP-Q021",
+    "kind": "mcq",
+    "title": "Who may qualify for primary SBP prophylaxis?",
+    "scenario": "Who may qualify for primary SBP prophylaxis?",
+    "system": "Spontaneous bacterial peritonitis",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Who may qualify for primary SBP prophylaxis?",
+        "answer": "Selected low-protein ascites with advanced liver or renal dysfunction. Balance benefit against antimicrobial resistance and adverse effects."
+      }
+    ],
+    "options": [
+      {
+        "text": "Selected low-protein ascites with advanced liver or renal dysfunction",
+        "correct": true
+      },
+      {
+        "text": "Everyone with fatty liver",
+        "correct": false
+      },
+      {
+        "text": "Every healthy adult",
+        "correct": false
+      },
+      {
+        "text": "All HAV cases",
+        "correct": false
+      }
+    ],
+    "explanation": "Balance benefit against antimicrobial resistance and adverse effects.",
+    "guideline": "AASLD ascites/SBP 2021; use local antimicrobial resistance guidance\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPSBP-Q022",
+    "kind": "mcq",
+    "title": "Which acute event warrants short-course antibiotic prophylaxis in cirrhosis?",
+    "scenario": "Which acute event warrants short-course antibiotic prophylaxis in cirrhosis?",
+    "system": "Spontaneous bacterial peritonitis",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which acute event warrants short-course antibiotic prophylaxis in cirrhosis?",
+        "answer": "Upper GI bleeding. Bleeding is a distinct high-risk setting."
+      }
+    ],
+    "options": [
+      {
+        "text": "Upper GI bleeding",
+        "correct": true
+      },
+      {
+        "text": "Routine vaccination",
+        "correct": false
+      },
+      {
+        "text": "Uncomplicated ultrasound",
+        "correct": false
+      },
+      {
+        "text": "Mild isolated pruritus",
+        "correct": false
+      }
+    ],
+    "explanation": "Bleeding is a distinct high-risk setting.",
+    "guideline": "AASLD ascites/SBP 2021; use local antimicrobial resistance guidance\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPSBP-Q023",
+    "kind": "mcq",
+    "title": "What underlying intervention should SBP prompt consideration of?",
+    "scenario": "What underlying intervention should SBP prompt consideration of?",
+    "system": "Spontaneous bacterial peritonitis",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What underlying intervention should SBP prompt consideration of?",
+        "answer": "Liver transplant evaluation. SBP marks advanced decompensation."
+      }
+    ],
+    "options": [
+      {
+        "text": "Liver transplant evaluation",
+        "correct": true
+      },
+      {
+        "text": "Automatic nephrectomy",
+        "correct": false
+      },
+      {
+        "text": "No hepatology follow-up",
+        "correct": false
+      },
+      {
+        "text": "Routine liver resection",
+        "correct": false
+      }
+    ],
+    "explanation": "SBP marks advanced decompensation.",
+    "guideline": "AASLD ascites/SBP 2021; use local antimicrobial resistance guidance\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPSBP-Q024",
+    "kind": "mcq",
+    "title": "Which additional complication should be monitored during SBP?",
+    "scenario": "Which additional complication should be monitored during SBP?",
+    "system": "Spontaneous bacterial peritonitis",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which additional complication should be monitored during SBP?",
+        "answer": "HRS-AKI. Track creatinine, urine output and haemodynamics."
+      }
+    ],
+    "options": [
+      {
+        "text": "HRS-AKI",
+        "correct": true
+      },
+      {
+        "text": "Only cataract",
+        "correct": false
+      },
+      {
+        "text": "Only otitis",
+        "correct": false
+      },
+      {
+        "text": "Only eczema",
+        "correct": false
+      }
+    ],
+    "explanation": "Track creatinine, urine output and haemodynamics.",
+    "guideline": "AASLD ascites/SBP 2021; use local antimicrobial resistance guidance\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPSBP-Q025",
+    "kind": "mcq",
+    "title": "Does prophylaxis eliminate the need to sample new symptomatic ascites?",
+    "scenario": "Does prophylaxis eliminate the need to sample new symptomatic ascites?",
+    "system": "Spontaneous bacterial peritonitis",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Does prophylaxis eliminate the need to sample new symptomatic ascites?",
+        "answer": "No. Breakthrough and resistant infections still occur."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes always",
+        "correct": false
+      },
+      {
+        "text": "Only if on ciprofloxacin",
+        "correct": false
+      },
+      {
+        "text": "Only if afebrile",
+        "correct": false
+      }
+    ],
+    "explanation": "Breakthrough and resistant infections still occur.",
+    "guideline": "AASLD ascites/SBP 2021; use local antimicrobial resistance guidance\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  }
+]

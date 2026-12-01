@@ -1,0 +1,1273 @@
+[
+  {
+    "id": "SV-HEPBIOPSY-T01",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Liver biopsy · Main topic & pathology",
+    "scenario": "Main topic & pathology",
+    "system": "Liver biopsy",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Main topic & pathology — explain the approach",
+        "answer": "Biopsy is a targeted diagnostic tool, not an automatic response to every abnormal liver test. Define the clinical question and whether histology changes management. Choose percutaneous or transjugular access according to anatomy, ascites and haemostatic risk. Interpret tissue with serology, imaging, medication history and sampling limitations."
+      },
+      {
+        "question": "When is liver biopsy most useful?",
+        "answer": "When histology is likely to change diagnosis or management. Use noninvasive tests where adequate."
+      },
+      {
+        "question": "Which route is useful with significant ascites or bleeding concerns?",
+        "answer": "Transjugular biopsy. The venous route can reduce intraperitoneal bleeding risk."
+      },
+      {
+        "question": "What is the common percutaneous guidance method?",
+        "answer": "Ultrasound. Imaging helps choose a safe path."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "When is liver biopsy most useful? → When histology is likely to change diagnosis or management",
+        "correct": true,
+        "explanation": "Correct answer: When histology is likely to change diagnosis or management. Use noninvasive tests where adequate."
+      },
+      {
+        "text": "Which route is useful with significant ascites or bleeding concerns? → Blind percutaneous biopsy always",
+        "correct": false,
+        "explanation": "Correct answer: Transjugular biopsy. The venous route can reduce intraperitoneal bleeding risk."
+      },
+      {
+        "text": "What is the common percutaneous guidance method? → Ultrasound",
+        "correct": true,
+        "explanation": "Correct answer: Ultrasound. Imaging helps choose a safe path."
+      },
+      {
+        "text": "When is liver biopsy most useful? → Every mildly raised ALT automatically",
+        "correct": false,
+        "explanation": "Correct answer: When histology is likely to change diagnosis or management. Use noninvasive tests where adequate."
+      }
+    ],
+    "guideline": "BSG/RCR/RCP liver biopsy guideline 2020, reviewed 2024\nhttps://www.bsg.org.uk/clinical-resource/guidelines-on-the-use-of-liver-biopsy/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPBIOPSY-T02",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Liver biopsy · Investigations & diagnosis",
+    "scenario": "Investigations & diagnosis",
+    "system": "Liver biopsy",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What must be obtained before biopsy?",
+        "answer": "Informed consent. Discuss benefits, risks and alternatives."
+      },
+      {
+        "question": "What does INR alone poorly predict in cirrhosis?",
+        "answer": "Procedural bleeding risk. Haemostasis is rebalanced and complex."
+      },
+      {
+        "question": "Should anticoagulants be reviewed before biopsy?",
+        "answer": "Yes, with procedure-specific interruption planning. Balance thrombosis and bleeding risks."
+      },
+      {
+        "question": "Why are platelet count and clinical context assessed?",
+        "answer": "To select route and manage bleeding risk. Thresholds depend on procedure and local guidance."
+      },
+      {
+        "question": "What is a limitation of biopsy?",
+        "answer": "Sampling error. Patchy disease may be missed."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What must be obtained before biopsy? → Informed consent",
+        "correct": true,
+        "explanation": "Correct answer: Informed consent. Discuss benefits, risks and alternatives."
+      },
+      {
+        "text": "What does INR alone poorly predict in cirrhosis? → Presence of anti-HBs",
+        "correct": false,
+        "explanation": "Correct answer: Procedural bleeding risk. Haemostasis is rebalanced and complex."
+      },
+      {
+        "text": "Should anticoagulants be reviewed before biopsy? → Yes, with procedure-specific interruption planning",
+        "correct": true,
+        "explanation": "Correct answer: Yes, with procedure-specific interruption planning. Balance thrombosis and bleeding risks."
+      },
+      {
+        "text": "Why are platelet count and clinical context assessed? → To diagnose HAV alone",
+        "correct": false,
+        "explanation": "Correct answer: To select route and manage bleeding risk. Thresholds depend on procedure and local guidance."
+      }
+    ],
+    "guideline": "BSG/RCR/RCP liver biopsy guideline 2020, reviewed 2024\nhttps://www.bsg.org.uk/clinical-resource/guidelines-on-the-use-of-liver-biopsy/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPBIOPSY-T03",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Liver biopsy · Exam approach",
+    "scenario": "Exam approach",
+    "system": "Liver biopsy",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Exam approach — explain the approach",
+        "answer": "In the exam: state the diagnostic question → consider noninvasive alternatives → review medicines, coagulation, platelets and imaging → select route and obtain consent → explain observation and urgent bleeding symptoms → correlate histology with clinical evidence."
+      },
+      {
+        "question": "What improves histological interpretation?",
+        "answer": "Adequate core and clear clinical information. Pathology must be interpreted in context."
+      },
+      {
+        "question": "Which diagnosis often benefits from biopsy confirmation?",
+        "answer": "Autoimmune hepatitis. Histology supports diagnosis and activity assessment."
+      },
+      {
+        "question": "Is biopsy mandatory for typical AMA-positive cholestatic PBC?",
+        "answer": "Usually no. Biopsy is useful for atypical disease or overlap."
+      },
+      {
+        "question": "Which PSC setting may require biopsy?",
+        "answer": "Suspected small-duct PSC with normal cholangiography. Histology can establish small-duct disease."
+      },
+      {
+        "question": "What is interface hepatitis?",
+        "answer": "Inflammation crossing the portal–parenchymal boundary. It supports AIH but is not wholly specific."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What improves histological interpretation? → Adequate core and clear clinical information",
+        "correct": true,
+        "explanation": "Correct answer: Adequate core and clear clinical information. Pathology must be interpreted in context."
+      },
+      {
+        "text": "Which diagnosis often benefits from biopsy confirmation? → Classic vaccine immunity",
+        "correct": false,
+        "explanation": "Correct answer: Autoimmune hepatitis. Histology supports diagnosis and activity assessment."
+      },
+      {
+        "text": "Is biopsy mandatory for typical AMA-positive cholestatic PBC? → Usually no",
+        "correct": true,
+        "explanation": "Correct answer: Usually no. Biopsy is useful for atypical disease or overlap."
+      },
+      {
+        "text": "Which PSC setting may require biopsy? → Every classic large-duct PSC",
+        "correct": false,
+        "explanation": "Correct answer: Suspected small-duct PSC with normal cholangiography. Histology can establish small-duct disease."
+      }
+    ],
+    "guideline": "BSG/RCR/RCP liver biopsy guideline 2020, reviewed 2024\nhttps://www.bsg.org.uk/clinical-resource/guidelines-on-the-use-of-liver-biopsy/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPBIOPSY-T04",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Liver biopsy · Complications & safety",
+    "scenario": "Complications & safety",
+    "system": "Liver biopsy",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which serious complication must be recognized?",
+        "answer": "Bleeding. Monitor pain, pulse and blood pressure after biopsy."
+      },
+      {
+        "question": "Which symptom after biopsy warrants urgent review?",
+        "answer": "Severe or increasing pain with hypotension. Consider haemorrhage or visceral injury."
+      },
+      {
+        "question": "Can a negative biopsy fully exclude a focal tumour?",
+        "answer": "No. Sampling may miss the lesion."
+      },
+      {
+        "question": "Why might biopsy be avoided for imaging-diagnostic HCC in an at-risk liver?",
+        "answer": "It may add risk without changing diagnosis. Biopsy remains useful when diagnosis is uncertain."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Which serious complication must be recognized? → Bleeding",
+        "correct": true,
+        "explanation": "Correct answer: Bleeding. Monitor pain, pulse and blood pressure after biopsy."
+      },
+      {
+        "text": "Which symptom after biopsy warrants urgent review? → Mild brief local discomfort alone",
+        "correct": false,
+        "explanation": "Correct answer: Severe or increasing pain with hypotension. Consider haemorrhage or visceral injury."
+      },
+      {
+        "text": "Can a negative biopsy fully exclude a focal tumour? → No",
+        "correct": true,
+        "explanation": "Correct answer: No. Sampling may miss the lesion."
+      },
+      {
+        "text": "Why might biopsy be avoided for imaging-diagnostic HCC in an at-risk liver? → Histology is always impossible",
+        "correct": false,
+        "explanation": "Correct answer: It may add risk without changing diagnosis. Biopsy remains useful when diagnosis is uncertain."
+      }
+    ],
+    "guideline": "BSG/RCR/RCP liver biopsy guideline 2020, reviewed 2024\nhttps://www.bsg.org.uk/clinical-resource/guidelines-on-the-use-of-liver-biopsy/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPBIOPSY-T05",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Liver biopsy · Treatment",
+    "scenario": "Treatment",
+    "system": "Liver biopsy",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which route is useful with significant ascites or bleeding concerns?",
+        "answer": "Transjugular biopsy. The venous route can reduce intraperitoneal bleeding risk."
+      },
+      {
+        "question": "What is the common percutaneous guidance method?",
+        "answer": "Ultrasound. Imaging helps choose a safe path."
+      },
+      {
+        "question": "Should anticoagulants be reviewed before biopsy?",
+        "answer": "Yes, with procedure-specific interruption planning. Balance thrombosis and bleeding risks."
+      },
+      {
+        "question": "What is a specific advantage of transjugular access?",
+        "answer": "Hepatic venous pressure measurement can be combined. It can assess haemodynamics and obtain tissue."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Which route is useful with significant ascites or bleeding concerns? → Transjugular biopsy",
+        "correct": true,
+        "explanation": "Correct answer: Transjugular biopsy. The venous route can reduce intraperitoneal bleeding risk."
+      },
+      {
+        "text": "What is the common percutaneous guidance method? → ECG alone",
+        "correct": false,
+        "explanation": "Correct answer: Ultrasound. Imaging helps choose a safe path."
+      },
+      {
+        "text": "Should anticoagulants be reviewed before biopsy? → Yes, with procedure-specific interruption planning",
+        "correct": true,
+        "explanation": "Correct answer: Yes, with procedure-specific interruption planning. Balance thrombosis and bleeding risks."
+      },
+      {
+        "text": "What is a specific advantage of transjugular access? → It needs no expertise",
+        "correct": false,
+        "explanation": "Correct answer: Hepatic venous pressure measurement can be combined. It can assess haemodynamics and obtain tissue."
+      }
+    ],
+    "guideline": "BSG/RCR/RCP liver biopsy guideline 2020, reviewed 2024\nhttps://www.bsg.org.uk/clinical-resource/guidelines-on-the-use-of-liver-biopsy/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPBIOPSY-T06",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Liver biopsy · Follow-up & special situations",
+    "scenario": "Follow-up & special situations",
+    "system": "Liver biopsy",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is needed after an outpatient biopsy?",
+        "answer": "Observation and clear return precautions. Follow local monitoring protocol."
+      },
+      {
+        "question": "Should biopsy results be interpreted without medication and viral history?",
+        "answer": "No. Many injury patterns overlap."
+      },
+      {
+        "question": "Why are platelet count and clinical context assessed?",
+        "answer": "To select route and manage bleeding risk. Thresholds depend on procedure and local guidance."
+      },
+      {
+        "question": "What is a limitation of biopsy?",
+        "answer": "Sampling error. Patchy disease may be missed."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What is needed after an outpatient biopsy? → Observation and clear return precautions",
+        "correct": true,
+        "explanation": "Correct answer: Observation and clear return precautions. Follow local monitoring protocol."
+      },
+      {
+        "text": "Should biopsy results be interpreted without medication and viral history? → Yes",
+        "correct": false,
+        "explanation": "Correct answer: No. Many injury patterns overlap."
+      },
+      {
+        "text": "Why are platelet count and clinical context assessed? → To select route and manage bleeding risk",
+        "correct": true,
+        "explanation": "Correct answer: To select route and manage bleeding risk. Thresholds depend on procedure and local guidance."
+      },
+      {
+        "text": "What is a limitation of biopsy? → It always samples the whole liver",
+        "correct": false,
+        "explanation": "Correct answer: Sampling error. Patchy disease may be missed."
+      }
+    ],
+    "guideline": "BSG/RCR/RCP liver biopsy guideline 2020, reviewed 2024\nhttps://www.bsg.org.uk/clinical-resource/guidelines-on-the-use-of-liver-biopsy/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPBIOPSY-T07",
+    "kind": "topic",
+    "section": "guidelines",
+    "title": "Liver biopsy · Guidelines & exam pearls",
+    "scenario": "Guidelines & exam pearls",
+    "system": "Liver biopsy",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which guidance supports this card, and what are its limits?",
+        "answer": "BSG/RCR/RCP liver biopsy guideline 2020, reviewed 2024. Reviewed 1 December 2026. This is a dated study summary, not a claim that every recommendation is universal. Check local availability, contraindications and newer guidance before prescribing.\nhttps://www.bsg.org.uk/clinical-resource/guidelines-on-the-use-of-liver-biopsy/"
+      },
+      {
+        "question": "When is liver biopsy most useful?",
+        "answer": "When histology is likely to change diagnosis or management. Use noninvasive tests where adequate."
+      },
+      {
+        "question": "What does INR alone poorly predict in cirrhosis?",
+        "answer": "Procedural bleeding risk. Haemostasis is rebalanced and complex."
+      },
+      {
+        "question": "Should anticoagulants be reviewed before biopsy?",
+        "answer": "Yes, with procedure-specific interruption planning. Balance thrombosis and bleeding risks."
+      },
+      {
+        "question": "Why are platelet count and clinical context assessed?",
+        "answer": "To select route and manage bleeding risk. Thresholds depend on procedure and local guidance."
+      },
+      {
+        "question": "Which diagnosis often benefits from biopsy confirmation?",
+        "answer": "Autoimmune hepatitis. Histology supports diagnosis and activity assessment."
+      },
+      {
+        "question": "Is biopsy mandatory for typical AMA-positive cholestatic PBC?",
+        "answer": "Usually no. Biopsy is useful for atypical disease or overlap."
+      },
+      {
+        "question": "Which PSC setting may require biopsy?",
+        "answer": "Suspected small-duct PSC with normal cholangiography. Histology can establish small-duct disease."
+      },
+      {
+        "question": "What is interface hepatitis?",
+        "answer": "Inflammation crossing the portal–parenchymal boundary. It supports AIH but is not wholly specific."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "When is liver biopsy most useful? → When histology is likely to change diagnosis or management",
+        "correct": true,
+        "explanation": "Correct answer: When histology is likely to change diagnosis or management. Use noninvasive tests where adequate."
+      },
+      {
+        "text": "What does INR alone poorly predict in cirrhosis? → Presence of anti-HBs",
+        "correct": false,
+        "explanation": "Correct answer: Procedural bleeding risk. Haemostasis is rebalanced and complex."
+      },
+      {
+        "text": "Should anticoagulants be reviewed before biopsy? → Yes, with procedure-specific interruption planning",
+        "correct": true,
+        "explanation": "Correct answer: Yes, with procedure-specific interruption planning. Balance thrombosis and bleeding risks."
+      },
+      {
+        "text": "Why are platelet count and clinical context assessed? → To diagnose HAV alone",
+        "correct": false,
+        "explanation": "Correct answer: To select route and manage bleeding risk. Thresholds depend on procedure and local guidance."
+      }
+    ],
+    "guideline": "BSG/RCR/RCP liver biopsy guideline 2020, reviewed 2024\nhttps://www.bsg.org.uk/clinical-resource/guidelines-on-the-use-of-liver-biopsy/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPBIOPSY-Q001",
+    "kind": "mcq",
+    "title": "When is liver biopsy most useful?",
+    "scenario": "When is liver biopsy most useful?",
+    "system": "Liver biopsy",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "When is liver biopsy most useful?",
+        "answer": "When histology is likely to change diagnosis or management. Use noninvasive tests where adequate."
+      }
+    ],
+    "options": [
+      {
+        "text": "When histology is likely to change diagnosis or management",
+        "correct": true
+      },
+      {
+        "text": "Every mildly raised ALT automatically",
+        "correct": false
+      },
+      {
+        "text": "Every positive anti-HBs",
+        "correct": false
+      },
+      {
+        "text": "Every simple cyst",
+        "correct": false
+      }
+    ],
+    "explanation": "Use noninvasive tests where adequate.",
+    "guideline": "BSG/RCR/RCP liver biopsy guideline 2020, reviewed 2024\nhttps://www.bsg.org.uk/clinical-resource/guidelines-on-the-use-of-liver-biopsy/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPBIOPSY-Q002",
+    "kind": "mcq",
+    "title": "Which route is useful with significant ascites or bleeding concerns?",
+    "scenario": "Which route is useful with significant ascites or bleeding concerns?",
+    "system": "Liver biopsy",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which route is useful with significant ascites or bleeding concerns?",
+        "answer": "Transjugular biopsy. The venous route can reduce intraperitoneal bleeding risk."
+      }
+    ],
+    "options": [
+      {
+        "text": "Transjugular biopsy",
+        "correct": true
+      },
+      {
+        "text": "Blind percutaneous biopsy always",
+        "correct": false
+      },
+      {
+        "text": "Intrathecal biopsy",
+        "correct": false
+      },
+      {
+        "text": "Oral biopsy",
+        "correct": false
+      }
+    ],
+    "explanation": "The venous route can reduce intraperitoneal bleeding risk.",
+    "guideline": "BSG/RCR/RCP liver biopsy guideline 2020, reviewed 2024\nhttps://www.bsg.org.uk/clinical-resource/guidelines-on-the-use-of-liver-biopsy/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPBIOPSY-Q003",
+    "kind": "mcq",
+    "title": "What is the common percutaneous guidance method?",
+    "scenario": "What is the common percutaneous guidance method?",
+    "system": "Liver biopsy",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the common percutaneous guidance method?",
+        "answer": "Ultrasound. Imaging helps choose a safe path."
+      }
+    ],
+    "options": [
+      {
+        "text": "Ultrasound",
+        "correct": true
+      },
+      {
+        "text": "ECG alone",
+        "correct": false
+      },
+      {
+        "text": "Spirometry",
+        "correct": false
+      },
+      {
+        "text": "Audiometry",
+        "correct": false
+      }
+    ],
+    "explanation": "Imaging helps choose a safe path.",
+    "guideline": "BSG/RCR/RCP liver biopsy guideline 2020, reviewed 2024\nhttps://www.bsg.org.uk/clinical-resource/guidelines-on-the-use-of-liver-biopsy/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPBIOPSY-Q004",
+    "kind": "mcq",
+    "title": "What must be obtained before biopsy?",
+    "scenario": "What must be obtained before biopsy?",
+    "system": "Liver biopsy",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What must be obtained before biopsy?",
+        "answer": "Informed consent. Discuss benefits, risks and alternatives."
+      }
+    ],
+    "options": [
+      {
+        "text": "Informed consent",
+        "correct": true
+      },
+      {
+        "text": "Only verbal scheduling",
+        "correct": false
+      },
+      {
+        "text": "No discussion",
+        "correct": false
+      },
+      {
+        "text": "Only a blood group",
+        "correct": false
+      }
+    ],
+    "explanation": "Discuss benefits, risks and alternatives.",
+    "guideline": "BSG/RCR/RCP liver biopsy guideline 2020, reviewed 2024\nhttps://www.bsg.org.uk/clinical-resource/guidelines-on-the-use-of-liver-biopsy/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPBIOPSY-Q005",
+    "kind": "mcq",
+    "title": "Which serious complication must be recognized?",
+    "scenario": "Which serious complication must be recognized?",
+    "system": "Liver biopsy",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which serious complication must be recognized?",
+        "answer": "Bleeding. Monitor pain, pulse and blood pressure after biopsy."
+      }
+    ],
+    "options": [
+      {
+        "text": "Bleeding",
+        "correct": true
+      },
+      {
+        "text": "Guaranteed HCC",
+        "correct": false
+      },
+      {
+        "text": "Universal pancreatitis",
+        "correct": false
+      },
+      {
+        "text": "Permanent blindness",
+        "correct": false
+      }
+    ],
+    "explanation": "Monitor pain, pulse and blood pressure after biopsy.",
+    "guideline": "BSG/RCR/RCP liver biopsy guideline 2020, reviewed 2024\nhttps://www.bsg.org.uk/clinical-resource/guidelines-on-the-use-of-liver-biopsy/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPBIOPSY-Q006",
+    "kind": "mcq",
+    "title": "Which symptom after biopsy warrants urgent review?",
+    "scenario": "Which symptom after biopsy warrants urgent review?",
+    "system": "Liver biopsy",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which symptom after biopsy warrants urgent review?",
+        "answer": "Severe or increasing pain with hypotension. Consider haemorrhage or visceral injury."
+      }
+    ],
+    "options": [
+      {
+        "text": "Severe or increasing pain with hypotension",
+        "correct": true
+      },
+      {
+        "text": "Mild brief local discomfort alone",
+        "correct": false
+      },
+      {
+        "text": "Normal appetite",
+        "correct": false
+      },
+      {
+        "text": "Stable observations",
+        "correct": false
+      }
+    ],
+    "explanation": "Consider haemorrhage or visceral injury.",
+    "guideline": "BSG/RCR/RCP liver biopsy guideline 2020, reviewed 2024\nhttps://www.bsg.org.uk/clinical-resource/guidelines-on-the-use-of-liver-biopsy/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPBIOPSY-Q007",
+    "kind": "mcq",
+    "title": "What does INR alone poorly predict in cirrhosis?",
+    "scenario": "What does INR alone poorly predict in cirrhosis?",
+    "system": "Liver biopsy",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What does INR alone poorly predict in cirrhosis?",
+        "answer": "Procedural bleeding risk. Haemostasis is rebalanced and complex."
+      }
+    ],
+    "options": [
+      {
+        "text": "Procedural bleeding risk",
+        "correct": true
+      },
+      {
+        "text": "Presence of anti-HBs",
+        "correct": false
+      },
+      {
+        "text": "Blood group",
+        "correct": false
+      },
+      {
+        "text": "HCV genotype",
+        "correct": false
+      }
+    ],
+    "explanation": "Haemostasis is rebalanced and complex.",
+    "guideline": "BSG/RCR/RCP liver biopsy guideline 2020, reviewed 2024\nhttps://www.bsg.org.uk/clinical-resource/guidelines-on-the-use-of-liver-biopsy/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPBIOPSY-Q008",
+    "kind": "mcq",
+    "title": "Should anticoagulants be reviewed before biopsy?",
+    "scenario": "Should anticoagulants be reviewed before biopsy?",
+    "system": "Liver biopsy",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Should anticoagulants be reviewed before biopsy?",
+        "answer": "Yes, with procedure-specific interruption planning. Balance thrombosis and bleeding risks."
+      }
+    ],
+    "options": [
+      {
+        "text": "Yes, with procedure-specific interruption planning",
+        "correct": true
+      },
+      {
+        "text": "No",
+        "correct": false
+      },
+      {
+        "text": "Stop all drugs permanently",
+        "correct": false
+      },
+      {
+        "text": "Double warfarin",
+        "correct": false
+      }
+    ],
+    "explanation": "Balance thrombosis and bleeding risks.",
+    "guideline": "BSG/RCR/RCP liver biopsy guideline 2020, reviewed 2024\nhttps://www.bsg.org.uk/clinical-resource/guidelines-on-the-use-of-liver-biopsy/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPBIOPSY-Q009",
+    "kind": "mcq",
+    "title": "Why are platelet count and clinical context assessed?",
+    "scenario": "Why are platelet count and clinical context assessed?",
+    "system": "Liver biopsy",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Why are platelet count and clinical context assessed?",
+        "answer": "To select route and manage bleeding risk. Thresholds depend on procedure and local guidance."
+      }
+    ],
+    "options": [
+      {
+        "text": "To select route and manage bleeding risk",
+        "correct": true
+      },
+      {
+        "text": "To diagnose HAV alone",
+        "correct": false
+      },
+      {
+        "text": "To replace consent",
+        "correct": false
+      },
+      {
+        "text": "To prove HCC",
+        "correct": false
+      }
+    ],
+    "explanation": "Thresholds depend on procedure and local guidance.",
+    "guideline": "BSG/RCR/RCP liver biopsy guideline 2020, reviewed 2024\nhttps://www.bsg.org.uk/clinical-resource/guidelines-on-the-use-of-liver-biopsy/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPBIOPSY-Q010",
+    "kind": "mcq",
+    "title": "What is a limitation of biopsy?",
+    "scenario": "What is a limitation of biopsy?",
+    "system": "Liver biopsy",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is a limitation of biopsy?",
+        "answer": "Sampling error. Patchy disease may be missed."
+      }
+    ],
+    "options": [
+      {
+        "text": "Sampling error",
+        "correct": true
+      },
+      {
+        "text": "It always samples the whole liver",
+        "correct": false
+      },
+      {
+        "text": "It never causes pain",
+        "correct": false
+      },
+      {
+        "text": "It replaces all imaging",
+        "correct": false
+      }
+    ],
+    "explanation": "Patchy disease may be missed.",
+    "guideline": "BSG/RCR/RCP liver biopsy guideline 2020, reviewed 2024\nhttps://www.bsg.org.uk/clinical-resource/guidelines-on-the-use-of-liver-biopsy/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPBIOPSY-Q011",
+    "kind": "mcq",
+    "title": "What improves histological interpretation?",
+    "scenario": "What improves histological interpretation?",
+    "system": "Liver biopsy",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What improves histological interpretation?",
+        "answer": "Adequate core and clear clinical information. Pathology must be interpreted in context."
+      }
+    ],
+    "options": [
+      {
+        "text": "Adequate core and clear clinical information",
+        "correct": true
+      },
+      {
+        "text": "Only the patient's name",
+        "correct": false
+      },
+      {
+        "text": "No medication history",
+        "correct": false
+      },
+      {
+        "text": "No laboratory data",
+        "correct": false
+      }
+    ],
+    "explanation": "Pathology must be interpreted in context.",
+    "guideline": "BSG/RCR/RCP liver biopsy guideline 2020, reviewed 2024\nhttps://www.bsg.org.uk/clinical-resource/guidelines-on-the-use-of-liver-biopsy/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPBIOPSY-Q012",
+    "kind": "mcq",
+    "title": "Which diagnosis often benefits from biopsy confirmation?",
+    "scenario": "Which diagnosis often benefits from biopsy confirmation?",
+    "system": "Liver biopsy",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which diagnosis often benefits from biopsy confirmation?",
+        "answer": "Autoimmune hepatitis. Histology supports diagnosis and activity assessment."
+      }
+    ],
+    "options": [
+      {
+        "text": "Autoimmune hepatitis",
+        "correct": true
+      },
+      {
+        "text": "Classic vaccine immunity",
+        "correct": false
+      },
+      {
+        "text": "Uncomplicated HAV always",
+        "correct": false
+      },
+      {
+        "text": "Every gallstone",
+        "correct": false
+      }
+    ],
+    "explanation": "Histology supports diagnosis and activity assessment.",
+    "guideline": "BSG/RCR/RCP liver biopsy guideline 2020, reviewed 2024\nhttps://www.bsg.org.uk/clinical-resource/guidelines-on-the-use-of-liver-biopsy/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPBIOPSY-Q013",
+    "kind": "mcq",
+    "title": "Is biopsy mandatory for typical AMA-positive cholestatic PBC?",
+    "scenario": "Is biopsy mandatory for typical AMA-positive cholestatic PBC?",
+    "system": "Liver biopsy",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Is biopsy mandatory for typical AMA-positive cholestatic PBC?",
+        "answer": "Usually no. Biopsy is useful for atypical disease or overlap."
+      }
+    ],
+    "options": [
+      {
+        "text": "Usually no",
+        "correct": true
+      },
+      {
+        "text": "Yes in every case",
+        "correct": false
+      },
+      {
+        "text": "Only if ALP normal",
+        "correct": false
+      },
+      {
+        "text": "Only after treatment",
+        "correct": false
+      }
+    ],
+    "explanation": "Biopsy is useful for atypical disease or overlap.",
+    "guideline": "BSG/RCR/RCP liver biopsy guideline 2020, reviewed 2024\nhttps://www.bsg.org.uk/clinical-resource/guidelines-on-the-use-of-liver-biopsy/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPBIOPSY-Q014",
+    "kind": "mcq",
+    "title": "Which PSC setting may require biopsy?",
+    "scenario": "Which PSC setting may require biopsy?",
+    "system": "Liver biopsy",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which PSC setting may require biopsy?",
+        "answer": "Suspected small-duct PSC with normal cholangiography. Histology can establish small-duct disease."
+      }
+    ],
+    "options": [
+      {
+        "text": "Suspected small-duct PSC with normal cholangiography",
+        "correct": true
+      },
+      {
+        "text": "Every classic large-duct PSC",
+        "correct": false
+      },
+      {
+        "text": "Only positive anti-HBs",
+        "correct": false
+      },
+      {
+        "text": "Only gallstones",
+        "correct": false
+      }
+    ],
+    "explanation": "Histology can establish small-duct disease.",
+    "guideline": "BSG/RCR/RCP liver biopsy guideline 2020, reviewed 2024\nhttps://www.bsg.org.uk/clinical-resource/guidelines-on-the-use-of-liver-biopsy/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPBIOPSY-Q015",
+    "kind": "mcq",
+    "title": "What is interface hepatitis?",
+    "scenario": "What is interface hepatitis?",
+    "system": "Liver biopsy",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is interface hepatitis?",
+        "answer": "Inflammation crossing the portal–parenchymal boundary. It supports AIH but is not wholly specific."
+      }
+    ],
+    "options": [
+      {
+        "text": "Inflammation crossing the portal–parenchymal boundary",
+        "correct": true
+      },
+      {
+        "text": "A bile duct stone",
+        "correct": false
+      },
+      {
+        "text": "A portal vein clot",
+        "correct": false
+      },
+      {
+        "text": "A hepatic cyst",
+        "correct": false
+      }
+    ],
+    "explanation": "It supports AIH but is not wholly specific.",
+    "guideline": "BSG/RCR/RCP liver biopsy guideline 2020, reviewed 2024\nhttps://www.bsg.org.uk/clinical-resource/guidelines-on-the-use-of-liver-biopsy/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPBIOPSY-Q016",
+    "kind": "mcq",
+    "title": "What does ballooning with lobular inflammation and steatosis support?",
+    "scenario": "What does ballooning with lobular inflammation and steatosis support?",
+    "system": "Liver biopsy",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What does ballooning with lobular inflammation and steatosis support?",
+        "answer": "Steatohepatitis. Histology distinguishes inflammatory fatty liver injury."
+      }
+    ],
+    "options": [
+      {
+        "text": "Steatohepatitis",
+        "correct": true
+      },
+      {
+        "text": "Simple vaccine response",
+        "correct": false
+      },
+      {
+        "text": "Isolated haemolysis",
+        "correct": false
+      },
+      {
+        "text": "Acute appendicitis",
+        "correct": false
+      }
+    ],
+    "explanation": "Histology distinguishes inflammatory fatty liver injury.",
+    "guideline": "BSG/RCR/RCP liver biopsy guideline 2020, reviewed 2024\nhttps://www.bsg.org.uk/clinical-resource/guidelines-on-the-use-of-liver-biopsy/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPBIOPSY-Q017",
+    "kind": "mcq",
+    "title": "Which stain demonstrates iron?",
+    "scenario": "Which stain demonstrates iron?",
+    "system": "Liver biopsy",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which stain demonstrates iron?",
+        "answer": "Perls' Prussian blue. Quantification and distribution aid interpretation."
+      }
+    ],
+    "options": [
+      {
+        "text": "Perls' Prussian blue",
+        "correct": true
+      },
+      {
+        "text": "Ziehl–Neelsen as primary iron stain",
+        "correct": false
+      },
+      {
+        "text": "Congo red only",
+        "correct": false
+      },
+      {
+        "text": "Gram stain only",
+        "correct": false
+      }
+    ],
+    "explanation": "Quantification and distribution aid interpretation.",
+    "guideline": "BSG/RCR/RCP liver biopsy guideline 2020, reviewed 2024\nhttps://www.bsg.org.uk/clinical-resource/guidelines-on-the-use-of-liver-biopsy/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPBIOPSY-Q018",
+    "kind": "mcq",
+    "title": "Which stain can demonstrate copper-associated protein?",
+    "scenario": "Which stain can demonstrate copper-associated protein?",
+    "system": "Liver biopsy",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which stain can demonstrate copper-associated protein?",
+        "answer": "Orcein. Copper assessment is interpreted with quantitative and clinical data."
+      }
+    ],
+    "options": [
+      {
+        "text": "Orcein",
+        "correct": true
+      },
+      {
+        "text": "Perls alone",
+        "correct": false
+      },
+      {
+        "text": "Gram alone",
+        "correct": false
+      },
+      {
+        "text": "PAS alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Copper assessment is interpreted with quantitative and clinical data.",
+    "guideline": "BSG/RCR/RCP liver biopsy guideline 2020, reviewed 2024\nhttps://www.bsg.org.uk/clinical-resource/guidelines-on-the-use-of-liver-biopsy/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPBIOPSY-Q019",
+    "kind": "mcq",
+    "title": "What does PAS-positive diastase-resistant globules suggest?",
+    "scenario": "What does PAS-positive diastase-resistant globules suggest?",
+    "system": "Liver biopsy",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What does PAS-positive diastase-resistant globules suggest?",
+        "answer": "Alpha-1 antitrypsin deficiency. Confirm with phenotype/genotype and clinical context."
+      }
+    ],
+    "options": [
+      {
+        "text": "Alpha-1 antitrypsin deficiency",
+        "correct": true
+      },
+      {
+        "text": "HBV vaccination",
+        "correct": false
+      },
+      {
+        "text": "Simple ascites",
+        "correct": false
+      },
+      {
+        "text": "HCV cure",
+        "correct": false
+      }
+    ],
+    "explanation": "Confirm with phenotype/genotype and clinical context.",
+    "guideline": "BSG/RCR/RCP liver biopsy guideline 2020, reviewed 2024\nhttps://www.bsg.org.uk/clinical-resource/guidelines-on-the-use-of-liver-biopsy/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPBIOPSY-Q020",
+    "kind": "mcq",
+    "title": "What does trichrome staining help assess?",
+    "scenario": "What does trichrome staining help assess?",
+    "system": "Liver biopsy",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What does trichrome staining help assess?",
+        "answer": "Fibrosis. Fibrosis stage informs prognosis."
+      }
+    ],
+    "options": [
+      {
+        "text": "Fibrosis",
+        "correct": true
+      },
+      {
+        "text": "HBV DNA level",
+        "correct": false
+      },
+      {
+        "text": "Serum sodium",
+        "correct": false
+      },
+      {
+        "text": "Blood group",
+        "correct": false
+      }
+    ],
+    "explanation": "Fibrosis stage informs prognosis.",
+    "guideline": "BSG/RCR/RCP liver biopsy guideline 2020, reviewed 2024\nhttps://www.bsg.org.uk/clinical-resource/guidelines-on-the-use-of-liver-biopsy/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPBIOPSY-Q021",
+    "kind": "mcq",
+    "title": "Can a negative biopsy fully exclude a focal tumour?",
+    "scenario": "Can a negative biopsy fully exclude a focal tumour?",
+    "system": "Liver biopsy",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Can a negative biopsy fully exclude a focal tumour?",
+        "answer": "No. Sampling may miss the lesion."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes always",
+        "correct": false
+      },
+      {
+        "text": "Only if AFP normal",
+        "correct": false
+      },
+      {
+        "text": "Only if lesion small",
+        "correct": false
+      }
+    ],
+    "explanation": "Sampling may miss the lesion.",
+    "guideline": "BSG/RCR/RCP liver biopsy guideline 2020, reviewed 2024\nhttps://www.bsg.org.uk/clinical-resource/guidelines-on-the-use-of-liver-biopsy/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPBIOPSY-Q022",
+    "kind": "mcq",
+    "title": "Why might biopsy be avoided for imaging-diagnostic HCC in an at-risk liver?",
+    "scenario": "Why might biopsy be avoided for imaging-diagnostic HCC in an at-risk liver?",
+    "system": "Liver biopsy",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Why might biopsy be avoided for imaging-diagnostic HCC in an at-risk liver?",
+        "answer": "It may add risk without changing diagnosis. Biopsy remains useful when diagnosis is uncertain."
+      }
+    ],
+    "options": [
+      {
+        "text": "It may add risk without changing diagnosis",
+        "correct": true
+      },
+      {
+        "text": "Histology is always impossible",
+        "correct": false
+      },
+      {
+        "text": "All biopsies spread cancer",
+        "correct": false
+      },
+      {
+        "text": "Imaging never works",
+        "correct": false
+      }
+    ],
+    "explanation": "Biopsy remains useful when diagnosis is uncertain.",
+    "guideline": "BSG/RCR/RCP liver biopsy guideline 2020, reviewed 2024\nhttps://www.bsg.org.uk/clinical-resource/guidelines-on-the-use-of-liver-biopsy/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPBIOPSY-Q023",
+    "kind": "mcq",
+    "title": "What is a specific advantage of transjugular access?",
+    "scenario": "What is a specific advantage of transjugular access?",
+    "system": "Liver biopsy",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is a specific advantage of transjugular access?",
+        "answer": "Hepatic venous pressure measurement can be combined. It can assess haemodynamics and obtain tissue."
+      }
+    ],
+    "options": [
+      {
+        "text": "Hepatic venous pressure measurement can be combined",
+        "correct": true
+      },
+      {
+        "text": "It needs no expertise",
+        "correct": false
+      },
+      {
+        "text": "It has zero complications",
+        "correct": false
+      },
+      {
+        "text": "It removes all ascites",
+        "correct": false
+      }
+    ],
+    "explanation": "It can assess haemodynamics and obtain tissue.",
+    "guideline": "BSG/RCR/RCP liver biopsy guideline 2020, reviewed 2024\nhttps://www.bsg.org.uk/clinical-resource/guidelines-on-the-use-of-liver-biopsy/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPBIOPSY-Q024",
+    "kind": "mcq",
+    "title": "What is needed after an outpatient biopsy?",
+    "scenario": "What is needed after an outpatient biopsy?",
+    "system": "Liver biopsy",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is needed after an outpatient biopsy?",
+        "answer": "Observation and clear return precautions. Follow local monitoring protocol."
+      }
+    ],
+    "options": [
+      {
+        "text": "Observation and clear return precautions",
+        "correct": true
+      },
+      {
+        "text": "Immediate strenuous exercise",
+        "correct": false
+      },
+      {
+        "text": "No contact instructions",
+        "correct": false
+      },
+      {
+        "text": "Automatic discharge regardless of pain",
+        "correct": false
+      }
+    ],
+    "explanation": "Follow local monitoring protocol.",
+    "guideline": "BSG/RCR/RCP liver biopsy guideline 2020, reviewed 2024\nhttps://www.bsg.org.uk/clinical-resource/guidelines-on-the-use-of-liver-biopsy/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPBIOPSY-Q025",
+    "kind": "mcq",
+    "title": "Should biopsy results be interpreted without medication and viral history?",
+    "scenario": "Should biopsy results be interpreted without medication and viral history?",
+    "system": "Liver biopsy",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Should biopsy results be interpreted without medication and viral history?",
+        "answer": "No. Many injury patterns overlap."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes",
+        "correct": false
+      },
+      {
+        "text": "Only histology matters",
+        "correct": false
+      },
+      {
+        "text": "Only specimen length matters",
+        "correct": false
+      }
+    ],
+    "explanation": "Many injury patterns overlap.",
+    "guideline": "BSG/RCR/RCP liver biopsy guideline 2020, reviewed 2024\nhttps://www.bsg.org.uk/clinical-resource/guidelines-on-the-use-of-liver-biopsy/\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  }
+]

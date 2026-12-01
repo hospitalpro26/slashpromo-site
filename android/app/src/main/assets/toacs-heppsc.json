@@ -1,0 +1,1285 @@
+[
+  {
+    "id": "SV-HEPPSC-T01",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Primary sclerosing cholangitis · Main topic & pathology",
+    "scenario": "Main topic & pathology",
+    "system": "Primary sclerosing cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Main topic & pathology — explain the approach",
+        "answer": "PSC causes inflammatory biliary strictures and is closely associated with IBD. MRCP usually establishes large-duct disease; biopsy helps in small-duct disease or AIH overlap. Exclude IgG4-related and secondary cholangiopathies. Care includes biliary obstruction/infection, colorectal and hepatobiliary malignancy surveillance, and transplant assessment."
+      },
+      {
+        "question": "What characterizes PSC?",
+        "answer": "Inflammatory fibrosis and stricturing of bile ducts. Large and/or small ducts may be involved."
+      },
+      {
+        "question": "Which disease is strongly associated with PSC?",
+        "answer": "Inflammatory bowel disease. Ulcerative colitis is a classic association."
+      },
+      {
+        "question": "What is preferred initial cholangiographic imaging?",
+        "answer": "MRCP. MRCP is noninvasive and maps biliary strictures."
+      },
+      {
+        "question": "What is a typical cholangiographic appearance?",
+        "answer": "Multifocal strictures with intervening dilatation. The beaded pattern supports large-duct PSC."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What characterizes PSC? → Inflammatory fibrosis and stricturing of bile ducts",
+        "correct": true,
+        "explanation": "Correct answer: Inflammatory fibrosis and stricturing of bile ducts. Large and/or small ducts may be involved."
+      },
+      {
+        "text": "Which disease is strongly associated with PSC? → Only asthma",
+        "correct": false,
+        "explanation": "Correct answer: Inflammatory bowel disease. Ulcerative colitis is a classic association."
+      },
+      {
+        "text": "What is preferred initial cholangiographic imaging? → MRCP",
+        "correct": true,
+        "explanation": "Correct answer: MRCP. MRCP is noninvasive and maps biliary strictures."
+      },
+      {
+        "text": "What is a typical cholangiographic appearance? → One renal stone",
+        "correct": false,
+        "explanation": "Correct answer: Multifocal strictures with intervening dilatation. The beaded pattern supports large-duct PSC."
+      }
+    ],
+    "guideline": "AASLD PSC/cholangiocarcinoma 2022 guidance\nhttps://doi.org/10.1002/hep.32771\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPSC-T02",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Primary sclerosing cholangitis · Investigations & diagnosis",
+    "scenario": "Investigations & diagnosis",
+    "system": "Primary sclerosing cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What defines small-duct PSC?",
+        "answer": "Compatible histology with normal cholangiography. Biopsy is important in this setting."
+      },
+      {
+        "question": "Which alternative cholangiopathy should be excluded?",
+        "answer": "IgG4-related sclerosing cholangitis. IgG4 disease can respond to steroids."
+      },
+      {
+        "question": "Is p-ANCA diagnostic by itself?",
+        "answer": "No. Autoantibodies lack sufficient specificity."
+      },
+      {
+        "question": "What is the role of liver biopsy in classic large-duct PSC?",
+        "answer": "Not routinely required unless overlap or uncertainty. Biopsy is useful for small-duct disease and AIH overlap."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What defines small-duct PSC? → Compatible histology with normal cholangiography",
+        "correct": true,
+        "explanation": "Correct answer: Compatible histology with normal cholangiography. Biopsy is important in this setting."
+      },
+      {
+        "text": "Which alternative cholangiopathy should be excluded? → Only Gilbert syndrome",
+        "correct": false,
+        "explanation": "Correct answer: IgG4-related sclerosing cholangitis. IgG4 disease can respond to steroids."
+      },
+      {
+        "text": "Is p-ANCA diagnostic by itself? → No",
+        "correct": true,
+        "explanation": "Correct answer: No. Autoantibodies lack sufficient specificity."
+      },
+      {
+        "text": "What is the role of liver biopsy in classic large-duct PSC? → Mandatory every month",
+        "correct": false,
+        "explanation": "Correct answer: Not routinely required unless overlap or uncertainty. Biopsy is useful for small-duct disease and AIH overlap."
+      }
+    ],
+    "guideline": "AASLD PSC/cholangiocarcinoma 2022 guidance\nhttps://doi.org/10.1002/hep.32771\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPSC-T03",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Primary sclerosing cholangitis · Exam approach",
+    "scenario": "Exam approach",
+    "system": "Primary sclerosing cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Exam approach — explain the approach",
+        "answer": "In the exam: cholestasis plus IBD history → MRCP and IgG4/secondary-cause assessment → biopsy only when indicated → evaluate concerning strictures for infection/malignancy → endoscopic therapy where needed → IBD and cancer surveillance plus transplant planning."
+      },
+      {
+        "question": "Which cancer risk is increased?",
+        "answer": "Cholangiocarcinoma. Biliary malignancy surveillance is important."
+      },
+      {
+        "question": "What new symptom should raise concern for a relevant stricture or cancer?",
+        "answer": "Worsening jaundice or weight loss. Prompt imaging and specialist assessment are needed."
+      },
+      {
+        "question": "When is ERCP appropriate?",
+        "answer": "Therapeutic intervention or targeted sampling of concerning strictures. Balance benefit against pancreatitis/cholangitis risk."
+      },
+      {
+        "question": "What sampling may be obtained from a concerning stricture?",
+        "answer": "Brush cytology with additional testing such as FISH. Negative sampling does not completely exclude malignancy."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Which cancer risk is increased? → Cholangiocarcinoma",
+        "correct": true,
+        "explanation": "Correct answer: Cholangiocarcinoma. Biliary malignancy surveillance is important."
+      },
+      {
+        "text": "What new symptom should raise concern for a relevant stricture or cancer? → Improved appetite alone",
+        "correct": false,
+        "explanation": "Correct answer: Worsening jaundice or weight loss. Prompt imaging and specialist assessment are needed."
+      },
+      {
+        "text": "When is ERCP appropriate? → Therapeutic intervention or targeted sampling of concerning strictures",
+        "correct": true,
+        "explanation": "Correct answer: Therapeutic intervention or targeted sampling of concerning strictures. Balance benefit against pancreatitis/cholangitis risk."
+      },
+      {
+        "text": "What sampling may be obtained from a concerning stricture? → Only serum sodium",
+        "correct": false,
+        "explanation": "Correct answer: Brush cytology with additional testing such as FISH. Negative sampling does not completely exclude malignancy."
+      }
+    ],
+    "guideline": "AASLD PSC/cholangiocarcinoma 2022 guidance\nhttps://doi.org/10.1002/hep.32771\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPSC-T04",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Primary sclerosing cholangitis · Complications & safety",
+    "scenario": "Complications & safety",
+    "system": "Primary sclerosing cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which cancer risk is increased?",
+        "answer": "Cholangiocarcinoma. Biliary malignancy surveillance is important."
+      },
+      {
+        "question": "What new symptom should raise concern for a relevant stricture or cancer?",
+        "answer": "Worsening jaundice or weight loss. Prompt imaging and specialist assessment are needed."
+      },
+      {
+        "question": "What is a common treatment for a symptomatic benign relevant stricture?",
+        "answer": "Endoscopic balloon dilatation in expert care. Stenting is selective and requires timely removal plans."
+      },
+      {
+        "question": "What should fever, jaundice and right-upper-quadrant pain prompt?",
+        "answer": "Cholangitis assessment and antibiotics/drainage as indicated. Biliary sepsis can deteriorate rapidly."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Which cancer risk is increased? → Cholangiocarcinoma",
+        "correct": true,
+        "explanation": "Correct answer: Cholangiocarcinoma. Biliary malignancy surveillance is important."
+      },
+      {
+        "text": "What new symptom should raise concern for a relevant stricture or cancer? → Improved appetite alone",
+        "correct": false,
+        "explanation": "Correct answer: Worsening jaundice or weight loss. Prompt imaging and specialist assessment are needed."
+      },
+      {
+        "text": "What is a common treatment for a symptomatic benign relevant stricture? → Endoscopic balloon dilatation in expert care",
+        "correct": true,
+        "explanation": "Correct answer: Endoscopic balloon dilatation in expert care. Stenting is selective and requires timely removal plans."
+      },
+      {
+        "text": "What should fever, jaundice and right-upper-quadrant pain prompt? → Routine annual review",
+        "correct": false,
+        "explanation": "Correct answer: Cholangitis assessment and antibiotics/drainage as indicated. Biliary sepsis can deteriorate rapidly."
+      }
+    ],
+    "guideline": "AASLD PSC/cholangiocarcinoma 2022 guidance\nhttps://doi.org/10.1002/hep.32771\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPSC-T05",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Primary sclerosing cholangitis · Treatment",
+    "scenario": "Treatment",
+    "system": "Primary sclerosing cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What prophylaxis is important around ERCP in PSC?",
+        "answer": "Antibiotics according to protocol. Incomplete drainage increases cholangitis risk."
+      },
+      {
+        "question": "What is a common treatment for a symptomatic benign relevant stricture?",
+        "answer": "Endoscopic balloon dilatation in expert care. Stenting is selective and requires timely removal plans."
+      },
+      {
+        "question": "What should fever, jaundice and right-upper-quadrant pain prompt?",
+        "answer": "Cholangitis assessment and antibiotics/drainage as indicated. Biliary sepsis can deteriorate rapidly."
+      },
+      {
+        "question": "Does any medicine reliably cure PSC?",
+        "answer": "No. Management focuses on complications, selected therapy and transplantation."
+      },
+      {
+        "question": "What is the concern with high-dose UDCA in PSC?",
+        "answer": "Potential harm without proven survival benefit. Avoid assuming PBC dosing evidence applies to PSC."
+      },
+      {
+        "question": "When may moderate-dose UDCA be considered under AASLD guidance?",
+        "answer": "Selected patients with persistently raised ALP/GGT and meaningful response monitoring. Practice differs; continue only with appropriate benefit and specialist review."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What prophylaxis is important around ERCP in PSC? → Antibiotics according to protocol",
+        "correct": true,
+        "explanation": "Correct answer: Antibiotics according to protocol. Incomplete drainage increases cholangitis risk."
+      },
+      {
+        "text": "What is a common treatment for a symptomatic benign relevant stricture? → Routine liver resection in all",
+        "correct": false,
+        "explanation": "Correct answer: Endoscopic balloon dilatation in expert care. Stenting is selective and requires timely removal plans."
+      },
+      {
+        "text": "What should fever, jaundice and right-upper-quadrant pain prompt? → Cholangitis assessment and antibiotics/drainage as indicated",
+        "correct": true,
+        "explanation": "Correct answer: Cholangitis assessment and antibiotics/drainage as indicated. Biliary sepsis can deteriorate rapidly."
+      },
+      {
+        "text": "Does any medicine reliably cure PSC? → UDCA cures all",
+        "correct": false,
+        "explanation": "Correct answer: No. Management focuses on complications, selected therapy and transplantation."
+      }
+    ],
+    "guideline": "AASLD PSC/cholangiocarcinoma 2022 guidance\nhttps://doi.org/10.1002/hep.32771\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPSC-T06",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Primary sclerosing cholangitis · Follow-up & special situations",
+    "scenario": "Follow-up & special situations",
+    "system": "Primary sclerosing cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What colon evaluation is needed at PSC diagnosis?",
+        "answer": "Ileocolonoscopy with biopsies for IBD. PSC-associated IBD can be subtle."
+      },
+      {
+        "question": "What colorectal surveillance applies with PSC-IBD?",
+        "answer": "Frequent surveillance, generally every 1–2 years per guidance. Cancer risk exceeds that of ordinary population screening."
+      },
+      {
+        "question": "Which gallbladder finding deserves careful assessment?",
+        "answer": "Polyp or mass. Malignancy risk changes management thresholds."
+      },
+      {
+        "question": "What is commonly used for adult PSC cancer surveillance?",
+        "answer": "Periodic MRI/MRCP with or without CA19-9 according to guidance. CA19-9 is imperfect and not diagnostic alone."
+      },
+      {
+        "question": "Does a raised CA19-9 prove cholangiocarcinoma?",
+        "answer": "No. Cholangitis and obstruction can elevate it."
+      },
+      {
+        "question": "When is transplant evaluation appropriate?",
+        "answer": "Decompensation, recurrent severe cholangitis or other accepted indications. Selected perihilar cancer protocols are centre-specific."
+      },
+      {
+        "question": "Can PSC recur after transplantation?",
+        "answer": "Yes. Long-term graft and IBD follow-up remain necessary."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What colon evaluation is needed at PSC diagnosis? → Ileocolonoscopy with biopsies for IBD",
+        "correct": true,
+        "explanation": "Correct answer: Ileocolonoscopy with biopsies for IBD. PSC-associated IBD can be subtle."
+      },
+      {
+        "text": "What colorectal surveillance applies with PSC-IBD? → Once in a lifetime",
+        "correct": false,
+        "explanation": "Correct answer: Frequent surveillance, generally every 1–2 years per guidance. Cancer risk exceeds that of ordinary population screening."
+      },
+      {
+        "text": "Which gallbladder finding deserves careful assessment? → Polyp or mass",
+        "correct": true,
+        "explanation": "Correct answer: Polyp or mass. Malignancy risk changes management thresholds."
+      },
+      {
+        "text": "What is commonly used for adult PSC cancer surveillance? → Daily ERCP",
+        "correct": false,
+        "explanation": "Correct answer: Periodic MRI/MRCP with or without CA19-9 according to guidance. CA19-9 is imperfect and not diagnostic alone."
+      }
+    ],
+    "guideline": "AASLD PSC/cholangiocarcinoma 2022 guidance\nhttps://doi.org/10.1002/hep.32771\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPSC-T07",
+    "kind": "topic",
+    "section": "guidelines",
+    "title": "Primary sclerosing cholangitis · Guidelines & exam pearls",
+    "scenario": "Guidelines & exam pearls",
+    "system": "Primary sclerosing cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which guidance supports this card, and what are its limits?",
+        "answer": "AASLD PSC/cholangiocarcinoma 2022 guidance. Reviewed 1 December 2026. This is a dated study summary, not a claim that every recommendation is universal. Check local availability, contraindications and newer guidance before prescribing.\nhttps://doi.org/10.1002/hep.32771"
+      },
+      {
+        "question": "What is preferred initial cholangiographic imaging?",
+        "answer": "MRCP. MRCP is noninvasive and maps biliary strictures."
+      },
+      {
+        "question": "Which alternative cholangiopathy should be excluded?",
+        "answer": "IgG4-related sclerosing cholangitis. IgG4 disease can respond to steroids."
+      },
+      {
+        "question": "Does any medicine reliably cure PSC?",
+        "answer": "No. Management focuses on complications, selected therapy and transplantation."
+      },
+      {
+        "question": "What is the concern with high-dose UDCA in PSC?",
+        "answer": "Potential harm without proven survival benefit. Avoid assuming PBC dosing evidence applies to PSC."
+      },
+      {
+        "question": "When may moderate-dose UDCA be considered under AASLD guidance?",
+        "answer": "Selected patients with persistently raised ALP/GGT and meaningful response monitoring. Practice differs; continue only with appropriate benefit and specialist review."
+      },
+      {
+        "question": "What colorectal surveillance applies with PSC-IBD?",
+        "answer": "Frequent surveillance, generally every 1–2 years per guidance. Cancer risk exceeds that of ordinary population screening."
+      },
+      {
+        "question": "What is commonly used for adult PSC cancer surveillance?",
+        "answer": "Periodic MRI/MRCP with or without CA19-9 according to guidance. CA19-9 is imperfect and not diagnostic alone."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What is preferred initial cholangiographic imaging? → MRCP",
+        "correct": true,
+        "explanation": "Correct answer: MRCP. MRCP is noninvasive and maps biliary strictures."
+      },
+      {
+        "text": "Which alternative cholangiopathy should be excluded? → Only Gilbert syndrome",
+        "correct": false,
+        "explanation": "Correct answer: IgG4-related sclerosing cholangitis. IgG4 disease can respond to steroids."
+      },
+      {
+        "text": "Does any medicine reliably cure PSC? → No",
+        "correct": true,
+        "explanation": "Correct answer: No. Management focuses on complications, selected therapy and transplantation."
+      },
+      {
+        "text": "What is the concern with high-dose UDCA in PSC? → Guaranteed cure",
+        "correct": false,
+        "explanation": "Correct answer: Potential harm without proven survival benefit. Avoid assuming PBC dosing evidence applies to PSC."
+      }
+    ],
+    "guideline": "AASLD PSC/cholangiocarcinoma 2022 guidance\nhttps://doi.org/10.1002/hep.32771\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPSC-Q001",
+    "kind": "mcq",
+    "title": "What characterizes PSC?",
+    "scenario": "What characterizes PSC?",
+    "system": "Primary sclerosing cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What characterizes PSC?",
+        "answer": "Inflammatory fibrosis and stricturing of bile ducts. Large and/or small ducts may be involved."
+      }
+    ],
+    "options": [
+      {
+        "text": "Inflammatory fibrosis and stricturing of bile ducts",
+        "correct": true
+      },
+      {
+        "text": "Only fatty hepatocytes",
+        "correct": false
+      },
+      {
+        "text": "Only portal vein clot",
+        "correct": false
+      },
+      {
+        "text": "Only hepatocyte iron",
+        "correct": false
+      }
+    ],
+    "explanation": "Large and/or small ducts may be involved.",
+    "guideline": "AASLD PSC/cholangiocarcinoma 2022 guidance\nhttps://doi.org/10.1002/hep.32771\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPSC-Q002",
+    "kind": "mcq",
+    "title": "Which disease is strongly associated with PSC?",
+    "scenario": "Which disease is strongly associated with PSC?",
+    "system": "Primary sclerosing cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which disease is strongly associated with PSC?",
+        "answer": "Inflammatory bowel disease. Ulcerative colitis is a classic association."
+      }
+    ],
+    "options": [
+      {
+        "text": "Inflammatory bowel disease",
+        "correct": true
+      },
+      {
+        "text": "Only asthma",
+        "correct": false
+      },
+      {
+        "text": "Only gout",
+        "correct": false
+      },
+      {
+        "text": "Only migraine",
+        "correct": false
+      }
+    ],
+    "explanation": "Ulcerative colitis is a classic association.",
+    "guideline": "AASLD PSC/cholangiocarcinoma 2022 guidance\nhttps://doi.org/10.1002/hep.32771\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPSC-Q003",
+    "kind": "mcq",
+    "title": "What is preferred initial cholangiographic imaging?",
+    "scenario": "What is preferred initial cholangiographic imaging?",
+    "system": "Primary sclerosing cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is preferred initial cholangiographic imaging?",
+        "answer": "MRCP. MRCP is noninvasive and maps biliary strictures."
+      }
+    ],
+    "options": [
+      {
+        "text": "MRCP",
+        "correct": true
+      },
+      {
+        "text": "Diagnostic ERCP for everyone",
+        "correct": false
+      },
+      {
+        "text": "Skull CT",
+        "correct": false
+      },
+      {
+        "text": "Barium swallow",
+        "correct": false
+      }
+    ],
+    "explanation": "MRCP is noninvasive and maps biliary strictures.",
+    "guideline": "AASLD PSC/cholangiocarcinoma 2022 guidance\nhttps://doi.org/10.1002/hep.32771\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPSC-Q004",
+    "kind": "mcq",
+    "title": "What is a typical cholangiographic appearance?",
+    "scenario": "What is a typical cholangiographic appearance?",
+    "system": "Primary sclerosing cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is a typical cholangiographic appearance?",
+        "answer": "Multifocal strictures with intervening dilatation. The beaded pattern supports large-duct PSC."
+      }
+    ],
+    "options": [
+      {
+        "text": "Multifocal strictures with intervening dilatation",
+        "correct": true
+      },
+      {
+        "text": "One renal stone",
+        "correct": false
+      },
+      {
+        "text": "Uniform normal ducts always",
+        "correct": false
+      },
+      {
+        "text": "Only gallbladder gas",
+        "correct": false
+      }
+    ],
+    "explanation": "The beaded pattern supports large-duct PSC.",
+    "guideline": "AASLD PSC/cholangiocarcinoma 2022 guidance\nhttps://doi.org/10.1002/hep.32771\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPSC-Q005",
+    "kind": "mcq",
+    "title": "What defines small-duct PSC?",
+    "scenario": "What defines small-duct PSC?",
+    "system": "Primary sclerosing cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What defines small-duct PSC?",
+        "answer": "Compatible histology with normal cholangiography. Biopsy is important in this setting."
+      }
+    ],
+    "options": [
+      {
+        "text": "Compatible histology with normal cholangiography",
+        "correct": true
+      },
+      {
+        "text": "Normal histology and obstructed main duct",
+        "correct": false
+      },
+      {
+        "text": "Only positive AMA",
+        "correct": false
+      },
+      {
+        "text": "Only gallstones",
+        "correct": false
+      }
+    ],
+    "explanation": "Biopsy is important in this setting.",
+    "guideline": "AASLD PSC/cholangiocarcinoma 2022 guidance\nhttps://doi.org/10.1002/hep.32771\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPSC-Q006",
+    "kind": "mcq",
+    "title": "Which alternative cholangiopathy should be excluded?",
+    "scenario": "Which alternative cholangiopathy should be excluded?",
+    "system": "Primary sclerosing cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which alternative cholangiopathy should be excluded?",
+        "answer": "IgG4-related sclerosing cholangitis. IgG4 disease can respond to steroids."
+      }
+    ],
+    "options": [
+      {
+        "text": "IgG4-related sclerosing cholangitis",
+        "correct": true
+      },
+      {
+        "text": "Only Gilbert syndrome",
+        "correct": false
+      },
+      {
+        "text": "Only haemolysis",
+        "correct": false
+      },
+      {
+        "text": "Only HAV immunity",
+        "correct": false
+      }
+    ],
+    "explanation": "IgG4 disease can respond to steroids.",
+    "guideline": "AASLD PSC/cholangiocarcinoma 2022 guidance\nhttps://doi.org/10.1002/hep.32771\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPSC-Q007",
+    "kind": "mcq",
+    "title": "Is p-ANCA diagnostic by itself?",
+    "scenario": "Is p-ANCA diagnostic by itself?",
+    "system": "Primary sclerosing cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Is p-ANCA diagnostic by itself?",
+        "answer": "No. Autoantibodies lack sufficient specificity."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes",
+        "correct": false
+      },
+      {
+        "text": "Only if high titre",
+        "correct": false
+      },
+      {
+        "text": "Only in men",
+        "correct": false
+      }
+    ],
+    "explanation": "Autoantibodies lack sufficient specificity.",
+    "guideline": "AASLD PSC/cholangiocarcinoma 2022 guidance\nhttps://doi.org/10.1002/hep.32771\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPSC-Q008",
+    "kind": "mcq",
+    "title": "What is the role of liver biopsy in classic large-duct PSC?",
+    "scenario": "What is the role of liver biopsy in classic large-duct PSC?",
+    "system": "Primary sclerosing cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the role of liver biopsy in classic large-duct PSC?",
+        "answer": "Not routinely required unless overlap or uncertainty. Biopsy is useful for small-duct disease and AIH overlap."
+      }
+    ],
+    "options": [
+      {
+        "text": "Not routinely required unless overlap or uncertainty",
+        "correct": true
+      },
+      {
+        "text": "Mandatory every month",
+        "correct": false
+      },
+      {
+        "text": "Never useful",
+        "correct": false
+      },
+      {
+        "text": "Replaces MRCP",
+        "correct": false
+      }
+    ],
+    "explanation": "Biopsy is useful for small-duct disease and AIH overlap.",
+    "guideline": "AASLD PSC/cholangiocarcinoma 2022 guidance\nhttps://doi.org/10.1002/hep.32771\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPSC-Q009",
+    "kind": "mcq",
+    "title": "Which cancer risk is increased?",
+    "scenario": "Which cancer risk is increased?",
+    "system": "Primary sclerosing cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which cancer risk is increased?",
+        "answer": "Cholangiocarcinoma. Biliary malignancy surveillance is important."
+      }
+    ],
+    "options": [
+      {
+        "text": "Cholangiocarcinoma",
+        "correct": true
+      },
+      {
+        "text": "Only melanoma",
+        "correct": false
+      },
+      {
+        "text": "Only thyroid cancer",
+        "correct": false
+      },
+      {
+        "text": "No cancer",
+        "correct": false
+      }
+    ],
+    "explanation": "Biliary malignancy surveillance is important.",
+    "guideline": "AASLD PSC/cholangiocarcinoma 2022 guidance\nhttps://doi.org/10.1002/hep.32771\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPSC-Q010",
+    "kind": "mcq",
+    "title": "What new symptom should raise concern for a relevant stricture or cancer?",
+    "scenario": "What new symptom should raise concern for a relevant stricture or cancer?",
+    "system": "Primary sclerosing cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What new symptom should raise concern for a relevant stricture or cancer?",
+        "answer": "Worsening jaundice or weight loss. Prompt imaging and specialist assessment are needed."
+      }
+    ],
+    "options": [
+      {
+        "text": "Worsening jaundice or weight loss",
+        "correct": true
+      },
+      {
+        "text": "Improved appetite alone",
+        "correct": false
+      },
+      {
+        "text": "Stable normal tests",
+        "correct": false
+      },
+      {
+        "text": "Past vaccination",
+        "correct": false
+      }
+    ],
+    "explanation": "Prompt imaging and specialist assessment are needed.",
+    "guideline": "AASLD PSC/cholangiocarcinoma 2022 guidance\nhttps://doi.org/10.1002/hep.32771\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPSC-Q011",
+    "kind": "mcq",
+    "title": "When is ERCP appropriate?",
+    "scenario": "When is ERCP appropriate?",
+    "system": "Primary sclerosing cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "When is ERCP appropriate?",
+        "answer": "Therapeutic intervention or targeted sampling of concerning strictures. Balance benefit against pancreatitis/cholangitis risk."
+      }
+    ],
+    "options": [
+      {
+        "text": "Therapeutic intervention or targeted sampling of concerning strictures",
+        "correct": true
+      },
+      {
+        "text": "Routine first test in every asymptomatic patient",
+        "correct": false
+      },
+      {
+        "text": "Never",
+        "correct": false
+      },
+      {
+        "text": "Only for HCV",
+        "correct": false
+      }
+    ],
+    "explanation": "Balance benefit against pancreatitis/cholangitis risk.",
+    "guideline": "AASLD PSC/cholangiocarcinoma 2022 guidance\nhttps://doi.org/10.1002/hep.32771\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPSC-Q012",
+    "kind": "mcq",
+    "title": "What sampling may be obtained from a concerning stricture?",
+    "scenario": "What sampling may be obtained from a concerning stricture?",
+    "system": "Primary sclerosing cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What sampling may be obtained from a concerning stricture?",
+        "answer": "Brush cytology with additional testing such as FISH. Negative sampling does not completely exclude malignancy."
+      }
+    ],
+    "options": [
+      {
+        "text": "Brush cytology with additional testing such as FISH",
+        "correct": true
+      },
+      {
+        "text": "Only serum sodium",
+        "correct": false
+      },
+      {
+        "text": "Only urine culture",
+        "correct": false
+      },
+      {
+        "text": "Only anti-HBs",
+        "correct": false
+      }
+    ],
+    "explanation": "Negative sampling does not completely exclude malignancy.",
+    "guideline": "AASLD PSC/cholangiocarcinoma 2022 guidance\nhttps://doi.org/10.1002/hep.32771\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPSC-Q013",
+    "kind": "mcq",
+    "title": "What prophylaxis is important around ERCP in PSC?",
+    "scenario": "What prophylaxis is important around ERCP in PSC?",
+    "system": "Primary sclerosing cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What prophylaxis is important around ERCP in PSC?",
+        "answer": "Antibiotics according to protocol. Incomplete drainage increases cholangitis risk."
+      }
+    ],
+    "options": [
+      {
+        "text": "Antibiotics according to protocol",
+        "correct": true
+      },
+      {
+        "text": "Ribavirin",
+        "correct": false
+      },
+      {
+        "text": "HBIG",
+        "correct": false
+      },
+      {
+        "text": "No infection planning",
+        "correct": false
+      }
+    ],
+    "explanation": "Incomplete drainage increases cholangitis risk.",
+    "guideline": "AASLD PSC/cholangiocarcinoma 2022 guidance\nhttps://doi.org/10.1002/hep.32771\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPSC-Q014",
+    "kind": "mcq",
+    "title": "What is a common treatment for a symptomatic benign relevant stricture?",
+    "scenario": "What is a common treatment for a symptomatic benign relevant stricture?",
+    "system": "Primary sclerosing cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is a common treatment for a symptomatic benign relevant stricture?",
+        "answer": "Endoscopic balloon dilatation in expert care. Stenting is selective and requires timely removal plans."
+      }
+    ],
+    "options": [
+      {
+        "text": "Endoscopic balloon dilatation in expert care",
+        "correct": true
+      },
+      {
+        "text": "Routine liver resection in all",
+        "correct": false
+      },
+      {
+        "text": "No intervention despite sepsis",
+        "correct": false
+      },
+      {
+        "text": "Oral antacid alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Stenting is selective and requires timely removal plans.",
+    "guideline": "AASLD PSC/cholangiocarcinoma 2022 guidance\nhttps://doi.org/10.1002/hep.32771\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPSC-Q015",
+    "kind": "mcq",
+    "title": "What should fever, jaundice and right-upper-quadrant pain prompt?",
+    "scenario": "What should fever, jaundice and right-upper-quadrant pain prompt?",
+    "system": "Primary sclerosing cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What should fever, jaundice and right-upper-quadrant pain prompt?",
+        "answer": "Cholangitis assessment and antibiotics/drainage as indicated. Biliary sepsis can deteriorate rapidly."
+      }
+    ],
+    "options": [
+      {
+        "text": "Cholangitis assessment and antibiotics/drainage as indicated",
+        "correct": true
+      },
+      {
+        "text": "Routine annual review",
+        "correct": false
+      },
+      {
+        "text": "Steroids alone",
+        "correct": false
+      },
+      {
+        "text": "No cultures",
+        "correct": false
+      }
+    ],
+    "explanation": "Biliary sepsis can deteriorate rapidly.",
+    "guideline": "AASLD PSC/cholangiocarcinoma 2022 guidance\nhttps://doi.org/10.1002/hep.32771\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPSC-Q016",
+    "kind": "mcq",
+    "title": "Does any medicine reliably cure PSC?",
+    "scenario": "Does any medicine reliably cure PSC?",
+    "system": "Primary sclerosing cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Does any medicine reliably cure PSC?",
+        "answer": "No. Management focuses on complications, selected therapy and transplantation."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "UDCA cures all",
+        "correct": false
+      },
+      {
+        "text": "Ribavirin cures all",
+        "correct": false
+      },
+      {
+        "text": "Prednisone cures all",
+        "correct": false
+      }
+    ],
+    "explanation": "Management focuses on complications, selected therapy and transplantation.",
+    "guideline": "AASLD PSC/cholangiocarcinoma 2022 guidance\nhttps://doi.org/10.1002/hep.32771\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPSC-Q017",
+    "kind": "mcq",
+    "title": "What is the concern with high-dose UDCA in PSC?",
+    "scenario": "What is the concern with high-dose UDCA in PSC?",
+    "system": "Primary sclerosing cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the concern with high-dose UDCA in PSC?",
+        "answer": "Potential harm without proven survival benefit. Avoid assuming PBC dosing evidence applies to PSC."
+      }
+    ],
+    "options": [
+      {
+        "text": "Potential harm without proven survival benefit",
+        "correct": true
+      },
+      {
+        "text": "Guaranteed cure",
+        "correct": false
+      },
+      {
+        "text": "No adverse effects",
+        "correct": false
+      },
+      {
+        "text": "It replaces surveillance",
+        "correct": false
+      }
+    ],
+    "explanation": "Avoid assuming PBC dosing evidence applies to PSC.",
+    "guideline": "AASLD PSC/cholangiocarcinoma 2022 guidance\nhttps://doi.org/10.1002/hep.32771\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPSC-Q018",
+    "kind": "mcq",
+    "title": "When may moderate-dose UDCA be considered under AASLD guidance?",
+    "scenario": "When may moderate-dose UDCA be considered under AASLD guidance?",
+    "system": "Primary sclerosing cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "When may moderate-dose UDCA be considered under AASLD guidance?",
+        "answer": "Selected patients with persistently raised ALP/GGT and meaningful response monitoring. Practice differs; continue only with appropriate benefit and specialist review."
+      }
+    ],
+    "options": [
+      {
+        "text": "Selected patients with persistently raised ALP/GGT and meaningful response monitoring",
+        "correct": true
+      },
+      {
+        "text": "Every patient at very high dose",
+        "correct": false
+      },
+      {
+        "text": "Only after transplant",
+        "correct": false
+      },
+      {
+        "text": "Never monitor response",
+        "correct": false
+      }
+    ],
+    "explanation": "Practice differs; continue only with appropriate benefit and specialist review.",
+    "guideline": "AASLD PSC/cholangiocarcinoma 2022 guidance\nhttps://doi.org/10.1002/hep.32771\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPSC-Q019",
+    "kind": "mcq",
+    "title": "What colon evaluation is needed at PSC diagnosis?",
+    "scenario": "What colon evaluation is needed at PSC diagnosis?",
+    "system": "Primary sclerosing cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What colon evaluation is needed at PSC diagnosis?",
+        "answer": "Ileocolonoscopy with biopsies for IBD. PSC-associated IBD can be subtle."
+      }
+    ],
+    "options": [
+      {
+        "text": "Ileocolonoscopy with biopsies for IBD",
+        "correct": true
+      },
+      {
+        "text": "Only stool occult blood",
+        "correct": false
+      },
+      {
+        "text": "No assessment if asymptomatic",
+        "correct": false
+      },
+      {
+        "text": "Only abdominal X-ray",
+        "correct": false
+      }
+    ],
+    "explanation": "PSC-associated IBD can be subtle.",
+    "guideline": "AASLD PSC/cholangiocarcinoma 2022 guidance\nhttps://doi.org/10.1002/hep.32771\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPSC-Q020",
+    "kind": "mcq",
+    "title": "What colorectal surveillance applies with PSC-IBD?",
+    "scenario": "What colorectal surveillance applies with PSC-IBD?",
+    "system": "Primary sclerosing cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What colorectal surveillance applies with PSC-IBD?",
+        "answer": "Frequent surveillance, generally every 1–2 years per guidance. Cancer risk exceeds that of ordinary population screening."
+      }
+    ],
+    "options": [
+      {
+        "text": "Frequent surveillance, generally every 1–2 years per guidance",
+        "correct": true
+      },
+      {
+        "text": "Once in a lifetime",
+        "correct": false
+      },
+      {
+        "text": "Only after age 90",
+        "correct": false
+      },
+      {
+        "text": "No surveillance",
+        "correct": false
+      }
+    ],
+    "explanation": "Cancer risk exceeds that of ordinary population screening.",
+    "guideline": "AASLD PSC/cholangiocarcinoma 2022 guidance\nhttps://doi.org/10.1002/hep.32771\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPSC-Q021",
+    "kind": "mcq",
+    "title": "Which gallbladder finding deserves careful assessment?",
+    "scenario": "Which gallbladder finding deserves careful assessment?",
+    "system": "Primary sclerosing cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which gallbladder finding deserves careful assessment?",
+        "answer": "Polyp or mass. Malignancy risk changes management thresholds."
+      }
+    ],
+    "options": [
+      {
+        "text": "Polyp or mass",
+        "correct": true
+      },
+      {
+        "text": "Normal fasting gallbladder",
+        "correct": false
+      },
+      {
+        "text": "No gallbladder abnormality",
+        "correct": false
+      },
+      {
+        "text": "Only prior vaccination",
+        "correct": false
+      }
+    ],
+    "explanation": "Malignancy risk changes management thresholds.",
+    "guideline": "AASLD PSC/cholangiocarcinoma 2022 guidance\nhttps://doi.org/10.1002/hep.32771\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPSC-Q022",
+    "kind": "mcq",
+    "title": "What is commonly used for adult PSC cancer surveillance?",
+    "scenario": "What is commonly used for adult PSC cancer surveillance?",
+    "system": "Primary sclerosing cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is commonly used for adult PSC cancer surveillance?",
+        "answer": "Periodic MRI/MRCP with or without CA19-9 according to guidance. CA19-9 is imperfect and not diagnostic alone."
+      }
+    ],
+    "options": [
+      {
+        "text": "Periodic MRI/MRCP with or without CA19-9 according to guidance",
+        "correct": true
+      },
+      {
+        "text": "Daily ERCP",
+        "correct": false
+      },
+      {
+        "text": "Only ALT",
+        "correct": false
+      },
+      {
+        "text": "No imaging",
+        "correct": false
+      }
+    ],
+    "explanation": "CA19-9 is imperfect and not diagnostic alone.",
+    "guideline": "AASLD PSC/cholangiocarcinoma 2022 guidance\nhttps://doi.org/10.1002/hep.32771\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPSC-Q023",
+    "kind": "mcq",
+    "title": "Does a raised CA19-9 prove cholangiocarcinoma?",
+    "scenario": "Does a raised CA19-9 prove cholangiocarcinoma?",
+    "system": "Primary sclerosing cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Does a raised CA19-9 prove cholangiocarcinoma?",
+        "answer": "No. Cholangitis and obstruction can elevate it."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes always",
+        "correct": false
+      },
+      {
+        "text": "Only above normal once",
+        "correct": false
+      },
+      {
+        "text": "Only in women",
+        "correct": false
+      }
+    ],
+    "explanation": "Cholangitis and obstruction can elevate it.",
+    "guideline": "AASLD PSC/cholangiocarcinoma 2022 guidance\nhttps://doi.org/10.1002/hep.32771\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPSC-Q024",
+    "kind": "mcq",
+    "title": "When is transplant evaluation appropriate?",
+    "scenario": "When is transplant evaluation appropriate?",
+    "system": "Primary sclerosing cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "When is transplant evaluation appropriate?",
+        "answer": "Decompensation, recurrent severe cholangitis or other accepted indications. Selected perihilar cancer protocols are centre-specific."
+      }
+    ],
+    "options": [
+      {
+        "text": "Decompensation, recurrent severe cholangitis or other accepted indications",
+        "correct": true
+      },
+      {
+        "text": "Every isolated p-ANCA",
+        "correct": false
+      },
+      {
+        "text": "Every mild itch",
+        "correct": false
+      },
+      {
+        "text": "Only after 20 years",
+        "correct": false
+      }
+    ],
+    "explanation": "Selected perihilar cancer protocols are centre-specific.",
+    "guideline": "AASLD PSC/cholangiocarcinoma 2022 guidance\nhttps://doi.org/10.1002/hep.32771\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPPSC-Q025",
+    "kind": "mcq",
+    "title": "Can PSC recur after transplantation?",
+    "scenario": "Can PSC recur after transplantation?",
+    "system": "Primary sclerosing cholangitis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Can PSC recur after transplantation?",
+        "answer": "Yes. Long-term graft and IBD follow-up remain necessary."
+      }
+    ],
+    "options": [
+      {
+        "text": "Yes",
+        "correct": true
+      },
+      {
+        "text": "Never",
+        "correct": false
+      },
+      {
+        "text": "Only if HAV positive",
+        "correct": false
+      },
+      {
+        "text": "Only after stopping UDCA",
+        "correct": false
+      }
+    ],
+    "explanation": "Long-term graft and IBD follow-up remain necessary.",
+    "guideline": "AASLD PSC/cholangiocarcinoma 2022 guidance\nhttps://doi.org/10.1002/hep.32771\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  }
+]

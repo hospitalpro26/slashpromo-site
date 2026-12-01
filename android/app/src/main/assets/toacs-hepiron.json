@@ -1,0 +1,1277 @@
+[
+  {
+    "id": "SV-HEPIRON-T01",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Haemochromatosis · Main topic & pathology",
+    "scenario": "Main topic & pathology",
+    "system": "Haemochromatosis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Main topic & pathology — explain the approach",
+        "answer": "Haemochromatosis is pathological iron loading, often HFE-related, with hepatic, endocrine, cardiac and joint injury. Ferritin alone is nonspecific. Combine transferrin saturation, ferritin, genotype and MRI where needed. Stage fibrosis and treat suitable nonanaemic patients with phlebotomy while monitoring haemoglobin and avoiding iron deficiency."
+      },
+      {
+        "question": "Which gene commonly causes HFE haemochromatosis?",
+        "answer": "HFE. C282Y homozygosity is a major genotype in European ancestry."
+      },
+      {
+        "question": "What is the usual inheritance of HFE haemochromatosis?",
+        "answer": "Autosomal recessive. Penetrance varies substantially."
+      },
+      {
+        "question": "Which iron parameter is often elevated early?",
+        "answer": "Transferrin saturation. Assess ferritin and the clinical context too."
+      },
+      {
+        "question": "Does high ferritin alone prove iron overload?",
+        "answer": "No. Inflammation, alcohol and metabolic disease also elevate ferritin."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Which gene commonly causes HFE haemochromatosis? → HFE",
+        "correct": true,
+        "explanation": "Correct answer: HFE. C282Y homozygosity is a major genotype in European ancestry."
+      },
+      {
+        "text": "What is the usual inheritance of HFE haemochromatosis? → X-linked dominant",
+        "correct": false,
+        "explanation": "Correct answer: Autosomal recessive. Penetrance varies substantially."
+      },
+      {
+        "text": "Which iron parameter is often elevated early? → Transferrin saturation",
+        "correct": true,
+        "explanation": "Correct answer: Transferrin saturation. Assess ferritin and the clinical context too."
+      },
+      {
+        "text": "Does high ferritin alone prove iron overload? → Yes always",
+        "correct": false,
+        "explanation": "Correct answer: No. Inflammation, alcohol and metabolic disease also elevate ferritin."
+      }
+    ],
+    "guideline": "EASL haemochromatosis 2022\nhttps://doi.org/10.1016/j.jhep.2022.03.033\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPIRON-T02",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Haemochromatosis · Investigations & diagnosis",
+    "scenario": "Investigations & diagnosis",
+    "system": "Haemochromatosis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What noninvasive test can quantify hepatic iron?",
+        "answer": "MRI iron quantification. MRI helps distinguish true loading and distribution."
+      },
+      {
+        "question": "What does C282Y heterozygosity alone usually mean?",
+        "answer": "Carrier status, not automatic clinical iron overload. Assess phenotype and other causes."
+      },
+      {
+        "question": "Which finding suggests secondary iron overload?",
+        "answer": "Repeated transfusions. Iron-loading anaemias require different management."
+      },
+      {
+        "question": "What is the role of biopsy today?",
+        "answer": "Selected staging/diagnostic uncertainty. Noninvasive tools often reduce biopsy need."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What noninvasive test can quantify hepatic iron? → MRI iron quantification",
+        "correct": true,
+        "explanation": "Correct answer: MRI iron quantification. MRI helps distinguish true loading and distribution."
+      },
+      {
+        "text": "What does C282Y heterozygosity alone usually mean? → Certain severe disease",
+        "correct": false,
+        "explanation": "Correct answer: Carrier status, not automatic clinical iron overload. Assess phenotype and other causes."
+      },
+      {
+        "text": "Which finding suggests secondary iron overload? → Repeated transfusions",
+        "correct": true,
+        "explanation": "Correct answer: Repeated transfusions. Iron-loading anaemias require different management."
+      },
+      {
+        "text": "What is the role of biopsy today? → Mandatory in every genotype carrier",
+        "correct": false,
+        "explanation": "Correct answer: Selected staging/diagnostic uncertainty. Noninvasive tools often reduce biopsy need."
+      }
+    ],
+    "guideline": "EASL haemochromatosis 2022\nhttps://doi.org/10.1016/j.jhep.2022.03.033\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPIRON-T03",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Haemochromatosis · Exam approach",
+    "scenario": "Exam approach",
+    "system": "Haemochromatosis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Exam approach — explain the approach",
+        "answer": "In the exam: confirm biochemical iron loading → distinguish inflammatory ferritin from overload → genotype/MRI and fibrosis staging → assess endocrine/cardiac/joint injury → phlebotomy with haemoglobin/ferritin monitoring → family screening and HCC surveillance if advanced fibrosis."
+      },
+      {
+        "question": "Which organ complication is classic?",
+        "answer": "Diabetes mellitus. Liver, endocrine, cardiac and joint disease can occur."
+      },
+      {
+        "question": "Which joint pattern is characteristic?",
+        "answer": "Second/third MCP arthropathy. Chondrocalcinosis may accompany iron overload."
+      },
+      {
+        "question": "What endocrine complication may occur?",
+        "answer": "Hypogonadotropic hypogonadism. Pituitary iron can impair gonadal function."
+      },
+      {
+        "question": "Which cardiac manifestation can occur?",
+        "answer": "Cardiomyopathy and arrhythmias. Assess cardiac symptoms promptly."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Which organ complication is classic? → Diabetes mellitus",
+        "correct": true,
+        "explanation": "Correct answer: Diabetes mellitus. Liver, endocrine, cardiac and joint disease can occur."
+      },
+      {
+        "text": "Which joint pattern is characteristic? → Only first toe invariably",
+        "correct": false,
+        "explanation": "Correct answer: Second/third MCP arthropathy. Chondrocalcinosis may accompany iron overload."
+      },
+      {
+        "text": "What endocrine complication may occur? → Hypogonadotropic hypogonadism",
+        "correct": true,
+        "explanation": "Correct answer: Hypogonadotropic hypogonadism. Pituitary iron can impair gonadal function."
+      },
+      {
+        "text": "Which cardiac manifestation can occur? → Only valvular stenosis",
+        "correct": false,
+        "explanation": "Correct answer: Cardiomyopathy and arrhythmias. Assess cardiac symptoms promptly."
+      }
+    ],
+    "guideline": "EASL haemochromatosis 2022\nhttps://doi.org/10.1016/j.jhep.2022.03.033\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPIRON-T04",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Haemochromatosis · Complications & safety",
+    "scenario": "Complications & safety",
+    "system": "Haemochromatosis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Does phlebotomy reliably reverse established arthropathy?",
+        "answer": "No. Joint disease may persist despite iron depletion."
+      },
+      {
+        "question": "Does iron depletion erase HCC risk in established cirrhosis?",
+        "answer": "No. Continue surveillance in advanced fibrosis/cirrhosis."
+      },
+      {
+        "question": "Why avoid raw shellfish in iron overload?",
+        "answer": "Risk of severe Vibrio infection. Iron overload increases susceptibility to some pathogens."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Does phlebotomy reliably reverse established arthropathy? → No",
+        "correct": true,
+        "explanation": "Correct answer: No. Joint disease may persist despite iron depletion."
+      },
+      {
+        "text": "Does iron depletion erase HCC risk in established cirrhosis? → Yes immediately",
+        "correct": false,
+        "explanation": "Correct answer: No. Continue surveillance in advanced fibrosis/cirrhosis."
+      },
+      {
+        "text": "Why avoid raw shellfish in iron overload? → Risk of severe Vibrio infection",
+        "correct": true,
+        "explanation": "Correct answer: Risk of severe Vibrio infection. Iron overload increases susceptibility to some pathogens."
+      },
+      {
+        "text": "Does phlebotomy reliably reverse established arthropathy? → Yes always",
+        "correct": false,
+        "explanation": "Correct answer: No. Joint disease may persist despite iron depletion."
+      }
+    ],
+    "guideline": "EASL haemochromatosis 2022\nhttps://doi.org/10.1016/j.jhep.2022.03.033\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPIRON-T05",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Haemochromatosis · Treatment",
+    "scenario": "Treatment",
+    "system": "Haemochromatosis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is first-line treatment for suitable nonanaemic iron overload?",
+        "answer": "Therapeutic phlebotomy. Venesection removes stored iron over time."
+      },
+      {
+        "question": "What ferritin target is commonly used in induction?",
+        "answer": "About 50 micrograms/L. Avoid inducing iron deficiency."
+      },
+      {
+        "question": "What maintenance ferritin range is commonly targeted?",
+        "answer": "About 50–100 micrograms/L. Individual tolerance and guidance matter."
+      },
+      {
+        "question": "What must be checked during phlebotomy?",
+        "answer": "Haemoglobin and tolerance. Adjust frequency to avoid anaemia."
+      },
+      {
+        "question": "When might chelation be considered?",
+        "answer": "When phlebotomy is unsuitable, especially selected secondary overload. Specialist selection and monitoring are needed."
+      },
+      {
+        "question": "Which dietary supplement should generally be avoided without indication?",
+        "answer": "Iron supplements. Avoid unnecessary iron and high-dose vitamin C supplementation."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What is first-line treatment for suitable nonanaemic iron overload? → Therapeutic phlebotomy",
+        "correct": true,
+        "explanation": "Correct answer: Therapeutic phlebotomy. Venesection removes stored iron over time."
+      },
+      {
+        "text": "What ferritin target is commonly used in induction? → 5000",
+        "correct": false,
+        "explanation": "Correct answer: About 50 micrograms/L. Avoid inducing iron deficiency."
+      },
+      {
+        "text": "What maintenance ferritin range is commonly targeted? → About 50–100 micrograms/L",
+        "correct": true,
+        "explanation": "Correct answer: About 50–100 micrograms/L. Individual tolerance and guidance matter."
+      },
+      {
+        "text": "What must be checked during phlebotomy? → Only eye colour",
+        "correct": false,
+        "explanation": "Correct answer: Haemoglobin and tolerance. Adjust frequency to avoid anaemia."
+      }
+    ],
+    "guideline": "EASL haemochromatosis 2022\nhttps://doi.org/10.1016/j.jhep.2022.03.033\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPIRON-T06",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Haemochromatosis · Follow-up & special situations",
+    "scenario": "Follow-up & special situations",
+    "system": "Haemochromatosis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What family action is appropriate?",
+        "answer": "Screen adult first-degree relatives appropriately. Genetic counselling and iron indices guide assessment."
+      },
+      {
+        "question": "What does C282Y heterozygosity alone usually mean?",
+        "answer": "Carrier status, not automatic clinical iron overload. Assess phenotype and other causes."
+      },
+      {
+        "question": "Which finding suggests secondary iron overload?",
+        "answer": "Repeated transfusions. Iron-loading anaemias require different management."
+      },
+      {
+        "question": "What is the role of biopsy today?",
+        "answer": "Selected staging/diagnostic uncertainty. Noninvasive tools often reduce biopsy need."
+      },
+      {
+        "question": "Why assess fibrosis at diagnosis?",
+        "answer": "It determines prognosis and surveillance. Advanced fibrosis changes long-term care."
+      },
+      {
+        "question": "What does markedly elevated ferritin above 1000 suggest in context?",
+        "answer": "Higher concern for advanced liver injury requiring staging. It is a risk marker, not a diagnosis alone."
+      },
+      {
+        "question": "What lifestyle factor should be addressed?",
+        "answer": "Alcohol exposure and metabolic risk. Additional liver insults worsen outcomes."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What family action is appropriate? → Screen adult first-degree relatives appropriately",
+        "correct": true,
+        "explanation": "Correct answer: Screen adult first-degree relatives appropriately. Genetic counselling and iron indices guide assessment."
+      },
+      {
+        "text": "What does C282Y heterozygosity alone usually mean? → Certain severe disease",
+        "correct": false,
+        "explanation": "Correct answer: Carrier status, not automatic clinical iron overload. Assess phenotype and other causes."
+      },
+      {
+        "text": "Which finding suggests secondary iron overload? → Repeated transfusions",
+        "correct": true,
+        "explanation": "Correct answer: Repeated transfusions. Iron-loading anaemias require different management."
+      },
+      {
+        "text": "What is the role of biopsy today? → Mandatory in every genotype carrier",
+        "correct": false,
+        "explanation": "Correct answer: Selected staging/diagnostic uncertainty. Noninvasive tools often reduce biopsy need."
+      }
+    ],
+    "guideline": "EASL haemochromatosis 2022\nhttps://doi.org/10.1016/j.jhep.2022.03.033\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPIRON-T07",
+    "kind": "topic",
+    "section": "guidelines",
+    "title": "Haemochromatosis · Guidelines & exam pearls",
+    "scenario": "Guidelines & exam pearls",
+    "system": "Haemochromatosis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which guidance supports this card, and what are its limits?",
+        "answer": "EASL haemochromatosis 2022. Reviewed 1 December 2026. This is a dated study summary, not a claim that every recommendation is universal. Check local availability, contraindications and newer guidance before prescribing.\nhttps://doi.org/10.1016/j.jhep.2022.03.033"
+      },
+      {
+        "question": "What is first-line treatment for suitable nonanaemic iron overload?",
+        "answer": "Therapeutic phlebotomy. Venesection removes stored iron over time."
+      },
+      {
+        "question": "What ferritin target is commonly used in induction?",
+        "answer": "About 50 micrograms/L. Avoid inducing iron deficiency."
+      },
+      {
+        "question": "What maintenance ferritin range is commonly targeted?",
+        "answer": "About 50–100 micrograms/L. Individual tolerance and guidance matter."
+      },
+      {
+        "question": "Does iron depletion erase HCC risk in established cirrhosis?",
+        "answer": "No. Continue surveillance in advanced fibrosis/cirrhosis."
+      },
+      {
+        "question": "What does C282Y heterozygosity alone usually mean?",
+        "answer": "Carrier status, not automatic clinical iron overload. Assess phenotype and other causes."
+      },
+      {
+        "question": "Why assess fibrosis at diagnosis?",
+        "answer": "It determines prognosis and surveillance. Advanced fibrosis changes long-term care."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What is first-line treatment for suitable nonanaemic iron overload? → Therapeutic phlebotomy",
+        "correct": true,
+        "explanation": "Correct answer: Therapeutic phlebotomy. Venesection removes stored iron over time."
+      },
+      {
+        "text": "What ferritin target is commonly used in induction? → 5000",
+        "correct": false,
+        "explanation": "Correct answer: About 50 micrograms/L. Avoid inducing iron deficiency."
+      },
+      {
+        "text": "What maintenance ferritin range is commonly targeted? → About 50–100 micrograms/L",
+        "correct": true,
+        "explanation": "Correct answer: About 50–100 micrograms/L. Individual tolerance and guidance matter."
+      },
+      {
+        "text": "Does iron depletion erase HCC risk in established cirrhosis? → Yes immediately",
+        "correct": false,
+        "explanation": "Correct answer: No. Continue surveillance in advanced fibrosis/cirrhosis."
+      }
+    ],
+    "guideline": "EASL haemochromatosis 2022\nhttps://doi.org/10.1016/j.jhep.2022.03.033\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPIRON-Q001",
+    "kind": "mcq",
+    "title": "Which gene commonly causes HFE haemochromatosis?",
+    "scenario": "Which gene commonly causes HFE haemochromatosis?",
+    "system": "Haemochromatosis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which gene commonly causes HFE haemochromatosis?",
+        "answer": "HFE. C282Y homozygosity is a major genotype in European ancestry."
+      }
+    ],
+    "options": [
+      {
+        "text": "HFE",
+        "correct": true
+      },
+      {
+        "text": "ATP7B",
+        "correct": false
+      },
+      {
+        "text": "CFTR",
+        "correct": false
+      },
+      {
+        "text": "FBN1",
+        "correct": false
+      }
+    ],
+    "explanation": "C282Y homozygosity is a major genotype in European ancestry.",
+    "guideline": "EASL haemochromatosis 2022\nhttps://doi.org/10.1016/j.jhep.2022.03.033\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPIRON-Q002",
+    "kind": "mcq",
+    "title": "What is the usual inheritance of HFE haemochromatosis?",
+    "scenario": "What is the usual inheritance of HFE haemochromatosis?",
+    "system": "Haemochromatosis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the usual inheritance of HFE haemochromatosis?",
+        "answer": "Autosomal recessive. Penetrance varies substantially."
+      }
+    ],
+    "options": [
+      {
+        "text": "Autosomal recessive",
+        "correct": true
+      },
+      {
+        "text": "X-linked dominant",
+        "correct": false
+      },
+      {
+        "text": "Mitochondrial",
+        "correct": false
+      },
+      {
+        "text": "Always acquired",
+        "correct": false
+      }
+    ],
+    "explanation": "Penetrance varies substantially.",
+    "guideline": "EASL haemochromatosis 2022\nhttps://doi.org/10.1016/j.jhep.2022.03.033\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPIRON-Q003",
+    "kind": "mcq",
+    "title": "Which iron parameter is often elevated early?",
+    "scenario": "Which iron parameter is often elevated early?",
+    "system": "Haemochromatosis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which iron parameter is often elevated early?",
+        "answer": "Transferrin saturation. Assess ferritin and the clinical context too."
+      }
+    ],
+    "options": [
+      {
+        "text": "Transferrin saturation",
+        "correct": true
+      },
+      {
+        "text": "Only haemoglobin",
+        "correct": false
+      },
+      {
+        "text": "Only sodium",
+        "correct": false
+      },
+      {
+        "text": "Only copper",
+        "correct": false
+      }
+    ],
+    "explanation": "Assess ferritin and the clinical context too.",
+    "guideline": "EASL haemochromatosis 2022\nhttps://doi.org/10.1016/j.jhep.2022.03.033\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPIRON-Q004",
+    "kind": "mcq",
+    "title": "Does high ferritin alone prove iron overload?",
+    "scenario": "Does high ferritin alone prove iron overload?",
+    "system": "Haemochromatosis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Does high ferritin alone prove iron overload?",
+        "answer": "No. Inflammation, alcohol and metabolic disease also elevate ferritin."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes always",
+        "correct": false
+      },
+      {
+        "text": "Only above normal once",
+        "correct": false
+      },
+      {
+        "text": "Only in men",
+        "correct": false
+      }
+    ],
+    "explanation": "Inflammation, alcohol and metabolic disease also elevate ferritin.",
+    "guideline": "EASL haemochromatosis 2022\nhttps://doi.org/10.1016/j.jhep.2022.03.033\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPIRON-Q005",
+    "kind": "mcq",
+    "title": "What noninvasive test can quantify hepatic iron?",
+    "scenario": "What noninvasive test can quantify hepatic iron?",
+    "system": "Haemochromatosis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What noninvasive test can quantify hepatic iron?",
+        "answer": "MRI iron quantification. MRI helps distinguish true loading and distribution."
+      }
+    ],
+    "options": [
+      {
+        "text": "MRI iron quantification",
+        "correct": true
+      },
+      {
+        "text": "Plain skull X-ray",
+        "correct": false
+      },
+      {
+        "text": "ECG alone",
+        "correct": false
+      },
+      {
+        "text": "Ultrasound alone precisely",
+        "correct": false
+      }
+    ],
+    "explanation": "MRI helps distinguish true loading and distribution.",
+    "guideline": "EASL haemochromatosis 2022\nhttps://doi.org/10.1016/j.jhep.2022.03.033\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPIRON-Q006",
+    "kind": "mcq",
+    "title": "Which organ complication is classic?",
+    "scenario": "Which organ complication is classic?",
+    "system": "Haemochromatosis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which organ complication is classic?",
+        "answer": "Diabetes mellitus. Liver, endocrine, cardiac and joint disease can occur."
+      }
+    ],
+    "options": [
+      {
+        "text": "Diabetes mellitus",
+        "correct": true
+      },
+      {
+        "text": "Only asthma",
+        "correct": false
+      },
+      {
+        "text": "Only appendicitis",
+        "correct": false
+      },
+      {
+        "text": "Only cataract",
+        "correct": false
+      }
+    ],
+    "explanation": "Liver, endocrine, cardiac and joint disease can occur.",
+    "guideline": "EASL haemochromatosis 2022\nhttps://doi.org/10.1016/j.jhep.2022.03.033\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPIRON-Q007",
+    "kind": "mcq",
+    "title": "Which joint pattern is characteristic?",
+    "scenario": "Which joint pattern is characteristic?",
+    "system": "Haemochromatosis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which joint pattern is characteristic?",
+        "answer": "Second/third MCP arthropathy. Chondrocalcinosis may accompany iron overload."
+      }
+    ],
+    "options": [
+      {
+        "text": "Second/third MCP arthropathy",
+        "correct": true
+      },
+      {
+        "text": "Only first toe invariably",
+        "correct": false
+      },
+      {
+        "text": "Only TMJ",
+        "correct": false
+      },
+      {
+        "text": "No joint disease",
+        "correct": false
+      }
+    ],
+    "explanation": "Chondrocalcinosis may accompany iron overload.",
+    "guideline": "EASL haemochromatosis 2022\nhttps://doi.org/10.1016/j.jhep.2022.03.033\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPIRON-Q008",
+    "kind": "mcq",
+    "title": "What endocrine complication may occur?",
+    "scenario": "What endocrine complication may occur?",
+    "system": "Haemochromatosis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What endocrine complication may occur?",
+        "answer": "Hypogonadotropic hypogonadism. Pituitary iron can impair gonadal function."
+      }
+    ],
+    "options": [
+      {
+        "text": "Hypogonadotropic hypogonadism",
+        "correct": true
+      },
+      {
+        "text": "Universal acromegaly",
+        "correct": false
+      },
+      {
+        "text": "Only hyperthyroidism",
+        "correct": false
+      },
+      {
+        "text": "No endocrine disease",
+        "correct": false
+      }
+    ],
+    "explanation": "Pituitary iron can impair gonadal function.",
+    "guideline": "EASL haemochromatosis 2022\nhttps://doi.org/10.1016/j.jhep.2022.03.033\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPIRON-Q009",
+    "kind": "mcq",
+    "title": "Which cardiac manifestation can occur?",
+    "scenario": "Which cardiac manifestation can occur?",
+    "system": "Haemochromatosis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which cardiac manifestation can occur?",
+        "answer": "Cardiomyopathy and arrhythmias. Assess cardiac symptoms promptly."
+      }
+    ],
+    "options": [
+      {
+        "text": "Cardiomyopathy and arrhythmias",
+        "correct": true
+      },
+      {
+        "text": "Only valvular stenosis",
+        "correct": false
+      },
+      {
+        "text": "Only pericarditis",
+        "correct": false
+      },
+      {
+        "text": "No cardiac involvement",
+        "correct": false
+      }
+    ],
+    "explanation": "Assess cardiac symptoms promptly.",
+    "guideline": "EASL haemochromatosis 2022\nhttps://doi.org/10.1016/j.jhep.2022.03.033\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPIRON-Q010",
+    "kind": "mcq",
+    "title": "What is first-line treatment for suitable nonanaemic iron overload?",
+    "scenario": "What is first-line treatment for suitable nonanaemic iron overload?",
+    "system": "Haemochromatosis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is first-line treatment for suitable nonanaemic iron overload?",
+        "answer": "Therapeutic phlebotomy. Venesection removes stored iron over time."
+      }
+    ],
+    "options": [
+      {
+        "text": "Therapeutic phlebotomy",
+        "correct": true
+      },
+      {
+        "text": "Routine transfusion",
+        "correct": false
+      },
+      {
+        "text": "Iron supplementation",
+        "correct": false
+      },
+      {
+        "text": "Ribavirin",
+        "correct": false
+      }
+    ],
+    "explanation": "Venesection removes stored iron over time.",
+    "guideline": "EASL haemochromatosis 2022\nhttps://doi.org/10.1016/j.jhep.2022.03.033\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPIRON-Q011",
+    "kind": "mcq",
+    "title": "What ferritin target is commonly used in induction?",
+    "scenario": "What ferritin target is commonly used in induction?",
+    "system": "Haemochromatosis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What ferritin target is commonly used in induction?",
+        "answer": "About 50 micrograms/L. Avoid inducing iron deficiency."
+      }
+    ],
+    "options": [
+      {
+        "text": "About 50 micrograms/L",
+        "correct": true
+      },
+      {
+        "text": "5000",
+        "correct": false
+      },
+      {
+        "text": "Always zero",
+        "correct": false
+      },
+      {
+        "text": "Above 1000",
+        "correct": false
+      }
+    ],
+    "explanation": "Avoid inducing iron deficiency.",
+    "guideline": "EASL haemochromatosis 2022\nhttps://doi.org/10.1016/j.jhep.2022.03.033\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPIRON-Q012",
+    "kind": "mcq",
+    "title": "What maintenance ferritin range is commonly targeted?",
+    "scenario": "What maintenance ferritin range is commonly targeted?",
+    "system": "Haemochromatosis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What maintenance ferritin range is commonly targeted?",
+        "answer": "About 50–100 micrograms/L. Individual tolerance and guidance matter."
+      }
+    ],
+    "options": [
+      {
+        "text": "About 50–100 micrograms/L",
+        "correct": true
+      },
+      {
+        "text": "1000–2000",
+        "correct": false
+      },
+      {
+        "text": "Always zero",
+        "correct": false
+      },
+      {
+        "text": "Above 5000",
+        "correct": false
+      }
+    ],
+    "explanation": "Individual tolerance and guidance matter.",
+    "guideline": "EASL haemochromatosis 2022\nhttps://doi.org/10.1016/j.jhep.2022.03.033\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPIRON-Q013",
+    "kind": "mcq",
+    "title": "What must be checked during phlebotomy?",
+    "scenario": "What must be checked during phlebotomy?",
+    "system": "Haemochromatosis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What must be checked during phlebotomy?",
+        "answer": "Haemoglobin and tolerance. Adjust frequency to avoid anaemia."
+      }
+    ],
+    "options": [
+      {
+        "text": "Haemoglobin and tolerance",
+        "correct": true
+      },
+      {
+        "text": "Only eye colour",
+        "correct": false
+      },
+      {
+        "text": "Only anti-HBs",
+        "correct": false
+      },
+      {
+        "text": "Only glucose once",
+        "correct": false
+      }
+    ],
+    "explanation": "Adjust frequency to avoid anaemia.",
+    "guideline": "EASL haemochromatosis 2022\nhttps://doi.org/10.1016/j.jhep.2022.03.033\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPIRON-Q014",
+    "kind": "mcq",
+    "title": "When might chelation be considered?",
+    "scenario": "When might chelation be considered?",
+    "system": "Haemochromatosis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "When might chelation be considered?",
+        "answer": "When phlebotomy is unsuitable, especially selected secondary overload. Specialist selection and monitoring are needed."
+      }
+    ],
+    "options": [
+      {
+        "text": "When phlebotomy is unsuitable, especially selected secondary overload",
+        "correct": true
+      },
+      {
+        "text": "Every HFE carrier",
+        "correct": false
+      },
+      {
+        "text": "All normal ferritin",
+        "correct": false
+      },
+      {
+        "text": "Only after HAV",
+        "correct": false
+      }
+    ],
+    "explanation": "Specialist selection and monitoring are needed.",
+    "guideline": "EASL haemochromatosis 2022\nhttps://doi.org/10.1016/j.jhep.2022.03.033\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPIRON-Q015",
+    "kind": "mcq",
+    "title": "Does phlebotomy reliably reverse established arthropathy?",
+    "scenario": "Does phlebotomy reliably reverse established arthropathy?",
+    "system": "Haemochromatosis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Does phlebotomy reliably reverse established arthropathy?",
+        "answer": "No. Joint disease may persist despite iron depletion."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes always",
+        "correct": false
+      },
+      {
+        "text": "After one session",
+        "correct": false
+      },
+      {
+        "text": "Only in men",
+        "correct": false
+      }
+    ],
+    "explanation": "Joint disease may persist despite iron depletion.",
+    "guideline": "EASL haemochromatosis 2022\nhttps://doi.org/10.1016/j.jhep.2022.03.033\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPIRON-Q016",
+    "kind": "mcq",
+    "title": "Does iron depletion erase HCC risk in established cirrhosis?",
+    "scenario": "Does iron depletion erase HCC risk in established cirrhosis?",
+    "system": "Haemochromatosis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Does iron depletion erase HCC risk in established cirrhosis?",
+        "answer": "No. Continue surveillance in advanced fibrosis/cirrhosis."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes immediately",
+        "correct": false
+      },
+      {
+        "text": "Only if ferritin normal",
+        "correct": false
+      },
+      {
+        "text": "Only if ALT normal",
+        "correct": false
+      }
+    ],
+    "explanation": "Continue surveillance in advanced fibrosis/cirrhosis.",
+    "guideline": "EASL haemochromatosis 2022\nhttps://doi.org/10.1016/j.jhep.2022.03.033\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPIRON-Q017",
+    "kind": "mcq",
+    "title": "Which dietary supplement should generally be avoided without indication?",
+    "scenario": "Which dietary supplement should generally be avoided without indication?",
+    "system": "Haemochromatosis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which dietary supplement should generally be avoided without indication?",
+        "answer": "Iron supplements. Avoid unnecessary iron and high-dose vitamin C supplementation."
+      }
+    ],
+    "options": [
+      {
+        "text": "Iron supplements",
+        "correct": true
+      },
+      {
+        "text": "All protein",
+        "correct": false
+      },
+      {
+        "text": "All calcium",
+        "correct": false
+      },
+      {
+        "text": "All folate",
+        "correct": false
+      }
+    ],
+    "explanation": "Avoid unnecessary iron and high-dose vitamin C supplementation.",
+    "guideline": "EASL haemochromatosis 2022\nhttps://doi.org/10.1016/j.jhep.2022.03.033\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPIRON-Q018",
+    "kind": "mcq",
+    "title": "Why avoid raw shellfish in iron overload?",
+    "scenario": "Why avoid raw shellfish in iron overload?",
+    "system": "Haemochromatosis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Why avoid raw shellfish in iron overload?",
+        "answer": "Risk of severe Vibrio infection. Iron overload increases susceptibility to some pathogens."
+      }
+    ],
+    "options": [
+      {
+        "text": "Risk of severe Vibrio infection",
+        "correct": true
+      },
+      {
+        "text": "They contain HBV vaccine",
+        "correct": false
+      },
+      {
+        "text": "They cure iron loading",
+        "correct": false
+      },
+      {
+        "text": "They prevent cirrhosis",
+        "correct": false
+      }
+    ],
+    "explanation": "Iron overload increases susceptibility to some pathogens.",
+    "guideline": "EASL haemochromatosis 2022\nhttps://doi.org/10.1016/j.jhep.2022.03.033\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPIRON-Q019",
+    "kind": "mcq",
+    "title": "What family action is appropriate?",
+    "scenario": "What family action is appropriate?",
+    "system": "Haemochromatosis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What family action is appropriate?",
+        "answer": "Screen adult first-degree relatives appropriately. Genetic counselling and iron indices guide assessment."
+      }
+    ],
+    "options": [
+      {
+        "text": "Screen adult first-degree relatives appropriately",
+        "correct": true
+      },
+      {
+        "text": "No screening",
+        "correct": false
+      },
+      {
+        "text": "Treat every relative blindly",
+        "correct": false
+      },
+      {
+        "text": "Only vaccinate",
+        "correct": false
+      }
+    ],
+    "explanation": "Genetic counselling and iron indices guide assessment.",
+    "guideline": "EASL haemochromatosis 2022\nhttps://doi.org/10.1016/j.jhep.2022.03.033\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPIRON-Q020",
+    "kind": "mcq",
+    "title": "What does C282Y heterozygosity alone usually mean?",
+    "scenario": "What does C282Y heterozygosity alone usually mean?",
+    "system": "Haemochromatosis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What does C282Y heterozygosity alone usually mean?",
+        "answer": "Carrier status, not automatic clinical iron overload. Assess phenotype and other causes."
+      }
+    ],
+    "options": [
+      {
+        "text": "Carrier status, not automatic clinical iron overload",
+        "correct": true
+      },
+      {
+        "text": "Certain severe disease",
+        "correct": false
+      },
+      {
+        "text": "Need for lifelong phlebotomy always",
+        "correct": false
+      },
+      {
+        "text": "No possible other liver disease",
+        "correct": false
+      }
+    ],
+    "explanation": "Assess phenotype and other causes.",
+    "guideline": "EASL haemochromatosis 2022\nhttps://doi.org/10.1016/j.jhep.2022.03.033\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPIRON-Q021",
+    "kind": "mcq",
+    "title": "Which finding suggests secondary iron overload?",
+    "scenario": "Which finding suggests secondary iron overload?",
+    "system": "Haemochromatosis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which finding suggests secondary iron overload?",
+        "answer": "Repeated transfusions. Iron-loading anaemias require different management."
+      }
+    ],
+    "options": [
+      {
+        "text": "Repeated transfusions",
+        "correct": true
+      },
+      {
+        "text": "Only a single vaccine",
+        "correct": false
+      },
+      {
+        "text": "Only HAV recovery",
+        "correct": false
+      },
+      {
+        "text": "Only mild itch",
+        "correct": false
+      }
+    ],
+    "explanation": "Iron-loading anaemias require different management.",
+    "guideline": "EASL haemochromatosis 2022\nhttps://doi.org/10.1016/j.jhep.2022.03.033\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPIRON-Q022",
+    "kind": "mcq",
+    "title": "What is the role of biopsy today?",
+    "scenario": "What is the role of biopsy today?",
+    "system": "Haemochromatosis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the role of biopsy today?",
+        "answer": "Selected staging/diagnostic uncertainty. Noninvasive tools often reduce biopsy need."
+      }
+    ],
+    "options": [
+      {
+        "text": "Selected staging/diagnostic uncertainty",
+        "correct": true
+      },
+      {
+        "text": "Mandatory in every genotype carrier",
+        "correct": false
+      },
+      {
+        "text": "Never useful",
+        "correct": false
+      },
+      {
+        "text": "Replaces all MRI",
+        "correct": false
+      }
+    ],
+    "explanation": "Noninvasive tools often reduce biopsy need.",
+    "guideline": "EASL haemochromatosis 2022\nhttps://doi.org/10.1016/j.jhep.2022.03.033\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPIRON-Q023",
+    "kind": "mcq",
+    "title": "Why assess fibrosis at diagnosis?",
+    "scenario": "Why assess fibrosis at diagnosis?",
+    "system": "Haemochromatosis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Why assess fibrosis at diagnosis?",
+        "answer": "It determines prognosis and surveillance. Advanced fibrosis changes long-term care."
+      }
+    ],
+    "options": [
+      {
+        "text": "It determines prognosis and surveillance",
+        "correct": true
+      },
+      {
+        "text": "Only to select blood group",
+        "correct": false
+      },
+      {
+        "text": "It is unrelated to outcome",
+        "correct": false
+      },
+      {
+        "text": "Only for cosmetic reasons",
+        "correct": false
+      }
+    ],
+    "explanation": "Advanced fibrosis changes long-term care.",
+    "guideline": "EASL haemochromatosis 2022\nhttps://doi.org/10.1016/j.jhep.2022.03.033\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPIRON-Q024",
+    "kind": "mcq",
+    "title": "What does markedly elevated ferritin above 1000 suggest in context?",
+    "scenario": "What does markedly elevated ferritin above 1000 suggest in context?",
+    "system": "Haemochromatosis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What does markedly elevated ferritin above 1000 suggest in context?",
+        "answer": "Higher concern for advanced liver injury requiring staging. It is a risk marker, not a diagnosis alone."
+      }
+    ],
+    "options": [
+      {
+        "text": "Higher concern for advanced liver injury requiring staging",
+        "correct": true
+      },
+      {
+        "text": "Guaranteed absence of fibrosis",
+        "correct": false
+      },
+      {
+        "text": "Proof of HCC",
+        "correct": false
+      },
+      {
+        "text": "No need for review",
+        "correct": false
+      }
+    ],
+    "explanation": "It is a risk marker, not a diagnosis alone.",
+    "guideline": "EASL haemochromatosis 2022\nhttps://doi.org/10.1016/j.jhep.2022.03.033\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPIRON-Q025",
+    "kind": "mcq",
+    "title": "What lifestyle factor should be addressed?",
+    "scenario": "What lifestyle factor should be addressed?",
+    "system": "Haemochromatosis",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What lifestyle factor should be addressed?",
+        "answer": "Alcohol exposure and metabolic risk. Additional liver insults worsen outcomes."
+      }
+    ],
+    "options": [
+      {
+        "text": "Alcohol exposure and metabolic risk",
+        "correct": true
+      },
+      {
+        "text": "Only shoe size",
+        "correct": false
+      },
+      {
+        "text": "Only sleep position",
+        "correct": false
+      },
+      {
+        "text": "No comorbidities",
+        "correct": false
+      }
+    ],
+    "explanation": "Additional liver insults worsen outcomes.",
+    "guideline": "EASL haemochromatosis 2022\nhttps://doi.org/10.1016/j.jhep.2022.03.033\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  }
+]

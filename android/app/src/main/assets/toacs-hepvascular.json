@@ -1,0 +1,1305 @@
+[
+  {
+    "id": "SV-HEPVASCULAR-T01",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Budd–Chiari & vascular liver disease · Main topic & pathology",
+    "scenario": "Main topic & pathology",
+    "system": "Budd–Chiari & vascular liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Main topic & pathology — explain the approach",
+        "answer": "Vascular liver disorders affect inflow, sinusoids or outflow. Budd–Chiari is hepatic venous outflow obstruction; PVT affects portal inflow; sinusoidal obstruction follows endothelial injury in characteristic settings. Define anatomy and chronicity, investigate systemic thrombosis risks, and use expert stepwise medical, radiological and transplant pathways."
+      },
+      {
+        "question": "What is Budd–Chiari syndrome?",
+        "answer": "Hepatic venous outflow obstruction excluding cardiac/pericardial causes. Obstruction can involve hepatic veins or hepatic IVC."
+      },
+      {
+        "question": "What is a classic presentation?",
+        "answer": "Abdominal pain, ascites and hepatomegaly. Presentations range from acute failure to chronic portal hypertension."
+      },
+      {
+        "question": "How does portal vein thrombosis differ from Budd–Chiari?",
+        "answer": "It obstructs portal inflow rather than hepatic venous outflow. Anatomical distinction guides investigation."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What is Budd–Chiari syndrome? → Hepatic venous outflow obstruction excluding cardiac/pericardial causes",
+        "correct": true,
+        "explanation": "Correct answer: Hepatic venous outflow obstruction excluding cardiac/pericardial causes. Obstruction can involve hepatic veins or hepatic IVC."
+      },
+      {
+        "text": "What is a classic presentation? → Only cough",
+        "correct": false,
+        "explanation": "Correct answer: Abdominal pain, ascites and hepatomegaly. Presentations range from acute failure to chronic portal hypertension."
+      },
+      {
+        "text": "How does portal vein thrombosis differ from Budd–Chiari? → It obstructs portal inflow rather than hepatic venous outflow",
+        "correct": true,
+        "explanation": "Correct answer: It obstructs portal inflow rather than hepatic venous outflow. Anatomical distinction guides investigation."
+      },
+      {
+        "text": "What is Budd–Chiari syndrome? → Portal vein thrombosis alone",
+        "correct": false,
+        "explanation": "Correct answer: Hepatic venous outflow obstruction excluding cardiac/pericardial causes. Obstruction can involve hepatic veins or hepatic IVC."
+      }
+    ],
+    "guideline": "EASL vascular liver disease guideline published November 2025\nhttps://doi.org/10.1016/j.jhep.2025.08.001\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVASCULAR-T02",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Budd–Chiari & vascular liver disease · Investigations & diagnosis",
+    "scenario": "Investigations & diagnosis",
+    "system": "Budd–Chiari & vascular liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is a useful first imaging test?",
+        "answer": "Doppler ultrasound. Assess hepatic veins, IVC and portal flow."
+      },
+      {
+        "question": "Which tests clarify anatomy when needed?",
+        "answer": "Contrast CT or MRI venography. Cross-sectional imaging supports diagnosis and planning."
+      },
+      {
+        "question": "Which underlying disorder is important to seek?",
+        "answer": "Myeloproliferative neoplasm. Thrombophilia and local factors require systematic assessment."
+      },
+      {
+        "question": "Which mutation is commonly tested in unexplained splanchnic thrombosis?",
+        "answer": "JAK2 V617F. Normal blood counts do not fully exclude occult MPN."
+      },
+      {
+        "question": "Which acquired thrombophilia can cause Budd–Chiari?",
+        "answer": "Antiphospholipid syndrome. Confirm APS with appropriate persistent antibody testing."
+      },
+      {
+        "question": "What imaging assesses PVT extent and bowel complications?",
+        "answer": "Contrast CT or MRI. Doppler is useful but cross-sectional imaging defines extension."
+      },
+      {
+        "question": "What must be distinguished from bland PVT in HCC?",
+        "answer": "Tumour thrombus. Enhancement and tumour continuity affect staging and treatment."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What is a useful first imaging test? → Doppler ultrasound",
+        "correct": true,
+        "explanation": "Correct answer: Doppler ultrasound. Assess hepatic veins, IVC and portal flow."
+      },
+      {
+        "text": "Which tests clarify anatomy when needed? → Only urine culture",
+        "correct": false,
+        "explanation": "Correct answer: Contrast CT or MRI venography. Cross-sectional imaging supports diagnosis and planning."
+      },
+      {
+        "text": "Which underlying disorder is important to seek? → Myeloproliferative neoplasm",
+        "correct": true,
+        "explanation": "Correct answer: Myeloproliferative neoplasm. Thrombophilia and local factors require systematic assessment."
+      },
+      {
+        "text": "Which mutation is commonly tested in unexplained splanchnic thrombosis? → CFTR routinely alone",
+        "correct": false,
+        "explanation": "Correct answer: JAK2 V617F. Normal blood counts do not fully exclude occult MPN."
+      }
+    ],
+    "guideline": "EASL vascular liver disease guideline published November 2025\nhttps://doi.org/10.1016/j.jhep.2025.08.001\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVASCULAR-T03",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Budd–Chiari & vascular liver disease · Exam approach",
+    "scenario": "Exam approach",
+    "system": "Budd–Chiari & vascular liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Exam approach — explain the approach",
+        "answer": "In the exam: distinguish inflow from outflow obstruction → Doppler then CT/MR as needed → evaluate clot extent, bowel/liver threat and underlying thrombophilia/MPN → anticoagulate when appropriate → consider recanalization/TIPS/transplant according to response."
+      },
+      {
+        "question": "What is foundational treatment for primary thrombotic Budd–Chiari when not contraindicated?",
+        "answer": "Anticoagulation. Treat the underlying prothrombotic disorder too."
+      },
+      {
+        "question": "How long is anticoagulation often required in Budd–Chiari?",
+        "answer": "Long term, frequently indefinite. Duration depends on persistent risk and specialist assessment."
+      },
+      {
+        "question": "What may treat a short focal hepatic outflow stenosis?",
+        "answer": "Angioplasty with or without stenting. Anatomy determines suitability."
+      },
+      {
+        "question": "What is considered when medical/recanalization therapy is inadequate?",
+        "answer": "TIPS. Stepwise management aims to relieve congestion."
+      },
+      {
+        "question": "What is an option for refractory failure despite other measures?",
+        "answer": "Liver transplantation. Early expert-centre involvement matters."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What is foundational treatment for primary thrombotic Budd–Chiari when not contraindicated? → Anticoagulation",
+        "correct": true,
+        "explanation": "Correct answer: Anticoagulation. Treat the underlying prothrombotic disorder too."
+      },
+      {
+        "text": "How long is anticoagulation often required in Budd–Chiari? → Exactly 2 days",
+        "correct": false,
+        "explanation": "Correct answer: Long term, frequently indefinite. Duration depends on persistent risk and specialist assessment."
+      },
+      {
+        "text": "What may treat a short focal hepatic outflow stenosis? → Angioplasty with or without stenting",
+        "correct": true,
+        "explanation": "Correct answer: Angioplasty with or without stenting. Anatomy determines suitability."
+      },
+      {
+        "text": "What is considered when medical/recanalization therapy is inadequate? → Only antibiotics",
+        "correct": false,
+        "explanation": "Correct answer: TIPS. Stepwise management aims to relieve congestion."
+      }
+    ],
+    "guideline": "EASL vascular liver disease guideline published November 2025\nhttps://doi.org/10.1016/j.jhep.2025.08.001\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVASCULAR-T04",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Budd–Chiari & vascular liver disease · Complications & safety",
+    "scenario": "Complications & safety",
+    "system": "Budd–Chiari & vascular liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What symptom with acute PVT raises concern for intestinal ischaemia?",
+        "answer": "Severe abdominal pain, especially with mesenteric extension. Urgent imaging and surgical/vascular review may be needed."
+      },
+      {
+        "question": "What is portal cavernoma?",
+        "answer": "Collateral channels replacing an obstructed portal vein. It suggests chronic portal obstruction."
+      },
+      {
+        "question": "What is portal biliopathy?",
+        "answer": "Biliary abnormalities associated with portal cavernoma. Collaterals and ischaemia can affect bile ducts."
+      },
+      {
+        "question": "What is portosinusoidal vascular disorder associated with?",
+        "answer": "Portal hypertension without typical cirrhosis in some patients. Expert histology and exclusion of other causes may be needed."
+      },
+      {
+        "question": "What setting is classic for sinusoidal obstruction syndrome?",
+        "answer": "After haematopoietic stem-cell transplantation or certain toxins/drugs. Sinusoidal endothelial injury causes congestion."
+      },
+      {
+        "question": "Which features suggest sinusoidal obstruction syndrome?",
+        "answer": "Painful hepatomegaly, weight gain/ascites and jaundice. Timing and risk factors are important."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What symptom with acute PVT raises concern for intestinal ischaemia? → Severe abdominal pain, especially with mesenteric extension",
+        "correct": true,
+        "explanation": "Correct answer: Severe abdominal pain, especially with mesenteric extension. Urgent imaging and surgical/vascular review may be needed."
+      },
+      {
+        "text": "What is portal cavernoma? → A liver abscess",
+        "correct": false,
+        "explanation": "Correct answer: Collateral channels replacing an obstructed portal vein. It suggests chronic portal obstruction."
+      },
+      {
+        "text": "What is portal biliopathy? → Biliary abnormalities associated with portal cavernoma",
+        "correct": true,
+        "explanation": "Correct answer: Biliary abnormalities associated with portal cavernoma. Collaterals and ischaemia can affect bile ducts."
+      },
+      {
+        "text": "What is portosinusoidal vascular disorder associated with? → Only acute HAV",
+        "correct": false,
+        "explanation": "Correct answer: Portal hypertension without typical cirrhosis in some patients. Expert histology and exclusion of other causes may be needed."
+      }
+    ],
+    "guideline": "EASL vascular liver disease guideline published November 2025\nhttps://doi.org/10.1016/j.jhep.2025.08.001\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVASCULAR-T05",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Budd–Chiari & vascular liver disease · Treatment",
+    "scenario": "Treatment",
+    "system": "Budd–Chiari & vascular liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is foundational treatment for primary thrombotic Budd–Chiari when not contraindicated?",
+        "answer": "Anticoagulation. Treat the underlying prothrombotic disorder too."
+      },
+      {
+        "question": "How long is anticoagulation often required in Budd–Chiari?",
+        "answer": "Long term, frequently indefinite. Duration depends on persistent risk and specialist assessment."
+      },
+      {
+        "question": "What may treat a short focal hepatic outflow stenosis?",
+        "answer": "Angioplasty with or without stenting. Anatomy determines suitability."
+      },
+      {
+        "question": "What is considered when medical/recanalization therapy is inadequate?",
+        "answer": "TIPS. Stepwise management aims to relieve congestion."
+      },
+      {
+        "question": "What is an option for refractory failure despite other measures?",
+        "answer": "Liver transplantation. Early expert-centre involvement matters."
+      },
+      {
+        "question": "Is every cirrhotic PVT managed identically?",
+        "answer": "No. Consider recency, occlusion, extension, symptoms and transplant plans."
+      },
+      {
+        "question": "When is anticoagulation particularly considered in cirrhotic PVT?",
+        "answer": "Recent significant occlusion, progression or transplant candidacy. Balance benefit with individualized bleeding management."
+      },
+      {
+        "question": "Which drug is used for severe transplant-associated sinusoidal obstruction syndrome in eligible patients?",
+        "answer": "Defibrotide. Use specialist protocols and jurisdiction-specific indications."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What is foundational treatment for primary thrombotic Budd–Chiari when not contraindicated? → Anticoagulation",
+        "correct": true,
+        "explanation": "Correct answer: Anticoagulation. Treat the underlying prothrombotic disorder too."
+      },
+      {
+        "text": "How long is anticoagulation often required in Budd–Chiari? → Exactly 2 days",
+        "correct": false,
+        "explanation": "Correct answer: Long term, frequently indefinite. Duration depends on persistent risk and specialist assessment."
+      },
+      {
+        "text": "What may treat a short focal hepatic outflow stenosis? → Angioplasty with or without stenting",
+        "correct": true,
+        "explanation": "Correct answer: Angioplasty with or without stenting. Anatomy determines suitability."
+      },
+      {
+        "text": "What is considered when medical/recanalization therapy is inadequate? → Only antibiotics",
+        "correct": false,
+        "explanation": "Correct answer: TIPS. Stepwise management aims to relieve congestion."
+      }
+    ],
+    "guideline": "EASL vascular liver disease guideline published November 2025\nhttps://doi.org/10.1016/j.jhep.2025.08.001\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVASCULAR-T06",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Budd–Chiari & vascular liver disease · Follow-up & special situations",
+    "scenario": "Follow-up & special situations",
+    "system": "Budd–Chiari & vascular liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is portal cavernoma?",
+        "answer": "Collateral channels replacing an obstructed portal vein. It suggests chronic portal obstruction."
+      },
+      {
+        "question": "What is portal biliopathy?",
+        "answer": "Biliary abnormalities associated with portal cavernoma. Collaterals and ischaemia can affect bile ducts."
+      },
+      {
+        "question": "What is essential in vascular liver disease follow-up?",
+        "answer": "Monitor portal complications and the underlying thrombosis risk. Recanalization, anticoagulation and transplant needs evolve."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What is portal cavernoma? → Collateral channels replacing an obstructed portal vein",
+        "correct": true,
+        "explanation": "Correct answer: Collateral channels replacing an obstructed portal vein. It suggests chronic portal obstruction."
+      },
+      {
+        "text": "What is portal biliopathy? → Any HAV infection",
+        "correct": false,
+        "explanation": "Correct answer: Biliary abnormalities associated with portal cavernoma. Collaterals and ischaemia can affect bile ducts."
+      },
+      {
+        "text": "What is essential in vascular liver disease follow-up? → Monitor portal complications and the underlying thrombosis risk",
+        "correct": true,
+        "explanation": "Correct answer: Monitor portal complications and the underlying thrombosis risk. Recanalization, anticoagulation and transplant needs evolve."
+      },
+      {
+        "text": "What is portal cavernoma? → A liver abscess",
+        "correct": false,
+        "explanation": "Correct answer: Collateral channels replacing an obstructed portal vein. It suggests chronic portal obstruction."
+      }
+    ],
+    "guideline": "EASL vascular liver disease guideline published November 2025\nhttps://doi.org/10.1016/j.jhep.2025.08.001\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVASCULAR-T07",
+    "kind": "topic",
+    "section": "guidelines",
+    "title": "Budd–Chiari & vascular liver disease · Guidelines & exam pearls",
+    "scenario": "Guidelines & exam pearls",
+    "system": "Budd–Chiari & vascular liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which guidance supports this card, and what are its limits?",
+        "answer": "EASL vascular liver disease guideline published November 2025. Reviewed 1 December 2026. This is a dated study summary, not a claim that every recommendation is universal. Check local availability, contraindications and newer guidance before prescribing.\nhttps://doi.org/10.1016/j.jhep.2025.08.001"
+      },
+      {
+        "question": "Which underlying disorder is important to seek?",
+        "answer": "Myeloproliferative neoplasm. Thrombophilia and local factors require systematic assessment."
+      },
+      {
+        "question": "Which mutation is commonly tested in unexplained splanchnic thrombosis?",
+        "answer": "JAK2 V617F. Normal blood counts do not fully exclude occult MPN."
+      },
+      {
+        "question": "Which acquired thrombophilia can cause Budd–Chiari?",
+        "answer": "Antiphospholipid syndrome. Confirm APS with appropriate persistent antibody testing."
+      },
+      {
+        "question": "What is foundational treatment for primary thrombotic Budd–Chiari when not contraindicated?",
+        "answer": "Anticoagulation. Treat the underlying prothrombotic disorder too."
+      },
+      {
+        "question": "How long is anticoagulation often required in Budd–Chiari?",
+        "answer": "Long term, frequently indefinite. Duration depends on persistent risk and specialist assessment."
+      },
+      {
+        "question": "Is every cirrhotic PVT managed identically?",
+        "answer": "No. Consider recency, occlusion, extension, symptoms and transplant plans."
+      },
+      {
+        "question": "When is anticoagulation particularly considered in cirrhotic PVT?",
+        "answer": "Recent significant occlusion, progression or transplant candidacy. Balance benefit with individualized bleeding management."
+      },
+      {
+        "question": "What is portosinusoidal vascular disorder associated with?",
+        "answer": "Portal hypertension without typical cirrhosis in some patients. Expert histology and exclusion of other causes may be needed."
+      },
+      {
+        "question": "Which drug is used for severe transplant-associated sinusoidal obstruction syndrome in eligible patients?",
+        "answer": "Defibrotide. Use specialist protocols and jurisdiction-specific indications."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Which underlying disorder is important to seek? → Myeloproliferative neoplasm",
+        "correct": true,
+        "explanation": "Correct answer: Myeloproliferative neoplasm. Thrombophilia and local factors require systematic assessment."
+      },
+      {
+        "text": "Which mutation is commonly tested in unexplained splanchnic thrombosis? → CFTR routinely alone",
+        "correct": false,
+        "explanation": "Correct answer: JAK2 V617F. Normal blood counts do not fully exclude occult MPN."
+      },
+      {
+        "text": "Which acquired thrombophilia can cause Budd–Chiari? → Antiphospholipid syndrome",
+        "correct": true,
+        "explanation": "Correct answer: Antiphospholipid syndrome. Confirm APS with appropriate persistent antibody testing."
+      },
+      {
+        "text": "What is foundational treatment for primary thrombotic Budd–Chiari when not contraindicated? → Aspirin alone for all",
+        "correct": false,
+        "explanation": "Correct answer: Anticoagulation. Treat the underlying prothrombotic disorder too."
+      }
+    ],
+    "guideline": "EASL vascular liver disease guideline published November 2025\nhttps://doi.org/10.1016/j.jhep.2025.08.001\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVASCULAR-Q001",
+    "kind": "mcq",
+    "title": "What is Budd–Chiari syndrome?",
+    "scenario": "What is Budd–Chiari syndrome?",
+    "system": "Budd–Chiari & vascular liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is Budd–Chiari syndrome?",
+        "answer": "Hepatic venous outflow obstruction excluding cardiac/pericardial causes. Obstruction can involve hepatic veins or hepatic IVC."
+      }
+    ],
+    "options": [
+      {
+        "text": "Hepatic venous outflow obstruction excluding cardiac/pericardial causes",
+        "correct": true
+      },
+      {
+        "text": "Portal vein thrombosis alone",
+        "correct": false
+      },
+      {
+        "text": "Bile duct obstruction",
+        "correct": false
+      },
+      {
+        "text": "Hepatic artery aneurysm alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Obstruction can involve hepatic veins or hepatic IVC.",
+    "guideline": "EASL vascular liver disease guideline published November 2025\nhttps://doi.org/10.1016/j.jhep.2025.08.001\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVASCULAR-Q002",
+    "kind": "mcq",
+    "title": "What is a classic presentation?",
+    "scenario": "What is a classic presentation?",
+    "system": "Budd–Chiari & vascular liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is a classic presentation?",
+        "answer": "Abdominal pain, ascites and hepatomegaly. Presentations range from acute failure to chronic portal hypertension."
+      }
+    ],
+    "options": [
+      {
+        "text": "Abdominal pain, ascites and hepatomegaly",
+        "correct": true
+      },
+      {
+        "text": "Only cough",
+        "correct": false
+      },
+      {
+        "text": "Only haematuria",
+        "correct": false
+      },
+      {
+        "text": "Only painless rash",
+        "correct": false
+      }
+    ],
+    "explanation": "Presentations range from acute failure to chronic portal hypertension.",
+    "guideline": "EASL vascular liver disease guideline published November 2025\nhttps://doi.org/10.1016/j.jhep.2025.08.001\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVASCULAR-Q003",
+    "kind": "mcq",
+    "title": "What is a useful first imaging test?",
+    "scenario": "What is a useful first imaging test?",
+    "system": "Budd–Chiari & vascular liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is a useful first imaging test?",
+        "answer": "Doppler ultrasound. Assess hepatic veins, IVC and portal flow."
+      }
+    ],
+    "options": [
+      {
+        "text": "Doppler ultrasound",
+        "correct": true
+      },
+      {
+        "text": "Skull X-ray",
+        "correct": false
+      },
+      {
+        "text": "ECG alone",
+        "correct": false
+      },
+      {
+        "text": "Barium swallow",
+        "correct": false
+      }
+    ],
+    "explanation": "Assess hepatic veins, IVC and portal flow.",
+    "guideline": "EASL vascular liver disease guideline published November 2025\nhttps://doi.org/10.1016/j.jhep.2025.08.001\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVASCULAR-Q004",
+    "kind": "mcq",
+    "title": "Which tests clarify anatomy when needed?",
+    "scenario": "Which tests clarify anatomy when needed?",
+    "system": "Budd–Chiari & vascular liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which tests clarify anatomy when needed?",
+        "answer": "Contrast CT or MRI venography. Cross-sectional imaging supports diagnosis and planning."
+      }
+    ],
+    "options": [
+      {
+        "text": "Contrast CT or MRI venography",
+        "correct": true
+      },
+      {
+        "text": "Only urine culture",
+        "correct": false
+      },
+      {
+        "text": "Only EEG",
+        "correct": false
+      },
+      {
+        "text": "Only spirometry",
+        "correct": false
+      }
+    ],
+    "explanation": "Cross-sectional imaging supports diagnosis and planning.",
+    "guideline": "EASL vascular liver disease guideline published November 2025\nhttps://doi.org/10.1016/j.jhep.2025.08.001\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVASCULAR-Q005",
+    "kind": "mcq",
+    "title": "Which underlying disorder is important to seek?",
+    "scenario": "Which underlying disorder is important to seek?",
+    "system": "Budd–Chiari & vascular liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which underlying disorder is important to seek?",
+        "answer": "Myeloproliferative neoplasm. Thrombophilia and local factors require systematic assessment."
+      }
+    ],
+    "options": [
+      {
+        "text": "Myeloproliferative neoplasm",
+        "correct": true
+      },
+      {
+        "text": "Only asthma",
+        "correct": false
+      },
+      {
+        "text": "Only migraine",
+        "correct": false
+      },
+      {
+        "text": "Only eczema",
+        "correct": false
+      }
+    ],
+    "explanation": "Thrombophilia and local factors require systematic assessment.",
+    "guideline": "EASL vascular liver disease guideline published November 2025\nhttps://doi.org/10.1016/j.jhep.2025.08.001\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVASCULAR-Q006",
+    "kind": "mcq",
+    "title": "Which mutation is commonly tested in unexplained splanchnic thrombosis?",
+    "scenario": "Which mutation is commonly tested in unexplained splanchnic thrombosis?",
+    "system": "Budd–Chiari & vascular liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which mutation is commonly tested in unexplained splanchnic thrombosis?",
+        "answer": "JAK2 V617F. Normal blood counts do not fully exclude occult MPN."
+      }
+    ],
+    "options": [
+      {
+        "text": "JAK2 V617F",
+        "correct": true
+      },
+      {
+        "text": "CFTR routinely alone",
+        "correct": false
+      },
+      {
+        "text": "HFE alone",
+        "correct": false
+      },
+      {
+        "text": "FBN1 alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Normal blood counts do not fully exclude occult MPN.",
+    "guideline": "EASL vascular liver disease guideline published November 2025\nhttps://doi.org/10.1016/j.jhep.2025.08.001\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVASCULAR-Q007",
+    "kind": "mcq",
+    "title": "Which acquired thrombophilia can cause Budd–Chiari?",
+    "scenario": "Which acquired thrombophilia can cause Budd–Chiari?",
+    "system": "Budd–Chiari & vascular liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which acquired thrombophilia can cause Budd–Chiari?",
+        "answer": "Antiphospholipid syndrome. Confirm APS with appropriate persistent antibody testing."
+      }
+    ],
+    "options": [
+      {
+        "text": "Antiphospholipid syndrome",
+        "correct": true
+      },
+      {
+        "text": "Gilbert syndrome",
+        "correct": false
+      },
+      {
+        "text": "PBC alone",
+        "correct": false
+      },
+      {
+        "text": "Lactose intolerance",
+        "correct": false
+      }
+    ],
+    "explanation": "Confirm APS with appropriate persistent antibody testing.",
+    "guideline": "EASL vascular liver disease guideline published November 2025\nhttps://doi.org/10.1016/j.jhep.2025.08.001\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVASCULAR-Q008",
+    "kind": "mcq",
+    "title": "What is foundational treatment for primary thrombotic Budd–Chiari when not contraindicated?",
+    "scenario": "What is foundational treatment for primary thrombotic Budd–Chiari when not contraindicated?",
+    "system": "Budd–Chiari & vascular liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is foundational treatment for primary thrombotic Budd–Chiari when not contraindicated?",
+        "answer": "Anticoagulation. Treat the underlying prothrombotic disorder too."
+      }
+    ],
+    "options": [
+      {
+        "text": "Anticoagulation",
+        "correct": true
+      },
+      {
+        "text": "Aspirin alone for all",
+        "correct": false
+      },
+      {
+        "text": "Antibiotics alone",
+        "correct": false
+      },
+      {
+        "text": "No treatment",
+        "correct": false
+      }
+    ],
+    "explanation": "Treat the underlying prothrombotic disorder too.",
+    "guideline": "EASL vascular liver disease guideline published November 2025\nhttps://doi.org/10.1016/j.jhep.2025.08.001\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVASCULAR-Q009",
+    "kind": "mcq",
+    "title": "How long is anticoagulation often required in Budd–Chiari?",
+    "scenario": "How long is anticoagulation often required in Budd–Chiari?",
+    "system": "Budd–Chiari & vascular liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "How long is anticoagulation often required in Budd–Chiari?",
+        "answer": "Long term, frequently indefinite. Duration depends on persistent risk and specialist assessment."
+      }
+    ],
+    "options": [
+      {
+        "text": "Long term, frequently indefinite",
+        "correct": true
+      },
+      {
+        "text": "Exactly 2 days",
+        "correct": false
+      },
+      {
+        "text": "One week for all",
+        "correct": false
+      },
+      {
+        "text": "Only while pain persists",
+        "correct": false
+      }
+    ],
+    "explanation": "Duration depends on persistent risk and specialist assessment.",
+    "guideline": "EASL vascular liver disease guideline published November 2025\nhttps://doi.org/10.1016/j.jhep.2025.08.001\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVASCULAR-Q010",
+    "kind": "mcq",
+    "title": "What may treat a short focal hepatic outflow stenosis?",
+    "scenario": "What may treat a short focal hepatic outflow stenosis?",
+    "system": "Budd–Chiari & vascular liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What may treat a short focal hepatic outflow stenosis?",
+        "answer": "Angioplasty with or without stenting. Anatomy determines suitability."
+      }
+    ],
+    "options": [
+      {
+        "text": "Angioplasty with or without stenting",
+        "correct": true
+      },
+      {
+        "text": "Routine cholecystectomy",
+        "correct": false
+      },
+      {
+        "text": "Only lactulose",
+        "correct": false
+      },
+      {
+        "text": "No intervention",
+        "correct": false
+      }
+    ],
+    "explanation": "Anatomy determines suitability.",
+    "guideline": "EASL vascular liver disease guideline published November 2025\nhttps://doi.org/10.1016/j.jhep.2025.08.001\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVASCULAR-Q011",
+    "kind": "mcq",
+    "title": "What is considered when medical/recanalization therapy is inadequate?",
+    "scenario": "What is considered when medical/recanalization therapy is inadequate?",
+    "system": "Budd–Chiari & vascular liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is considered when medical/recanalization therapy is inadequate?",
+        "answer": "TIPS. Stepwise management aims to relieve congestion."
+      }
+    ],
+    "options": [
+      {
+        "text": "TIPS",
+        "correct": true
+      },
+      {
+        "text": "Only antibiotics",
+        "correct": false
+      },
+      {
+        "text": "No escalation",
+        "correct": false
+      },
+      {
+        "text": "Routine splenectomy for everyone",
+        "correct": false
+      }
+    ],
+    "explanation": "Stepwise management aims to relieve congestion.",
+    "guideline": "EASL vascular liver disease guideline published November 2025\nhttps://doi.org/10.1016/j.jhep.2025.08.001\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVASCULAR-Q012",
+    "kind": "mcq",
+    "title": "What is an option for refractory failure despite other measures?",
+    "scenario": "What is an option for refractory failure despite other measures?",
+    "system": "Budd–Chiari & vascular liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is an option for refractory failure despite other measures?",
+        "answer": "Liver transplantation. Early expert-centre involvement matters."
+      }
+    ],
+    "options": [
+      {
+        "text": "Liver transplantation",
+        "correct": true
+      },
+      {
+        "text": "Only iron therapy",
+        "correct": false
+      },
+      {
+        "text": "Only antihistamines",
+        "correct": false
+      },
+      {
+        "text": "No option",
+        "correct": false
+      }
+    ],
+    "explanation": "Early expert-centre involvement matters.",
+    "guideline": "EASL vascular liver disease guideline published November 2025\nhttps://doi.org/10.1016/j.jhep.2025.08.001\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVASCULAR-Q013",
+    "kind": "mcq",
+    "title": "How does portal vein thrombosis differ from Budd–Chiari?",
+    "scenario": "How does portal vein thrombosis differ from Budd–Chiari?",
+    "system": "Budd–Chiari & vascular liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "How does portal vein thrombosis differ from Budd–Chiari?",
+        "answer": "It obstructs portal inflow rather than hepatic venous outflow. Anatomical distinction guides investigation."
+      }
+    ],
+    "options": [
+      {
+        "text": "It obstructs portal inflow rather than hepatic venous outflow",
+        "correct": true
+      },
+      {
+        "text": "It is identical",
+        "correct": false
+      },
+      {
+        "text": "It only affects bile ducts",
+        "correct": false
+      },
+      {
+        "text": "It is always arterial",
+        "correct": false
+      }
+    ],
+    "explanation": "Anatomical distinction guides investigation.",
+    "guideline": "EASL vascular liver disease guideline published November 2025\nhttps://doi.org/10.1016/j.jhep.2025.08.001\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVASCULAR-Q014",
+    "kind": "mcq",
+    "title": "What symptom with acute PVT raises concern for intestinal ischaemia?",
+    "scenario": "What symptom with acute PVT raises concern for intestinal ischaemia?",
+    "system": "Budd–Chiari & vascular liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What symptom with acute PVT raises concern for intestinal ischaemia?",
+        "answer": "Severe abdominal pain, especially with mesenteric extension. Urgent imaging and surgical/vascular review may be needed."
+      }
+    ],
+    "options": [
+      {
+        "text": "Severe abdominal pain, especially with mesenteric extension",
+        "correct": true
+      },
+      {
+        "text": "Only mild itch",
+        "correct": false
+      },
+      {
+        "text": "Only ankle oedema",
+        "correct": false
+      },
+      {
+        "text": "Only normal appetite",
+        "correct": false
+      }
+    ],
+    "explanation": "Urgent imaging and surgical/vascular review may be needed.",
+    "guideline": "EASL vascular liver disease guideline published November 2025\nhttps://doi.org/10.1016/j.jhep.2025.08.001\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVASCULAR-Q015",
+    "kind": "mcq",
+    "title": "What imaging assesses PVT extent and bowel complications?",
+    "scenario": "What imaging assesses PVT extent and bowel complications?",
+    "system": "Budd–Chiari & vascular liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What imaging assesses PVT extent and bowel complications?",
+        "answer": "Contrast CT or MRI. Doppler is useful but cross-sectional imaging defines extension."
+      }
+    ],
+    "options": [
+      {
+        "text": "Contrast CT or MRI",
+        "correct": true
+      },
+      {
+        "text": "Only plain chest X-ray",
+        "correct": false
+      },
+      {
+        "text": "Only EEG",
+        "correct": false
+      },
+      {
+        "text": "Only urine dipstick",
+        "correct": false
+      }
+    ],
+    "explanation": "Doppler is useful but cross-sectional imaging defines extension.",
+    "guideline": "EASL vascular liver disease guideline published November 2025\nhttps://doi.org/10.1016/j.jhep.2025.08.001\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVASCULAR-Q016",
+    "kind": "mcq",
+    "title": "What must be distinguished from bland PVT in HCC?",
+    "scenario": "What must be distinguished from bland PVT in HCC?",
+    "system": "Budd–Chiari & vascular liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What must be distinguished from bland PVT in HCC?",
+        "answer": "Tumour thrombus. Enhancement and tumour continuity affect staging and treatment."
+      }
+    ],
+    "options": [
+      {
+        "text": "Tumour thrombus",
+        "correct": true
+      },
+      {
+        "text": "Only gallstones",
+        "correct": false
+      },
+      {
+        "text": "Only renal cysts",
+        "correct": false
+      },
+      {
+        "text": "Only anaemia",
+        "correct": false
+      }
+    ],
+    "explanation": "Enhancement and tumour continuity affect staging and treatment.",
+    "guideline": "EASL vascular liver disease guideline published November 2025\nhttps://doi.org/10.1016/j.jhep.2025.08.001\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVASCULAR-Q017",
+    "kind": "mcq",
+    "title": "Is every cirrhotic PVT managed identically?",
+    "scenario": "Is every cirrhotic PVT managed identically?",
+    "system": "Budd–Chiari & vascular liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Is every cirrhotic PVT managed identically?",
+        "answer": "No. Consider recency, occlusion, extension, symptoms and transplant plans."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes, always no treatment",
+        "correct": false
+      },
+      {
+        "text": "Yes, all require surgery",
+        "correct": false
+      },
+      {
+        "text": "Only age matters",
+        "correct": false
+      }
+    ],
+    "explanation": "Consider recency, occlusion, extension, symptoms and transplant plans.",
+    "guideline": "EASL vascular liver disease guideline published November 2025\nhttps://doi.org/10.1016/j.jhep.2025.08.001\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVASCULAR-Q018",
+    "kind": "mcq",
+    "title": "When is anticoagulation particularly considered in cirrhotic PVT?",
+    "scenario": "When is anticoagulation particularly considered in cirrhotic PVT?",
+    "system": "Budd–Chiari & vascular liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "When is anticoagulation particularly considered in cirrhotic PVT?",
+        "answer": "Recent significant occlusion, progression or transplant candidacy. Balance benefit with individualized bleeding management."
+      }
+    ],
+    "options": [
+      {
+        "text": "Recent significant occlusion, progression or transplant candidacy",
+        "correct": true
+      },
+      {
+        "text": "Every tiny stable chronic cavernoma automatically",
+        "correct": false
+      },
+      {
+        "text": "Only positive anti-HBs",
+        "correct": false
+      },
+      {
+        "text": "Never",
+        "correct": false
+      }
+    ],
+    "explanation": "Balance benefit with individualized bleeding management.",
+    "guideline": "EASL vascular liver disease guideline published November 2025\nhttps://doi.org/10.1016/j.jhep.2025.08.001\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVASCULAR-Q019",
+    "kind": "mcq",
+    "title": "What is portal cavernoma?",
+    "scenario": "What is portal cavernoma?",
+    "system": "Budd–Chiari & vascular liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is portal cavernoma?",
+        "answer": "Collateral channels replacing an obstructed portal vein. It suggests chronic portal obstruction."
+      }
+    ],
+    "options": [
+      {
+        "text": "Collateral channels replacing an obstructed portal vein",
+        "correct": true
+      },
+      {
+        "text": "A liver abscess",
+        "correct": false
+      },
+      {
+        "text": "A bile duct stone",
+        "correct": false
+      },
+      {
+        "text": "An arterial aneurysm",
+        "correct": false
+      }
+    ],
+    "explanation": "It suggests chronic portal obstruction.",
+    "guideline": "EASL vascular liver disease guideline published November 2025\nhttps://doi.org/10.1016/j.jhep.2025.08.001\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVASCULAR-Q020",
+    "kind": "mcq",
+    "title": "What is portal biliopathy?",
+    "scenario": "What is portal biliopathy?",
+    "system": "Budd–Chiari & vascular liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is portal biliopathy?",
+        "answer": "Biliary abnormalities associated with portal cavernoma. Collaterals and ischaemia can affect bile ducts."
+      }
+    ],
+    "options": [
+      {
+        "text": "Biliary abnormalities associated with portal cavernoma",
+        "correct": true
+      },
+      {
+        "text": "Any HAV infection",
+        "correct": false
+      },
+      {
+        "text": "Only gallbladder cancer",
+        "correct": false
+      },
+      {
+        "text": "Only pancreatic cyst",
+        "correct": false
+      }
+    ],
+    "explanation": "Collaterals and ischaemia can affect bile ducts.",
+    "guideline": "EASL vascular liver disease guideline published November 2025\nhttps://doi.org/10.1016/j.jhep.2025.08.001\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVASCULAR-Q021",
+    "kind": "mcq",
+    "title": "What is portosinusoidal vascular disorder associated with?",
+    "scenario": "What is portosinusoidal vascular disorder associated with?",
+    "system": "Budd–Chiari & vascular liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is portosinusoidal vascular disorder associated with?",
+        "answer": "Portal hypertension without typical cirrhosis in some patients. Expert histology and exclusion of other causes may be needed."
+      }
+    ],
+    "options": [
+      {
+        "text": "Portal hypertension without typical cirrhosis in some patients",
+        "correct": true
+      },
+      {
+        "text": "Only acute HAV",
+        "correct": false
+      },
+      {
+        "text": "Only HCC metastasis",
+        "correct": false
+      },
+      {
+        "text": "No portal complications",
+        "correct": false
+      }
+    ],
+    "explanation": "Expert histology and exclusion of other causes may be needed.",
+    "guideline": "EASL vascular liver disease guideline published November 2025\nhttps://doi.org/10.1016/j.jhep.2025.08.001\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVASCULAR-Q022",
+    "kind": "mcq",
+    "title": "What setting is classic for sinusoidal obstruction syndrome?",
+    "scenario": "What setting is classic for sinusoidal obstruction syndrome?",
+    "system": "Budd–Chiari & vascular liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What setting is classic for sinusoidal obstruction syndrome?",
+        "answer": "After haematopoietic stem-cell transplantation or certain toxins/drugs. Sinusoidal endothelial injury causes congestion."
+      }
+    ],
+    "options": [
+      {
+        "text": "After haematopoietic stem-cell transplantation or certain toxins/drugs",
+        "correct": true
+      },
+      {
+        "text": "Only after HAV vaccine",
+        "correct": false
+      },
+      {
+        "text": "Only simple cysts",
+        "correct": false
+      },
+      {
+        "text": "Only dietary salt",
+        "correct": false
+      }
+    ],
+    "explanation": "Sinusoidal endothelial injury causes congestion.",
+    "guideline": "EASL vascular liver disease guideline published November 2025\nhttps://doi.org/10.1016/j.jhep.2025.08.001\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVASCULAR-Q023",
+    "kind": "mcq",
+    "title": "Which features suggest sinusoidal obstruction syndrome?",
+    "scenario": "Which features suggest sinusoidal obstruction syndrome?",
+    "system": "Budd–Chiari & vascular liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which features suggest sinusoidal obstruction syndrome?",
+        "answer": "Painful hepatomegaly, weight gain/ascites and jaundice. Timing and risk factors are important."
+      }
+    ],
+    "options": [
+      {
+        "text": "Painful hepatomegaly, weight gain/ascites and jaundice",
+        "correct": true
+      },
+      {
+        "text": "Only isolated cough",
+        "correct": false
+      },
+      {
+        "text": "Only low calcium",
+        "correct": false
+      },
+      {
+        "text": "Only skin itching",
+        "correct": false
+      }
+    ],
+    "explanation": "Timing and risk factors are important.",
+    "guideline": "EASL vascular liver disease guideline published November 2025\nhttps://doi.org/10.1016/j.jhep.2025.08.001\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVASCULAR-Q024",
+    "kind": "mcq",
+    "title": "Which drug is used for severe transplant-associated sinusoidal obstruction syndrome in eligible patients?",
+    "scenario": "Which drug is used for severe transplant-associated sinusoidal obstruction syndrome in eligible patients?",
+    "system": "Budd–Chiari & vascular liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which drug is used for severe transplant-associated sinusoidal obstruction syndrome in eligible patients?",
+        "answer": "Defibrotide. Use specialist protocols and jurisdiction-specific indications."
+      }
+    ],
+    "options": [
+      {
+        "text": "Defibrotide",
+        "correct": true
+      },
+      {
+        "text": "Ribavirin",
+        "correct": false
+      },
+      {
+        "text": "Entecavir",
+        "correct": false
+      },
+      {
+        "text": "Loperamide",
+        "correct": false
+      }
+    ],
+    "explanation": "Use specialist protocols and jurisdiction-specific indications.",
+    "guideline": "EASL vascular liver disease guideline published November 2025\nhttps://doi.org/10.1016/j.jhep.2025.08.001\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVASCULAR-Q025",
+    "kind": "mcq",
+    "title": "What is essential in vascular liver disease follow-up?",
+    "scenario": "What is essential in vascular liver disease follow-up?",
+    "system": "Budd–Chiari & vascular liver disease",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is essential in vascular liver disease follow-up?",
+        "answer": "Monitor portal complications and the underlying thrombosis risk. Recanalization, anticoagulation and transplant needs evolve."
+      }
+    ],
+    "options": [
+      {
+        "text": "Monitor portal complications and the underlying thrombosis risk",
+        "correct": true
+      },
+      {
+        "text": "Stop care once pain resolves",
+        "correct": false
+      },
+      {
+        "text": "Only repeat antibody",
+        "correct": false
+      },
+      {
+        "text": "No imaging ever",
+        "correct": false
+      }
+    ],
+    "explanation": "Recanalization, anticoagulation and transplant needs evolve.",
+    "guideline": "EASL vascular liver disease guideline published November 2025\nhttps://doi.org/10.1016/j.jhep.2025.08.001\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  }
+]

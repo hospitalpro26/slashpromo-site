@@ -1,0 +1,1257 @@
+[
+  {
+    "id": "SV-HEPTRANSPLANT-T01",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Liver transplantation · Main topic & pathology",
+    "scenario": "Main topic & pathology",
+    "system": "Liver transplantation",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Main topic & pathology — explain the approach",
+        "answer": "Liver transplantation replaces a failing liver or treats selected liver-confined malignancy. Referral, listing and transplantation are different stages. Decompensation, acute liver failure and selected HCC warrant early assessment. Explain allocation, donor options, operative risk, lifelong immunosuppression and structured follow-up."
+      },
+      {
+        "question": "Which event should prompt transplant referral in cirrhosis?",
+        "answer": "First significant decompensation. Referral need not wait for terminal illness."
+      },
+      {
+        "question": "Which emergency may require urgent listing assessment?",
+        "answer": "Acute liver failure. Early transfer is critical."
+      },
+      {
+        "question": "What does MELD-based scoring estimate?",
+        "answer": "Short-term mortality risk. Allocation systems use jurisdiction-specific versions."
+      },
+      {
+        "question": "Which variables are included in classic MELD?",
+        "answer": "Bilirubin, INR and creatinine. Newer versions add variables such as sodium and sex/albumin."
+      },
+      {
+        "question": "Is transplant allocation identical worldwide?",
+        "answer": "No. Use local allocation policy and current score version."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Which event should prompt transplant referral in cirrhosis? → First significant decompensation",
+        "correct": true,
+        "explanation": "Correct answer: First significant decompensation. Referral need not wait for terminal illness."
+      },
+      {
+        "text": "Which emergency may require urgent listing assessment? → Simple hepatic cyst",
+        "correct": false,
+        "explanation": "Correct answer: Acute liver failure. Early transfer is critical."
+      },
+      {
+        "text": "What does MELD-based scoring estimate? → Short-term mortality risk",
+        "correct": true,
+        "explanation": "Correct answer: Short-term mortality risk. Allocation systems use jurisdiction-specific versions."
+      },
+      {
+        "text": "Which variables are included in classic MELD? → ALT, AFP and calcium",
+        "correct": false,
+        "explanation": "Correct answer: Bilirubin, INR and creatinine. Newer versions add variables such as sodium and sex/albumin."
+      }
+    ],
+    "guideline": "AASLD transplant resources; ACG alcohol-associated liver disease 2024\nhttps://www.aasld.org/practice-guidelines/liver-transplantation-adult\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTRANSPLANT-T02",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Liver transplantation · Investigations & diagnosis",
+    "scenario": "Investigations & diagnosis",
+    "system": "Liver transplantation",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which malignancy may be a transplant indication in selected patients?",
+        "answer": "HCC within accepted criteria. Tumour biology and staging are essential."
+      },
+      {
+        "question": "What infection issue generally delays transplantation?",
+        "answer": "Uncontrolled active infection. Stabilize infection before transplantation when feasible."
+      },
+      {
+        "question": "Why is psychosocial assessment needed?",
+        "answer": "Evaluate adherence, support and substance-use care. Identify support needs and modifiable risks."
+      },
+      {
+        "question": "Is a fixed 6-month abstinence period the sole determinant for all alcohol-related transplant decisions?",
+        "answer": "No. Selected early transplantation uses comprehensive assessment."
+      },
+      {
+        "question": "What is a living-donor transplant concern?",
+        "answer": "Independent donor safety and informed consent. Donor welfare is central."
+      },
+      {
+        "question": "What must be assessed before transplantation?",
+        "answer": "Cardiopulmonary fitness and infection/cancer screening. Comprehensive evaluation reduces perioperative risk."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Which malignancy may be a transplant indication in selected patients? → HCC within accepted criteria",
+        "correct": true,
+        "explanation": "Correct answer: HCC within accepted criteria. Tumour biology and staging are essential."
+      },
+      {
+        "text": "What infection issue generally delays transplantation? → Remote cured infection",
+        "correct": false,
+        "explanation": "Correct answer: Uncontrolled active infection. Stabilize infection before transplantation when feasible."
+      },
+      {
+        "text": "Why is psychosocial assessment needed? → Evaluate adherence, support and substance-use care",
+        "correct": true,
+        "explanation": "Correct answer: Evaluate adherence, support and substance-use care. Identify support needs and modifiable risks."
+      },
+      {
+        "text": "Is a fixed 6-month abstinence period the sole determinant for all alcohol-related transplant decisions? → Yes everywhere",
+        "correct": false,
+        "explanation": "Correct answer: No. Selected early transplantation uses comprehensive assessment."
+      }
+    ],
+    "guideline": "AASLD transplant resources; ACG alcohol-associated liver disease 2024\nhttps://www.aasld.org/practice-guidelines/liver-transplantation-adult\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTRANSPLANT-T03",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Liver transplantation · Exam approach",
+    "scenario": "Exam approach",
+    "system": "Liver transplantation",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Exam approach — explain the approach",
+        "answer": "In the exam: state indication and urgency → assess severity and reversible precipitants → identify contraindications and psychosocial/nutritional needs → refer early → explain donor/allocation options and lifelong graft care. Do not promise eligibility from one score."
+      },
+      {
+        "question": "Why optimize nutrition and frailty?",
+        "answer": "They affect recovery and outcomes. Exercise and nutrition support are part of preparation."
+      },
+      {
+        "question": "What is a common maintenance immunosuppressant?",
+        "answer": "Tacrolimus. Regimens are individualized and often combined."
+      },
+      {
+        "question": "Which tacrolimus toxicity requires monitoring?",
+        "answer": "Nephrotoxicity. Check trough levels, renal function and interactions."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Why optimize nutrition and frailty? → They affect recovery and outcomes",
+        "correct": true,
+        "explanation": "Correct answer: They affect recovery and outcomes. Exercise and nutrition support are part of preparation."
+      },
+      {
+        "text": "What is a common maintenance immunosuppressant? → Lactulose alone",
+        "correct": false,
+        "explanation": "Correct answer: Tacrolimus. Regimens are individualized and often combined."
+      },
+      {
+        "text": "Which tacrolimus toxicity requires monitoring? → Nephrotoxicity",
+        "correct": true,
+        "explanation": "Correct answer: Nephrotoxicity. Check trough levels, renal function and interactions."
+      },
+      {
+        "text": "Why optimize nutrition and frailty? → They replace listing criteria",
+        "correct": false,
+        "explanation": "Correct answer: They affect recovery and outcomes. Exercise and nutrition support are part of preparation."
+      }
+    ],
+    "guideline": "AASLD transplant resources; ACG alcohol-associated liver disease 2024\nhttps://www.aasld.org/practice-guidelines/liver-transplantation-adult\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTRANSPLANT-T04",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Liver transplantation · Complications & safety",
+    "scenario": "Complications & safety",
+    "system": "Liver transplantation",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which metabolic complication can follow transplantation?",
+        "answer": "Diabetes and hypertension. Long-term care includes cardiovascular prevention."
+      },
+      {
+        "question": "Which symptom pattern can suggest graft dysfunction?",
+        "answer": "New jaundice and abnormal liver tests. Consider rejection, vascular/biliary complications and infection."
+      },
+      {
+        "question": "How is suspected rejection usually confirmed?",
+        "answer": "Liver biopsy after appropriate evaluation. Exclude other causes of graft injury."
+      },
+      {
+        "question": "Which early vascular complication is particularly serious?",
+        "answer": "Hepatic artery thrombosis. Urgent Doppler and transplant review are needed."
+      },
+      {
+        "question": "What biliary complication can occur after transplantation?",
+        "answer": "Anastomotic stricture. MRCP/ERCP or other intervention may be needed."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Which metabolic complication can follow transplantation? → Diabetes and hypertension",
+        "correct": true,
+        "explanation": "Correct answer: Diabetes and hypertension. Long-term care includes cardiovascular prevention."
+      },
+      {
+        "text": "Which symptom pattern can suggest graft dysfunction? → Only a healed scar",
+        "correct": false,
+        "explanation": "Correct answer: New jaundice and abnormal liver tests. Consider rejection, vascular/biliary complications and infection."
+      },
+      {
+        "text": "How is suspected rejection usually confirmed? → Liver biopsy after appropriate evaluation",
+        "correct": true,
+        "explanation": "Correct answer: Liver biopsy after appropriate evaluation. Exclude other causes of graft injury."
+      },
+      {
+        "text": "Which early vascular complication is particularly serious? → Simple varicose veins",
+        "correct": false,
+        "explanation": "Correct answer: Hepatic artery thrombosis. Urgent Doppler and transplant review are needed."
+      }
+    ],
+    "guideline": "AASLD transplant resources; ACG alcohol-associated liver disease 2024\nhttps://www.aasld.org/practice-guidelines/liver-transplantation-adult\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTRANSPLANT-T05",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Liver transplantation · Treatment",
+    "scenario": "Treatment",
+    "system": "Liver transplantation",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "How is HBV recurrence prevented after transplant?",
+        "answer": "Potent nucleos(t)ide therapy with HBIG according to risk/protocol. Strategy depends on virology and centre practice."
+      },
+      {
+        "question": "Can HCV be treated after transplantation?",
+        "answer": "Yes, with interaction-aware DAAs. Check calcineurin-inhibitor interactions."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "How is HBV recurrence prevented after transplant? → Potent nucleos(t)ide therapy with HBIG according to risk/protocol",
+        "correct": true,
+        "explanation": "Correct answer: Potent nucleos(t)ide therapy with HBIG according to risk/protocol. Strategy depends on virology and centre practice."
+      },
+      {
+        "text": "Can HCV be treated after transplantation? → Never",
+        "correct": false,
+        "explanation": "Correct answer: Yes, with interaction-aware DAAs. Check calcineurin-inhibitor interactions."
+      },
+      {
+        "text": "How is HBV recurrence prevented after transplant? → HBV vaccine alone universally",
+        "correct": false,
+        "explanation": "Correct answer: Potent nucleos(t)ide therapy with HBIG according to risk/protocol. Strategy depends on virology and centre practice."
+      },
+      {
+        "text": "How is HBV recurrence prevented after transplant? → No prophylaxis",
+        "correct": false,
+        "explanation": "Correct answer: Potent nucleos(t)ide therapy with HBIG according to risk/protocol. Strategy depends on virology and centre practice."
+      }
+    ],
+    "guideline": "AASLD transplant resources; ACG alcohol-associated liver disease 2024\nhttps://www.aasld.org/practice-guidelines/liver-transplantation-adult\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTRANSPLANT-T06",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Liver transplantation · Follow-up & special situations",
+    "scenario": "Follow-up & special situations",
+    "system": "Liver transplantation",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which opportunistic infection is important after transplant?",
+        "answer": "CMV. Risk-based prophylaxis or pre-emptive monitoring is used."
+      },
+      {
+        "question": "What vaccine principle applies after transplant?",
+        "answer": "Avoid live vaccines unless specialist guidance specifically permits. Plan immunization before transplant where possible."
+      },
+      {
+        "question": "Which skin-care advice is important on long-term immunosuppression?",
+        "answer": "Sun protection and skin cancer surveillance. Immunosuppression increases malignancy risk."
+      },
+      {
+        "question": "Can immunosuppression be stopped independently after feeling well?",
+        "answer": "No. Unsupervised withdrawal risks rejection."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Which opportunistic infection is important after transplant? → CMV",
+        "correct": true,
+        "explanation": "Correct answer: CMV. Risk-based prophylaxis or pre-emptive monitoring is used."
+      },
+      {
+        "text": "What vaccine principle applies after transplant? → All live vaccines are routinely safe",
+        "correct": false,
+        "explanation": "Correct answer: Avoid live vaccines unless specialist guidance specifically permits. Plan immunization before transplant where possible."
+      },
+      {
+        "text": "Which skin-care advice is important on long-term immunosuppression? → Sun protection and skin cancer surveillance",
+        "correct": true,
+        "explanation": "Correct answer: Sun protection and skin cancer surveillance. Immunosuppression increases malignancy risk."
+      },
+      {
+        "text": "Can immunosuppression be stopped independently after feeling well? → Yes after 1 month",
+        "correct": false,
+        "explanation": "Correct answer: No. Unsupervised withdrawal risks rejection."
+      }
+    ],
+    "guideline": "AASLD transplant resources; ACG alcohol-associated liver disease 2024\nhttps://www.aasld.org/practice-guidelines/liver-transplantation-adult\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTRANSPLANT-T07",
+    "kind": "topic",
+    "section": "guidelines",
+    "title": "Liver transplantation · Guidelines & exam pearls",
+    "scenario": "Guidelines & exam pearls",
+    "system": "Liver transplantation",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which guidance supports this card, and what are its limits?",
+        "answer": "AASLD transplant resources; ACG alcohol-associated liver disease 2024. Reviewed 1 December 2026. This is a dated study summary, not a claim that every recommendation is universal. Check local availability, contraindications and newer guidance before prescribing.\nhttps://www.aasld.org/practice-guidelines/liver-transplantation-adult\nhttps://doi.org/10.14309/ajg.0000000000002572"
+      },
+      {
+        "question": "Is transplant allocation identical worldwide?",
+        "answer": "No. Use local allocation policy and current score version."
+      },
+      {
+        "question": "Why is psychosocial assessment needed?",
+        "answer": "Evaluate adherence, support and substance-use care. Identify support needs and modifiable risks."
+      },
+      {
+        "question": "How is HBV recurrence prevented after transplant?",
+        "answer": "Potent nucleos(t)ide therapy with HBIG according to risk/protocol. Strategy depends on virology and centre practice."
+      },
+      {
+        "question": "Which skin-care advice is important on long-term immunosuppression?",
+        "answer": "Sun protection and skin cancer surveillance. Immunosuppression increases malignancy risk."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Is transplant allocation identical worldwide? → No",
+        "correct": true,
+        "explanation": "Correct answer: No. Use local allocation policy and current score version."
+      },
+      {
+        "text": "Why is psychosocial assessment needed? → To replace medical assessment",
+        "correct": false,
+        "explanation": "Correct answer: Evaluate adherence, support and substance-use care. Identify support needs and modifiable risks."
+      },
+      {
+        "text": "How is HBV recurrence prevented after transplant? → Potent nucleos(t)ide therapy with HBIG according to risk/protocol",
+        "correct": true,
+        "explanation": "Correct answer: Potent nucleos(t)ide therapy with HBIG according to risk/protocol. Strategy depends on virology and centre practice."
+      },
+      {
+        "text": "Which skin-care advice is important on long-term immunosuppression? → Intentional sunburn",
+        "correct": false,
+        "explanation": "Correct answer: Sun protection and skin cancer surveillance. Immunosuppression increases malignancy risk."
+      }
+    ],
+    "guideline": "AASLD transplant resources; ACG alcohol-associated liver disease 2024\nhttps://www.aasld.org/practice-guidelines/liver-transplantation-adult\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTRANSPLANT-Q001",
+    "kind": "mcq",
+    "title": "Which event should prompt transplant referral in cirrhosis?",
+    "scenario": "Which event should prompt transplant referral in cirrhosis?",
+    "system": "Liver transplantation",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which event should prompt transplant referral in cirrhosis?",
+        "answer": "First significant decompensation. Referral need not wait for terminal illness."
+      }
+    ],
+    "options": [
+      {
+        "text": "First significant decompensation",
+        "correct": true
+      },
+      {
+        "text": "Only isolated anti-HBs",
+        "correct": false
+      },
+      {
+        "text": "Only uncomplicated HAV",
+        "correct": false
+      },
+      {
+        "text": "Only mild steatosis",
+        "correct": false
+      }
+    ],
+    "explanation": "Referral need not wait for terminal illness.",
+    "guideline": "AASLD transplant resources; ACG alcohol-associated liver disease 2024\nhttps://www.aasld.org/practice-guidelines/liver-transplantation-adult\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTRANSPLANT-Q002",
+    "kind": "mcq",
+    "title": "Which emergency may require urgent listing assessment?",
+    "scenario": "Which emergency may require urgent listing assessment?",
+    "system": "Liver transplantation",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which emergency may require urgent listing assessment?",
+        "answer": "Acute liver failure. Early transfer is critical."
+      }
+    ],
+    "options": [
+      {
+        "text": "Acute liver failure",
+        "correct": true
+      },
+      {
+        "text": "Simple hepatic cyst",
+        "correct": false
+      },
+      {
+        "text": "Gilbert syndrome",
+        "correct": false
+      },
+      {
+        "text": "Resolved HAV",
+        "correct": false
+      }
+    ],
+    "explanation": "Early transfer is critical.",
+    "guideline": "AASLD transplant resources; ACG alcohol-associated liver disease 2024\nhttps://www.aasld.org/practice-guidelines/liver-transplantation-adult\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTRANSPLANT-Q003",
+    "kind": "mcq",
+    "title": "What does MELD-based scoring estimate?",
+    "scenario": "What does MELD-based scoring estimate?",
+    "system": "Liver transplantation",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What does MELD-based scoring estimate?",
+        "answer": "Short-term mortality risk. Allocation systems use jurisdiction-specific versions."
+      }
+    ],
+    "options": [
+      {
+        "text": "Short-term mortality risk",
+        "correct": true
+      },
+      {
+        "text": "Only tumour size",
+        "correct": false
+      },
+      {
+        "text": "Only portal pressure",
+        "correct": false
+      },
+      {
+        "text": "Only antibody level",
+        "correct": false
+      }
+    ],
+    "explanation": "Allocation systems use jurisdiction-specific versions.",
+    "guideline": "AASLD transplant resources; ACG alcohol-associated liver disease 2024\nhttps://www.aasld.org/practice-guidelines/liver-transplantation-adult\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTRANSPLANT-Q004",
+    "kind": "mcq",
+    "title": "Which variables are included in classic MELD?",
+    "scenario": "Which variables are included in classic MELD?",
+    "system": "Liver transplantation",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which variables are included in classic MELD?",
+        "answer": "Bilirubin, INR and creatinine. Newer versions add variables such as sodium and sex/albumin."
+      }
+    ],
+    "options": [
+      {
+        "text": "Bilirubin, INR and creatinine",
+        "correct": true
+      },
+      {
+        "text": "ALT, AFP and calcium",
+        "correct": false
+      },
+      {
+        "text": "Albumin alone",
+        "correct": false
+      },
+      {
+        "text": "HBV DNA alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Newer versions add variables such as sodium and sex/albumin.",
+    "guideline": "AASLD transplant resources; ACG alcohol-associated liver disease 2024\nhttps://www.aasld.org/practice-guidelines/liver-transplantation-adult\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTRANSPLANT-Q005",
+    "kind": "mcq",
+    "title": "Is transplant allocation identical worldwide?",
+    "scenario": "Is transplant allocation identical worldwide?",
+    "system": "Liver transplantation",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Is transplant allocation identical worldwide?",
+        "answer": "No. Use local allocation policy and current score version."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes",
+        "correct": false
+      },
+      {
+        "text": "Only age matters",
+        "correct": false
+      },
+      {
+        "text": "Only blood group matters",
+        "correct": false
+      }
+    ],
+    "explanation": "Use local allocation policy and current score version.",
+    "guideline": "AASLD transplant resources; ACG alcohol-associated liver disease 2024\nhttps://www.aasld.org/practice-guidelines/liver-transplantation-adult\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTRANSPLANT-Q006",
+    "kind": "mcq",
+    "title": "Which malignancy may be a transplant indication in selected patients?",
+    "scenario": "Which malignancy may be a transplant indication in selected patients?",
+    "system": "Liver transplantation",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which malignancy may be a transplant indication in selected patients?",
+        "answer": "HCC within accepted criteria. Tumour biology and staging are essential."
+      }
+    ],
+    "options": [
+      {
+        "text": "HCC within accepted criteria",
+        "correct": true
+      },
+      {
+        "text": "Uncontrolled widespread metastases",
+        "correct": false
+      },
+      {
+        "text": "Any untreated metastatic cancer",
+        "correct": false
+      },
+      {
+        "text": "Every liver cyst",
+        "correct": false
+      }
+    ],
+    "explanation": "Tumour biology and staging are essential.",
+    "guideline": "AASLD transplant resources; ACG alcohol-associated liver disease 2024\nhttps://www.aasld.org/practice-guidelines/liver-transplantation-adult\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTRANSPLANT-Q007",
+    "kind": "mcq",
+    "title": "What infection issue generally delays transplantation?",
+    "scenario": "What infection issue generally delays transplantation?",
+    "system": "Liver transplantation",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What infection issue generally delays transplantation?",
+        "answer": "Uncontrolled active infection. Stabilize infection before transplantation when feasible."
+      }
+    ],
+    "options": [
+      {
+        "text": "Uncontrolled active infection",
+        "correct": true
+      },
+      {
+        "text": "Remote cured infection",
+        "correct": false
+      },
+      {
+        "text": "Past HAV vaccination",
+        "correct": false
+      },
+      {
+        "text": "Positive anti-HBs",
+        "correct": false
+      }
+    ],
+    "explanation": "Stabilize infection before transplantation when feasible.",
+    "guideline": "AASLD transplant resources; ACG alcohol-associated liver disease 2024\nhttps://www.aasld.org/practice-guidelines/liver-transplantation-adult\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTRANSPLANT-Q008",
+    "kind": "mcq",
+    "title": "Why is psychosocial assessment needed?",
+    "scenario": "Why is psychosocial assessment needed?",
+    "system": "Liver transplantation",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Why is psychosocial assessment needed?",
+        "answer": "Evaluate adherence, support and substance-use care. Identify support needs and modifiable risks."
+      }
+    ],
+    "options": [
+      {
+        "text": "Evaluate adherence, support and substance-use care",
+        "correct": true
+      },
+      {
+        "text": "To replace medical assessment",
+        "correct": false
+      },
+      {
+        "text": "To exclude all psychiatric history automatically",
+        "correct": false
+      },
+      {
+        "text": "To judge occupation alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Identify support needs and modifiable risks.",
+    "guideline": "AASLD transplant resources; ACG alcohol-associated liver disease 2024\nhttps://www.aasld.org/practice-guidelines/liver-transplantation-adult\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTRANSPLANT-Q009",
+    "kind": "mcq",
+    "title": "Is a fixed 6-month abstinence period the sole determinant for all alcohol-related transplant decisions?",
+    "scenario": "Is a fixed 6-month abstinence period the sole determinant for all alcohol-related transplant decisions?",
+    "system": "Liver transplantation",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Is a fixed 6-month abstinence period the sole determinant for all alcohol-related transplant decisions?",
+        "answer": "No. Selected early transplantation uses comprehensive assessment."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes everywhere",
+        "correct": false
+      },
+      {
+        "text": "No psychosocial assessment is needed",
+        "correct": false
+      },
+      {
+        "text": "All alcohol-related disease is excluded",
+        "correct": false
+      }
+    ],
+    "explanation": "Selected early transplantation uses comprehensive assessment.",
+    "guideline": "AASLD transplant resources; ACG alcohol-associated liver disease 2024\nhttps://www.aasld.org/practice-guidelines/liver-transplantation-adult\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTRANSPLANT-Q010",
+    "kind": "mcq",
+    "title": "What is a living-donor transplant concern?",
+    "scenario": "What is a living-donor transplant concern?",
+    "system": "Liver transplantation",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is a living-donor transplant concern?",
+        "answer": "Independent donor safety and informed consent. Donor welfare is central."
+      }
+    ],
+    "options": [
+      {
+        "text": "Independent donor safety and informed consent",
+        "correct": true
+      },
+      {
+        "text": "Donor risk is zero",
+        "correct": false
+      },
+      {
+        "text": "No anatomical assessment",
+        "correct": false
+      },
+      {
+        "text": "No consent needed",
+        "correct": false
+      }
+    ],
+    "explanation": "Donor welfare is central.",
+    "guideline": "AASLD transplant resources; ACG alcohol-associated liver disease 2024\nhttps://www.aasld.org/practice-guidelines/liver-transplantation-adult\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTRANSPLANT-Q011",
+    "kind": "mcq",
+    "title": "What must be assessed before transplantation?",
+    "scenario": "What must be assessed before transplantation?",
+    "system": "Liver transplantation",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What must be assessed before transplantation?",
+        "answer": "Cardiopulmonary fitness and infection/cancer screening. Comprehensive evaluation reduces perioperative risk."
+      }
+    ],
+    "options": [
+      {
+        "text": "Cardiopulmonary fitness and infection/cancer screening",
+        "correct": true
+      },
+      {
+        "text": "Only blood group",
+        "correct": false
+      },
+      {
+        "text": "Only ALT",
+        "correct": false
+      },
+      {
+        "text": "Only weight",
+        "correct": false
+      }
+    ],
+    "explanation": "Comprehensive evaluation reduces perioperative risk.",
+    "guideline": "AASLD transplant resources; ACG alcohol-associated liver disease 2024\nhttps://www.aasld.org/practice-guidelines/liver-transplantation-adult\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTRANSPLANT-Q012",
+    "kind": "mcq",
+    "title": "Why optimize nutrition and frailty?",
+    "scenario": "Why optimize nutrition and frailty?",
+    "system": "Liver transplantation",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Why optimize nutrition and frailty?",
+        "answer": "They affect recovery and outcomes. Exercise and nutrition support are part of preparation."
+      }
+    ],
+    "options": [
+      {
+        "text": "They affect recovery and outcomes",
+        "correct": true
+      },
+      {
+        "text": "They replace listing criteria",
+        "correct": false
+      },
+      {
+        "text": "They cure cirrhosis",
+        "correct": false
+      },
+      {
+        "text": "They eliminate all surgical risk",
+        "correct": false
+      }
+    ],
+    "explanation": "Exercise and nutrition support are part of preparation.",
+    "guideline": "AASLD transplant resources; ACG alcohol-associated liver disease 2024\nhttps://www.aasld.org/practice-guidelines/liver-transplantation-adult\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTRANSPLANT-Q013",
+    "kind": "mcq",
+    "title": "What is a common maintenance immunosuppressant?",
+    "scenario": "What is a common maintenance immunosuppressant?",
+    "system": "Liver transplantation",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is a common maintenance immunosuppressant?",
+        "answer": "Tacrolimus. Regimens are individualized and often combined."
+      }
+    ],
+    "options": [
+      {
+        "text": "Tacrolimus",
+        "correct": true
+      },
+      {
+        "text": "Lactulose alone",
+        "correct": false
+      },
+      {
+        "text": "Tenofovir alone",
+        "correct": false
+      },
+      {
+        "text": "Ribavirin alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Regimens are individualized and often combined.",
+    "guideline": "AASLD transplant resources; ACG alcohol-associated liver disease 2024\nhttps://www.aasld.org/practice-guidelines/liver-transplantation-adult\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTRANSPLANT-Q014",
+    "kind": "mcq",
+    "title": "Which tacrolimus toxicity requires monitoring?",
+    "scenario": "Which tacrolimus toxicity requires monitoring?",
+    "system": "Liver transplantation",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which tacrolimus toxicity requires monitoring?",
+        "answer": "Nephrotoxicity. Check trough levels, renal function and interactions."
+      }
+    ],
+    "options": [
+      {
+        "text": "Nephrotoxicity",
+        "correct": true
+      },
+      {
+        "text": "Guaranteed iron overload",
+        "correct": false
+      },
+      {
+        "text": "Universal deafness",
+        "correct": false
+      },
+      {
+        "text": "Cure of diabetes",
+        "correct": false
+      }
+    ],
+    "explanation": "Check trough levels, renal function and interactions.",
+    "guideline": "AASLD transplant resources; ACG alcohol-associated liver disease 2024\nhttps://www.aasld.org/practice-guidelines/liver-transplantation-adult\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTRANSPLANT-Q015",
+    "kind": "mcq",
+    "title": "Which metabolic complication can follow transplantation?",
+    "scenario": "Which metabolic complication can follow transplantation?",
+    "system": "Liver transplantation",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which metabolic complication can follow transplantation?",
+        "answer": "Diabetes and hypertension. Long-term care includes cardiovascular prevention."
+      }
+    ],
+    "options": [
+      {
+        "text": "Diabetes and hypertension",
+        "correct": true
+      },
+      {
+        "text": "Permanent protection from cardiovascular disease",
+        "correct": false
+      },
+      {
+        "text": "Universal hypoglycaemia",
+        "correct": false
+      },
+      {
+        "text": "No lipid changes",
+        "correct": false
+      }
+    ],
+    "explanation": "Long-term care includes cardiovascular prevention.",
+    "guideline": "AASLD transplant resources; ACG alcohol-associated liver disease 2024\nhttps://www.aasld.org/practice-guidelines/liver-transplantation-adult\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTRANSPLANT-Q016",
+    "kind": "mcq",
+    "title": "Which symptom pattern can suggest graft dysfunction?",
+    "scenario": "Which symptom pattern can suggest graft dysfunction?",
+    "system": "Liver transplantation",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which symptom pattern can suggest graft dysfunction?",
+        "answer": "New jaundice and abnormal liver tests. Consider rejection, vascular/biliary complications and infection."
+      }
+    ],
+    "options": [
+      {
+        "text": "New jaundice and abnormal liver tests",
+        "correct": true
+      },
+      {
+        "text": "Only a healed scar",
+        "correct": false
+      },
+      {
+        "text": "Stable normal tests",
+        "correct": false
+      },
+      {
+        "text": "Anti-HBs alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Consider rejection, vascular/biliary complications and infection.",
+    "guideline": "AASLD transplant resources; ACG alcohol-associated liver disease 2024\nhttps://www.aasld.org/practice-guidelines/liver-transplantation-adult\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTRANSPLANT-Q017",
+    "kind": "mcq",
+    "title": "How is suspected rejection usually confirmed?",
+    "scenario": "How is suspected rejection usually confirmed?",
+    "system": "Liver transplantation",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "How is suspected rejection usually confirmed?",
+        "answer": "Liver biopsy after appropriate evaluation. Exclude other causes of graft injury."
+      }
+    ],
+    "options": [
+      {
+        "text": "Liver biopsy after appropriate evaluation",
+        "correct": true
+      },
+      {
+        "text": "ALT alone conclusively",
+        "correct": false
+      },
+      {
+        "text": "AFP alone",
+        "correct": false
+      },
+      {
+        "text": "Urine culture alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Exclude other causes of graft injury.",
+    "guideline": "AASLD transplant resources; ACG alcohol-associated liver disease 2024\nhttps://www.aasld.org/practice-guidelines/liver-transplantation-adult\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTRANSPLANT-Q018",
+    "kind": "mcq",
+    "title": "Which early vascular complication is particularly serious?",
+    "scenario": "Which early vascular complication is particularly serious?",
+    "system": "Liver transplantation",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which early vascular complication is particularly serious?",
+        "answer": "Hepatic artery thrombosis. Urgent Doppler and transplant review are needed."
+      }
+    ],
+    "options": [
+      {
+        "text": "Hepatic artery thrombosis",
+        "correct": true
+      },
+      {
+        "text": "Simple varicose veins",
+        "correct": false
+      },
+      {
+        "text": "Migraine",
+        "correct": false
+      },
+      {
+        "text": "Peripheral bruising alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Urgent Doppler and transplant review are needed.",
+    "guideline": "AASLD transplant resources; ACG alcohol-associated liver disease 2024\nhttps://www.aasld.org/practice-guidelines/liver-transplantation-adult\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTRANSPLANT-Q019",
+    "kind": "mcq",
+    "title": "What biliary complication can occur after transplantation?",
+    "scenario": "What biliary complication can occur after transplantation?",
+    "system": "Liver transplantation",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What biliary complication can occur after transplantation?",
+        "answer": "Anastomotic stricture. MRCP/ERCP or other intervention may be needed."
+      }
+    ],
+    "options": [
+      {
+        "text": "Anastomotic stricture",
+        "correct": true
+      },
+      {
+        "text": "Guaranteed gallbladder stones in every graft",
+        "correct": false
+      },
+      {
+        "text": "Only appendicitis",
+        "correct": false
+      },
+      {
+        "text": "No biliary problems",
+        "correct": false
+      }
+    ],
+    "explanation": "MRCP/ERCP or other intervention may be needed.",
+    "guideline": "AASLD transplant resources; ACG alcohol-associated liver disease 2024\nhttps://www.aasld.org/practice-guidelines/liver-transplantation-adult\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTRANSPLANT-Q020",
+    "kind": "mcq",
+    "title": "How is HBV recurrence prevented after transplant?",
+    "scenario": "How is HBV recurrence prevented after transplant?",
+    "system": "Liver transplantation",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "How is HBV recurrence prevented after transplant?",
+        "answer": "Potent nucleos(t)ide therapy with HBIG according to risk/protocol. Strategy depends on virology and centre practice."
+      }
+    ],
+    "options": [
+      {
+        "text": "Potent nucleos(t)ide therapy with HBIG according to risk/protocol",
+        "correct": true
+      },
+      {
+        "text": "HBV vaccine alone universally",
+        "correct": false
+      },
+      {
+        "text": "No prophylaxis",
+        "correct": false
+      },
+      {
+        "text": "Interferon for all",
+        "correct": false
+      }
+    ],
+    "explanation": "Strategy depends on virology and centre practice.",
+    "guideline": "AASLD transplant resources; ACG alcohol-associated liver disease 2024\nhttps://www.aasld.org/practice-guidelines/liver-transplantation-adult\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTRANSPLANT-Q021",
+    "kind": "mcq",
+    "title": "Can HCV be treated after transplantation?",
+    "scenario": "Can HCV be treated after transplantation?",
+    "system": "Liver transplantation",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Can HCV be treated after transplantation?",
+        "answer": "Yes, with interaction-aware DAAs. Check calcineurin-inhibitor interactions."
+      }
+    ],
+    "options": [
+      {
+        "text": "Yes, with interaction-aware DAAs",
+        "correct": true
+      },
+      {
+        "text": "Never",
+        "correct": false
+      },
+      {
+        "text": "Only with lifelong interferon",
+        "correct": false
+      },
+      {
+        "text": "Only by retransplantation",
+        "correct": false
+      }
+    ],
+    "explanation": "Check calcineurin-inhibitor interactions.",
+    "guideline": "AASLD transplant resources; ACG alcohol-associated liver disease 2024\nhttps://www.aasld.org/practice-guidelines/liver-transplantation-adult\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTRANSPLANT-Q022",
+    "kind": "mcq",
+    "title": "Which opportunistic infection is important after transplant?",
+    "scenario": "Which opportunistic infection is important after transplant?",
+    "system": "Liver transplantation",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which opportunistic infection is important after transplant?",
+        "answer": "CMV. Risk-based prophylaxis or pre-emptive monitoring is used."
+      }
+    ],
+    "options": [
+      {
+        "text": "CMV",
+        "correct": true
+      },
+      {
+        "text": "Only common cold",
+        "correct": false
+      },
+      {
+        "text": "Only HAV",
+        "correct": false
+      },
+      {
+        "text": "Only tetanus",
+        "correct": false
+      }
+    ],
+    "explanation": "Risk-based prophylaxis or pre-emptive monitoring is used.",
+    "guideline": "AASLD transplant resources; ACG alcohol-associated liver disease 2024\nhttps://www.aasld.org/practice-guidelines/liver-transplantation-adult\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTRANSPLANT-Q023",
+    "kind": "mcq",
+    "title": "What vaccine principle applies after transplant?",
+    "scenario": "What vaccine principle applies after transplant?",
+    "system": "Liver transplantation",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What vaccine principle applies after transplant?",
+        "answer": "Avoid live vaccines unless specialist guidance specifically permits. Plan immunization before transplant where possible."
+      }
+    ],
+    "options": [
+      {
+        "text": "Avoid live vaccines unless specialist guidance specifically permits",
+        "correct": true
+      },
+      {
+        "text": "All live vaccines are routinely safe",
+        "correct": false
+      },
+      {
+        "text": "No vaccines ever",
+        "correct": false
+      },
+      {
+        "text": "Vaccines replace immunosuppression",
+        "correct": false
+      }
+    ],
+    "explanation": "Plan immunization before transplant where possible.",
+    "guideline": "AASLD transplant resources; ACG alcohol-associated liver disease 2024\nhttps://www.aasld.org/practice-guidelines/liver-transplantation-adult\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTRANSPLANT-Q024",
+    "kind": "mcq",
+    "title": "Which skin-care advice is important on long-term immunosuppression?",
+    "scenario": "Which skin-care advice is important on long-term immunosuppression?",
+    "system": "Liver transplantation",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which skin-care advice is important on long-term immunosuppression?",
+        "answer": "Sun protection and skin cancer surveillance. Immunosuppression increases malignancy risk."
+      }
+    ],
+    "options": [
+      {
+        "text": "Sun protection and skin cancer surveillance",
+        "correct": true
+      },
+      {
+        "text": "Intentional sunburn",
+        "correct": false
+      },
+      {
+        "text": "No skin review",
+        "correct": false
+      },
+      {
+        "text": "Stop all screening",
+        "correct": false
+      }
+    ],
+    "explanation": "Immunosuppression increases malignancy risk.",
+    "guideline": "AASLD transplant resources; ACG alcohol-associated liver disease 2024\nhttps://www.aasld.org/practice-guidelines/liver-transplantation-adult\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPTRANSPLANT-Q025",
+    "kind": "mcq",
+    "title": "Can immunosuppression be stopped independently after feeling well?",
+    "scenario": "Can immunosuppression be stopped independently after feeling well?",
+    "system": "Liver transplantation",
+    "cluster": "Procedures & cancer",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Can immunosuppression be stopped independently after feeling well?",
+        "answer": "No. Unsupervised withdrawal risks rejection."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes after 1 month",
+        "correct": false
+      },
+      {
+        "text": "Only if ALT normal",
+        "correct": false
+      },
+      {
+        "text": "Only at weekends",
+        "correct": false
+      }
+    ],
+    "explanation": "Unsupervised withdrawal risks rejection.",
+    "guideline": "AASLD transplant resources; ACG alcohol-associated liver disease 2024\nhttps://www.aasld.org/practice-guidelines/liver-transplantation-adult\nhttps://doi.org/10.14309/ajg.0000000000002572\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  }
+]

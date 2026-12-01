@@ -1,0 +1,1277 @@
+[
+  {
+    "id": "SV-HEPASCITES-T01",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Ascites & hydrothorax · Main topic & pathology",
+    "scenario": "Main topic & pathology",
+    "system": "Ascites & hydrothorax",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Main topic & pathology — explain the approach",
+        "answer": "Ascites reflects excess peritoneal fluid. Portal hypertension from cirrhosis is common, but cardiac disease, malignancy, tuberculosis and pancreatic disease must be considered. Use paracentesis, paired albumin for SAAG, total protein, cell count and culture. Management combines cause treatment, nutrition, sodium reduction, careful diuresis and drainage when needed."
+      },
+      {
+        "question": "What is the first diagnostic procedure for new accessible ascites?",
+        "answer": "Diagnostic paracentesis. Establish cause and exclude infection."
+      },
+      {
+        "question": "How is SAAG calculated?",
+        "answer": "Serum albumin minus ascitic albumin. Use paired samples obtained close together."
+      },
+      {
+        "question": "Which SAAG supports portal hypertension?",
+        "answer": "At least 1.1 g/dL. A high gradient reflects portal pressure."
+      },
+      {
+        "question": "Which high-SAAG pattern suggests cardiac ascites?",
+        "answer": "Ascitic protein at least 2.5 g/dL. Cardiac ascites is usually protein-rich."
+      },
+      {
+        "question": "Which cause often produces low-SAAG ascites?",
+        "answer": "Peritoneal tuberculosis. Peritoneal disease differs from portal hypertensive fluid."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What is the first diagnostic procedure for new accessible ascites? → Diagnostic paracentesis",
+        "correct": true,
+        "explanation": "Correct answer: Diagnostic paracentesis. Establish cause and exclude infection."
+      },
+      {
+        "text": "How is SAAG calculated? → Ascitic protein minus serum protein",
+        "correct": false,
+        "explanation": "Correct answer: Serum albumin minus ascitic albumin. Use paired samples obtained close together."
+      },
+      {
+        "text": "Which SAAG supports portal hypertension? → At least 1.1 g/dL",
+        "correct": true,
+        "explanation": "Correct answer: At least 1.1 g/dL. A high gradient reflects portal pressure."
+      },
+      {
+        "text": "Which high-SAAG pattern suggests cardiac ascites? → Protein always zero",
+        "correct": false,
+        "explanation": "Correct answer: Ascitic protein at least 2.5 g/dL. Cardiac ascites is usually protein-rich."
+      }
+    ],
+    "guideline": "AASLD ascites/SBP guidance 2021; HRS updates are in the HRS module\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPASCITES-T02",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Ascites & hydrothorax · Investigations & diagnosis",
+    "scenario": "Investigations & diagnosis",
+    "system": "Ascites & hydrothorax",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which ascitic cell threshold indicates SBP?",
+        "answer": "PMN at least 250 cells/mm³. Treat promptly while evaluating alternative intra-abdominal infection."
+      },
+      {
+        "question": "How should ascitic fluid be cultured?",
+        "answer": "Bedside inoculation into blood culture bottles. This improves microbiological yield."
+      },
+      {
+        "question": "Which patients with cirrhosis and ascites need admission paracentesis?",
+        "answer": "Those admitted urgently, even without fever. SBP may be clinically silent."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Which ascitic cell threshold indicates SBP? → PMN at least 250 cells/mm³",
+        "correct": true,
+        "explanation": "Correct answer: PMN at least 250 cells/mm³. Treat promptly while evaluating alternative intra-abdominal infection."
+      },
+      {
+        "text": "How should ascitic fluid be cultured? → Only a dry swab",
+        "correct": false,
+        "explanation": "Correct answer: Bedside inoculation into blood culture bottles. This improves microbiological yield."
+      },
+      {
+        "text": "Which patients with cirrhosis and ascites need admission paracentesis? → Those admitted urgently, even without fever",
+        "correct": true,
+        "explanation": "Correct answer: Those admitted urgently, even without fever. SBP may be clinically silent."
+      },
+      {
+        "text": "Which ascitic cell threshold indicates SBP? → Lymphocytes 25",
+        "correct": false,
+        "explanation": "Correct answer: PMN at least 250 cells/mm³. Treat promptly while evaluating alternative intra-abdominal infection."
+      }
+    ],
+    "guideline": "AASLD ascites/SBP guidance 2021; HRS updates are in the HRS module\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPASCITES-T03",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Ascites & hydrothorax · Exam approach",
+    "scenario": "Exam approach",
+    "system": "Ascites & hydrothorax",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Exam approach — explain the approach",
+        "answer": "In the exam: confirm ascites and look for decompensation → perform diagnostic tap → interpret SAAG/protein/PMN/culture → treat infection if present → prescribe sodium reduction and individualized diuretics or large-volume drainage → consider TIPS/transplant for refractory disease."
+      },
+      {
+        "question": "What dietary target is commonly used in cirrhotic ascites?",
+        "answer": "About 2 g sodium daily. Two grams sodium is approximately five grams salt."
+      },
+      {
+        "question": "Is routine fluid restriction required with normal sodium?",
+        "answer": "No. Reserve restriction for relevant hyponatraemia."
+      },
+      {
+        "question": "What is a common initial combined diuretic regimen?",
+        "answer": "Spironolactone 100 mg plus furosemide 40 mg daily. Titrate to response, renal function and electrolytes."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What dietary target is commonly used in cirrhotic ascites? → About 2 g sodium daily",
+        "correct": true,
+        "explanation": "Correct answer: About 2 g sodium daily. Two grams sodium is approximately five grams salt."
+      },
+      {
+        "text": "Is routine fluid restriction required with normal sodium? → Yes to 250 mL daily",
+        "correct": false,
+        "explanation": "Correct answer: No. Reserve restriction for relevant hyponatraemia."
+      },
+      {
+        "text": "What is a common initial combined diuretic regimen? → Spironolactone 100 mg plus furosemide 40 mg daily",
+        "correct": true,
+        "explanation": "Correct answer: Spironolactone 100 mg plus furosemide 40 mg daily. Titrate to response, renal function and electrolytes."
+      },
+      {
+        "text": "What dietary target is commonly used in cirrhotic ascites? → 2 g total salt is identical",
+        "correct": false,
+        "explanation": "Correct answer: About 2 g sodium daily. Two grams sodium is approximately five grams salt."
+      }
+    ],
+    "guideline": "AASLD ascites/SBP guidance 2021; HRS updates are in the HRS module\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPASCITES-T04",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Ascites & hydrothorax · Complications & safety",
+    "scenario": "Complications & safety",
+    "system": "Ascites & hydrothorax",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What are usual maximum daily spironolactone/furosemide doses for ascites?",
+        "answer": "400 mg/160 mg. Maximum doses are not targets for every patient."
+      },
+      {
+        "question": "Which adverse effect is characteristic of spironolactone?",
+        "answer": "Hyperkalaemia and gynaecomastia. Monitor potassium and tolerability."
+      },
+      {
+        "question": "Which adverse effect can furosemide cause?",
+        "answer": "Hypokalaemia. Monitor renal function and electrolytes."
+      },
+      {
+        "question": "What weight-loss ceiling is commonly used without peripheral oedema?",
+        "answer": "About 0.5 kg/day. Excessive diuresis can precipitate AKI."
+      },
+      {
+        "question": "After removal of more than 5 L, what albumin replacement is commonly recommended?",
+        "answer": "6–8 g per litre removed. Albumin reduces post-paracentesis circulatory dysfunction."
+      },
+      {
+        "question": "Why avoid NSAIDs in cirrhotic ascites?",
+        "answer": "They can precipitate renal dysfunction and sodium retention. Renal prostaglandin inhibition is hazardous."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What are usual maximum daily spironolactone/furosemide doses for ascites? → 400 mg/160 mg",
+        "correct": true,
+        "explanation": "Correct answer: 400 mg/160 mg. Maximum doses are not targets for every patient."
+      },
+      {
+        "text": "Which adverse effect is characteristic of spironolactone? → Severe hypokalaemia invariably",
+        "correct": false,
+        "explanation": "Correct answer: Hyperkalaemia and gynaecomastia. Monitor potassium and tolerability."
+      },
+      {
+        "text": "Which adverse effect can furosemide cause? → Hypokalaemia",
+        "correct": true,
+        "explanation": "Correct answer: Hypokalaemia. Monitor renal function and electrolytes."
+      },
+      {
+        "text": "What weight-loss ceiling is commonly used without peripheral oedema? → 5 kg/day",
+        "correct": false,
+        "explanation": "Correct answer: About 0.5 kg/day. Excessive diuresis can precipitate AKI."
+      }
+    ],
+    "guideline": "AASLD ascites/SBP guidance 2021; HRS updates are in the HRS module\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPASCITES-T05",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Ascites & hydrothorax · Treatment",
+    "scenario": "Treatment",
+    "system": "Ascites & hydrothorax",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Is routine fluid restriction required with normal sodium?",
+        "answer": "No. Reserve restriction for relevant hyponatraemia."
+      },
+      {
+        "question": "What is a common initial combined diuretic regimen?",
+        "answer": "Spironolactone 100 mg plus furosemide 40 mg daily. Titrate to response, renal function and electrolytes."
+      },
+      {
+        "question": "What is first-line relief for tense ascites?",
+        "answer": "Large-volume paracentesis with albumin when indicated. Drainage relieves pressure and symptoms."
+      },
+      {
+        "question": "After removal of more than 5 L, what albumin replacement is commonly recommended?",
+        "answer": "6–8 g per litre removed. Albumin reduces post-paracentesis circulatory dysfunction."
+      },
+      {
+        "question": "Why avoid NSAIDs in cirrhotic ascites?",
+        "answer": "They can precipitate renal dysfunction and sodium retention. Renal prostaglandin inhibition is hazardous."
+      },
+      {
+        "question": "What defines refractory ascites broadly?",
+        "answer": "Failure to mobilize or early recurrence despite tolerated standard therapy. Distinguish diuretic resistance from intolerance."
+      },
+      {
+        "question": "What should refractory ascites trigger?",
+        "answer": "Transplant assessment and consideration of TIPS or repeated paracentesis. Selection depends on cardiac, liver and neurological status."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Is routine fluid restriction required with normal sodium? → No",
+        "correct": true,
+        "explanation": "Correct answer: No. Reserve restriction for relevant hyponatraemia."
+      },
+      {
+        "text": "What is a common initial combined diuretic regimen? → Spironolactone 400 plus furosemide 400 initially",
+        "correct": false,
+        "explanation": "Correct answer: Spironolactone 100 mg plus furosemide 40 mg daily. Titrate to response, renal function and electrolytes."
+      },
+      {
+        "text": "What is first-line relief for tense ascites? → Large-volume paracentesis with albumin when indicated",
+        "correct": true,
+        "explanation": "Correct answer: Large-volume paracentesis with albumin when indicated. Drainage relieves pressure and symptoms."
+      },
+      {
+        "text": "After removal of more than 5 L, what albumin replacement is commonly recommended? → 1 g total",
+        "correct": false,
+        "explanation": "Correct answer: 6–8 g per litre removed. Albumin reduces post-paracentesis circulatory dysfunction."
+      }
+    ],
+    "guideline": "AASLD ascites/SBP guidance 2021; HRS updates are in the HRS module\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPASCITES-T06",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Ascites & hydrothorax · Follow-up & special situations",
+    "scenario": "Follow-up & special situations",
+    "system": "Ascites & hydrothorax",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What should new AKI during diuretics prompt?",
+        "answer": "Stop/reassess diuretics and evaluate volume, infection and nephrotoxins. Identify reversible causes promptly."
+      },
+      {
+        "question": "Which feature can indicate hepatic hydrothorax?",
+        "answer": "Usually right-sided pleural effusion with portal hypertension. It may occur with little visible ascites."
+      },
+      {
+        "question": "Why are routine chest tubes avoided in uncomplicated hepatic hydrothorax?",
+        "answer": "High risk of fluid/protein loss and complications. Use specialist drainage strategies and assess TIPS/transplant."
+      },
+      {
+        "question": "What is the role of prophylactic plasma before routine paracentesis solely for elevated INR in cirrhosis?",
+        "answer": "Usually unnecessary. INR poorly predicts procedural bleeding in cirrhosis."
+      },
+      {
+        "question": "What should persistent abdominal pain after paracentesis prompt?",
+        "answer": "Assessment for bleeding or visceral injury. Serious complications are uncommon but require prompt recognition."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What should new AKI during diuretics prompt? → Stop/reassess diuretics and evaluate volume, infection and nephrotoxins",
+        "correct": true,
+        "explanation": "Correct answer: Stop/reassess diuretics and evaluate volume, infection and nephrotoxins. Identify reversible causes promptly."
+      },
+      {
+        "text": "Which feature can indicate hepatic hydrothorax? → Only left pneumothorax",
+        "correct": false,
+        "explanation": "Correct answer: Usually right-sided pleural effusion with portal hypertension. It may occur with little visible ascites."
+      },
+      {
+        "text": "Why are routine chest tubes avoided in uncomplicated hepatic hydrothorax? → High risk of fluid/protein loss and complications",
+        "correct": true,
+        "explanation": "Correct answer: High risk of fluid/protein loss and complications. Use specialist drainage strategies and assess TIPS/transplant."
+      },
+      {
+        "text": "What is the role of prophylactic plasma before routine paracentesis solely for elevated INR in cirrhosis? → Mandatory for every INR above 1",
+        "correct": false,
+        "explanation": "Correct answer: Usually unnecessary. INR poorly predicts procedural bleeding in cirrhosis."
+      }
+    ],
+    "guideline": "AASLD ascites/SBP guidance 2021; HRS updates are in the HRS module\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPASCITES-T07",
+    "kind": "topic",
+    "section": "guidelines",
+    "title": "Ascites & hydrothorax · Guidelines & exam pearls",
+    "scenario": "Guidelines & exam pearls",
+    "system": "Ascites & hydrothorax",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which guidance supports this card, and what are its limits?",
+        "answer": "AASLD ascites/SBP guidance 2021; HRS updates are in the HRS module. Reviewed 1 December 2026. This is a dated study summary, not a claim that every recommendation is universal. Check local availability, contraindications and newer guidance before prescribing.\nhttps://doi.org/10.1002/hep.31884"
+      },
+      {
+        "question": "What is the first diagnostic procedure for new accessible ascites?",
+        "answer": "Diagnostic paracentesis. Establish cause and exclude infection."
+      },
+      {
+        "question": "Which patients with cirrhosis and ascites need admission paracentesis?",
+        "answer": "Those admitted urgently, even without fever. SBP may be clinically silent."
+      },
+      {
+        "question": "What dietary target is commonly used in cirrhotic ascites?",
+        "answer": "About 2 g sodium daily. Two grams sodium is approximately five grams salt."
+      },
+      {
+        "question": "After removal of more than 5 L, what albumin replacement is commonly recommended?",
+        "answer": "6–8 g per litre removed. Albumin reduces post-paracentesis circulatory dysfunction."
+      },
+      {
+        "question": "What is the role of prophylactic plasma before routine paracentesis solely for elevated INR in cirrhosis?",
+        "answer": "Usually unnecessary. INR poorly predicts procedural bleeding in cirrhosis."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What is the first diagnostic procedure for new accessible ascites? → Diagnostic paracentesis",
+        "correct": true,
+        "explanation": "Correct answer: Diagnostic paracentesis. Establish cause and exclude infection."
+      },
+      {
+        "text": "Which patients with cirrhosis and ascites need admission paracentesis? → Only those with abdominal guarding",
+        "correct": false,
+        "explanation": "Correct answer: Those admitted urgently, even without fever. SBP may be clinically silent."
+      },
+      {
+        "text": "What dietary target is commonly used in cirrhotic ascites? → About 2 g sodium daily",
+        "correct": true,
+        "explanation": "Correct answer: About 2 g sodium daily. Two grams sodium is approximately five grams salt."
+      },
+      {
+        "text": "After removal of more than 5 L, what albumin replacement is commonly recommended? → 1 g total",
+        "correct": false,
+        "explanation": "Correct answer: 6–8 g per litre removed. Albumin reduces post-paracentesis circulatory dysfunction."
+      }
+    ],
+    "guideline": "AASLD ascites/SBP guidance 2021; HRS updates are in the HRS module\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPASCITES-Q001",
+    "kind": "mcq",
+    "title": "What is the first diagnostic procedure for new accessible ascites?",
+    "scenario": "What is the first diagnostic procedure for new accessible ascites?",
+    "system": "Ascites & hydrothorax",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the first diagnostic procedure for new accessible ascites?",
+        "answer": "Diagnostic paracentesis. Establish cause and exclude infection."
+      }
+    ],
+    "options": [
+      {
+        "text": "Diagnostic paracentesis",
+        "correct": true
+      },
+      {
+        "text": "Empirical steroids",
+        "correct": false
+      },
+      {
+        "text": "Immediate TIPS for all",
+        "correct": false
+      },
+      {
+        "text": "AFP alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Establish cause and exclude infection.",
+    "guideline": "AASLD ascites/SBP guidance 2021; HRS updates are in the HRS module\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPASCITES-Q002",
+    "kind": "mcq",
+    "title": "How is SAAG calculated?",
+    "scenario": "How is SAAG calculated?",
+    "system": "Ascites & hydrothorax",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "How is SAAG calculated?",
+        "answer": "Serum albumin minus ascitic albumin. Use paired samples obtained close together."
+      }
+    ],
+    "options": [
+      {
+        "text": "Serum albumin minus ascitic albumin",
+        "correct": true
+      },
+      {
+        "text": "Ascitic protein minus serum protein",
+        "correct": false
+      },
+      {
+        "text": "ALT divided by AST",
+        "correct": false
+      },
+      {
+        "text": "Serum sodium minus urine sodium",
+        "correct": false
+      }
+    ],
+    "explanation": "Use paired samples obtained close together.",
+    "guideline": "AASLD ascites/SBP guidance 2021; HRS updates are in the HRS module\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPASCITES-Q003",
+    "kind": "mcq",
+    "title": "Which SAAG supports portal hypertension?",
+    "scenario": "Which SAAG supports portal hypertension?",
+    "system": "Ascites & hydrothorax",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which SAAG supports portal hypertension?",
+        "answer": "At least 1.1 g/dL. A high gradient reflects portal pressure."
+      }
+    ],
+    "options": [
+      {
+        "text": "At least 1.1 g/dL",
+        "correct": true
+      },
+      {
+        "text": "Below 0.2 g/dL",
+        "correct": false
+      },
+      {
+        "text": "Exactly zero",
+        "correct": false
+      },
+      {
+        "text": "Above 11 g/dL only",
+        "correct": false
+      }
+    ],
+    "explanation": "A high gradient reflects portal pressure.",
+    "guideline": "AASLD ascites/SBP guidance 2021; HRS updates are in the HRS module\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPASCITES-Q004",
+    "kind": "mcq",
+    "title": "Which high-SAAG pattern suggests cardiac ascites?",
+    "scenario": "Which high-SAAG pattern suggests cardiac ascites?",
+    "system": "Ascites & hydrothorax",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which high-SAAG pattern suggests cardiac ascites?",
+        "answer": "Ascitic protein at least 2.5 g/dL. Cardiac ascites is usually protein-rich."
+      }
+    ],
+    "options": [
+      {
+        "text": "Ascitic protein at least 2.5 g/dL",
+        "correct": true
+      },
+      {
+        "text": "Protein always zero",
+        "correct": false
+      },
+      {
+        "text": "PMN always above 1000",
+        "correct": false
+      },
+      {
+        "text": "Low serum BNP necessarily",
+        "correct": false
+      }
+    ],
+    "explanation": "Cardiac ascites is usually protein-rich.",
+    "guideline": "AASLD ascites/SBP guidance 2021; HRS updates are in the HRS module\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPASCITES-Q005",
+    "kind": "mcq",
+    "title": "Which cause often produces low-SAAG ascites?",
+    "scenario": "Which cause often produces low-SAAG ascites?",
+    "system": "Ascites & hydrothorax",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which cause often produces low-SAAG ascites?",
+        "answer": "Peritoneal tuberculosis. Peritoneal disease differs from portal hypertensive fluid."
+      }
+    ],
+    "options": [
+      {
+        "text": "Peritoneal tuberculosis",
+        "correct": true
+      },
+      {
+        "text": "Uncomplicated cirrhosis",
+        "correct": false
+      },
+      {
+        "text": "Right heart failure",
+        "correct": false
+      },
+      {
+        "text": "Early Budd–Chiari usually",
+        "correct": false
+      }
+    ],
+    "explanation": "Peritoneal disease differs from portal hypertensive fluid.",
+    "guideline": "AASLD ascites/SBP guidance 2021; HRS updates are in the HRS module\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPASCITES-Q006",
+    "kind": "mcq",
+    "title": "Which ascitic cell threshold indicates SBP?",
+    "scenario": "Which ascitic cell threshold indicates SBP?",
+    "system": "Ascites & hydrothorax",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which ascitic cell threshold indicates SBP?",
+        "answer": "PMN at least 250 cells/mm³. Treat promptly while evaluating alternative intra-abdominal infection."
+      }
+    ],
+    "options": [
+      {
+        "text": "PMN at least 250 cells/mm³",
+        "correct": true
+      },
+      {
+        "text": "Lymphocytes 25",
+        "correct": false
+      },
+      {
+        "text": "RBC 250",
+        "correct": false
+      },
+      {
+        "text": "Total protein 250",
+        "correct": false
+      }
+    ],
+    "explanation": "Treat promptly while evaluating alternative intra-abdominal infection.",
+    "guideline": "AASLD ascites/SBP guidance 2021; HRS updates are in the HRS module\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPASCITES-Q007",
+    "kind": "mcq",
+    "title": "How should ascitic fluid be cultured?",
+    "scenario": "How should ascitic fluid be cultured?",
+    "system": "Ascites & hydrothorax",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "How should ascitic fluid be cultured?",
+        "answer": "Bedside inoculation into blood culture bottles. This improves microbiological yield."
+      }
+    ],
+    "options": [
+      {
+        "text": "Bedside inoculation into blood culture bottles",
+        "correct": true
+      },
+      {
+        "text": "Only a dry swab",
+        "correct": false
+      },
+      {
+        "text": "Freeze without culture",
+        "correct": false
+      },
+      {
+        "text": "Wait for antibiotics to finish",
+        "correct": false
+      }
+    ],
+    "explanation": "This improves microbiological yield.",
+    "guideline": "AASLD ascites/SBP guidance 2021; HRS updates are in the HRS module\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPASCITES-Q008",
+    "kind": "mcq",
+    "title": "Which patients with cirrhosis and ascites need admission paracentesis?",
+    "scenario": "Which patients with cirrhosis and ascites need admission paracentesis?",
+    "system": "Ascites & hydrothorax",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which patients with cirrhosis and ascites need admission paracentesis?",
+        "answer": "Those admitted urgently, even without fever. SBP may be clinically silent."
+      }
+    ],
+    "options": [
+      {
+        "text": "Those admitted urgently, even without fever",
+        "correct": true
+      },
+      {
+        "text": "Only those with abdominal guarding",
+        "correct": false
+      },
+      {
+        "text": "Only those aged over 80",
+        "correct": false
+      },
+      {
+        "text": "Only those with jaundice",
+        "correct": false
+      }
+    ],
+    "explanation": "SBP may be clinically silent.",
+    "guideline": "AASLD ascites/SBP guidance 2021; HRS updates are in the HRS module\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPASCITES-Q009",
+    "kind": "mcq",
+    "title": "What dietary target is commonly used in cirrhotic ascites?",
+    "scenario": "What dietary target is commonly used in cirrhotic ascites?",
+    "system": "Ascites & hydrothorax",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What dietary target is commonly used in cirrhotic ascites?",
+        "answer": "About 2 g sodium daily. Two grams sodium is approximately five grams salt."
+      }
+    ],
+    "options": [
+      {
+        "text": "About 2 g sodium daily",
+        "correct": true
+      },
+      {
+        "text": "2 g total salt is identical",
+        "correct": false
+      },
+      {
+        "text": "No protein",
+        "correct": false
+      },
+      {
+        "text": "No calories",
+        "correct": false
+      }
+    ],
+    "explanation": "Two grams sodium is approximately five grams salt.",
+    "guideline": "AASLD ascites/SBP guidance 2021; HRS updates are in the HRS module\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPASCITES-Q010",
+    "kind": "mcq",
+    "title": "Is routine fluid restriction required with normal sodium?",
+    "scenario": "Is routine fluid restriction required with normal sodium?",
+    "system": "Ascites & hydrothorax",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Is routine fluid restriction required with normal sodium?",
+        "answer": "No. Reserve restriction for relevant hyponatraemia."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes to 250 mL daily",
+        "correct": false
+      },
+      {
+        "text": "Only if albumin is low",
+        "correct": false
+      },
+      {
+        "text": "Always after paracentesis",
+        "correct": false
+      }
+    ],
+    "explanation": "Reserve restriction for relevant hyponatraemia.",
+    "guideline": "AASLD ascites/SBP guidance 2021; HRS updates are in the HRS module\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPASCITES-Q011",
+    "kind": "mcq",
+    "title": "What is a common initial combined diuretic regimen?",
+    "scenario": "What is a common initial combined diuretic regimen?",
+    "system": "Ascites & hydrothorax",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is a common initial combined diuretic regimen?",
+        "answer": "Spironolactone 100 mg plus furosemide 40 mg daily. Titrate to response, renal function and electrolytes."
+      }
+    ],
+    "options": [
+      {
+        "text": "Spironolactone 100 mg plus furosemide 40 mg daily",
+        "correct": true
+      },
+      {
+        "text": "Spironolactone 400 plus furosemide 400 initially",
+        "correct": false
+      },
+      {
+        "text": "Furosemide 1 mg",
+        "correct": false
+      },
+      {
+        "text": "Amiloride 100 mg",
+        "correct": false
+      }
+    ],
+    "explanation": "Titrate to response, renal function and electrolytes.",
+    "guideline": "AASLD ascites/SBP guidance 2021; HRS updates are in the HRS module\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPASCITES-Q012",
+    "kind": "mcq",
+    "title": "What are usual maximum daily spironolactone/furosemide doses for ascites?",
+    "scenario": "What are usual maximum daily spironolactone/furosemide doses for ascites?",
+    "system": "Ascites & hydrothorax",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What are usual maximum daily spironolactone/furosemide doses for ascites?",
+        "answer": "400 mg/160 mg. Maximum doses are not targets for every patient."
+      }
+    ],
+    "options": [
+      {
+        "text": "400 mg/160 mg",
+        "correct": true
+      },
+      {
+        "text": "40 mg/10 mg",
+        "correct": false
+      },
+      {
+        "text": "1000 mg/1000 mg",
+        "correct": false
+      },
+      {
+        "text": "10 mg/400 mg",
+        "correct": false
+      }
+    ],
+    "explanation": "Maximum doses are not targets for every patient.",
+    "guideline": "AASLD ascites/SBP guidance 2021; HRS updates are in the HRS module\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPASCITES-Q013",
+    "kind": "mcq",
+    "title": "Which adverse effect is characteristic of spironolactone?",
+    "scenario": "Which adverse effect is characteristic of spironolactone?",
+    "system": "Ascites & hydrothorax",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which adverse effect is characteristic of spironolactone?",
+        "answer": "Hyperkalaemia and gynaecomastia. Monitor potassium and tolerability."
+      }
+    ],
+    "options": [
+      {
+        "text": "Hyperkalaemia and gynaecomastia",
+        "correct": true
+      },
+      {
+        "text": "Severe hypokalaemia invariably",
+        "correct": false
+      },
+      {
+        "text": "Ototoxicity exclusively",
+        "correct": false
+      },
+      {
+        "text": "Hypoglycaemia universally",
+        "correct": false
+      }
+    ],
+    "explanation": "Monitor potassium and tolerability.",
+    "guideline": "AASLD ascites/SBP guidance 2021; HRS updates are in the HRS module\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPASCITES-Q014",
+    "kind": "mcq",
+    "title": "Which adverse effect can furosemide cause?",
+    "scenario": "Which adverse effect can furosemide cause?",
+    "system": "Ascites & hydrothorax",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which adverse effect can furosemide cause?",
+        "answer": "Hypokalaemia. Monitor renal function and electrolytes."
+      }
+    ],
+    "options": [
+      {
+        "text": "Hypokalaemia",
+        "correct": true
+      },
+      {
+        "text": "Guaranteed hyperkalaemia",
+        "correct": false
+      },
+      {
+        "text": "Hepatitis B cure",
+        "correct": false
+      },
+      {
+        "text": "Hypercalcaemia invariably",
+        "correct": false
+      }
+    ],
+    "explanation": "Monitor renal function and electrolytes.",
+    "guideline": "AASLD ascites/SBP guidance 2021; HRS updates are in the HRS module\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPASCITES-Q015",
+    "kind": "mcq",
+    "title": "What weight-loss ceiling is commonly used without peripheral oedema?",
+    "scenario": "What weight-loss ceiling is commonly used without peripheral oedema?",
+    "system": "Ascites & hydrothorax",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What weight-loss ceiling is commonly used without peripheral oedema?",
+        "answer": "About 0.5 kg/day. Excessive diuresis can precipitate AKI."
+      }
+    ],
+    "options": [
+      {
+        "text": "About 0.5 kg/day",
+        "correct": true
+      },
+      {
+        "text": "5 kg/day",
+        "correct": false
+      },
+      {
+        "text": "10 kg/day",
+        "correct": false
+      },
+      {
+        "text": "No monitoring",
+        "correct": false
+      }
+    ],
+    "explanation": "Excessive diuresis can precipitate AKI.",
+    "guideline": "AASLD ascites/SBP guidance 2021; HRS updates are in the HRS module\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPASCITES-Q016",
+    "kind": "mcq",
+    "title": "What is first-line relief for tense ascites?",
+    "scenario": "What is first-line relief for tense ascites?",
+    "system": "Ascites & hydrothorax",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is first-line relief for tense ascites?",
+        "answer": "Large-volume paracentesis with albumin when indicated. Drainage relieves pressure and symptoms."
+      }
+    ],
+    "options": [
+      {
+        "text": "Large-volume paracentesis with albumin when indicated",
+        "correct": true
+      },
+      {
+        "text": "Emergency liver biopsy",
+        "correct": false
+      },
+      {
+        "text": "High-dose NSAIDs",
+        "correct": false
+      },
+      {
+        "text": "Fluid loading alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Drainage relieves pressure and symptoms.",
+    "guideline": "AASLD ascites/SBP guidance 2021; HRS updates are in the HRS module\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPASCITES-Q017",
+    "kind": "mcq",
+    "title": "After removal of more than 5 L, what albumin replacement is commonly recommended?",
+    "scenario": "After removal of more than 5 L, what albumin replacement is commonly recommended?",
+    "system": "Ascites & hydrothorax",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "After removal of more than 5 L, what albumin replacement is commonly recommended?",
+        "answer": "6–8 g per litre removed. Albumin reduces post-paracentesis circulatory dysfunction."
+      }
+    ],
+    "options": [
+      {
+        "text": "6–8 g per litre removed",
+        "correct": true
+      },
+      {
+        "text": "1 g total",
+        "correct": false
+      },
+      {
+        "text": "100 g per litre",
+        "correct": false
+      },
+      {
+        "text": "None under any circumstance",
+        "correct": false
+      }
+    ],
+    "explanation": "Albumin reduces post-paracentesis circulatory dysfunction.",
+    "guideline": "AASLD ascites/SBP guidance 2021; HRS updates are in the HRS module\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPASCITES-Q018",
+    "kind": "mcq",
+    "title": "Why avoid NSAIDs in cirrhotic ascites?",
+    "scenario": "Why avoid NSAIDs in cirrhotic ascites?",
+    "system": "Ascites & hydrothorax",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Why avoid NSAIDs in cirrhotic ascites?",
+        "answer": "They can precipitate renal dysfunction and sodium retention. Renal prostaglandin inhibition is hazardous."
+      }
+    ],
+    "options": [
+      {
+        "text": "They can precipitate renal dysfunction and sodium retention",
+        "correct": true
+      },
+      {
+        "text": "They cure portal hypertension",
+        "correct": false
+      },
+      {
+        "text": "They improve all renal perfusion",
+        "correct": false
+      },
+      {
+        "text": "They prevent SBP",
+        "correct": false
+      }
+    ],
+    "explanation": "Renal prostaglandin inhibition is hazardous.",
+    "guideline": "AASLD ascites/SBP guidance 2021; HRS updates are in the HRS module\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPASCITES-Q019",
+    "kind": "mcq",
+    "title": "What defines refractory ascites broadly?",
+    "scenario": "What defines refractory ascites broadly?",
+    "system": "Ascites & hydrothorax",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What defines refractory ascites broadly?",
+        "answer": "Failure to mobilize or early recurrence despite tolerated standard therapy. Distinguish diuretic resistance from intolerance."
+      }
+    ],
+    "options": [
+      {
+        "text": "Failure to mobilize or early recurrence despite tolerated standard therapy",
+        "correct": true
+      },
+      {
+        "text": "Any first episode",
+        "correct": false
+      },
+      {
+        "text": "Any low albumin",
+        "correct": false
+      },
+      {
+        "text": "Any mild ankle oedema",
+        "correct": false
+      }
+    ],
+    "explanation": "Distinguish diuretic resistance from intolerance.",
+    "guideline": "AASLD ascites/SBP guidance 2021; HRS updates are in the HRS module\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPASCITES-Q020",
+    "kind": "mcq",
+    "title": "What should refractory ascites trigger?",
+    "scenario": "What should refractory ascites trigger?",
+    "system": "Ascites & hydrothorax",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What should refractory ascites trigger?",
+        "answer": "Transplant assessment and consideration of TIPS or repeated paracentesis. Selection depends on cardiac, liver and neurological status."
+      }
+    ],
+    "options": [
+      {
+        "text": "Transplant assessment and consideration of TIPS or repeated paracentesis",
+        "correct": true
+      },
+      {
+        "text": "Permanent antibiotics for everyone",
+        "correct": false
+      },
+      {
+        "text": "No further care",
+        "correct": false
+      },
+      {
+        "text": "Routine hepatic resection",
+        "correct": false
+      }
+    ],
+    "explanation": "Selection depends on cardiac, liver and neurological status.",
+    "guideline": "AASLD ascites/SBP guidance 2021; HRS updates are in the HRS module\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPASCITES-Q021",
+    "kind": "mcq",
+    "title": "What should new AKI during diuretics prompt?",
+    "scenario": "What should new AKI during diuretics prompt?",
+    "system": "Ascites & hydrothorax",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What should new AKI during diuretics prompt?",
+        "answer": "Stop/reassess diuretics and evaluate volume, infection and nephrotoxins. Identify reversible causes promptly."
+      }
+    ],
+    "options": [
+      {
+        "text": "Stop/reassess diuretics and evaluate volume, infection and nephrotoxins",
+        "correct": true
+      },
+      {
+        "text": "Automatically double diuretics",
+        "correct": false
+      },
+      {
+        "text": "Ignore creatinine",
+        "correct": false
+      },
+      {
+        "text": "Give NSAIDs",
+        "correct": false
+      }
+    ],
+    "explanation": "Identify reversible causes promptly.",
+    "guideline": "AASLD ascites/SBP guidance 2021; HRS updates are in the HRS module\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPASCITES-Q022",
+    "kind": "mcq",
+    "title": "Which feature can indicate hepatic hydrothorax?",
+    "scenario": "Which feature can indicate hepatic hydrothorax?",
+    "system": "Ascites & hydrothorax",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which feature can indicate hepatic hydrothorax?",
+        "answer": "Usually right-sided pleural effusion with portal hypertension. It may occur with little visible ascites."
+      }
+    ],
+    "options": [
+      {
+        "text": "Usually right-sided pleural effusion with portal hypertension",
+        "correct": true
+      },
+      {
+        "text": "Only left pneumothorax",
+        "correct": false
+      },
+      {
+        "text": "Always pneumonia",
+        "correct": false
+      },
+      {
+        "text": "Normal portal pressure required",
+        "correct": false
+      }
+    ],
+    "explanation": "It may occur with little visible ascites.",
+    "guideline": "AASLD ascites/SBP guidance 2021; HRS updates are in the HRS module\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPASCITES-Q023",
+    "kind": "mcq",
+    "title": "Why are routine chest tubes avoided in uncomplicated hepatic hydrothorax?",
+    "scenario": "Why are routine chest tubes avoided in uncomplicated hepatic hydrothorax?",
+    "system": "Ascites & hydrothorax",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Why are routine chest tubes avoided in uncomplicated hepatic hydrothorax?",
+        "answer": "High risk of fluid/protein loss and complications. Use specialist drainage strategies and assess TIPS/transplant."
+      }
+    ],
+    "options": [
+      {
+        "text": "High risk of fluid/protein loss and complications",
+        "correct": true
+      },
+      {
+        "text": "They cure cirrhosis",
+        "correct": false
+      },
+      {
+        "text": "They prevent all infection",
+        "correct": false
+      },
+      {
+        "text": "They are always harmless",
+        "correct": false
+      }
+    ],
+    "explanation": "Use specialist drainage strategies and assess TIPS/transplant.",
+    "guideline": "AASLD ascites/SBP guidance 2021; HRS updates are in the HRS module\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPASCITES-Q024",
+    "kind": "mcq",
+    "title": "What is the role of prophylactic plasma before routine paracentesis solely for elevated INR in cirrhosis?",
+    "scenario": "What is the role of prophylactic plasma before routine paracentesis solely for elevated INR in cirrhosis?",
+    "system": "Ascites & hydrothorax",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the role of prophylactic plasma before routine paracentesis solely for elevated INR in cirrhosis?",
+        "answer": "Usually unnecessary. INR poorly predicts procedural bleeding in cirrhosis."
+      }
+    ],
+    "options": [
+      {
+        "text": "Usually unnecessary",
+        "correct": true
+      },
+      {
+        "text": "Mandatory for every INR above 1",
+        "correct": false
+      },
+      {
+        "text": "Always correct INR to zero",
+        "correct": false
+      },
+      {
+        "text": "Replaces ultrasound",
+        "correct": false
+      }
+    ],
+    "explanation": "INR poorly predicts procedural bleeding in cirrhosis.",
+    "guideline": "AASLD ascites/SBP guidance 2021; HRS updates are in the HRS module\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPASCITES-Q025",
+    "kind": "mcq",
+    "title": "What should persistent abdominal pain after paracentesis prompt?",
+    "scenario": "What should persistent abdominal pain after paracentesis prompt?",
+    "system": "Ascites & hydrothorax",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What should persistent abdominal pain after paracentesis prompt?",
+        "answer": "Assessment for bleeding or visceral injury. Serious complications are uncommon but require prompt recognition."
+      }
+    ],
+    "options": [
+      {
+        "text": "Assessment for bleeding or visceral injury",
+        "correct": true
+      },
+      {
+        "text": "Automatic reassurance",
+        "correct": false
+      },
+      {
+        "text": "Only oral iron",
+        "correct": false
+      },
+      {
+        "text": "Repeat without examination",
+        "correct": false
+      }
+    ],
+    "explanation": "Serious complications are uncommon but require prompt recognition.",
+    "guideline": "AASLD ascites/SBP guidance 2021; HRS updates are in the HRS module\nhttps://doi.org/10.1002/hep.31884\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  }
+]

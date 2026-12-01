@@ -1,0 +1,1305 @@
+[
+  {
+    "id": "SV-HEPALF-T01",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Acute liver failure · Main topic & pathology",
+    "scenario": "Main topic & pathology",
+    "system": "Acute liver failure",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Main topic & pathology — explain the approach",
+        "answer": "ALF is acute liver injury with coagulopathy and encephalopathy in a patient without established cirrhosis, with recognized disease-specific exceptions. It is a time-critical syndrome. Identify cause and reversible problems while contacting a transplant centre early. Falling enzymes do not prove recovery when INR or consciousness worsens."
+      },
+      {
+        "question": "What defines acute liver failure broadly?",
+        "answer": "Acute liver injury with INR ≥1.5 and encephalopathy without pre-existing cirrhosis. The usual time course is under 26 weeks, with recognized exceptions."
+      },
+      {
+        "question": "What distinguishes acute liver injury from ALF?",
+        "answer": "Absence of encephalopathy despite injury/coagulopathy. Mental-state assessment is central."
+      },
+      {
+        "question": "What is the key disposition for suspected ALF?",
+        "answer": "Urgent transplant-centre discussion and critical care assessment. Do not wait for advanced coma."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What defines acute liver failure broadly? → Acute liver injury with INR ≥1.5 and encephalopathy without pre-existing cirrhosis",
+        "correct": true,
+        "explanation": "Correct answer: Acute liver injury with INR ≥1.5 and encephalopathy without pre-existing cirrhosis. The usual time course is under 26 weeks, with recognized exceptions."
+      },
+      {
+        "text": "What distinguishes acute liver injury from ALF? → Only bilirubin colour",
+        "correct": false,
+        "explanation": "Correct answer: Absence of encephalopathy despite injury/coagulopathy. Mental-state assessment is central."
+      },
+      {
+        "text": "What is the key disposition for suspected ALF? → Urgent transplant-centre discussion and critical care assessment",
+        "correct": true,
+        "explanation": "Correct answer: Urgent transplant-centre discussion and critical care assessment. Do not wait for advanced coma."
+      },
+      {
+        "text": "What defines acute liver failure broadly? → Any ALT rise",
+        "correct": false,
+        "explanation": "Correct answer: Acute liver injury with INR ≥1.5 and encephalopathy without pre-existing cirrhosis. The usual time course is under 26 weeks, with recognized exceptions."
+      }
+    ],
+    "guideline": "AASLD acute liver failure resources and transplant review\nhttps://www.aasld.org/liver-fellow-network/core-series/back-basics/defining-and-managing-acute-liver-failure\nhttps://doi.org/10.1002/lt.26503\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALF-T02",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Acute liver failure · Investigations & diagnosis",
+    "scenario": "Investigations & diagnosis",
+    "system": "Acute liver failure",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which bedside test must be repeated frequently?",
+        "answer": "Glucose. Hypoglycaemia can be profound."
+      },
+      {
+        "question": "Which drug exposure must be sought even if not volunteered?",
+        "answer": "Paracetamol including combination products. History may be incomplete or staggered."
+      },
+      {
+        "question": "What treatment should start promptly for suspected paracetamol ALF?",
+        "answer": "N-acetylcysteine. Do not delay for every confirmatory result."
+      },
+      {
+        "question": "Which infection is particularly important in pregnant patients in endemic settings?",
+        "answer": "HEV. Also assess obstetric liver disorders."
+      },
+      {
+        "question": "Which rare viral cause may warrant empirical acyclovir when strongly suspected?",
+        "answer": "HSV hepatitis. HSV can cause severe anicteric hepatitis in pregnancy or immunosuppression."
+      },
+      {
+        "question": "Which metabolic disease should be considered in young ALF patients with haemolysis?",
+        "answer": "Wilson disease. Urgent transplant evaluation is crucial."
+      },
+      {
+        "question": "What vascular cause belongs in the differential?",
+        "answer": "Budd–Chiari syndrome. Doppler imaging assesses hepatic outflow."
+      },
+      {
+        "question": "What pregnancy-specific causes must be considered?",
+        "answer": "Acute fatty liver of pregnancy and HELLP. Obstetric intervention may be urgent."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Which bedside test must be repeated frequently? → Glucose",
+        "correct": true,
+        "explanation": "Correct answer: Glucose. Hypoglycaemia can be profound."
+      },
+      {
+        "text": "Which drug exposure must be sought even if not volunteered? → Only eye drops",
+        "correct": false,
+        "explanation": "Correct answer: Paracetamol including combination products. History may be incomplete or staggered."
+      },
+      {
+        "text": "What treatment should start promptly for suspected paracetamol ALF? → N-acetylcysteine",
+        "correct": true,
+        "explanation": "Correct answer: N-acetylcysteine. Do not delay for every confirmatory result."
+      },
+      {
+        "text": "Which infection is particularly important in pregnant patients in endemic settings? → Only rhinovirus",
+        "correct": false,
+        "explanation": "Correct answer: HEV. Also assess obstetric liver disorders."
+      }
+    ],
+    "guideline": "AASLD acute liver failure resources and transplant review\nhttps://www.aasld.org/liver-fellow-network/core-series/back-basics/defining-and-managing-acute-liver-failure\nhttps://doi.org/10.1002/lt.26503\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALF-T03",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Acute liver failure · Exam approach",
+    "scenario": "Exam approach",
+    "system": "Acute liver failure",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Exam approach — explain the approach",
+        "answer": "In the exam: recognize INR ≥1.5 plus encephalopathy → stabilize airway/glucose/circulation → urgent transplant-centre contact → cause-directed tests and early NAC when appropriate → monitor cerebral oedema, AKI, infection and metabolic failure → serial prognosis and listing assessment."
+      },
+      {
+        "question": "What does falling ALT with worsening INR and mental state mean?",
+        "answer": "Possible worsening liver failure, not necessarily recovery. Loss of viable hepatocytes can lower enzymes."
+      },
+      {
+        "question": "What is a major neurological complication?",
+        "answer": "Cerebral oedema. Severe encephalopathy requires expert neurocritical care."
+      },
+      {
+        "question": "Which positioning is commonly used in severe ALF?",
+        "answer": "Head elevation with neutral neck. Avoid impaired venous drainage and hypoxia."
+      },
+      {
+        "question": "When is intubation considered?",
+        "answer": "Advanced encephalopathy or impaired airway protection. Use critical care judgement."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What does falling ALT with worsening INR and mental state mean? → Possible worsening liver failure, not necessarily recovery",
+        "correct": true,
+        "explanation": "Correct answer: Possible worsening liver failure, not necessarily recovery. Loss of viable hepatocytes can lower enzymes."
+      },
+      {
+        "text": "What is a major neurological complication? → Only peripheral neuropathy",
+        "correct": false,
+        "explanation": "Correct answer: Cerebral oedema. Severe encephalopathy requires expert neurocritical care."
+      },
+      {
+        "text": "Which positioning is commonly used in severe ALF? → Head elevation with neutral neck",
+        "correct": true,
+        "explanation": "Correct answer: Head elevation with neutral neck. Avoid impaired venous drainage and hypoxia."
+      },
+      {
+        "text": "When is intubation considered? → Every mild ALT rise",
+        "correct": false,
+        "explanation": "Correct answer: Advanced encephalopathy or impaired airway protection. Use critical care judgement."
+      }
+    ],
+    "guideline": "AASLD acute liver failure resources and transplant review\nhttps://www.aasld.org/liver-fellow-network/core-series/back-basics/defining-and-managing-acute-liver-failure\nhttps://doi.org/10.1002/lt.26503\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALF-T04",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Acute liver failure · Complications & safety",
+    "scenario": "Complications & safety",
+    "system": "Acute liver failure",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Why avoid routine plasma solely to normalize INR without bleeding/procedure need?",
+        "answer": "It can obscure prognosis and cause volume harm. Correct haemostasis for clinical indications."
+      },
+      {
+        "question": "What renal complication is common?",
+        "answer": "AKI. Monitor renal function, electrolytes and urine output."
+      },
+      {
+        "question": "Why may continuous renal replacement be preferred in unstable ALF?",
+        "answer": "Haemodynamic tolerance and ammonia/fluid control. Use specialist indications and targets."
+      },
+      {
+        "question": "What should rising lactate despite resuscitation suggest?",
+        "answer": "Poor perfusion and/or severe hepatic dysfunction. Trend lactate with the whole clinical picture."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Why avoid routine plasma solely to normalize INR without bleeding/procedure need? → It can obscure prognosis and cause volume harm",
+        "correct": true,
+        "explanation": "Correct answer: It can obscure prognosis and cause volume harm. Correct haemostasis for clinical indications."
+      },
+      {
+        "text": "What renal complication is common? → Only nephrolithiasis",
+        "correct": false,
+        "explanation": "Correct answer: AKI. Monitor renal function, electrolytes and urine output."
+      },
+      {
+        "text": "Why may continuous renal replacement be preferred in unstable ALF? → Haemodynamic tolerance and ammonia/fluid control",
+        "correct": true,
+        "explanation": "Correct answer: Haemodynamic tolerance and ammonia/fluid control. Use specialist indications and targets."
+      },
+      {
+        "text": "What should rising lactate despite resuscitation suggest? → Guaranteed recovery",
+        "correct": false,
+        "explanation": "Correct answer: Poor perfusion and/or severe hepatic dysfunction. Trend lactate with the whole clinical picture."
+      }
+    ],
+    "guideline": "AASLD acute liver failure resources and transplant review\nhttps://www.aasld.org/liver-fellow-network/core-series/back-basics/defining-and-managing-acute-liver-failure\nhttps://doi.org/10.1002/lt.26503\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALF-T05",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Acute liver failure · Treatment",
+    "scenario": "Treatment",
+    "system": "Acute liver failure",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What treatment should start promptly for suspected paracetamol ALF?",
+        "answer": "N-acetylcysteine. Do not delay for every confirmatory result."
+      },
+      {
+        "question": "Which infection is particularly important in pregnant patients in endemic settings?",
+        "answer": "HEV. Also assess obstetric liver disorders."
+      },
+      {
+        "question": "Which rare viral cause may warrant empirical acyclovir when strongly suspected?",
+        "answer": "HSV hepatitis. HSV can cause severe anicteric hepatitis in pregnancy or immunosuppression."
+      },
+      {
+        "question": "When is intubation considered?",
+        "answer": "Advanced encephalopathy or impaired airway protection. Use critical care judgement."
+      },
+      {
+        "question": "Why avoid routine plasma solely to normalize INR without bleeding/procedure need?",
+        "answer": "It can obscure prognosis and cause volume harm. Correct haemostasis for clinical indications."
+      },
+      {
+        "question": "What renal complication is common?",
+        "answer": "AKI. Monitor renal function, electrolytes and urine output."
+      },
+      {
+        "question": "Why may continuous renal replacement be preferred in unstable ALF?",
+        "answer": "Haemodynamic tolerance and ammonia/fluid control. Use specialist indications and targets."
+      },
+      {
+        "question": "Which paracetamol KCC parameter is ominous after resuscitation?",
+        "answer": "Severe metabolic acidosis. Criteria also use combinations of INR, creatinine and advanced HE."
+      },
+      {
+        "question": "What infection strategy is appropriate?",
+        "answer": "Active surveillance and prompt treatment when indicated. ALF patients are vulnerable to infection."
+      },
+      {
+        "question": "What nutritional strategy is preferred when feasible?",
+        "answer": "Enteral nutrition with careful metabolic monitoring. Avoid hypoglycaemia and catabolism."
+      },
+      {
+        "question": "What treatment can be lifesaving when recovery is unlikely?",
+        "answer": "Emergency liver transplantation. Timing and contraindications require expert assessment."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What treatment should start promptly for suspected paracetamol ALF? → N-acetylcysteine",
+        "correct": true,
+        "explanation": "Correct answer: N-acetylcysteine. Do not delay for every confirmatory result."
+      },
+      {
+        "text": "Which infection is particularly important in pregnant patients in endemic settings? → Only rhinovirus",
+        "correct": false,
+        "explanation": "Correct answer: HEV. Also assess obstetric liver disorders."
+      },
+      {
+        "text": "Which rare viral cause may warrant empirical acyclovir when strongly suspected? → HSV hepatitis",
+        "correct": true,
+        "explanation": "Correct answer: HSV hepatitis. HSV can cause severe anicteric hepatitis in pregnancy or immunosuppression."
+      },
+      {
+        "text": "When is intubation considered? → Every mild ALT rise",
+        "correct": false,
+        "explanation": "Correct answer: Advanced encephalopathy or impaired airway protection. Use critical care judgement."
+      }
+    ],
+    "guideline": "AASLD acute liver failure resources and transplant review\nhttps://www.aasld.org/liver-fellow-network/core-series/back-basics/defining-and-managing-acute-liver-failure\nhttps://doi.org/10.1002/lt.26503\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALF-T06",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Acute liver failure · Follow-up & special situations",
+    "scenario": "Follow-up & special situations",
+    "system": "Acute liver failure",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which prognostic system can support urgent listing decisions?",
+        "answer": "King's College criteria. No score replaces specialist trajectory assessment."
+      },
+      {
+        "question": "Are King's College criteria perfectly sensitive?",
+        "answer": "No. Early referral should not wait for criteria fulfillment."
+      },
+      {
+        "question": "What infection strategy is appropriate?",
+        "answer": "Active surveillance and prompt treatment when indicated. ALF patients are vulnerable to infection."
+      },
+      {
+        "question": "What nutritional strategy is preferred when feasible?",
+        "answer": "Enteral nutrition with careful metabolic monitoring. Avoid hypoglycaemia and catabolism."
+      },
+      {
+        "question": "What treatment can be lifesaving when recovery is unlikely?",
+        "answer": "Emergency liver transplantation. Timing and contraindications require expert assessment."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Which prognostic system can support urgent listing decisions? → King's College criteria",
+        "correct": true,
+        "explanation": "Correct answer: King's College criteria. No score replaces specialist trajectory assessment."
+      },
+      {
+        "text": "Are King's College criteria perfectly sensitive? → Yes",
+        "correct": false,
+        "explanation": "Correct answer: No. Early referral should not wait for criteria fulfillment."
+      },
+      {
+        "text": "What infection strategy is appropriate? → Active surveillance and prompt treatment when indicated",
+        "correct": true,
+        "explanation": "Correct answer: Active surveillance and prompt treatment when indicated. ALF patients are vulnerable to infection."
+      },
+      {
+        "text": "What nutritional strategy is preferred when feasible? → Prolonged starvation",
+        "correct": false,
+        "explanation": "Correct answer: Enteral nutrition with careful metabolic monitoring. Avoid hypoglycaemia and catabolism."
+      }
+    ],
+    "guideline": "AASLD acute liver failure resources and transplant review\nhttps://www.aasld.org/liver-fellow-network/core-series/back-basics/defining-and-managing-acute-liver-failure\nhttps://doi.org/10.1002/lt.26503\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALF-T07",
+    "kind": "topic",
+    "section": "guidelines",
+    "title": "Acute liver failure · Guidelines & exam pearls",
+    "scenario": "Guidelines & exam pearls",
+    "system": "Acute liver failure",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which guidance supports this card, and what are its limits?",
+        "answer": "AASLD acute liver failure resources and transplant review. Reviewed 1 December 2026. This is a dated study summary, not a claim that every recommendation is universal. Check local availability, contraindications and newer guidance before prescribing.\nhttps://www.aasld.org/liver-fellow-network/core-series/back-basics/defining-and-managing-acute-liver-failure\nhttps://doi.org/10.1002/lt.26503"
+      },
+      {
+        "question": "What defines acute liver failure broadly?",
+        "answer": "Acute liver injury with INR ≥1.5 and encephalopathy without pre-existing cirrhosis. The usual time course is under 26 weeks, with recognized exceptions."
+      },
+      {
+        "question": "What is the key disposition for suspected ALF?",
+        "answer": "Urgent transplant-centre discussion and critical care assessment. Do not wait for advanced coma."
+      },
+      {
+        "question": "What treatment should start promptly for suspected paracetamol ALF?",
+        "answer": "N-acetylcysteine. Do not delay for every confirmatory result."
+      },
+      {
+        "question": "Why avoid routine plasma solely to normalize INR without bleeding/procedure need?",
+        "answer": "It can obscure prognosis and cause volume harm. Correct haemostasis for clinical indications."
+      },
+      {
+        "question": "Which prognostic system can support urgent listing decisions?",
+        "answer": "King's College criteria. No score replaces specialist trajectory assessment."
+      },
+      {
+        "question": "Are King's College criteria perfectly sensitive?",
+        "answer": "No. Early referral should not wait for criteria fulfillment."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What defines acute liver failure broadly? → Acute liver injury with INR ≥1.5 and encephalopathy without pre-existing cirrhosis",
+        "correct": true,
+        "explanation": "Correct answer: Acute liver injury with INR ≥1.5 and encephalopathy without pre-existing cirrhosis. The usual time course is under 26 weeks, with recognized exceptions."
+      },
+      {
+        "text": "What is the key disposition for suspected ALF? → Routine clinic in 6 months",
+        "correct": false,
+        "explanation": "Correct answer: Urgent transplant-centre discussion and critical care assessment. Do not wait for advanced coma."
+      },
+      {
+        "text": "What treatment should start promptly for suspected paracetamol ALF? → N-acetylcysteine",
+        "correct": true,
+        "explanation": "Correct answer: N-acetylcysteine. Do not delay for every confirmatory result."
+      },
+      {
+        "text": "Why avoid routine plasma solely to normalize INR without bleeding/procedure need? → It always cures ALF",
+        "correct": false,
+        "explanation": "Correct answer: It can obscure prognosis and cause volume harm. Correct haemostasis for clinical indications."
+      }
+    ],
+    "guideline": "AASLD acute liver failure resources and transplant review\nhttps://www.aasld.org/liver-fellow-network/core-series/back-basics/defining-and-managing-acute-liver-failure\nhttps://doi.org/10.1002/lt.26503\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALF-Q001",
+    "kind": "mcq",
+    "title": "What defines acute liver failure broadly?",
+    "scenario": "What defines acute liver failure broadly?",
+    "system": "Acute liver failure",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What defines acute liver failure broadly?",
+        "answer": "Acute liver injury with INR ≥1.5 and encephalopathy without pre-existing cirrhosis. The usual time course is under 26 weeks, with recognized exceptions."
+      }
+    ],
+    "options": [
+      {
+        "text": "Acute liver injury with INR ≥1.5 and encephalopathy without pre-existing cirrhosis",
+        "correct": true
+      },
+      {
+        "text": "Any ALT rise",
+        "correct": false
+      },
+      {
+        "text": "Jaundice alone",
+        "correct": false
+      },
+      {
+        "text": "Ascites alone",
+        "correct": false
+      }
+    ],
+    "explanation": "The usual time course is under 26 weeks, with recognized exceptions.",
+    "guideline": "AASLD acute liver failure resources and transplant review\nhttps://www.aasld.org/liver-fellow-network/core-series/back-basics/defining-and-managing-acute-liver-failure\nhttps://doi.org/10.1002/lt.26503\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALF-Q002",
+    "kind": "mcq",
+    "title": "What distinguishes acute liver injury from ALF?",
+    "scenario": "What distinguishes acute liver injury from ALF?",
+    "system": "Acute liver failure",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What distinguishes acute liver injury from ALF?",
+        "answer": "Absence of encephalopathy despite injury/coagulopathy. Mental-state assessment is central."
+      }
+    ],
+    "options": [
+      {
+        "text": "Absence of encephalopathy despite injury/coagulopathy",
+        "correct": true
+      },
+      {
+        "text": "Only bilirubin colour",
+        "correct": false
+      },
+      {
+        "text": "Only age",
+        "correct": false
+      },
+      {
+        "text": "Only ultrasound",
+        "correct": false
+      }
+    ],
+    "explanation": "Mental-state assessment is central.",
+    "guideline": "AASLD acute liver failure resources and transplant review\nhttps://www.aasld.org/liver-fellow-network/core-series/back-basics/defining-and-managing-acute-liver-failure\nhttps://doi.org/10.1002/lt.26503\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALF-Q003",
+    "kind": "mcq",
+    "title": "What is the key disposition for suspected ALF?",
+    "scenario": "What is the key disposition for suspected ALF?",
+    "system": "Acute liver failure",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the key disposition for suspected ALF?",
+        "answer": "Urgent transplant-centre discussion and critical care assessment. Do not wait for advanced coma."
+      }
+    ],
+    "options": [
+      {
+        "text": "Urgent transplant-centre discussion and critical care assessment",
+        "correct": true
+      },
+      {
+        "text": "Routine clinic in 6 months",
+        "correct": false
+      },
+      {
+        "text": "Home observation regardless of INR",
+        "correct": false
+      },
+      {
+        "text": "Only oral vitamins",
+        "correct": false
+      }
+    ],
+    "explanation": "Do not wait for advanced coma.",
+    "guideline": "AASLD acute liver failure resources and transplant review\nhttps://www.aasld.org/liver-fellow-network/core-series/back-basics/defining-and-managing-acute-liver-failure\nhttps://doi.org/10.1002/lt.26503\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALF-Q004",
+    "kind": "mcq",
+    "title": "Which bedside test must be repeated frequently?",
+    "scenario": "Which bedside test must be repeated frequently?",
+    "system": "Acute liver failure",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which bedside test must be repeated frequently?",
+        "answer": "Glucose. Hypoglycaemia can be profound."
+      }
+    ],
+    "options": [
+      {
+        "text": "Glucose",
+        "correct": true
+      },
+      {
+        "text": "Only cholesterol",
+        "correct": false
+      },
+      {
+        "text": "Only AFP",
+        "correct": false
+      },
+      {
+        "text": "Only anti-HBs",
+        "correct": false
+      }
+    ],
+    "explanation": "Hypoglycaemia can be profound.",
+    "guideline": "AASLD acute liver failure resources and transplant review\nhttps://www.aasld.org/liver-fellow-network/core-series/back-basics/defining-and-managing-acute-liver-failure\nhttps://doi.org/10.1002/lt.26503\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALF-Q005",
+    "kind": "mcq",
+    "title": "Which drug exposure must be sought even if not volunteered?",
+    "scenario": "Which drug exposure must be sought even if not volunteered?",
+    "system": "Acute liver failure",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which drug exposure must be sought even if not volunteered?",
+        "answer": "Paracetamol including combination products. History may be incomplete or staggered."
+      }
+    ],
+    "options": [
+      {
+        "text": "Paracetamol including combination products",
+        "correct": true
+      },
+      {
+        "text": "Only eye drops",
+        "correct": false
+      },
+      {
+        "text": "Only vaccines",
+        "correct": false
+      },
+      {
+        "text": "Only topical moisturizers",
+        "correct": false
+      }
+    ],
+    "explanation": "History may be incomplete or staggered.",
+    "guideline": "AASLD acute liver failure resources and transplant review\nhttps://www.aasld.org/liver-fellow-network/core-series/back-basics/defining-and-managing-acute-liver-failure\nhttps://doi.org/10.1002/lt.26503\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALF-Q006",
+    "kind": "mcq",
+    "title": "What treatment should start promptly for suspected paracetamol ALF?",
+    "scenario": "What treatment should start promptly for suspected paracetamol ALF?",
+    "system": "Acute liver failure",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What treatment should start promptly for suspected paracetamol ALF?",
+        "answer": "N-acetylcysteine. Do not delay for every confirmatory result."
+      }
+    ],
+    "options": [
+      {
+        "text": "N-acetylcysteine",
+        "correct": true
+      },
+      {
+        "text": "Loperamide",
+        "correct": false
+      },
+      {
+        "text": "Ribavirin",
+        "correct": false
+      },
+      {
+        "text": "Aspirin",
+        "correct": false
+      }
+    ],
+    "explanation": "Do not delay for every confirmatory result.",
+    "guideline": "AASLD acute liver failure resources and transplant review\nhttps://www.aasld.org/liver-fellow-network/core-series/back-basics/defining-and-managing-acute-liver-failure\nhttps://doi.org/10.1002/lt.26503\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALF-Q007",
+    "kind": "mcq",
+    "title": "Which infection is particularly important in pregnant patients in endemic settings?",
+    "scenario": "Which infection is particularly important in pregnant patients in endemic settings?",
+    "system": "Acute liver failure",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which infection is particularly important in pregnant patients in endemic settings?",
+        "answer": "HEV. Also assess obstetric liver disorders."
+      }
+    ],
+    "options": [
+      {
+        "text": "HEV",
+        "correct": true
+      },
+      {
+        "text": "Only rhinovirus",
+        "correct": false
+      },
+      {
+        "text": "Only rubella",
+        "correct": false
+      },
+      {
+        "text": "Only influenza",
+        "correct": false
+      }
+    ],
+    "explanation": "Also assess obstetric liver disorders.",
+    "guideline": "AASLD acute liver failure resources and transplant review\nhttps://www.aasld.org/liver-fellow-network/core-series/back-basics/defining-and-managing-acute-liver-failure\nhttps://doi.org/10.1002/lt.26503\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALF-Q008",
+    "kind": "mcq",
+    "title": "Which rare viral cause may warrant empirical acyclovir when strongly suspected?",
+    "scenario": "Which rare viral cause may warrant empirical acyclovir when strongly suspected?",
+    "system": "Acute liver failure",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which rare viral cause may warrant empirical acyclovir when strongly suspected?",
+        "answer": "HSV hepatitis. HSV can cause severe anicteric hepatitis in pregnancy or immunosuppression."
+      }
+    ],
+    "options": [
+      {
+        "text": "HSV hepatitis",
+        "correct": true
+      },
+      {
+        "text": "HAV",
+        "correct": false
+      },
+      {
+        "text": "HBV",
+        "correct": false
+      },
+      {
+        "text": "HEV",
+        "correct": false
+      }
+    ],
+    "explanation": "HSV can cause severe anicteric hepatitis in pregnancy or immunosuppression.",
+    "guideline": "AASLD acute liver failure resources and transplant review\nhttps://www.aasld.org/liver-fellow-network/core-series/back-basics/defining-and-managing-acute-liver-failure\nhttps://doi.org/10.1002/lt.26503\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALF-Q009",
+    "kind": "mcq",
+    "title": "Which metabolic disease should be considered in young ALF patients with haemolysis?",
+    "scenario": "Which metabolic disease should be considered in young ALF patients with haemolysis?",
+    "system": "Acute liver failure",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which metabolic disease should be considered in young ALF patients with haemolysis?",
+        "answer": "Wilson disease. Urgent transplant evaluation is crucial."
+      }
+    ],
+    "options": [
+      {
+        "text": "Wilson disease",
+        "correct": true
+      },
+      {
+        "text": "Gilbert syndrome alone",
+        "correct": false
+      },
+      {
+        "text": "Simple steatosis",
+        "correct": false
+      },
+      {
+        "text": "PBC only",
+        "correct": false
+      }
+    ],
+    "explanation": "Urgent transplant evaluation is crucial.",
+    "guideline": "AASLD acute liver failure resources and transplant review\nhttps://www.aasld.org/liver-fellow-network/core-series/back-basics/defining-and-managing-acute-liver-failure\nhttps://doi.org/10.1002/lt.26503\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALF-Q010",
+    "kind": "mcq",
+    "title": "What vascular cause belongs in the differential?",
+    "scenario": "What vascular cause belongs in the differential?",
+    "system": "Acute liver failure",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What vascular cause belongs in the differential?",
+        "answer": "Budd–Chiari syndrome. Doppler imaging assesses hepatic outflow."
+      }
+    ],
+    "options": [
+      {
+        "text": "Budd–Chiari syndrome",
+        "correct": true
+      },
+      {
+        "text": "Only leg varices",
+        "correct": false
+      },
+      {
+        "text": "Only migraine",
+        "correct": false
+      },
+      {
+        "text": "Only aortic stenosis",
+        "correct": false
+      }
+    ],
+    "explanation": "Doppler imaging assesses hepatic outflow.",
+    "guideline": "AASLD acute liver failure resources and transplant review\nhttps://www.aasld.org/liver-fellow-network/core-series/back-basics/defining-and-managing-acute-liver-failure\nhttps://doi.org/10.1002/lt.26503\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALF-Q011",
+    "kind": "mcq",
+    "title": "What pregnancy-specific causes must be considered?",
+    "scenario": "What pregnancy-specific causes must be considered?",
+    "system": "Acute liver failure",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What pregnancy-specific causes must be considered?",
+        "answer": "Acute fatty liver of pregnancy and HELLP. Obstetric intervention may be urgent."
+      }
+    ],
+    "options": [
+      {
+        "text": "Acute fatty liver of pregnancy and HELLP",
+        "correct": true
+      },
+      {
+        "text": "Only physiological jaundice",
+        "correct": false
+      },
+      {
+        "text": "Only gallbladder polyps",
+        "correct": false
+      },
+      {
+        "text": "Only Gilbert syndrome",
+        "correct": false
+      }
+    ],
+    "explanation": "Obstetric intervention may be urgent.",
+    "guideline": "AASLD acute liver failure resources and transplant review\nhttps://www.aasld.org/liver-fellow-network/core-series/back-basics/defining-and-managing-acute-liver-failure\nhttps://doi.org/10.1002/lt.26503\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALF-Q012",
+    "kind": "mcq",
+    "title": "What does falling ALT with worsening INR and mental state mean?",
+    "scenario": "What does falling ALT with worsening INR and mental state mean?",
+    "system": "Acute liver failure",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What does falling ALT with worsening INR and mental state mean?",
+        "answer": "Possible worsening liver failure, not necessarily recovery. Loss of viable hepatocytes can lower enzymes."
+      }
+    ],
+    "options": [
+      {
+        "text": "Possible worsening liver failure, not necessarily recovery",
+        "correct": true
+      },
+      {
+        "text": "Certain cure",
+        "correct": false
+      },
+      {
+        "text": "No need for monitoring",
+        "correct": false
+      },
+      {
+        "text": "Only lab error",
+        "correct": false
+      }
+    ],
+    "explanation": "Loss of viable hepatocytes can lower enzymes.",
+    "guideline": "AASLD acute liver failure resources and transplant review\nhttps://www.aasld.org/liver-fellow-network/core-series/back-basics/defining-and-managing-acute-liver-failure\nhttps://doi.org/10.1002/lt.26503\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALF-Q013",
+    "kind": "mcq",
+    "title": "What is a major neurological complication?",
+    "scenario": "What is a major neurological complication?",
+    "system": "Acute liver failure",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is a major neurological complication?",
+        "answer": "Cerebral oedema. Severe encephalopathy requires expert neurocritical care."
+      }
+    ],
+    "options": [
+      {
+        "text": "Cerebral oedema",
+        "correct": true
+      },
+      {
+        "text": "Only peripheral neuropathy",
+        "correct": false
+      },
+      {
+        "text": "Only cataract",
+        "correct": false
+      },
+      {
+        "text": "Only tinnitus",
+        "correct": false
+      }
+    ],
+    "explanation": "Severe encephalopathy requires expert neurocritical care.",
+    "guideline": "AASLD acute liver failure resources and transplant review\nhttps://www.aasld.org/liver-fellow-network/core-series/back-basics/defining-and-managing-acute-liver-failure\nhttps://doi.org/10.1002/lt.26503\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALF-Q014",
+    "kind": "mcq",
+    "title": "Which positioning is commonly used in severe ALF?",
+    "scenario": "Which positioning is commonly used in severe ALF?",
+    "system": "Acute liver failure",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which positioning is commonly used in severe ALF?",
+        "answer": "Head elevation with neutral neck. Avoid impaired venous drainage and hypoxia."
+      }
+    ],
+    "options": [
+      {
+        "text": "Head elevation with neutral neck",
+        "correct": true
+      },
+      {
+        "text": "Head-down routinely",
+        "correct": false
+      },
+      {
+        "text": "Prone without indication",
+        "correct": false
+      },
+      {
+        "text": "No airway assessment",
+        "correct": false
+      }
+    ],
+    "explanation": "Avoid impaired venous drainage and hypoxia.",
+    "guideline": "AASLD acute liver failure resources and transplant review\nhttps://www.aasld.org/liver-fellow-network/core-series/back-basics/defining-and-managing-acute-liver-failure\nhttps://doi.org/10.1002/lt.26503\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALF-Q015",
+    "kind": "mcq",
+    "title": "When is intubation considered?",
+    "scenario": "When is intubation considered?",
+    "system": "Acute liver failure",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "When is intubation considered?",
+        "answer": "Advanced encephalopathy or impaired airway protection. Use critical care judgement."
+      }
+    ],
+    "options": [
+      {
+        "text": "Advanced encephalopathy or impaired airway protection",
+        "correct": true
+      },
+      {
+        "text": "Every mild ALT rise",
+        "correct": false
+      },
+      {
+        "text": "Only after cardiac arrest",
+        "correct": false
+      },
+      {
+        "text": "Never",
+        "correct": false
+      }
+    ],
+    "explanation": "Use critical care judgement.",
+    "guideline": "AASLD acute liver failure resources and transplant review\nhttps://www.aasld.org/liver-fellow-network/core-series/back-basics/defining-and-managing-acute-liver-failure\nhttps://doi.org/10.1002/lt.26503\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALF-Q016",
+    "kind": "mcq",
+    "title": "Why avoid routine plasma solely to normalize INR without bleeding/procedure need?",
+    "scenario": "Why avoid routine plasma solely to normalize INR without bleeding/procedure need?",
+    "system": "Acute liver failure",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Why avoid routine plasma solely to normalize INR without bleeding/procedure need?",
+        "answer": "It can obscure prognosis and cause volume harm. Correct haemostasis for clinical indications."
+      }
+    ],
+    "options": [
+      {
+        "text": "It can obscure prognosis and cause volume harm",
+        "correct": true
+      },
+      {
+        "text": "It always cures ALF",
+        "correct": false
+      },
+      {
+        "text": "INR never matters",
+        "correct": false
+      },
+      {
+        "text": "All blood products are forbidden",
+        "correct": false
+      }
+    ],
+    "explanation": "Correct haemostasis for clinical indications.",
+    "guideline": "AASLD acute liver failure resources and transplant review\nhttps://www.aasld.org/liver-fellow-network/core-series/back-basics/defining-and-managing-acute-liver-failure\nhttps://doi.org/10.1002/lt.26503\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALF-Q017",
+    "kind": "mcq",
+    "title": "What renal complication is common?",
+    "scenario": "What renal complication is common?",
+    "system": "Acute liver failure",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What renal complication is common?",
+        "answer": "AKI. Monitor renal function, electrolytes and urine output."
+      }
+    ],
+    "options": [
+      {
+        "text": "AKI",
+        "correct": true
+      },
+      {
+        "text": "Only nephrolithiasis",
+        "correct": false
+      },
+      {
+        "text": "Only congenital agenesis",
+        "correct": false
+      },
+      {
+        "text": "No renal effects",
+        "correct": false
+      }
+    ],
+    "explanation": "Monitor renal function, electrolytes and urine output.",
+    "guideline": "AASLD acute liver failure resources and transplant review\nhttps://www.aasld.org/liver-fellow-network/core-series/back-basics/defining-and-managing-acute-liver-failure\nhttps://doi.org/10.1002/lt.26503\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALF-Q018",
+    "kind": "mcq",
+    "title": "Why may continuous renal replacement be preferred in unstable ALF?",
+    "scenario": "Why may continuous renal replacement be preferred in unstable ALF?",
+    "system": "Acute liver failure",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Why may continuous renal replacement be preferred in unstable ALF?",
+        "answer": "Haemodynamic tolerance and ammonia/fluid control. Use specialist indications and targets."
+      }
+    ],
+    "options": [
+      {
+        "text": "Haemodynamic tolerance and ammonia/fluid control",
+        "correct": true
+      },
+      {
+        "text": "It cures all hepatic causes",
+        "correct": false
+      },
+      {
+        "text": "It replaces transplant universally",
+        "correct": false
+      },
+      {
+        "text": "It needs no monitoring",
+        "correct": false
+      }
+    ],
+    "explanation": "Use specialist indications and targets.",
+    "guideline": "AASLD acute liver failure resources and transplant review\nhttps://www.aasld.org/liver-fellow-network/core-series/back-basics/defining-and-managing-acute-liver-failure\nhttps://doi.org/10.1002/lt.26503\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALF-Q019",
+    "kind": "mcq",
+    "title": "What should rising lactate despite resuscitation suggest?",
+    "scenario": "What should rising lactate despite resuscitation suggest?",
+    "system": "Acute liver failure",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What should rising lactate despite resuscitation suggest?",
+        "answer": "Poor perfusion and/or severe hepatic dysfunction. Trend lactate with the whole clinical picture."
+      }
+    ],
+    "options": [
+      {
+        "text": "Poor perfusion and/or severe hepatic dysfunction",
+        "correct": true
+      },
+      {
+        "text": "Guaranteed recovery",
+        "correct": false
+      },
+      {
+        "text": "Only anxiety",
+        "correct": false
+      },
+      {
+        "text": "No prognostic value",
+        "correct": false
+      }
+    ],
+    "explanation": "Trend lactate with the whole clinical picture.",
+    "guideline": "AASLD acute liver failure resources and transplant review\nhttps://www.aasld.org/liver-fellow-network/core-series/back-basics/defining-and-managing-acute-liver-failure\nhttps://doi.org/10.1002/lt.26503\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALF-Q020",
+    "kind": "mcq",
+    "title": "Which prognostic system can support urgent listing decisions?",
+    "scenario": "Which prognostic system can support urgent listing decisions?",
+    "system": "Acute liver failure",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which prognostic system can support urgent listing decisions?",
+        "answer": "King's College criteria. No score replaces specialist trajectory assessment."
+      }
+    ],
+    "options": [
+      {
+        "text": "King's College criteria",
+        "correct": true
+      },
+      {
+        "text": "Wells score",
+        "correct": false
+      },
+      {
+        "text": "Milan alone",
+        "correct": false
+      },
+      {
+        "text": "AUDIT-C",
+        "correct": false
+      }
+    ],
+    "explanation": "No score replaces specialist trajectory assessment.",
+    "guideline": "AASLD acute liver failure resources and transplant review\nhttps://www.aasld.org/liver-fellow-network/core-series/back-basics/defining-and-managing-acute-liver-failure\nhttps://doi.org/10.1002/lt.26503\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALF-Q021",
+    "kind": "mcq",
+    "title": "Are King's College criteria perfectly sensitive?",
+    "scenario": "Are King's College criteria perfectly sensitive?",
+    "system": "Acute liver failure",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Are King's College criteria perfectly sensitive?",
+        "answer": "No. Early referral should not wait for criteria fulfillment."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes",
+        "correct": false
+      },
+      {
+        "text": "Only if age under 40",
+        "correct": false
+      },
+      {
+        "text": "Only in HBV",
+        "correct": false
+      }
+    ],
+    "explanation": "Early referral should not wait for criteria fulfillment.",
+    "guideline": "AASLD acute liver failure resources and transplant review\nhttps://www.aasld.org/liver-fellow-network/core-series/back-basics/defining-and-managing-acute-liver-failure\nhttps://doi.org/10.1002/lt.26503\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALF-Q022",
+    "kind": "mcq",
+    "title": "Which paracetamol KCC parameter is ominous after resuscitation?",
+    "scenario": "Which paracetamol KCC parameter is ominous after resuscitation?",
+    "system": "Acute liver failure",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which paracetamol KCC parameter is ominous after resuscitation?",
+        "answer": "Severe metabolic acidosis. Criteria also use combinations of INR, creatinine and advanced HE."
+      }
+    ],
+    "options": [
+      {
+        "text": "Severe metabolic acidosis",
+        "correct": true
+      },
+      {
+        "text": "Normal INR",
+        "correct": false
+      },
+      {
+        "text": "Normal creatinine",
+        "correct": false
+      },
+      {
+        "text": "Normal mental state",
+        "correct": false
+      }
+    ],
+    "explanation": "Criteria also use combinations of INR, creatinine and advanced HE.",
+    "guideline": "AASLD acute liver failure resources and transplant review\nhttps://www.aasld.org/liver-fellow-network/core-series/back-basics/defining-and-managing-acute-liver-failure\nhttps://doi.org/10.1002/lt.26503\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALF-Q023",
+    "kind": "mcq",
+    "title": "What infection strategy is appropriate?",
+    "scenario": "What infection strategy is appropriate?",
+    "system": "Acute liver failure",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What infection strategy is appropriate?",
+        "answer": "Active surveillance and prompt treatment when indicated. ALF patients are vulnerable to infection."
+      }
+    ],
+    "options": [
+      {
+        "text": "Active surveillance and prompt treatment when indicated",
+        "correct": true
+      },
+      {
+        "text": "Ignore fever",
+        "correct": false
+      },
+      {
+        "text": "Antibiotics replace all assessment",
+        "correct": false
+      },
+      {
+        "text": "No cultures ever",
+        "correct": false
+      }
+    ],
+    "explanation": "ALF patients are vulnerable to infection.",
+    "guideline": "AASLD acute liver failure resources and transplant review\nhttps://www.aasld.org/liver-fellow-network/core-series/back-basics/defining-and-managing-acute-liver-failure\nhttps://doi.org/10.1002/lt.26503\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALF-Q024",
+    "kind": "mcq",
+    "title": "What nutritional strategy is preferred when feasible?",
+    "scenario": "What nutritional strategy is preferred when feasible?",
+    "system": "Acute liver failure",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What nutritional strategy is preferred when feasible?",
+        "answer": "Enteral nutrition with careful metabolic monitoring. Avoid hypoglycaemia and catabolism."
+      }
+    ],
+    "options": [
+      {
+        "text": "Enteral nutrition with careful metabolic monitoring",
+        "correct": true
+      },
+      {
+        "text": "Prolonged starvation",
+        "correct": false
+      },
+      {
+        "text": "No protein indefinitely",
+        "correct": false
+      },
+      {
+        "text": "Only alcohol calories",
+        "correct": false
+      }
+    ],
+    "explanation": "Avoid hypoglycaemia and catabolism.",
+    "guideline": "AASLD acute liver failure resources and transplant review\nhttps://www.aasld.org/liver-fellow-network/core-series/back-basics/defining-and-managing-acute-liver-failure\nhttps://doi.org/10.1002/lt.26503\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPALF-Q025",
+    "kind": "mcq",
+    "title": "What treatment can be lifesaving when recovery is unlikely?",
+    "scenario": "What treatment can be lifesaving when recovery is unlikely?",
+    "system": "Acute liver failure",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What treatment can be lifesaving when recovery is unlikely?",
+        "answer": "Emergency liver transplantation. Timing and contraindications require expert assessment."
+      }
+    ],
+    "options": [
+      {
+        "text": "Emergency liver transplantation",
+        "correct": true
+      },
+      {
+        "text": "Routine cholecystectomy",
+        "correct": false
+      },
+      {
+        "text": "Only diuretics",
+        "correct": false
+      },
+      {
+        "text": "Only antihistamines",
+        "correct": false
+      }
+    ],
+    "explanation": "Timing and contraindications require expert assessment.",
+    "guideline": "AASLD acute liver failure resources and transplant review\nhttps://www.aasld.org/liver-fellow-network/core-series/back-basics/defining-and-managing-acute-liver-failure\nhttps://doi.org/10.1002/lt.26503\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  }
+]

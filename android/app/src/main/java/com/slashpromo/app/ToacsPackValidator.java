@@ -95,6 +95,35 @@ final class ToacsPackValidator {
                     if (!correct || !incorrect) throw new IOException("Invalid challenge answers");
                 }
             }
+            if (category.isHepatology()) {
+                String kind = station.optString("kind");
+                if ((!"topic".equals(kind) && !"mcq".equals(kind))
+                        || station.optString("title").trim().isEmpty()
+                        || station.optString("system").trim().isEmpty()
+                        || !station.optString("guideline").contains("https://"))
+                    throw new IOException("Invalid Hepatology card");
+                JSONArray questions = station.getJSONArray("questions");
+                for (int q = 0; q < questions.length(); q++) {
+                    JSONObject question = questions.getJSONObject(q);
+                    if (question.optString("question").trim().isEmpty() || question.optString("answer").trim().isEmpty())
+                        throw new IOException("Invalid Hepatology question");
+                }
+                boolean mcq = "mcq".equals(kind);
+                JSONArray choices = station.getJSONArray(mcq ? "options" : "challenge");
+                if ((mcq && choices.length() != 4) || (!mcq && choices.length() < 4))
+                    throw new IOException("Invalid Hepatology choices");
+                int correct = 0; Set<String> texts = new HashSet<>();
+                for (int o = 0; o < choices.length(); o++) {
+                    JSONObject choice = choices.getJSONObject(o);
+                    String text = choice.getString("text").trim().toLowerCase(java.util.Locale.ROOT);
+                    if (text.isEmpty() || !texts.add(text)) throw new IOException("Duplicate Hepatology choice");
+                    if (choice.getBoolean("correct")) correct++;
+                    if (!mcq && choice.optString("explanation").trim().isEmpty()) throw new IOException("Missing game explanation");
+                }
+                if (mcq && (correct != 1 || station.optString("explanation").trim().isEmpty()))
+                    throw new IOException("Invalid Hepatology answer key");
+                if (!mcq && (correct == 0 || correct == choices.length())) throw new IOException("Invalid Hepatology game");
+            }
             if (category.hasImages()) {
                 String image = station.getString(category.imageKey());
                 if (!category.acceptsImage(image))

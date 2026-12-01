@@ -1,0 +1,1281 @@
+[
+  {
+    "id": "SV-HEPCIRRHOSIS-T01",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Cirrhosis & integrated care · Main topic & pathology",
+    "scenario": "Main topic & pathology",
+    "system": "Cirrhosis & integrated care",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Main topic & pathology — explain the approach",
+        "answer": "Cirrhosis combines architectural distortion, portal hypertension and reduced functional reserve. Distinguish compensated from decompensated disease and treat the cause. Integrated care includes HCC surveillance, portal-pressure management, nutrition, vaccination, safe prescribing and early recognition of ascites, bleeding, HE, infection and AKI."
+      },
+      {
+        "question": "What is cirrhosis pathologically?",
+        "answer": "Diffuse fibrosis with regenerative nodules and architectural distortion. It leads to portal hypertension and functional impairment."
+      },
+      {
+        "question": "Which event defines decompensation?",
+        "answer": "Ascites, variceal bleeding or overt HE. Decompensation changes prognosis and referral needs."
+      },
+      {
+        "question": "Can normal aminotransferases exclude cirrhosis?",
+        "answer": "No. Enzymes reflect injury, not reliably fibrosis stage."
+      },
+      {
+        "question": "Which blood-count clue may suggest portal hypertension?",
+        "answer": "Thrombocytopenia. Splenic sequestration contributes."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What is cirrhosis pathologically? → Diffuse fibrosis with regenerative nodules and architectural distortion",
+        "correct": true,
+        "explanation": "Correct answer: Diffuse fibrosis with regenerative nodules and architectural distortion. It leads to portal hypertension and functional impairment."
+      },
+      {
+        "text": "Which event defines decompensation? → Isolated positive antibody",
+        "correct": false,
+        "explanation": "Correct answer: Ascites, variceal bleeding or overt HE. Decompensation changes prognosis and referral needs."
+      },
+      {
+        "text": "Can normal aminotransferases exclude cirrhosis? → No",
+        "correct": true,
+        "explanation": "Correct answer: No. Enzymes reflect injury, not reliably fibrosis stage."
+      },
+      {
+        "text": "Which blood-count clue may suggest portal hypertension? → Polycythaemia always",
+        "correct": false,
+        "explanation": "Correct answer: Thrombocytopenia. Splenic sequestration contributes."
+      }
+    ],
+    "guideline": "AASLD cirrhosis complication guidance; date-specific sources in linked modules\nhttps://www.aasld.org/practice-guidelines\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPCIRRHOSIS-T02",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Cirrhosis & integrated care · Investigations & diagnosis",
+    "scenario": "Investigations & diagnosis",
+    "system": "Cirrhosis & integrated care",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which noninvasive tool assesses liver stiffness?",
+        "answer": "Elastography. Inflammation and congestion can influence stiffness."
+      },
+      {
+        "question": "What does Child-Pugh include?",
+        "answer": "Bilirubin, albumin, INR, ascites and encephalopathy. It combines laboratory and clinical severity."
+      },
+      {
+        "question": "Which Child-Pugh class is most severe?",
+        "answer": "C. Scores 10–15 constitute class C."
+      },
+      {
+        "question": "What does MELD principally estimate?",
+        "answer": "Short-term mortality. Use the current jurisdiction-specific version."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Which noninvasive tool assesses liver stiffness? → Elastography",
+        "correct": true,
+        "explanation": "Correct answer: Elastography. Inflammation and congestion can influence stiffness."
+      },
+      {
+        "text": "What does Child-Pugh include? → ALT, AST and AFP only",
+        "correct": false,
+        "explanation": "Correct answer: Bilirubin, albumin, INR, ascites and encephalopathy. It combines laboratory and clinical severity."
+      },
+      {
+        "text": "Which Child-Pugh class is most severe? → C",
+        "correct": true,
+        "explanation": "Correct answer: C. Scores 10–15 constitute class C."
+      },
+      {
+        "text": "What does MELD principally estimate? → Only fibrosis histology",
+        "correct": false,
+        "explanation": "Correct answer: Short-term mortality. Use the current jurisdiction-specific version."
+      }
+    ],
+    "guideline": "AASLD cirrhosis complication guidance; date-specific sources in linked modules\nhttps://www.aasld.org/practice-guidelines\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPCIRRHOSIS-T03",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Cirrhosis & integrated care · Exam approach",
+    "scenario": "Exam approach",
+    "system": "Cirrhosis & integrated care",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Exam approach — explain the approach",
+        "answer": "In the exam: identify cause, compensation and severity → screen for portal hypertension/HCC → actively search for each decompensation complication → treat cause and nutrition → avoid harmful medicines → educate on red flags and refer for transplant when indicated."
+      },
+      {
+        "question": "Which surveillance is needed in eligible cirrhosis?",
+        "answer": "HCC surveillance every 6 months. Ultrasound with AFP is standard AASLD practice."
+      },
+      {
+        "question": "What should be assessed for bleeding prevention?",
+        "answer": "Clinically significant portal hypertension and varices. Noninvasive pathways and endoscopy guide care."
+      },
+      {
+        "question": "Which intervention treats the underlying cause in HBV cirrhosis?",
+        "answer": "Potent HBV antiviral therapy. Cause-directed treatment complements complication care."
+      },
+      {
+        "question": "Can fibrosis improve after cause removal?",
+        "answer": "Yes, but advanced-disease risks may persist. Do not stop surveillance solely because tests improve."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Which surveillance is needed in eligible cirrhosis? → HCC surveillance every 6 months",
+        "correct": true,
+        "explanation": "Correct answer: HCC surveillance every 6 months. Ultrasound with AFP is standard AASLD practice."
+      },
+      {
+        "text": "What should be assessed for bleeding prevention? → Only cholesterol",
+        "correct": false,
+        "explanation": "Correct answer: Clinically significant portal hypertension and varices. Noninvasive pathways and endoscopy guide care."
+      },
+      {
+        "text": "Which intervention treats the underlying cause in HBV cirrhosis? → Potent HBV antiviral therapy",
+        "correct": true,
+        "explanation": "Correct answer: Potent HBV antiviral therapy. Cause-directed treatment complements complication care."
+      },
+      {
+        "text": "Can fibrosis improve after cause removal? → Never",
+        "correct": false,
+        "explanation": "Correct answer: Yes, but advanced-disease risks may persist. Do not stop surveillance solely because tests improve."
+      }
+    ],
+    "guideline": "AASLD cirrhosis complication guidance; date-specific sources in linked modules\nhttps://www.aasld.org/practice-guidelines\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPCIRRHOSIS-T04",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Cirrhosis & integrated care · Complications & safety",
+    "scenario": "Complications & safety",
+    "system": "Cirrhosis & integrated care",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Is carefully limited paracetamol always forbidden in stable cirrhosis?",
+        "answer": "No. Clinicians often use reduced total daily limits after reviewing alcohol and combination products."
+      },
+      {
+        "question": "Which vaccination review is important?",
+        "answer": "HAV/HBV if susceptible and routine indicated vaccines. Prevent avoidable infections."
+      },
+      {
+        "question": "What should an acute creatinine rise prompt?",
+        "answer": "Rapid AKI evaluation. Early intervention can prevent progression."
+      },
+      {
+        "question": "Does elevated INR mean protection from thrombosis?",
+        "answer": "No. Cirrhosis can cause both bleeding and thrombosis."
+      },
+      {
+        "question": "What is ACLF broadly?",
+        "answer": "Acute deterioration of chronic liver disease with organ failure and high short-term risk. Definitions differ by consortium; identify precipitants and organ support needs."
+      },
+      {
+        "question": "Which infection feature can be muted in cirrhosis?",
+        "answer": "Fever and inflammatory response. Maintain a low threshold for infection assessment."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Is carefully limited paracetamol always forbidden in stable cirrhosis? → No",
+        "correct": true,
+        "explanation": "Correct answer: No. Clinicians often use reduced total daily limits after reviewing alcohol and combination products."
+      },
+      {
+        "text": "Which vaccination review is important? → Only HCV vaccine",
+        "correct": false,
+        "explanation": "Correct answer: HAV/HBV if susceptible and routine indicated vaccines. Prevent avoidable infections."
+      },
+      {
+        "text": "What should an acute creatinine rise prompt? → Rapid AKI evaluation",
+        "correct": true,
+        "explanation": "Correct answer: Rapid AKI evaluation. Early intervention can prevent progression."
+      },
+      {
+        "text": "Does elevated INR mean protection from thrombosis? → Yes always",
+        "correct": false,
+        "explanation": "Correct answer: No. Cirrhosis can cause both bleeding and thrombosis."
+      }
+    ],
+    "guideline": "AASLD cirrhosis complication guidance; date-specific sources in linked modules\nhttps://www.aasld.org/practice-guidelines\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPCIRRHOSIS-T05",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Cirrhosis & integrated care · Treatment",
+    "scenario": "Treatment",
+    "system": "Cirrhosis & integrated care",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What should be assessed for bleeding prevention?",
+        "answer": "Clinically significant portal hypertension and varices. Noninvasive pathways and endoscopy guide care."
+      },
+      {
+        "question": "Which intervention treats the underlying cause in HBV cirrhosis?",
+        "answer": "Potent HBV antiviral therapy. Cause-directed treatment complements complication care."
+      },
+      {
+        "question": "Can fibrosis improve after cause removal?",
+        "answer": "Yes, but advanced-disease risks may persist. Do not stop surveillance solely because tests improve."
+      },
+      {
+        "question": "What nutritional protein target is commonly used?",
+        "answer": "About 1.2–1.5 g/kg/day. Individualize for nutritional and renal context."
+      },
+      {
+        "question": "Why avoid long fasting periods?",
+        "answer": "Reduce catabolism and sarcopenia. Small frequent meals and a late snack help."
+      },
+      {
+        "question": "What should new confusion prompt?",
+        "answer": "Search for HE triggers and alternative diagnoses. Infection, bleeding and metabolic causes are common."
+      },
+      {
+        "question": "What should new ascites prompt?",
+        "answer": "Diagnostic paracentesis. Determine cause and exclude SBP."
+      },
+      {
+        "question": "What should an acute creatinine rise prompt?",
+        "answer": "Rapid AKI evaluation. Early intervention can prevent progression."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What should be assessed for bleeding prevention? → Clinically significant portal hypertension and varices",
+        "correct": true,
+        "explanation": "Correct answer: Clinically significant portal hypertension and varices. Noninvasive pathways and endoscopy guide care."
+      },
+      {
+        "text": "Which intervention treats the underlying cause in HBV cirrhosis? → Lactulose alone",
+        "correct": false,
+        "explanation": "Correct answer: Potent HBV antiviral therapy. Cause-directed treatment complements complication care."
+      },
+      {
+        "text": "Can fibrosis improve after cause removal? → Yes, but advanced-disease risks may persist",
+        "correct": true,
+        "explanation": "Correct answer: Yes, but advanced-disease risks may persist. Do not stop surveillance solely because tests improve."
+      },
+      {
+        "text": "What nutritional protein target is commonly used? → Zero",
+        "correct": false,
+        "explanation": "Correct answer: About 1.2–1.5 g/kg/day. Individualize for nutritional and renal context."
+      }
+    ],
+    "guideline": "AASLD cirrhosis complication guidance; date-specific sources in linked modules\nhttps://www.aasld.org/practice-guidelines\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPCIRRHOSIS-T06",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Cirrhosis & integrated care · Follow-up & special situations",
+    "scenario": "Follow-up & special situations",
+    "system": "Cirrhosis & integrated care",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which analgesic class is generally avoided in decompensated cirrhosis?",
+        "answer": "NSAIDs. Renal injury, bleeding and sodium retention are concerns."
+      },
+      {
+        "question": "When should transplant referral be considered?",
+        "answer": "At decompensation or other accepted indications. Early evaluation allows optimization."
+      },
+      {
+        "question": "What should follow-up include beyond laboratory tests?",
+        "answer": "Nutrition, frailty, medication review and patient/caregiver education. Comprehensive care reduces preventable complications."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Which analgesic class is generally avoided in decompensated cirrhosis? → NSAIDs",
+        "correct": true,
+        "explanation": "Correct answer: NSAIDs. Renal injury, bleeding and sodium retention are concerns."
+      },
+      {
+        "text": "When should transplant referral be considered? → Only at cardiac arrest",
+        "correct": false,
+        "explanation": "Correct answer: At decompensation or other accepted indications. Early evaluation allows optimization."
+      },
+      {
+        "text": "What should follow-up include beyond laboratory tests? → Nutrition, frailty, medication review and patient/caregiver education",
+        "correct": true,
+        "explanation": "Correct answer: Nutrition, frailty, medication review and patient/caregiver education. Comprehensive care reduces preventable complications."
+      },
+      {
+        "text": "Which analgesic class is generally avoided in decompensated cirrhosis? → All topical agents",
+        "correct": false,
+        "explanation": "Correct answer: NSAIDs. Renal injury, bleeding and sodium retention are concerns."
+      }
+    ],
+    "guideline": "AASLD cirrhosis complication guidance; date-specific sources in linked modules\nhttps://www.aasld.org/practice-guidelines\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPCIRRHOSIS-T07",
+    "kind": "topic",
+    "section": "guidelines",
+    "title": "Cirrhosis & integrated care · Guidelines & exam pearls",
+    "scenario": "Guidelines & exam pearls",
+    "system": "Cirrhosis & integrated care",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which guidance supports this card, and what are its limits?",
+        "answer": "AASLD cirrhosis complication guidance; date-specific sources in linked modules. Reviewed 1 December 2026. This is a dated study summary, not a claim that every recommendation is universal. Check local availability, contraindications and newer guidance before prescribing.\nhttps://www.aasld.org/practice-guidelines\nhttps://doi.org/10.1097/HEP.0000000000000647"
+      },
+      {
+        "question": "Which surveillance is needed in eligible cirrhosis?",
+        "answer": "HCC surveillance every 6 months. Ultrasound with AFP is standard AASLD practice."
+      },
+      {
+        "question": "What should be assessed for bleeding prevention?",
+        "answer": "Clinically significant portal hypertension and varices. Noninvasive pathways and endoscopy guide care."
+      },
+      {
+        "question": "What nutritional protein target is commonly used?",
+        "answer": "About 1.2–1.5 g/kg/day. Individualize for nutritional and renal context."
+      },
+      {
+        "question": "Is carefully limited paracetamol always forbidden in stable cirrhosis?",
+        "answer": "No. Clinicians often use reduced total daily limits after reviewing alcohol and combination products."
+      },
+      {
+        "question": "Which vaccination review is important?",
+        "answer": "HAV/HBV if susceptible and routine indicated vaccines. Prevent avoidable infections."
+      },
+      {
+        "question": "Does elevated INR mean protection from thrombosis?",
+        "answer": "No. Cirrhosis can cause both bleeding and thrombosis."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Which surveillance is needed in eligible cirrhosis? → HCC surveillance every 6 months",
+        "correct": true,
+        "explanation": "Correct answer: HCC surveillance every 6 months. Ultrasound with AFP is standard AASLD practice."
+      },
+      {
+        "text": "What should be assessed for bleeding prevention? → Only cholesterol",
+        "correct": false,
+        "explanation": "Correct answer: Clinically significant portal hypertension and varices. Noninvasive pathways and endoscopy guide care."
+      },
+      {
+        "text": "What nutritional protein target is commonly used? → About 1.2–1.5 g/kg/day",
+        "correct": true,
+        "explanation": "Correct answer: About 1.2–1.5 g/kg/day. Individualize for nutritional and renal context."
+      },
+      {
+        "text": "Is carefully limited paracetamol always forbidden in stable cirrhosis? → Yes absolutely",
+        "correct": false,
+        "explanation": "Correct answer: No. Clinicians often use reduced total daily limits after reviewing alcohol and combination products."
+      }
+    ],
+    "guideline": "AASLD cirrhosis complication guidance; date-specific sources in linked modules\nhttps://www.aasld.org/practice-guidelines\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPCIRRHOSIS-Q001",
+    "kind": "mcq",
+    "title": "What is cirrhosis pathologically?",
+    "scenario": "What is cirrhosis pathologically?",
+    "system": "Cirrhosis & integrated care",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is cirrhosis pathologically?",
+        "answer": "Diffuse fibrosis with regenerative nodules and architectural distortion. It leads to portal hypertension and functional impairment."
+      }
+    ],
+    "options": [
+      {
+        "text": "Diffuse fibrosis with regenerative nodules and architectural distortion",
+        "correct": true
+      },
+      {
+        "text": "Only steatosis",
+        "correct": false
+      },
+      {
+        "text": "Only acute inflammation",
+        "correct": false
+      },
+      {
+        "text": "Only a focal cyst",
+        "correct": false
+      }
+    ],
+    "explanation": "It leads to portal hypertension and functional impairment.",
+    "guideline": "AASLD cirrhosis complication guidance; date-specific sources in linked modules\nhttps://www.aasld.org/practice-guidelines\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPCIRRHOSIS-Q002",
+    "kind": "mcq",
+    "title": "Which event defines decompensation?",
+    "scenario": "Which event defines decompensation?",
+    "system": "Cirrhosis & integrated care",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which event defines decompensation?",
+        "answer": "Ascites, variceal bleeding or overt HE. Decompensation changes prognosis and referral needs."
+      }
+    ],
+    "options": [
+      {
+        "text": "Ascites, variceal bleeding or overt HE",
+        "correct": true
+      },
+      {
+        "text": "Isolated positive antibody",
+        "correct": false
+      },
+      {
+        "text": "Normal platelets",
+        "correct": false
+      },
+      {
+        "text": "Mild fatigue alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Decompensation changes prognosis and referral needs.",
+    "guideline": "AASLD cirrhosis complication guidance; date-specific sources in linked modules\nhttps://www.aasld.org/practice-guidelines\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPCIRRHOSIS-Q003",
+    "kind": "mcq",
+    "title": "Can normal aminotransferases exclude cirrhosis?",
+    "scenario": "Can normal aminotransferases exclude cirrhosis?",
+    "system": "Cirrhosis & integrated care",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Can normal aminotransferases exclude cirrhosis?",
+        "answer": "No. Enzymes reflect injury, not reliably fibrosis stage."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes",
+        "correct": false
+      },
+      {
+        "text": "Only in young adults",
+        "correct": false
+      },
+      {
+        "text": "Only if albumin normal",
+        "correct": false
+      }
+    ],
+    "explanation": "Enzymes reflect injury, not reliably fibrosis stage.",
+    "guideline": "AASLD cirrhosis complication guidance; date-specific sources in linked modules\nhttps://www.aasld.org/practice-guidelines\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPCIRRHOSIS-Q004",
+    "kind": "mcq",
+    "title": "Which blood-count clue may suggest portal hypertension?",
+    "scenario": "Which blood-count clue may suggest portal hypertension?",
+    "system": "Cirrhosis & integrated care",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which blood-count clue may suggest portal hypertension?",
+        "answer": "Thrombocytopenia. Splenic sequestration contributes."
+      }
+    ],
+    "options": [
+      {
+        "text": "Thrombocytopenia",
+        "correct": true
+      },
+      {
+        "text": "Polycythaemia always",
+        "correct": false
+      },
+      {
+        "text": "Neutrophilia always",
+        "correct": false
+      },
+      {
+        "text": "Normal count excludes it",
+        "correct": false
+      }
+    ],
+    "explanation": "Splenic sequestration contributes.",
+    "guideline": "AASLD cirrhosis complication guidance; date-specific sources in linked modules\nhttps://www.aasld.org/practice-guidelines\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPCIRRHOSIS-Q005",
+    "kind": "mcq",
+    "title": "Which noninvasive tool assesses liver stiffness?",
+    "scenario": "Which noninvasive tool assesses liver stiffness?",
+    "system": "Cirrhosis & integrated care",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which noninvasive tool assesses liver stiffness?",
+        "answer": "Elastography. Inflammation and congestion can influence stiffness."
+      }
+    ],
+    "options": [
+      {
+        "text": "Elastography",
+        "correct": true
+      },
+      {
+        "text": "ECG",
+        "correct": false
+      },
+      {
+        "text": "Spirometry",
+        "correct": false
+      },
+      {
+        "text": "Audiometry",
+        "correct": false
+      }
+    ],
+    "explanation": "Inflammation and congestion can influence stiffness.",
+    "guideline": "AASLD cirrhosis complication guidance; date-specific sources in linked modules\nhttps://www.aasld.org/practice-guidelines\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPCIRRHOSIS-Q006",
+    "kind": "mcq",
+    "title": "What does Child-Pugh include?",
+    "scenario": "What does Child-Pugh include?",
+    "system": "Cirrhosis & integrated care",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What does Child-Pugh include?",
+        "answer": "Bilirubin, albumin, INR, ascites and encephalopathy. It combines laboratory and clinical severity."
+      }
+    ],
+    "options": [
+      {
+        "text": "Bilirubin, albumin, INR, ascites and encephalopathy",
+        "correct": true
+      },
+      {
+        "text": "ALT, AST and AFP only",
+        "correct": false
+      },
+      {
+        "text": "Age alone",
+        "correct": false
+      },
+      {
+        "text": "HBV DNA alone",
+        "correct": false
+      }
+    ],
+    "explanation": "It combines laboratory and clinical severity.",
+    "guideline": "AASLD cirrhosis complication guidance; date-specific sources in linked modules\nhttps://www.aasld.org/practice-guidelines\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPCIRRHOSIS-Q007",
+    "kind": "mcq",
+    "title": "Which Child-Pugh class is most severe?",
+    "scenario": "Which Child-Pugh class is most severe?",
+    "system": "Cirrhosis & integrated care",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which Child-Pugh class is most severe?",
+        "answer": "C. Scores 10–15 constitute class C."
+      }
+    ],
+    "options": [
+      {
+        "text": "C",
+        "correct": true
+      },
+      {
+        "text": "A",
+        "correct": false
+      },
+      {
+        "text": "B is always worse than C",
+        "correct": false
+      },
+      {
+        "text": "All are identical",
+        "correct": false
+      }
+    ],
+    "explanation": "Scores 10–15 constitute class C.",
+    "guideline": "AASLD cirrhosis complication guidance; date-specific sources in linked modules\nhttps://www.aasld.org/practice-guidelines\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPCIRRHOSIS-Q008",
+    "kind": "mcq",
+    "title": "What does MELD principally estimate?",
+    "scenario": "What does MELD principally estimate?",
+    "system": "Cirrhosis & integrated care",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What does MELD principally estimate?",
+        "answer": "Short-term mortality. Use the current jurisdiction-specific version."
+      }
+    ],
+    "options": [
+      {
+        "text": "Short-term mortality",
+        "correct": true
+      },
+      {
+        "text": "Only fibrosis histology",
+        "correct": false
+      },
+      {
+        "text": "Only varix size",
+        "correct": false
+      },
+      {
+        "text": "Only viral load",
+        "correct": false
+      }
+    ],
+    "explanation": "Use the current jurisdiction-specific version.",
+    "guideline": "AASLD cirrhosis complication guidance; date-specific sources in linked modules\nhttps://www.aasld.org/practice-guidelines\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPCIRRHOSIS-Q009",
+    "kind": "mcq",
+    "title": "Which surveillance is needed in eligible cirrhosis?",
+    "scenario": "Which surveillance is needed in eligible cirrhosis?",
+    "system": "Cirrhosis & integrated care",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which surveillance is needed in eligible cirrhosis?",
+        "answer": "HCC surveillance every 6 months. Ultrasound with AFP is standard AASLD practice."
+      }
+    ],
+    "options": [
+      {
+        "text": "HCC surveillance every 6 months",
+        "correct": true
+      },
+      {
+        "text": "Annual antibody only",
+        "correct": false
+      },
+      {
+        "text": "Daily biopsy",
+        "correct": false
+      },
+      {
+        "text": "No surveillance",
+        "correct": false
+      }
+    ],
+    "explanation": "Ultrasound with AFP is standard AASLD practice.",
+    "guideline": "AASLD cirrhosis complication guidance; date-specific sources in linked modules\nhttps://www.aasld.org/practice-guidelines\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPCIRRHOSIS-Q010",
+    "kind": "mcq",
+    "title": "What should be assessed for bleeding prevention?",
+    "scenario": "What should be assessed for bleeding prevention?",
+    "system": "Cirrhosis & integrated care",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What should be assessed for bleeding prevention?",
+        "answer": "Clinically significant portal hypertension and varices. Noninvasive pathways and endoscopy guide care."
+      }
+    ],
+    "options": [
+      {
+        "text": "Clinically significant portal hypertension and varices",
+        "correct": true
+      },
+      {
+        "text": "Only cholesterol",
+        "correct": false
+      },
+      {
+        "text": "Only anti-HAV",
+        "correct": false
+      },
+      {
+        "text": "Only blood group",
+        "correct": false
+      }
+    ],
+    "explanation": "Noninvasive pathways and endoscopy guide care.",
+    "guideline": "AASLD cirrhosis complication guidance; date-specific sources in linked modules\nhttps://www.aasld.org/practice-guidelines\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPCIRRHOSIS-Q011",
+    "kind": "mcq",
+    "title": "Which intervention treats the underlying cause in HBV cirrhosis?",
+    "scenario": "Which intervention treats the underlying cause in HBV cirrhosis?",
+    "system": "Cirrhosis & integrated care",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which intervention treats the underlying cause in HBV cirrhosis?",
+        "answer": "Potent HBV antiviral therapy. Cause-directed treatment complements complication care."
+      }
+    ],
+    "options": [
+      {
+        "text": "Potent HBV antiviral therapy",
+        "correct": true
+      },
+      {
+        "text": "Lactulose alone",
+        "correct": false
+      },
+      {
+        "text": "Iron alone",
+        "correct": false
+      },
+      {
+        "text": "Antihistamine alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Cause-directed treatment complements complication care.",
+    "guideline": "AASLD cirrhosis complication guidance; date-specific sources in linked modules\nhttps://www.aasld.org/practice-guidelines\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPCIRRHOSIS-Q012",
+    "kind": "mcq",
+    "title": "Can fibrosis improve after cause removal?",
+    "scenario": "Can fibrosis improve after cause removal?",
+    "system": "Cirrhosis & integrated care",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Can fibrosis improve after cause removal?",
+        "answer": "Yes, but advanced-disease risks may persist. Do not stop surveillance solely because tests improve."
+      }
+    ],
+    "options": [
+      {
+        "text": "Yes, but advanced-disease risks may persist",
+        "correct": true
+      },
+      {
+        "text": "Never",
+        "correct": false
+      },
+      {
+        "text": "Always completely in one week",
+        "correct": false
+      },
+      {
+        "text": "Only after vitamins",
+        "correct": false
+      }
+    ],
+    "explanation": "Do not stop surveillance solely because tests improve.",
+    "guideline": "AASLD cirrhosis complication guidance; date-specific sources in linked modules\nhttps://www.aasld.org/practice-guidelines\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPCIRRHOSIS-Q013",
+    "kind": "mcq",
+    "title": "What nutritional protein target is commonly used?",
+    "scenario": "What nutritional protein target is commonly used?",
+    "system": "Cirrhosis & integrated care",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What nutritional protein target is commonly used?",
+        "answer": "About 1.2–1.5 g/kg/day. Individualize for nutritional and renal context."
+      }
+    ],
+    "options": [
+      {
+        "text": "About 1.2–1.5 g/kg/day",
+        "correct": true
+      },
+      {
+        "text": "Zero",
+        "correct": false
+      },
+      {
+        "text": "0.1 g/kg",
+        "correct": false
+      },
+      {
+        "text": "10 g/kg",
+        "correct": false
+      }
+    ],
+    "explanation": "Individualize for nutritional and renal context.",
+    "guideline": "AASLD cirrhosis complication guidance; date-specific sources in linked modules\nhttps://www.aasld.org/practice-guidelines\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPCIRRHOSIS-Q014",
+    "kind": "mcq",
+    "title": "Why avoid long fasting periods?",
+    "scenario": "Why avoid long fasting periods?",
+    "system": "Cirrhosis & integrated care",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Why avoid long fasting periods?",
+        "answer": "Reduce catabolism and sarcopenia. Small frequent meals and a late snack help."
+      }
+    ],
+    "options": [
+      {
+        "text": "Reduce catabolism and sarcopenia",
+        "correct": true
+      },
+      {
+        "text": "To raise ammonia intentionally",
+        "correct": false
+      },
+      {
+        "text": "To prevent all bleeding",
+        "correct": false
+      },
+      {
+        "text": "To cure HBV",
+        "correct": false
+      }
+    ],
+    "explanation": "Small frequent meals and a late snack help.",
+    "guideline": "AASLD cirrhosis complication guidance; date-specific sources in linked modules\nhttps://www.aasld.org/practice-guidelines\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPCIRRHOSIS-Q015",
+    "kind": "mcq",
+    "title": "Which analgesic class is generally avoided in decompensated cirrhosis?",
+    "scenario": "Which analgesic class is generally avoided in decompensated cirrhosis?",
+    "system": "Cirrhosis & integrated care",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which analgesic class is generally avoided in decompensated cirrhosis?",
+        "answer": "NSAIDs. Renal injury, bleeding and sodium retention are concerns."
+      }
+    ],
+    "options": [
+      {
+        "text": "NSAIDs",
+        "correct": true
+      },
+      {
+        "text": "All topical agents",
+        "correct": false
+      },
+      {
+        "text": "All local anaesthetics",
+        "correct": false
+      },
+      {
+        "text": "Every medicine",
+        "correct": false
+      }
+    ],
+    "explanation": "Renal injury, bleeding and sodium retention are concerns.",
+    "guideline": "AASLD cirrhosis complication guidance; date-specific sources in linked modules\nhttps://www.aasld.org/practice-guidelines\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPCIRRHOSIS-Q016",
+    "kind": "mcq",
+    "title": "Is carefully limited paracetamol always forbidden in stable cirrhosis?",
+    "scenario": "Is carefully limited paracetamol always forbidden in stable cirrhosis?",
+    "system": "Cirrhosis & integrated care",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Is carefully limited paracetamol always forbidden in stable cirrhosis?",
+        "answer": "No. Clinicians often use reduced total daily limits after reviewing alcohol and combination products."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes absolutely",
+        "correct": false
+      },
+      {
+        "text": "Only topical use exists",
+        "correct": false
+      },
+      {
+        "text": "It is always safer at unlimited doses",
+        "correct": false
+      }
+    ],
+    "explanation": "Clinicians often use reduced total daily limits after reviewing alcohol and combination products.",
+    "guideline": "AASLD cirrhosis complication guidance; date-specific sources in linked modules\nhttps://www.aasld.org/practice-guidelines\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPCIRRHOSIS-Q017",
+    "kind": "mcq",
+    "title": "Which vaccination review is important?",
+    "scenario": "Which vaccination review is important?",
+    "system": "Cirrhosis & integrated care",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which vaccination review is important?",
+        "answer": "HAV/HBV if susceptible and routine indicated vaccines. Prevent avoidable infections."
+      }
+    ],
+    "options": [
+      {
+        "text": "HAV/HBV if susceptible and routine indicated vaccines",
+        "correct": true
+      },
+      {
+        "text": "Only HCV vaccine",
+        "correct": false
+      },
+      {
+        "text": "No vaccines",
+        "correct": false
+      },
+      {
+        "text": "Only yellow fever for everyone",
+        "correct": false
+      }
+    ],
+    "explanation": "Prevent avoidable infections.",
+    "guideline": "AASLD cirrhosis complication guidance; date-specific sources in linked modules\nhttps://www.aasld.org/practice-guidelines\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPCIRRHOSIS-Q018",
+    "kind": "mcq",
+    "title": "What should new confusion prompt?",
+    "scenario": "What should new confusion prompt?",
+    "system": "Cirrhosis & integrated care",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What should new confusion prompt?",
+        "answer": "Search for HE triggers and alternative diagnoses. Infection, bleeding and metabolic causes are common."
+      }
+    ],
+    "options": [
+      {
+        "text": "Search for HE triggers and alternative diagnoses",
+        "correct": true
+      },
+      {
+        "text": "Assume dementia automatically",
+        "correct": false
+      },
+      {
+        "text": "Give sedatives without assessment",
+        "correct": false
+      },
+      {
+        "text": "Ignore glucose",
+        "correct": false
+      }
+    ],
+    "explanation": "Infection, bleeding and metabolic causes are common.",
+    "guideline": "AASLD cirrhosis complication guidance; date-specific sources in linked modules\nhttps://www.aasld.org/practice-guidelines\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPCIRRHOSIS-Q019",
+    "kind": "mcq",
+    "title": "What should new ascites prompt?",
+    "scenario": "What should new ascites prompt?",
+    "system": "Cirrhosis & integrated care",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What should new ascites prompt?",
+        "answer": "Diagnostic paracentesis. Determine cause and exclude SBP."
+      }
+    ],
+    "options": [
+      {
+        "text": "Diagnostic paracentesis",
+        "correct": true
+      },
+      {
+        "text": "Only diuretics without assessment",
+        "correct": false
+      },
+      {
+        "text": "Routine biopsy first",
+        "correct": false
+      },
+      {
+        "text": "No tests",
+        "correct": false
+      }
+    ],
+    "explanation": "Determine cause and exclude SBP.",
+    "guideline": "AASLD cirrhosis complication guidance; date-specific sources in linked modules\nhttps://www.aasld.org/practice-guidelines\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPCIRRHOSIS-Q020",
+    "kind": "mcq",
+    "title": "What should an acute creatinine rise prompt?",
+    "scenario": "What should an acute creatinine rise prompt?",
+    "system": "Cirrhosis & integrated care",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What should an acute creatinine rise prompt?",
+        "answer": "Rapid AKI evaluation. Early intervention can prevent progression."
+      }
+    ],
+    "options": [
+      {
+        "text": "Rapid AKI evaluation",
+        "correct": true
+      },
+      {
+        "text": "Wait until creatinine exceeds 10",
+        "correct": false
+      },
+      {
+        "text": "Double NSAIDs",
+        "correct": false
+      },
+      {
+        "text": "Ignore urine output",
+        "correct": false
+      }
+    ],
+    "explanation": "Early intervention can prevent progression.",
+    "guideline": "AASLD cirrhosis complication guidance; date-specific sources in linked modules\nhttps://www.aasld.org/practice-guidelines\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPCIRRHOSIS-Q021",
+    "kind": "mcq",
+    "title": "Does elevated INR mean protection from thrombosis?",
+    "scenario": "Does elevated INR mean protection from thrombosis?",
+    "system": "Cirrhosis & integrated care",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Does elevated INR mean protection from thrombosis?",
+        "answer": "No. Cirrhosis can cause both bleeding and thrombosis."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes always",
+        "correct": false
+      },
+      {
+        "text": "Only if above 2",
+        "correct": false
+      },
+      {
+        "text": "Only with low platelets",
+        "correct": false
+      }
+    ],
+    "explanation": "Cirrhosis can cause both bleeding and thrombosis.",
+    "guideline": "AASLD cirrhosis complication guidance; date-specific sources in linked modules\nhttps://www.aasld.org/practice-guidelines\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPCIRRHOSIS-Q022",
+    "kind": "mcq",
+    "title": "What is ACLF broadly?",
+    "scenario": "What is ACLF broadly?",
+    "system": "Cirrhosis & integrated care",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is ACLF broadly?",
+        "answer": "Acute deterioration of chronic liver disease with organ failure and high short-term risk. Definitions differ by consortium; identify precipitants and organ support needs."
+      }
+    ],
+    "options": [
+      {
+        "text": "Acute deterioration of chronic liver disease with organ failure and high short-term risk",
+        "correct": true
+      },
+      {
+        "text": "Any stable compensated cirrhosis",
+        "correct": false
+      },
+      {
+        "text": "Only mild ALT rise",
+        "correct": false
+      },
+      {
+        "text": "Only positive HBsAg",
+        "correct": false
+      }
+    ],
+    "explanation": "Definitions differ by consortium; identify precipitants and organ support needs.",
+    "guideline": "AASLD cirrhosis complication guidance; date-specific sources in linked modules\nhttps://www.aasld.org/practice-guidelines\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPCIRRHOSIS-Q023",
+    "kind": "mcq",
+    "title": "Which infection feature can be muted in cirrhosis?",
+    "scenario": "Which infection feature can be muted in cirrhosis?",
+    "system": "Cirrhosis & integrated care",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which infection feature can be muted in cirrhosis?",
+        "answer": "Fever and inflammatory response. Maintain a low threshold for infection assessment."
+      }
+    ],
+    "options": [
+      {
+        "text": "Fever and inflammatory response",
+        "correct": true
+      },
+      {
+        "text": "All cultures always negative",
+        "correct": false
+      },
+      {
+        "text": "Infection never occurs",
+        "correct": false
+      },
+      {
+        "text": "Only viral infections occur",
+        "correct": false
+      }
+    ],
+    "explanation": "Maintain a low threshold for infection assessment.",
+    "guideline": "AASLD cirrhosis complication guidance; date-specific sources in linked modules\nhttps://www.aasld.org/practice-guidelines\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPCIRRHOSIS-Q024",
+    "kind": "mcq",
+    "title": "When should transplant referral be considered?",
+    "scenario": "When should transplant referral be considered?",
+    "system": "Cirrhosis & integrated care",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "When should transplant referral be considered?",
+        "answer": "At decompensation or other accepted indications. Early evaluation allows optimization."
+      }
+    ],
+    "options": [
+      {
+        "text": "At decompensation or other accepted indications",
+        "correct": true
+      },
+      {
+        "text": "Only at cardiac arrest",
+        "correct": false
+      },
+      {
+        "text": "Never in viral disease",
+        "correct": false
+      },
+      {
+        "text": "Only if age below 20",
+        "correct": false
+      }
+    ],
+    "explanation": "Early evaluation allows optimization.",
+    "guideline": "AASLD cirrhosis complication guidance; date-specific sources in linked modules\nhttps://www.aasld.org/practice-guidelines\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPCIRRHOSIS-Q025",
+    "kind": "mcq",
+    "title": "What should follow-up include beyond laboratory tests?",
+    "scenario": "What should follow-up include beyond laboratory tests?",
+    "system": "Cirrhosis & integrated care",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What should follow-up include beyond laboratory tests?",
+        "answer": "Nutrition, frailty, medication review and patient/caregiver education. Comprehensive care reduces preventable complications."
+      }
+    ],
+    "options": [
+      {
+        "text": "Nutrition, frailty, medication review and patient/caregiver education",
+        "correct": true
+      },
+      {
+        "text": "Only an ALT number",
+        "correct": false
+      },
+      {
+        "text": "Only weight once",
+        "correct": false
+      },
+      {
+        "text": "Only a prescription refill",
+        "correct": false
+      }
+    ],
+    "explanation": "Comprehensive care reduces preventable complications.",
+    "guideline": "AASLD cirrhosis complication guidance; date-specific sources in linked modules\nhttps://www.aasld.org/practice-guidelines\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  }
+]

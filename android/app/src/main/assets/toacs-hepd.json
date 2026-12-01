@@ -1,0 +1,2264 @@
+[
+  {
+    "id": "SV-HEPD-T01",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Hepatitis D · Main topic & pathology",
+    "scenario": "Main topic & pathology",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Main topic & pathology — explain the approach",
+        "answer": "HDV is a defective circular RNA virus requiring HBsAg to form infectious particles. Coinfection means simultaneous HBV/HDV acquisition; superinfection means HDV acquisition in established HBV and is much more likely to become chronic. Chronic HDV accelerates cirrhosis, decompensation and HCC risk."
+      },
+      {
+        "question": "Which virus is required for production of infectious HDV particles?",
+        "answer": "HBV. HDV uses hepatitis B surface antigen as its envelope."
+      },
+      {
+        "question": "What type of genome does HDV have?",
+        "answer": "Circular single-stranded RNA. HDV is a defective RNA virus."
+      },
+      {
+        "question": "What is HBV–HDV coinfection?",
+        "answer": "Simultaneous acquisition of both viruses. Coinfection differs from superinfection of a chronic HBV carrier."
+      },
+      {
+        "question": "What is HDV superinfection?",
+        "answer": "HDV acquired by a person with established HBV. Superinfection commonly becomes chronic and accelerates liver injury."
+      },
+      {
+        "question": "Which acquisition pattern has a higher risk of chronic HDV?",
+        "answer": "Superinfection. Established HBsAg supports ongoing HDV infection."
+      },
+      {
+        "question": "What does anti-HBc IgM help distinguish in suspected acute HBV–HDV disease?",
+        "answer": "Recent HBV acquisition versus established infection, interpreted clinically. Strong IgM supports acute HBV, but flares can also produce IgM."
+      },
+      {
+        "question": "Which route transmits HDV efficiently?",
+        "answer": "Blood exposure. Transmission resembles HBV and includes sexual exposure."
+      },
+      {
+        "question": "Which prevention measure protects an HBV-susceptible person against HDV?",
+        "answer": "HBV vaccination. Preventing HBV prevents acquisition of the required viral envelope."
+      },
+      {
+        "question": "Does HBV vaccination treat an HBsAg-positive person with HDV?",
+        "answer": "No. Vaccination prevents HBV; it does not clear established infection."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Which virus is required for production of infectious HDV particles? → HBV",
+        "correct": true,
+        "explanation": "Correct answer: HBV. HDV uses hepatitis B surface antigen as its envelope."
+      },
+      {
+        "text": "What type of genome does HDV have? → Double-stranded DNA",
+        "correct": false,
+        "explanation": "Correct answer: Circular single-stranded RNA. HDV is a defective RNA virus."
+      },
+      {
+        "text": "What is HBV–HDV coinfection? → Simultaneous acquisition of both viruses",
+        "correct": true,
+        "explanation": "Correct answer: Simultaneous acquisition of both viruses. Coinfection differs from superinfection of a chronic HBV carrier."
+      },
+      {
+        "text": "What is HDV superinfection? → Simultaneous first infection",
+        "correct": false,
+        "explanation": "Correct answer: HDV acquired by a person with established HBV. Superinfection commonly becomes chronic and accelerates liver injury."
+      }
+    ],
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-T02",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Hepatitis D · Investigations & diagnosis",
+    "scenario": "Investigations & diagnosis",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Investigations & diagnosis — explain the approach",
+        "answer": "Screen HBsAg-positive people with anti-HDV at least once under EASL guidance; confirm active infection with HDV RNA. Repeat with ongoing risk or unexplained hepatitis. Assess HBV DNA, liver function, platelets, fibrosis and decompensation. Low HBV DNA does not exclude severe HDV because HDV can suppress HBV replication."
+      },
+      {
+        "question": "Which initial screening test is used in HBsAg-positive patients?",
+        "answer": "Total anti-HDV. Positive anti-HDV requires HDV RNA testing for active infection."
+      },
+      {
+        "question": "Which test confirms active HDV replication?",
+        "answer": "HDV RNA. Antibody can reflect past exposure; RNA confirms viraemia."
+      },
+      {
+        "question": "Does a negative HBV DNA result exclude active HDV?",
+        "answer": "No. HDV may suppress HBV replication while causing active hepatitis."
+      },
+      {
+        "question": "An HBsAg-positive patient has high ALT but low HBV DNA. Which infection should be considered?",
+        "answer": "HDV. Disproportionate hepatitis is a classic clue, but broad differential testing remains necessary."
+      },
+      {
+        "question": "Who should receive at least one anti-HDV screen under EASL guidance?",
+        "answer": "All HBsAg-positive individuals. Repeat testing is appropriate with continuing risk or unexplained flares."
+      },
+      {
+        "question": "When should HDV testing be repeated after an initial negative result?",
+        "answer": "New exposure or unexplained hepatitis flare. A previous negative test does not prevent later infection."
+      },
+      {
+        "question": "When should HBV nucleos(t)ide therapy accompany HDV care?",
+        "answer": "When HBV treatment criteria or cirrhosis indications are met. Manage both viral infections according to their own indications."
+      },
+      {
+        "question": "Which endpoints help monitor HDV treatment response?",
+        "answer": "HDV RNA and ALT alongside liver function. Biochemical and virological responses may differ."
+      },
+      {
+        "question": "Does ALT normalization alone prove HDV eradication?",
+        "answer": "No. RNA testing and longitudinal assessment remain necessary."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Which initial screening test is used in HBsAg-positive patients? → Total anti-HDV",
+        "correct": true,
+        "explanation": "Correct answer: Total anti-HDV. Positive anti-HDV requires HDV RNA testing for active infection."
+      },
+      {
+        "text": "Which test confirms active HDV replication? → Anti-HDV alone",
+        "correct": false,
+        "explanation": "Correct answer: HDV RNA. Antibody can reflect past exposure; RNA confirms viraemia."
+      },
+      {
+        "text": "Does a negative HBV DNA result exclude active HDV? → No",
+        "correct": true,
+        "explanation": "Correct answer: No. HDV may suppress HBV replication while causing active hepatitis."
+      },
+      {
+        "text": "An HBsAg-positive patient has high ALT but low HBV DNA. Which infection should be considered? → Only HAV",
+        "correct": false,
+        "explanation": "Correct answer: HDV. Disproportionate hepatitis is a classic clue, but broad differential testing remains necessary."
+      }
+    ],
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-T03",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Hepatitis D · Exam approach",
+    "scenario": "Exam approach",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Exam approach — explain the approach",
+        "answer": "Begin with HBV status, distinguish coinfection from superinfection using history and HBV markers, then prove HDV replication. State compensation status before choosing therapy. Review blood/sexual exposure and vaccinate susceptible contacts against HBV. Arrange specialist follow-up and HCC surveillance for cirrhosis."
+      },
+      {
+        "question": "What should household and sexual contacts be offered?",
+        "answer": "HBV testing and vaccination if susceptible. Contact prevention follows HBV principles."
+      },
+      {
+        "question": "Which outcome is more frequent with chronic HBV–HDV than HBV alone?",
+        "answer": "Rapid progression to cirrhosis. HDV is an aggressive form of viral hepatitis."
+      },
+      {
+        "question": "What additional long-term risk accompanies HDV cirrhosis?",
+        "answer": "Hepatocellular carcinoma. Cirrhosis requires HCC surveillance."
+      },
+      {
+        "question": "Which assessment is essential before HDV treatment selection?",
+        "answer": "Compensated versus decompensated liver disease. Decompensation changes drug safety and prompts transplant evaluation."
+      },
+      {
+        "question": "Which feature indicates decompensation?",
+        "answer": "New ascites. Ascites, variceal bleeding and encephalopathy mark decompensation."
+      },
+      {
+        "question": "What neonatal prevention remains essential with maternal HBV–HDV?",
+        "answer": "Timely HBV birth-dose vaccine and HBIG where indicated. Preventing neonatal HBV also prevents its HDV dependency."
+      },
+      {
+        "question": "Which test is preferable to antibody alone when acute HDV is strongly suspected early?",
+        "answer": "HDV RNA with repeat serology as appropriate. Early antibody negativity does not fully exclude infection."
+      },
+      {
+        "question": "What should new jaundice and coagulopathy in HDV trigger?",
+        "answer": "Urgent assessment for severe hepatitis or decompensation. Assess INR, glucose, mental state and transplant need promptly."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What should household and sexual contacts be offered? → HBV testing and vaccination if susceptible",
+        "correct": true,
+        "explanation": "Correct answer: HBV testing and vaccination if susceptible. Contact prevention follows HBV principles."
+      },
+      {
+        "text": "Which outcome is more frequent with chronic HBV–HDV than HBV alone? → Guaranteed spontaneous cure",
+        "correct": false,
+        "explanation": "Correct answer: Rapid progression to cirrhosis. HDV is an aggressive form of viral hepatitis."
+      },
+      {
+        "text": "What additional long-term risk accompanies HDV cirrhosis? → Hepatocellular carcinoma",
+        "correct": true,
+        "explanation": "Correct answer: Hepatocellular carcinoma. Cirrhosis requires HCC surveillance."
+      },
+      {
+        "text": "Which assessment is essential before HDV treatment selection? → Blood group alone",
+        "correct": false,
+        "explanation": "Correct answer: Compensated versus decompensated liver disease. Decompensation changes drug safety and prompts transplant evaluation."
+      }
+    ],
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-T04",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Hepatitis D · Extrahepatic complications",
+    "scenario": "Extrahepatic complications",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Extrahepatic complications — explain the approach",
+        "answer": "The dominant morbidity is aggressive hepatic disease: progressive fibrosis, portal hypertension, liver failure and HCC. Evaluate renal or vasculitic symptoms in the wider HBV coinfection context rather than attributing every extrahepatic finding specifically to HDV. Acute deterioration requires urgent assessment even when HBV DNA is low."
+      },
+      {
+        "question": "Which outcome is more frequent with chronic HBV–HDV than HBV alone?",
+        "answer": "Rapid progression to cirrhosis. HDV is an aggressive form of viral hepatitis."
+      },
+      {
+        "question": "What additional long-term risk accompanies HDV cirrhosis?",
+        "answer": "Hepatocellular carcinoma. Cirrhosis requires HCC surveillance."
+      },
+      {
+        "question": "Which assessment is essential before HDV treatment selection?",
+        "answer": "Compensated versus decompensated liver disease. Decompensation changes drug safety and prompts transplant evaluation."
+      },
+      {
+        "question": "Which feature indicates decompensation?",
+        "answer": "New ascites. Ascites, variceal bleeding and encephalopathy mark decompensation."
+      },
+      {
+        "question": "Why should serial HDV RNA ideally use a consistent validated assay?",
+        "answer": "Assay variability can affect comparisons. Interpret trends with assay limitations and clinical findings."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Which outcome is more frequent with chronic HBV–HDV than HBV alone? → Rapid progression to cirrhosis",
+        "correct": true,
+        "explanation": "Correct answer: Rapid progression to cirrhosis. HDV is an aggressive form of viral hepatitis."
+      },
+      {
+        "text": "What additional long-term risk accompanies HDV cirrhosis? → Only colorectal cancer",
+        "correct": false,
+        "explanation": "Correct answer: Hepatocellular carcinoma. Cirrhosis requires HCC surveillance."
+      },
+      {
+        "text": "Which assessment is essential before HDV treatment selection? → Compensated versus decompensated liver disease",
+        "correct": true,
+        "explanation": "Correct answer: Compensated versus decompensated liver disease. Decompensation changes drug safety and prompts transplant evaluation."
+      },
+      {
+        "text": "Which feature indicates decompensation? → Isolated anti-HDV positivity",
+        "correct": false,
+        "explanation": "Correct answer: New ascites. Ascites, variceal bleeding and encephalopathy mark decompensation."
+      }
+    ],
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-T05",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Hepatitis D · Treatment",
+    "scenario": "Treatment",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Treatment — explain the approach",
+        "answer": "Bulevirtide blocks NTCP-mediated entry and is given subcutaneously daily for eligible compensated disease where approved. Doses differ: EU adult label 2 mg daily; US bulevirtide-gmod label (May 2026) 8.5 mg daily. Do not interchange formulations/doses without the local label. Monitor RNA, ALT, liver function, bile acids and injection reactions. Peginterferon alfa for about 48 weeks is an option in selected compensated nonpregnant patients but is unsuitable in decompensation. HBV nucleos(t)ide agents treat HBV indications, not HDV directly. Withdrawal can cause serious flares; plan monitoring."
+      },
+      {
+        "question": "What is bulevirtide's main mechanism?",
+        "answer": "Blocks NTCP-mediated viral entry. Entry blockade limits infection of additional hepatocytes."
+      },
+      {
+        "question": "How is bulevirtide administered?",
+        "answer": "Subcutaneously. It is a daily injectable antiviral."
+      },
+      {
+        "question": "What is the EU-labelled adult bulevirtide dose?",
+        "answer": "2 mg once daily. Use the jurisdiction-specific label; US formulation/dose differs."
+      },
+      {
+        "question": "What is the 2026 US-labelled adult Hepcludex dose?",
+        "answer": "8.5 mg subcutaneously once daily. The US bulevirtide-gmod label must not be confused with the EU adult dose."
+      },
+      {
+        "question": "What disease stage is covered by routine labelled bulevirtide indications?",
+        "answer": "Compensated liver disease. Verify local approval, RNA positivity and product-specific eligibility."
+      },
+      {
+        "question": "Which laboratory change is expected with NTCP blockade?",
+        "answer": "Raised serum bile acids. Bile acid elevation is a recognized pharmacological effect."
+      },
+      {
+        "question": "Which local adverse effect can occur with bulevirtide?",
+        "answer": "Injection-site reaction. Rotate injection sites and review tolerability."
+      },
+      {
+        "question": "What major risk follows unsupervised bulevirtide withdrawal?",
+        "answer": "Hepatitis D/B flare. Plan close clinical and virological follow-up after stopping."
+      },
+      {
+        "question": "Under the US label, how long is close follow-up advised after stopping Hepcludex?",
+        "answer": "At least 6 months. Follow hepatic function, HBV DNA and HDV RNA."
+      },
+      {
+        "question": "Is a universally established short curative bulevirtide course available?",
+        "answer": "No. Duration is individualized; long-term treatment and relapse risk require review."
+      },
+      {
+        "question": "Which older treatment may be considered in selected compensated HDV?",
+        "answer": "Pegylated interferon alfa. Interferon can suppress HDV but response and tolerability are limited."
+      },
+      {
+        "question": "What is a conventional peginterferon course considered for HDV?",
+        "answer": "48 weeks. Specialist selection and response monitoring are essential."
+      },
+      {
+        "question": "Which patient should not receive peginterferon for HDV?",
+        "answer": "A patient with decompensated cirrhosis. Interferon may precipitate severe deterioration in decompensation."
+      },
+      {
+        "question": "Which psychiatric issue is important before interferon?",
+        "answer": "Severe uncontrolled depression. Interferon can exacerbate neuropsychiatric illness."
+      },
+      {
+        "question": "Which blood tests are monitored with interferon?",
+        "answer": "CBC and liver tests. Cytopenias and hepatic toxicity require monitoring."
+      },
+      {
+        "question": "Which endocrine adverse effect is associated with interferon?",
+        "answer": "Thyroid dysfunction. Baseline and interval thyroid assessment may be required."
+      },
+      {
+        "question": "Do tenofovir or entecavir directly eradicate HDV?",
+        "answer": "No. They treat HBV indications but lack reliable direct HDV activity."
+      },
+      {
+        "question": "What is the definitive option for end-stage HBV–HDV liver disease?",
+        "answer": "Liver transplantation assessment. Post-transplant HBV prophylaxis prevents recurrence risk."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What is bulevirtide's main mechanism? → Blocks NTCP-mediated viral entry",
+        "correct": true,
+        "explanation": "Correct answer: Blocks NTCP-mediated viral entry. Entry blockade limits infection of additional hepatocytes."
+      },
+      {
+        "text": "How is bulevirtide administered? → Orally",
+        "correct": false,
+        "explanation": "Correct answer: Subcutaneously. It is a daily injectable antiviral."
+      },
+      {
+        "text": "What is the EU-labelled adult bulevirtide dose? → 2 mg once daily",
+        "correct": true,
+        "explanation": "Correct answer: 2 mg once daily. Use the jurisdiction-specific label; US formulation/dose differs."
+      },
+      {
+        "text": "What is the 2026 US-labelled adult Hepcludex dose? → 2 mg orally weekly",
+        "correct": false,
+        "explanation": "Correct answer: 8.5 mg subcutaneously once daily. The US bulevirtide-gmod label must not be confused with the EU adult dose."
+      }
+    ],
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-T06",
+    "kind": "topic",
+    "section": "pregnancy",
+    "title": "Hepatitis D · Pregnancy",
+    "scenario": "Pregnancy",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Pregnancy — explain the approach",
+        "answer": "Pregnancy needs joint hepatology/obstetric care. Avoid peginterferon. Bulevirtide pregnancy evidence is insufficient for routine recommendation; follow current product guidance and specialist assessment. TDF may be used for maternal HBV indications or transmission prophylaxis, but it does not directly cure HDV. Neonatal HBV immunoprophylaxis remains essential."
+      },
+      {
+        "question": "What surveillance remains needed after HDV RNA suppression in cirrhosis?",
+        "answer": "HCC surveillance and portal hypertension care. Viral suppression does not erase established cirrhosis risk."
+      },
+      {
+        "question": "What is the routine approach to peginterferon in pregnancy?",
+        "answer": "Avoid it. Pregnancy requires hepatology and obstetric planning."
+      },
+      {
+        "question": "What is the approach to bulevirtide in pregnancy?",
+        "answer": "Specialist assessment; insufficient pregnancy safety data prevent routine recommendation. Follow the current local product label and individual risk assessment."
+      },
+      {
+        "question": "Does maternal tenofovir for HBV automatically cure HDV?",
+        "answer": "No. Maternal HBV prophylaxis and HDV management are distinct."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What surveillance remains needed after HDV RNA suppression in cirrhosis? → HCC surveillance and portal hypertension care",
+        "correct": true,
+        "explanation": "Correct answer: HCC surveillance and portal hypertension care. Viral suppression does not erase established cirrhosis risk."
+      },
+      {
+        "text": "What is the routine approach to peginterferon in pregnancy? → Use it for all pregnant patients",
+        "correct": false,
+        "explanation": "Correct answer: Avoid it. Pregnancy requires hepatology and obstetric planning."
+      },
+      {
+        "text": "What is the approach to bulevirtide in pregnancy? → Specialist assessment; insufficient pregnancy safety data prevent routine recommendation",
+        "correct": true,
+        "explanation": "Correct answer: Specialist assessment; insufficient pregnancy safety data prevent routine recommendation. Follow the current local product label and individual risk assessment."
+      },
+      {
+        "text": "Does maternal tenofovir for HBV automatically cure HDV? → Yes",
+        "correct": false,
+        "explanation": "Correct answer: No. Maternal HBV prophylaxis and HDV management are distinct."
+      }
+    ],
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-T07",
+    "kind": "topic",
+    "section": "guidelines",
+    "title": "Hepatitis D · Guidelines & prevention",
+    "scenario": "Guidelines & prevention",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Guidelines & prevention — explain the approach",
+        "answer": "Pair EASL 2023 HDV guidance with current regulator labels. US approval occurred in 2026, so older statements that no US-approved therapy exists are outdated. EU and US doses are different. The US label advises close clinical/laboratory follow-up for at least 6 months after discontinuation. Local Pakistan approval and availability must be verified separately; no fixed short curative course should be promised."
+      },
+      {
+        "question": "Which guidance supports this card, and what are its limits?",
+        "answer": "EASL 2023; current EMA product information; US label May 2026. Reviewed 1 December 2026. This is a dated study summary, not a claim that every recommendation is universal. Check local availability, contraindications and newer guidance before prescribing.\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc"
+      },
+      {
+        "question": "What is the EU-labelled adult bulevirtide dose?",
+        "answer": "2 mg once daily. Use the jurisdiction-specific label; US formulation/dose differs."
+      },
+      {
+        "question": "What is the 2026 US-labelled adult Hepcludex dose?",
+        "answer": "8.5 mg subcutaneously once daily. The US bulevirtide-gmod label must not be confused with the EU adult dose."
+      },
+      {
+        "question": "What disease stage is covered by routine labelled bulevirtide indications?",
+        "answer": "Compensated liver disease. Verify local approval, RNA positivity and product-specific eligibility."
+      },
+      {
+        "question": "Which statement about bulevirtide availability is safest for a Pakistan exam app?",
+        "answer": "State EU/US guidance separately and verify local approval and supply. Approval, formulation, dose and access are jurisdiction-specific."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What is the EU-labelled adult bulevirtide dose? → 2 mg once daily",
+        "correct": true,
+        "explanation": "Correct answer: 2 mg once daily. Use the jurisdiction-specific label; US formulation/dose differs."
+      },
+      {
+        "text": "What is the 2026 US-labelled adult Hepcludex dose? → 2 mg orally weekly",
+        "correct": false,
+        "explanation": "Correct answer: 8.5 mg subcutaneously once daily. The US bulevirtide-gmod label must not be confused with the EU adult dose."
+      },
+      {
+        "text": "What disease stage is covered by routine labelled bulevirtide indications? → Compensated liver disease",
+        "correct": true,
+        "explanation": "Correct answer: Compensated liver disease. Verify local approval, RNA positivity and product-specific eligibility."
+      },
+      {
+        "text": "Which statement about bulevirtide availability is safest for a Pakistan exam app? → Assume all international approvals imply Pakistan availability",
+        "correct": false,
+        "explanation": "Correct answer: State EU/US guidance separately and verify local approval and supply. Approval, formulation, dose and access are jurisdiction-specific."
+      }
+    ],
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-Q001",
+    "kind": "mcq",
+    "title": "Which virus is required for production of infectious HDV particles?",
+    "scenario": "Which virus is required for production of infectious HDV particles?",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which virus is required for production of infectious HDV particles?",
+        "answer": "HBV. HDV uses hepatitis B surface antigen as its envelope."
+      }
+    ],
+    "options": [
+      {
+        "text": "HBV",
+        "correct": true
+      },
+      {
+        "text": "HAV",
+        "correct": false
+      },
+      {
+        "text": "HCV",
+        "correct": false
+      },
+      {
+        "text": "HEV",
+        "correct": false
+      }
+    ],
+    "explanation": "HDV uses hepatitis B surface antigen as its envelope.",
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-Q002",
+    "kind": "mcq",
+    "title": "What type of genome does HDV have?",
+    "scenario": "What type of genome does HDV have?",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What type of genome does HDV have?",
+        "answer": "Circular single-stranded RNA. HDV is a defective RNA virus."
+      }
+    ],
+    "options": [
+      {
+        "text": "Circular single-stranded RNA",
+        "correct": true
+      },
+      {
+        "text": "Double-stranded DNA",
+        "correct": false
+      },
+      {
+        "text": "Segmented DNA",
+        "correct": false
+      },
+      {
+        "text": "Double-stranded RNA",
+        "correct": false
+      }
+    ],
+    "explanation": "HDV is a defective RNA virus.",
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-Q003",
+    "kind": "mcq",
+    "title": "What is HBV–HDV coinfection?",
+    "scenario": "What is HBV–HDV coinfection?",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is HBV–HDV coinfection?",
+        "answer": "Simultaneous acquisition of both viruses. Coinfection differs from superinfection of a chronic HBV carrier."
+      }
+    ],
+    "options": [
+      {
+        "text": "Simultaneous acquisition of both viruses",
+        "correct": true
+      },
+      {
+        "text": "HDV acquired in established HBV",
+        "correct": false
+      },
+      {
+        "text": "HCV acquired after HBV",
+        "correct": false
+      },
+      {
+        "text": "HAV vaccination",
+        "correct": false
+      }
+    ],
+    "explanation": "Coinfection differs from superinfection of a chronic HBV carrier.",
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-Q004",
+    "kind": "mcq",
+    "title": "What is HDV superinfection?",
+    "scenario": "What is HDV superinfection?",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is HDV superinfection?",
+        "answer": "HDV acquired by a person with established HBV. Superinfection commonly becomes chronic and accelerates liver injury."
+      }
+    ],
+    "options": [
+      {
+        "text": "HDV acquired by a person with established HBV",
+        "correct": true
+      },
+      {
+        "text": "Simultaneous first infection",
+        "correct": false
+      },
+      {
+        "text": "HBV vaccination",
+        "correct": false
+      },
+      {
+        "text": "HCV reinfection",
+        "correct": false
+      }
+    ],
+    "explanation": "Superinfection commonly becomes chronic and accelerates liver injury.",
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-Q005",
+    "kind": "mcq",
+    "title": "Which acquisition pattern has a higher risk of chronic HDV?",
+    "scenario": "Which acquisition pattern has a higher risk of chronic HDV?",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which acquisition pattern has a higher risk of chronic HDV?",
+        "answer": "Superinfection. Established HBsAg supports ongoing HDV infection."
+      }
+    ],
+    "options": [
+      {
+        "text": "Superinfection",
+        "correct": true
+      },
+      {
+        "text": "Coinfection invariably",
+        "correct": false
+      },
+      {
+        "text": "Both always clear",
+        "correct": false
+      },
+      {
+        "text": "Neither can persist",
+        "correct": false
+      }
+    ],
+    "explanation": "Established HBsAg supports ongoing HDV infection.",
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-Q006",
+    "kind": "mcq",
+    "title": "Which initial screening test is used in HBsAg-positive patients?",
+    "scenario": "Which initial screening test is used in HBsAg-positive patients?",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which initial screening test is used in HBsAg-positive patients?",
+        "answer": "Total anti-HDV. Positive anti-HDV requires HDV RNA testing for active infection."
+      }
+    ],
+    "options": [
+      {
+        "text": "Total anti-HDV",
+        "correct": true
+      },
+      {
+        "text": "Anti-HAV IgG",
+        "correct": false
+      },
+      {
+        "text": "HCV genotype",
+        "correct": false
+      },
+      {
+        "text": "Anti-HBs alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Positive anti-HDV requires HDV RNA testing for active infection.",
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-Q007",
+    "kind": "mcq",
+    "title": "Which test confirms active HDV replication?",
+    "scenario": "Which test confirms active HDV replication?",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which test confirms active HDV replication?",
+        "answer": "HDV RNA. Antibody can reflect past exposure; RNA confirms viraemia."
+      }
+    ],
+    "options": [
+      {
+        "text": "HDV RNA",
+        "correct": true
+      },
+      {
+        "text": "Anti-HDV alone",
+        "correct": false
+      },
+      {
+        "text": "HBV DNA alone",
+        "correct": false
+      },
+      {
+        "text": "ALT alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Antibody can reflect past exposure; RNA confirms viraemia.",
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-Q008",
+    "kind": "mcq",
+    "title": "Does a negative HBV DNA result exclude active HDV?",
+    "scenario": "Does a negative HBV DNA result exclude active HDV?",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Does a negative HBV DNA result exclude active HDV?",
+        "answer": "No. HDV may suppress HBV replication while causing active hepatitis."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes always",
+        "correct": false
+      },
+      {
+        "text": "Only in women",
+        "correct": false
+      },
+      {
+        "text": "Only in cirrhosis",
+        "correct": false
+      }
+    ],
+    "explanation": "HDV may suppress HBV replication while causing active hepatitis.",
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-Q009",
+    "kind": "mcq",
+    "title": "An HBsAg-positive patient has high ALT but low HBV DNA. Which infection should be considered?",
+    "scenario": "An HBsAg-positive patient has high ALT but low HBV DNA. Which infection should be considered?",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "An HBsAg-positive patient has high ALT but low HBV DNA. Which infection should be considered?",
+        "answer": "HDV. Disproportionate hepatitis is a classic clue, but broad differential testing remains necessary."
+      }
+    ],
+    "options": [
+      {
+        "text": "HDV",
+        "correct": true
+      },
+      {
+        "text": "Only HAV",
+        "correct": false
+      },
+      {
+        "text": "Only influenza",
+        "correct": false
+      },
+      {
+        "text": "Only EBV",
+        "correct": false
+      }
+    ],
+    "explanation": "Disproportionate hepatitis is a classic clue, but broad differential testing remains necessary.",
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-Q010",
+    "kind": "mcq",
+    "title": "Who should receive at least one anti-HDV screen under EASL guidance?",
+    "scenario": "Who should receive at least one anti-HDV screen under EASL guidance?",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Who should receive at least one anti-HDV screen under EASL guidance?",
+        "answer": "All HBsAg-positive individuals. Repeat testing is appropriate with continuing risk or unexplained flares."
+      }
+    ],
+    "options": [
+      {
+        "text": "All HBsAg-positive individuals",
+        "correct": true
+      },
+      {
+        "text": "Only patients with HCC",
+        "correct": false
+      },
+      {
+        "text": "Only pregnant women",
+        "correct": false
+      },
+      {
+        "text": "Only HBsAg-negative adults",
+        "correct": false
+      }
+    ],
+    "explanation": "Repeat testing is appropriate with continuing risk or unexplained flares.",
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-Q011",
+    "kind": "mcq",
+    "title": "When should HDV testing be repeated after an initial negative result?",
+    "scenario": "When should HDV testing be repeated after an initial negative result?",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "When should HDV testing be repeated after an initial negative result?",
+        "answer": "New exposure or unexplained hepatitis flare. A previous negative test does not prevent later infection."
+      }
+    ],
+    "options": [
+      {
+        "text": "New exposure or unexplained hepatitis flare",
+        "correct": true
+      },
+      {
+        "text": "Never",
+        "correct": false
+      },
+      {
+        "text": "Only after HBsAg vaccination",
+        "correct": false
+      },
+      {
+        "text": "Only if anti-HBs rises",
+        "correct": false
+      }
+    ],
+    "explanation": "A previous negative test does not prevent later infection.",
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-Q012",
+    "kind": "mcq",
+    "title": "What does anti-HBc IgM help distinguish in suspected acute HBV–HDV disease?",
+    "scenario": "What does anti-HBc IgM help distinguish in suspected acute HBV–HDV disease?",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What does anti-HBc IgM help distinguish in suspected acute HBV–HDV disease?",
+        "answer": "Recent HBV acquisition versus established infection, interpreted clinically. Strong IgM supports acute HBV, but flares can also produce IgM."
+      }
+    ],
+    "options": [
+      {
+        "text": "Recent HBV acquisition versus established infection, interpreted clinically",
+        "correct": true
+      },
+      {
+        "text": "HDV genotype directly",
+        "correct": false
+      },
+      {
+        "text": "HCC stage",
+        "correct": false
+      },
+      {
+        "text": "Fibrosis grade alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Strong IgM supports acute HBV, but flares can also produce IgM.",
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-Q013",
+    "kind": "mcq",
+    "title": "Which route transmits HDV efficiently?",
+    "scenario": "Which route transmits HDV efficiently?",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which route transmits HDV efficiently?",
+        "answer": "Blood exposure. Transmission resembles HBV and includes sexual exposure."
+      }
+    ],
+    "options": [
+      {
+        "text": "Blood exposure",
+        "correct": true
+      },
+      {
+        "text": "Cooked food",
+        "correct": false
+      },
+      {
+        "text": "Mosquito bites",
+        "correct": false
+      },
+      {
+        "text": "Airborne droplets",
+        "correct": false
+      }
+    ],
+    "explanation": "Transmission resembles HBV and includes sexual exposure.",
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-Q014",
+    "kind": "mcq",
+    "title": "Which prevention measure protects an HBV-susceptible person against HDV?",
+    "scenario": "Which prevention measure protects an HBV-susceptible person against HDV?",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which prevention measure protects an HBV-susceptible person against HDV?",
+        "answer": "HBV vaccination. Preventing HBV prevents acquisition of the required viral envelope."
+      }
+    ],
+    "options": [
+      {
+        "text": "HBV vaccination",
+        "correct": true
+      },
+      {
+        "text": "HCV vaccination",
+        "correct": false
+      },
+      {
+        "text": "Ribavirin prophylaxis",
+        "correct": false
+      },
+      {
+        "text": "Routine antibiotics",
+        "correct": false
+      }
+    ],
+    "explanation": "Preventing HBV prevents acquisition of the required viral envelope.",
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-Q015",
+    "kind": "mcq",
+    "title": "Does HBV vaccination treat an HBsAg-positive person with HDV?",
+    "scenario": "Does HBV vaccination treat an HBsAg-positive person with HDV?",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Does HBV vaccination treat an HBsAg-positive person with HDV?",
+        "answer": "No. Vaccination prevents HBV; it does not clear established infection."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes immediately",
+        "correct": false
+      },
+      {
+        "text": "Only if ALT is high",
+        "correct": false
+      },
+      {
+        "text": "Only if cirrhosis is present",
+        "correct": false
+      }
+    ],
+    "explanation": "Vaccination prevents HBV; it does not clear established infection.",
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-Q016",
+    "kind": "mcq",
+    "title": "What should household and sexual contacts be offered?",
+    "scenario": "What should household and sexual contacts be offered?",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What should household and sexual contacts be offered?",
+        "answer": "HBV testing and vaccination if susceptible. Contact prevention follows HBV principles."
+      }
+    ],
+    "options": [
+      {
+        "text": "HBV testing and vaccination if susceptible",
+        "correct": true
+      },
+      {
+        "text": "HDV vaccine alone",
+        "correct": false
+      },
+      {
+        "text": "No assessment",
+        "correct": false
+      },
+      {
+        "text": "Shared razors",
+        "correct": false
+      }
+    ],
+    "explanation": "Contact prevention follows HBV principles.",
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-Q017",
+    "kind": "mcq",
+    "title": "Which outcome is more frequent with chronic HBV–HDV than HBV alone?",
+    "scenario": "Which outcome is more frequent with chronic HBV–HDV than HBV alone?",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which outcome is more frequent with chronic HBV–HDV than HBV alone?",
+        "answer": "Rapid progression to cirrhosis. HDV is an aggressive form of viral hepatitis."
+      }
+    ],
+    "options": [
+      {
+        "text": "Rapid progression to cirrhosis",
+        "correct": true
+      },
+      {
+        "text": "Guaranteed spontaneous cure",
+        "correct": false
+      },
+      {
+        "text": "Protection from HCC",
+        "correct": false
+      },
+      {
+        "text": "Permanent normal ALT",
+        "correct": false
+      }
+    ],
+    "explanation": "HDV is an aggressive form of viral hepatitis.",
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-Q018",
+    "kind": "mcq",
+    "title": "What additional long-term risk accompanies HDV cirrhosis?",
+    "scenario": "What additional long-term risk accompanies HDV cirrhosis?",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What additional long-term risk accompanies HDV cirrhosis?",
+        "answer": "Hepatocellular carcinoma. Cirrhosis requires HCC surveillance."
+      }
+    ],
+    "options": [
+      {
+        "text": "Hepatocellular carcinoma",
+        "correct": true
+      },
+      {
+        "text": "Only colorectal cancer",
+        "correct": false
+      },
+      {
+        "text": "Only melanoma",
+        "correct": false
+      },
+      {
+        "text": "No malignancy risk",
+        "correct": false
+      }
+    ],
+    "explanation": "Cirrhosis requires HCC surveillance.",
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-Q019",
+    "kind": "mcq",
+    "title": "Which assessment is essential before HDV treatment selection?",
+    "scenario": "Which assessment is essential before HDV treatment selection?",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which assessment is essential before HDV treatment selection?",
+        "answer": "Compensated versus decompensated liver disease. Decompensation changes drug safety and prompts transplant evaluation."
+      }
+    ],
+    "options": [
+      {
+        "text": "Compensated versus decompensated liver disease",
+        "correct": true
+      },
+      {
+        "text": "Blood group alone",
+        "correct": false
+      },
+      {
+        "text": "Anti-HAV titre alone",
+        "correct": false
+      },
+      {
+        "text": "Urine colour alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Decompensation changes drug safety and prompts transplant evaluation.",
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-Q020",
+    "kind": "mcq",
+    "title": "Which feature indicates decompensation?",
+    "scenario": "Which feature indicates decompensation?",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which feature indicates decompensation?",
+        "answer": "New ascites. Ascites, variceal bleeding and encephalopathy mark decompensation."
+      }
+    ],
+    "options": [
+      {
+        "text": "New ascites",
+        "correct": true
+      },
+      {
+        "text": "Isolated anti-HDV positivity",
+        "correct": false
+      },
+      {
+        "text": "Normal albumin",
+        "correct": false
+      },
+      {
+        "text": "Normal INR",
+        "correct": false
+      }
+    ],
+    "explanation": "Ascites, variceal bleeding and encephalopathy mark decompensation.",
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-Q021",
+    "kind": "mcq",
+    "title": "What is bulevirtide's main mechanism?",
+    "scenario": "What is bulevirtide's main mechanism?",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is bulevirtide's main mechanism?",
+        "answer": "Blocks NTCP-mediated viral entry. Entry blockade limits infection of additional hepatocytes."
+      }
+    ],
+    "options": [
+      {
+        "text": "Blocks NTCP-mediated viral entry",
+        "correct": true
+      },
+      {
+        "text": "Inhibits gastric acid",
+        "correct": false
+      },
+      {
+        "text": "Destroys all cccDNA",
+        "correct": false
+      },
+      {
+        "text": "Acts as a vaccine",
+        "correct": false
+      }
+    ],
+    "explanation": "Entry blockade limits infection of additional hepatocytes.",
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-Q022",
+    "kind": "mcq",
+    "title": "How is bulevirtide administered?",
+    "scenario": "How is bulevirtide administered?",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "How is bulevirtide administered?",
+        "answer": "Subcutaneously. It is a daily injectable antiviral."
+      }
+    ],
+    "options": [
+      {
+        "text": "Subcutaneously",
+        "correct": true
+      },
+      {
+        "text": "Orally",
+        "correct": false
+      },
+      {
+        "text": "Intrathecally",
+        "correct": false
+      },
+      {
+        "text": "By inhalation",
+        "correct": false
+      }
+    ],
+    "explanation": "It is a daily injectable antiviral.",
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-Q023",
+    "kind": "mcq",
+    "title": "What is the EU-labelled adult bulevirtide dose?",
+    "scenario": "What is the EU-labelled adult bulevirtide dose?",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the EU-labelled adult bulevirtide dose?",
+        "answer": "2 mg once daily. Use the jurisdiction-specific label; US formulation/dose differs."
+      }
+    ],
+    "options": [
+      {
+        "text": "2 mg once daily",
+        "correct": true
+      },
+      {
+        "text": "8.5 mg orally",
+        "correct": false
+      },
+      {
+        "text": "300 mg daily",
+        "correct": false
+      },
+      {
+        "text": "180 micrograms weekly",
+        "correct": false
+      }
+    ],
+    "explanation": "Use the jurisdiction-specific label; US formulation/dose differs.",
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-Q024",
+    "kind": "mcq",
+    "title": "What is the 2026 US-labelled adult Hepcludex dose?",
+    "scenario": "What is the 2026 US-labelled adult Hepcludex dose?",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the 2026 US-labelled adult Hepcludex dose?",
+        "answer": "8.5 mg subcutaneously once daily. The US bulevirtide-gmod label must not be confused with the EU adult dose."
+      }
+    ],
+    "options": [
+      {
+        "text": "8.5 mg subcutaneously once daily",
+        "correct": true
+      },
+      {
+        "text": "2 mg orally weekly",
+        "correct": false
+      },
+      {
+        "text": "400 mg daily",
+        "correct": false
+      },
+      {
+        "text": "25 mg daily",
+        "correct": false
+      }
+    ],
+    "explanation": "The US bulevirtide-gmod label must not be confused with the EU adult dose.",
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-Q025",
+    "kind": "mcq",
+    "title": "What disease stage is covered by routine labelled bulevirtide indications?",
+    "scenario": "What disease stage is covered by routine labelled bulevirtide indications?",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What disease stage is covered by routine labelled bulevirtide indications?",
+        "answer": "Compensated liver disease. Verify local approval, RNA positivity and product-specific eligibility."
+      }
+    ],
+    "options": [
+      {
+        "text": "Compensated liver disease",
+        "correct": true
+      },
+      {
+        "text": "All decompensated disease without specialist review",
+        "correct": false
+      },
+      {
+        "text": "Only fulminant failure",
+        "correct": false
+      },
+      {
+        "text": "Only isolated anti-HDV without RNA",
+        "correct": false
+      }
+    ],
+    "explanation": "Verify local approval, RNA positivity and product-specific eligibility.",
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-Q026",
+    "kind": "mcq",
+    "title": "Which laboratory change is expected with NTCP blockade?",
+    "scenario": "Which laboratory change is expected with NTCP blockade?",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which laboratory change is expected with NTCP blockade?",
+        "answer": "Raised serum bile acids. Bile acid elevation is a recognized pharmacological effect."
+      }
+    ],
+    "options": [
+      {
+        "text": "Raised serum bile acids",
+        "correct": true
+      },
+      {
+        "text": "Absent serum sodium",
+        "correct": false
+      },
+      {
+        "text": "Universal hypocalcaemia",
+        "correct": false
+      },
+      {
+        "text": "Undetectable creatinine",
+        "correct": false
+      }
+    ],
+    "explanation": "Bile acid elevation is a recognized pharmacological effect.",
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-Q027",
+    "kind": "mcq",
+    "title": "Which local adverse effect can occur with bulevirtide?",
+    "scenario": "Which local adverse effect can occur with bulevirtide?",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which local adverse effect can occur with bulevirtide?",
+        "answer": "Injection-site reaction. Rotate injection sites and review tolerability."
+      }
+    ],
+    "options": [
+      {
+        "text": "Injection-site reaction",
+        "correct": true
+      },
+      {
+        "text": "Permanent alopecia in everyone",
+        "correct": false
+      },
+      {
+        "text": "Lens dislocation",
+        "correct": false
+      },
+      {
+        "text": "Blue sclera",
+        "correct": false
+      }
+    ],
+    "explanation": "Rotate injection sites and review tolerability.",
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-Q028",
+    "kind": "mcq",
+    "title": "What major risk follows unsupervised bulevirtide withdrawal?",
+    "scenario": "What major risk follows unsupervised bulevirtide withdrawal?",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What major risk follows unsupervised bulevirtide withdrawal?",
+        "answer": "Hepatitis D/B flare. Plan close clinical and virological follow-up after stopping."
+      }
+    ],
+    "options": [
+      {
+        "text": "Hepatitis D/B flare",
+        "correct": true
+      },
+      {
+        "text": "Guaranteed permanent cure",
+        "correct": false
+      },
+      {
+        "text": "Immediate immunity",
+        "correct": false
+      },
+      {
+        "text": "Eradication of cccDNA",
+        "correct": false
+      }
+    ],
+    "explanation": "Plan close clinical and virological follow-up after stopping.",
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-Q029",
+    "kind": "mcq",
+    "title": "Under the US label, how long is close follow-up advised after stopping Hepcludex?",
+    "scenario": "Under the US label, how long is close follow-up advised after stopping Hepcludex?",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Under the US label, how long is close follow-up advised after stopping Hepcludex?",
+        "answer": "At least 6 months. Follow hepatic function, HBV DNA and HDV RNA."
+      }
+    ],
+    "options": [
+      {
+        "text": "At least 6 months",
+        "correct": true
+      },
+      {
+        "text": "One day",
+        "correct": false
+      },
+      {
+        "text": "One week",
+        "correct": false
+      },
+      {
+        "text": "Only until the injection mark heals",
+        "correct": false
+      }
+    ],
+    "explanation": "Follow hepatic function, HBV DNA and HDV RNA.",
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-Q030",
+    "kind": "mcq",
+    "title": "Is a universally established short curative bulevirtide course available?",
+    "scenario": "Is a universally established short curative bulevirtide course available?",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Is a universally established short curative bulevirtide course available?",
+        "answer": "No. Duration is individualized; long-term treatment and relapse risk require review."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes, 3 days",
+        "correct": false
+      },
+      {
+        "text": "Yes, one injection",
+        "correct": false
+      },
+      {
+        "text": "Yes, 1 week",
+        "correct": false
+      }
+    ],
+    "explanation": "Duration is individualized; long-term treatment and relapse risk require review.",
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-Q031",
+    "kind": "mcq",
+    "title": "Which older treatment may be considered in selected compensated HDV?",
+    "scenario": "Which older treatment may be considered in selected compensated HDV?",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which older treatment may be considered in selected compensated HDV?",
+        "answer": "Pegylated interferon alfa. Interferon can suppress HDV but response and tolerability are limited."
+      }
+    ],
+    "options": [
+      {
+        "text": "Pegylated interferon alfa",
+        "correct": true
+      },
+      {
+        "text": "Entecavir as direct HDV monotherapy",
+        "correct": false
+      },
+      {
+        "text": "Amoxicillin",
+        "correct": false
+      },
+      {
+        "text": "Sofosbuvir alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Interferon can suppress HDV but response and tolerability are limited.",
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-Q032",
+    "kind": "mcq",
+    "title": "What is a conventional peginterferon course considered for HDV?",
+    "scenario": "What is a conventional peginterferon course considered for HDV?",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is a conventional peginterferon course considered for HDV?",
+        "answer": "48 weeks. Specialist selection and response monitoring are essential."
+      }
+    ],
+    "options": [
+      {
+        "text": "48 weeks",
+        "correct": true
+      },
+      {
+        "text": "3 days",
+        "correct": false
+      },
+      {
+        "text": "2 weeks",
+        "correct": false
+      },
+      {
+        "text": "One dose",
+        "correct": false
+      }
+    ],
+    "explanation": "Specialist selection and response monitoring are essential.",
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-Q033",
+    "kind": "mcq",
+    "title": "Which patient should not receive peginterferon for HDV?",
+    "scenario": "Which patient should not receive peginterferon for HDV?",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which patient should not receive peginterferon for HDV?",
+        "answer": "A patient with decompensated cirrhosis. Interferon may precipitate severe deterioration in decompensation."
+      }
+    ],
+    "options": [
+      {
+        "text": "A patient with decompensated cirrhosis",
+        "correct": true
+      },
+      {
+        "text": "A stable compensated adult merely because HBsAg is positive",
+        "correct": false
+      },
+      {
+        "text": "Any patient with detectable RNA",
+        "correct": false
+      },
+      {
+        "text": "Any vaccinated contact",
+        "correct": false
+      }
+    ],
+    "explanation": "Interferon may precipitate severe deterioration in decompensation.",
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-Q034",
+    "kind": "mcq",
+    "title": "Which psychiatric issue is important before interferon?",
+    "scenario": "Which psychiatric issue is important before interferon?",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which psychiatric issue is important before interferon?",
+        "answer": "Severe uncontrolled depression. Interferon can exacerbate neuropsychiatric illness."
+      }
+    ],
+    "options": [
+      {
+        "text": "Severe uncontrolled depression",
+        "correct": true
+      },
+      {
+        "text": "Corrected myopia",
+        "correct": false
+      },
+      {
+        "text": "Previous appendicectomy",
+        "correct": false
+      },
+      {
+        "text": "Isolated lactose intolerance",
+        "correct": false
+      }
+    ],
+    "explanation": "Interferon can exacerbate neuropsychiatric illness.",
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-Q035",
+    "kind": "mcq",
+    "title": "Which blood tests are monitored with interferon?",
+    "scenario": "Which blood tests are monitored with interferon?",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which blood tests are monitored with interferon?",
+        "answer": "CBC and liver tests. Cytopenias and hepatic toxicity require monitoring."
+      }
+    ],
+    "options": [
+      {
+        "text": "CBC and liver tests",
+        "correct": true
+      },
+      {
+        "text": "Only serum lipase",
+        "correct": false
+      },
+      {
+        "text": "Only blood group",
+        "correct": false
+      },
+      {
+        "text": "Only anti-HBs",
+        "correct": false
+      }
+    ],
+    "explanation": "Cytopenias and hepatic toxicity require monitoring.",
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-Q036",
+    "kind": "mcq",
+    "title": "Which endocrine adverse effect is associated with interferon?",
+    "scenario": "Which endocrine adverse effect is associated with interferon?",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which endocrine adverse effect is associated with interferon?",
+        "answer": "Thyroid dysfunction. Baseline and interval thyroid assessment may be required."
+      }
+    ],
+    "options": [
+      {
+        "text": "Thyroid dysfunction",
+        "correct": true
+      },
+      {
+        "text": "Universal acromegaly",
+        "correct": false
+      },
+      {
+        "text": "Permanent diabetes insipidus",
+        "correct": false
+      },
+      {
+        "text": "Guaranteed hyperparathyroidism",
+        "correct": false
+      }
+    ],
+    "explanation": "Baseline and interval thyroid assessment may be required.",
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-Q037",
+    "kind": "mcq",
+    "title": "Do tenofovir or entecavir directly eradicate HDV?",
+    "scenario": "Do tenofovir or entecavir directly eradicate HDV?",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Do tenofovir or entecavir directly eradicate HDV?",
+        "answer": "No. They treat HBV indications but lack reliable direct HDV activity."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes in all patients",
+        "correct": false
+      },
+      {
+        "text": "Only after one dose",
+        "correct": false
+      },
+      {
+        "text": "Only with vitamin D",
+        "correct": false
+      }
+    ],
+    "explanation": "They treat HBV indications but lack reliable direct HDV activity.",
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-Q038",
+    "kind": "mcq",
+    "title": "When should HBV nucleos(t)ide therapy accompany HDV care?",
+    "scenario": "When should HBV nucleos(t)ide therapy accompany HDV care?",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "When should HBV nucleos(t)ide therapy accompany HDV care?",
+        "answer": "When HBV treatment criteria or cirrhosis indications are met. Manage both viral infections according to their own indications."
+      }
+    ],
+    "options": [
+      {
+        "text": "When HBV treatment criteria or cirrhosis indications are met",
+        "correct": true
+      },
+      {
+        "text": "Never",
+        "correct": false
+      },
+      {
+        "text": "Only when anti-HBs is positive",
+        "correct": false
+      },
+      {
+        "text": "Only after HDV antibody disappears",
+        "correct": false
+      }
+    ],
+    "explanation": "Manage both viral infections according to their own indications.",
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-Q039",
+    "kind": "mcq",
+    "title": "Which endpoints help monitor HDV treatment response?",
+    "scenario": "Which endpoints help monitor HDV treatment response?",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which endpoints help monitor HDV treatment response?",
+        "answer": "HDV RNA and ALT alongside liver function. Biochemical and virological responses may differ."
+      }
+    ],
+    "options": [
+      {
+        "text": "HDV RNA and ALT alongside liver function",
+        "correct": true
+      },
+      {
+        "text": "Anti-HBs alone",
+        "correct": false
+      },
+      {
+        "text": "ESR alone",
+        "correct": false
+      },
+      {
+        "text": "Blood group",
+        "correct": false
+      }
+    ],
+    "explanation": "Biochemical and virological responses may differ.",
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-Q040",
+    "kind": "mcq",
+    "title": "Does ALT normalization alone prove HDV eradication?",
+    "scenario": "Does ALT normalization alone prove HDV eradication?",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Does ALT normalization alone prove HDV eradication?",
+        "answer": "No. RNA testing and longitudinal assessment remain necessary."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes always",
+        "correct": false
+      },
+      {
+        "text": "Only after 1 month",
+        "correct": false
+      },
+      {
+        "text": "Only in men",
+        "correct": false
+      }
+    ],
+    "explanation": "RNA testing and longitudinal assessment remain necessary.",
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-Q041",
+    "kind": "mcq",
+    "title": "Why should serial HDV RNA ideally use a consistent validated assay?",
+    "scenario": "Why should serial HDV RNA ideally use a consistent validated assay?",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Why should serial HDV RNA ideally use a consistent validated assay?",
+        "answer": "Assay variability can affect comparisons. Interpret trends with assay limitations and clinical findings."
+      }
+    ],
+    "options": [
+      {
+        "text": "Assay variability can affect comparisons",
+        "correct": true
+      },
+      {
+        "text": "RNA changes into DNA",
+        "correct": false
+      },
+      {
+        "text": "ALT replaces RNA",
+        "correct": false
+      },
+      {
+        "text": "All assays are identical",
+        "correct": false
+      }
+    ],
+    "explanation": "Interpret trends with assay limitations and clinical findings.",
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-Q042",
+    "kind": "mcq",
+    "title": "What surveillance remains needed after HDV RNA suppression in cirrhosis?",
+    "scenario": "What surveillance remains needed after HDV RNA suppression in cirrhosis?",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What surveillance remains needed after HDV RNA suppression in cirrhosis?",
+        "answer": "HCC surveillance and portal hypertension care. Viral suppression does not erase established cirrhosis risk."
+      }
+    ],
+    "options": [
+      {
+        "text": "HCC surveillance and portal hypertension care",
+        "correct": true
+      },
+      {
+        "text": "No follow-up",
+        "correct": false
+      },
+      {
+        "text": "Only antibody testing",
+        "correct": false
+      },
+      {
+        "text": "Only vaccination",
+        "correct": false
+      }
+    ],
+    "explanation": "Viral suppression does not erase established cirrhosis risk.",
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-Q043",
+    "kind": "mcq",
+    "title": "What is the routine approach to peginterferon in pregnancy?",
+    "scenario": "What is the routine approach to peginterferon in pregnancy?",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the routine approach to peginterferon in pregnancy?",
+        "answer": "Avoid it. Pregnancy requires hepatology and obstetric planning."
+      }
+    ],
+    "options": [
+      {
+        "text": "Avoid it",
+        "correct": true
+      },
+      {
+        "text": "Use it for all pregnant patients",
+        "correct": false
+      },
+      {
+        "text": "Double the dose",
+        "correct": false
+      },
+      {
+        "text": "Give only during labour",
+        "correct": false
+      }
+    ],
+    "explanation": "Pregnancy requires hepatology and obstetric planning.",
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-Q044",
+    "kind": "mcq",
+    "title": "What is the approach to bulevirtide in pregnancy?",
+    "scenario": "What is the approach to bulevirtide in pregnancy?",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the approach to bulevirtide in pregnancy?",
+        "answer": "Specialist assessment; insufficient pregnancy safety data prevent routine recommendation. Follow the current local product label and individual risk assessment."
+      }
+    ],
+    "options": [
+      {
+        "text": "Specialist assessment; insufficient pregnancy safety data prevent routine recommendation",
+        "correct": true
+      },
+      {
+        "text": "Proven universally safe",
+        "correct": false
+      },
+      {
+        "text": "Mandatory prophylaxis",
+        "correct": false
+      },
+      {
+        "text": "A substitute for neonatal HBV vaccine",
+        "correct": false
+      }
+    ],
+    "explanation": "Follow the current local product label and individual risk assessment.",
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-Q045",
+    "kind": "mcq",
+    "title": "Does maternal tenofovir for HBV automatically cure HDV?",
+    "scenario": "Does maternal tenofovir for HBV automatically cure HDV?",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Does maternal tenofovir for HBV automatically cure HDV?",
+        "answer": "No. Maternal HBV prophylaxis and HDV management are distinct."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes",
+        "correct": false
+      },
+      {
+        "text": "Only in the third trimester",
+        "correct": false
+      },
+      {
+        "text": "Only if breastfeeding stops",
+        "correct": false
+      }
+    ],
+    "explanation": "Maternal HBV prophylaxis and HDV management are distinct.",
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-Q046",
+    "kind": "mcq",
+    "title": "What neonatal prevention remains essential with maternal HBV–HDV?",
+    "scenario": "What neonatal prevention remains essential with maternal HBV–HDV?",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What neonatal prevention remains essential with maternal HBV–HDV?",
+        "answer": "Timely HBV birth-dose vaccine and HBIG where indicated. Preventing neonatal HBV also prevents its HDV dependency."
+      }
+    ],
+    "options": [
+      {
+        "text": "Timely HBV birth-dose vaccine and HBIG where indicated",
+        "correct": true
+      },
+      {
+        "text": "HDV vaccine only",
+        "correct": false
+      },
+      {
+        "text": "Ribavirin at birth",
+        "correct": false
+      },
+      {
+        "text": "Delay all vaccination until 1 year",
+        "correct": false
+      }
+    ],
+    "explanation": "Preventing neonatal HBV also prevents its HDV dependency.",
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-Q047",
+    "kind": "mcq",
+    "title": "Which test is preferable to antibody alone when acute HDV is strongly suspected early?",
+    "scenario": "Which test is preferable to antibody alone when acute HDV is strongly suspected early?",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which test is preferable to antibody alone when acute HDV is strongly suspected early?",
+        "answer": "HDV RNA with repeat serology as appropriate. Early antibody negativity does not fully exclude infection."
+      }
+    ],
+    "options": [
+      {
+        "text": "HDV RNA with repeat serology as appropriate",
+        "correct": true
+      },
+      {
+        "text": "AFP only",
+        "correct": false
+      },
+      {
+        "text": "AMA only",
+        "correct": false
+      },
+      {
+        "text": "Ferritin only",
+        "correct": false
+      }
+    ],
+    "explanation": "Early antibody negativity does not fully exclude infection.",
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-Q048",
+    "kind": "mcq",
+    "title": "What should new jaundice and coagulopathy in HDV trigger?",
+    "scenario": "What should new jaundice and coagulopathy in HDV trigger?",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What should new jaundice and coagulopathy in HDV trigger?",
+        "answer": "Urgent assessment for severe hepatitis or decompensation. Assess INR, glucose, mental state and transplant need promptly."
+      }
+    ],
+    "options": [
+      {
+        "text": "Urgent assessment for severe hepatitis or decompensation",
+        "correct": true
+      },
+      {
+        "text": "Routine review in one year",
+        "correct": false
+      },
+      {
+        "text": "Automatic vaccination only",
+        "correct": false
+      },
+      {
+        "text": "Reassurance based on low HBV DNA",
+        "correct": false
+      }
+    ],
+    "explanation": "Assess INR, glucose, mental state and transplant need promptly.",
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-Q049",
+    "kind": "mcq",
+    "title": "What is the definitive option for end-stage HBV–HDV liver disease?",
+    "scenario": "What is the definitive option for end-stage HBV–HDV liver disease?",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the definitive option for end-stage HBV–HDV liver disease?",
+        "answer": "Liver transplantation assessment. Post-transplant HBV prophylaxis prevents recurrence risk."
+      }
+    ],
+    "options": [
+      {
+        "text": "Liver transplantation assessment",
+        "correct": true
+      },
+      {
+        "text": "Long-term antibiotics alone",
+        "correct": false
+      },
+      {
+        "text": "High-dose interferon despite decompensation",
+        "correct": false
+      },
+      {
+        "text": "No possible treatment",
+        "correct": false
+      }
+    ],
+    "explanation": "Post-transplant HBV prophylaxis prevents recurrence risk.",
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPD-Q050",
+    "kind": "mcq",
+    "title": "Which statement about bulevirtide availability is safest for a Pakistan exam app?",
+    "scenario": "Which statement about bulevirtide availability is safest for a Pakistan exam app?",
+    "system": "Hepatitis D",
+    "cluster": "Viral hepatitis",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which statement about bulevirtide availability is safest for a Pakistan exam app?",
+        "answer": "State EU/US guidance separately and verify local approval and supply. Approval, formulation, dose and access are jurisdiction-specific."
+      }
+    ],
+    "options": [
+      {
+        "text": "State EU/US guidance separately and verify local approval and supply",
+        "correct": true
+      },
+      {
+        "text": "Assume all international approvals imply Pakistan availability",
+        "correct": false
+      },
+      {
+        "text": "Call it unapproved worldwide",
+        "correct": false
+      },
+      {
+        "text": "Use one global dose",
+        "correct": false
+      }
+    ],
+    "explanation": "Approval, formulation, dose and access are jurisdiction-specific.",
+    "guideline": "EASL 2023; current EMA product information; US label May 2026\nhttps://doi.org/10.1016/j.jhep.2023.05.001\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/hepcludex\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12391cc2-38c2-4cf5-86d3-2be9370127fc\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  }
+]

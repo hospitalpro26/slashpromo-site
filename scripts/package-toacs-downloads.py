@@ -9,6 +9,7 @@ import runpy
 import contextlib
 with contextlib.redirect_stdout(sys.stderr):
     runpy.run_path("scripts/test-tb-content.py")
+    runpy.run_path("scripts/test-hepatology-content.py")
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 assets = Path("android/app/src/main/assets")
@@ -80,7 +81,7 @@ for category, count in re.findall(r'\("([a-z]+)", "[^"]+", (\d+)\)', category_so
             "sha256": {name: sha256(data) for name, data in sorted(files.items())},
         },
     }
-assert len(catalog) == 31
+assert len(catalog) == 57
 catalog_json = json.dumps(catalog, sort_keys=True, separators=(",", ":"))
 tag = "study-packs-" + sha256(catalog_json.encode())[:24]
 catalog_path.parent.mkdir(parents=True, exist_ok=True)

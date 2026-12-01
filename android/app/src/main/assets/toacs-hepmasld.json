@@ -1,0 +1,1285 @@
+[
+  {
+    "id": "SV-HEPMASLD-T01",
+    "kind": "topic",
+    "section": "topic",
+    "title": "MASLD & MASH · Main topic & pathology",
+    "scenario": "Main topic & pathology",
+    "system": "MASLD & MASH",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Main topic & pathology — explain the approach",
+        "answer": "MASLD links hepatic steatosis with cardiometabolic risk. MASH adds inflammatory hepatocyte injury. Fibrosis stage predicts liver outcomes, while cardiovascular disease is a major competing risk. Use sequential noninvasive staging, sustainable weight management and treatment of diabetes, obesity and dyslipidaemia. Selected noncirrhotic F2–F3 disease may qualify for approved medication."
+      },
+      {
+        "question": "What does MASLD require?",
+        "answer": "Hepatic steatosis with at least one cardiometabolic risk factor. Assess alcohol exposure and other causes as well."
+      },
+      {
+        "question": "What is MASH?",
+        "answer": "Metabolic dysfunction-associated steatohepatitis. It includes inflammatory hepatocyte injury with steatosis."
+      },
+      {
+        "question": "Which comorbidity strongly increases advanced fibrosis risk?",
+        "answer": "Type 2 diabetes. Targeted fibrosis assessment is important."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What does MASLD require? → Hepatic steatosis with at least one cardiometabolic risk factor",
+        "correct": true,
+        "explanation": "Correct answer: Hepatic steatosis with at least one cardiometabolic risk factor. Assess alcohol exposure and other causes as well."
+      },
+      {
+        "text": "What is MASH? → Any simple cyst",
+        "correct": false,
+        "explanation": "Correct answer: Metabolic dysfunction-associated steatohepatitis. It includes inflammatory hepatocyte injury with steatosis."
+      },
+      {
+        "text": "Which comorbidity strongly increases advanced fibrosis risk? → Type 2 diabetes",
+        "correct": true,
+        "explanation": "Correct answer: Type 2 diabetes. Targeted fibrosis assessment is important."
+      },
+      {
+        "text": "What does MASLD require? → Positive HBsAg alone",
+        "correct": false,
+        "explanation": "Correct answer: Hepatic steatosis with at least one cardiometabolic risk factor. Assess alcohol exposure and other causes as well."
+      }
+    ],
+    "guideline": "EASL/EASD/EASO 2024; FDA/US product updates checked December 2026\nhttps://doi.org/10.1159/000539371\nhttps://www.fda.gov/drugs/news-events-human-drugs/fda-approves-treatment-serious-liver-disease-known-mash\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e67ea09f-a840-439c-86c8-f98585f978b2\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPMASLD-T02",
+    "kind": "topic",
+    "section": "topic",
+    "title": "MASLD & MASH · Investigations & diagnosis",
+    "scenario": "Investigations & diagnosis",
+    "system": "MASLD & MASH",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which first-line fibrosis score is commonly used?",
+        "answer": "FIB-4. It uses age, AST, ALT and platelets."
+      },
+      {
+        "question": "What is a common next test after indeterminate/high FIB-4?",
+        "answer": "Elastography or another validated fibrosis test. Sequential testing improves risk stratification."
+      },
+      {
+        "question": "Does normal ALT exclude advanced MASLD fibrosis?",
+        "answer": "No. Fibrosis can exist with normal enzymes."
+      },
+      {
+        "question": "Why interpret FIB-4 cautiously in acute illness?",
+        "answer": "Transient enzyme/platelet changes distort it. Use stable clinical data and age-adjusted interpretation."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Which first-line fibrosis score is commonly used? → FIB-4",
+        "correct": true,
+        "explanation": "Correct answer: FIB-4. It uses age, AST, ALT and platelets."
+      },
+      {
+        "text": "What is a common next test after indeterminate/high FIB-4? → Only anti-HAV",
+        "correct": false,
+        "explanation": "Correct answer: Elastography or another validated fibrosis test. Sequential testing improves risk stratification."
+      },
+      {
+        "text": "Does normal ALT exclude advanced MASLD fibrosis? → No",
+        "correct": true,
+        "explanation": "Correct answer: No. Fibrosis can exist with normal enzymes."
+      },
+      {
+        "text": "Why interpret FIB-4 cautiously in acute illness? → It measures only glucose",
+        "correct": false,
+        "explanation": "Correct answer: Transient enzyme/platelet changes distort it. Use stable clinical data and age-adjusted interpretation."
+      }
+    ],
+    "guideline": "EASL/EASD/EASO 2024; FDA/US product updates checked December 2026\nhttps://doi.org/10.1159/000539371\nhttps://www.fda.gov/drugs/news-events-human-drugs/fda-approves-treatment-serious-liver-disease-known-mash\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e67ea09f-a840-439c-86c8-f98585f978b2\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPMASLD-T03",
+    "kind": "topic",
+    "section": "topic",
+    "title": "MASLD & MASH · Exam approach",
+    "scenario": "Exam approach",
+    "system": "MASLD & MASH",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Exam approach — explain the approach",
+        "answer": "In the exam: document steatosis and cardiometabolic risks → quantify alcohol and exclude other causes → FIB-4 followed by elastography/validated testing → treat weight and metabolic disease → specialist therapy for eligible fibrosis → cirrhosis surveillance when present."
+      },
+      {
+        "question": "What is a key long-term mortality concern in MASLD?",
+        "answer": "Cardiovascular disease. Manage cardiometabolic risk actively."
+      },
+      {
+        "question": "What is the foundation of treatment?",
+        "answer": "Sustainable diet, activity and weight management. Treat obesity, diabetes and cardiovascular risk together."
+      },
+      {
+        "question": "What weight loss often improves steatosis?",
+        "answer": "At least about 5%. Greater sustained loss may improve inflammation and fibrosis."
+      },
+      {
+        "question": "What weight-loss range is often targeted for fibrosis improvement?",
+        "answer": "More than about 10% when feasible. Individualize goals and avoid malnutrition."
+      },
+      {
+        "question": "Which dietary pattern is reasonable?",
+        "answer": "Mediterranean-style calorie-appropriate eating. Quality and sustainability matter."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What is a key long-term mortality concern in MASLD? → Cardiovascular disease",
+        "correct": true,
+        "explanation": "Correct answer: Cardiovascular disease. Manage cardiometabolic risk actively."
+      },
+      {
+        "text": "What is the foundation of treatment? → Ribavirin for all",
+        "correct": false,
+        "explanation": "Correct answer: Sustainable diet, activity and weight management. Treat obesity, diabetes and cardiovascular risk together."
+      },
+      {
+        "text": "What weight loss often improves steatosis? → At least about 5%",
+        "correct": true,
+        "explanation": "Correct answer: At least about 5%. Greater sustained loss may improve inflammation and fibrosis."
+      },
+      {
+        "text": "What weight-loss range is often targeted for fibrosis improvement? → Only 1%",
+        "correct": false,
+        "explanation": "Correct answer: More than about 10% when feasible. Individualize goals and avoid malnutrition."
+      }
+    ],
+    "guideline": "EASL/EASD/EASO 2024; FDA/US product updates checked December 2026\nhttps://doi.org/10.1159/000539371\nhttps://www.fda.gov/drugs/news-events-human-drugs/fda-approves-treatment-serious-liver-disease-known-mash\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e67ea09f-a840-439c-86c8-f98585f978b2\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPMASLD-T04",
+    "kind": "topic",
+    "section": "topic",
+    "title": "MASLD & MASH · Complications & safety",
+    "scenario": "Complications & safety",
+    "system": "MASLD & MASH",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is a key long-term mortality concern in MASLD?",
+        "answer": "Cardiovascular disease. Manage cardiometabolic risk actively."
+      },
+      {
+        "question": "Is vitamin E appropriate for every MASLD patient?",
+        "answer": "No. Benefits and risks apply to selected patients, not all."
+      },
+      {
+        "question": "Which condition makes routine bariatric surgery particularly high risk?",
+        "answer": "Decompensated cirrhosis. Consider only specialized pathways when appropriate."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What is a key long-term mortality concern in MASLD? → Cardiovascular disease",
+        "correct": true,
+        "explanation": "Correct answer: Cardiovascular disease. Manage cardiometabolic risk actively."
+      },
+      {
+        "text": "Is vitamin E appropriate for every MASLD patient? → Yes universally",
+        "correct": false,
+        "explanation": "Correct answer: No. Benefits and risks apply to selected patients, not all."
+      },
+      {
+        "text": "Which condition makes routine bariatric surgery particularly high risk? → Decompensated cirrhosis",
+        "correct": true,
+        "explanation": "Correct answer: Decompensated cirrhosis. Consider only specialized pathways when appropriate."
+      },
+      {
+        "text": "What is a key long-term mortality concern in MASLD? → Only appendicitis",
+        "correct": false,
+        "explanation": "Correct answer: Cardiovascular disease. Manage cardiometabolic risk actively."
+      }
+    ],
+    "guideline": "EASL/EASD/EASO 2024; FDA/US product updates checked December 2026\nhttps://doi.org/10.1159/000539371\nhttps://www.fda.gov/drugs/news-events-human-drugs/fda-approves-treatment-serious-liver-disease-known-mash\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e67ea09f-a840-439c-86c8-f98585f978b2\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPMASLD-T05",
+    "kind": "topic",
+    "section": "topic",
+    "title": "MASLD & MASH · Treatment",
+    "scenario": "Treatment",
+    "system": "MASLD & MASH",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the foundation of treatment?",
+        "answer": "Sustainable diet, activity and weight management. Treat obesity, diabetes and cardiovascular risk together."
+      },
+      {
+        "question": "What weight loss often improves steatosis?",
+        "answer": "At least about 5%. Greater sustained loss may improve inflammation and fibrosis."
+      },
+      {
+        "question": "Does exercise help even without major weight loss?",
+        "answer": "Yes. Aerobic and resistance activity improve metabolic health."
+      },
+      {
+        "question": "Should statins be withheld solely because of stable MASLD?",
+        "answer": "No. Use statins for cardiovascular indications with appropriate monitoring."
+      },
+      {
+        "question": "What is the role of metformin specifically as MASH histological therapy?",
+        "answer": "Not an established liver-directed treatment. It remains useful for diabetes indications."
+      },
+      {
+        "question": "Which patients may need specialist liver-directed pharmacotherapy?",
+        "answer": "Selected noncirrhotic MASH with significant fibrosis under approved indications. Drug eligibility and approvals evolve."
+      },
+      {
+        "question": "What class does resmetirom belong to?",
+        "answer": "Thyroid hormone receptor-beta agonist. Use only within current approved specialist indications."
+      },
+      {
+        "question": "What is important before obesity/diabetes medication selection?",
+        "answer": "Comorbidities, fibrosis stage and product-specific contraindications. Metabolic benefits and liver evidence differ by medicine."
+      },
+      {
+        "question": "Is vitamin E appropriate for every MASLD patient?",
+        "answer": "No. Benefits and risks apply to selected patients, not all."
+      },
+      {
+        "question": "Can bariatric surgery benefit suitable patients with obesity and MASLD?",
+        "answer": "Yes. Cirrhosis requires careful specialist risk evaluation."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What is the foundation of treatment? → Sustainable diet, activity and weight management",
+        "correct": true,
+        "explanation": "Correct answer: Sustainable diet, activity and weight management. Treat obesity, diabetes and cardiovascular risk together."
+      },
+      {
+        "text": "What weight loss often improves steatosis? → Exactly 0%",
+        "correct": false,
+        "explanation": "Correct answer: At least about 5%. Greater sustained loss may improve inflammation and fibrosis."
+      },
+      {
+        "text": "Does exercise help even without major weight loss? → Yes",
+        "correct": true,
+        "explanation": "Correct answer: Yes. Aerobic and resistance activity improve metabolic health."
+      },
+      {
+        "text": "Should statins be withheld solely because of stable MASLD? → Yes always",
+        "correct": false,
+        "explanation": "Correct answer: No. Use statins for cardiovascular indications with appropriate monitoring."
+      }
+    ],
+    "guideline": "EASL/EASD/EASO 2024; FDA/US product updates checked December 2026\nhttps://doi.org/10.1159/000539371\nhttps://www.fda.gov/drugs/news-events-human-drugs/fda-approves-treatment-serious-liver-disease-known-mash\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e67ea09f-a840-439c-86c8-f98585f978b2\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPMASLD-T06",
+    "kind": "topic",
+    "section": "topic",
+    "title": "MASLD & MASH · Follow-up & special situations",
+    "scenario": "Follow-up & special situations",
+    "system": "MASLD & MASH",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "When is liver biopsy considered?",
+        "answer": "Diagnostic uncertainty or when histology changes management. Noninvasive staging often suffices."
+      },
+      {
+        "question": "What stage most strongly predicts liver outcomes?",
+        "answer": "Fibrosis stage. Advanced fibrosis drives liver-related risk."
+      },
+      {
+        "question": "Does MASH cirrhosis require HCC surveillance?",
+        "answer": "Yes. Apply standard cirrhosis surveillance."
+      },
+      {
+        "question": "What alcohol advice is appropriate with advanced fibrosis?",
+        "answer": "Avoid alcohol. Alcohol can compound metabolic liver injury."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "When is liver biopsy considered? → Diagnostic uncertainty or when histology changes management",
+        "correct": true,
+        "explanation": "Correct answer: Diagnostic uncertainty or when histology changes management. Noninvasive staging often suffices."
+      },
+      {
+        "text": "What stage most strongly predicts liver outcomes? → Eye colour",
+        "correct": false,
+        "explanation": "Correct answer: Fibrosis stage. Advanced fibrosis drives liver-related risk."
+      },
+      {
+        "text": "Does MASH cirrhosis require HCC surveillance? → Yes",
+        "correct": true,
+        "explanation": "Correct answer: Yes. Apply standard cirrhosis surveillance."
+      },
+      {
+        "text": "What alcohol advice is appropriate with advanced fibrosis? → Alcohol is protective",
+        "correct": false,
+        "explanation": "Correct answer: Avoid alcohol. Alcohol can compound metabolic liver injury."
+      }
+    ],
+    "guideline": "EASL/EASD/EASO 2024; FDA/US product updates checked December 2026\nhttps://doi.org/10.1159/000539371\nhttps://www.fda.gov/drugs/news-events-human-drugs/fda-approves-treatment-serious-liver-disease-known-mash\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e67ea09f-a840-439c-86c8-f98585f978b2\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPMASLD-T07",
+    "kind": "topic",
+    "section": "guidelines",
+    "title": "MASLD & MASH · Guidelines & exam pearls",
+    "scenario": "Guidelines & exam pearls",
+    "system": "MASLD & MASH",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which guidance supports this card, and what are its limits?",
+        "answer": "EASL/EASD/EASO 2024; FDA/US product updates checked December 2026. Reviewed 1 December 2026. This is a dated study summary, not a claim that every recommendation is universal. Check local availability, contraindications and newer guidance before prescribing.\nhttps://doi.org/10.1159/000539371\nhttps://www.fda.gov/drugs/news-events-human-drugs/fda-approves-treatment-serious-liver-disease-known-mash\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e67ea09f-a840-439c-86c8-f98585f978b2"
+      },
+      {
+        "question": "What does MASLD require?",
+        "answer": "Hepatic steatosis with at least one cardiometabolic risk factor. Assess alcohol exposure and other causes as well."
+      },
+      {
+        "question": "Which patients may need specialist liver-directed pharmacotherapy?",
+        "answer": "Selected noncirrhotic MASH with significant fibrosis under approved indications. Drug eligibility and approvals evolve."
+      },
+      {
+        "question": "What class does resmetirom belong to?",
+        "answer": "Thyroid hormone receptor-beta agonist. Use only within current approved specialist indications."
+      },
+      {
+        "question": "What is important before obesity/diabetes medication selection?",
+        "answer": "Comorbidities, fibrosis stage and product-specific contraindications. Metabolic benefits and liver evidence differ by medicine."
+      },
+      {
+        "question": "What stage most strongly predicts liver outcomes?",
+        "answer": "Fibrosis stage. Advanced fibrosis drives liver-related risk."
+      },
+      {
+        "question": "Does MASH cirrhosis require HCC surveillance?",
+        "answer": "Yes. Apply standard cirrhosis surveillance."
+      },
+      {
+        "question": "What alcohol advice is appropriate with advanced fibrosis?",
+        "answer": "Avoid alcohol. Alcohol can compound metabolic liver injury."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What does MASLD require? → Hepatic steatosis with at least one cardiometabolic risk factor",
+        "correct": true,
+        "explanation": "Correct answer: Hepatic steatosis with at least one cardiometabolic risk factor. Assess alcohol exposure and other causes as well."
+      },
+      {
+        "text": "Which patients may need specialist liver-directed pharmacotherapy? → Every ultrasound fatty liver",
+        "correct": false,
+        "explanation": "Correct answer: Selected noncirrhotic MASH with significant fibrosis under approved indications. Drug eligibility and approvals evolve."
+      },
+      {
+        "text": "What class does resmetirom belong to? → Thyroid hormone receptor-beta agonist",
+        "correct": true,
+        "explanation": "Correct answer: Thyroid hormone receptor-beta agonist. Use only within current approved specialist indications."
+      },
+      {
+        "text": "What is important before obesity/diabetes medication selection? → Only skin colour",
+        "correct": false,
+        "explanation": "Correct answer: Comorbidities, fibrosis stage and product-specific contraindications. Metabolic benefits and liver evidence differ by medicine."
+      }
+    ],
+    "guideline": "EASL/EASD/EASO 2024; FDA/US product updates checked December 2026\nhttps://doi.org/10.1159/000539371\nhttps://www.fda.gov/drugs/news-events-human-drugs/fda-approves-treatment-serious-liver-disease-known-mash\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e67ea09f-a840-439c-86c8-f98585f978b2\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPMASLD-Q001",
+    "kind": "mcq",
+    "title": "What does MASLD require?",
+    "scenario": "What does MASLD require?",
+    "system": "MASLD & MASH",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What does MASLD require?",
+        "answer": "Hepatic steatosis with at least one cardiometabolic risk factor. Assess alcohol exposure and other causes as well."
+      }
+    ],
+    "options": [
+      {
+        "text": "Hepatic steatosis with at least one cardiometabolic risk factor",
+        "correct": true
+      },
+      {
+        "text": "Positive HBsAg alone",
+        "correct": false
+      },
+      {
+        "text": "Any jaundice",
+        "correct": false
+      },
+      {
+        "text": "Only alcohol dependence",
+        "correct": false
+      }
+    ],
+    "explanation": "Assess alcohol exposure and other causes as well.",
+    "guideline": "EASL/EASD/EASO 2024; FDA/US product updates checked December 2026\nhttps://doi.org/10.1159/000539371\nhttps://www.fda.gov/drugs/news-events-human-drugs/fda-approves-treatment-serious-liver-disease-known-mash\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e67ea09f-a840-439c-86c8-f98585f978b2\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPMASLD-Q002",
+    "kind": "mcq",
+    "title": "What is MASH?",
+    "scenario": "What is MASH?",
+    "system": "MASLD & MASH",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is MASH?",
+        "answer": "Metabolic dysfunction-associated steatohepatitis. It includes inflammatory hepatocyte injury with steatosis."
+      }
+    ],
+    "options": [
+      {
+        "text": "Metabolic dysfunction-associated steatohepatitis",
+        "correct": true
+      },
+      {
+        "text": "Any simple cyst",
+        "correct": false
+      },
+      {
+        "text": "Acute HAV",
+        "correct": false
+      },
+      {
+        "text": "Portal vein thrombosis",
+        "correct": false
+      }
+    ],
+    "explanation": "It includes inflammatory hepatocyte injury with steatosis.",
+    "guideline": "EASL/EASD/EASO 2024; FDA/US product updates checked December 2026\nhttps://doi.org/10.1159/000539371\nhttps://www.fda.gov/drugs/news-events-human-drugs/fda-approves-treatment-serious-liver-disease-known-mash\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e67ea09f-a840-439c-86c8-f98585f978b2\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPMASLD-Q003",
+    "kind": "mcq",
+    "title": "Which comorbidity strongly increases advanced fibrosis risk?",
+    "scenario": "Which comorbidity strongly increases advanced fibrosis risk?",
+    "system": "MASLD & MASH",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which comorbidity strongly increases advanced fibrosis risk?",
+        "answer": "Type 2 diabetes. Targeted fibrosis assessment is important."
+      }
+    ],
+    "options": [
+      {
+        "text": "Type 2 diabetes",
+        "correct": true
+      },
+      {
+        "text": "Corrected myopia",
+        "correct": false
+      },
+      {
+        "text": "Isolated eczema",
+        "correct": false
+      },
+      {
+        "text": "Remote appendicectomy",
+        "correct": false
+      }
+    ],
+    "explanation": "Targeted fibrosis assessment is important.",
+    "guideline": "EASL/EASD/EASO 2024; FDA/US product updates checked December 2026\nhttps://doi.org/10.1159/000539371\nhttps://www.fda.gov/drugs/news-events-human-drugs/fda-approves-treatment-serious-liver-disease-known-mash\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e67ea09f-a840-439c-86c8-f98585f978b2\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPMASLD-Q004",
+    "kind": "mcq",
+    "title": "Which first-line fibrosis score is commonly used?",
+    "scenario": "Which first-line fibrosis score is commonly used?",
+    "system": "MASLD & MASH",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which first-line fibrosis score is commonly used?",
+        "answer": "FIB-4. It uses age, AST, ALT and platelets."
+      }
+    ],
+    "options": [
+      {
+        "text": "FIB-4",
+        "correct": true
+      },
+      {
+        "text": "Child-Pugh alone in all healthy adults",
+        "correct": false
+      },
+      {
+        "text": "CHA2DS2-VASc",
+        "correct": false
+      },
+      {
+        "text": "Wells score",
+        "correct": false
+      }
+    ],
+    "explanation": "It uses age, AST, ALT and platelets.",
+    "guideline": "EASL/EASD/EASO 2024; FDA/US product updates checked December 2026\nhttps://doi.org/10.1159/000539371\nhttps://www.fda.gov/drugs/news-events-human-drugs/fda-approves-treatment-serious-liver-disease-known-mash\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e67ea09f-a840-439c-86c8-f98585f978b2\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPMASLD-Q005",
+    "kind": "mcq",
+    "title": "What is a common next test after indeterminate/high FIB-4?",
+    "scenario": "What is a common next test after indeterminate/high FIB-4?",
+    "system": "MASLD & MASH",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is a common next test after indeterminate/high FIB-4?",
+        "answer": "Elastography or another validated fibrosis test. Sequential testing improves risk stratification."
+      }
+    ],
+    "options": [
+      {
+        "text": "Elastography or another validated fibrosis test",
+        "correct": true
+      },
+      {
+        "text": "Only anti-HAV",
+        "correct": false
+      },
+      {
+        "text": "Only chest X-ray",
+        "correct": false
+      },
+      {
+        "text": "No follow-up",
+        "correct": false
+      }
+    ],
+    "explanation": "Sequential testing improves risk stratification.",
+    "guideline": "EASL/EASD/EASO 2024; FDA/US product updates checked December 2026\nhttps://doi.org/10.1159/000539371\nhttps://www.fda.gov/drugs/news-events-human-drugs/fda-approves-treatment-serious-liver-disease-known-mash\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e67ea09f-a840-439c-86c8-f98585f978b2\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPMASLD-Q006",
+    "kind": "mcq",
+    "title": "Does normal ALT exclude advanced MASLD fibrosis?",
+    "scenario": "Does normal ALT exclude advanced MASLD fibrosis?",
+    "system": "MASLD & MASH",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Does normal ALT exclude advanced MASLD fibrosis?",
+        "answer": "No. Fibrosis can exist with normal enzymes."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes",
+        "correct": false
+      },
+      {
+        "text": "Only if obese",
+        "correct": false
+      },
+      {
+        "text": "Only in women",
+        "correct": false
+      }
+    ],
+    "explanation": "Fibrosis can exist with normal enzymes.",
+    "guideline": "EASL/EASD/EASO 2024; FDA/US product updates checked December 2026\nhttps://doi.org/10.1159/000539371\nhttps://www.fda.gov/drugs/news-events-human-drugs/fda-approves-treatment-serious-liver-disease-known-mash\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e67ea09f-a840-439c-86c8-f98585f978b2\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPMASLD-Q007",
+    "kind": "mcq",
+    "title": "Why interpret FIB-4 cautiously in acute illness?",
+    "scenario": "Why interpret FIB-4 cautiously in acute illness?",
+    "system": "MASLD & MASH",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Why interpret FIB-4 cautiously in acute illness?",
+        "answer": "Transient enzyme/platelet changes distort it. Use stable clinical data and age-adjusted interpretation."
+      }
+    ],
+    "options": [
+      {
+        "text": "Transient enzyme/platelet changes distort it",
+        "correct": true
+      },
+      {
+        "text": "It measures only glucose",
+        "correct": false
+      },
+      {
+        "text": "It is always perfect",
+        "correct": false
+      },
+      {
+        "text": "It replaces all imaging",
+        "correct": false
+      }
+    ],
+    "explanation": "Use stable clinical data and age-adjusted interpretation.",
+    "guideline": "EASL/EASD/EASO 2024; FDA/US product updates checked December 2026\nhttps://doi.org/10.1159/000539371\nhttps://www.fda.gov/drugs/news-events-human-drugs/fda-approves-treatment-serious-liver-disease-known-mash\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e67ea09f-a840-439c-86c8-f98585f978b2\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPMASLD-Q008",
+    "kind": "mcq",
+    "title": "What is a key long-term mortality concern in MASLD?",
+    "scenario": "What is a key long-term mortality concern in MASLD?",
+    "system": "MASLD & MASH",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is a key long-term mortality concern in MASLD?",
+        "answer": "Cardiovascular disease. Manage cardiometabolic risk actively."
+      }
+    ],
+    "options": [
+      {
+        "text": "Cardiovascular disease",
+        "correct": true
+      },
+      {
+        "text": "Only appendicitis",
+        "correct": false
+      },
+      {
+        "text": "Only malaria",
+        "correct": false
+      },
+      {
+        "text": "Only skin allergy",
+        "correct": false
+      }
+    ],
+    "explanation": "Manage cardiometabolic risk actively.",
+    "guideline": "EASL/EASD/EASO 2024; FDA/US product updates checked December 2026\nhttps://doi.org/10.1159/000539371\nhttps://www.fda.gov/drugs/news-events-human-drugs/fda-approves-treatment-serious-liver-disease-known-mash\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e67ea09f-a840-439c-86c8-f98585f978b2\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPMASLD-Q009",
+    "kind": "mcq",
+    "title": "What is the foundation of treatment?",
+    "scenario": "What is the foundation of treatment?",
+    "system": "MASLD & MASH",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the foundation of treatment?",
+        "answer": "Sustainable diet, activity and weight management. Treat obesity, diabetes and cardiovascular risk together."
+      }
+    ],
+    "options": [
+      {
+        "text": "Sustainable diet, activity and weight management",
+        "correct": true
+      },
+      {
+        "text": "Ribavirin for all",
+        "correct": false
+      },
+      {
+        "text": "No exercise",
+        "correct": false
+      },
+      {
+        "text": "Protein elimination",
+        "correct": false
+      }
+    ],
+    "explanation": "Treat obesity, diabetes and cardiovascular risk together.",
+    "guideline": "EASL/EASD/EASO 2024; FDA/US product updates checked December 2026\nhttps://doi.org/10.1159/000539371\nhttps://www.fda.gov/drugs/news-events-human-drugs/fda-approves-treatment-serious-liver-disease-known-mash\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e67ea09f-a840-439c-86c8-f98585f978b2\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPMASLD-Q010",
+    "kind": "mcq",
+    "title": "What weight loss often improves steatosis?",
+    "scenario": "What weight loss often improves steatosis?",
+    "system": "MASLD & MASH",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What weight loss often improves steatosis?",
+        "answer": "At least about 5%. Greater sustained loss may improve inflammation and fibrosis."
+      }
+    ],
+    "options": [
+      {
+        "text": "At least about 5%",
+        "correct": true
+      },
+      {
+        "text": "Exactly 0%",
+        "correct": false
+      },
+      {
+        "text": "Only 50%",
+        "correct": false
+      },
+      {
+        "text": "Any one-day fasting",
+        "correct": false
+      }
+    ],
+    "explanation": "Greater sustained loss may improve inflammation and fibrosis.",
+    "guideline": "EASL/EASD/EASO 2024; FDA/US product updates checked December 2026\nhttps://doi.org/10.1159/000539371\nhttps://www.fda.gov/drugs/news-events-human-drugs/fda-approves-treatment-serious-liver-disease-known-mash\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e67ea09f-a840-439c-86c8-f98585f978b2\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPMASLD-Q011",
+    "kind": "mcq",
+    "title": "What weight-loss range is often targeted for fibrosis improvement?",
+    "scenario": "What weight-loss range is often targeted for fibrosis improvement?",
+    "system": "MASLD & MASH",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What weight-loss range is often targeted for fibrosis improvement?",
+        "answer": "More than about 10% when feasible. Individualize goals and avoid malnutrition."
+      }
+    ],
+    "options": [
+      {
+        "text": "More than about 10% when feasible",
+        "correct": true
+      },
+      {
+        "text": "Only 1%",
+        "correct": false
+      },
+      {
+        "text": "Exactly 0%",
+        "correct": false
+      },
+      {
+        "text": "Only temporary dehydration",
+        "correct": false
+      }
+    ],
+    "explanation": "Individualize goals and avoid malnutrition.",
+    "guideline": "EASL/EASD/EASO 2024; FDA/US product updates checked December 2026\nhttps://doi.org/10.1159/000539371\nhttps://www.fda.gov/drugs/news-events-human-drugs/fda-approves-treatment-serious-liver-disease-known-mash\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e67ea09f-a840-439c-86c8-f98585f978b2\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPMASLD-Q012",
+    "kind": "mcq",
+    "title": "Which dietary pattern is reasonable?",
+    "scenario": "Which dietary pattern is reasonable?",
+    "system": "MASLD & MASH",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which dietary pattern is reasonable?",
+        "answer": "Mediterranean-style calorie-appropriate eating. Quality and sustainability matter."
+      }
+    ],
+    "options": [
+      {
+        "text": "Mediterranean-style calorie-appropriate eating",
+        "correct": true
+      },
+      {
+        "text": "Only sugary drinks",
+        "correct": false
+      },
+      {
+        "text": "No vegetables",
+        "correct": false
+      },
+      {
+        "text": "Unlimited refined carbohydrate",
+        "correct": false
+      }
+    ],
+    "explanation": "Quality and sustainability matter.",
+    "guideline": "EASL/EASD/EASO 2024; FDA/US product updates checked December 2026\nhttps://doi.org/10.1159/000539371\nhttps://www.fda.gov/drugs/news-events-human-drugs/fda-approves-treatment-serious-liver-disease-known-mash\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e67ea09f-a840-439c-86c8-f98585f978b2\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPMASLD-Q013",
+    "kind": "mcq",
+    "title": "Does exercise help even without major weight loss?",
+    "scenario": "Does exercise help even without major weight loss?",
+    "system": "MASLD & MASH",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Does exercise help even without major weight loss?",
+        "answer": "Yes. Aerobic and resistance activity improve metabolic health."
+      }
+    ],
+    "options": [
+      {
+        "text": "Yes",
+        "correct": true
+      },
+      {
+        "text": "No",
+        "correct": false
+      },
+      {
+        "text": "Only elite sport",
+        "correct": false
+      },
+      {
+        "text": "Only bed rest",
+        "correct": false
+      }
+    ],
+    "explanation": "Aerobic and resistance activity improve metabolic health.",
+    "guideline": "EASL/EASD/EASO 2024; FDA/US product updates checked December 2026\nhttps://doi.org/10.1159/000539371\nhttps://www.fda.gov/drugs/news-events-human-drugs/fda-approves-treatment-serious-liver-disease-known-mash\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e67ea09f-a840-439c-86c8-f98585f978b2\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPMASLD-Q014",
+    "kind": "mcq",
+    "title": "Should statins be withheld solely because of stable MASLD?",
+    "scenario": "Should statins be withheld solely because of stable MASLD?",
+    "system": "MASLD & MASH",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Should statins be withheld solely because of stable MASLD?",
+        "answer": "No. Use statins for cardiovascular indications with appropriate monitoring."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes always",
+        "correct": false
+      },
+      {
+        "text": "Only if diabetic",
+        "correct": false
+      },
+      {
+        "text": "Only if obese",
+        "correct": false
+      }
+    ],
+    "explanation": "Use statins for cardiovascular indications with appropriate monitoring.",
+    "guideline": "EASL/EASD/EASO 2024; FDA/US product updates checked December 2026\nhttps://doi.org/10.1159/000539371\nhttps://www.fda.gov/drugs/news-events-human-drugs/fda-approves-treatment-serious-liver-disease-known-mash\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e67ea09f-a840-439c-86c8-f98585f978b2\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPMASLD-Q015",
+    "kind": "mcq",
+    "title": "What is the role of metformin specifically as MASH histological therapy?",
+    "scenario": "What is the role of metformin specifically as MASH histological therapy?",
+    "system": "MASLD & MASH",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the role of metformin specifically as MASH histological therapy?",
+        "answer": "Not an established liver-directed treatment. It remains useful for diabetes indications."
+      }
+    ],
+    "options": [
+      {
+        "text": "Not an established liver-directed treatment",
+        "correct": true
+      },
+      {
+        "text": "Cures all fibrosis",
+        "correct": false
+      },
+      {
+        "text": "Replaces weight loss",
+        "correct": false
+      },
+      {
+        "text": "Mandatory for non-diabetic patients",
+        "correct": false
+      }
+    ],
+    "explanation": "It remains useful for diabetes indications.",
+    "guideline": "EASL/EASD/EASO 2024; FDA/US product updates checked December 2026\nhttps://doi.org/10.1159/000539371\nhttps://www.fda.gov/drugs/news-events-human-drugs/fda-approves-treatment-serious-liver-disease-known-mash\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e67ea09f-a840-439c-86c8-f98585f978b2\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPMASLD-Q016",
+    "kind": "mcq",
+    "title": "Which patients may need specialist liver-directed pharmacotherapy?",
+    "scenario": "Which patients may need specialist liver-directed pharmacotherapy?",
+    "system": "MASLD & MASH",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which patients may need specialist liver-directed pharmacotherapy?",
+        "answer": "Selected noncirrhotic MASH with significant fibrosis under approved indications. Drug eligibility and approvals evolve."
+      }
+    ],
+    "options": [
+      {
+        "text": "Selected noncirrhotic MASH with significant fibrosis under approved indications",
+        "correct": true
+      },
+      {
+        "text": "Every ultrasound fatty liver",
+        "correct": false
+      },
+      {
+        "text": "All healthy relatives",
+        "correct": false
+      },
+      {
+        "text": "All decompensated patients automatically",
+        "correct": false
+      }
+    ],
+    "explanation": "Drug eligibility and approvals evolve.",
+    "guideline": "EASL/EASD/EASO 2024; FDA/US product updates checked December 2026\nhttps://doi.org/10.1159/000539371\nhttps://www.fda.gov/drugs/news-events-human-drugs/fda-approves-treatment-serious-liver-disease-known-mash\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e67ea09f-a840-439c-86c8-f98585f978b2\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPMASLD-Q017",
+    "kind": "mcq",
+    "title": "What class does resmetirom belong to?",
+    "scenario": "What class does resmetirom belong to?",
+    "system": "MASLD & MASH",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What class does resmetirom belong to?",
+        "answer": "Thyroid hormone receptor-beta agonist. Use only within current approved specialist indications."
+      }
+    ],
+    "options": [
+      {
+        "text": "Thyroid hormone receptor-beta agonist",
+        "correct": true
+      },
+      {
+        "text": "NS5A inhibitor",
+        "correct": false
+      },
+      {
+        "text": "Loop diuretic",
+        "correct": false
+      },
+      {
+        "text": "Antibiotic",
+        "correct": false
+      }
+    ],
+    "explanation": "Use only within current approved specialist indications.",
+    "guideline": "EASL/EASD/EASO 2024; FDA/US product updates checked December 2026\nhttps://doi.org/10.1159/000539371\nhttps://www.fda.gov/drugs/news-events-human-drugs/fda-approves-treatment-serious-liver-disease-known-mash\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e67ea09f-a840-439c-86c8-f98585f978b2\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPMASLD-Q018",
+    "kind": "mcq",
+    "title": "What is important before obesity/diabetes medication selection?",
+    "scenario": "What is important before obesity/diabetes medication selection?",
+    "system": "MASLD & MASH",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is important before obesity/diabetes medication selection?",
+        "answer": "Comorbidities, fibrosis stage and product-specific contraindications. Metabolic benefits and liver evidence differ by medicine."
+      }
+    ],
+    "options": [
+      {
+        "text": "Comorbidities, fibrosis stage and product-specific contraindications",
+        "correct": true
+      },
+      {
+        "text": "Only skin colour",
+        "correct": false
+      },
+      {
+        "text": "Only blood group",
+        "correct": false
+      },
+      {
+        "text": "No drug review",
+        "correct": false
+      }
+    ],
+    "explanation": "Metabolic benefits and liver evidence differ by medicine.",
+    "guideline": "EASL/EASD/EASO 2024; FDA/US product updates checked December 2026\nhttps://doi.org/10.1159/000539371\nhttps://www.fda.gov/drugs/news-events-human-drugs/fda-approves-treatment-serious-liver-disease-known-mash\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e67ea09f-a840-439c-86c8-f98585f978b2\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPMASLD-Q019",
+    "kind": "mcq",
+    "title": "Is vitamin E appropriate for every MASLD patient?",
+    "scenario": "Is vitamin E appropriate for every MASLD patient?",
+    "system": "MASLD & MASH",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Is vitamin E appropriate for every MASLD patient?",
+        "answer": "No. Benefits and risks apply to selected patients, not all."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes universally",
+        "correct": false
+      },
+      {
+        "text": "Only as emergency therapy",
+        "correct": false
+      },
+      {
+        "text": "It replaces diabetes treatment",
+        "correct": false
+      }
+    ],
+    "explanation": "Benefits and risks apply to selected patients, not all.",
+    "guideline": "EASL/EASD/EASO 2024; FDA/US product updates checked December 2026\nhttps://doi.org/10.1159/000539371\nhttps://www.fda.gov/drugs/news-events-human-drugs/fda-approves-treatment-serious-liver-disease-known-mash\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e67ea09f-a840-439c-86c8-f98585f978b2\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPMASLD-Q020",
+    "kind": "mcq",
+    "title": "Can bariatric surgery benefit suitable patients with obesity and MASLD?",
+    "scenario": "Can bariatric surgery benefit suitable patients with obesity and MASLD?",
+    "system": "MASLD & MASH",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Can bariatric surgery benefit suitable patients with obesity and MASLD?",
+        "answer": "Yes. Cirrhosis requires careful specialist risk evaluation."
+      }
+    ],
+    "options": [
+      {
+        "text": "Yes",
+        "correct": true
+      },
+      {
+        "text": "Never",
+        "correct": false
+      },
+      {
+        "text": "Always in decompensated cirrhosis",
+        "correct": false
+      },
+      {
+        "text": "Without assessment",
+        "correct": false
+      }
+    ],
+    "explanation": "Cirrhosis requires careful specialist risk evaluation.",
+    "guideline": "EASL/EASD/EASO 2024; FDA/US product updates checked December 2026\nhttps://doi.org/10.1159/000539371\nhttps://www.fda.gov/drugs/news-events-human-drugs/fda-approves-treatment-serious-liver-disease-known-mash\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e67ea09f-a840-439c-86c8-f98585f978b2\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPMASLD-Q021",
+    "kind": "mcq",
+    "title": "Which condition makes routine bariatric surgery particularly high risk?",
+    "scenario": "Which condition makes routine bariatric surgery particularly high risk?",
+    "system": "MASLD & MASH",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which condition makes routine bariatric surgery particularly high risk?",
+        "answer": "Decompensated cirrhosis. Consider only specialized pathways when appropriate."
+      }
+    ],
+    "options": [
+      {
+        "text": "Decompensated cirrhosis",
+        "correct": true
+      },
+      {
+        "text": "Mild obesity alone",
+        "correct": false
+      },
+      {
+        "text": "Normal liver tests",
+        "correct": false
+      },
+      {
+        "text": "No fibrosis",
+        "correct": false
+      }
+    ],
+    "explanation": "Consider only specialized pathways when appropriate.",
+    "guideline": "EASL/EASD/EASO 2024; FDA/US product updates checked December 2026\nhttps://doi.org/10.1159/000539371\nhttps://www.fda.gov/drugs/news-events-human-drugs/fda-approves-treatment-serious-liver-disease-known-mash\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e67ea09f-a840-439c-86c8-f98585f978b2\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPMASLD-Q022",
+    "kind": "mcq",
+    "title": "When is liver biopsy considered?",
+    "scenario": "When is liver biopsy considered?",
+    "system": "MASLD & MASH",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "When is liver biopsy considered?",
+        "answer": "Diagnostic uncertainty or when histology changes management. Noninvasive staging often suffices."
+      }
+    ],
+    "options": [
+      {
+        "text": "Diagnostic uncertainty or when histology changes management",
+        "correct": true
+      },
+      {
+        "text": "Every person with obesity",
+        "correct": false
+      },
+      {
+        "text": "Never",
+        "correct": false
+      },
+      {
+        "text": "Only positive anti-HBs",
+        "correct": false
+      }
+    ],
+    "explanation": "Noninvasive staging often suffices.",
+    "guideline": "EASL/EASD/EASO 2024; FDA/US product updates checked December 2026\nhttps://doi.org/10.1159/000539371\nhttps://www.fda.gov/drugs/news-events-human-drugs/fda-approves-treatment-serious-liver-disease-known-mash\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e67ea09f-a840-439c-86c8-f98585f978b2\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPMASLD-Q023",
+    "kind": "mcq",
+    "title": "What stage most strongly predicts liver outcomes?",
+    "scenario": "What stage most strongly predicts liver outcomes?",
+    "system": "MASLD & MASH",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What stage most strongly predicts liver outcomes?",
+        "answer": "Fibrosis stage. Advanced fibrosis drives liver-related risk."
+      }
+    ],
+    "options": [
+      {
+        "text": "Fibrosis stage",
+        "correct": true
+      },
+      {
+        "text": "Eye colour",
+        "correct": false
+      },
+      {
+        "text": "Blood group",
+        "correct": false
+      },
+      {
+        "text": "Single triglyceride value",
+        "correct": false
+      }
+    ],
+    "explanation": "Advanced fibrosis drives liver-related risk.",
+    "guideline": "EASL/EASD/EASO 2024; FDA/US product updates checked December 2026\nhttps://doi.org/10.1159/000539371\nhttps://www.fda.gov/drugs/news-events-human-drugs/fda-approves-treatment-serious-liver-disease-known-mash\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e67ea09f-a840-439c-86c8-f98585f978b2\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPMASLD-Q024",
+    "kind": "mcq",
+    "title": "Does MASH cirrhosis require HCC surveillance?",
+    "scenario": "Does MASH cirrhosis require HCC surveillance?",
+    "system": "MASLD & MASH",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Does MASH cirrhosis require HCC surveillance?",
+        "answer": "Yes. Apply standard cirrhosis surveillance."
+      }
+    ],
+    "options": [
+      {
+        "text": "Yes",
+        "correct": true
+      },
+      {
+        "text": "No",
+        "correct": false
+      },
+      {
+        "text": "Only if ALT high",
+        "correct": false
+      },
+      {
+        "text": "Only if diabetic",
+        "correct": false
+      }
+    ],
+    "explanation": "Apply standard cirrhosis surveillance.",
+    "guideline": "EASL/EASD/EASO 2024; FDA/US product updates checked December 2026\nhttps://doi.org/10.1159/000539371\nhttps://www.fda.gov/drugs/news-events-human-drugs/fda-approves-treatment-serious-liver-disease-known-mash\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e67ea09f-a840-439c-86c8-f98585f978b2\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPMASLD-Q025",
+    "kind": "mcq",
+    "title": "What alcohol advice is appropriate with advanced fibrosis?",
+    "scenario": "What alcohol advice is appropriate with advanced fibrosis?",
+    "system": "MASLD & MASH",
+    "cluster": "Liver diseases",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What alcohol advice is appropriate with advanced fibrosis?",
+        "answer": "Avoid alcohol. Alcohol can compound metabolic liver injury."
+      }
+    ],
+    "options": [
+      {
+        "text": "Avoid alcohol",
+        "correct": true
+      },
+      {
+        "text": "Alcohol is protective",
+        "correct": false
+      },
+      {
+        "text": "Unlimited intake is safe",
+        "correct": false
+      },
+      {
+        "text": "Only spirits matter",
+        "correct": false
+      }
+    ],
+    "explanation": "Alcohol can compound metabolic liver injury.",
+    "guideline": "EASL/EASD/EASO 2024; FDA/US product updates checked December 2026\nhttps://doi.org/10.1159/000539371\nhttps://www.fda.gov/drugs/news-events-human-drugs/fda-approves-treatment-serious-liver-disease-known-mash\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e67ea09f-a840-439c-86c8-f98585f978b2\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  }
+]

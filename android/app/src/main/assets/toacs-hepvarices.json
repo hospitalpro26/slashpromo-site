@@ -1,0 +1,1305 @@
+[
+  {
+    "id": "SV-HEPVARICES-T01",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Varices & portal hypertension · Main topic & pathology",
+    "scenario": "Main topic & pathology",
+    "system": "Varices & portal hypertension",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Main topic & pathology — explain the approach",
+        "answer": "Portal hypertension generates portosystemic collaterals that can bleed catastrophically. Distinguish preventing decompensation/first bleeding, acute haemostasis and preventing rebleeding. NSBBs, endoscopic therapy and TIPS serve different roles. In a bleeding patient, resuscitation, antibiotics and vasoactive therapy start before endoscopic confirmation."
+      },
+      {
+        "question": "Which pressure state drives oesophageal varices?",
+        "answer": "Portal hypertension. Collateral veins form under increased portal pressure."
+      },
+      {
+        "question": "What HVPG defines clinically significant portal hypertension in sinusoidal disease?",
+        "answer": "At least 10 mmHg. CSPH predicts decompensation risk."
+      },
+      {
+        "question": "Which drug can prevent decompensation in suitable compensated cirrhosis with CSPH?",
+        "answer": "Carvedilol. Nonselective beta blockade reduces portal pressure."
+      },
+      {
+        "question": "What additional action distinguishes carvedilol from propranolol?",
+        "answer": "Alpha-1 blockade. This further lowers intrahepatic resistance."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Which pressure state drives oesophageal varices? → Portal hypertension",
+        "correct": true,
+        "explanation": "Correct answer: Portal hypertension. Collateral veins form under increased portal pressure."
+      },
+      {
+        "text": "What HVPG defines clinically significant portal hypertension in sinusoidal disease? → 1 mmHg",
+        "correct": false,
+        "explanation": "Correct answer: At least 10 mmHg. CSPH predicts decompensation risk."
+      },
+      {
+        "text": "Which drug can prevent decompensation in suitable compensated cirrhosis with CSPH? → Carvedilol",
+        "correct": true,
+        "explanation": "Correct answer: Carvedilol. Nonselective beta blockade reduces portal pressure."
+      },
+      {
+        "text": "What additional action distinguishes carvedilol from propranolol? → Pure beta-2 stimulation",
+        "correct": false,
+        "explanation": "Correct answer: Alpha-1 blockade. This further lowers intrahepatic resistance."
+      }
+    ],
+    "guideline": "AASLD portal hypertension guidance 2024\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVARICES-T02",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Varices & portal hypertension · Investigations & diagnosis",
+    "scenario": "Investigations & diagnosis",
+    "system": "Varices & portal hypertension",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is a common portal-hypertension carvedilol starting dose?",
+        "answer": "6.25 mg daily. Increase cautiously, commonly to 12.5 mg/day if tolerated."
+      },
+      {
+        "question": "Which alternative prevents first bleeding in high-risk varices when NSBBs are unsuitable?",
+        "answer": "Endoscopic variceal ligation. EVL is an accepted primary prophylaxis option."
+      },
+      {
+        "question": "What does a red wale mark on a varix suggest?",
+        "answer": "Higher bleeding risk. Size, red signs and liver severity inform risk."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What is a common portal-hypertension carvedilol starting dose? → 6.25 mg daily",
+        "correct": true,
+        "explanation": "Correct answer: 6.25 mg daily. Increase cautiously, commonly to 12.5 mg/day if tolerated."
+      },
+      {
+        "text": "Which alternative prevents first bleeding in high-risk varices when NSBBs are unsuitable? → Routine TIPS in everyone",
+        "correct": false,
+        "explanation": "Correct answer: Endoscopic variceal ligation. EVL is an accepted primary prophylaxis option."
+      },
+      {
+        "text": "What does a red wale mark on a varix suggest? → Higher bleeding risk",
+        "correct": true,
+        "explanation": "Correct answer: Higher bleeding risk. Size, red signs and liver severity inform risk."
+      },
+      {
+        "text": "What is a common portal-hypertension carvedilol starting dose? → 100 mg twice daily",
+        "correct": false,
+        "explanation": "Correct answer: 6.25 mg daily. Increase cautiously, commonly to 12.5 mg/day if tolerated."
+      }
+    ],
+    "guideline": "AASLD portal hypertension guidance 2024\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVARICES-T03",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Varices & portal hypertension · Exam approach",
+    "scenario": "Exam approach",
+    "system": "Varices & portal hypertension",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Exam approach — explain the approach",
+        "answer": "In the exam: ABC and haemodynamic stabilization → restrictive transfusion individualized to shock/comorbidity → antibiotics plus vasoactive drug → endoscopy within 12 hours after stabilization → assess early/rescue TIPS → secondary prophylaxis and transplant review."
+      },
+      {
+        "question": "What is the first priority in suspected acute variceal bleeding?",
+        "answer": "Resuscitation and airway assessment. Stabilize before definitive endoscopic care."
+      },
+      {
+        "question": "What haemoglobin target is commonly used with restrictive transfusion?",
+        "answer": "About 7–9 g/dL, individualized. Overtransfusion may worsen portal pressure; consider shock/comorbidity."
+      },
+      {
+        "question": "When should vasoactive therapy begin?",
+        "answer": "As soon as variceal bleeding is suspected. Do not wait for endoscopic confirmation."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What is the first priority in suspected acute variceal bleeding? → Resuscitation and airway assessment",
+        "correct": true,
+        "explanation": "Correct answer: Resuscitation and airway assessment. Stabilize before definitive endoscopic care."
+      },
+      {
+        "text": "What haemoglobin target is commonly used with restrictive transfusion? → Above 15 g/dL for all",
+        "correct": false,
+        "explanation": "Correct answer: About 7–9 g/dL, individualized. Overtransfusion may worsen portal pressure; consider shock/comorbidity."
+      },
+      {
+        "text": "When should vasoactive therapy begin? → As soon as variceal bleeding is suspected",
+        "correct": true,
+        "explanation": "Correct answer: As soon as variceal bleeding is suspected. Do not wait for endoscopic confirmation."
+      },
+      {
+        "text": "What is the first priority in suspected acute variceal bleeding? → Outpatient ultrasound next month",
+        "correct": false,
+        "explanation": "Correct answer: Resuscitation and airway assessment. Stabilize before definitive endoscopic care."
+      }
+    ],
+    "guideline": "AASLD portal hypertension guidance 2024\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVARICES-T04",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Varices & portal hypertension · Complications & safety",
+    "scenario": "Complications & safety",
+    "system": "Varices & portal hypertension",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is a rescue option for uncontrolled bleeding while arranging definitive therapy?",
+        "answer": "Covered oesophageal stent or balloon tamponade as a short bridge. Bridge devices require expert monitoring and definitive treatment."
+      },
+      {
+        "question": "When should NSBBs be reduced or held in decompensated disease?",
+        "answer": "Persistent hypotension or HRS-AKI. Reassess and restart if haemodynamics recover."
+      },
+      {
+        "question": "Which blood pressure suggests poor NSBB tolerance?",
+        "answer": "Systolic below 90 mmHg or MAP below 65. Clinical context and renal perfusion guide decisions."
+      },
+      {
+        "question": "Do PPIs alone prevent portal hypertensive variceal bleeding?",
+        "answer": "No. PPIs are not portal-pressure therapy."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What is a rescue option for uncontrolled bleeding while arranging definitive therapy? → Covered oesophageal stent or balloon tamponade as a short bridge",
+        "correct": true,
+        "explanation": "Correct answer: Covered oesophageal stent or balloon tamponade as a short bridge. Bridge devices require expert monitoring and definitive treatment."
+      },
+      {
+        "text": "When should NSBBs be reduced or held in decompensated disease? → Any positive HBsAg",
+        "correct": false,
+        "explanation": "Correct answer: Persistent hypotension or HRS-AKI. Reassess and restart if haemodynamics recover."
+      },
+      {
+        "text": "Which blood pressure suggests poor NSBB tolerance? → Systolic below 90 mmHg or MAP below 65",
+        "correct": true,
+        "explanation": "Correct answer: Systolic below 90 mmHg or MAP below 65. Clinical context and renal perfusion guide decisions."
+      },
+      {
+        "text": "Do PPIs alone prevent portal hypertensive variceal bleeding? → Yes",
+        "correct": false,
+        "explanation": "Correct answer: No. PPIs are not portal-pressure therapy."
+      }
+    ],
+    "guideline": "AASLD portal hypertension guidance 2024\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVARICES-T05",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Varices & portal hypertension · Treatment",
+    "scenario": "Treatment",
+    "system": "Varices & portal hypertension",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is a common adult octreotide regimen?",
+        "answer": "50 micrograms IV bolus then 50 micrograms/hour. Check units carefully: micrograms, not milligrams."
+      },
+      {
+        "question": "Why are antibiotics given in acute variceal bleeding?",
+        "answer": "Reduce infection and adverse outcomes. Cirrhotic bleeding carries high infection risk."
+      },
+      {
+        "question": "What is a common antibiotic option in advanced cirrhosis with bleeding?",
+        "answer": "Ceftriaxone 1 g IV daily, usually up to 7 days. Adapt to allergies, local resistance and clinical course."
+      },
+      {
+        "question": "When should endoscopy generally occur after stabilization?",
+        "answer": "Within 12 hours. Urgent assessment enables haemostasis."
+      },
+      {
+        "question": "What is preferred endoscopic therapy for oesophageal variceal bleeding?",
+        "answer": "Band ligation. EVL is standard for oesophageal varices."
+      },
+      {
+        "question": "Which treatment is used for selected bleeding fundal gastric varices?",
+        "answer": "Tissue adhesive or expert endovascular/endoscopic therapy. Anatomy and expertise determine cyanoacrylate, EUS or radiological options."
+      },
+      {
+        "question": "Which high-risk group may benefit from pre-emptive TIPS?",
+        "answer": "Child-Pugh C 10–13 or B above 7 with active bleeding at endoscopy. Apply guideline eligibility and contraindications."
+      },
+      {
+        "question": "What is the usual pre-emptive TIPS window?",
+        "answer": "Within 72 hours, ideally within 24. Early portal decompression can improve outcomes in selected patients."
+      },
+      {
+        "question": "What is a rescue option for uncontrolled bleeding while arranging definitive therapy?",
+        "answer": "Covered oesophageal stent or balloon tamponade as a short bridge. Bridge devices require expert monitoring and definitive treatment."
+      },
+      {
+        "question": "What is standard secondary prophylaxis after oesophageal variceal bleeding?",
+        "answer": "NSBB plus repeated EVL. Combined therapy reduces rebleeding."
+      },
+      {
+        "question": "What is considered after rebleeding despite adequate NSBB plus EVL?",
+        "answer": "TIPS assessment. Recurrent bleeding warrants portal decompression evaluation."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What is a common adult octreotide regimen? → 50 micrograms IV bolus then 50 micrograms/hour",
+        "correct": true,
+        "explanation": "Correct answer: 50 micrograms IV bolus then 50 micrograms/hour. Check units carefully: micrograms, not milligrams."
+      },
+      {
+        "text": "Why are antibiotics given in acute variceal bleeding? → Sterilize the varix mechanically",
+        "correct": false,
+        "explanation": "Correct answer: Reduce infection and adverse outcomes. Cirrhotic bleeding carries high infection risk."
+      },
+      {
+        "text": "What is a common antibiotic option in advanced cirrhosis with bleeding? → Ceftriaxone 1 g IV daily, usually up to 7 days",
+        "correct": true,
+        "explanation": "Correct answer: Ceftriaxone 1 g IV daily, usually up to 7 days. Adapt to allergies, local resistance and clinical course."
+      },
+      {
+        "text": "When should endoscopy generally occur after stabilization? → After 3 weeks",
+        "correct": false,
+        "explanation": "Correct answer: Within 12 hours. Urgent assessment enables haemostasis."
+      }
+    ],
+    "guideline": "AASLD portal hypertension guidance 2024\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVARICES-T06",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Varices & portal hypertension · Follow-up & special situations",
+    "scenario": "Follow-up & special situations",
+    "system": "Varices & portal hypertension",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is standard secondary prophylaxis after oesophageal variceal bleeding?",
+        "answer": "NSBB plus repeated EVL. Combined therapy reduces rebleeding."
+      },
+      {
+        "question": "What is considered after rebleeding despite adequate NSBB plus EVL?",
+        "answer": "TIPS assessment. Recurrent bleeding warrants portal decompression evaluation."
+      },
+      {
+        "question": "When should NSBBs be reduced or held in decompensated disease?",
+        "answer": "Persistent hypotension or HRS-AKI. Reassess and restart if haemodynamics recover."
+      },
+      {
+        "question": "Which blood pressure suggests poor NSBB tolerance?",
+        "answer": "Systolic below 90 mmHg or MAP below 65. Clinical context and renal perfusion guide decisions."
+      },
+      {
+        "question": "Do PPIs alone prevent portal hypertensive variceal bleeding?",
+        "answer": "No. PPIs are not portal-pressure therapy."
+      },
+      {
+        "question": "What does a red wale mark on a varix suggest?",
+        "answer": "Higher bleeding risk. Size, red signs and liver severity inform risk."
+      },
+      {
+        "question": "What remains necessary after successful bleeding control?",
+        "answer": "Cause treatment, nutrition and transplant/decompensation review. Haemostasis addresses an event, not the underlying disease."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What is standard secondary prophylaxis after oesophageal variceal bleeding? → NSBB plus repeated EVL",
+        "correct": true,
+        "explanation": "Correct answer: NSBB plus repeated EVL. Combined therapy reduces rebleeding."
+      },
+      {
+        "text": "What is considered after rebleeding despite adequate NSBB plus EVL? → Stop all care",
+        "correct": false,
+        "explanation": "Correct answer: TIPS assessment. Recurrent bleeding warrants portal decompression evaluation."
+      },
+      {
+        "text": "When should NSBBs be reduced or held in decompensated disease? → Persistent hypotension or HRS-AKI",
+        "correct": true,
+        "explanation": "Correct answer: Persistent hypotension or HRS-AKI. Reassess and restart if haemodynamics recover."
+      },
+      {
+        "text": "Which blood pressure suggests poor NSBB tolerance? → Systolic 125",
+        "correct": false,
+        "explanation": "Correct answer: Systolic below 90 mmHg or MAP below 65. Clinical context and renal perfusion guide decisions."
+      }
+    ],
+    "guideline": "AASLD portal hypertension guidance 2024\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVARICES-T07",
+    "kind": "topic",
+    "section": "guidelines",
+    "title": "Varices & portal hypertension · Guidelines & exam pearls",
+    "scenario": "Guidelines & exam pearls",
+    "system": "Varices & portal hypertension",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which guidance supports this card, and what are its limits?",
+        "answer": "AASLD portal hypertension guidance 2024. Reviewed 1 December 2026. This is a dated study summary, not a claim that every recommendation is universal. Check local availability, contraindications and newer guidance before prescribing.\nhttps://doi.org/10.1097/HEP.0000000000000647"
+      },
+      {
+        "question": "What HVPG defines clinically significant portal hypertension in sinusoidal disease?",
+        "answer": "At least 10 mmHg. CSPH predicts decompensation risk."
+      },
+      {
+        "question": "Which drug can prevent decompensation in suitable compensated cirrhosis with CSPH?",
+        "answer": "Carvedilol. Nonselective beta blockade reduces portal pressure."
+      },
+      {
+        "question": "What additional action distinguishes carvedilol from propranolol?",
+        "answer": "Alpha-1 blockade. This further lowers intrahepatic resistance."
+      },
+      {
+        "question": "What is a common portal-hypertension carvedilol starting dose?",
+        "answer": "6.25 mg daily. Increase cautiously, commonly to 12.5 mg/day if tolerated."
+      },
+      {
+        "question": "Which alternative prevents first bleeding in high-risk varices when NSBBs are unsuitable?",
+        "answer": "Endoscopic variceal ligation. EVL is an accepted primary prophylaxis option."
+      },
+      {
+        "question": "Which high-risk group may benefit from pre-emptive TIPS?",
+        "answer": "Child-Pugh C 10–13 or B above 7 with active bleeding at endoscopy. Apply guideline eligibility and contraindications."
+      },
+      {
+        "question": "What is the usual pre-emptive TIPS window?",
+        "answer": "Within 72 hours, ideally within 24. Early portal decompression can improve outcomes in selected patients."
+      },
+      {
+        "question": "When should NSBBs be reduced or held in decompensated disease?",
+        "answer": "Persistent hypotension or HRS-AKI. Reassess and restart if haemodynamics recover."
+      },
+      {
+        "question": "Which blood pressure suggests poor NSBB tolerance?",
+        "answer": "Systolic below 90 mmHg or MAP below 65. Clinical context and renal perfusion guide decisions."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What HVPG defines clinically significant portal hypertension in sinusoidal disease? → At least 10 mmHg",
+        "correct": true,
+        "explanation": "Correct answer: At least 10 mmHg. CSPH predicts decompensation risk."
+      },
+      {
+        "text": "Which drug can prevent decompensation in suitable compensated cirrhosis with CSPH? → Amlodipine as equivalent",
+        "correct": false,
+        "explanation": "Correct answer: Carvedilol. Nonselective beta blockade reduces portal pressure."
+      },
+      {
+        "text": "What additional action distinguishes carvedilol from propranolol? → Alpha-1 blockade",
+        "correct": true,
+        "explanation": "Correct answer: Alpha-1 blockade. This further lowers intrahepatic resistance."
+      },
+      {
+        "text": "What is a common portal-hypertension carvedilol starting dose? → 100 mg twice daily",
+        "correct": false,
+        "explanation": "Correct answer: 6.25 mg daily. Increase cautiously, commonly to 12.5 mg/day if tolerated."
+      }
+    ],
+    "guideline": "AASLD portal hypertension guidance 2024\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVARICES-Q001",
+    "kind": "mcq",
+    "title": "Which pressure state drives oesophageal varices?",
+    "scenario": "Which pressure state drives oesophageal varices?",
+    "system": "Varices & portal hypertension",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which pressure state drives oesophageal varices?",
+        "answer": "Portal hypertension. Collateral veins form under increased portal pressure."
+      }
+    ],
+    "options": [
+      {
+        "text": "Portal hypertension",
+        "correct": true
+      },
+      {
+        "text": "Systemic hypotension alone",
+        "correct": false
+      },
+      {
+        "text": "Low portal pressure",
+        "correct": false
+      },
+      {
+        "text": "Isolated hypercalcaemia",
+        "correct": false
+      }
+    ],
+    "explanation": "Collateral veins form under increased portal pressure.",
+    "guideline": "AASLD portal hypertension guidance 2024\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVARICES-Q002",
+    "kind": "mcq",
+    "title": "What HVPG defines clinically significant portal hypertension in sinusoidal disease?",
+    "scenario": "What HVPG defines clinically significant portal hypertension in sinusoidal disease?",
+    "system": "Varices & portal hypertension",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What HVPG defines clinically significant portal hypertension in sinusoidal disease?",
+        "answer": "At least 10 mmHg. CSPH predicts decompensation risk."
+      }
+    ],
+    "options": [
+      {
+        "text": "At least 10 mmHg",
+        "correct": true
+      },
+      {
+        "text": "1 mmHg",
+        "correct": false
+      },
+      {
+        "text": "3 mmHg",
+        "correct": false
+      },
+      {
+        "text": "50 mmHg only",
+        "correct": false
+      }
+    ],
+    "explanation": "CSPH predicts decompensation risk.",
+    "guideline": "AASLD portal hypertension guidance 2024\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVARICES-Q003",
+    "kind": "mcq",
+    "title": "Which drug can prevent decompensation in suitable compensated cirrhosis with CSPH?",
+    "scenario": "Which drug can prevent decompensation in suitable compensated cirrhosis with CSPH?",
+    "system": "Varices & portal hypertension",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which drug can prevent decompensation in suitable compensated cirrhosis with CSPH?",
+        "answer": "Carvedilol. Nonselective beta blockade reduces portal pressure."
+      }
+    ],
+    "options": [
+      {
+        "text": "Carvedilol",
+        "correct": true
+      },
+      {
+        "text": "Amlodipine as equivalent",
+        "correct": false
+      },
+      {
+        "text": "Digoxin",
+        "correct": false
+      },
+      {
+        "text": "Furosemide alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Nonselective beta blockade reduces portal pressure.",
+    "guideline": "AASLD portal hypertension guidance 2024\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVARICES-Q004",
+    "kind": "mcq",
+    "title": "What additional action distinguishes carvedilol from propranolol?",
+    "scenario": "What additional action distinguishes carvedilol from propranolol?",
+    "system": "Varices & portal hypertension",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What additional action distinguishes carvedilol from propranolol?",
+        "answer": "Alpha-1 blockade. This further lowers intrahepatic resistance."
+      }
+    ],
+    "options": [
+      {
+        "text": "Alpha-1 blockade",
+        "correct": true
+      },
+      {
+        "text": "Pure beta-2 stimulation",
+        "correct": false
+      },
+      {
+        "text": "Anticoagulation",
+        "correct": false
+      },
+      {
+        "text": "Antiviral activity",
+        "correct": false
+      }
+    ],
+    "explanation": "This further lowers intrahepatic resistance.",
+    "guideline": "AASLD portal hypertension guidance 2024\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVARICES-Q005",
+    "kind": "mcq",
+    "title": "What is a common portal-hypertension carvedilol starting dose?",
+    "scenario": "What is a common portal-hypertension carvedilol starting dose?",
+    "system": "Varices & portal hypertension",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is a common portal-hypertension carvedilol starting dose?",
+        "answer": "6.25 mg daily. Increase cautiously, commonly to 12.5 mg/day if tolerated."
+      }
+    ],
+    "options": [
+      {
+        "text": "6.25 mg daily",
+        "correct": true
+      },
+      {
+        "text": "100 mg twice daily",
+        "correct": false
+      },
+      {
+        "text": "1 g daily",
+        "correct": false
+      },
+      {
+        "text": "50 mg hourly",
+        "correct": false
+      }
+    ],
+    "explanation": "Increase cautiously, commonly to 12.5 mg/day if tolerated.",
+    "guideline": "AASLD portal hypertension guidance 2024\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVARICES-Q006",
+    "kind": "mcq",
+    "title": "Which alternative prevents first bleeding in high-risk varices when NSBBs are unsuitable?",
+    "scenario": "Which alternative prevents first bleeding in high-risk varices when NSBBs are unsuitable?",
+    "system": "Varices & portal hypertension",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which alternative prevents first bleeding in high-risk varices when NSBBs are unsuitable?",
+        "answer": "Endoscopic variceal ligation. EVL is an accepted primary prophylaxis option."
+      }
+    ],
+    "options": [
+      {
+        "text": "Endoscopic variceal ligation",
+        "correct": true
+      },
+      {
+        "text": "Routine TIPS in everyone",
+        "correct": false
+      },
+      {
+        "text": "Antibiotics lifelong for all",
+        "correct": false
+      },
+      {
+        "text": "Biopsy",
+        "correct": false
+      }
+    ],
+    "explanation": "EVL is an accepted primary prophylaxis option.",
+    "guideline": "AASLD portal hypertension guidance 2024\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVARICES-Q007",
+    "kind": "mcq",
+    "title": "What is the first priority in suspected acute variceal bleeding?",
+    "scenario": "What is the first priority in suspected acute variceal bleeding?",
+    "system": "Varices & portal hypertension",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the first priority in suspected acute variceal bleeding?",
+        "answer": "Resuscitation and airway assessment. Stabilize before definitive endoscopic care."
+      }
+    ],
+    "options": [
+      {
+        "text": "Resuscitation and airway assessment",
+        "correct": true
+      },
+      {
+        "text": "Outpatient ultrasound next month",
+        "correct": false
+      },
+      {
+        "text": "Immediate oral iron alone",
+        "correct": false
+      },
+      {
+        "text": "Routine discharge",
+        "correct": false
+      }
+    ],
+    "explanation": "Stabilize before definitive endoscopic care.",
+    "guideline": "AASLD portal hypertension guidance 2024\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVARICES-Q008",
+    "kind": "mcq",
+    "title": "What haemoglobin target is commonly used with restrictive transfusion?",
+    "scenario": "What haemoglobin target is commonly used with restrictive transfusion?",
+    "system": "Varices & portal hypertension",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What haemoglobin target is commonly used with restrictive transfusion?",
+        "answer": "About 7–9 g/dL, individualized. Overtransfusion may worsen portal pressure; consider shock/comorbidity."
+      }
+    ],
+    "options": [
+      {
+        "text": "About 7–9 g/dL, individualized",
+        "correct": true
+      },
+      {
+        "text": "Above 15 g/dL for all",
+        "correct": false
+      },
+      {
+        "text": "Below 3 g/dL",
+        "correct": false
+      },
+      {
+        "text": "Exactly 12 for everyone",
+        "correct": false
+      }
+    ],
+    "explanation": "Overtransfusion may worsen portal pressure; consider shock/comorbidity.",
+    "guideline": "AASLD portal hypertension guidance 2024\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVARICES-Q009",
+    "kind": "mcq",
+    "title": "When should vasoactive therapy begin?",
+    "scenario": "When should vasoactive therapy begin?",
+    "system": "Varices & portal hypertension",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "When should vasoactive therapy begin?",
+        "answer": "As soon as variceal bleeding is suspected. Do not wait for endoscopic confirmation."
+      }
+    ],
+    "options": [
+      {
+        "text": "As soon as variceal bleeding is suspected",
+        "correct": true
+      },
+      {
+        "text": "Only after culture results",
+        "correct": false
+      },
+      {
+        "text": "After 7 days",
+        "correct": false
+      },
+      {
+        "text": "Only after discharge",
+        "correct": false
+      }
+    ],
+    "explanation": "Do not wait for endoscopic confirmation.",
+    "guideline": "AASLD portal hypertension guidance 2024\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVARICES-Q010",
+    "kind": "mcq",
+    "title": "What is a common adult octreotide regimen?",
+    "scenario": "What is a common adult octreotide regimen?",
+    "system": "Varices & portal hypertension",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is a common adult octreotide regimen?",
+        "answer": "50 micrograms IV bolus then 50 micrograms/hour. Check units carefully: micrograms, not milligrams."
+      }
+    ],
+    "options": [
+      {
+        "text": "50 micrograms IV bolus then 50 micrograms/hour",
+        "correct": true
+      },
+      {
+        "text": "50 mg bolus then 50 mg/hour",
+        "correct": false
+      },
+      {
+        "text": "1 g orally",
+        "correct": false
+      },
+      {
+        "text": "One tablet weekly",
+        "correct": false
+      }
+    ],
+    "explanation": "Check units carefully: micrograms, not milligrams.",
+    "guideline": "AASLD portal hypertension guidance 2024\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVARICES-Q011",
+    "kind": "mcq",
+    "title": "Why are antibiotics given in acute variceal bleeding?",
+    "scenario": "Why are antibiotics given in acute variceal bleeding?",
+    "system": "Varices & portal hypertension",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Why are antibiotics given in acute variceal bleeding?",
+        "answer": "Reduce infection and adverse outcomes. Cirrhotic bleeding carries high infection risk."
+      }
+    ],
+    "options": [
+      {
+        "text": "Reduce infection and adverse outcomes",
+        "correct": true
+      },
+      {
+        "text": "Sterilize the varix mechanically",
+        "correct": false
+      },
+      {
+        "text": "Replace endoscopy",
+        "correct": false
+      },
+      {
+        "text": "Treat all HCV",
+        "correct": false
+      }
+    ],
+    "explanation": "Cirrhotic bleeding carries high infection risk.",
+    "guideline": "AASLD portal hypertension guidance 2024\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVARICES-Q012",
+    "kind": "mcq",
+    "title": "What is a common antibiotic option in advanced cirrhosis with bleeding?",
+    "scenario": "What is a common antibiotic option in advanced cirrhosis with bleeding?",
+    "system": "Varices & portal hypertension",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is a common antibiotic option in advanced cirrhosis with bleeding?",
+        "answer": "Ceftriaxone 1 g IV daily, usually up to 7 days. Adapt to allergies, local resistance and clinical course."
+      }
+    ],
+    "options": [
+      {
+        "text": "Ceftriaxone 1 g IV daily, usually up to 7 days",
+        "correct": true
+      },
+      {
+        "text": "Amoxicillin 1 mg once",
+        "correct": false
+      },
+      {
+        "text": "No antibiotics ever",
+        "correct": false
+      },
+      {
+        "text": "Ribavirin",
+        "correct": false
+      }
+    ],
+    "explanation": "Adapt to allergies, local resistance and clinical course.",
+    "guideline": "AASLD portal hypertension guidance 2024\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVARICES-Q013",
+    "kind": "mcq",
+    "title": "When should endoscopy generally occur after stabilization?",
+    "scenario": "When should endoscopy generally occur after stabilization?",
+    "system": "Varices & portal hypertension",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "When should endoscopy generally occur after stabilization?",
+        "answer": "Within 12 hours. Urgent assessment enables haemostasis."
+      }
+    ],
+    "options": [
+      {
+        "text": "Within 12 hours",
+        "correct": true
+      },
+      {
+        "text": "After 3 weeks",
+        "correct": false
+      },
+      {
+        "text": "Only after haemoglobin normalizes",
+        "correct": false
+      },
+      {
+        "text": "Never during admission",
+        "correct": false
+      }
+    ],
+    "explanation": "Urgent assessment enables haemostasis.",
+    "guideline": "AASLD portal hypertension guidance 2024\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVARICES-Q014",
+    "kind": "mcq",
+    "title": "What is preferred endoscopic therapy for oesophageal variceal bleeding?",
+    "scenario": "What is preferred endoscopic therapy for oesophageal variceal bleeding?",
+    "system": "Varices & portal hypertension",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is preferred endoscopic therapy for oesophageal variceal bleeding?",
+        "answer": "Band ligation. EVL is standard for oesophageal varices."
+      }
+    ],
+    "options": [
+      {
+        "text": "Band ligation",
+        "correct": true
+      },
+      {
+        "text": "Routine snare polypectomy",
+        "correct": false
+      },
+      {
+        "text": "Biopsy of the bleeding varix",
+        "correct": false
+      },
+      {
+        "text": "Argon alone for all",
+        "correct": false
+      }
+    ],
+    "explanation": "EVL is standard for oesophageal varices.",
+    "guideline": "AASLD portal hypertension guidance 2024\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVARICES-Q015",
+    "kind": "mcq",
+    "title": "Which treatment is used for selected bleeding fundal gastric varices?",
+    "scenario": "Which treatment is used for selected bleeding fundal gastric varices?",
+    "system": "Varices & portal hypertension",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which treatment is used for selected bleeding fundal gastric varices?",
+        "answer": "Tissue adhesive or expert endovascular/endoscopic therapy. Anatomy and expertise determine cyanoacrylate, EUS or radiological options."
+      }
+    ],
+    "options": [
+      {
+        "text": "Tissue adhesive or expert endovascular/endoscopic therapy",
+        "correct": true
+      },
+      {
+        "text": "Oesophageal banding in every case",
+        "correct": false
+      },
+      {
+        "text": "Liver biopsy",
+        "correct": false
+      },
+      {
+        "text": "Oral antacid alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Anatomy and expertise determine cyanoacrylate, EUS or radiological options.",
+    "guideline": "AASLD portal hypertension guidance 2024\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVARICES-Q016",
+    "kind": "mcq",
+    "title": "Which high-risk group may benefit from pre-emptive TIPS?",
+    "scenario": "Which high-risk group may benefit from pre-emptive TIPS?",
+    "system": "Varices & portal hypertension",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which high-risk group may benefit from pre-emptive TIPS?",
+        "answer": "Child-Pugh C 10–13 or B above 7 with active bleeding at endoscopy. Apply guideline eligibility and contraindications."
+      }
+    ],
+    "options": [
+      {
+        "text": "Child-Pugh C 10–13 or B above 7 with active bleeding at endoscopy",
+        "correct": true
+      },
+      {
+        "text": "Every compensated patient with tiny varices",
+        "correct": false
+      },
+      {
+        "text": "All Child A without bleeding",
+        "correct": false
+      },
+      {
+        "text": "Only antibody-positive patients",
+        "correct": false
+      }
+    ],
+    "explanation": "Apply guideline eligibility and contraindications.",
+    "guideline": "AASLD portal hypertension guidance 2024\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVARICES-Q017",
+    "kind": "mcq",
+    "title": "What is the usual pre-emptive TIPS window?",
+    "scenario": "What is the usual pre-emptive TIPS window?",
+    "system": "Varices & portal hypertension",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the usual pre-emptive TIPS window?",
+        "answer": "Within 72 hours, ideally within 24. Early portal decompression can improve outcomes in selected patients."
+      }
+    ],
+    "options": [
+      {
+        "text": "Within 72 hours, ideally within 24",
+        "correct": true
+      },
+      {
+        "text": "After 6 months",
+        "correct": false
+      },
+      {
+        "text": "Only after 1 year",
+        "correct": false
+      },
+      {
+        "text": "Before any resuscitation",
+        "correct": false
+      }
+    ],
+    "explanation": "Early portal decompression can improve outcomes in selected patients.",
+    "guideline": "AASLD portal hypertension guidance 2024\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVARICES-Q018",
+    "kind": "mcq",
+    "title": "What is a rescue option for uncontrolled bleeding while arranging definitive therapy?",
+    "scenario": "What is a rescue option for uncontrolled bleeding while arranging definitive therapy?",
+    "system": "Varices & portal hypertension",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is a rescue option for uncontrolled bleeding while arranging definitive therapy?",
+        "answer": "Covered oesophageal stent or balloon tamponade as a short bridge. Bridge devices require expert monitoring and definitive treatment."
+      }
+    ],
+    "options": [
+      {
+        "text": "Covered oesophageal stent or balloon tamponade as a short bridge",
+        "correct": true
+      },
+      {
+        "text": "Permanent balloon inflation at home",
+        "correct": false
+      },
+      {
+        "text": "Oral iron alone",
+        "correct": false
+      },
+      {
+        "text": "Routine discharge",
+        "correct": false
+      }
+    ],
+    "explanation": "Bridge devices require expert monitoring and definitive treatment.",
+    "guideline": "AASLD portal hypertension guidance 2024\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVARICES-Q019",
+    "kind": "mcq",
+    "title": "What is standard secondary prophylaxis after oesophageal variceal bleeding?",
+    "scenario": "What is standard secondary prophylaxis after oesophageal variceal bleeding?",
+    "system": "Varices & portal hypertension",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is standard secondary prophylaxis after oesophageal variceal bleeding?",
+        "answer": "NSBB plus repeated EVL. Combined therapy reduces rebleeding."
+      }
+    ],
+    "options": [
+      {
+        "text": "NSBB plus repeated EVL",
+        "correct": true
+      },
+      {
+        "text": "EVL once with no follow-up",
+        "correct": false
+      },
+      {
+        "text": "Aspirin alone",
+        "correct": false
+      },
+      {
+        "text": "Antibiotics alone forever",
+        "correct": false
+      }
+    ],
+    "explanation": "Combined therapy reduces rebleeding.",
+    "guideline": "AASLD portal hypertension guidance 2024\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVARICES-Q020",
+    "kind": "mcq",
+    "title": "What is considered after rebleeding despite adequate NSBB plus EVL?",
+    "scenario": "What is considered after rebleeding despite adequate NSBB plus EVL?",
+    "system": "Varices & portal hypertension",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is considered after rebleeding despite adequate NSBB plus EVL?",
+        "answer": "TIPS assessment. Recurrent bleeding warrants portal decompression evaluation."
+      }
+    ],
+    "options": [
+      {
+        "text": "TIPS assessment",
+        "correct": true
+      },
+      {
+        "text": "Stop all care",
+        "correct": false
+      },
+      {
+        "text": "Double oral iron only",
+        "correct": false
+      },
+      {
+        "text": "Vaccination alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Recurrent bleeding warrants portal decompression evaluation.",
+    "guideline": "AASLD portal hypertension guidance 2024\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVARICES-Q021",
+    "kind": "mcq",
+    "title": "When should NSBBs be reduced or held in decompensated disease?",
+    "scenario": "When should NSBBs be reduced or held in decompensated disease?",
+    "system": "Varices & portal hypertension",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "When should NSBBs be reduced or held in decompensated disease?",
+        "answer": "Persistent hypotension or HRS-AKI. Reassess and restart if haemodynamics recover."
+      }
+    ],
+    "options": [
+      {
+        "text": "Persistent hypotension or HRS-AKI",
+        "correct": true
+      },
+      {
+        "text": "Any positive HBsAg",
+        "correct": false
+      },
+      {
+        "text": "Any stable platelet reduction",
+        "correct": false
+      },
+      {
+        "text": "Any history of vaccination",
+        "correct": false
+      }
+    ],
+    "explanation": "Reassess and restart if haemodynamics recover.",
+    "guideline": "AASLD portal hypertension guidance 2024\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVARICES-Q022",
+    "kind": "mcq",
+    "title": "Which blood pressure suggests poor NSBB tolerance?",
+    "scenario": "Which blood pressure suggests poor NSBB tolerance?",
+    "system": "Varices & portal hypertension",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which blood pressure suggests poor NSBB tolerance?",
+        "answer": "Systolic below 90 mmHg or MAP below 65. Clinical context and renal perfusion guide decisions."
+      }
+    ],
+    "options": [
+      {
+        "text": "Systolic below 90 mmHg or MAP below 65",
+        "correct": true
+      },
+      {
+        "text": "Systolic 125",
+        "correct": false
+      },
+      {
+        "text": "MAP 85",
+        "correct": false
+      },
+      {
+        "text": "Pulse pressure 45 alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Clinical context and renal perfusion guide decisions.",
+    "guideline": "AASLD portal hypertension guidance 2024\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVARICES-Q023",
+    "kind": "mcq",
+    "title": "Do PPIs alone prevent portal hypertensive variceal bleeding?",
+    "scenario": "Do PPIs alone prevent portal hypertensive variceal bleeding?",
+    "system": "Varices & portal hypertension",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Do PPIs alone prevent portal hypertensive variceal bleeding?",
+        "answer": "No. PPIs are not portal-pressure therapy."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes",
+        "correct": false
+      },
+      {
+        "text": "Only in HBV",
+        "correct": false
+      },
+      {
+        "text": "Only in men",
+        "correct": false
+      }
+    ],
+    "explanation": "PPIs are not portal-pressure therapy.",
+    "guideline": "AASLD portal hypertension guidance 2024\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVARICES-Q024",
+    "kind": "mcq",
+    "title": "What does a red wale mark on a varix suggest?",
+    "scenario": "What does a red wale mark on a varix suggest?",
+    "system": "Varices & portal hypertension",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What does a red wale mark on a varix suggest?",
+        "answer": "Higher bleeding risk. Size, red signs and liver severity inform risk."
+      }
+    ],
+    "options": [
+      {
+        "text": "Higher bleeding risk",
+        "correct": true
+      },
+      {
+        "text": "Proof of healing",
+        "correct": false
+      },
+      {
+        "text": "No portal hypertension",
+        "correct": false
+      },
+      {
+        "text": "HCV genotype 3",
+        "correct": false
+      }
+    ],
+    "explanation": "Size, red signs and liver severity inform risk.",
+    "guideline": "AASLD portal hypertension guidance 2024\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPVARICES-Q025",
+    "kind": "mcq",
+    "title": "What remains necessary after successful bleeding control?",
+    "scenario": "What remains necessary after successful bleeding control?",
+    "system": "Varices & portal hypertension",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What remains necessary after successful bleeding control?",
+        "answer": "Cause treatment, nutrition and transplant/decompensation review. Haemostasis addresses an event, not the underlying disease."
+      }
+    ],
+    "options": [
+      {
+        "text": "Cause treatment, nutrition and transplant/decompensation review",
+        "correct": true
+      },
+      {
+        "text": "Discharge without follow-up",
+        "correct": false
+      },
+      {
+        "text": "Stop all antivirals",
+        "correct": false
+      },
+      {
+        "text": "Avoid all protein",
+        "correct": false
+      }
+    ],
+    "explanation": "Haemostasis addresses an event, not the underlying disease.",
+    "guideline": "AASLD portal hypertension guidance 2024\nhttps://doi.org/10.1097/HEP.0000000000000647\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  }
+]

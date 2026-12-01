@@ -1,0 +1,1293 @@
+[
+  {
+    "id": "SV-HEPHRS-T01",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Hepatorenal syndrome & AKI · Main topic & pathology",
+    "scenario": "Main topic & pathology",
+    "system": "Hepatorenal syndrome & AKI",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Main topic & pathology — explain the approach",
+        "answer": "HRS-AKI is a haemodynamic kidney-injury phenotype in cirrhosis with ascites and may coexist with structural disease. The 2024 ADQI/ICA criteria include creatinine and urine-output changes and prompt reassessment after appropriate resuscitation. They do not require a blanket 48-hour albumin challenge. Treat precipitants and use vasoconstrictor/albumin therapy carefully."
+      },
+      {
+        "question": "What setting is required for HRS-AKI under ADQI/ICA 2024 criteria?",
+        "answer": "Cirrhosis with ascites. HRS is a specific cirrhosis-associated AKI phenotype."
+      },
+      {
+        "question": "Which creatinine change meets an AKI criterion?",
+        "answer": "Increase of at least 0.3 mg/dL within 48 hours. Small rises can be clinically important."
+      },
+      {
+        "question": "Which relative creatinine rise meets AKI criteria?",
+        "answer": "At least 50% within 7 days. Compare with an appropriate baseline."
+      },
+      {
+        "question": "Which urine output criterion is included in the 2024 consensus?",
+        "answer": "At most 0.5 mL/kg/hour for at least 6 hours. Urine output complements creatinine assessment."
+      },
+      {
+        "question": "Is a mandatory 48-hour albumin challenge required before every HRS diagnosis?",
+        "answer": "No. The 2024 consensus avoids unnecessary delayed or excessive volume loading."
+      },
+      {
+        "question": "After adequate resuscitation when indicated, what response interval informs HRS-AKI assessment?",
+        "answer": "About 24 hours. Assess promptly for improvement and alternative causes."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What setting is required for HRS-AKI under ADQI/ICA 2024 criteria? → Cirrhosis with ascites",
+        "correct": true,
+        "explanation": "Correct answer: Cirrhosis with ascites. HRS is a specific cirrhosis-associated AKI phenotype."
+      },
+      {
+        "text": "Which creatinine change meets an AKI criterion? → Increase of 0.01 in a year",
+        "correct": false,
+        "explanation": "Correct answer: Increase of at least 0.3 mg/dL within 48 hours. Small rises can be clinically important."
+      },
+      {
+        "text": "Which relative creatinine rise meets AKI criteria? → At least 50% within 7 days",
+        "correct": true,
+        "explanation": "Correct answer: At least 50% within 7 days. Compare with an appropriate baseline."
+      },
+      {
+        "text": "Which urine output criterion is included in the 2024 consensus? → Any nocturia",
+        "correct": false,
+        "explanation": "Correct answer: At most 0.5 mL/kg/hour for at least 6 hours. Urine output complements creatinine assessment."
+      }
+    ],
+    "guideline": "ADQI/ICA 2024 consensus; replaces mandatory 48-hour albumin challenge\nhttps://doi.org/10.1016/j.jhep.2024.03.031\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHRS-T02",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Hepatorenal syndrome & AKI · Investigations & diagnosis",
+    "scenario": "Investigations & diagnosis",
+    "system": "Hepatorenal syndrome & AKI",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which alternative primary cause must be considered?",
+        "answer": "Septic shock or nephrotoxic tubular injury. HRS is not a label for all AKI in cirrhosis."
+      },
+      {
+        "question": "Can HRS-AKI coexist with chronic kidney disease?",
+        "answer": "Yes. Underlying CKD does not automatically exclude HRS."
+      },
+      {
+        "question": "Does proteinuria categorically exclude HRS under newer criteria?",
+        "answer": "No. Mixed structural and haemodynamic injury can coexist."
+      },
+      {
+        "question": "What does renal ultrasound help exclude?",
+        "answer": "Urinary obstruction. Imaging complements urine and clinical assessment."
+      },
+      {
+        "question": "Does low urine sodium alone prove HRS?",
+        "answer": "No. Low sodium excretion occurs in multiple cirrhotic AKI states."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "Which alternative primary cause must be considered? → Septic shock or nephrotoxic tubular injury",
+        "correct": true,
+        "explanation": "Correct answer: Septic shock or nephrotoxic tubular injury. HRS is not a label for all AKI in cirrhosis."
+      },
+      {
+        "text": "Can HRS-AKI coexist with chronic kidney disease? → No",
+        "correct": false,
+        "explanation": "Correct answer: Yes. Underlying CKD does not automatically exclude HRS."
+      },
+      {
+        "text": "Does proteinuria categorically exclude HRS under newer criteria? → No",
+        "correct": true,
+        "explanation": "Correct answer: No. Mixed structural and haemodynamic injury can coexist."
+      },
+      {
+        "text": "What does renal ultrasound help exclude? → Every case of HRS",
+        "correct": false,
+        "explanation": "Correct answer: Urinary obstruction. Imaging complements urine and clinical assessment."
+      }
+    ],
+    "guideline": "ADQI/ICA 2024 consensus; replaces mandatory 48-hour albumin challenge\nhttps://doi.org/10.1016/j.jhep.2024.03.031\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHRS-T03",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Hepatorenal syndrome & AKI · Exam approach",
+    "scenario": "Exam approach",
+    "system": "Hepatorenal syndrome & AKI",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Exam approach — explain the approach",
+        "answer": "In the exam: confirm cirrhosis/ascites and AKI → stop avoidable nephrotoxins and identify infection/bleeding/volume loss → investigate structural/obstructive causes → resuscitate only when indicated and reassess promptly → vasoconstrictor plus tailored albumin → transplant/RRT planning."
+      },
+      {
+        "question": "What circulatory mechanism contributes to HRS?",
+        "answer": "Splanchnic vasodilation with renal vasoconstriction. Reduced effective arterial volume drives neurohumoral activation."
+      },
+      {
+        "question": "Which event commonly precipitates HRS?",
+        "answer": "SBP or another infection. Treat infection and other precipitants promptly."
+      },
+      {
+        "question": "Which drugs should be reviewed urgently in AKI?",
+        "answer": "NSAIDs and other nephrotoxins. Stop avoidable renal insults and reassess diuretics."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What circulatory mechanism contributes to HRS? → Splanchnic vasodilation with renal vasoconstriction",
+        "correct": true,
+        "explanation": "Correct answer: Splanchnic vasodilation with renal vasoconstriction. Reduced effective arterial volume drives neurohumoral activation."
+      },
+      {
+        "text": "Which event commonly precipitates HRS? → Successful vaccination",
+        "correct": false,
+        "explanation": "Correct answer: SBP or another infection. Treat infection and other precipitants promptly."
+      },
+      {
+        "text": "Which drugs should be reviewed urgently in AKI? → NSAIDs and other nephrotoxins",
+        "correct": true,
+        "explanation": "Correct answer: NSAIDs and other nephrotoxins. Stop avoidable renal insults and reassess diuretics."
+      },
+      {
+        "text": "What circulatory mechanism contributes to HRS? → Universal systemic hypertension",
+        "correct": false,
+        "explanation": "Correct answer: Splanchnic vasodilation with renal vasoconstriction. Reduced effective arterial volume drives neurohumoral activation."
+      }
+    ],
+    "guideline": "ADQI/ICA 2024 consensus; replaces mandatory 48-hour albumin challenge\nhttps://doi.org/10.1016/j.jhep.2024.03.031\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHRS-T04",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Hepatorenal syndrome & AKI · Complications & safety",
+    "scenario": "Complications & safety",
+    "system": "Hepatorenal syndrome & AKI",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "How does midodrine plus octreotide compare with preferred regimens?",
+        "answer": "Generally less effective. Use only in appropriate resource-limited circumstances."
+      },
+      {
+        "question": "Which serious terlipressin complication requires oxygen monitoring?",
+        "answer": "Respiratory failure. Hypoxia and fluid overload increase concern."
+      },
+      {
+        "question": "Which condition makes terlipressin especially concerning?",
+        "answer": "Active coronary, mesenteric or peripheral ischaemia. Vasoconstriction can worsen ischaemia."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "How does midodrine plus octreotide compare with preferred regimens? → Generally less effective",
+        "correct": true,
+        "explanation": "Correct answer: Generally less effective. Use only in appropriate resource-limited circumstances."
+      },
+      {
+        "text": "Which serious terlipressin complication requires oxygen monitoring? → Guaranteed alopecia",
+        "correct": false,
+        "explanation": "Correct answer: Respiratory failure. Hypoxia and fluid overload increase concern."
+      },
+      {
+        "text": "Which condition makes terlipressin especially concerning? → Active coronary, mesenteric or peripheral ischaemia",
+        "correct": true,
+        "explanation": "Correct answer: Active coronary, mesenteric or peripheral ischaemia. Vasoconstriction can worsen ischaemia."
+      },
+      {
+        "text": "How does midodrine plus octreotide compare with preferred regimens? → Always superior",
+        "correct": false,
+        "explanation": "Correct answer: Generally less effective. Use only in appropriate resource-limited circumstances."
+      }
+    ],
+    "guideline": "ADQI/ICA 2024 consensus; replaces mandatory 48-hour albumin challenge\nhttps://doi.org/10.1016/j.jhep.2024.03.031\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHRS-T05",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Hepatorenal syndrome & AKI · Treatment",
+    "scenario": "Treatment",
+    "system": "Hepatorenal syndrome & AKI",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is preferred vasoconstrictor therapy where available and appropriate?",
+        "answer": "Terlipressin with carefully titrated albumin. Start after diagnosis while monitoring adverse effects."
+      },
+      {
+        "question": "What is an ICU alternative when terlipressin is unsuitable or unavailable?",
+        "answer": "Norepinephrine with albumin. Requires monitored infusion and expertise."
+      },
+      {
+        "question": "How does midodrine plus octreotide compare with preferred regimens?",
+        "answer": "Generally less effective. Use only in appropriate resource-limited circumstances."
+      },
+      {
+        "question": "Which serious terlipressin complication requires oxygen monitoring?",
+        "answer": "Respiratory failure. Hypoxia and fluid overload increase concern."
+      },
+      {
+        "question": "Which condition makes terlipressin especially concerning?",
+        "answer": "Active coronary, mesenteric or peripheral ischaemia. Vasoconstriction can worsen ischaemia."
+      },
+      {
+        "question": "How should albumin be managed during HRS treatment?",
+        "answer": "Adjust daily to volume status and stop/reduce with overload. Avoid pulmonary oedema."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What is preferred vasoconstrictor therapy where available and appropriate? → Terlipressin with carefully titrated albumin",
+        "correct": true,
+        "explanation": "Correct answer: Terlipressin with carefully titrated albumin. Start after diagnosis while monitoring adverse effects."
+      },
+      {
+        "text": "What is an ICU alternative when terlipressin is unsuitable or unavailable? → Oral nitrate alone",
+        "correct": false,
+        "explanation": "Correct answer: Norepinephrine with albumin. Requires monitored infusion and expertise."
+      },
+      {
+        "text": "How does midodrine plus octreotide compare with preferred regimens? → Generally less effective",
+        "correct": true,
+        "explanation": "Correct answer: Generally less effective. Use only in appropriate resource-limited circumstances."
+      },
+      {
+        "text": "Which serious terlipressin complication requires oxygen monitoring? → Guaranteed alopecia",
+        "correct": false,
+        "explanation": "Correct answer: Respiratory failure. Hypoxia and fluid overload increase concern."
+      }
+    ],
+    "guideline": "ADQI/ICA 2024 consensus; replaces mandatory 48-hour albumin challenge\nhttps://doi.org/10.1016/j.jhep.2024.03.031\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHRS-T06",
+    "kind": "topic",
+    "section": "topic",
+    "title": "Hepatorenal syndrome & AKI · Follow-up & special situations",
+    "scenario": "Follow-up & special situations",
+    "system": "Hepatorenal syndrome & AKI",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is a meaningful treatment response?",
+        "answer": "Improvement in creatinine toward baseline. Follow kidney function, urine output and clinical state."
+      },
+      {
+        "question": "When might renal replacement therapy be required?",
+        "answer": "Refractory hyperkalaemia, acidosis, overload or uraemic complications. Use standard indications within overall goals and transplant planning."
+      },
+      {
+        "question": "What is definitive treatment for suitable HRS patients?",
+        "answer": "Liver transplantation. Some need simultaneous liver–kidney assessment."
+      },
+      {
+        "question": "Does HRS reversal eliminate the need for transplant evaluation?",
+        "answer": "No. Underlying decompensated cirrhosis remains."
+      },
+      {
+        "question": "What is the key exam update in HRS diagnosis?",
+        "answer": "Use 2024 criteria rather than automatically waiting 48 hours for albumin. Recognize current criteria and individualized resuscitation."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What is a meaningful treatment response? → Improvement in creatinine toward baseline",
+        "correct": true,
+        "explanation": "Correct answer: Improvement in creatinine toward baseline. Follow kidney function, urine output and clinical state."
+      },
+      {
+        "text": "When might renal replacement therapy be required? → Any positive HBsAg",
+        "correct": false,
+        "explanation": "Correct answer: Refractory hyperkalaemia, acidosis, overload or uraemic complications. Use standard indications within overall goals and transplant planning."
+      },
+      {
+        "text": "What is definitive treatment for suitable HRS patients? → Liver transplantation",
+        "correct": true,
+        "explanation": "Correct answer: Liver transplantation. Some need simultaneous liver–kidney assessment."
+      },
+      {
+        "text": "Does HRS reversal eliminate the need for transplant evaluation? → Yes always",
+        "correct": false,
+        "explanation": "Correct answer: No. Underlying decompensated cirrhosis remains."
+      }
+    ],
+    "guideline": "ADQI/ICA 2024 consensus; replaces mandatory 48-hour albumin challenge\nhttps://doi.org/10.1016/j.jhep.2024.03.031\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHRS-T07",
+    "kind": "topic",
+    "section": "guidelines",
+    "title": "Hepatorenal syndrome & AKI · Guidelines & exam pearls",
+    "scenario": "Guidelines & exam pearls",
+    "system": "Hepatorenal syndrome & AKI",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which guidance supports this card, and what are its limits?",
+        "answer": "ADQI/ICA 2024 consensus; replaces mandatory 48-hour albumin challenge. Reviewed 1 December 2026. This is a dated study summary, not a claim that every recommendation is universal. Check local availability, contraindications and newer guidance before prescribing.\nhttps://doi.org/10.1016/j.jhep.2024.03.031"
+      },
+      {
+        "question": "What setting is required for HRS-AKI under ADQI/ICA 2024 criteria?",
+        "answer": "Cirrhosis with ascites. HRS is a specific cirrhosis-associated AKI phenotype."
+      },
+      {
+        "question": "Which creatinine change meets an AKI criterion?",
+        "answer": "Increase of at least 0.3 mg/dL within 48 hours. Small rises can be clinically important."
+      },
+      {
+        "question": "Which relative creatinine rise meets AKI criteria?",
+        "answer": "At least 50% within 7 days. Compare with an appropriate baseline."
+      },
+      {
+        "question": "Which urine output criterion is included in the 2024 consensus?",
+        "answer": "At most 0.5 mL/kg/hour for at least 6 hours. Urine output complements creatinine assessment."
+      },
+      {
+        "question": "Is a mandatory 48-hour albumin challenge required before every HRS diagnosis?",
+        "answer": "No. The 2024 consensus avoids unnecessary delayed or excessive volume loading."
+      },
+      {
+        "question": "After adequate resuscitation when indicated, what response interval informs HRS-AKI assessment?",
+        "answer": "About 24 hours. Assess promptly for improvement and alternative causes."
+      },
+      {
+        "question": "Which alternative primary cause must be considered?",
+        "answer": "Septic shock or nephrotoxic tubular injury. HRS is not a label for all AKI in cirrhosis."
+      },
+      {
+        "question": "Can HRS-AKI coexist with chronic kidney disease?",
+        "answer": "Yes. Underlying CKD does not automatically exclude HRS."
+      },
+      {
+        "question": "Does proteinuria categorically exclude HRS under newer criteria?",
+        "answer": "No. Mixed structural and haemodynamic injury can coexist."
+      },
+      {
+        "question": "What is the key exam update in HRS diagnosis?",
+        "answer": "Use 2024 criteria rather than automatically waiting 48 hours for albumin. Recognize current criteria and individualized resuscitation."
+      }
+    ],
+    "challengePrompt": "Select every correct pairing. Some options deliberately contain an exam trap.",
+    "challenge": [
+      {
+        "text": "What setting is required for HRS-AKI under ADQI/ICA 2024 criteria? → Cirrhosis with ascites",
+        "correct": true,
+        "explanation": "Correct answer: Cirrhosis with ascites. HRS is a specific cirrhosis-associated AKI phenotype."
+      },
+      {
+        "text": "Which creatinine change meets an AKI criterion? → Increase of 0.01 in a year",
+        "correct": false,
+        "explanation": "Correct answer: Increase of at least 0.3 mg/dL within 48 hours. Small rises can be clinically important."
+      },
+      {
+        "text": "Which relative creatinine rise meets AKI criteria? → At least 50% within 7 days",
+        "correct": true,
+        "explanation": "Correct answer: At least 50% within 7 days. Compare with an appropriate baseline."
+      },
+      {
+        "text": "Which urine output criterion is included in the 2024 consensus? → Any nocturia",
+        "correct": false,
+        "explanation": "Correct answer: At most 0.5 mL/kg/hour for at least 6 hours. Urine output complements creatinine assessment."
+      }
+    ],
+    "guideline": "ADQI/ICA 2024 consensus; replaces mandatory 48-hour albumin challenge\nhttps://doi.org/10.1016/j.jhep.2024.03.031\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHRS-Q001",
+    "kind": "mcq",
+    "title": "What setting is required for HRS-AKI under ADQI/ICA 2024 criteria?",
+    "scenario": "What setting is required for HRS-AKI under ADQI/ICA 2024 criteria?",
+    "system": "Hepatorenal syndrome & AKI",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What setting is required for HRS-AKI under ADQI/ICA 2024 criteria?",
+        "answer": "Cirrhosis with ascites. HRS is a specific cirrhosis-associated AKI phenotype."
+      }
+    ],
+    "options": [
+      {
+        "text": "Cirrhosis with ascites",
+        "correct": true
+      },
+      {
+        "text": "Any isolated ALT rise",
+        "correct": false
+      },
+      {
+        "text": "Only kidney stones",
+        "correct": false
+      },
+      {
+        "text": "HBsAg positivity alone",
+        "correct": false
+      }
+    ],
+    "explanation": "HRS is a specific cirrhosis-associated AKI phenotype.",
+    "guideline": "ADQI/ICA 2024 consensus; replaces mandatory 48-hour albumin challenge\nhttps://doi.org/10.1016/j.jhep.2024.03.031\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHRS-Q002",
+    "kind": "mcq",
+    "title": "Which creatinine change meets an AKI criterion?",
+    "scenario": "Which creatinine change meets an AKI criterion?",
+    "system": "Hepatorenal syndrome & AKI",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which creatinine change meets an AKI criterion?",
+        "answer": "Increase of at least 0.3 mg/dL within 48 hours. Small rises can be clinically important."
+      }
+    ],
+    "options": [
+      {
+        "text": "Increase of at least 0.3 mg/dL within 48 hours",
+        "correct": true
+      },
+      {
+        "text": "Increase of 0.01 in a year",
+        "correct": false
+      },
+      {
+        "text": "Any value above zero",
+        "correct": false
+      },
+      {
+        "text": "Only creatinine above 5",
+        "correct": false
+      }
+    ],
+    "explanation": "Small rises can be clinically important.",
+    "guideline": "ADQI/ICA 2024 consensus; replaces mandatory 48-hour albumin challenge\nhttps://doi.org/10.1016/j.jhep.2024.03.031\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHRS-Q003",
+    "kind": "mcq",
+    "title": "Which relative creatinine rise meets AKI criteria?",
+    "scenario": "Which relative creatinine rise meets AKI criteria?",
+    "system": "Hepatorenal syndrome & AKI",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which relative creatinine rise meets AKI criteria?",
+        "answer": "At least 50% within 7 days. Compare with an appropriate baseline."
+      }
+    ],
+    "options": [
+      {
+        "text": "At least 50% within 7 days",
+        "correct": true
+      },
+      {
+        "text": "5% in 10 years",
+        "correct": false
+      },
+      {
+        "text": "Only doubling in 1 hour",
+        "correct": false
+      },
+      {
+        "text": "Any 1% change",
+        "correct": false
+      }
+    ],
+    "explanation": "Compare with an appropriate baseline.",
+    "guideline": "ADQI/ICA 2024 consensus; replaces mandatory 48-hour albumin challenge\nhttps://doi.org/10.1016/j.jhep.2024.03.031\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHRS-Q004",
+    "kind": "mcq",
+    "title": "Which urine output criterion is included in the 2024 consensus?",
+    "scenario": "Which urine output criterion is included in the 2024 consensus?",
+    "system": "Hepatorenal syndrome & AKI",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which urine output criterion is included in the 2024 consensus?",
+        "answer": "At most 0.5 mL/kg/hour for at least 6 hours. Urine output complements creatinine assessment."
+      }
+    ],
+    "options": [
+      {
+        "text": "At most 0.5 mL/kg/hour for at least 6 hours",
+        "correct": true
+      },
+      {
+        "text": "Any nocturia",
+        "correct": false
+      },
+      {
+        "text": "More than 3 L/day",
+        "correct": false
+      },
+      {
+        "text": "Only anuria for 1 month",
+        "correct": false
+      }
+    ],
+    "explanation": "Urine output complements creatinine assessment.",
+    "guideline": "ADQI/ICA 2024 consensus; replaces mandatory 48-hour albumin challenge\nhttps://doi.org/10.1016/j.jhep.2024.03.031\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHRS-Q005",
+    "kind": "mcq",
+    "title": "Is a mandatory 48-hour albumin challenge required before every HRS diagnosis?",
+    "scenario": "Is a mandatory 48-hour albumin challenge required before every HRS diagnosis?",
+    "system": "Hepatorenal syndrome & AKI",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Is a mandatory 48-hour albumin challenge required before every HRS diagnosis?",
+        "answer": "No. The 2024 consensus avoids unnecessary delayed or excessive volume loading."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes universally",
+        "correct": false
+      },
+      {
+        "text": "Only if already overloaded",
+        "correct": false
+      },
+      {
+        "text": "Only if pulmonary oedema exists",
+        "correct": false
+      }
+    ],
+    "explanation": "The 2024 consensus avoids unnecessary delayed or excessive volume loading.",
+    "guideline": "ADQI/ICA 2024 consensus; replaces mandatory 48-hour albumin challenge\nhttps://doi.org/10.1016/j.jhep.2024.03.031\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHRS-Q006",
+    "kind": "mcq",
+    "title": "After adequate resuscitation when indicated, what response interval informs HRS-AKI assessment?",
+    "scenario": "After adequate resuscitation when indicated, what response interval informs HRS-AKI assessment?",
+    "system": "Hepatorenal syndrome & AKI",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "After adequate resuscitation when indicated, what response interval informs HRS-AKI assessment?",
+        "answer": "About 24 hours. Assess promptly for improvement and alternative causes."
+      }
+    ],
+    "options": [
+      {
+        "text": "About 24 hours",
+        "correct": true
+      },
+      {
+        "text": "One year",
+        "correct": false
+      },
+      {
+        "text": "One month",
+        "correct": false
+      },
+      {
+        "text": "Six weeks",
+        "correct": false
+      }
+    ],
+    "explanation": "Assess promptly for improvement and alternative causes.",
+    "guideline": "ADQI/ICA 2024 consensus; replaces mandatory 48-hour albumin challenge\nhttps://doi.org/10.1016/j.jhep.2024.03.031\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHRS-Q007",
+    "kind": "mcq",
+    "title": "Which alternative primary cause must be considered?",
+    "scenario": "Which alternative primary cause must be considered?",
+    "system": "Hepatorenal syndrome & AKI",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which alternative primary cause must be considered?",
+        "answer": "Septic shock or nephrotoxic tubular injury. HRS is not a label for all AKI in cirrhosis."
+      }
+    ],
+    "options": [
+      {
+        "text": "Septic shock or nephrotoxic tubular injury",
+        "correct": true
+      },
+      {
+        "text": "Corrected myopia",
+        "correct": false
+      },
+      {
+        "text": "Vaccination alone",
+        "correct": false
+      },
+      {
+        "text": "Mild eczema",
+        "correct": false
+      }
+    ],
+    "explanation": "HRS is not a label for all AKI in cirrhosis.",
+    "guideline": "ADQI/ICA 2024 consensus; replaces mandatory 48-hour albumin challenge\nhttps://doi.org/10.1016/j.jhep.2024.03.031\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHRS-Q008",
+    "kind": "mcq",
+    "title": "Can HRS-AKI coexist with chronic kidney disease?",
+    "scenario": "Can HRS-AKI coexist with chronic kidney disease?",
+    "system": "Hepatorenal syndrome & AKI",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Can HRS-AKI coexist with chronic kidney disease?",
+        "answer": "Yes. Underlying CKD does not automatically exclude HRS."
+      }
+    ],
+    "options": [
+      {
+        "text": "Yes",
+        "correct": true
+      },
+      {
+        "text": "No",
+        "correct": false
+      },
+      {
+        "text": "Only if no ascites",
+        "correct": false
+      },
+      {
+        "text": "Only after transplantation",
+        "correct": false
+      }
+    ],
+    "explanation": "Underlying CKD does not automatically exclude HRS.",
+    "guideline": "ADQI/ICA 2024 consensus; replaces mandatory 48-hour albumin challenge\nhttps://doi.org/10.1016/j.jhep.2024.03.031\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHRS-Q009",
+    "kind": "mcq",
+    "title": "Does proteinuria categorically exclude HRS under newer criteria?",
+    "scenario": "Does proteinuria categorically exclude HRS under newer criteria?",
+    "system": "Hepatorenal syndrome & AKI",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Does proteinuria categorically exclude HRS under newer criteria?",
+        "answer": "No. Mixed structural and haemodynamic injury can coexist."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes in every case",
+        "correct": false
+      },
+      {
+        "text": "Only trace protein excludes it",
+        "correct": false
+      },
+      {
+        "text": "Only in women",
+        "correct": false
+      }
+    ],
+    "explanation": "Mixed structural and haemodynamic injury can coexist.",
+    "guideline": "ADQI/ICA 2024 consensus; replaces mandatory 48-hour albumin challenge\nhttps://doi.org/10.1016/j.jhep.2024.03.031\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHRS-Q010",
+    "kind": "mcq",
+    "title": "What circulatory mechanism contributes to HRS?",
+    "scenario": "What circulatory mechanism contributes to HRS?",
+    "system": "Hepatorenal syndrome & AKI",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What circulatory mechanism contributes to HRS?",
+        "answer": "Splanchnic vasodilation with renal vasoconstriction. Reduced effective arterial volume drives neurohumoral activation."
+      }
+    ],
+    "options": [
+      {
+        "text": "Splanchnic vasodilation with renal vasoconstriction",
+        "correct": true
+      },
+      {
+        "text": "Universal systemic hypertension",
+        "correct": false
+      },
+      {
+        "text": "Renal artery aneurysm in all",
+        "correct": false
+      },
+      {
+        "text": "Excess effective arterial filling",
+        "correct": false
+      }
+    ],
+    "explanation": "Reduced effective arterial volume drives neurohumoral activation.",
+    "guideline": "ADQI/ICA 2024 consensus; replaces mandatory 48-hour albumin challenge\nhttps://doi.org/10.1016/j.jhep.2024.03.031\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHRS-Q011",
+    "kind": "mcq",
+    "title": "Which event commonly precipitates HRS?",
+    "scenario": "Which event commonly precipitates HRS?",
+    "system": "Hepatorenal syndrome & AKI",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which event commonly precipitates HRS?",
+        "answer": "SBP or another infection. Treat infection and other precipitants promptly."
+      }
+    ],
+    "options": [
+      {
+        "text": "SBP or another infection",
+        "correct": true
+      },
+      {
+        "text": "Successful vaccination",
+        "correct": false
+      },
+      {
+        "text": "Normal hydration",
+        "correct": false
+      },
+      {
+        "text": "Corrected anaemia alone",
+        "correct": false
+      }
+    ],
+    "explanation": "Treat infection and other precipitants promptly.",
+    "guideline": "ADQI/ICA 2024 consensus; replaces mandatory 48-hour albumin challenge\nhttps://doi.org/10.1016/j.jhep.2024.03.031\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHRS-Q012",
+    "kind": "mcq",
+    "title": "Which drugs should be reviewed urgently in AKI?",
+    "scenario": "Which drugs should be reviewed urgently in AKI?",
+    "system": "Hepatorenal syndrome & AKI",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which drugs should be reviewed urgently in AKI?",
+        "answer": "NSAIDs and other nephrotoxins. Stop avoidable renal insults and reassess diuretics."
+      }
+    ],
+    "options": [
+      {
+        "text": "NSAIDs and other nephrotoxins",
+        "correct": true
+      },
+      {
+        "text": "Only eye drops",
+        "correct": false
+      },
+      {
+        "text": "Only vaccines",
+        "correct": false
+      },
+      {
+        "text": "Only vitamins",
+        "correct": false
+      }
+    ],
+    "explanation": "Stop avoidable renal insults and reassess diuretics.",
+    "guideline": "ADQI/ICA 2024 consensus; replaces mandatory 48-hour albumin challenge\nhttps://doi.org/10.1016/j.jhep.2024.03.031\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHRS-Q013",
+    "kind": "mcq",
+    "title": "What does renal ultrasound help exclude?",
+    "scenario": "What does renal ultrasound help exclude?",
+    "system": "Hepatorenal syndrome & AKI",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What does renal ultrasound help exclude?",
+        "answer": "Urinary obstruction. Imaging complements urine and clinical assessment."
+      }
+    ],
+    "options": [
+      {
+        "text": "Urinary obstruction",
+        "correct": true
+      },
+      {
+        "text": "Every case of HRS",
+        "correct": false
+      },
+      {
+        "text": "All glomerulonephritis",
+        "correct": false
+      },
+      {
+        "text": "All sepsis",
+        "correct": false
+      }
+    ],
+    "explanation": "Imaging complements urine and clinical assessment.",
+    "guideline": "ADQI/ICA 2024 consensus; replaces mandatory 48-hour albumin challenge\nhttps://doi.org/10.1016/j.jhep.2024.03.031\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHRS-Q014",
+    "kind": "mcq",
+    "title": "Does low urine sodium alone prove HRS?",
+    "scenario": "Does low urine sodium alone prove HRS?",
+    "system": "Hepatorenal syndrome & AKI",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Does low urine sodium alone prove HRS?",
+        "answer": "No. Low sodium excretion occurs in multiple cirrhotic AKI states."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes",
+        "correct": false
+      },
+      {
+        "text": "Only below 100",
+        "correct": false
+      },
+      {
+        "text": "Only after furosemide",
+        "correct": false
+      }
+    ],
+    "explanation": "Low sodium excretion occurs in multiple cirrhotic AKI states.",
+    "guideline": "ADQI/ICA 2024 consensus; replaces mandatory 48-hour albumin challenge\nhttps://doi.org/10.1016/j.jhep.2024.03.031\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHRS-Q015",
+    "kind": "mcq",
+    "title": "What is preferred vasoconstrictor therapy where available and appropriate?",
+    "scenario": "What is preferred vasoconstrictor therapy where available and appropriate?",
+    "system": "Hepatorenal syndrome & AKI",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is preferred vasoconstrictor therapy where available and appropriate?",
+        "answer": "Terlipressin with carefully titrated albumin. Start after diagnosis while monitoring adverse effects."
+      }
+    ],
+    "options": [
+      {
+        "text": "Terlipressin with carefully titrated albumin",
+        "correct": true
+      },
+      {
+        "text": "Amlodipine",
+        "correct": false
+      },
+      {
+        "text": "Furosemide alone",
+        "correct": false
+      },
+      {
+        "text": "Ibuprofen",
+        "correct": false
+      }
+    ],
+    "explanation": "Start after diagnosis while monitoring adverse effects.",
+    "guideline": "ADQI/ICA 2024 consensus; replaces mandatory 48-hour albumin challenge\nhttps://doi.org/10.1016/j.jhep.2024.03.031\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHRS-Q016",
+    "kind": "mcq",
+    "title": "What is an ICU alternative when terlipressin is unsuitable or unavailable?",
+    "scenario": "What is an ICU alternative when terlipressin is unsuitable or unavailable?",
+    "system": "Hepatorenal syndrome & AKI",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is an ICU alternative when terlipressin is unsuitable or unavailable?",
+        "answer": "Norepinephrine with albumin. Requires monitored infusion and expertise."
+      }
+    ],
+    "options": [
+      {
+        "text": "Norepinephrine with albumin",
+        "correct": true
+      },
+      {
+        "text": "Oral nitrate alone",
+        "correct": false
+      },
+      {
+        "text": "Dopamine for every patient",
+        "correct": false
+      },
+      {
+        "text": "Aspirin",
+        "correct": false
+      }
+    ],
+    "explanation": "Requires monitored infusion and expertise.",
+    "guideline": "ADQI/ICA 2024 consensus; replaces mandatory 48-hour albumin challenge\nhttps://doi.org/10.1016/j.jhep.2024.03.031\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHRS-Q017",
+    "kind": "mcq",
+    "title": "How does midodrine plus octreotide compare with preferred regimens?",
+    "scenario": "How does midodrine plus octreotide compare with preferred regimens?",
+    "system": "Hepatorenal syndrome & AKI",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "How does midodrine plus octreotide compare with preferred regimens?",
+        "answer": "Generally less effective. Use only in appropriate resource-limited circumstances."
+      }
+    ],
+    "options": [
+      {
+        "text": "Generally less effective",
+        "correct": true
+      },
+      {
+        "text": "Always superior",
+        "correct": false
+      },
+      {
+        "text": "Curative after one dose",
+        "correct": false
+      },
+      {
+        "text": "Never affects blood pressure",
+        "correct": false
+      }
+    ],
+    "explanation": "Use only in appropriate resource-limited circumstances.",
+    "guideline": "ADQI/ICA 2024 consensus; replaces mandatory 48-hour albumin challenge\nhttps://doi.org/10.1016/j.jhep.2024.03.031\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHRS-Q018",
+    "kind": "mcq",
+    "title": "Which serious terlipressin complication requires oxygen monitoring?",
+    "scenario": "Which serious terlipressin complication requires oxygen monitoring?",
+    "system": "Hepatorenal syndrome & AKI",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which serious terlipressin complication requires oxygen monitoring?",
+        "answer": "Respiratory failure. Hypoxia and fluid overload increase concern."
+      }
+    ],
+    "options": [
+      {
+        "text": "Respiratory failure",
+        "correct": true
+      },
+      {
+        "text": "Guaranteed alopecia",
+        "correct": false
+      },
+      {
+        "text": "Cataract in all",
+        "correct": false
+      },
+      {
+        "text": "Selective deafness",
+        "correct": false
+      }
+    ],
+    "explanation": "Hypoxia and fluid overload increase concern.",
+    "guideline": "ADQI/ICA 2024 consensus; replaces mandatory 48-hour albumin challenge\nhttps://doi.org/10.1016/j.jhep.2024.03.031\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHRS-Q019",
+    "kind": "mcq",
+    "title": "Which condition makes terlipressin especially concerning?",
+    "scenario": "Which condition makes terlipressin especially concerning?",
+    "system": "Hepatorenal syndrome & AKI",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Which condition makes terlipressin especially concerning?",
+        "answer": "Active coronary, mesenteric or peripheral ischaemia. Vasoconstriction can worsen ischaemia."
+      }
+    ],
+    "options": [
+      {
+        "text": "Active coronary, mesenteric or peripheral ischaemia",
+        "correct": true
+      },
+      {
+        "text": "Stable myopia",
+        "correct": false
+      },
+      {
+        "text": "Mild eczema",
+        "correct": false
+      },
+      {
+        "text": "Past appendicectomy",
+        "correct": false
+      }
+    ],
+    "explanation": "Vasoconstriction can worsen ischaemia.",
+    "guideline": "ADQI/ICA 2024 consensus; replaces mandatory 48-hour albumin challenge\nhttps://doi.org/10.1016/j.jhep.2024.03.031\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHRS-Q020",
+    "kind": "mcq",
+    "title": "How should albumin be managed during HRS treatment?",
+    "scenario": "How should albumin be managed during HRS treatment?",
+    "system": "Hepatorenal syndrome & AKI",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "How should albumin be managed during HRS treatment?",
+        "answer": "Adjust daily to volume status and stop/reduce with overload. Avoid pulmonary oedema."
+      }
+    ],
+    "options": [
+      {
+        "text": "Adjust daily to volume status and stop/reduce with overload",
+        "correct": true
+      },
+      {
+        "text": "Give unlimited volume",
+        "correct": false
+      },
+      {
+        "text": "Never assess lungs",
+        "correct": false
+      },
+      {
+        "text": "Use only serum albumin target",
+        "correct": false
+      }
+    ],
+    "explanation": "Avoid pulmonary oedema.",
+    "guideline": "ADQI/ICA 2024 consensus; replaces mandatory 48-hour albumin challenge\nhttps://doi.org/10.1016/j.jhep.2024.03.031\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHRS-Q021",
+    "kind": "mcq",
+    "title": "What is a meaningful treatment response?",
+    "scenario": "What is a meaningful treatment response?",
+    "system": "Hepatorenal syndrome & AKI",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is a meaningful treatment response?",
+        "answer": "Improvement in creatinine toward baseline. Follow kidney function, urine output and clinical state."
+      }
+    ],
+    "options": [
+      {
+        "text": "Improvement in creatinine toward baseline",
+        "correct": true
+      },
+      {
+        "text": "Anti-HBs positivity",
+        "correct": false
+      },
+      {
+        "text": "AFP reduction alone",
+        "correct": false
+      },
+      {
+        "text": "Higher ammonia",
+        "correct": false
+      }
+    ],
+    "explanation": "Follow kidney function, urine output and clinical state.",
+    "guideline": "ADQI/ICA 2024 consensus; replaces mandatory 48-hour albumin challenge\nhttps://doi.org/10.1016/j.jhep.2024.03.031\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHRS-Q022",
+    "kind": "mcq",
+    "title": "When might renal replacement therapy be required?",
+    "scenario": "When might renal replacement therapy be required?",
+    "system": "Hepatorenal syndrome & AKI",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "When might renal replacement therapy be required?",
+        "answer": "Refractory hyperkalaemia, acidosis, overload or uraemic complications. Use standard indications within overall goals and transplant planning."
+      }
+    ],
+    "options": [
+      {
+        "text": "Refractory hyperkalaemia, acidosis, overload or uraemic complications",
+        "correct": true
+      },
+      {
+        "text": "Any positive HBsAg",
+        "correct": false
+      },
+      {
+        "text": "Any low albumin",
+        "correct": false
+      },
+      {
+        "text": "Any mild ALT rise",
+        "correct": false
+      }
+    ],
+    "explanation": "Use standard indications within overall goals and transplant planning.",
+    "guideline": "ADQI/ICA 2024 consensus; replaces mandatory 48-hour albumin challenge\nhttps://doi.org/10.1016/j.jhep.2024.03.031\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHRS-Q023",
+    "kind": "mcq",
+    "title": "What is definitive treatment for suitable HRS patients?",
+    "scenario": "What is definitive treatment for suitable HRS patients?",
+    "system": "Hepatorenal syndrome & AKI",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is definitive treatment for suitable HRS patients?",
+        "answer": "Liver transplantation. Some need simultaneous liver–kidney assessment."
+      }
+    ],
+    "options": [
+      {
+        "text": "Liver transplantation",
+        "correct": true
+      },
+      {
+        "text": "Lifelong NSAIDs",
+        "correct": false
+      },
+      {
+        "text": "Kidney biopsy in every case",
+        "correct": false
+      },
+      {
+        "text": "No possible therapy",
+        "correct": false
+      }
+    ],
+    "explanation": "Some need simultaneous liver–kidney assessment.",
+    "guideline": "ADQI/ICA 2024 consensus; replaces mandatory 48-hour albumin challenge\nhttps://doi.org/10.1016/j.jhep.2024.03.031\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHRS-Q024",
+    "kind": "mcq",
+    "title": "Does HRS reversal eliminate the need for transplant evaluation?",
+    "scenario": "Does HRS reversal eliminate the need for transplant evaluation?",
+    "system": "Hepatorenal syndrome & AKI",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Does HRS reversal eliminate the need for transplant evaluation?",
+        "answer": "No. Underlying decompensated cirrhosis remains."
+      }
+    ],
+    "options": [
+      {
+        "text": "No",
+        "correct": true
+      },
+      {
+        "text": "Yes always",
+        "correct": false
+      },
+      {
+        "text": "Only if urine sodium rises",
+        "correct": false
+      },
+      {
+        "text": "Only if ascites persists",
+        "correct": false
+      }
+    ],
+    "explanation": "Underlying decompensated cirrhosis remains.",
+    "guideline": "ADQI/ICA 2024 consensus; replaces mandatory 48-hour albumin challenge\nhttps://doi.org/10.1016/j.jhep.2024.03.031\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  },
+  {
+    "id": "SV-HEPHRS-Q025",
+    "kind": "mcq",
+    "title": "What is the key exam update in HRS diagnosis?",
+    "scenario": "What is the key exam update in HRS diagnosis?",
+    "system": "Hepatorenal syndrome & AKI",
+    "cluster": "Cirrhosis & emergencies",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is the key exam update in HRS diagnosis?",
+        "answer": "Use 2024 criteria rather than automatically waiting 48 hours for albumin. Recognize current criteria and individualized resuscitation."
+      }
+    ],
+    "options": [
+      {
+        "text": "Use 2024 criteria rather than automatically waiting 48 hours for albumin",
+        "correct": true
+      },
+      {
+        "text": "Require creatinine above 10",
+        "correct": false
+      },
+      {
+        "text": "Exclude every patient with CKD",
+        "correct": false
+      },
+      {
+        "text": "Ignore urine output",
+        "correct": false
+      }
+    ],
+    "explanation": "Recognize current criteria and individualized resuscitation.",
+    "guideline": "ADQI/ICA 2024 consensus; replaces mandatory 48-hour albumin challenge\nhttps://doi.org/10.1016/j.jhep.2024.03.031\nReviewed 1 December 2026. Adult exam revision; individual treatment requires local guidance, clinical assessment and product-specific prescribing."
+  }
+]
