@@ -1,0 +1,23 @@
+.home-20261118 .hero{background:radial-gradient(ellipse at 85% 15%,#ccebe7 0,transparent 48%),linear-gradient(120deg,#f7fbfc,#e8f4f5)}
+.home-20261118 .hero h1{color:#102e46;font-weight:800}
+.home-20261118 .hero h1 em{color:#087078}
+.home-20261118 .people{box-shadow:0 20px 50px #102e4612;border-radius:24px}
+.home-20261118 .search-panel{border:1px solid #a9cbd0;box-shadow:0 12px 32px #102e4612}
+.home-20261118 .sp-discovery{padding-block:28px 42px}
+.sp-discovery-heading{margin-bottom:20px}
+.sp-discovery-heading h2{margin:6px 0}
+.sp-discovery-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.sp-discovery-grid a{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:22px 22px 46px;background:#fff;border:1px solid #d3e3e8;border-radius:18px;text-decoration:none;color:#102e46;min-width:0;box-shadow:0 4px 18px #102e4608}
+.sp-discovery-number{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#e5f4f2;color:#08676d;font-weight:800}
+.sp-discovery-grid strong{font-size:1.12rem;line-height:1.3}
+.sp-discovery-grid small{font-size:.9rem;line-height:1.55;color:#526675}
+.sp-discovery-arrow{position:absolute;bottom:15px;right:22px;color:#08676d;font-size:1.35rem}
+.home-20261118 .doctor,.home-20261118 .local-grid a,.home-20261118 .category,.sp-discovery-grid a{transition:box-shadow .18s,border-color .18s}
+@media(hover:hover){.home-20261118 .doctor:hover,.home-20261118 .local-grid a:hover,.home-20261118 .category:hover,.sp-discovery-grid a:hover{border-color:#78b6b7;box-shadow:0 10px 28px #102e4610}}
+.home-20261118 .docbottom a{background:#087078;color:white;border-radius:9px;padding:10px 16px;text-decoration:none}
+.home-20261118 .docbottom a:hover{background:#07565d}
+.home-20261118 .doctor h3{line-height:1.35}
+.home-20261118 .full-footer .logo{color:white}
+@media(max-width:900px){.sp-discovery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.sp-discovery-grid{gap:10px}.sp-discovery-grid a{padding:15px 13px 42px}.sp-discovery-grid strong{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){.home-20261118 .doctor,.home-20261118 .local-grid a,.home-20261118 .category,.sp-discovery-grid a{transition:none}}
