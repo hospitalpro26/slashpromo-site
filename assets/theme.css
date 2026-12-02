@@ -365,3 +365,25 @@ nav.sp-quicknav[data-sp-city-nav] a:focus-visible{outline:2px solid #80ead8!impo
  .sp-profile-panel #sp-related-specialists .footer-list a{transition:none}
  .sp-profile-panel #sp-related-specialists .footer-list a:hover{transform:none}
 }
+
+/* Premium public directory design — scoped to public layouts with the shared header. */
+body:not(.home-20261118):has(.site-header){--ink:#102e46;--text:#203b4d;--muted:#526675;--paper:#f5f8fa;--border:#dce6eb;--shadow:0 12px 36px #102e4610}
+body:not(.home-20261118) .site-header{background:#102e46}
+body:not(.home-20261118) .site-header .topbar{background:#0c263b}
+body:not(.home-20261118) .site-header .navlinks .btn:not(.secondary):not(.ghost){background:#b9eee6;border-color:#b9eee6;color:#102e46;border-radius:10px}
+body:not(.home-20261118) main :is(.page-hero,.sp-profile-hero){background:radial-gradient(ellipse at 85% 15%,#19666c 0,transparent 55%),linear-gradient(125deg,#102e46,#163f53);padding-block:clamp(36px,6vw,72px)}
+body:not(.home-20261118) main :is(.page-hero,.sp-profile-hero) h1{font-size:clamp(2rem,4.5vw,3.8rem);line-height:1.13;letter-spacing:-.045em;overflow-wrap:break-word}
+body:not(.home-20261118) main :is(.sp-profile-panel,.category-card,.spot-card){border:1px solid #dce6eb;border-radius:18px;box-shadow:0 5px 20px #102e4609;min-width:0}
+body:not(.home-20261118) main .sp-profile-panel{padding:clamp(20px,3vw,32px)}
+body:not(.home-20261118) main .sp-profile-panel h2{color:#102e46;line-height:1.35}
+body:not(.home-20261118) main .sp-profile-panel p{font-size:1rem;color:#526675;line-height:1.75}
+body:not(.home-20261118) main .sp-profile-links a{min-height:44px;display:inline-flex;align-items:center;max-width:100%;overflow-wrap:anywhere;background:#087078;color:#fff;font-size:.875rem}
+body:not(.home-20261118) main .sp-profile-links a:last-child{background:#e5f4f2;color:#174944}
+body:not(.home-20261118) main .sp-profile-panel .eyebrow{color:#087078;font-size:.8rem}
+body:not(.home-20261118) main .sp-profile-panel #sp-related-specialists .footer-list a{background:#f0f8f7;border-color:#d5e7e5;color:#164e55}
+body:not(.home-20261118) .site-footer{background:#102e46}
+body:not(.home-20261118) .site-footer p{font-size:.875rem}
+body:not(.home-20261118) .site-footer h3{font-size:.875rem}
+@media(hover:hover){body:not(.home-20261118) main :is(.category-card,.spot-card):hover{border-color:#80b8b9;box-shadow:0 10px 28px #102e4610;transform:translateY(-2px)}}
+@media(max-width:600px){body:not(.home-20261118) .site-header .nav{min-height:68px}body:not(.home-20261118) main .sp-profile-links a{width:100%}body:not(.home-20261118) main .sp-profile-panel{padding:20px}}
+@media(prefers-reduced-motion:reduce){body:not(.home-20261118) main :is(.category-card,.spot-card,.sp-profile-links a){transition:none;transform:none!important}}
