@@ -1968,5 +1968,689 @@
         "correct": false
       }
     ]
+  },
+  {
+    "id": "criteria-pots",
+    "system": "Cardiology",
+    "scenario": "Postural orthostatic tachycardia syndrome (POTS)",
+    "basis": "Canadian Cardiovascular Society 2020 diagnostic framework",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "Chronic orthostatic symptoms and haemodynamic changes for ≥3 months. Heart rate rises persistently by ≥30 beats/min in adults older than 19 years, or ≥40 beats/min at ages 12–19, within 10 minutes upright. Confirm the rise on ≥2 measurements ≥1 minute apart; the CCS framework uses 60 beats/min as baseline if supine rate is lower. Symptoms worsen standing and improve lying down. Sustained orthostatic hypotension (BP fall ≥20/10 mmHg) must be absent. Exclude another explanation for sinus tachycardia, including anaemia, dehydration, hyperthyroidism or medication effects. A brief pulse rise or palpitations alone is insufficient."
+      }
+    ],
+    "recall": "30 in adults, 40 in adolescents; 10 minutes; 3 months; exclude other causes.",
+    "guideline": "https://onlinecjc.ca/article/S0828-282X(19)31550-8/fulltext",
+    "challengePrompt": "Select all correct statements about this framework.",
+    "challenge": [
+      {
+        "text": "Persistent adult heart-rate rise ≥30 beats/min within 10 minutes upright",
+        "correct": true
+      },
+      {
+        "text": "Orthostatic symptoms and haemodynamic changes for ≥3 months",
+        "correct": true
+      },
+      {
+        "text": "Exclude sustained orthostatic hypotension and other causes of tachycardia",
+        "correct": true
+      },
+      {
+        "text": "One brief pulse rise after standing proves POTS",
+        "correct": false
+      },
+      {
+        "text": "Dehydration-related tachycardia automatically establishes POTS",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "criteria-severe-as",
+    "system": "Cardiology",
+    "scenario": "Severe high-gradient aortic stenosis",
+    "basis": "2025 ESC/EACTS echocardiographic severity framework",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "Concordant severe high-gradient AS has peak transvalvular velocity ≥4.0 m/s, mean gradient ≥40 mmHg and valve area ≤1.0 cm² (indexed area ≤0.6 cm²/m²). Interpret Doppler measurements together and check measurement quality and flow. A low gradient does not exclude severe AS: discordant or low-flow findings need additional assessment. These are haemodynamic severity criteria, not a symptom-only diagnosis."
+      }
+    ],
+    "recall": "4 m/s, 40 mmHg, 1 cm²; resolve discordant measurements.",
+    "guideline": "https://doi.org/10.1093/eurheartj/ehaf194",
+    "challengePrompt": "Select all correct statements about this framework.",
+    "challenge": [
+      {
+        "text": "Peak velocity ≥4.0 m/s supports severe high-gradient AS",
+        "correct": true
+      },
+      {
+        "text": "Mean gradient ≥40 mmHg supports severe high-gradient AS",
+        "correct": true
+      },
+      {
+        "text": "Valve area ≤1.0 cm² supports severe AS",
+        "correct": true
+      },
+      {
+        "text": "A systolic murmur alone grades AS as severe",
+        "correct": false
+      },
+      {
+        "text": "A low mean gradient always excludes severe AS",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "criteria-light",
+    "system": "Respiratory Medicine",
+    "scenario": "Pleural exudate — Light’s criteria",
+    "basis": "BTS 2023 pleural fluid classification",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "An effusion is classified as exudative if ANY ONE is present: pleural/serum protein ratio >0.5; pleural/serum LDH ratio >0.6; pleural LDH >two-thirds of the laboratory upper reference limit for serum LDH. Use paired pleural and serum measurements. This classifies fluid and does not establish its cause. Diuretic-treated heart failure may produce a biochemical pseudoexudate, so reconcile results with the clinical picture."
+      }
+    ],
+    "recall": "One is enough: protein 0.5, LDH 0.6, LDH two-thirds.",
+    "guideline": "https://thorax.bmj.com/content/78/11/1143",
+    "challengePrompt": "Select all correct statements about this framework.",
+    "challenge": [
+      {
+        "text": "Pleural/serum protein ratio >0.5",
+        "correct": true
+      },
+      {
+        "text": "Pleural/serum LDH ratio >0.6",
+        "correct": true
+      },
+      {
+        "text": "Pleural LDH >two-thirds of serum LDH upper reference limit",
+        "correct": true
+      },
+      {
+        "text": "All three findings are mandatory",
+        "correct": false
+      },
+      {
+        "text": "An exudate proves tuberculosis",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "criteria-ards-berlin",
+    "system": "Respiratory Medicine",
+    "scenario": "ARDS — Berlin definition",
+    "basis": "Berlin 2012 definition and severity; distinguish from newer global definition",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "Onset within 1 week of a known insult or new/worsening respiratory symptoms; bilateral opacities not fully explained by effusions, collapse or nodules; respiratory failure not fully explained by cardiac failure or fluid overload. Assess hydrostatic causes objectively when needed. With PEEP ≥5 cmH₂O, PaO₂/FiO₂ in mmHg defines mild (>200 to ≤300), moderate (>100 to ≤200), or severe (≤100) ARDS. CPAP ≥5 cmH₂O is also permitted for mild Berlin ARDS. Use FiO₂ as a fraction. The newer global definition expands eligibility, including selected non-intubated patients; do not mix its rules with Berlin thresholds."
+      }
+    ],
+    "recall": "One week, both lungs, non-hydrostatic; oxygenation 300 / 200 / 100.",
+    "guideline": "https://doi.org/10.1001/jama.2012.5669",
+    "challengePrompt": "Select all correct statements about this framework.",
+    "challenge": [
+      {
+        "text": "Onset within one week of the insult or new/worsening symptoms",
+        "correct": true
+      },
+      {
+        "text": "Bilateral opacities plus respiratory failure not fully explained by cardiac failure",
+        "correct": true
+      },
+      {
+        "text": "PaO₂/FiO₂ ≤100 with PEEP ≥5 cmH₂O meets severe Berlin oxygenation criteria",
+        "correct": true
+      },
+      {
+        "text": "PaO₂/FiO₂ alone establishes ARDS",
+        "correct": false
+      },
+      {
+        "text": "Isolated unilateral collapse fulfils the imaging requirement",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "criteria-cholangitis",
+    "system": "Gastroenterology and Hepatology",
+    "scenario": "Acute cholangitis",
+    "basis": "Tokyo Guidelines 2018 diagnostic criteria",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "A: systemic inflammation (fever/shaking chills or inflammatory laboratory findings). B: cholestasis (jaundice or abnormal liver tests). C: imaging showing biliary dilatation or an obstructive cause. Suspected: A plus B OR C. Definite: A plus B plus C. Thresholds include temperature >38°C; WBC <4 or >10 ×10⁹/L or CRP ≥10 mg/L; bilirubin ≥2 mg/dL; ALP/GGT/AST/ALT >1.5 times upper normal limit. Charcot triad need not be complete."
+      }
+    ],
+    "recall": "A inflammation, B bile tests, C imaging: suspected A+(B or C), definite A+B+C.",
+    "guideline": "https://doi.org/10.1002/jhbp.512",
+    "challengePrompt": "Select all correct statements about this framework.",
+    "challenge": [
+      {
+        "text": "Suspected cholangitis: inflammation plus cholestasis or relevant imaging",
+        "correct": true
+      },
+      {
+        "text": "Definite cholangitis: inflammation, cholestasis and relevant imaging",
+        "correct": true
+      },
+      {
+        "text": "CRP ≥10 mg/L is an inflammatory laboratory threshold",
+        "correct": true
+      },
+      {
+        "text": "Charcot triad is mandatory",
+        "correct": false
+      },
+      {
+        "text": "Biliary dilatation alone establishes definite cholangitis",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "criteria-alf",
+    "system": "Gastroenterology and Hepatology",
+    "scenario": "Acute liver failure",
+    "basis": "AASLD clinical definition",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "Acute liver injury with liver-related coagulopathy (INR ≥1.5) AND any degree of hepatic encephalopathy, with illness lasting <26 weeks in a patient generally without pre-existing cirrhosis. Wilson disease, autoimmune hepatitis and vertically acquired HBV can be exceptions to the prior-liver-disease rule. Isolated aminotransferase elevation or coagulopathy without encephalopathy does not fulfil this adult ALF definition. Distinguish acute-on-chronic liver failure; arrange urgent specialist/transplant assessment when ALF is suspected."
+      }
+    ],
+    "recall": "Acute injury + INR + encephalopathy; not liver enzymes alone.",
+    "guideline": "https://www.aasld.org/practice-guidelines/management-acute-liver-failure",
+    "challengePrompt": "Select all correct statements about this framework.",
+    "challenge": [
+      {
+        "text": "Hepatic encephalopathy is required in this adult definition",
+        "correct": true
+      },
+      {
+        "text": "Liver-related INR ≥1.5",
+        "correct": true
+      },
+      {
+        "text": "Illness duration <26 weeks",
+        "correct": true
+      },
+      {
+        "text": "Raised ALT alone defines ALF",
+        "correct": false
+      },
+      {
+        "text": "Every decompensation of established cirrhosis is ALF",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "criteria-pcos",
+    "system": "Endocrinology",
+    "scenario": "Polycystic ovary syndrome in adults",
+    "basis": "2023 international evidence-based diagnostic guideline",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "After excluding mimics, adults require at least TWO of: clinical/biochemical hyperandrogenism; ovulatory dysfunction; polycystic ovarian morphology. In adults, appropriately interpreted AMH may replace ultrasound for defining ovarian morphology, not serve as a fourth criterion or a standalone diagnosis. If irregular cycles and hyperandrogenism are present, ultrasound/AMH is unnecessary. Exclude thyroid dysfunction, hyperprolactinaemia and non-classic congenital adrenal hyperplasia; investigate severe/rapid virilisation for other causes. Adolescents require both persistent menstrual irregularity appropriate to years after menarche and hyperandrogenism; do not apply adult ultrasound/AMH criteria."
+      }
+    ],
+    "recall": "Two of three in adults after exclusions; AMH replaces morphology testing, not the whole diagnosis.",
+    "guideline": "https://doi.org/10.1210/clinem/dgad463",
+    "challengePrompt": "Select all correct statements about this framework.",
+    "challenge": [
+      {
+        "text": "At least two of the three adult domains after excluding mimics",
+        "correct": true
+      },
+      {
+        "text": "AMH can replace ultrasound for adult ovarian morphology assessment",
+        "correct": true
+      },
+      {
+        "text": "Adolescent diagnosis uses menstrual dysfunction plus hyperandrogenism",
+        "correct": true
+      },
+      {
+        "text": "Raised AMH alone proves PCOS",
+        "correct": false
+      },
+      {
+        "text": "Adult ultrasound criteria apply unchanged to adolescents",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "criteria-whipple",
+    "system": "Endocrinology",
+    "scenario": "Hypoglycaemic disorder — Whipple’s triad",
+    "basis": "Endocrine Society diagnostic framework",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "Document all three: symptoms/signs compatible with hypoglycaemia; low plasma glucose during the episode; improvement when glucose is raised. For evaluating spontaneous hypoglycaemia without diabetes, use reliable laboratory plasma glucose rather than a sensor reading alone. The triad establishes hypoglycaemia, not its cause or a diagnosis of insulinoma. Suspected hypoglycaemia during glucose-lowering treatment should be treated promptly; documentation must not delay care."
+      }
+    ],
+    "recall": "Symptoms, low glucose, relief after correction.",
+    "guideline": "https://doi.org/10.1210/jc.2008-1410",
+    "challengePrompt": "Select all correct statements about this framework.",
+    "challenge": [
+      {
+        "text": "Compatible symptoms during the episode",
+        "correct": true
+      },
+      {
+        "text": "Low plasma glucose during symptoms",
+        "correct": true
+      },
+      {
+        "text": "Symptoms improve after glucose rises",
+        "correct": true
+      },
+      {
+        "text": "An isolated low sensor reading proves insulinoma",
+        "correct": false
+      },
+      {
+        "text": "Wait for full documentation before treating suspected dangerous hypoglycaemia",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "criteria-nephrotic",
+    "system": "Nephrology",
+    "scenario": "Nephrotic syndrome in adults",
+    "basis": "KDIGO 2021 glomerular disease framework",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "Classically, urinary protein >3.5 g/24 hours together with hypoalbuminaemia; oedema and hyperlipidaemia are common accompanying features. Confirm and quantify protein loss and evaluate the underlying disease. Nephrotic-range proteinuria alone is not equivalent to nephrotic syndrome when serum albumin remains normal. Albumin thresholds depend partly on assay and clinical setting; apply adult rather than paediatric protein-excretion thresholds."
+      }
+    ],
+    "recall": "Heavy protein loss plus low serum albumin; oedema is common.",
+    "guideline": "https://kdigo.org/wp-content/uploads/2021/10/KDIGO-2021-Guideline-for-the-Management-of-Glomerular-Diseases.pdf",
+    "challengePrompt": "Select all correct statements about this framework.",
+    "challenge": [
+      {
+        "text": "Classic adult proteinuria exceeds 3.5 g/24 hours",
+        "correct": true
+      },
+      {
+        "text": "Hypoalbuminaemia distinguishes the syndrome from proteinuria alone",
+        "correct": true
+      },
+      {
+        "text": "Oedema and hyperlipidaemia commonly accompany it",
+        "correct": true
+      },
+      {
+        "text": "Any positive urine dipstick establishes nephrotic syndrome",
+        "correct": false
+      },
+      {
+        "text": "Heavy proteinuria always means the full nephrotic syndrome",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "criteria-adpkd",
+    "system": "Nephrology",
+    "scenario": "ADPKD — ultrasound diagnosis with positive family history",
+    "basis": "KDIGO 2025 age-dependent ultrasound criteria",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "In an at-risk person with a positive ADPKD family history: ages 15–39 require ≥3 renal cysts in total (one or both kidneys); ages 40–59 require ≥2 cysts in EACH kidney; age ≥60 requires ≥4 cysts in EACH kidney. These are diagnostic, not exclusion thresholds. Do not apply them indiscriminately to incidental cysts without a family history, children, or other imaging modalities. Equivocal results may require specialist imaging/genetic assessment; a negative scan in a young relative may not exclude disease."
+      }
+    ],
+    "recall": "15–39: three total; 40–59: two each; 60+: four each.",
+    "guideline": "https://kdigo.org/wp-content/uploads/2025/01/KDIGO-2025-ADPKD-Guideline.pdf",
+    "challengePrompt": "Select all correct statements about this framework.",
+    "challenge": [
+      {
+        "text": "Age 25 with positive family history: ≥3 cysts total",
+        "correct": true
+      },
+      {
+        "text": "Age 50 with positive family history: ≥2 cysts per kidney",
+        "correct": true
+      },
+      {
+        "text": "Age 65 with positive family history: ≥4 cysts per kidney",
+        "correct": true
+      },
+      {
+        "text": "Three cysts total is sufficient at every age",
+        "correct": false
+      },
+      {
+        "text": "The same thresholds diagnose all incidental renal cysts without family history",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "criteria-caspar",
+    "system": "Rheumatology",
+    "scenario": "Psoriatic arthritis — CASPAR",
+    "basis": "2006 classification criteria; not a standalone diagnostic test",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "Entry requirement: inflammatory articular disease involving joints, spine or entheses. Then ≥3 points: current psoriasis 2 OR personal/family history 1 (use one psoriasis category only); typical psoriatic nail dystrophy 1; negative rheumatoid factor 1; current dactylitis or rheumatologist-recorded history 1; juxta-articular new bone formation on hand/foot radiographs, excluding osteophytes, 1. Psoriasis alone is insufficient. A positive RF does not rule out classification if other points suffice. These research classification criteria support, but do not replace, clinical diagnosis."
+      }
+    ],
+    "recall": "Inflammatory articular disease first; score three. Current psoriasis scores two.",
+    "guideline": "https://pubmed.ncbi.nlm.nih.gov/16871531/",
+    "challengePrompt": "Select all correct statements about this framework.",
+    "challenge": [
+      {
+        "text": "Inflammatory joint, spine or entheseal disease is the entry requirement",
+        "correct": true
+      },
+      {
+        "text": "Current psoriasis scores 2 points",
+        "correct": true
+      },
+      {
+        "text": "At least 3 points are required after entry",
+        "correct": true
+      },
+      {
+        "text": "Psoriasis alone is sufficient",
+        "correct": false
+      },
+      {
+        "text": "Current, past and family psoriasis scores should all be added together",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "criteria-ssc",
+    "system": "Rheumatology",
+    "scenario": "Systemic sclerosis — ACR/EULAR",
+    "basis": "2013 classification criteria; not a standalone diagnostic test",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "Bilateral finger skin thickening proximal to MCP joints scores 9 and is sufficient. Otherwise add the highest score in each domain: puffy fingers 2 OR sclerodactyly 4; fingertip ulcers 2 OR pitting scars 3; telangiectasia 2; abnormal nailfold capillaries 2; PAH and/or ILD 2 maximum; Raynaud phenomenon 3; anticentromere, anti-topoisomerase I or anti-RNA polymerase III antibodies 3 maximum. Total ≥9 classifies systemic sclerosis. Do not apply if a better scleroderma-like diagnosis exists or skin thickening spares the fingers. Classification is not a substitute for clinical diagnosis."
+      }
+    ],
+    "recall": "Nine points; take the highest within each domain, not every subitem.",
+    "guideline": "https://doi.org/10.1002/art.38098",
+    "challengePrompt": "Select all correct statements about this framework.",
+    "challenge": [
+      {
+        "text": "Bilateral skin thickening proximal to MCP joints is sufficient at 9 points",
+        "correct": true
+      },
+      {
+        "text": "Raynaud phenomenon scores 3",
+        "correct": true
+      },
+      {
+        "text": "PAH and ILD together still score a maximum of 2",
+        "correct": true
+      },
+      {
+        "text": "Add puffy fingers and sclerodactyly as separate domains",
+        "correct": false
+      },
+      {
+        "text": "Any positive ANA alone supplies 9 points",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "criteria-migraine-aura",
+    "system": "Neurology",
+    "scenario": "Migraine with aura",
+    "basis": "ICHD-3 diagnostic criteria",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "At least 2 attacks with fully reversible visual, sensory, speech/language, motor, brainstem or retinal aura. At least 3 of 6: gradual spread ≥5 minutes; ≥2 symptoms in succession; each symptom lasts 5–60 minutes; ≥1 unilateral symptom; ≥1 positive symptom; headache accompanies or follows within 60 minutes. Motor symptoms may last up to 72 hours; successive symptoms can extend total aura duration. No better alternative diagnosis. New abrupt focal deficits require assessment for other causes, including stroke; the checklist alone is not a stroke exclusion test."
+      }
+    ],
+    "recall": "Two attacks; three of six aura characteristics.",
+    "guideline": "https://ichd-3.org/1-migraine/1-2-migraine-with-aura/",
+    "challengePrompt": "Select all correct statements about this framework.",
+    "challenge": [
+      {
+        "text": "At least 2 attacks with reversible aura",
+        "correct": true
+      },
+      {
+        "text": "At least 3 of 6 specified aura characteristics",
+        "correct": true
+      },
+      {
+        "text": "Gradual spread over ≥5 minutes is one characteristic",
+        "correct": true
+      },
+      {
+        "text": "Headache is compulsory in every aura attack",
+        "correct": false
+      },
+      {
+        "text": "Every single aura symptom must last exactly 60 minutes",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "criteria-cluster",
+    "system": "Neurology",
+    "scenario": "Cluster headache",
+    "basis": "ICHD-3 diagnostic criteria",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "At least 5 attacks of severe/very severe unilateral orbital, supraorbital and/or temporal pain lasting 15–180 minutes untreated. At least one ipsilateral autonomic sign (red/tearing eye, nasal congestion/runny nose, eyelid oedema, forehead/facial sweating, miosis/ptosis) OR restlessness/agitation. Frequency usually ranges from one every other day to 8/day; no better diagnosis. During less than half the active course, attack duration/severity or frequency may differ. Evaluate atypical presentations for secondary causes."
+      }
+    ],
+    "recall": "Five attacks; 15–180 minutes; autonomic signs OR agitation.",
+    "guideline": "https://ichd-3.org/3-trigeminal-autonomic-cephalalgias/3-1-cluster-headache/",
+    "challengePrompt": "Select all correct statements about this framework.",
+    "challenge": [
+      {
+        "text": "At least 5 attacks",
+        "correct": true
+      },
+      {
+        "text": "Untreated attacks usually last 15–180 minutes",
+        "correct": true
+      },
+      {
+        "text": "Ipsilateral autonomic signs or restlessness/agitation",
+        "correct": true
+      },
+      {
+        "text": "All autonomic signs are required together",
+        "correct": false
+      },
+      {
+        "text": "Pain must last continuously for 72 hours",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "criteria-myeloma",
+    "system": "Haematology",
+    "scenario": "Active multiple myeloma — SLiM-CRAB",
+    "basis": "IMWG diagnostic criteria",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "Clonal marrow plasma cells ≥10% OR biopsy-proven plasmacytoma, plus ≥1 myeloma-defining event. Attributable CRAB: calcium >11 mg/dL or >1 mg/dL above upper normal; CrCl <40 mL/min or creatinine >2 mg/dL; Hb <10 g/dL or >2 g/dL below lower normal; ≥1 osteolytic lesion (if marrow <10%, >1 bone lesion is required). SLiM: marrow clonal plasma cells ≥60%; involved/uninvolved free-light-chain ratio ≥100 with involved chain ≥100 mg/L; or >1 MRI focal lesion, each ≥5 mm. Monoclonal protein alone is insufficient; attribute organ damage to the plasma-cell disorder."
+      }
+    ],
+    "recall": "Clonal cells/plasmacytoma plus CRAB or SLiM: 60%, ratio 100 with level 100, >1 MRI focus.",
+    "guideline": "https://www.myeloma.org/international-myeloma-working-group-imwg-criteria-diagnosis-multiple-myeloma",
+    "challengePrompt": "Select all correct statements about this framework.",
+    "challenge": [
+      {
+        "text": "Clonal marrow plasma cells ≥60% is a myeloma-defining biomarker",
+        "correct": true
+      },
+      {
+        "text": "FLC ratio ≥100 also requires involved FLC ≥100 mg/L",
+        "correct": true
+      },
+      {
+        "text": "More than one MRI focal lesion, each ≥5 mm, is a defining biomarker",
+        "correct": true
+      },
+      {
+        "text": "Any monoclonal protein proves active myeloma",
+        "correct": false
+      },
+      {
+        "text": "A single 3-mm MRI focus fulfils the MRI biomarker",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "criteria-cll",
+    "system": "Haematology",
+    "scenario": "Chronic lymphocytic leukaemia",
+    "basis": "iwCLL 2018 diagnostic criteria",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "Usually ≥5 ×10⁹/L clonal B lymphocytes in peripheral blood, sustained ≥3 months, with clonality and compatible phenotype established by flow cytometry. This is the clonal B-cell count, not total lymphocyte count. Smudge cells alone are not diagnostic. Cytopenia caused by a typical marrow infiltrate can establish CLL irrespective of circulating B-cell number. Below the count threshold without disease-related nodes, organ enlargement, cytopenias or symptoms, consider monoclonal B-cell lymphocytosis; tissue disease may instead represent SLL."
+      }
+    ],
+    "recall": "Five billion clonal B cells per litre for three months; confirm phenotype.",
+    "guideline": "https://doi.org/10.1182/blood-2017-09-806398",
+    "challengePrompt": "Select all correct statements about this framework.",
+    "challenge": [
+      {
+        "text": "Usual blood threshold ≥5 ×10⁹/L clonal B cells",
+        "correct": true
+      },
+      {
+        "text": "Usual persistence requirement ≥3 months",
+        "correct": true
+      },
+      {
+        "text": "Flow cytometry confirms clonality and compatible phenotype",
+        "correct": true
+      },
+      {
+        "text": "Smudge cells alone prove CLL",
+        "correct": false
+      },
+      {
+        "text": "Use the total white-cell count as the clonal B-cell count",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "criteria-cdi",
+    "system": "Infectious Diseases and Emergencies",
+    "scenario": "Clostridioides difficile infection",
+    "basis": "IDSA/SHEA diagnostic framework",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "Compatible symptoms (usually diarrhoea) plus stool evidence of toxin/toxigenic C. difficile, or endoscopic/histological pseudomembranous colitis. Preferred testing population: new unexplained ≥3 unformed stools in 24 hours. Interpret NAAT with symptoms and the laboratory algorithm because positivity may reflect colonisation. Do not diagnose infection solely from a positive test in an asymptomatic person. Severe ileus can prevent diarrhoea; assess clinically rather than using stool frequency to exclude fulminant disease. Routine tests of cure are not recommended."
+      }
+    ],
+    "recall": "Clinical illness plus evidence; positive PCR alone may be colonisation.",
+    "guideline": "https://www.idsociety.org/practice-guideline/clostridium-difficile/",
+    "challengePrompt": "Select all correct statements about this framework.",
+    "challenge": [
+      {
+        "text": "New unexplained ≥3 unformed stools in 24 hours identifies the usual testing population",
+        "correct": true
+      },
+      {
+        "text": "Compatible illness plus toxin/toxigenic organism evidence supports CDI",
+        "correct": true
+      },
+      {
+        "text": "Pseudomembranous colitis is an alternative diagnostic route",
+        "correct": true
+      },
+      {
+        "text": "Every positive NAAT means symptomatic infection",
+        "correct": false
+      },
+      {
+        "text": "Absence of diarrhoea always excludes fulminant CDI",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "criteria-hunter",
+    "system": "Infectious Diseases and Emergencies",
+    "scenario": "Serotonin toxicity — Hunter criteria",
+    "basis": "2003 Hunter decision rules in an appropriate exposure context",
+    "findings": [],
+    "questions": [
+      {
+        "question": "Recall the criteria",
+        "answer": "With relevant serotonergic exposure, any ONE pattern meets Hunter rules: spontaneous clonus; inducible clonus plus agitation OR sweating; ocular clonus plus agitation OR sweating; tremor plus hyperreflexia; hypertonia plus temperature >38°C plus ocular OR inducible clonus. Exclude competing diagnoses. These rules were developed mainly in overdose patients; isolated fever or tachycardia is nonspecific and stable medication use alone does not establish toxicity."
+      }
+    ],
+    "recall": "Serotonergic exposure, then clonus patterns or tremor + hyperreflexia.",
+    "guideline": "https://doi.org/10.1093/qjmed/hcg109",
+    "challengePrompt": "Select all correct statements about this framework.",
+    "challenge": [
+      {
+        "text": "Relevant exposure plus spontaneous clonus",
+        "correct": true
+      },
+      {
+        "text": "Relevant exposure plus tremor and hyperreflexia",
+        "correct": true
+      },
+      {
+        "text": "Relevant exposure plus inducible clonus and agitation or sweating",
+        "correct": true
+      },
+      {
+        "text": "Fever alone after any medication proves serotonin toxicity",
+        "correct": false
+      },
+      {
+        "text": "Tachycardia alone fulfils Hunter rules",
+        "correct": false
+      }
+    ]
   }
 ]
