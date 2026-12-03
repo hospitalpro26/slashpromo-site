@@ -6,6 +6,7 @@ import android.app.DatePickerDialog;
 import android.app.TimePickerDialog;
 import android.content.Intent;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -42,10 +43,12 @@ public final class MlcActivity extends Activity {
     private List<Map<String, EditText>> injuryFields;
     private LinearLayout injuryRows;
     private String editingId, resumeId, exportId;
-    private boolean exportDraft, refreshing, saving, passwordBusy;
+    private String exportAccount, exportSessionDigest, deferredExportMessage;
+    private int exportRevision;
+    private boolean exportDraft, exportBusy, exportPickerOpen, refreshing, saving, passwordBusy;
     private long passwordOperation;
     private EditText unlockPassword, unlockConfirmation;
-    private volatile boolean stopped;
+    private volatile boolean stopped, resumed;
     private Uri exportDestination;
     private volatile int generation;
     private AlertDialog signingDialog;
@@ -57,14 +60,21 @@ public final class MlcActivity extends Activity {
         ScreenshotPolicy.protectPrivateWindow(this, getWindow());
         client = new AccountClient(this);
         authorization = new MlcAuthorization(this, client);
+        restoreExportRequest(state);
         showLocked("Owner approval and a separate MLC password are required.");
         if (!client.session().isEmpty()) refreshAuthorization();
     }
     @Override public void onStart() { super.onStart(); stopped = false; }
     @Override public void onResume() {
         super.onResume();
+        resumed = true;
         ScreenshotPolicy.protectPrivateWindow(this, getWindow());
+        if (deferredExportMessage != null && vault != null && vault.isUnlocked()
+                && !exportBusy && !passwordBusy && !refreshing) showExportRecovery(deferredExportMessage);
+        else if (exportDestination != null && exportId != null && vault != null
+                && vault.isUnlocked() && !exportBusy && !passwordBusy && !refreshing) writeExport();
     }
+    @Override public void onPause() { resumed = false; super.onPause(); }
     @Override public void onUserInteraction() {
         super.onUserInteraction();
         if (vault != null && vault.isUnlocked()) {
@@ -84,7 +94,32 @@ public final class MlcActivity extends Activity {
     }
     @Override public void onSaveInstanceState(Bundle state) {
         // Views explicitly disable state saving; never put medical fields into an OS bundle.
+        // The old-Android picker may recreate this Activity. Restore only an opaque request;
+        // a selected URI stays in memory and a lost URI requires choosing a destination again.
+        if (Build.VERSION.SDK_INT < 29 && exportId != null) {
+            state.putString("mlc.export.id", exportId);
+            state.putBoolean("mlc.export.draft", exportDraft);
+            state.putString("mlc.export.account", exportAccount);
+            state.putString("mlc.export.session", exportSessionDigest);
+            state.putInt("mlc.export.revision", exportRevision);
+        }
         super.onSaveInstanceState(state);
+    }
+    private void restoreExportRequest(Bundle state) {
+        if (state == null || Build.VERSION.SDK_INT >= 29) return;
+        try {
+            String id = state.getString("mlc.export.id", ""), account = state.getString("mlc.export.account", "");
+            String session = state.getString("mlc.export.session", "");
+            int revision = state.getInt("mlc.export.revision");
+            if (!UUID.fromString(id).toString().equals(id) || !account.matches("[a-f0-9]{32}")
+                    || !session.matches("[a-f0-9]{64}") || revision < 1
+                    || client.session().isEmpty() || !session.equals(MlcAuthorization.digest(client.session()))) return;
+            exportId = id; exportAccount = account; exportSessionDigest = session; exportRevision = revision;
+            exportDraft = state.getBoolean("mlc.export.draft");
+            // A returned picker result will finish the request. If Android lost that result,
+            // keep Retry available after unlocking instead of waiting on a vanished picker.
+            exportPickerOpen = false;
+        } catch (Exception ignored) { clearExportRequest(); }
     }
     @Override public void onBackPressed() {
         if (fields != null || vault != null) lockNow("Locked. Your previously saved drafts remain available.");
@@ -216,6 +251,9 @@ public final class MlcActivity extends Activity {
         JSONObject profile = cached.optJSONObject("profile");
         text(profile.optJSONObject("doctor").optString("name"), 20, 0xff153359);
         text(profile.optJSONObject("hospital").optString("name") + "\nHospital and proforma locked by owner", 16, 0xff405470);
+        if (exportId != null) text(exportDestination != null
+            ? "PDF destination selected. Unlock to finish saving your certificate."
+            : "Your saved certificate is retained. Unlock to continue its download.", 15, 0xff315d9b);
         final boolean existing;
         try { existing = new MlcVault(this, profile.optString("accountId")).exists(); }
         catch (Exception e) { status.setText(readable(e)); button("Refresh approval", this::refreshAuthorization); return; }
@@ -314,6 +352,7 @@ public final class MlcActivity extends Activity {
             grant = passwordGrant(expectedSession, accountId, revision);
             vault = ready; onUserInteraction();
             if (exportDestination != null && exportId != null) writeExport();
+            else if (exportId != null) showExportRecovery("Your saved certificate is ready. Continue its download when you are ready.");
             else if (resumeId != null) { String id = resumeId; resumeId = null; openRecord(id); }
             else showHome();
         } catch (Exception failure) {
@@ -548,7 +587,7 @@ public final class MlcActivity extends Activity {
                     JSONObject issued;
                     try {
                         currentGrant();
-                        if (stopped || !alive(version) || vault != local) throw new SecurityException("MLC locked before issuance. Unlock and review the draft again.");
+                        if (stopped || !resumed || !alive(version) || vault != local) throw new SecurityException("Issuance was interrupted. Return to MLC and review the draft again.");
                         issued = local.issue(active, form, record.getString("id"), pdf);
                     }
                     finally { Arrays.fill(pdf, (byte)0); }
@@ -562,54 +601,185 @@ public final class MlcActivity extends Activity {
         ScreenshotPolicy.protectPrivateWindow(this, dialog.getWindow());
     }
     private void prepareExport(String id, boolean draft, JSONObject form) {
+        if (exportBusy || exportPickerOpen || stopped) return;
         try {
-            currentGrant(); exportId = id; exportDraft = draft; resumeId = null;
-            Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("application/pdf");
-            intent.putExtra(Intent.EXTRA_TITLE, MlcForm.fileName(form, draft));
-            status.setText(draft ? "Choose where to save the unsigned draft. Unlock MLC again when you return." : "Certificate issued and securely retained. Choose a PDF destination; unlock MLC again when you return.");
+            if (vault == null || !vault.isUnlocked()) throw new SecurityException("Unlock MLC before downloading a certificate.");
+            JSONObject profile = currentGrant().getJSONObject("profile");
+            exportId = id; exportDraft = draft; resumeId = null; exportDestination = null;
+            exportAccount = profile.getString("accountId"); exportRevision = profile.getInt("revision");
+            exportSessionDigest = MlcAuthorization.digest(client.session());
+            if (!resumed) {
+                // Issuance can finish just before a transient pause. Keep its original
+                // encrypted record available instead of silently dropping the download.
+                deferredExportMessage = "Your certificate is saved securely. Continue its download when you return to MLC.";
+                return;
+            }
+            if (Build.VERSION.SDK_INT >= 29) writeExport();
+            else launchExportPicker(MlcForm.fileName(form, draft));
+        } catch (Exception e) { clearExportRequest(); status.setText(readable(e)); }
+    }
+    private void launchExportPicker(String fileName) {
+        try {
+            Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
+                .setType("application/pdf").putExtra(Intent.EXTRA_TITLE, fileName);
+            exportPickerOpen = true;
+            status.setText("Choose where to save the PDF, then unlock MLC to finish saving it.");
             startActivityForResult(intent, SAVE_PDF);
-        } catch (Exception e) { exportId = null; status.setText(readable(e)); }
+        } catch (Exception e) {
+            exportPickerOpen = false;
+            showExportRecovery("Android could not open the save dialog. Your certificate remains saved; retry the download.");
+        }
     }
     @Override protected void onActivityResult(int request, int result, Intent data) {
         super.onActivityResult(request, result, data);
         if (request != SAVE_PDF) return;
+        exportPickerOpen = false;
         if (result == RESULT_OK && data != null && data.getData() != null && exportId != null) {
-            exportDestination = data.getData();
-            if (vault != null && vault.isUnlocked()) writeExport();
-            else showLocked("Destination selected. Unlock MLC to finish saving the PDF.");
+            try {
+                if (!"content".equals(data.getData().getScheme()) || client.session().isEmpty()
+                        || !exportSessionDigest.equals(MlcAuthorization.digest(client.session())))
+                    throw new SecurityException("Your sign-in changed. Reopen the saved certificate to download it.");
+                exportDestination = data.getData();
+                if (vault != null && vault.isUnlocked() && !stopped) {
+                    if (resumed) writeExport();
+                    // A result can precede onResume. That callback completes this handoff.
+                } else showLocked("Destination selected. Unlock MLC to finish saving the PDF.");
+            } catch (Exception error) {
+                clearExportRequest(); lockNow(readable(error));
+            }
         } else {
-            exportId = null; exportDestination = null;
+            clearExportRequest();
             if (vault != null && vault.isUnlocked()) showHome();
             else showLocked("Export cancelled. Your saved certificate remains on this device.");
         }
     }
+    private void clearExportRequest() {
+        exportId = null; exportDestination = null; exportAccount = null; exportSessionDigest = null;
+        exportRevision = 0; exportPickerOpen = false; deferredExportMessage = null;
+    }
+    private JSONObject checkExport(MlcVault local, int version, String account, String session, int revision) throws Exception {
+        if (stopped || !resumed || !alive(version) || vault != local || local == null || !local.isUnlocked())
+            throw new SecurityException("MLC locked before the download finished. Unlock and retry the download.");
+        if (client.session().isEmpty() || session == null || !session.equals(MlcAuthorization.digest(client.session())))
+            throw new SecurityException("Your sign-in changed. Reopen MLC before downloading a certificate.");
+        JSONObject active = currentGrant(), profile = active.getJSONObject("profile");
+        if (!profile.getString("accountId").equals(account) || profile.getInt("revision") != revision
+                || !session.equals(MlcAuthorization.digest(client.session())))
+            throw new SecurityException("Your hospital authorization changed. Reopen the saved certificate under your current approval.");
+        if (stopped || !resumed || !alive(version) || vault != local)
+            throw new SecurityException("MLC locked before the download finished. Unlock and retry the download.");
+        return active;
+    }
     private void writeExport() {
-        MlcVault local = vault; String id = exportId; Uri destination = exportDestination; boolean draft = exportDraft; int version = generation;
-        status.setText("Saving PDF to your chosen location…");
+        if (exportBusy || exportId == null || stopped || !resumed) return;
+        final boolean direct = Build.VERSION.SDK_INT >= 29;
+        if (!direct && exportDestination == null) {
+            showExportRecovery("Choose a PDF destination to continue this download."); return;
+        }
+        MlcVault local = vault; String id = exportId, account = exportAccount, session = exportSessionDigest;
+        Uri destination = exportDestination; boolean draft = exportDraft; int revision = exportRevision;
+        exportBusy = true;
+        screen("Downloading certificate");
+        status.setText(direct ? "Creating your PDF offline and saving it to Downloads / Slashview…"
+            : "Saving your PDF to the selected destination…");
+        ProgressBar progress = new ProgressBar(this); body.addView(progress);
+        button("Cancel & lock", () -> lockNow("Download interrupted. Unlock MLC to retry when you are ready."));
+        int version = generation;
         worker.execute(() -> {
             byte[] pdf = null;
             try {
-                JSONObject active = currentGrant(), record = local.read(id);
+                JSONObject active = checkExport(local, version, account, session, revision), record = local.read(id);
                 if (draft) {
                     if (!MlcVault.matchesProfile(record, active.getJSONObject("profile")))
-                        throw new SecurityException("The hospital profile changed. Review this draft under the current approval first.");
+                        throw new SecurityException("This draft uses an earlier hospital, stamp or signature approval. Open it in Saved drafts & issued certificates and choose Copy to current profile for review when offered, then review the new draft.");
                     pdf = MlcPdf.render(record.getJSONObject("profile"), record.getJSONObject("form"), true);
                 } else pdf = local.pdf(id);
-                currentGrant();
-                if (stopped || !alive(version) || vault != local) throw new SecurityException("MLC locked before export. Unlock and retry the download.");
-                try (OutputStream out = getContentResolver().openOutputStream(destination, "wt")) {
-                    if (out == null) throw new java.io.IOException("Cannot open destination");
-                    out.write(pdf); out.flush();
+                String fileName = MlcForm.fileName(record.getJSONObject("form"), draft);
+                MlcDownloads.Guard guard = () -> checkExport(local, version, account, session, revision);
+                Uri saved;
+                if (direct) saved = MlcDownloads.save(getApplicationContext(), fileName, pdf, guard);
+                else {
+                    guard.check();
+                    try (OutputStream out = getContentResolver().openOutputStream(destination, "wt")) {
+                        if (out == null) throw new java.io.IOException("Cannot open destination");
+                        out.write(pdf); out.flush();
+                    }
+                    saved = destination;
                 }
+                Uri completed = saved;
                 runOnUiThread(() -> {
-                    exportDestination = null; exportId = null;
-                    if (alive(version) && local == vault) { showHome(); status.setText(draft ? "Unsigned draft PDF saved." : "Signed certificate PDF saved."); }
+                    exportBusy = false; clearExportRequest();
+                    if (alive(version) && local == vault && !stopped)
+                        showExportSuccess(completed, fileName, draft, direct);
+                    else if (!isDestroyed() && !isFinishing() && vault == null && !refreshing && !passwordBusy)
+                        showLocked(direct ? "PDF downloaded to Downloads / Slashview. Unlock MLC to continue." : "PDF saved to your selected destination. Unlock MLC to continue.");
                 });
             } catch (Exception e) {
-                String message = readable(e);
-                runOnUiThread(() -> { exportDestination = null; exportId = null; if (alive(version)) status.setText("PDF was not saved. " + message + " Reopen the saved certificate to retry."); });
+                finishExportFailure(local, version, e);
             } finally { if (pdf != null) Arrays.fill(pdf, (byte)0); }
         });
+    }
+    private void finishExportFailure(MlcVault local, int version, Exception error) {
+        String message = error instanceof java.io.IOException
+            ? (Build.VERSION.SDK_INT >= 29 ? "Android could not save the PDF. Check free storage, then retry."
+                : "Android could not save the PDF. Check free storage or choose another location, then retry.")
+            : readable(error);
+        runOnUiThread(() -> {
+            exportBusy = false; exportDestination = null; exportPickerOpen = false;
+            if (isDestroyed() || isFinishing()) return;
+            if (alive(version) && vault == local && local != null && local.isUnlocked() && !stopped) {
+                if (resumed) showExportRecovery("PDF not saved. " + message);
+                else deferredExportMessage = "PDF not saved. " + message;
+            } else if (vault == null && !refreshing && !passwordBusy) {
+                showLocked("PDF not saved. " + message);
+            }
+        });
+    }
+    private void showExportRecovery(String message) {
+        deferredExportMessage = null;
+        try {
+            checkExport(vault, generation, exportAccount, exportSessionDigest, exportRevision);
+            screen("Finish PDF download");
+            status.setText(message);
+            text("Your encrypted certificate remains in Saved drafts & issued certificates.", 16, 0xff405470);
+            button("Retry PDF download", this::retryExport).setEnabled(!exportBusy && !exportPickerOpen);
+            if (exportPickerOpen) text("Finish or cancel Android's save dialog to continue.", 15, 0xff405470);
+            button("Back to saved records", () -> { clearExportRequest(); showRecords(); });
+            button("Lock MLC", () -> lockNow("MLC Centre locked."));
+        } catch (Exception error) { clearExportRequest(); lockNow(readable(error)); }
+    }
+    private void retryExport() {
+        if (exportBusy || exportPickerOpen || exportId == null) return;
+        if (Build.VERSION.SDK_INT >= 29 || exportDestination != null) { writeExport(); return; }
+        MlcVault local = vault; String id = exportId, account = exportAccount, session = exportSessionDigest;
+        int revision = exportRevision, version = generation; boolean draft = exportDraft;
+        exportBusy = true; status.setText("Preparing the PDF destination dialog…");
+        worker.execute(() -> {
+            try {
+                checkExport(local, version, account, session, revision);
+                String fileName = MlcForm.fileName(local.read(id).getJSONObject("form"), draft);
+                runOnUiThread(() -> {
+                    exportBusy = false;
+                    try { checkExport(local, version, account, session, revision); launchExportPicker(fileName); }
+                    catch (Exception error) { finishExportFailure(local, version, error); }
+                });
+            } catch (Exception error) { finishExportFailure(local, version, error); }
+        });
+    }
+    private void showExportSuccess(Uri saved, String fileName, boolean draft, boolean direct) {
+        screen("PDF downloaded");
+        status.setText(draft ? "Unsigned draft PDF saved." : "Signed certificate PDF saved.");
+        text((direct ? "Downloads / Slashview\n" : "Your selected destination\n") + fileName, 18, 0xff153359);
+        button("Open downloaded PDF", () -> {
+            try {
+                Intent view = new Intent(Intent.ACTION_VIEW).setDataAndType(saved, "application/pdf")
+                    .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                startActivity(Intent.createChooser(view, "Open certificate PDF"));
+            } catch (Exception error) { status.setText("The PDF is saved. Open it from your device's Files app."); }
+        });
+        button("Back to saved records", this::showRecords);
+        button("Back to MLC Centre", this::showHome);
+        button("Lock MLC", () -> lockNow("MLC Centre locked."));
     }
     private void showRecords() {
         MlcVault local = vault; int version = generation; status.setText("Opening encrypted records…");
