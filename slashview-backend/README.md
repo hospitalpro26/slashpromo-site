@@ -14,3 +14,7 @@ Use Android Credential Manager with Google ID tokens and a dedicated Slashview O
 admin-preview.html is a local review client, not a deployed admin route. Serve it only behind authenticated administrator access with MFA, same-origin API, audit logging and secure headers. The operator token is an interim review mechanism, not a production administrator identity. Registration defaults off and requires explicit consent flags and review-1 policy version; replace this version with finalized published policy versions before enabling. No marketing opt-in is collected yet. Google token validation and Android Credential Manager remain pending OAuth setup and implementation.
 
 Apply migration `0010_persistent_sessions.sql` before deploying the updated Worker. An updated Android installation upgrades a still-valid legacy session on its next authenticated request. Expired legacy sessions require a fresh login to enroll.
+
+## MLC hospital authorization (December 2026)
+
+The Android MLC Centre uses separate, default-deny owner approval. Apply migration `0012_mlc_authorization.sql` before the refreshed Worker bundle. Owner assignment fixes one hospital, supported proforma and issuing identity per doctor, while the Android application handles password-protected records and PDF generation locally. Signature configuration may remain pending. See [MLC-AUTHORIZATION.md](MLC-AUTHORIZATION.md) for endpoints, validation, audit records and the seven-day offline revocation boundary. These routes never store patient certificate data.

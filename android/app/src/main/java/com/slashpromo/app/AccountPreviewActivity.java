@@ -88,6 +88,7 @@ public class AccountPreviewActivity extends Activity {
    if(ownerNotifications)button("Back to Owner Centre",()->screen("Owner Centre"));
    new MessageCentre(this,body,status,client,worker,!mode.equals("Message Centre")).open();
   }else if(mode.equals("Owner Centre")){
+   newOwnerControl("mlc_hospital_authorizations","MLC hospital authorizations",()->startActivity(new android.content.Intent(this,MlcOwnerActivity.class)));
    newOwnerControl("member_notifications","Notifications",()->screen("Owner notifications"));
    label("Screenshots",18);
    label("Choose whether screenshots and screen recording are allowed in updated apps. Devices sync online and keep the last setting offline.",14);

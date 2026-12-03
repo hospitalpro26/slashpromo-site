@@ -2413,6 +2413,7 @@ public final class LibraryActivity extends Activity {
         studyHeading.setPadding(0, dp(20), 0, dp(8));
         body.addView(studyHeading);
         menuCard("Exam", "FCPS II TOACS practice and downloads", this::examMenu, true);
+        menuCard("🔒 MLC Certificates", "Approved hospital • private offline forms and PDFs", () -> startActivity(new Intent(this, MlcActivity.class)), true);
         menuCard("Personal notes", "Write notes and attach photos", () -> openPersonalSpace(PersonalSpaceActivity.NOTES), true);
         menuCard("Personal gallery", "Photos, quotes and albums", () -> openPersonalSpace(PersonalSpaceActivity.GALLERY), true);
         menuCard("Share Slashview with friends", "Send the official Android download link", this::shareSlashview, true);

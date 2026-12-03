@@ -1,0 +1,38 @@
+# Slashview 0.15.0 (Android version code 90): private MLC certificates
+
+## User flow
+
+The home screen has a separate **MLC Certificates** entry. The doctor must already be signed into an approved Slashview account. MLC access remains disabled until the owner assigns that account one hospital, one supported proforma, a doctor identity and stamp. These fields are read-only for the doctor.
+
+In **My account → Owner Centre → MLC hospital authorizations**, the owner selects a verified member, selects an approved hospital, supplies the doctor's name, designation, PMDC number and stamp text, and approves the assignment. The original supplied Taluka Hospital Lakhi Ghulam Shah provisional form is included as `sindh-provisional-v1`. The owner can add hospitals using this reviewed layout; a different proforma layout requires a new reviewed template implementation. No doctor identity, real stamp or signature from the example photograph is distributed as a default signing identity.
+
+The doctor refreshes approval online, creates a separate 12–128 character MLC password, and fills the certificate. Inputs include the official register number, police reference, patient information, identification marks, incident/arrival dates and times, history, numbered injuries and their classifications, investigations and remarks. Medical findings are entered by the doctor. The app does not infer injury type, weapon, duration or legal classification.
+
+Drafts are automatically encrypted on the device. Review shows all entries and the approved stamp. **Download unsigned draft PDF** is available before signature setup and marks every page as an unsigned draft. Signed issuance requires the owner's configured signature, all required certificate fields, explicit doctor confirmation and re-entry of the MLC password. The exact issued PDF is retained encrypted and cannot be overwritten in the app. Its original bytes can be downloaded again.
+
+PDF generation uses native Android APIs entirely offline. The device's Save dialog selects the destination. Returning from that dialog requires unlocking MLC again before the private PDF bytes are written. Filenames contain the certificate reference, never the patient's name. The exported PDF is an ordinary unencrypted document in the chosen destination; its signature is the approved signature image, not a PKI digital signature or a claim of authority acceptance.
+
+Adding a signature or changing another approved field increments the profile revision. Existing drafts remain retained. If the hospital and proforma are unchanged, the doctor can explicitly copy an earlier draft into a new draft under the updated profile and review it. Drafts cannot be moved across hospitals. Previously issued PDFs always retain their original identity and content.
+
+## Security and operational boundaries
+
+- Server authorization is required for all profile reads and owner changes; ownership uses the existing verified Google owner and installation-bound session checks.
+- One profile row per account enforces one active hospital/proforma. Revision checks and an atomic audit entry protect concurrent owner edits. Patient fields and PDFs have no server upload endpoint.
+- Offline authorization is device/session bound, sealed with Android Keystore, and valid for at most seven days or the remaining membership period. The authorization is refreshed on entry or through the refresh control. A device restart, account/session change, expiry or clock rollback requires an online check.
+- Owner suspension cannot immediately reach an offline phone. Existing offline access ends at its bounded expiry; an authoritative denial during a refresh removes the local grant immediately.
+- A random per-account vault key encrypts forms, local audit events and issued PDFs using AES-256-GCM. The vault key is protected by the separate password with PBKDF2 (600,000 iterations, SHA-256 where supported, SHA-1 compatibility on older providers), and its metadata is additionally sealed with Android Keystore. Wrong-password attempts are throttled.
+- MLC screens and signature dialogs always block screenshots, independent of the study reader's owner screenshot setting. Patient fields are excluded from view-state saving, personalized keyboard learning where supported and Android backup.
+- MLC locks when backgrounded and after five minutes without interaction. The password cannot be recovered; uninstalling/clearing app data also removes device keys and local records. This release does not add an MLC backup/recovery mechanism.
+- Enter an official register number. Offline devices cannot reserve a global hospital serial number; duplicate prevention is local to the doctor's records on this device.
+- Stored records are encrypted and authenticated, and issued PDFs are immutable inside this app. This is not a guarantee against a compromised/rooted device or external editing of an exported PDF.
+
+## Deployment
+
+1. Run `node scripts/test-android-native.mjs`, the existing Android unit/debug build, `node scripts/build-slashview-backend.mjs --check` and `node --test slashview-backend/tests/*.test.mjs`.
+2. Apply only `slashview-backend/migrations/0012_mlc_authorization.sql` to the existing `slashview-auth` D1 database. It is additive and idempotent. Never run a destructive bootstrap or another site's schema against this database.
+3. Deploy the generated `slashview-backend/dashboard-worker.js` bundle to the existing `slashview-api` Worker, preserving every existing binding/secret and setting. No new secrets or global MLC activation flags are required.
+4. Verify service health and that unauthenticated MLC requests are denied. No real doctor should be activated as part of deployment.
+5. Merge the reviewed Android version bump to main. The existing **Android signed release (one approval)** workflow uses the protected `android-release` environment and existing signing key, then publishes `android-90`. Keep its signing and approval controls unchanged.
+6. Verify the final release's APK/manifest and workflow conclusion before calling the Android update published.
+
+The user will provide the signature later. Deploying this module does not authorize an arbitrary doctor or assign the example form's stamped identity to another account.
