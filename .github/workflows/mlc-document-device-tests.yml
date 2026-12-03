@@ -44,7 +44,7 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
           working-directory: android
           script: |
-            gradle --no-daemon :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.slashpromo.app.MlcDocumentInstrumentedTest
+            gradle --no-daemon :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.slashpromo.app.MlcDocumentInstrumentedTest -Pandroid.injected.androidTest.leaveApksInstalledAfterRun=true
             adb pull /sdcard/Android/data/com.slashpromo.app.debug/files/mlc-test-artifacts app/build/mlc-test-artifacts
       - name: Keep synthetic test reports
         if: always()
