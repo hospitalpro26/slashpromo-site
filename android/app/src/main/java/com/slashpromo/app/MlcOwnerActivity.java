@@ -4,18 +4,15 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Intent;
 import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.text.InputFilter;
 import android.text.InputType;
-import android.util.Base64;
 import android.view.View;
 import android.widget.*;
 import org.json.JSONArray;
 import org.json.JSONObject;
-import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.net.URLEncoder;
 import java.util.*;
@@ -25,7 +22,6 @@ import java.util.concurrent.Executors;
 /** Owner-only authorization editor. Every read and mutation is checked by the account service. */
 public final class MlcOwnerActivity extends Activity {
     private static final int PICK_SIGNATURE = 711;
-    private static final int MAX_SIGNATURE = 256 * 1024;
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private final Handler main = new Handler(Looper.getMainLooper());
     private final Runnable timeout = this::lock;
@@ -35,9 +31,16 @@ public final class MlcOwnerActivity extends Activity {
     private JSONObject catalogue;
     private AlertDialog modal;
     private String pendingSignature, query = "";
-    private boolean signatureChanged, pickingSignature, active, busy;
+    private String ownerSession = "", editingAccountId, savedSignatureStatus, lastSaveMessage;
+    private String pickerSession, pickerAccount;
+    private int pickerGeneration = -1;
+    private long importOperation;
+    private boolean signatureChanged, pickingSignature, importingSignature, active, busy, saveUnconfirmed;
     private boolean overview;
     private int generation;
+    private Bitmap selectedSignature;
+    private ImageView signaturePreview;
+    private Button profileSave, signatureChoose, signatureRemove, profileSuspend;
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -58,12 +61,13 @@ public final class MlcOwnerActivity extends Activity {
         if (!pickingSignature) lock();
         super.onStop();
     }
-    @Override public void onDestroy() { main.removeCallbacksAndMessages(null); worker.shutdown(); super.onDestroy(); }
+    @Override public void onDestroy() { main.removeCallbacksAndMessages(null); clearSignatureEditor(); worker.shutdown(); super.onDestroy(); }
     @Override public void onBackPressed() { if (active && !overview) home(); else super.onBackPressed(); }
     private int dp(int value) { return Math.round(value * getResources().getDisplayMetrics().density); }
     private boolean alive(int version) { return !isDestroyed() && !isFinishing() && generation == version; }
     private void screen(String title) {
         generation++;
+        clearSignatureEditor();
         overview = false;
         ScrollView scroll = new ScrollView(this); scroll.setBackgroundColor(0xffeef3f9);
         body = new LinearLayout(this); body.setOrientation(LinearLayout.VERTICAL); body.setPadding(dp(20), dp(20), dp(20), dp(30));
@@ -95,9 +99,44 @@ public final class MlcOwnerActivity extends Activity {
         catch (Exception error) { throw new IllegalArgumentException(error); }
         return result;
     }
+    private void clearSignatureEditor() {
+        importOperation++;
+        importingSignature = false; pickingSignature = false; saveUnconfirmed = false;
+        pickerGeneration = -1; pickerSession = null; pickerAccount = null;
+        if (modal != null) { AlertDialog previous = modal; modal = null; previous.dismiss(); }
+        if (signaturePreview != null) signaturePreview.setImageDrawable(null);
+        if (selectedSignature != null) { selectedSignature.recycle(); selectedSignature = null; }
+        pendingSignature = null; signatureChanged = false; signatureStatus = null;
+        signaturePreview = null; editingAccountId = null; savedSignatureStatus = null;
+        profileSave = null; signatureChoose = null; signatureRemove = null; profileSuspend = null;
+    }
+    private boolean ownerReady() {
+        if (!active || ownerSession.isEmpty() || !ownerSession.equals(client.session())) {
+            lock(); status.setText("Your sign-in changed. Unlock owner controls online before saving."); return false;
+        }
+        return true;
+    }
+    private boolean signatureOrigin(int version, String accountId, String session) {
+        return alive(version) && active && accountId != null && accountId.equals(editingAccountId)
+            && session != null && session.equals(ownerSession) && session.equals(client.session());
+    }
+    private void updateSignatureControls() {
+        boolean enabled = active && !busy && !importingSignature && !saveUnconfirmed;
+        if (profileSave != null) { profileSave.setEnabled(enabled); profileSave.setText(busy ? "Saving profile…" : "Save profile & signature"); }
+        if (signatureChoose != null) signatureChoose.setEnabled(enabled);
+        if (signatureRemove != null) signatureRemove.setEnabled(enabled);
+        if (profileSuspend != null) profileSuspend.setEnabled(enabled);
+    }
+    private void showSignatureStatus() {
+        if (signatureStatus == null) return;
+        signatureStatus.setText(signatureChanged
+            ? pendingSignature == null || pendingSignature.isEmpty()
+                ? "Signature removal selected — not saved. Tap Save profile & signature to apply it."
+                : "New signature selected — not saved. Review the preview, then tap Save profile & signature."
+            : savedSignatureStatus);
+    }
     private void lock() {
-        if (modal != null) { modal.dismiss(); modal = null; }
-        active = false; busy = false; catalogue = null; pendingSignature = null; signatureChanged = false;
+        active = false; busy = false; catalogue = null; ownerSession = ""; lastSaveMessage = null;
         main.removeCallbacks(timeout); screen("MLC owner controls locked");
         text("Connect to recheck your owner account before managing hospital authorizations.", 16);
         button("Unlock owner controls online", () -> load(query));
@@ -106,7 +145,7 @@ public final class MlcOwnerActivity extends Activity {
     private void load(String search) {
         if (busy) return;
         busy = true; active = false; catalogue = null; pendingSignature = null; query = search;
-        screen("MLC hospital authorizations"); status.setText("Verifying owner access…"); int version = generation;
+        screen("MLC hospital authorizations"); status.setText((lastSaveMessage == null ? "" : lastSaveMessage + "\n") + "Verifying owner access…"); int version = generation;
         worker.execute(() -> {
             try {
                 String token = client.session();
@@ -114,15 +153,18 @@ public final class MlcOwnerActivity extends Activity {
                 AccountClient.Result response = client.request(path, null, token);
                 if (!token.equals(client.session())) throw new SecurityException("Account changed. Reopen owner controls.");
                 runOnUiThread(() -> {
-                    busy = false; if (!alive(version)) return;
+                    if (!alive(version)) return;
+                    busy = false;
+                    if (!token.equals(client.session())) { lock(); return; }
                     if (!response.ok()) {
-                        status.setText(response.body.optString("error", "Owner access is required."));
+                        status.setText((lastSaveMessage == null ? "" : lastSaveMessage + "\n")
+                            + response.body.optString("error", "Owner access is required."));
                         button("Retry", () -> load(search)); button("Back to Owner Centre", this::finish); return;
                     }
-                    catalogue = response.body; active = true; onUserInteraction(); home();
+                    catalogue = response.body; ownerSession = token; active = true; onUserInteraction(); home();
                 });
             } catch (Exception e) {
-                runOnUiThread(() -> { busy = false; if (alive(version)) { status.setText("Owner service unavailable. Connect to the internet and retry."); button("Retry", () -> load(search)); button("Back", this::finish); } });
+                runOnUiThread(() -> { if (alive(version)) { busy = false; status.setText((lastSaveMessage == null ? "" : lastSaveMessage + "\n") + "Owner service unavailable. Connect to the internet and retry."); button("Retry", () -> load(search)); button("Back", this::finish); } });
             }
         });
     }
@@ -139,8 +181,11 @@ public final class MlcOwnerActivity extends Activity {
         pendingSignature = null; signatureChanged = false;
         screen("MLC hospital authorizations");
         overview = true;
+        if (lastSaveMessage != null) status.setText(lastSaveMessage);
         text("Access starts OFF. Assign one verified hospital and proforma to a doctor, then enable access. Doctors cannot change the hospital, proforma, stamp or signature.", 16);
         text("Offline approvals last up to 7 days. A suspension or change is received at the doctor's next online check; an offline device keeps its previous approval until expiry.", 14);
+        text("After a signature is saved, the doctor should connect and tap Refresh owner authorization online in MLC Centre before issuing a signed PDF.", 14);
+        button("Open my MLC Centre & refresh approval", () -> startActivity(new Intent(this, MlcActivity.class)));
         EditText search = field("Find a doctor by name or email", query, 100, false);
         button("Search members", () -> load(value(search)));
         button("Add an approved hospital", this::hospitalForm);
@@ -153,6 +198,7 @@ public final class MlcOwnerActivity extends Activity {
             String accountId = account.optString("id"); JSONObject profile = assigned(accountId);
             String label = account.optString("name") + "\n" + account.optString("email") + "\n";
             label += profile == null ? "MLC disabled • no hospital assigned" : (profile.optBoolean("enabled") ? "Enabled • " : "Suspended • ") + profile.optJSONObject("hospital").optString("name");
+            if (profile != null) label += profile.optBoolean("signatureConfigured") ? "\nSignature saved" : "\nSignature pending";
             button(label, () -> edit(account, profile));
         }
         if (catalogue.optBoolean("hasMoreAccounts") || catalogue.optBoolean("hasMoreProfiles"))
@@ -161,9 +207,12 @@ public final class MlcOwnerActivity extends Activity {
         button("Back to Owner Centre", this::finish);
     }
     private void edit(JSONObject account, JSONObject existing) {
-        if (!active) { lock(); return; }
+        if (!ownerReady() || busy) return;
         pendingSignature = null; signatureChanged = false;
         screen("Doctor's locked MLC profile");
+        editingAccountId = account.optString("id");
+        lastSaveMessage = null;
+        final int editorGeneration = generation;
         text(account.optString("name") + "\n" + account.optString("email"), 18);
         JSONArray hospitals = catalogue.optJSONArray("hospitals");
         if (hospitals != null && existing != null) {
@@ -190,34 +239,63 @@ public final class MlcOwnerActivity extends Activity {
         EditText designation = field("Designation", doctor.optString("designation"), 160, false);
         EditText pmdc = field("PMDC registration number", doctor.optString("pmdc"), 80, false);
         EditText stamp = field("Approved stamp text (one line per stamp line)", doctor.optString("stampText"), 500, true);
-        signatureStatus = text(existing != null && existing.optBoolean("signatureConfigured") ? "Approved signature configured. It will be retained if the doctor and hospital identity stay the same." : "Signature pending. Unsigned draft PDFs only until an approved signature is uploaded.", 15);
-        button("Choose authorized signature PNG", () -> {
-            pickingSignature = true;
-            try { startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("image/png"), PICK_SIGNATURE); }
-            catch (Exception e) { pickingSignature = false; status.setText("No image picker is available on this device."); }
+        savedSignatureStatus = existing != null && existing.optBoolean("signatureConfigured")
+            ? "Signature saved on the server. It is retained if the doctor and hospital identity stay the same."
+            : "Signature pending. Unsigned draft PDFs only until an approved signature is saved.";
+        signatureStatus = text(savedSignatureStatus, 15);
+        signaturePreview = new ImageView(this); signaturePreview.setAdjustViewBounds(true);
+        signaturePreview.setMaxHeight(dp(180)); signaturePreview.setPadding(dp(10), dp(10), dp(10), dp(10));
+        signaturePreview.setBackgroundColor(0xffe2e8ef); signaturePreview.setVisibility(View.GONE);
+        signaturePreview.setContentDescription("Selected signature preview, not saved yet"); body.addView(signaturePreview);
+        signatureChoose = button("Choose authorized signature image", () -> {
+            if (!ownerReady() || busy || importingSignature || !alive(editorGeneration)) return;
+            pickingSignature = true; importingSignature = true;
+            pickerGeneration = generation; pickerAccount = editingAccountId; pickerSession = ownerSession;
+            signatureStatus.setText("Choose a PNG, JPG or WebP signature image. Your current saved signature is unchanged.");
+            updateSignatureControls();
+            try { startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
+                .setType("image/*").putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"image/png", "image/jpeg", "image/webp"}), PICK_SIGNATURE); }
+            catch (Exception e) {
+                pickingSignature = false; importingSignature = false; pickerGeneration = -1;
+                signatureStatus.setText("No image picker is available on this device."); updateSignatureControls();
+            }
         });
-        button("Remove signature / leave pending", () -> {
-            pendingSignature = ""; signatureChanged = true; signatureStatus.setText("Signature will be removed when you save. Signed issuance will be disabled.");
+        signatureRemove = button("Remove signature / leave pending", () -> {
+            if (!ownerReady() || busy || importingSignature || !alive(editorGeneration)) return;
+            if (selectedSignature != null) { signaturePreview.setImageDrawable(null); selectedSignature.recycle(); selectedSignature = null; }
+            signaturePreview.setVisibility(View.GONE);
+            pendingSignature = ""; signatureChanged = true; showSignatureStatus();
         });
-        text("Use only the authorized doctor's signature. PNG up to 256 KB and 2048 × 1024 pixels. A hospital or doctor identity change clears the previous signature unless you provide the matching replacement.", 14);
+        text("Choose only the authorized doctor's signature. PNG, JPG and WebP up to 12 MB are resized and converted on this device. Review the full image before saving. A hospital or doctor identity change clears the previous signature unless you select its replacement.", 14);
         int revision = existing == null ? 0 : existing.optInt("revision");
-        Button save = button("Approve & lock this hospital profile", () -> {});
+        Button save = button("Save profile & signature", () -> {}); profileSave = save;
         save.setOnClickListener(v -> {
+            if (!ownerReady() || busy || importingSignature || !alive(editorGeneration)) return;
             if (value(name).isEmpty() || value(designation).isEmpty() || value(pmdc).isEmpty() || value(stamp).isEmpty()) { status.setText("Enter the doctor name, designation, PMDC number and approved stamp text."); return; }
             JSONObject chosen = hospitals.optJSONObject(hospital.getSelectedItemPosition());
             JSONObject payload = json("accountId", account.optString("id"), "hospitalId", chosen.optString("id"), "doctorName", value(name), "designation", value(designation), "pmdc", value(pmdc), "stampText", value(stamp), "expectedRevision", revision);
             if (signatureChanged) try { payload.put("signaturePng", pendingSignature == null ? "" : pendingSignature); } catch (Exception ignored) {}
-            modal = new AlertDialog.Builder(this).setTitle("Approve this hospital assignment?")
-                .setMessage(value(name) + "\n" + chosen.optString("name") + "\n\nThe doctor will issue only under this profile. Existing offline approvals expire within seven days. Review the stamp and signature before approving.")
-                .setNegativeButton("Cancel", null).setPositiveButton("Approve & lock", (dialog, which) -> mutate(save, "/v1/owner/mlc/assign", payload)).show();
+            String signatureSummary = signatureChanged
+                ? pendingSignature == null || pendingSignature.isEmpty() ? "The signature will be removed. Only unsigned drafts will be available."
+                    : "The selected signature will be uploaded and approved with this profile."
+                : "The saved signature is retained only if the doctor and hospital identity stay the same.";
+            modal = new AlertDialog.Builder(this).setTitle("Save and approve this profile?")
+                .setMessage(value(name) + "\n" + chosen.optString("name") + "\n\n" + signatureSummary
+                    + "\n\nThe doctor will issue only under this profile. After saving, refresh owner authorization in MLC Centre to receive the update.")
+                .setNegativeButton("Cancel", null).setPositiveButton("Save & approve", (dialog, which) -> {
+                    if (alive(editorGeneration)) mutate(save, "/v1/owner/mlc/assign", payload);
+                }).show();
             ScreenshotPolicy.protectPrivateWindow(this, modal.getWindow());
         });
         if (existing != null && existing.optBoolean("enabled")) {
-            Button suspend = button("Suspend MLC access", () -> {});
+            Button suspend = button("Suspend MLC access", () -> {}); profileSuspend = suspend;
             suspend.setOnClickListener(v -> {
+                if (!ownerReady() || busy || importingSignature || !alive(editorGeneration)) return;
                 modal = new AlertDialog.Builder(this).setTitle("Suspend this doctor's MLC access?")
                 .setMessage("Online access stops immediately. An offline device's existing authorization expires within seven days. Encrypted patient records remain on the doctor's device.")
-                .setNegativeButton("Cancel", null).setPositiveButton("Suspend", (dialog, which) -> mutate(suspend, "/v1/owner/mlc/suspend", json("accountId", account.optString("id"), "expectedRevision", revision))).show();
+                .setNegativeButton("Cancel", null).setPositiveButton("Suspend", (dialog, which) -> {
+                    if (alive(editorGeneration)) mutate(suspend, "/v1/owner/mlc/suspend", json("accountId", account.optString("id"), "expectedRevision", revision));
+                }).show();
                 ScreenshotPolicy.protectPrivateWindow(this, modal.getWindow());
             });
         }
@@ -244,21 +322,51 @@ public final class MlcOwnerActivity extends Activity {
         button("Back to assignments", this::home);
     }
     private void mutate(Button button, String path, JSONObject payload) {
-        if (!active || busy) return;
-        busy = true; button.setEnabled(false); status.setText("Saving owner authorization…"); int version = generation;
+        if (!ownerReady() || busy || importingSignature || saveUnconfirmed) return;
+        busy = true; button.setEnabled(false); updateSignatureControls();
+        status.setText("Saving owner authorization…");
+        if (signatureStatus != null) signatureStatus.setText("Saving profile and signature to the owner service…");
+        int version = generation; String token = ownerSession;
         worker.execute(() -> {
             try {
-                AccountClient.Result response = client.request(path, payload, client.session());
+                if (!token.equals(client.session())) throw new SecurityException("Account changed before saving.");
+                AccountClient.Result response = client.request(path, payload, token);
+                if (!token.equals(client.session())) throw new SecurityException("Account changed during saving.");
+                if (response.ok() && path.endsWith("/assign")) {
+                    if (response.body.optInt("revision") != payload.optInt("expectedRevision") + 1
+                            || !response.body.has("signatureConfigured")
+                            || (payload.has("signaturePng") && response.body.optBoolean("signatureConfigured")
+                                != !payload.optString("signaturePng").isEmpty()))
+                        throw new IllegalStateException("The profile save could not be confirmed.");
+                }
                 runOnUiThread(() -> {
-                    busy = false; if (!alive(version)) return;
-                    if (response.ok()) { pendingSignature = null; load(query); }
-                    else { status.setText(response.body.optString("error", "The change was not saved.")); button.setEnabled(true);
+                    if (!alive(version)) return;
+                    busy = false;
+                    if (!token.equals(client.session())) { lock(); return; }
+                    if (response.ok()) {
+                        lastSaveMessage = path.endsWith("/assign")
+                            ? response.body.optBoolean("signatureConfigured")
+                                ? "Profile and signature saved on the server. Refresh owner authorization in MLC Centre to use the approved signature."
+                                : "Profile saved on the server. Signature pending; unsigned draft PDFs remain available."
+                            : response.body.optString("message", "Owner authorization saved.");
+                        load(query);
+                    }
+                    else { String error = response.body.optString("error", "The change was not saved.");
+                        status.setText(error); if (signatureStatus != null) signatureStatus.setText("Not saved: " + error);
+                        updateSignatureControls(); button.setEnabled(true);
                         if (response.status == 409) button("Refresh the latest profile", () -> load(query));
                         if (response.status == 401 || response.status == 403) lock();
                     }
                 });
             } catch (Exception e) {
-                runOnUiThread(() -> { busy = false; if (alive(version)) { status.setText("The save could not be confirmed. Refresh the profile before retrying."); button("Refresh current authorization", () -> load(query)); } });
+                runOnUiThread(() -> { if (alive(version)) {
+                    busy = false;
+                    if (!token.equals(client.session())) { lock(); return; }
+                    saveUnconfirmed = true; updateSignatureControls();
+                    String error = "The save could not be confirmed. Refresh the profile before retrying.";
+                    status.setText(error); if (signatureStatus != null) signatureStatus.setText(error);
+                    button("Refresh current authorization", () -> load(query));
+                } });
             }
         });
     }
@@ -266,44 +374,69 @@ public final class MlcOwnerActivity extends Activity {
         super.onActivityResult(request, result, data);
         if (request != PICK_SIGNATURE) return;
         pickingSignature = false;
-        if (!active || signatureStatus == null || result != RESULT_OK || data == null || data.getData() == null) return;
-        int version = generation; signatureStatus.setText("Checking the selected PNG…");
+        final int version = pickerGeneration;
+        final String accountId = pickerAccount, session = pickerSession;
+        pickerGeneration = -1; pickerAccount = null; pickerSession = null;
+        if (!signatureOrigin(version, accountId, session)) {
+            if (alive(version)) { lock(); status.setText("The owner profile changed. Reopen it before selecting a signature."); }
+            return;
+        }
+        if (result != RESULT_OK || data == null || data.getData() == null) {
+            importingSignature = false; showSignatureStatus(); updateSignatureControls(); return;
+        }
+        final long operation = ++importOperation;
+        final android.net.Uri uri = data.getData();
+        signatureStatus.setText("Preparing the selected image for review. Please wait before saving.");
         worker.execute(() -> {
             try {
-                byte[] bytes;
-                try (InputStream in = getContentResolver().openInputStream(data.getData()); ByteArrayOutputStream out = new ByteArrayOutputStream()) {
-                    if (in == null) throw new IllegalArgumentException("Cannot open signature.");
-                    byte[] buffer = new byte[8192]; int count;
-                    while ((count = in.read(buffer)) != -1) { if (out.size() + count > MAX_SIGNATURE) throw new IllegalArgumentException("PNG must be 256 KB or smaller."); out.write(buffer, 0, count); }
-                    bytes = out.toByteArray();
-                }
-                try {
-                    if (bytes.length < 24 || bytes[0] != (byte)137 || bytes[1] != 80 || bytes[2] != 78 || bytes[3] != 71)
-                        throw new IllegalArgumentException("Select a PNG image.");
-                    BitmapFactory.Options options = new BitmapFactory.Options(); options.inJustDecodeBounds = true;
-                    BitmapFactory.decodeByteArray(bytes, 0, bytes.length, options);
-                    if (options.outWidth < 1 || options.outHeight < 1 || options.outWidth > 2048 || options.outHeight > 1024)
-                        throw new IllegalArgumentException("Signature must fit within 2048 × 1024 pixels.");
-                    Bitmap preview = BitmapFactory.decodeByteArray(bytes, 0, bytes.length);
-                    if (preview == null) throw new IllegalArgumentException("The signature PNG could not be decoded.");
-                    String encoded = "data:image/png;base64," + Base64.encodeToString(bytes, Base64.NO_WRAP);
-                    runOnUiThread(() -> {
-                        if (!alive(version) || !active) { preview.recycle(); return; }
-                        ImageView image = new ImageView(this); image.setImageBitmap(preview); image.setAdjustViewBounds(true); image.setPadding(dp(12), dp(12), dp(12), dp(12));
-                        AlertDialog review = new AlertDialog.Builder(this).setTitle("Use this authorized signature?").setView(image)
-                            .setNegativeButton("Cancel", null).setPositiveButton("Use signature", (dialog, which) -> {
-                                if (!alive(version) || !active) return;
-                                pendingSignature = encoded; signatureChanged = true; signatureStatus.setText("New signature selected. Save the hospital profile to approve it.");
-                            }).create();
-                        modal = review;
-                        review.setOnDismissListener(dialog -> { image.setImageDrawable(null); preview.recycle(); }); review.show();
-                        ScreenshotPolicy.protectPrivateWindow(this, review.getWindow());
-                    });
-                } finally { Arrays.fill(bytes, (byte)0); }
+                final MlcSignatureImage.Result prepared;
+                try (InputStream input = getContentResolver().openInputStream(uri)) { prepared = MlcSignatureImage.read(input); }
+                runOnUiThread(() -> {
+                    if (operation != importOperation || !signatureOrigin(version, accountId, session)) {
+                        prepared.bitmap.recycle();
+                        if (operation == importOperation && alive(version)) lock();
+                        return;
+                    }
+                    reviewSignature(prepared, operation, version, accountId, session);
+                });
             } catch (Exception e) {
-                String error = e instanceof IllegalArgumentException ? e.getMessage() : "Could not read the signature image.";
-                runOnUiThread(() -> { if (alive(version)) signatureStatus.setText(error); });
+                String error = e instanceof IllegalArgumentException ? e.getMessage() : "Could not read the signature image. Choose it again or select another PNG, JPG or WebP.";
+                runOnUiThread(() -> {
+                    if (operation != importOperation || !alive(version)) return;
+                    importingSignature = false;
+                    if (!signatureOrigin(version, accountId, session)) { lock(); return; }
+                    signatureStatus.setText(error); updateSignatureControls();
+                });
             }
         });
+    }
+    private void reviewSignature(MlcSignatureImage.Result prepared, long operation, int version, String accountId, String session) {
+        ImageView image = new ImageView(this); image.setImageBitmap(prepared.bitmap); image.setAdjustViewBounds(true);
+        image.setMaxHeight(dp(280)); image.setPadding(dp(12), dp(12), dp(12), dp(12)); image.setBackgroundColor(0xffe2e8ef);
+        AlertDialog review = new AlertDialog.Builder(this).setTitle("Use this authorized signature?")
+            .setMessage("Review the full image. It is not uploaded until you tap Save profile & signature.").setView(image)
+            .setNegativeButton("Cancel", null).setPositiveButton("Use signature", (dialog, which) -> {
+                if (operation != importOperation || !signatureOrigin(version, accountId, session)) {
+                    if (alive(version)) lock(); return;
+                }
+                signaturePreview.setImageDrawable(null);
+                if (selectedSignature != null) selectedSignature.recycle();
+                selectedSignature = prepared.bitmap;
+                pendingSignature = prepared.dataUrl; signatureChanged = true;
+                signaturePreview.setImageBitmap(selectedSignature); signaturePreview.setVisibility(View.VISIBLE);
+                showSignatureStatus();
+            }).create();
+        modal = review;
+        review.setOnDismissListener(dialog -> {
+            if (modal == review) modal = null;
+            image.setImageDrawable(null);
+            if (selectedSignature != prepared.bitmap) prepared.bitmap.recycle();
+            if (operation == importOperation && alive(version)) {
+                importingSignature = false;
+                if (!signatureOrigin(version, accountId, session)) { lock(); return; }
+                showSignatureStatus(); updateSignatureControls();
+            }
+        });
+        review.show(); ScreenshotPolicy.protectPrivateWindow(this, review.getWindow());
     }
 }

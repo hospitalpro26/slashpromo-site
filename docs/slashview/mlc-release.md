@@ -1,4 +1,14 @@
-# Slashview 0.15.1 (Android version code 91): private MLC certificates
+# Slashview 0.15.2 (Android version code 92): private MLC certificates
+
+## Signature and PDF download repair in 0.15.2
+
+Owner signature import accepts PNG, JPG and WebP images up to 12 MB. It reads dimensions before decoding, applies supported orientation metadata, resizes the whole image while preserving its aspect ratio and transparency, and converts it locally to the existing server format: PNG at most 256 KB and 2048 × 1024 pixels. Images above the bounded pixel limit or unreadable files are rejected with a visible retry message. The preview is the exact normalized image that will be uploaded; the app does not crop, invent or redraw the signature.
+
+Use **Choose authorized signature image → Use signature → Save profile & signature → Save & approve**. The editor explicitly labels a selected image as not saved. Signature import blocks saving until review completes; saving confirms the server's revision and configured-signature result. The assignment list then shows **Signature saved** or **Signature pending**. The doctor must refresh approval before using the new signature; **Open my MLC Centre & refresh approval** starts that check for the signed-in account. An older draft can be copied for review under the new profile when its hospital and proforma are unchanged.
+
+On Android 10 and later, PDF downloads go directly to **Downloads / Slashview**. A newly created download remains pending while bytes are written, and is published only after a final authorization and foreground check. Failed downloads remove only their newly created pending entry and offer Retry. The completed screen includes **Open downloaded PDF**. Android 7–9 keep the document picker and a clearly labelled unlock-to-finish step; an opaque request survives Activity recreation, while patient fields, PDF bytes, signatures and passwords are excluded from saved instance state.
+
+Regression tests cover the owner image picker, server-confirmed save, direct downloads, provider failures and the old-Android picker handoff. The separate **MLC real Android PDF and download tests** workflow uses an Android emulator to generate actual unsigned and signed multipage PDFs, save them through MediaStore, reopen them with PdfRenderer, verify visible content/signature, and check cleanup after authorization is lost. All test data and signature strokes are synthetic.
 
 ## Password setup repair in 0.15.1
 
@@ -14,7 +24,7 @@ The doctor refreshes approval online, creates a separate 12–128 character MLC 
 
 Drafts are automatically encrypted on the device. Review shows all entries and the approved stamp. **Download unsigned draft PDF** is available before signature setup and marks every page as an unsigned draft. Signed issuance requires the owner's configured signature, all required certificate fields, explicit doctor confirmation and re-entry of the MLC password. The exact issued PDF is retained encrypted and cannot be overwritten in the app. Its original bytes can be downloaded again.
 
-PDF generation uses native Android APIs entirely offline. The device's Save dialog selects the destination. Returning from that dialog requires unlocking MLC again before the private PDF bytes are written. Filenames contain the certificate reference, never the patient's name. The exported PDF is an ordinary unencrypted document in the chosen destination; its signature is the approved signature image, not a PKI digital signature or a claim of authority acceptance.
+PDF generation uses native Android APIs entirely offline. Android 10 and later save to Downloads / Slashview; Android 7–9 use the device's Save dialog and require unlocking MLC again on return to finish saving. Filenames contain the certificate reference, never the patient's name. The exported PDF is an ordinary unencrypted document in that destination; its signature is the approved signature image, not a PKI digital signature or a claim of authority acceptance.
 
 Adding a signature or changing another approved field increments the profile revision. Existing drafts remain retained. If the hospital and proforma are unchanged, the doctor can explicitly copy an earlier draft into a new draft under the updated profile and review it. Drafts cannot be moved across hospitals. Previously issued PDFs always retain their original identity and content.
 
@@ -32,11 +42,11 @@ Adding a signature or changing another approved field increments the profile rev
 
 ## Deployment
 
-1. Run `node scripts/test-android-native.mjs`, the existing Android unit/debug build, `node scripts/build-slashview-backend.mjs --check` and `node --test slashview-backend/tests/*.test.mjs`.
+1. Run `node scripts/test-android-native.mjs`, the existing Android unit/debug build, and the **MLC real Android PDF and download tests** workflow. For backend changes also run `node scripts/build-slashview-backend.mjs --check` and `node --test slashview-backend/tests/*.test.mjs`.
 2. Apply only `slashview-backend/migrations/0012_mlc_authorization.sql` to the existing `slashview-auth` D1 database. It is additive and idempotent. Never run a destructive bootstrap or another site's schema against this database.
 3. Deploy the generated `slashview-backend/dashboard-worker.js` bundle to the existing `slashview-api` Worker, preserving every existing binding/secret and setting. No new secrets or global MLC activation flags are required.
 4. Verify service health and that unauthenticated MLC requests are denied. No real doctor should be activated as part of deployment.
-5. Merge the reviewed Android version bump to main. The existing **Android signed release (one approval)** workflow uses the protected `android-release` environment and existing signing key, then publishes `android-91`. Keep its signing and approval controls unchanged. The 0.15.1 password repair only changes Android code; its existing 0.15.0 backend deployment and database migration remain in place.
+5. Merge the reviewed Android version bump to main. The existing **Android signed release (one approval)** workflow uses the protected `android-release` environment and existing signing key, then publishes `android-92`. Keep its signing and approval controls unchanged. The 0.15.1 and 0.15.2 repairs only change Android code; the existing 0.15.0 backend deployment and database migration remain in place.
 6. Verify the final release's APK/manifest and workflow conclusion before calling the Android update published.
 
-The user will provide the signature later. Deploying this module does not authorize an arbitrary doctor or assign the example form's stamped identity to another account.
+The authorized owner supplies the doctor's signature through the app. Deploying this module does not authorize an arbitrary doctor or assign the example form's stamped identity to another account.
