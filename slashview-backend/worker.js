@@ -158,6 +158,116 @@ async function messageCentre(req, env, account, owner, route) {
  return saved ? json({id:thread},201) : json({error:"Could not send the reply"},409);
 }
 
+// MLC stores authorization only; patient details and issued documents stay on the device.
+const mlcTemplate = "sindh-provisional-v1";
+const mlcOfflineMs = 7 * 24 * 60 * 60 * 1000;
+const mlcAccountId = /^[a-f0-9]{32}$/;
+const mlcHospitalId = /^[a-z0-9-]{3,80}$/;
+function mlcText(value,max,{optional=false,multiline=false}={}) {
+ if(typeof value!=="string")return optional && value==null ? "" : null;
+ const result=value.trim();
+ if((!optional&&!result)||result.length>max||/[\u0000-\u0008\u000b-\u001f\u007f]/.test(result)||(!multiline&&/[\r\n\t]/.test(result)))return null;
+ return result;
+}
+function mlcKeys(input,allowed) {
+ return input && typeof input==="object" && !Array.isArray(input) && Object.keys(input).every(key=>allowed.includes(key));
+}
+function mlcPng(value) {
+ if(value==="")return "";
+ if(typeof value!=="string"||value.length>350000||!/^data:image\/png;base64,[A-Za-z0-9+/]+={0,2}$/.test(value))return null;
+ try{
+  const raw=atob(value.slice(22));
+  if(raw.length<45||raw.length>262144||Array.from(raw.slice(0,8),c=>c.charCodeAt(0)).join(",")!=="137,80,78,71,13,10,26,10"||raw.slice(12,16)!=="IHDR")return null;
+  const bytes=Uint8Array.from(raw.slice(0,33),c=>c.charCodeAt(0)),view=new DataView(bytes.buffer);
+  const width=view.getUint32(16),height=view.getUint32(20);
+  if(view.getUint32(8)!==13||width<1||height<1||width>2048||height>1024||width*height>2097152)return null;
+  // PNG's fixed signature and bounded IHDR prevent accepting SVG or unbounded bitmaps.
+  return value;
+ }catch{return null;}
+}
+function mlcHospital(row) {
+ return {id:row.id,name:row.name,district:row.district,heading:row.heading,phone:row.phone,templateId:row.template_id,templateVersion:1,referencePrefix:row.reference_prefix};
+}
+async function mlcProfile(req,env,account,membership,installation) {
+ if(req.method!=="GET")return json({error:"Method not allowed"},405);
+ if(new URL(req.url).search)return json({error:"MLC profiles are restricted to the signed-in account"},400);
+ if(await limited(env.DB,"mlc-profile:"+account.id,60,600))return json({error:"Too many authorization refreshes. Try again later."},429);
+ const row=await env.DB.prepare("SELECT enabled,revision,profile_json FROM mlc_profiles WHERE account_id=?").bind(account.id).first();
+ if(!row||row.enabled!==1)return json({error:"MLC access requires an active Owner-approved hospital profile",code:"mlc_disabled"},403);
+ const profile=JSON.parse(row.profile_json);
+ if(profile.accountId!==account.id||profile.hospital?.templateId!==mlcTemplate)return json({error:"MLC profile unavailable"},503);
+ const serverTime=Date.now();
+ const entitlementEnd=membership==="owner"?serverTime+mlcOfflineMs:Math.max(Date.parse(account.trial_until)||0,Date.parse(account.paid_until)||0);
+ const expiresAt=Math.min(serverTime+mlcOfflineMs,entitlementEnd);
+ if(expiresAt<=serverTime)return json({error:"Membership expired",membership:"expired"},403);
+ return json({enabled:true,profile:{...profile,revision:row.revision},serverTime,expiresAt,installationId:installation});
+}
+async function mlcOwner(req,env,account,path) {
+ const db=env.DB;
+ if(path==="/v1/owner/mlc"&&req.method==="GET") {
+  const q=(new URL(req.url).searchParams.get("q")||"").trim();
+  if(q.length>100)return json({error:"Search must be 100 characters or fewer"},400);
+  const hospitals=await db.prepare("SELECT * FROM mlc_hospitals ORDER BY name,id LIMIT 201").all();
+  const accounts=await db.prepare("SELECT id,name,email,status,email_verified_at IS NOT NULL AS verified FROM accounts WHERE status='approved' AND email_verified_at IS NOT NULL AND (?='' OR instr(lower(name),lower(?))>0 OR instr(lower(email),lower(?))>0) ORDER BY created_at DESC,id LIMIT 101").bind(q,q,q).all();
+  // Match profiles to the exact account page; an omitted older row must never look unassigned.
+  const rows=await db.prepare("SELECT p.account_id,p.enabled,p.revision,json_remove(p.profile_json,'$.doctor.signaturePng') AS profile_json,(COALESCE(json_extract(p.profile_json,'$.doctor.signaturePng'),'')<>'') AS signature_configured,p.updated_at,a.name,a.email FROM mlc_profiles p JOIN accounts a ON a.id=p.account_id WHERE a.id IN (SELECT id FROM accounts WHERE status='approved' AND email_verified_at IS NOT NULL AND (?='' OR instr(lower(name),lower(?))>0 OR instr(lower(email),lower(?))>0) ORDER BY created_at DESC,id LIMIT 100) ORDER BY p.updated_at DESC,p.account_id").bind(q,q,q).all();
+  const profileCount=await db.prepare("SELECT COUNT(*) AS count FROM mlc_profiles p JOIN accounts a ON a.id=p.account_id WHERE a.status='approved' AND a.email_verified_at IS NOT NULL AND (?='' OR instr(lower(a.name),lower(?))>0 OR instr(lower(a.email),lower(?))>0)").bind(q,q,q).first();
+  const profiles=rows.results.slice(0,100).map(row=>{
+   const profile=JSON.parse(row.profile_json);const doctor=profile.doctor;
+   return {accountId:row.account_id,name:row.name,email:row.email,enabled:row.enabled===1,revision:row.revision,doctor,hospital:profile.hospital,signatureConfigured:row.signature_configured===1,updatedAt:row.updated_at};
+  });
+  return json({hospitals:hospitals.results.slice(0,200).map(mlcHospital),accounts:accounts.results.slice(0,100),profiles,hasMoreAccounts:accounts.results.length>100,hasMoreProfiles:profileCount.count>rows.results.length,hasMoreHospitals:hospitals.results.length>200,templates:[{id:mlcTemplate,version:1,name:"Sindh provisional medicolegal certificate"}],offlineDays:7});
+ }
+ if(req.method!=="POST")return json({error:"Method not allowed"},405);
+ if(await limited(db,"mlc-owner:"+account.id,60,600))return json({error:"Too many changes. Try again later."},429);
+ if(path==="/v1/owner/mlc/hospital") {
+  const input=await readJson(req,4096);
+  if(!mlcKeys(input,["name","district","heading","phone","referencePrefix","templateId"]))return json({error:"Invalid hospital details"},400);
+  const name=mlcText(input.name,160),district=mlcText(input.district,100),heading=mlcText(input.heading,160),phone=mlcText(input.phone,40,{optional:true}),prefix=mlcText(input.referencePrefix,40);
+  if([name,district,heading,phone,prefix].includes(null)||input.templateId!==mlcTemplate)return json({error:"Enter hospital details and select a supported proforma"},400);
+  const existing=await db.prepare("SELECT * FROM mlc_hospitals WHERE name=? COLLATE NOCASE AND district=? COLLATE NOCASE AND template_id=?").bind(name,district,mlcTemplate).first();
+  if(existing)return json({hospital:mlcHospital(existing),message:"Hospital already available"});
+  const id="mlc-hospital-"+random(12),now=new Date().toISOString();
+  const row={id,name,district,heading,phone,template_id:mlcTemplate,reference_prefix:prefix};
+  await db.prepare("INSERT INTO mlc_hospitals(id,name,district,heading,phone,template_id,reference_prefix,created_by,created_at) VALUES (?,?,?,?,?,?,?,?,?)").bind(id,name,district,heading,phone,mlcTemplate,prefix,account.id,now).run();
+  return json({hospital:mlcHospital(row),message:"Hospital proforma added"},201);
+ }
+ if(!["/v1/owner/mlc/assign","/v1/owner/mlc/suspend"].includes(path))return json({error:"Not found"},404);
+ const assign=path.endsWith("/assign");
+ const input=await readJson(req,360000);
+ const fields=assign?["accountId","hospitalId","doctorName","designation","pmdc","stampText","signaturePng","expectedRevision"]:["accountId","expectedRevision"];
+ if(!mlcKeys(input,fields)||!mlcAccountId.test(input.accountId||"")||!Number.isSafeInteger(input.expectedRevision)||input.expectedRevision<0)return json({error:"Select an account and refresh its current MLC revision"},400);
+ const previous=await db.prepare("SELECT enabled,revision,profile_json FROM mlc_profiles WHERE account_id=?").bind(input.accountId).first();
+ if((previous?.revision||0)!==input.expectedRevision)return json({error:"MLC profile changed. Refresh before saving.",code:"revision_conflict"},409);
+ if(!assign&&!previous)return json({error:"No MLC profile to suspend"},404);
+ const revision=input.expectedRevision+1,now=new Date().toISOString(),changeId=random(16);
+ if(!assign) {
+  const result=await db.batch([
+   db.prepare("UPDATE mlc_profiles SET enabled=0,revision=?,updated_by=?,updated_at=?,change_id=? WHERE account_id=? AND revision=?").bind(revision,account.id,now,changeId,input.accountId,input.expectedRevision),
+   db.prepare("INSERT INTO mlc_audit(id,account_id,owner_id,action,revision,created_at) SELECT ?,account_id,?,'suspend',revision,? FROM mlc_profiles WHERE account_id=? AND change_id=?").bind(changeId,account.id,now,input.accountId,changeId)
+  ]);
+  return result[0].meta.changes===1?json({enabled:false,revision,message:"MLC access suspended. Offline authorizations expire within seven days."}):json({error:"MLC profile changed. Refresh before saving.",code:"revision_conflict"},409);
+ }
+ const target=await db.prepare("SELECT id,name FROM accounts WHERE id=? AND status='approved' AND email_verified_at IS NOT NULL").bind(input.accountId).first();
+ if(!target)return json({error:"Choose an approved, verified account"},409);
+ const doctorName=mlcText(input.doctorName,160),designation=mlcText(input.designation,160),pmdc=mlcText(input.pmdc,80),stampText=mlcText(input.stampText,500,{multiline:true});
+ if([doctorName,designation,pmdc,stampText].includes(null)||!mlcHospitalId.test(input.hospitalId||""))return json({error:"Enter the doctor's name, designation, registration and authorized stamp"},400);
+ const hospitalRow=await db.prepare("SELECT * FROM mlc_hospitals WHERE id=?").bind(input.hospitalId).first();
+ if(!hospitalRow||hospitalRow.template_id!==mlcTemplate)return json({error:"Select an approved hospital proforma"},400);
+ const oldProfile=previous?JSON.parse(previous.profile_json):null;
+ const sameIdentity=oldProfile?.hospital?.id===input.hospitalId&&oldProfile?.doctor?.name===doctorName&&oldProfile?.doctor?.pmdc===pmdc;
+ const signaturePng=Object.hasOwn(input,"signaturePng")?mlcPng(input.signaturePng):(sameIdentity?oldProfile.doctor.signaturePng:"");
+ if(signaturePng===null)return json({error:"Signature must be a PNG image no larger than 256 KB and 2048 × 1024 pixels"},400);
+ const profile={accountId:input.accountId,revision,doctor:{name:doctorName,designation,pmdc,stampText,signaturePng},hospital:mlcHospital(hospitalRow)};
+ const profileJson=JSON.stringify(profile);
+ const mutation=previous?db.prepare("UPDATE mlc_profiles SET enabled=1,revision=?,profile_json=?,updated_by=?,updated_at=?,change_id=? WHERE account_id=? AND revision=? AND EXISTS(SELECT 1 FROM accounts WHERE id=? AND status='approved' AND email_verified_at IS NOT NULL)").bind(revision,profileJson,account.id,now,changeId,input.accountId,input.expectedRevision,input.accountId):db.prepare("INSERT INTO mlc_profiles(account_id,enabled,revision,profile_json,updated_by,updated_at,change_id) SELECT ?,1,?,?,?,?,? WHERE EXISTS(SELECT 1 FROM accounts WHERE id=? AND status='approved' AND email_verified_at IS NOT NULL) ON CONFLICT(account_id) DO NOTHING").bind(input.accountId,revision,profileJson,account.id,now,changeId,input.accountId);
+ const result=await db.batch([
+  mutation,
+  db.prepare("INSERT INTO mlc_audit(id,account_id,owner_id,action,revision,created_at) SELECT ?,account_id,?,'assign',revision,? FROM mlc_profiles WHERE account_id=? AND change_id=?").bind(changeId,account.id,now,input.accountId,changeId)
+ ]);
+ return result[0].meta.changes===1?json({enabled:true,revision,signatureConfigured:!!signaturePng,message:"Hospital and proforma locked to this doctor"}):json({error:"MLC profile changed or account unavailable. Refresh before saving.",code:"revision_conflict"},409);
+}
+
 async function approveAccount(req,env) {
  const input=await readJson(req,1024);
  if(typeof input?.id!=="string"||!/^[a-f0-9]{32}$/.test(input.id))return json({error:"Invalid account"},400);
@@ -331,7 +441,8 @@ export default {
   }
   const messageRoute = path === "/v1/messages" || path.startsWith("/v1/messages/");
   const ownerAction=["/v1/owner/approve","/v1/owner/devices/reset"].includes(path);
-  if(messageRoute || ownerAction || ["/v1/me","/v1/logout","/v1/owner/summary","/v1/owner/screenshot-policy"].includes(path)){
+  const mlcRoute=path==="/v1/mlc/profile"||path==="/v1/owner/mlc"||path.startsWith("/v1/owner/mlc/");
+  if(messageRoute || ownerAction || mlcRoute || ["/v1/me","/v1/logout","/v1/owner/summary","/v1/owner/screenshot-policy"].includes(path)){
    const auth=req.headers.get("Authorization")||"";
    if(!/^Bearer [a-f0-9]{64}$/.test(auth))return json({error:"Unauthorized"},401);
    const hash=await digest(auth.slice(7));
@@ -341,7 +452,7 @@ export default {
     const result=await env.DB.prepare("DELETE FROM sessions WHERE token_hash=? AND (persistent=0 OR device_hash=?)").bind(hash,deviceHash).run();
     return result.meta.changes===1?json({message:"Signed out"}):json({error:"Unauthorized"},401);
    }
-   if(!messageRoute && !ownerAction && path!=="/v1/owner/screenshot-policy" && (!["/v1/me","/v1/owner/summary"].includes(path)||req.method!=="GET"))return json({error:"Not found"},404);
+   if(!messageRoute && !ownerAction && !mlcRoute && path!=="/v1/owner/screenshot-policy" && (!["/v1/me","/v1/owner/summary"].includes(path)||req.method!=="GET"))return json({error:"Not found"},404);
    const now=Math.floor(Date.now()/1000);
    const account=await env.DB.prepare("SELECT a.id,a.name,a.email,a.status,a.email_verified_at,a.trial_until,a.paid_until,s.device_hash,s.persistent FROM accounts a JOIN sessions s ON s.account_id=a.id WHERE s.token_hash=? AND ((s.persistent=0 AND s.expires_at>?) OR (s.persistent=1 AND s.device_hash=?)) AND EXISTS(SELECT 1 FROM devices d WHERE d.account_id=a.id AND d.device_hash=s.device_hash)").bind(hash,now,deviceHash).first();
    if(!account||account.status!=="approved"||!account.email_verified_at)return json({error:"Unauthorized"},401);
@@ -361,6 +472,12 @@ export default {
    }
    if(messageRoute) return await messageCentre(req,env,account,membership==="owner"&&env.REVIEW_ADMIN_ENABLED==="true",path.slice("/v1/messages".length));
    if(membership==="expired")return json({error:"Membership expired",membership},403);
+   if(mlcRoute){
+    if(!verifiedDevice)return json({error:"Verified installation required"},403);
+    if(path==="/v1/mlc/profile")return await mlcProfile(req,env,account,membership,device);
+    if(membership!=="owner"||env.REVIEW_ADMIN_ENABLED!=="true")return json({error:"Forbidden"},403);
+    return await mlcOwner(req,env,account,path);
+   }
    if(path==="/v1/owner/screenshot-policy"){
     if(membership!=="owner"||env.REVIEW_ADMIN_ENABLED!=="true")return json({error:"Forbidden"},403);
     if(req.method!=="POST")return json({error:"Method not allowed"},405);

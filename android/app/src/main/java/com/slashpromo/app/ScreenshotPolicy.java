@@ -10,6 +10,7 @@ import java.util.WeakHashMap;
 /** Owner policy is cached for offline use; only a successful server response changes it. */
 final class ScreenshotPolicy {
     private static final WeakHashMap<Window, Boolean> windows = new WeakHashMap<>();
+    private static final WeakHashMap<Window, Boolean> privateWindows = new WeakHashMap<>();
     private static final Handler main = new Handler(Looper.getMainLooper());
     private static long revision;
     private static final String PREFS = "slashview_screenshot_policy";
@@ -17,8 +18,14 @@ final class ScreenshotPolicy {
         if (window == null) return;
         windows.put(window, Boolean.TRUE);
         boolean allow = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean("allow", false);
-        if (allow) window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
+        if (allow && !privateWindows.containsKey(window)) window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
         else window.addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+    }
+    /** Certificate records and signing settings stay private regardless of study screenshot preferences. */
+    static void protectPrivateWindow(Context context, Window window) {
+        if (window == null) return;
+        privateWindows.put(window, Boolean.TRUE);
+        apply(context, window);
     }
     static synchronized long revision() { return revision; }
     static synchronized void save(Context context, boolean allow) {
