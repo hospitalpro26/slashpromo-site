@@ -1,4 +1,14 @@
-# Slashview 0.15.2 (Android version code 92): private MLC certificates
+# Slashview 0.15.3 (Android version code 93): private MLC certificates
+
+## Single-page paper proforma in 0.15.3
+
+Newly generated certificates use a single portrait A4 page in the supplied paper form's style: centered hospital heading, reference/date and police addressee, boxed provisional certificate title, ruled patient and identification fields, injury descriptions, investigations, and a separate injury classification table. The owner-approved stamp and signature are reserved together at the bottom-right of that same page. Hospital identity, stamp and signature still come exclusively from the approved profile; the photograph's example identity is not copied into the app.
+
+The renderer measures all complete entries before creating the PDF. It uses compact 9.5-point body text, with measured reflow down to 8.5 points for fuller forms, and uses remaining space for writing rules. It never clips a finding, omits an injury or remarks, scales the entire form to unreadable text, or creates a continuation page. If all the entries and the approved stamp cannot fit, the review screen displays a clear single-page capacity message and leaves the saved draft available for editing. Download and issuance remain disabled until that draft fits. The renderer checks again before issuance.
+
+Existing issued PDFs retain their original stored bytes and layout when downloaded again. The new layout applies to newly rendered drafts and newly issued certificates. The signature-import and offline-download fixes from 0.15.2 are retained. No backend changes, database migration, password reset or hospital reassignment are required for this update.
+
+Native Android tests verify a one-page draft and a fully populated signed one-page form, including all entered text, bottom-right signature/stamp, exact downloaded bytes and oversized-content rejection. Synthetic PDF and rendered PNG previews are retained with the emulator test artifacts for visual review.
 
 ## Signature and PDF download repair in 0.15.2
 
@@ -8,7 +18,7 @@ Use **Choose authorized signature image → Use signature → Save profile & sig
 
 On Android 10 and later, PDF downloads go directly to **Downloads / Slashview**. A newly created download remains pending while bytes are written, and is published only after a final authorization and foreground check. Failed downloads remove only their newly created pending entry and offer Retry. The completed screen includes **Open downloaded PDF**. Android 7–9 keep the document picker and a clearly labelled unlock-to-finish step; an opaque request survives Activity recreation, while patient fields, PDF bytes, signatures and passwords are excluded from saved instance state.
 
-Regression tests cover the owner image picker, server-confirmed save, direct downloads, provider failures and the old-Android picker handoff. The separate **MLC real Android PDF and download tests** workflow uses an Android emulator to generate actual unsigned and signed multipage PDFs, save them through MediaStore, reopen them with PdfRenderer, verify visible content/signature, and check cleanup after authorization is lost. All test data and signature strokes are synthetic.
+Regression tests cover the owner image picker, server-confirmed save, direct downloads, provider failures and the old-Android picker handoff. The separate **MLC real Android PDF and download tests** workflow verifies actual native PDF generation, MediaStore downloads, reopening, visible content/signature and cleanup after authorization is lost. The 0.15.2 gate covered signed multipage output; the current gate enforces the single-page format introduced in 0.15.3. All test data and signature strokes are synthetic.
 
 ## Password setup repair in 0.15.1
 
@@ -46,7 +56,7 @@ Adding a signature or changing another approved field increments the profile rev
 2. Apply only `slashview-backend/migrations/0012_mlc_authorization.sql` to the existing `slashview-auth` D1 database. It is additive and idempotent. Never run a destructive bootstrap or another site's schema against this database.
 3. Deploy the generated `slashview-backend/dashboard-worker.js` bundle to the existing `slashview-api` Worker, preserving every existing binding/secret and setting. No new secrets or global MLC activation flags are required.
 4. Verify service health and that unauthenticated MLC requests are denied. No real doctor should be activated as part of deployment.
-5. Merge the reviewed Android version bump to main. The existing **Android signed release (one approval)** workflow uses the protected `android-release` environment and existing signing key, then publishes `android-92`. Keep its signing and approval controls unchanged. The 0.15.1 and 0.15.2 repairs only change Android code; the existing 0.15.0 backend deployment and database migration remain in place.
+5. Merge the reviewed Android version bump to main. The existing **Android signed release (one approval)** workflow uses the protected `android-release` environment and existing signing key, then publishes `android-93`. Keep its signing and approval controls unchanged. The 0.15.1, 0.15.2 and 0.15.3 updates only change Android code; the existing 0.15.0 backend deployment and database migration remain in place.
 6. Verify the final release's APK/manifest and workflow conclusion before calling the Android update published.
 
 The authorized owner supplies the doctor's signature through the app. Deploying this module does not authorize an arbitrary doctor or assign the example form's stamped identity to another account.

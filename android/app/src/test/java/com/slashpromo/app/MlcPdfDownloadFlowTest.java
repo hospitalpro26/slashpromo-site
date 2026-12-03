@@ -55,8 +55,8 @@ import static org.junit.Assert.*;
 
 /**
  * Actual Activity, encrypted records and ContentResolver lifecycle. Issued PDFs are seeded with a
- * valid synthetic PDF and must be exported byte for byte. Only draft rendering is replaced here:
- * Android PdfDocument serialization is checked separately by the real-device instrumentation gate.
+ * valid synthetic PDF and must be exported byte for byte. Native layout/rendering is replaced here:
+ * actual page layout and PdfDocument serialization are checked by the real-device instrumentation gate.
  */
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 34, manifest = Config.NONE, application = Application.class,
@@ -87,6 +87,7 @@ public class MlcPdfDownloadFlowTest {
         pdf = validPdf();
         DraftRendererBoundary.pdf = pdf;
         DraftRendererBoundary.calls = 0;
+        DraftRendererBoundary.rejectLayout = false;
         AccountTransport.grant = grant();
         MlcAuthorization authorization = new MlcAuthorization(context, new AccountClient(context));
         authorization.accept(AccountTransport.grant, SESSION);
@@ -139,13 +140,41 @@ public class MlcPdfDownloadFlowTest {
         recordButton("SYNTHETIC-DRAFT-002").performClick();
         await(() -> button("Review & download PDF") != null);
         button("Review & download PDF").performClick();
-        await(() -> button("Download unsigned draft PDF") != null);
+        await(() -> button("Download unsigned draft PDF") != null && button("Download unsigned draft PDF").isEnabled());
         button("Download unsigned draft PDF").performClick();
         await(() -> downloads.published == 1);
         DownloadsProvider.Row row = downloads.rows.values().iterator().next();
         assertTrue(row.initial.getAsString("_display_name").contains("UNSIGNED_DRAFT"));
         assertArrayEquals(pdf, row.bytes.toByteArray());
         assertEquals("draft", unlockedVault().read(draftId).getString("status"));
+    }
+
+    @Test public void oversizedSinglePageDraftStaysEditableWithoutIssuingOrDownloading() throws Exception {
+        DraftRendererBoundary.rejectLayout = true;
+        String savedForm = unlockedVault().read(draftId).getJSONObject("form").toString();
+        button("Saved drafts & issued certificates").performClick();
+        await(() -> recordButton("SYNTHETIC-DRAFT-002") != null);
+        recordButton("SYNTHETIC-DRAFT-002").performClick();
+        await(() -> button("Review & download PDF") != null);
+        button("Review & download PDF").performClick();
+        await(() -> {
+            for (View view : views()) if (view instanceof TextView
+                    && ((TextView)view).getText().toString().contains("too long for the single-page A4")) return true;
+            return false;
+        });
+        assertFalse(button("Download unsigned draft PDF").isEnabled());
+        assertFalse(button("Issue & download signed PDF").isEnabled());
+        assertTrue(button("Edit this draft").isEnabled());
+        assertEquals(0, downloads.published);
+        assertTrue(downloads.rows.isEmpty());
+        assertEquals(0, DraftRendererBoundary.calls);
+        assertEquals("draft", unlockedVault().read(draftId).getString("status"));
+        assertEquals(savedForm, unlockedVault().read(draftId).getJSONObject("form").toString());
+        button("Edit this draft").performClick();
+        await(() -> {
+            for (View view : views()) if (view instanceof EditText && view.isEnabled()) return true;
+            return false;
+        });
     }
 
     @Test public void failedLocalWriteDeletesPendingFileAndLeavesARetryPath() throws Exception {
@@ -387,6 +416,10 @@ public class MlcPdfDownloadFlowTest {
     public static class DraftRendererBoundary {
         static byte[] pdf;
         static volatile int calls;
+        static volatile boolean rejectLayout;
+        @Implementation protected static void checkSinglePage(JSONObject profile, JSONObject form) {
+            if (rejectLayout) throw new IllegalArgumentException("This certificate is too long for the single-page A4 proforma. Shorten the entries, then review again.");
+        }
         @Implementation protected static byte[] render(JSONObject profile, JSONObject form, boolean draft) {
             calls++;
             assertTrue("Issued re-export must use the retained original, never render it again", draft);

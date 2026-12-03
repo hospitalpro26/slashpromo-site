@@ -547,6 +547,7 @@ public final class MlcActivity extends Activity {
             currentGrant(); screen("Review certificate"); showProfile();
             JSONObject form = record.getJSONObject("form"); String id = record.getString("id");
             text("Check every entry before issuing. Issued PDFs are retained as an unchanged encrypted copy on this device.", 15, 0xff52637a);
+            text("Single-page A4 proforma. The approved stamp and signature stay together at the bottom of the same page.", 15, 0xff243f60);
             for (String[] field : MlcForm.FIELDS) text(field[1] + "\n" + (form.optString(field[0]).isEmpty() ? "—" : form.optString(field[0])), 16, 0xff243f60);
             JSONArray injuries = form.getJSONArray("injuries");
             for (int i = 0; i < injuries.length(); i++) {
@@ -559,10 +560,25 @@ public final class MlcActivity extends Activity {
             boolean signature = !grant.getJSONObject("profile").getJSONObject("doctor").optString("signaturePng").isEmpty();
             if (!signature) text("Signature pending: only an unsigned draft can be downloaded.", 16, 0xff875308);
             if (!errors.isEmpty()) text("Before signed issuance:\n• " + android.text.TextUtils.join("\n• ", errors), 15, 0xff8b3b26);
-            button("Download unsigned draft PDF", () -> prepareExport(id, true, form));
-            button("Issue & download signed PDF", () -> confirmIssue(record)).setEnabled(signature && errors.isEmpty());
+            Button draftButton = button("Download unsigned draft PDF", () -> prepareExport(id, true, form));
+            Button issueButton = button("Issue & download signed PDF", () -> confirmIssue(record));
+            draftButton.setEnabled(false); issueButton.setEnabled(false);
             button("Edit this draft", () -> editForm(record));
             button("Back to MLC Centre", this::showHome);
+            status.setText("Checking that every entry fits on one A4 page...");
+            JSONObject profile = grant.getJSONObject("profile");
+            MlcVault local = vault; int version = generation;
+            worker.execute(() -> {
+                try {
+                    MlcPdf.checkSinglePage(profile, form);
+                    runOnUiThread(() -> {
+                        if (!alive(version) || local != vault) return;
+                        status.setText("One-page layout ready, including the stamp and signature area.");
+                        draftButton.setEnabled(true);
+                        issueButton.setEnabled(signature && errors.isEmpty());
+                    });
+                } catch (Exception error) { report(version, error); }
+            });
         } catch (Exception e) { lockNow(readable(e)); }
     }
     private void confirmIssue(JSONObject record) {
