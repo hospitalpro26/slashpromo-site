@@ -24,70 +24,52 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Offline A4 renderer for the owner-assigned Sindh provisional MLC proforma.
- * Receives an already authenticated, unlocked profile; never reads storage or
- * the network and never accepts hospital/stamp/signature overrides from a form.
+ * One-page A4 renderer for the owner-assigned Sindh provisional MLC proforma.
+ * Measures every complete entry and reserves the signing area before drawing.
+ * Never truncates a finding, creates a second page, or changes an issued PDF.
  */
 final class MlcPdf {
     private static final int PAGE_WIDTH = 595;
     private static final int PAGE_HEIGHT = 842;
-    private static final float LEFT = 32f;
+    private static final float LEFT = 30f;
     private static final float RIGHT = PAGE_WIDTH - LEFT;
     private static final float WIDTH = RIGHT - LEFT;
     private static final float BODY_BOTTOM = 782f;
-    private static final float PAD = 4f;
-    private static final int MAX_PAGES = 120;
+    private static final float PAD = 2.5f;
+    private static final float[] BODY_SIZES = {9.5f, 9f, 8.5f};
     private static final int MAX_INJURIES = 200;
     private static final int MAX_FORM_CHARS = 250000;
     private static final int MAX_PNG_BYTES = 262144;
     private static final int INK = Color.rgb(24, 28, 34);
     private static final int STAMP_BLUE = Color.rgb(25, 61, 117);
+    private static final String TOO_LONG = "This certificate is too long for the single-page A4 proforma. "
+            + "Shorten the entries or approved stamp, then review again. Your draft is retained; no text has been removed.";
 
     private MlcPdf() {}
 
-    static byte[] render(JSONObject profile, JSONObject form, boolean draft) throws Exception {
-        if (profile == null || form == null) throw new IllegalArgumentException("Certificate information is missing.");
-        JSONObject hospital = profile.optJSONObject("hospital");
-        JSONObject doctor = profile.optJSONObject("doctor");
-        if (hospital == null || doctor == null || value(hospital, "name").isEmpty()
-                || value(doctor, "name").isEmpty()) {
-            throw new IllegalArgumentException("An owner-approved hospital and doctor profile are required.");
-        }
-        if (!"sindh-provisional-v1".equals(value(hospital, "templateId"))
-                || hospital.optInt("templateVersion", 0) != 1) {
-            throw new IllegalArgumentException("This hospital proforma is not supported by this app version.");
-        }
-        if (form.toString().length() > MAX_FORM_CHARS) throw new IllegalArgumentException("This certificate is too large to export.");
-        JSONArray injuries = form.optJSONArray("injuries");
-        if (injuries != null && injuries.length() > MAX_INJURIES) {
-            throw new IllegalArgumentException("A certificate can contain up to 200 injury entries.");
-        }
-        String stampText = value(doctor, "stampText");
-        if (stampText.length() > 1200) throw new IllegalArgumentException("The approved stamp text is too long.");
-        if (!draft && (value(form, "certificateNumber").isEmpty() || value(form, "certificateDate").isEmpty()
-                || value(form, "patientName").isEmpty())) {
-            throw new IllegalArgumentException("Certificate number, date and injured person's name are required.");
-        }
+    /** A non-mutating layout check, also used before enabling issue/download. */
+    static void checkSinglePage(JSONObject profile, JSONObject form) {
+        JSONArray injuries = validate(profile, form, true);
+        Planner planner = new Planner(profile.optJSONObject("hospital"), profile.optJSONObject("doctor"), form, true, null);
+        planner.compose(injuries);
+    }
 
+    static byte[] render(JSONObject profile, JSONObject form, boolean draft) throws Exception {
+        JSONArray injuries = validate(profile, form, draft);
         Bitmap signature = null;
         PdfDocument document = new PdfDocument();
         try {
-            if (!draft) signature = signature(value(doctor, "signaturePng"));
-            Planner planner = new Planner(hospital, doctor, form, draft, signature);
-            planner.compose(injuries == null ? new JSONArray() : injuries);
-            int total = planner.pages.size();
-            for (int i = 0; i < total; i++) {
-                PdfDocument.Page page = document.startPage(new PdfDocument.PageInfo.Builder(PAGE_WIDTH, PAGE_HEIGHT, i + 1).create());
-                try {
-                    Canvas canvas = page.getCanvas();
-                    canvas.drawColor(Color.WHITE);
-                    for (Op op : planner.pages.get(i).ops) op.draw(canvas);
-                    if (draft) drawWatermark(canvas);
-                    drawFooter(canvas, planner.reference, i + 1, total, draft);
-                } finally {
-                    document.finishPage(page);
-                }
-            }
+            if (!draft) signature = signature(value(profile.optJSONObject("doctor"), "signaturePng"));
+            Planner planner = new Planner(profile.optJSONObject("hospital"), profile.optJSONObject("doctor"), form, draft, signature);
+            planner.compose(injuries);
+            PdfDocument.Page page = document.startPage(new PdfDocument.PageInfo.Builder(PAGE_WIDTH, PAGE_HEIGHT, 1).create());
+            try {
+                Canvas canvas = page.getCanvas();
+                canvas.drawColor(Color.WHITE);
+                for (Op op : planner.pages.get(0).ops) op.draw(canvas);
+                if (draft) drawWatermark(canvas);
+                drawFooter(canvas, planner.reference, 1, 1, draft);
+            } finally { document.finishPage(page); }
             try (ByteArrayOutputStream bytes = new ByteArrayOutputStream()) {
                 document.writeTo(bytes);
                 return bytes.toByteArray();
@@ -98,11 +80,28 @@ final class MlcPdf {
         }
     }
 
-    private interface Op { void draw(Canvas canvas); }
-
-    private static final class PagePlan {
-        final List<Op> ops = new ArrayList<>();
+    private static JSONArray validate(JSONObject profile, JSONObject form, boolean draft) {
+        if (profile == null || form == null) throw new IllegalArgumentException("Certificate information is missing.");
+        JSONObject hospital = profile.optJSONObject("hospital"), doctor = profile.optJSONObject("doctor");
+        if (hospital == null || doctor == null || value(hospital, "name").isEmpty() || value(doctor, "name").isEmpty())
+            throw new IllegalArgumentException("An owner-approved hospital and doctor profile are required.");
+        if (!"sindh-provisional-v1".equals(value(hospital, "templateId")) || hospital.optInt("templateVersion", 0) != 1)
+            throw new IllegalArgumentException("This hospital proforma is not supported by this app version.");
+        if (form.toString().length() > MAX_FORM_CHARS) throw new IllegalArgumentException("This certificate is too large to export.");
+        JSONArray injuries = form.optJSONArray("injuries");
+        if (injuries == null) injuries = new JSONArray();
+        if (injuries.length() > MAX_INJURIES) throw new IllegalArgumentException(TOO_LONG);
+        if (value(doctor, "stampText").length() > 1200) throw new IllegalArgumentException("The approved stamp text is too long.");
+        if (!draft && (value(form, "certificateNumber").isEmpty() || value(form, "certificateDate").isEmpty()
+                || value(form, "patientName").isEmpty()))
+            throw new IllegalArgumentException("Certificate number, date and injured person's name are required.");
+        for (int i = 0; i < injuries.length(); i++)
+            if (injuries.optJSONObject(i) == null) throw new IllegalArgumentException("An injury entry is invalid.");
+        return injuries;
     }
+
+    private interface Op { void draw(Canvas canvas); }
+    private static final class PagePlan { final List<Op> ops = new ArrayList<>(); }
 
     private static final class Cell {
         final String text;
@@ -111,287 +110,201 @@ final class MlcPdf {
         final Layout.Alignment alignment;
         Cell(String text, float width) { this(text, width, false, Layout.Alignment.ALIGN_NORMAL); }
         Cell(String text, float width, boolean bold, Layout.Alignment alignment) {
-            this.text = text;
-            this.width = width;
-            this.bold = bold;
-            this.alignment = alignment;
+            this.text = text; this.width = width; this.bold = bold; this.alignment = alignment;
         }
     }
-
     private static final class Table {
         final Cell[] header;
         Table(Cell... header) { this.header = header; }
     }
 
     private static final class Planner {
-        final JSONObject hospital;
-        final JSONObject doctor;
-        final JSONObject form;
+        final JSONObject hospital, doctor, form;
         final boolean draft;
         final Bitmap signature;
         final String reference;
         final List<PagePlan> pages = new ArrayList<>();
         PagePlan page;
-        float y;
+        float y, bodySize, tableBottom, signingHeight;
+        StaticLayout stampLayout, signingLabel;
+        final float stampWidth = 248f;
 
         Planner(JSONObject hospital, JSONObject doctor, JSONObject form, boolean draft, Bitmap signature) {
-            this.hospital = hospital;
-            this.doctor = doctor;
-            this.form = form;
-            this.draft = draft;
-            this.signature = signature;
-            String prefix = value(hospital, "referencePrefix");
-            String number = value(form, "certificateNumber");
+            this.hospital = hospital; this.doctor = doctor; this.form = form;
+            this.draft = draft; this.signature = signature;
+            String prefix = value(hospital, "referencePrefix"), number = value(form, "certificateNumber");
             reference = number.startsWith(prefix) ? number : prefix + number;
         }
 
         void compose(JSONArray injuries) {
-            newPage(false);
+            // Reflow complete text at bounded, legible sizes. There is no cropped or
+            // scaled-to-invisibility fallback and no pagination path.
+            for (float size : BODY_SIZES) {
+                bodySize = size;
+                prepareSigningArea();
+                reset();
+                composeBody(injuries, 0f, 0f, 0f);
+                if (y > tableBottom + .01f) continue;
+                float spare = Math.max(0f, tableBottom - y);
+                float investigationSpace = Math.min(24f, spare * .14f);
+                float classificationSpace = Math.min(Math.max(0, 4 - Math.max(1, injuries.length())) * 15f, spare * .18f);
+                float descriptionSpace = spare - investigationSpace - classificationSpace;
+                reset();
+                composeBody(injuries, descriptionSpace, investigationSpace, classificationSpace);
+                if (y > tableBottom + .1f) throw new IllegalArgumentException(TOO_LONG);
+                signatureBlock();
+                return;
+            }
+            pages.clear();
+            throw new IllegalArgumentException(TOO_LONG);
+        }
+
+        void reset() {
+            pages.clear(); page = new PagePlan(); pages.add(page); y = 25f;
+        }
+
+        void prepareSigningArea() {
+            String stamp = value(doctor, "stampText");
+            if (stamp.isEmpty()) stamp = value(doctor, "name") + "\n" + value(doctor, "designation") + "\n" + value(hospital, "name");
+            String pmdc = value(doctor, "pmdc");
+            boolean pmdcAlreadyPrinted = Arrays.stream(stamp.split("\n"))
+                    .anyMatch(line -> line.trim().equalsIgnoreCase("PMDC: " + pmdc));
+            if (!pmdc.isEmpty() && !pmdcAlreadyPrinted) stamp += "\nPMDC: " + pmdc;
+            stampLayout = layout(stamp, stampWidth, bodySize, true, Layout.Alignment.ALIGN_CENTER, STAMP_BLUE);
+            signingLabel = layout(draft ? "Unsigned draft - not issued" : "Authorized medical officer",
+                    stampWidth, 8.5f, false, Layout.Alignment.ALIGN_CENTER, INK);
+            signingHeight = 41f + stampLayout.getHeight() + 4f + signingLabel.getHeight();
+            tableBottom = BODY_BOTTOM - signingHeight - 8f;
+        }
+
+        void composeBody(JSONArray injuries, float descriptionSpace, float investigationSpace, float classificationSpace) {
             String phone = value(hospital, "phone");
-            if (!phone.isEmpty()) text("Phone: " + phone, 8.5f, false, Layout.Alignment.ALIGN_OPPOSITE, 2f);
+            if (!phone.isEmpty()) text("Phone No: " + phone, 8.5f, false, Layout.Alignment.ALIGN_CENTER, 0f);
             String heading = value(hospital, "heading");
             text(heading.isEmpty() ? "OFFICE OF THE CASUALTY MEDICAL OFFICER" : heading,
-                    11.5f, true, Layout.Alignment.ALIGN_CENTER, 2f);
-            String hospitalLine = value(hospital, "name");
-            String district = value(hospital, "district");
+                    10.5f, true, Layout.Alignment.ALIGN_CENTER, 0f);
+            String hospitalLine = value(hospital, "name"), district = value(hospital, "district");
             if (!district.isEmpty()) hospitalLine += ", DISTRICT " + district;
-            text(hospitalLine.toUpperCase(Locale.ROOT), 11f, true, Layout.Alignment.ALIGN_CENTER, 5f);
-            row(null, false, 20f,
-                    new Cell("No: " + display(reference), WIDTH * .59f),
-                    new Cell("Dated: " + date(value(form, "certificateDate")), WIDTH * .41f));
-            text("To,\nThe S.H.O.\nPolice Station: " + display(value(form, "policeStation")),
-                    10f, false, Layout.Alignment.ALIGN_NORMAL, 6f);
-            heading("PROVISIONAL MEDICOLEGAL CERTIFICATE");
+            text(hospitalLine.toUpperCase(Locale.ROOT), 10.5f, true, Layout.Alignment.ALIGN_CENTER, 2f);
+            row(false, bodySize, 14f,
+                    new Cell("No: " + display(reference), WIDTH * .61f),
+                    new Cell("Dated: " + date(value(form, "certificateDate")), WIDTH * .39f));
+            text("To,", bodySize, false, Layout.Alignment.ALIGN_NORMAL, 0f);
+            StaticLayout recipient = layout("The S.H.O.\nPolice Station: " + field("policeStation"),
+                    WIDTH - 100f, bodySize, true, Layout.Alignment.ALIGN_NORMAL, INK);
+            addLayout(recipient, LEFT + 100f, y); y += recipient.getHeight() + 5f;
+            float titleWidth = Math.min(WIDTH, 405f), titleX = LEFT + (WIDTH - titleWidth) / 2f;
+            StaticLayout title = layout("PROVISIONAL MEDICOLEGAL CERTIFICATE", titleWidth - PAD * 2, 10.5f,
+                    true, Layout.Alignment.ALIGN_CENTER, INK);
+            float titleHeight = title.getHeight() + PAD * 2;
+            page.ops.add(new Box(titleX, y, titleWidth, titleHeight));
+            addLayout(title, titleX + PAD, y + PAD); y += titleHeight + 4f;
 
-            row(null, false, 22f, new Cell("Name of Injured: " + field("patientName"), WIDTH));
-            row(null, false, 22f,
-                    new Cell("Age: " + field("age"), WIDTH * .21f),
-                    new Cell("Sex: " + field("sex"), WIDTH * .25f),
-                    new Cell("Caste: " + field("caste"), WIDTH * .54f));
-            row(null, false, 25f, new Cell("Address: " + field("address"), WIDTH));
+            row(new Cell("Name of Injured: " + field("patientName"), WIDTH));
+            row(new Cell("Age: " + field("age"), WIDTH * .22f),
+                    new Cell("Sex: " + field("sex"), WIDTH * .25f), new Cell("Caste: " + field("caste"), WIDTH * .53f));
+            row(new Cell("Address: " + field("address"), WIDTH));
             heading("MARKS OF IDENTIFICATION");
-            row(null, false, 22f, new Cell("01: " + field("identification1"), WIDTH));
-            row(null, false, 22f, new Cell("02: " + field("identification2"), WIDTH));
-            row(null, false, 22f,
-                    new Cell("Brought by (Self / Police): " + field("broughtBy"), WIDTH * .5f),
-                    new Cell("P.S. No: " + field("policeReference"), WIDTH * .5f));
-            row(null, false, 22f, new Cell("Police reference dated: " + date(value(form, "policeReferenceDate")), WIDTH));
-            row(null, false, 22f,
-                    new Cell("Date of incident: " + date(value(form, "incidentDate")), WIDTH * .5f),
+            row(new Cell("01: " + field("identification1"), WIDTH));
+            row(new Cell("02: " + field("identification2"), WIDTH));
+            row(new Cell("Brought by (Self/Police): " + field("broughtBy"), WIDTH * .43f),
+                    new Cell("P.S. No: " + field("policeReference"), WIDTH * .30f),
+                    new Cell("Dated: " + date(value(form, "policeReferenceDate")), WIDTH * .27f));
+            row(new Cell("Date of incident: " + date(value(form, "incidentDate")), WIDTH * .5f),
                     new Cell("Time of incident: " + field("incidentTime"), WIDTH * .5f));
-            row(null, false, 22f,
-                    new Cell("Date of arrival: " + date(value(form, "arrivalDate")), WIDTH * .5f),
+            row(new Cell("Date of arrival: " + date(value(form, "arrivalDate")), WIDTH * .5f),
                     new Cell("Time of arrival: " + field("arrivalTime"), WIDTH * .5f));
-            row(null, false, 38f, new Cell("History of: " + field("history"), WIDTH));
+            row(new Cell("History of: " + field("history"), WIDTH));
 
-            Table descriptions = new Table(
-                    headerCell("INJURY\nNO.", 42f),
-                    headerCell("DESCRIPTION OF INJURIES", WIDTH - 42f));
+            float numberWidth = 42f;
+            Table descriptions = new Table(headerCell("INJURY\nNO.", numberWidth), headerCell("DESCRIPTION OF INJURIES", WIDTH - numberWidth));
             tableHeader(descriptions);
-            if (injuries.length() == 0) {
-                row(descriptions, true, 60f, new Cell("—", 42f), new Cell("—", WIDTH - 42f));
-            } else {
-                for (int i = 0; i < injuries.length(); i++) {
-                    JSONObject injury = injuries.optJSONObject(i);
-                    if (injury == null) throw new IllegalArgumentException("An injury entry is invalid.");
-                    row(descriptions, true, 32f,
-                            new Cell(Integer.toString(i + 1), 42f),
-                            new Cell(display(value(injury, "description")), WIDTH - 42f));
-                }
-            }
+            if (injuries.length() == 0) row(new Cell("-", numberWidth), new Cell("-", WIDTH - numberWidth));
+            for (int i = 0; i < injuries.length(); i++)
+                row(new Cell(Integer.toString(i + 1), numberWidth),
+                        new Cell(display(value(injuries.optJSONObject(i), "description")), WIDTH - numberWidth));
+            blankRows(descriptions, descriptionSpace);
 
-            Table investigation = new Table(headerCell("INVESTIGATIONS", WIDTH));
-            tableHeader(investigation);
-            row(investigation, false, 40f, new Cell(field("investigations"), WIDTH));
+            heading("INVESTIGATIONS");
+            row(true, bodySize, 24f, new Cell(field("investigations"), WIDTH));
+            blankRows(new Table(headerCell("", WIDTH)), investigationSpace);
 
-            float natureWidth = 229f;
-            float weaponWidth = 125f;
-            float durationWidth = WIDTH - 42f - natureWidth - weaponWidth;
-            Table nature = new Table(headerCell("INJURY\nNO.", 42f), headerCell("NATURE OF INJURY", natureWidth),
+            float natureWidth = WIDTH * .5f, weaponWidth = WIDTH * .22f;
+            float durationWidth = WIDTH - numberWidth - natureWidth - weaponWidth;
+            Table classification = new Table(headerCell("INJURY\nNO.", numberWidth), headerCell("NATURE OF INJURY", natureWidth),
                     headerCell("KIND OF WEAPON", weaponWidth), headerCell("DURATION OF INJURY", durationWidth));
-            tableHeader(nature);
-            if (injuries.length() == 0) {
-                row(nature, true, 32f, new Cell("—", 42f), new Cell("—", natureWidth),
-                        new Cell("—", weaponWidth), new Cell("—", durationWidth));
-            } else {
-                for (int i = 0; i < injuries.length(); i++) {
-                    JSONObject injury = injuries.optJSONObject(i);
-                    row(nature, true, 28f, new Cell(Integer.toString(i + 1), 42f),
-                            new Cell(display(value(injury, "nature")), natureWidth),
-                            new Cell(display(value(injury, "weapon")), weaponWidth),
-                            new Cell(display(value(injury, "duration")), durationWidth));
-                }
+            tableHeader(classification);
+            if (injuries.length() == 0) row(new Cell("-", numberWidth), new Cell("-", natureWidth), new Cell("-", weaponWidth), new Cell("-", durationWidth));
+            for (int i = 0; i < injuries.length(); i++) {
+                JSONObject injury = injuries.optJSONObject(i);
+                row(new Cell(Integer.toString(i + 1), numberWidth), new Cell(display(value(injury, "nature")), natureWidth),
+                        new Cell(display(value(injury, "weapon")), weaponWidth), new Cell(display(value(injury, "duration")), durationWidth));
             }
+            blankRows(classification, classificationSpace);
             if (!value(form, "opinion").isEmpty()) {
-                Table opinion = new Table(headerCell("MEDICAL OFFICER'S OPINION / REMARKS", WIDTH));
-                tableHeader(opinion);
-                row(opinion, false, 30f, new Cell(value(form, "opinion"), WIDTH));
+                heading("MEDICAL OFFICER'S OPINION / REMARKS");
+                row(new Cell(value(form, "opinion"), WIDTH));
             }
-            signatureBlock();
         }
 
         String field(String name) { return display(value(form, name)); }
+        void heading(String label) { row(true, bodySize, 16f, headerCell(label, WIDTH)); }
+        void tableHeader(Table table) { row(true, bodySize, 21f, table.header); }
+        void row(Cell... cells) { row(true, bodySize, bodySize + 6f, cells); }
 
-        void newPage(boolean continuation) {
-            if (pages.size() >= MAX_PAGES) throw new IllegalArgumentException("The certificate exceeds 120 pages.");
-            page = new PagePlan();
-            pages.add(page);
-            y = 30f;
-            if (continuation) {
-                addText("MEDICOLEGAL CERTIFICATE — CONTINUATION", LEFT, y, WIDTH, 10f, true,
-                        Layout.Alignment.ALIGN_CENTER, INK);
-                y += 19f;
-                StaticLayout summary = layout("No: " + display(reference) + "    •    Injured: " + field("patientName"),
-                        WIDTH, 8.5f, false, Layout.Alignment.ALIGN_NORMAL, INK);
-                addLayout(summary, LEFT, y);
-                y += summary.getHeight() + 10f;
-                if (y > BODY_BOTTOM - 120f) throw new IllegalArgumentException("Certificate reference or injured person's name is too long.");
+        void row(boolean bordered, float size, float minimum, Cell... cells) {
+            StaticLayout[] blocks = new StaticLayout[cells.length];
+            float height = minimum;
+            for (int i = 0; i < cells.length; i++) {
+                Cell cell = cells[i];
+                blocks[i] = layout(cell.text, cell.width - PAD * 2f, size, cell.bold, cell.alignment, INK);
+                height = Math.max(height, blocks[i].getHeight() + PAD * 2f);
+            }
+            float x = LEFT;
+            for (int i = 0; i < cells.length; i++) {
+                if (bordered) page.ops.add(new Box(x, y, cells[i].width, height));
+                addLayout(blocks[i], x + PAD, y + PAD);
+                x += cells[i].width;
+            }
+            y += height;
+        }
+
+        void blankRows(Table table, float space) {
+            // Only unused space gets writing rules. Never rule through entered text.
+            if (space < 10f) return;
+            int count = Math.max(1, Math.round(space / 14f));
+            float height = space / count;
+            for (int i = 0; i < count; i++) {
+                float x = LEFT;
+                for (Cell cell : table.header) { page.ops.add(new Box(x, y, cell.width, height)); x += cell.width; }
+                y += height;
             }
         }
 
         void text(String text, float size, boolean bold, Layout.Alignment align, float gap) {
             StaticLayout block = layout(text, WIDTH, size, bold, align, INK);
-            int start = 0;
-            while (start < block.getLineCount()) {
-                int end = fitLines(block, start, BODY_BOTTOM - y);
-                if (end == start) { newPage(true); continue; }
-                float height = lineHeight(block, start, end);
-                page.ops.add(new TextSlice(block, LEFT, y, WIDTH, height, start));
-                y += height;
-                start = end;
-                if (start < block.getLineCount()) newPage(true);
-            }
-            y += gap;
-        }
-
-        void heading(String label) {
-            row(null, false, 23f, headerCell(label, WIDTH));
-        }
-
-        void tableHeader(Table table) {
-            float h = measuredHeight(table.header, 9f, 26f);
-            if (BODY_BOTTOM - y < h + 30f) newPage(true);
-            drawUnsplit(table.header, 9f, h, true);
-        }
-
-        void row(Table table, boolean repeatNumber, float minHeight, Cell... cells) {
-            StaticLayout[] layouts = new StaticLayout[cells.length];
-            int[] positions = new int[cells.length];
-            float fullHeight = minHeight;
-            for (int i = 0; i < cells.length; i++) {
-                Cell cell = cells[i];
-                layouts[i] = layout(cell.text, cell.width - 2 * PAD, 9.5f, cell.bold, cell.alignment, INK);
-                fullHeight = Math.max(fullHeight, layouts[i].getHeight() + 2 * PAD);
-            }
-            float headerHeight = table == null ? 0 : measuredHeight(table.header, 9f, 26f);
-            float freshCapacity = BODY_BOTTOM - 95f - headerHeight;
-            if (fullHeight <= freshCapacity && fullHeight > BODY_BOTTOM - y) {
-                newPage(true);
-                if (table != null) drawUnsplit(table.header, 9f, headerHeight, true);
-            }
-            boolean more = true;
-            while (more) {
-                float available = BODY_BOTTOM - y;
-                if (available < 27f) {
-                    newPage(true);
-                    if (table != null) drawUnsplit(table.header, 9f, headerHeight, true);
-                    available = BODY_BOTTOM - y;
-                }
-                int[] ends = new int[cells.length];
-                float height = Math.min(minHeight, available);
-                boolean progressed = false;
-                more = false;
-                for (int i = 0; i < cells.length; i++) {
-                    int start = positions[i];
-                    ends[i] = fitLines(layouts[i], start, available - 2 * PAD);
-                    if (ends[i] > start) {
-                        progressed = true;
-                        height = Math.max(height, lineHeight(layouts[i], start, ends[i]) + 2 * PAD);
-                    }
-                    if (ends[i] < layouts[i].getLineCount()) more = true;
-                }
-                if (!progressed) throw new IllegalArgumentException("The certificate contains text which cannot fit on an A4 page.");
-                float x = LEFT;
-                for (int i = 0; i < cells.length; i++) {
-                    int start = positions[i];
-                    int end = ends[i];
-                    // Repeat injury numbers when a very long table row continues.
-                    if (repeatNumber && i == 0 && start >= layouts[i].getLineCount()) {
-                        start = 0;
-                        end = layouts[i].getLineCount();
-                    }
-                    page.ops.add(new Box(x, y, cells[i].width, height, cells[i].bold ? Color.rgb(241, 243, 245) : Color.TRANSPARENT));
-                    if (end > start) page.ops.add(new TextSlice(layouts[i], x + PAD, y + PAD,
-                            cells[i].width - 2 * PAD, height - 2 * PAD, start));
-                    x += cells[i].width;
-                    positions[i] = ends[i];
-                }
-                y += height;
-                if (more) {
-                    newPage(true);
-                    if (table != null) drawUnsplit(table.header, 9f, headerHeight, true);
-                }
-            }
-        }
-
-        void drawUnsplit(Cell[] cells, float size, float height, boolean shaded) {
-            float x = LEFT;
-            for (Cell cell : cells) {
-                StaticLayout block = layout(cell.text, cell.width - 2 * PAD, size, cell.bold, cell.alignment, INK);
-                page.ops.add(new Box(x, y, cell.width, height, shaded ? Color.rgb(241, 243, 245) : Color.TRANSPARENT));
-                addLayout(block, x + PAD, y + PAD);
-                x += cell.width;
-            }
-            y += height;
+            addLayout(block, LEFT, y); y += block.getHeight() + gap;
         }
 
         void signatureBlock() {
-            String stamp = value(doctor, "stampText");
-            if (stamp.isEmpty()) stamp = value(doctor, "name") + "\n" + value(doctor, "designation") + "\n" + value(hospital, "name");
-            String pmdc = value(doctor, "pmdc");
-            if (!pmdc.isEmpty()) stamp += "\nPMDC: " + pmdc;
-            float blockWidth = 248f;
-            StaticLayout stampLayout = layout(stamp, blockWidth, 10f, true, Layout.Alignment.ALIGN_CENTER, STAMP_BLUE);
-            StaticLayout label = layout(draft ? "Unsigned draft — not issued" : "Authorized medical officer",
-                    blockWidth, 8.5f, false, Layout.Alignment.ALIGN_CENTER, INK);
-            float height = 76f + stampLayout.getHeight() + label.getHeight();
-            if (height > BODY_BOTTOM - 100f) throw new IllegalArgumentException("The approved stamp is too large for the proforma.");
-            if (BODY_BOTTOM - y < height + 9f) newPage(true);
-            y += 9f;
-            float x = RIGHT - blockWidth;
-            final float imageTop = y;
+            // Anchored on this page, regardless of the number of injury rows.
+            float x = RIGHT - stampWidth, top = BODY_BOTTOM - signingHeight;
             if (!draft && signature != null) {
-                final float maxWidth = blockWidth - 24f;
-                final float scale = Math.min(maxWidth / signature.getWidth(), 57f / signature.getHeight());
-                final float drawWidth = signature.getWidth() * scale;
-                final float drawHeight = signature.getHeight() * scale;
-                final RectF rect = new RectF(x + (blockWidth - drawWidth) / 2f,
-                        imageTop + (58f - drawHeight) / 2f,
-                        x + (blockWidth + drawWidth) / 2f,
-                        imageTop + (58f + drawHeight) / 2f);
-                page.ops.add(canvas -> canvas.drawBitmap(signature, null, rect, new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG)));
+                float scale = Math.min((stampWidth - 24f) / signature.getWidth(), 37f / signature.getHeight());
+                float width = signature.getWidth() * scale, height = signature.getHeight() * scale;
+                RectF rect = new RectF(x + (stampWidth - width) / 2f, top + (38f - height) / 2f,
+                        x + (stampWidth + width) / 2f, top + (38f + height) / 2f);
+                page.ops.add(new SignatureImage(signature, rect));
             } else {
-                addText("SIGNATURE NOT APPLIED", x, y + 25f, blockWidth, 8.5f, false, Layout.Alignment.ALIGN_CENTER, Color.DKGRAY);
+                addLayout(layout("SIGNATURE NOT APPLIED", stampWidth, 8.5f, false,
+                        Layout.Alignment.ALIGN_CENTER, Color.DKGRAY), x, top + 14f);
             }
-            y += 62f;
-            addLayout(stampLayout, x, y);
-            y += stampLayout.getHeight() + 5f;
-            addLayout(label, x, y);
-            y += label.getHeight() + 8f;
-        }
-
-        void addText(String text, float x, float top, float width, float size, boolean bold,
-                     Layout.Alignment alignment, int color) {
-            addLayout(layout(text, width, size, bold, alignment, color), x, top);
+            addLayout(stampLayout, x, top + 41f);
+            addLayout(signingLabel, x, top + 41f + stampLayout.getHeight() + 4f);
         }
 
         void addLayout(StaticLayout block, float x, float top) {
-            page.ops.add(canvas -> {
-                int save = canvas.save();
-                canvas.translate(x, top);
-                block.draw(canvas);
-                canvas.restoreToCount(save);
-            });
+            page.ops.add(new TextSlice(block, x, top, block.getWidth(), block.getHeight(), 0));
         }
     }
 
@@ -399,13 +312,7 @@ final class MlcPdf {
         return new Cell(text, width, true, Layout.Alignment.ALIGN_CENTER);
     }
 
-    private static float measuredHeight(Cell[] cells, float size, float minimum) {
-        float height = minimum;
-        for (Cell cell : cells) height = Math.max(height,
-                layout(cell.text, cell.width - 2 * PAD, size, cell.bold, cell.alignment, INK).getHeight() + 2 * PAD);
-        return height;
-    }
-
+    /** The full measured layout is drawn; partial-line rendering is never used. */
     private static final class TextSlice implements Op {
         final StaticLayout layout;
         final float x, y, width, height;
@@ -415,29 +322,28 @@ final class MlcPdf {
         }
         @Override public void draw(Canvas canvas) {
             int save = canvas.save();
-            canvas.clipRect(x, y, x + width, y + height);
-            canvas.translate(x, y - layout.getLineTop(start));
+            canvas.translate(x, y);
             layout.draw(canvas);
             canvas.restoreToCount(save);
         }
     }
 
+    private static final class SignatureImage implements Op {
+        final Bitmap bitmap;
+        final RectF rect;
+        SignatureImage(Bitmap bitmap, RectF rect) { this.bitmap = bitmap; this.rect = rect; }
+        @Override public void draw(Canvas canvas) {
+            canvas.drawBitmap(bitmap, null, rect, new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG));
+        }
+    }
+
     private static final class Box implements Op {
         final float x, y, width, height;
-        final int fill;
-        Box(float x, float y, float width, float height, int fill) {
-            this.x = x; this.y = y; this.width = width; this.height = height; this.fill = fill;
-        }
+        Box(float x, float y, float width, float height) { this.x = x; this.y = y; this.width = width; this.height = height; }
         @Override public void draw(Canvas canvas) {
             Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-            if (fill != Color.TRANSPARENT) {
-                paint.setColor(fill);
-                paint.setStyle(Paint.Style.FILL);
-                canvas.drawRect(x, y, x + width, y + height, paint);
-            }
-            paint.setColor(Color.rgb(75, 79, 85));
-            paint.setStyle(Paint.Style.STROKE);
-            paint.setStrokeWidth(.6f);
+            paint.setColor(Color.rgb(50, 53, 58));
+            paint.setStyle(Paint.Style.STROKE); paint.setStrokeWidth(.55f);
             canvas.drawRect(x, y, x + width, y + height, paint);
         }
     }
@@ -446,27 +352,12 @@ final class MlcPdf {
                                        Layout.Alignment alignment, int color) {
         TextPaint paint = new TextPaint(Paint.ANTI_ALIAS_FLAG | Paint.SUBPIXEL_TEXT_FLAG);
         paint.setTypeface(Typeface.create("sans-serif", bold ? Typeface.BOLD : Typeface.NORMAL));
-        paint.setTextSize(size);
-        paint.setColor(color);
-        return StaticLayout.Builder.obtain(text, 0, text.length(), paint, Math.max(1, (int) Math.floor(width)))
-                .setAlignment(alignment)
-                .setTextDirection(TextDirectionHeuristics.FIRSTSTRONG_LTR)
-                .setLineSpacing(1f, 1f)
-                .setIncludePad(true)
+        paint.setTextSize(size); paint.setColor(color);
+        return StaticLayout.Builder.obtain(text, 0, text.length(), paint, Math.max(1, (int)Math.floor(width)))
+                .setAlignment(alignment).setTextDirection(TextDirectionHeuristics.FIRSTSTRONG_LTR)
+                .setLineSpacing(0f, 1f).setIncludePad(true)
                 .setBreakStrategy(Layout.BREAK_STRATEGY_HIGH_QUALITY)
-                .setHyphenationFrequency(Layout.HYPHENATION_FREQUENCY_NONE)
-                .build();
-    }
-
-    private static int fitLines(StaticLayout block, int first, float space) {
-        if (first >= block.getLineCount()) return first;
-        int end = first;
-        while (end < block.getLineCount() && block.getLineBottom(end) - block.getLineTop(first) <= space + .01f) end++;
-        return end;
-    }
-
-    private static float lineHeight(StaticLayout block, int first, int end) {
-        return end <= first ? 0f : block.getLineBottom(end - 1) - block.getLineTop(first);
+                .setHyphenationFrequency(Layout.HYPHENATION_FREQUENCY_NONE).build();
     }
 
     private static Bitmap signature(String dataUrl) {
@@ -505,7 +396,7 @@ final class MlcPdf {
         return source.optString(key, "").replace("\r\n", "\n").replace('\r', '\n').trim();
     }
 
-    private static String display(String value) { return value == null || value.isEmpty() ? "—" : value; }
+    private static String display(String value) { return value == null || value.isEmpty() ? "-" : value; }
 
     private static String date(String value) {
         if (value.matches("[0-9]{4}-[0-9]{2}-[0-9]{2}")) return value.substring(8) + "-" + value.substring(5, 7) + "-" + value.substring(0, 4);
@@ -520,7 +411,7 @@ final class MlcPdf {
         paint.setTextAlign(Paint.Align.CENTER);
         int save = canvas.save();
         canvas.rotate(-35f, PAGE_WIDTH / 2f, PAGE_HEIGHT / 2f);
-        canvas.drawText("DRAFT — UNSIGNED", PAGE_WIDTH / 2f, PAGE_HEIGHT / 2f, paint);
+        canvas.drawText("DRAFT - UNSIGNED", PAGE_WIDTH / 2f, PAGE_HEIGHT / 2f, paint);
         canvas.restoreToCount(save);
     }
 
@@ -529,7 +420,7 @@ final class MlcPdf {
         rule.setColor(Color.LTGRAY);
         rule.setStrokeWidth(.6f);
         canvas.drawLine(LEFT, 795f, RIGHT, 795f, rule);
-        String status = draft ? "DRAFT — UNSIGNED" : "Provisional medicolegal certificate";
+        String status = draft ? "DRAFT - UNSIGNED" : "Provisional medicolegal certificate";
         StaticLayout footer = layout(status + "  •  No: " + display(reference), WIDTH - 95f, 7.5f, false,
                 Layout.Alignment.ALIGN_NORMAL, Color.DKGRAY);
         if (footer.getHeight() > 32f) throw new IllegalArgumentException("The certificate reference is too long for the page footer.");

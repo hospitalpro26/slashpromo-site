@@ -15,7 +15,12 @@ import android.provider.MediaStore;
 import android.util.Base64;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
+import com.tom_roush.pdfbox.android.PDFBoxResourceLoader;
+import com.tom_roush.pdfbox.pdmodel.PDDocument;
+import com.tom_roush.pdfbox.text.PDFTextStripper;
 import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -39,6 +44,7 @@ public class MlcDocumentInstrumentedTest {
 
     @Before public void setUp() {
         context = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        PDFBoxResourceLoader.init(context);
     }
 
     @After public void removeOnlySyntheticDownloads() {
@@ -56,33 +62,57 @@ public class MlcDocumentInstrumentedTest {
         assertArrayEquals(pdf, read(uri));
         try (ParcelFileDescriptor file = context.getContentResolver().openFileDescriptor(uri, "r");
              PdfRenderer renderer = new PdfRenderer(file)) {
-            assertTrue(renderer.getPageCount() > 0);
+            assertSingleA4Page(renderer);
+            retainSyntheticPreview("unsigned-one-page", pdf, renderer);
             assertTrue("The reopened PDF must contain visible form content", countInk(renderer, false) > 500);
         } finally { Arrays.fill(pdf, (byte)0); }
     }
 
-    @Test public void signedMultipagePdfIncludesTheApprovedImageAndReopensFromDownloads() throws Exception {
+    @Test public void signedFiveInjuryPdfKeepsAllTextStampAndSignatureOnOneA4Page() throws Exception {
         JSONObject profile = profile();
         profile.getJSONObject("doctor").put("signaturePng", syntheticSignature());
         JSONObject form = form();
         JSONArray injuries = new JSONArray();
-        for (int i = 0; i < 30; i++) injuries.put(new JSONObject()
-            .put("description", "SYNTHETIC INJURY " + (i + 1) + ": " +
-                "Test-only long description for pagination. ".repeat(8))
-            .put("nature", "TEST ONLY").put("weapon", "TEST ONLY").put("duration", "TEST ONLY"));
+        for (int i = 1; i <= 5; i++) injuries.put(new JSONObject()
+            .put("description", "DESC_" + i + ": Synthetic observation measuring 2 x 1 cm, entered for layout testing only. END_" + i)
+            .put("nature", "NATURE_" + i).put("weapon", "WEAPON_" + i).put("duration", "DURATION_" + i));
         form.put("injuries", injuries);
+        MlcPdf.checkSinglePage(profile, form);
         byte[] pdf = MlcPdf.render(profile, form, false);
         assertPdfHeader(pdf);
         Uri uri = MlcDownloads.save(context, fileName("signed"), pdf, () -> {});
         createdDownloads.add(uri);
         assertPublishedDownload(uri);
         assertArrayEquals(pdf, read(uri));
+        try (PDDocument document = PDDocument.load(pdf)) {
+            assertEquals("The serialized PDF must have one page", 1, document.getNumberOfPages());
+            String text = new PDFTextStripper().getText(document).replaceAll("\\s+", " ");
+            String[] expected = {"SYNTHETIC-ONLY-001", "03-12-2026", "Test Police Station", "SYNTHETIC TEST PATIENT",
+                "35 years", "Male", "Test caste", "AddressMarker", "IdentificationOne", "IdentificationTwo",
+                "Police", "POLICE-REF-002", "02-12-2026", "10:15", "11:30", "HistoryMarker",
+                "InvestigationsMarker", "OpinionEndMarker", "SYNTHETIC TEST STAMP", "NOT FOR CLINICAL USE", "TEST-PMDC-001"};
+            for (String marker : expected) assertTrue("Missing field in PDF: " + marker, text.contains(marker));
+            for (int i = 1; i <= 5; i++) for (String prefix : new String[]{"DESC_", "END_", "NATURE_", "WEAPON_", "DURATION_"})
+                assertTrue("Missing injury entry " + prefix + i, text.contains(prefix + i));
+        }
         try (ParcelFileDescriptor file = context.getContentResolver().openFileDescriptor(uri, "r");
              PdfRenderer renderer = new PdfRenderer(file)) {
-            assertTrue("Long injury entries must continue on additional pages", renderer.getPageCount() > 1);
-            assertTrue("The approved synthetic magenta signature must survive real PDF serialization",
-                countInk(renderer, true) > 20);
+            assertSingleA4Page(renderer);
+            assertSigningAreaOnSamePage(renderer);
+            retainSyntheticPreview("signed-one-page", pdf, renderer);
         } finally { Arrays.fill(pdf, (byte)0); }
+    }
+
+    @Test public void excessiveTextIsRejectedBeforeAnySinglePagePdfIsEmitted() throws Exception {
+        JSONObject form = form().put("history", "Synthetic long history that must remain complete if exported. ".repeat(1500));
+        try {
+            MlcPdf.checkSinglePage(profile(), form);
+            fail("Preflight must reject an unreadable one-page layout");
+        } catch (IllegalArgumentException expected) { assertTrue(expected.getMessage().contains("single-page A4")); }
+        try {
+            MlcPdf.render(profile(), form, true);
+            fail("The renderer must not truncate text or create a second page");
+        } catch (IllegalArgumentException expected) { assertTrue(expected.getMessage().contains("single-page A4")); }
     }
 
     @Test public void authorizationLossBeforePublicationRemovesTheUnfinishedDownload() throws Exception {
@@ -105,6 +135,53 @@ public class MlcDocumentInstrumentedTest {
                 new String[]{MediaStore.Downloads._ID}, query, null)) {
             assertNotNull(cursor);
             assertEquals("An unsuccessful export must not leave an empty or pending download", 0, cursor.getCount());
+        }
+    }
+
+    private static void assertSingleA4Page(PdfRenderer renderer) {
+        assertEquals("Every new certificate must be exactly one page", 1, renderer.getPageCount());
+        try (PdfRenderer.Page page = renderer.openPage(0)) {
+            assertEquals(595, page.getWidth());
+            assertEquals(842, page.getHeight());
+        }
+    }
+
+    private static void assertSigningAreaOnSamePage(PdfRenderer renderer) {
+        try (PdfRenderer.Page page = renderer.openPage(0)) {
+            Bitmap bitmap = Bitmap.createBitmap(page.getWidth(), page.getHeight(), Bitmap.Config.ARGB_8888);
+            try {
+                bitmap.eraseColor(Color.WHITE);
+                page.render(bitmap, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY);
+                int magenta = 0, blue = 0;
+                for (int y = 0; y < bitmap.getHeight(); y++) for (int x = 0; x < bitmap.getWidth(); x++) {
+                    int pixel = bitmap.getPixel(x, y);
+                    boolean signature = Color.red(pixel) > 180 && Color.blue(pixel) > 180 && Color.green(pixel) < 80;
+                    boolean stamp = Color.red(pixel) < 80 && Color.green(pixel) < 120 && Color.blue(pixel) > 90;
+                    if (signature || stamp) {
+                        assertTrue("Stamp and signature must be in the lower-right signing area", x > 295 && y > 550 && y < 783);
+                        if (signature) magenta++;
+                        if (stamp) blue++;
+                    }
+                }
+                assertTrue("Approved signature must be visible on this page", magenta > 20);
+                assertTrue("Approved blue stamp must be visible on this page", blue > 20);
+            } finally { bitmap.recycle(); }
+        }
+    }
+
+    private void retainSyntheticPreview(String stem, byte[] pdf, PdfRenderer renderer) throws Exception {
+        File root = new File(context.getExternalFilesDir(null), "mlc-test-artifacts");
+        assertTrue(root.isDirectory() || root.mkdirs());
+        try (FileOutputStream output = new FileOutputStream(new File(root, stem + ".pdf"))) { output.write(pdf); }
+        try (PdfRenderer.Page page = renderer.openPage(0)) {
+            Bitmap bitmap = Bitmap.createBitmap(page.getWidth() * 2, page.getHeight() * 2, Bitmap.Config.ARGB_8888);
+            try {
+                bitmap.eraseColor(Color.WHITE);
+                page.render(bitmap, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY);
+                try (FileOutputStream output = new FileOutputStream(new File(root, stem + ".png"))) {
+                    assertTrue(bitmap.compress(Bitmap.CompressFormat.PNG, 100, output));
+                }
+            } finally { bitmap.recycle(); }
         }
     }
 
@@ -167,7 +244,7 @@ public class MlcDocumentInstrumentedTest {
             .put("phone", "").put("referencePrefix", "TEST/")
             .put("templateId", "sindh-provisional-v1").put("templateVersion", 1);
         JSONObject doctor = new JSONObject().put("name", "SYNTHETIC TEST DOCTOR")
-            .put("designation", "TEST ONLY").put("pmdc", "TEST ONLY")
+            .put("designation", "TEST ONLY").put("pmdc", "TEST-PMDC-001")
             .put("stampText", "SYNTHETIC TEST STAMP\nNOT FOR CLINICAL USE").put("signaturePng", "");
         return new JSONObject().put("accountId", "11111111111111111111111111111111")
             .put("revision", 1).put("hospital", hospital).put("doctor", doctor);
@@ -175,10 +252,16 @@ public class MlcDocumentInstrumentedTest {
 
     private static JSONObject form() throws Exception {
         return MlcForm.empty().put("certificateNumber", "SYNTHETIC-ONLY-001")
-            .put("certificateDate", "2026-12-03").put("patientName", "SYNTHETIC TEST PATIENT")
-            .put("age", "25").put("sex", "Test only")
-            .put("history", "Synthetic verification only. اردو متن کی جانچ")
-            .put("opinion", "This document contains synthetic test data only.");
+            .put("certificateDate", "2026-12-03").put("policeStation", "Test Police Station")
+            .put("patientName", "SYNTHETIC TEST PATIENT").put("age", "35 years").put("sex", "Male")
+            .put("caste", "Test caste").put("address", "AddressMarker: Test address only")
+            .put("identification1", "IdentificationOne").put("identification2", "IdentificationTwo")
+            .put("broughtBy", "Police").put("policeReference", "POLICE-REF-002").put("policeReferenceDate", "2026-12-02")
+            .put("incidentDate", "2026-12-02").put("incidentTime", "10:15")
+            .put("arrivalDate", "2026-12-03").put("arrivalTime", "11:30")
+            .put("history", "HistoryMarker: Synthetic verification only. اردو متن کی جانچ")
+            .put("investigations", "InvestigationsMarker: Synthetic test results")
+            .put("opinion", "OpinionEndMarker: This document contains synthetic test data only.");
     }
 
     private static String syntheticSignature() {
