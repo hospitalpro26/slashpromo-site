@@ -27,6 +27,7 @@ import java.util.concurrent.Executors;
 public final class MlcActivity extends Activity {
     private static final int SAVE_PDF = 701;
     private static final long IDLE_MS = 5 * 60 * 1000L;
+    private static final String INCORRECT_PASSWORD = "Incorrect MLC password. Try again.";
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private final Handler main = new Handler(Looper.getMainLooper());
     private final Runnable idle = () -> lockNow("Locked after five minutes of inactivity.");
@@ -41,7 +42,9 @@ public final class MlcActivity extends Activity {
     private List<Map<String, EditText>> injuryFields;
     private LinearLayout injuryRows;
     private String editingId, resumeId, exportId;
-    private boolean exportDraft, refreshing, saving;
+    private boolean exportDraft, refreshing, saving, passwordBusy;
+    private long passwordOperation;
+    private EditText unlockPassword, unlockConfirmation;
     private volatile boolean stopped;
     private Uri exportDestination;
     private volatile int generation;
@@ -90,6 +93,7 @@ public final class MlcActivity extends Activity {
     private int dp(int n) { return Math.round(n * getResources().getDisplayMetrics().density); }
     private boolean alive(int version) { return !isFinishing() && !isDestroyed() && generation == version; }
     private void screen(String title) {
+        clearUnlockInputs();
         generation++;
         main.removeCallbacks(autosave);
         fields = null; injuryFields = null; injuryRows = null; editingId = null;
@@ -150,9 +154,16 @@ public final class MlcActivity extends Activity {
         }
         return edit;
     }
-    private char[] password(EditText edit) {
+    private char[] copyPassword(EditText edit) {
         Editable value = edit.getText(); char[] copy = new char[value.length()];
-        value.getChars(0, value.length(), copy, 0); edit.setText(""); return copy;
+        value.getChars(0, value.length(), copy, 0); return copy;
+    }
+    private char[] password(EditText edit) {
+        char[] copy = copyPassword(edit); edit.setText(""); return copy;
+    }
+    private void clearUnlockInputs() {
+        if (unlockPassword != null) { unlockPassword.setText(""); unlockPassword = null; }
+        if (unlockConfirmation != null) { unlockConfirmation.setText(""); unlockConfirmation = null; }
     }
     private void watch(EditText edit) {
         edit.addTextChangedListener(new TextWatcher() {
@@ -181,6 +192,13 @@ public final class MlcActivity extends Activity {
     private void showLocked(String message) {
         screen("🔒 MLC Certificates");
         status.setText(message);
+        if (refreshing || passwordBusy) {
+            text(refreshing ? "Checking your approved hospital and proforma. Please wait before entering your MLC password."
+                : "Opening your encrypted MLC records. Please wait.", 16, 0xff405470);
+            ProgressBar progress = new ProgressBar(this); body.addView(progress);
+            button("Return to library", this::finish);
+            return;
+        }
         if (client.session().isEmpty()) {
             text("Sign in to your Slashview account, then ask the owner to approve your hospital and proforma.", 16, 0xff405470);
             button("Open my account", () -> startActivity(new Intent(this, AccountPreviewActivity.class)));
@@ -204,39 +222,103 @@ public final class MlcActivity extends Activity {
         text(existing ? "Enter your separate MLC password." : "Create a separate MLC password (12–128 characters). Keep it safe: there is no password recovery for encrypted local records.", 15, 0xff405470);
         EditText pass = input(body, "MLC password", "", "password", true);
         EditText confirm = existing ? null : input(body, "Confirm MLC password", "", "password", true);
+        unlockPassword = pass; unlockConfirmation = confirm;
+        final String displayedAccount = profile.optString("accountId"), displayedSession = client.session();
+        final int displayedRevision = profile.optInt("revision"), passwordScreen = generation;
         Button unlock = button(existing ? "Unlock MLC Centre" : "Create private MLC vault", () -> {});
         unlock.setOnClickListener(v -> {
-            char[] value = password(pass), repeated = confirm == null ? null : password(confirm);
-            if (!existing && (value.length < 12 || !Arrays.equals(value, repeated))) {
+            if (refreshing || passwordBusy || stopped || !alive(passwordScreen)) return;
+            char[] value = copyPassword(pass), repeated = confirm == null ? null : copyPassword(confirm);
+            pass.setError(null); if (confirm != null) confirm.setError(null);
+            if (value.length < 12 || value.length > 128) {
                 Arrays.fill(value, '\0'); if (repeated != null) Arrays.fill(repeated, '\0');
-                status.setText("Use at least 12 characters and enter the same password twice."); return;
+                pass.setError("Use an MLC password of 12–128 characters."); pass.requestFocus();
+                status.setText("Your password must contain at least 12 characters. Your entries have been kept.");
+                return;
+            }
+            if (confirm != null && !Arrays.equals(value, repeated)) {
+                Arrays.fill(value, '\0'); Arrays.fill(repeated, '\0');
+                confirm.setError("The two passwords do not match."); confirm.requestFocus();
+                status.setText("Enter the same password in both fields. Your entries have been kept.");
+                return;
             }
             if (repeated != null) Arrays.fill(repeated, '\0');
-            unlock.setEnabled(false); status.setText("Unlocking encrypted records…"); int version = generation;
+            passwordBusy = true;
+            final long operation = ++passwordOperation;
+            showLocked("Opening encrypted MLC records…");
+            final int version = generation;
             worker.execute(() -> {
                 MlcVault opened = null;
+                String failure = null;
+                boolean created = false;
                 try {
-                    JSONObject active = authorization.current();
-                    opened = new MlcVault(this, active.getJSONObject("profile").getString("accountId"));
-                    if (!existing) opened.create(value);
-                    else if (!opened.unlock(value)) throw new SecurityException("Incorrect MLC password. Try again.");
-                    authorization.current();
-                    MlcVault ready = opened;
-                    runOnUiThread(() -> {
-                        if (!alive(version) || stopped) { ready.lock(); return; }
-                        vault = ready; grant = active; onUserInteraction();
-                        if (exportDestination != null && exportId != null) writeExport();
-                        else if (resumeId != null) { String id = resumeId; resumeId = null; openRecord(id); }
-                        else showHome();
-                    });
+                    passwordGrant(displayedSession, displayedAccount, displayedRevision);
+                    opened = new MlcVault(this, displayedAccount);
+                    // Recheck disk state when this operation runs. A prior setup may have
+                    // completed while its screen was backgrounded or replaced.
+                    if (opened.exists()) {
+                        if (!opened.unlock(value)) throw new SecurityException(INCORRECT_PASSWORD);
+                    } else {
+                        if (existing) throw new SecurityException("The existing MLC vault is unavailable. Reopen the MLC Centre to check it.");
+                        opened.create(value); created = true;
+                    }
+                    passwordGrant(displayedSession, displayedAccount, displayedRevision);
                 } catch (Exception e) {
-                    if (opened != null) opened.lock(); String result = readable(e);
-                    runOnUiThread(() -> { if (alive(version)) { status.setText(result); unlock.setEnabled(true); } });
+                    if (opened != null) opened.lock();
+                    opened = null; failure = readable(e);
                 } finally { Arrays.fill(value, '\0'); }
+                MlcVault ready = opened;
+                String error = failure;
+                boolean newlyCreated = created;
+                runOnUiThread(() -> finishPassword(operation, version, displayedSession,
+                    displayedAccount, displayedRevision, ready, error, newlyCreated));
             });
+        });
+        EditText submitField = confirm == null ? pass : confirm;
+        submitField.setImeOptions((submitField.getImeOptions() & ~EditorInfo.IME_MASK_ACTION) | EditorInfo.IME_ACTION_DONE);
+        submitField.setOnEditorActionListener((view, action, event) -> {
+            if (action != EditorInfo.IME_ACTION_DONE) return false;
+            unlock.performClick(); return true;
         });
         button("Refresh owner authorization online", this::refreshAuthorization).setEnabled(!refreshing);
         button("Return to library", this::finish);
+        if (INCORRECT_PASSWORD.equals(message)) { pass.setError(INCORRECT_PASSWORD); pass.requestFocus(); }
+    }
+    private JSONObject passwordGrant(String expectedSession, String accountId, int revision) throws Exception {
+        if (!expectedSession.equals(client.session()))
+            throw new SecurityException("Your sign-in changed. Reopen MLC and check your approval.");
+        JSONObject active = authorization.current(), profile = active.getJSONObject("profile");
+        if (!accountId.equals(profile.optString("accountId")) || revision != profile.optInt("revision")
+                || !expectedSession.equals(client.session()))
+            throw new SecurityException("Your hospital authorization changed. Refresh before unlocking MLC.");
+        return active;
+    }
+    /** Completion runs only on the UI thread, even if a lifecycle change replaced its screen. */
+    private void finishPassword(long operation, int version, String expectedSession,
+            String accountId, int revision, MlcVault ready,
+            String error, boolean newlyCreated) {
+        if (operation != passwordOperation) { if (ready != null) ready.lock(); return; }
+        passwordBusy = false;
+        if (isDestroyed() || isFinishing()) { if (ready != null) ready.lock(); return; }
+        if (!alive(version) || stopped || vault != null || refreshing) {
+            if (ready != null) ready.lock();
+            // A completed first-time setup stays on disk. Rebuild from actual vault
+            // existence instead of leaving the old Create-password screen behind.
+            if (vault == null && !refreshing) showLocked(error != null ? error : newlyCreated
+                ? "Your MLC password is set. Unlock the MLC Centre to continue."
+                : "MLC Centre locked. Enter your password to continue.");
+            return;
+        }
+        if (ready == null) { showLocked(error == null ? "Unable to open the MLC Centre. Try again." : error); return; }
+        try {
+            grant = passwordGrant(expectedSession, accountId, revision);
+            vault = ready; onUserInteraction();
+            if (exportDestination != null && exportId != null) writeExport();
+            else if (resumeId != null) { String id = resumeId; resumeId = null; openRecord(id); }
+            else showHome();
+        } catch (Exception failure) {
+            ready.lock(); vault = null; grant = null; showLocked(readable(failure));
+        }
     }
     private void lockNow(String message) {
         if (client == null) return;
@@ -256,10 +338,13 @@ public final class MlcActivity extends Activity {
         showLocked(message);
     }
     private void refreshAuthorization() {
-        if (refreshing) return;
+        if (refreshing || passwordBusy) return;
+        refreshing = true;
         lockNow("Checking Owner Panel authorization…");
-        if (client.session().isEmpty()) return;
-        refreshing = true; status.setText("Checking your approved hospital…"); int version = generation;
+        if (client.session().isEmpty()) {
+            refreshing = false; showLocked("Sign in to check your Owner-approved MLC access."); return;
+        }
+        status.setText("Checking your approved hospital…");
         worker.execute(() -> {
             String result;
             try {
@@ -279,7 +364,12 @@ public final class MlcActivity extends Activity {
                 catch (Exception ignored) { result = "An online Owner Panel authorization check is needed before using MLC."; }
             }
             String message = result;
-            runOnUiThread(() -> { refreshing = false; if (!isDestroyed() && !isFinishing() && (alive(version) || stopped)) showLocked(message); });
+            runOnUiThread(() -> {
+                refreshing = false;
+                // A background/resume cycle can replace the pending screen before this
+                // request finishes. Its result must still remove the pending state.
+                if (!isDestroyed() && !isFinishing() && vault == null && !passwordBusy) showLocked(message);
+            });
         });
     }
     private void showProfile() throws Exception {

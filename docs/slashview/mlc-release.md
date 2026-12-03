@@ -1,10 +1,14 @@
-# Slashview 0.15.0 (Android version code 90): private MLC certificates
+# Slashview 0.15.1 (Android version code 91): private MLC certificates
+
+## Password setup repair in 0.15.1
+
+The authorization refresh and password operation are serialized so that a delayed approval response cannot replace a successful vault setup with the old setup screen. Password validation keeps both entries available for correction and shows an error beside the affected field. If setup previously saved the vault but did not open the MLC Centre, the app uses the existing password to unlock that vault. Install this update over the existing app; the repair does not reset the password, erase local MLC records, or require a new hospital assignment.
 
 ## User flow
 
 The home screen has a separate **MLC Certificates** entry. The doctor must already be signed into an approved Slashview account. MLC access remains disabled until the owner assigns that account one hospital, one supported proforma, a doctor identity and stamp. These fields are read-only for the doctor.
 
-In **My account → Owner Centre → MLC hospital authorizations**, the owner selects a verified member, selects an approved hospital, supplies the doctor's name, designation, PMDC number and stamp text, and approves the assignment. The original supplied Taluka Hospital Lakhi Ghulam Shah provisional form is included as `sindh-provisional-v1`. The owner can add hospitals using this reviewed layout; a different proforma layout requires a new reviewed template implementation. No doctor identity, real stamp or signature from the example photograph is distributed as a default signing identity.
+In **Online account → Membership → Owner Centre → MLC hospital authorizations**, the owner selects a verified member, selects an approved hospital, supplies the doctor's name, designation, PMDC number and stamp text, and approves the assignment. The original supplied Taluka Hospital Lakhi Ghulam Shah provisional form is included as `sindh-provisional-v1`. The owner can add hospitals using this reviewed layout; a different proforma layout requires a new reviewed template implementation. No doctor identity, real stamp or signature from the example photograph is distributed as a default signing identity.
 
 The doctor refreshes approval online, creates a separate 12–128 character MLC password, and fills the certificate. Inputs include the official register number, police reference, patient information, identification marks, incident/arrival dates and times, history, numbered injuries and their classifications, investigations and remarks. Medical findings are entered by the doctor. The app does not infer injury type, weapon, duration or legal classification.
 
@@ -32,7 +36,7 @@ Adding a signature or changing another approved field increments the profile rev
 2. Apply only `slashview-backend/migrations/0012_mlc_authorization.sql` to the existing `slashview-auth` D1 database. It is additive and idempotent. Never run a destructive bootstrap or another site's schema against this database.
 3. Deploy the generated `slashview-backend/dashboard-worker.js` bundle to the existing `slashview-api` Worker, preserving every existing binding/secret and setting. No new secrets or global MLC activation flags are required.
 4. Verify service health and that unauthenticated MLC requests are denied. No real doctor should be activated as part of deployment.
-5. Merge the reviewed Android version bump to main. The existing **Android signed release (one approval)** workflow uses the protected `android-release` environment and existing signing key, then publishes `android-90`. Keep its signing and approval controls unchanged.
+5. Merge the reviewed Android version bump to main. The existing **Android signed release (one approval)** workflow uses the protected `android-release` environment and existing signing key, then publishes `android-91`. Keep its signing and approval controls unchanged. The 0.15.1 password repair only changes Android code; its existing 0.15.0 backend deployment and database migration remain in place.
 6. Verify the final release's APK/manifest and workflow conclusion before calling the Android update published.
 
 The user will provide the signature later. Deploying this module does not authorize an arbitrary doctor or assign the example form's stamped identity to another account.
