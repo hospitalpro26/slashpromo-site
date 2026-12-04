@@ -22,8 +22,8 @@ final class AccountClient {
  // Review build only. Never turn on before staging, policy publication and security tests.
  static final boolean ENABLED = true;
  private static final String BASE = "https://slashview-api.slashview.workers.dev";
- static URL shortCaseChapterUrl() throws java.net.MalformedURLException {
-  return new URL(BASE + "/v1/short-cases/content/cardiovascular.html");
+ static URL shortCaseChapterUrl(ShortCaseChapter chapter) throws java.net.MalformedURLException {
+  return new URL(BASE + "/v1/short-cases/content/" + chapter.id + ".html");
  }
  private static final String ALIAS = "slashview.account.session.v1";
  private final SharedPreferences prefs;

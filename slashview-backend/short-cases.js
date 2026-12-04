@@ -13,7 +13,8 @@ export async function shortCases(req, env, account, isOwner, helpers) {
 
  if (path === memberPath + '/access') {
   if (req.method !== 'GET') return wrongMethod();
-  return json(await current());
+  const state = await current();
+  return json(state.status === 'approved' ? {...state, accountId:account.id} : state);
  }
  if (path === memberPath + '/request') {
   if (req.method !== 'POST') return wrongMethod();
@@ -30,10 +31,12 @@ export async function shortCases(req, env, account, isOwner, helpers) {
   if (latest.status === 'pending' || latest.status === 'approved') return json(latest);
   return json({error:'This code is unavailable for your account.'},403);
  }
- if (path === memberPath + '/content/cardiovascular.html') {
+ const contentRoute = /^\/v1\/short-cases\/content\/(cardiovascular|respiratory)\.html$/.exec(path);
+ if (contentRoute) {
   if (req.method !== 'GET') return wrongMethod();
   if ((await current()).status !== 'approved') return json({error:'Owner approval required'},403);
-  const book = await db.prepare("SELECT version,parts,byte_count FROM short_case_content WHERE file='cardiovascular.html'").first();
+  const book = await db.prepare('SELECT version,parts,byte_count FROM short_case_content WHERE file=?')
+   .bind(contentRoute[1] + '.html').first();
   if (!book) return json({error:'The approved chapter is not available yet.'},503);
   let next = 0;
   let transferred = 0;

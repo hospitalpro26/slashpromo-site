@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - 'android/app/src/main/java/com/slashpromo/app/Mlc*.java'
+      - 'android/app/src/main/java/com/slashpromo/app/ExamMenuView.java'
+      - 'android/app/src/main/res/drawable-nodpi/exam_*.webp'
       - 'android/app/src/androidTest/**'
       - 'android/app/build.gradle'
       - '.github/workflows/mlc-document-device-tests.yml'
@@ -34,7 +36,7 @@ jobs:
         run: |
           SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
           "$SDK/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;35.0.0"
-      - name: Generate, save and reopen actual MLC PDFs
+      - name: Test the MLC documents and illustrated Exam menu on Android
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 35
@@ -44,8 +46,9 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
           working-directory: android
           script: |
-            gradle --no-daemon :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.slashpromo.app.MlcDocumentInstrumentedTest -Pandroid.injected.androidTest.leaveApksInstalledAfterRun=true
+            gradle --no-daemon :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.slashpromo.app.MlcDocumentInstrumentedTest,com.slashpromo.app.ExamMenuInstrumentedTest -Pandroid.injected.androidTest.leaveApksInstalledAfterRun=true
             adb pull /sdcard/Android/data/com.slashpromo.app.debug/files/mlc-test-artifacts app/build/mlc-test-artifacts
+            adb pull /sdcard/Android/data/com.slashpromo.app.debug/files/exam-menu-test-artifacts app/build/exam-menu-test-artifacts
       - name: Keep synthetic test reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -55,5 +58,6 @@ jobs:
             android/app/build/reports/androidTests/connected/
             android/app/build/outputs/androidTest-results/connected/
             android/app/build/mlc-test-artifacts/
+            android/app/build/exam-menu-test-artifacts/
           if-no-files-found: warn
           retention-days: 7

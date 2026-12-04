@@ -43,9 +43,9 @@ final class ShortCaseService {
     }
 
     /** Stream the approved chapter directly to the renderer; never allocate a whole-book buffer or temp file. */
-    static InputStream openChapter(AccountClient client, String token) throws IOException {
+    static InputStream openChapter(AccountClient client, String token, ShortCaseChapter chapter) throws IOException {
         if (token.isEmpty() || !token.equals(client.session())) throw new IOException("Session changed");
-        HttpsURLConnection connection = (HttpsURLConnection) AccountClient.shortCaseChapterUrl().openConnection();
+        HttpsURLConnection connection = (HttpsURLConnection) AccountClient.shortCaseChapterUrl(chapter).openConnection();
         try {
             connection.setInstanceFollowRedirects(false);
             connection.setConnectTimeout(12000);

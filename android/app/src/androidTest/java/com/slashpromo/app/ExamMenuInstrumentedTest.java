@@ -1,0 +1,116 @@
+package com.slashpromo.app;
+
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.text.Layout;
+import android.util.TypedValue;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import androidx.test.core.app.ActivityScenario;
+import androidx.test.ext.junit.runners.AndroidJUnit4;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.util.concurrent.atomic.AtomicInteger;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import static org.junit.Assert.*;
+
+/** Real Android typography, drawable decoding and section controls, using a synthetic resume entry. */
+@RunWith(AndroidJUnit4.class)
+public class ExamMenuInstrumentedTest {
+    private static final String[] DESTINATIONS = {"FCPS II TOACS", "Short Cases in Clinical Medicine",
+            "Diagnostic Criteria", "Tuberculosis", "Hepatology", "FCPS-II Clinical"};
+
+    @Test public void illustratedMenuRendersAndRoutesAtRegularAndCompactWidths() {
+        try (ActivityScenario<SupportActivity> host = ActivityScenario.launch(SupportActivity.class)) {
+            host.onActivity(activity -> {
+                AtomicInteger opened = new AtomicInteger(-1);
+                ExamMenuView menu = new ExamMenuView(activity, () -> opened.set(6));
+                activity.setContentView(menu);
+                menu.sections(() -> opened.set(0), () -> opened.set(1), () -> opened.set(2),
+                        () -> opened.set(3), () -> opened.set(4), () -> opened.set(5));
+                assertNull(control(menu, "Resume station"));
+                for (int i = 0; i < DESTINATIONS.length; i++) {
+                    View destination = control(menu, DESTINATIONS[i]);
+                    assertNotNull(DESTINATIONS[i], destination);
+                    assertTrue(destination.performClick());
+                    assertEquals(i, opened.get());
+                }
+                assertTrue(control(menu, "Library menu").performClick());
+                assertEquals(6, opened.get());
+                menu.resume("Gastroenterology · Question 5", () -> opened.set(7));
+                View resume = control(menu, "Resume station");
+                assertEquals("Resume station, Gastroenterology · Question 5", resume.getContentDescription());
+                assertTrue(resume.performClick());
+                assertEquals(7, opened.get());
+
+                File output = new File(activity.getExternalFilesDir(null), "exam-menu-test-artifacts");
+                assertTrue(output.isDirectory() || output.mkdirs());
+                render(menu, 390, 844, new File(output, "exam-menu.png"));
+                enlargeText(menu);
+                render(menu, 320, 735, new File(output, "exam-menu-compact.png"));
+            });
+        }
+    }
+
+    private static View control(View view, String label) {
+        CharSequence description = view.getContentDescription();
+        if (view.isClickable() && description != null && (description.toString().equals(label)
+                || description.toString().startsWith(label + ", "))) return view;
+        if (view instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) view;
+            for (int i = 0; i < group.getChildCount(); i++) {
+                View found = control(group.getChildAt(i), label);
+                if (found != null) return found;
+            }
+        }
+        return null;
+    }
+
+    private static void enlargeText(View view) {
+        if (view instanceof TextView) {
+            TextView text = (TextView) view;
+            text.setTextSize(TypedValue.COMPLEX_UNIT_PX, text.getTextSize() * 1.3f);
+        } else if (view instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) view;
+            for (int i = 0; i < group.getChildCount(); i++) enlargeText(group.getChildAt(i));
+        }
+    }
+
+    private static void render(ExamMenuView menu, int widthDp, int heightDp, File target) {
+        float density = menu.getResources().getDisplayMetrics().density;
+        int width = Math.round(widthDp * density), height = Math.round(heightDp * density);
+        menu.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(height, View.MeasureSpec.EXACTLY));
+        menu.layout(0, 0, width, height);
+        Bitmap bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+        try (FileOutputStream output = new FileOutputStream(target)) {
+            menu.draw(new Canvas(bitmap));
+            assertTrue(bitmap.compress(Bitmap.CompressFormat.PNG, 100, output));
+        } catch (IOException exception) {
+            throw new AssertionError(exception);
+        } finally {
+            bitmap.recycle();
+        }
+        checkText(menu);
+    }
+
+    private static void checkText(View view) {
+        if (view instanceof TextView) {
+            TextView text = (TextView) view;
+            Layout layout = text.getLayout();
+            assertNotNull(text.getText().toString(), layout);
+            assertEquals(text.getText().length(), layout.getLineEnd(layout.getLineCount() - 1));
+            for (int i = 0; i < layout.getLineCount(); i++) {
+                assertEquals(text.getText().toString(), 0, layout.getEllipsisCount(i));
+            }
+            assertTrue(text.getText() + " needs " + layout.getHeight() + " px of text height, view has "
+                    + text.getHeight() + " px at width " + text.getWidth(), layout.getHeight() <= text.getHeight());
+        } else if (view instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) view;
+            for (int i = 0; i < group.getChildCount(); i++) checkText(group.getChildAt(i));
+        }
+    }
+}
