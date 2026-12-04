@@ -2,6 +2,8 @@ package com.slashpromo.app;
 
 import android.content.Context;
 import android.net.ConnectivityManager;
+import android.net.Network;
+import android.net.NetworkCapabilities;
 import android.os.ParcelFileDescriptor;
 import android.os.SystemClock;
 import android.provider.Settings;
@@ -126,12 +128,22 @@ public class ShortCaseOfflineInstrumentedTest {
         try {
             shell("cmd connectivity airplane-mode enable");
             ConnectivityManager cm = (ConnectivityManager) context.getSystemService(Context.CONNECTIVITY_SERVICE);
-            long deadline = SystemClock.elapsedRealtime() + 10_000;
-            while (cm.getActiveNetwork() != null && SystemClock.elapsedRealtime() < deadline) SystemClock.sleep(100);
-            assertNull("emulator must be disconnected for this test", cm.getActiveNetwork());
+            awaitAirplaneNetworkShutdown(cm);
+            assertEquals("Existing grant must remain bound to the signed-in installation", grant.scope, store.current(TOKEN).scope);
+            assertTrue("Encrypted download must exist before launching the reader", store.saved(grant, SYSTEM));
             try (ActivityScenario<ShortCaseBookActivity> scenario = ActivityScenario.launch(ShortCaseBookActivity.class)) {
+                AtomicReference<Boolean> menuReady = new AtomicReference<>(false);
+                AtomicReference<String> notice = new AtomicReference<>("");
+                long deadline = SystemClock.elapsedRealtime() + 30_000;
+                do {
+                    scenario.onActivity(activity -> {
+                        menuReady.set(find(activity.root, "Read offline") != null);
+                        notice.set(activity.notice.getText().toString());
+                    });
+                    if (!menuReady.get()) SystemClock.sleep(100);
+                } while (!menuReady.get() && SystemClock.elapsedRealtime() < deadline);
+                assertTrue("Approved offline menu did not open. Last status: " + notice.get(), menuReady.get());
                 scenario.onActivity(activity -> {
-                    assertNotNull(find(activity.root, "Read offline"));
                     assertNull(find(activity.root, "Read online"));
                     assertTrue(find(activity.root, "Search the book").performClick());
                 });
@@ -186,6 +198,22 @@ public class ShortCaseOfflineInstrumentedTest {
         } finally {
             if (airplane == 0) shell("cmd connectivity airplane-mode disable");
         }
+    }
+
+    private static void awaitAirplaneNetworkShutdown(ConnectivityManager cm) {
+        // Android can briefly report no default while handing over from cellular to Wi-Fi.
+        // Wait for the advertised internet-capable transports themselves to disconnect.
+        long deadline = SystemClock.elapsedRealtime() + 15_000;
+        do {
+            boolean online = cm.getActiveNetwork() != null;
+            for (Network network : cm.getAllNetworks()) {
+                NetworkCapabilities caps = cm.getNetworkCapabilities(network);
+                if (caps != null && caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)) online = true;
+            }
+            if (!online) return;
+            SystemClock.sleep(100);
+        } while (SystemClock.elapsedRealtime() < deadline);
+        fail("The emulator still has an internet-capable network in airplane mode");
     }
 
     private static void shell(String command) throws Exception {
