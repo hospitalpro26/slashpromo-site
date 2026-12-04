@@ -58,6 +58,7 @@ public class ShortCaseBookTest {
         try {
             finishRequest(member);
             assertTrue(contains(member.root, "Awaiting owner approval"));
+            assertFalse(contains(member.root, "Browse system-wise short cases"));
             for (ShortCaseChapter chapter : ShortCaseChapter.values()) {
                 assertFalse(contains(member.root, chapter.title));
             }
@@ -72,6 +73,22 @@ public class ShortCaseBookTest {
             for (ShortCaseChapter.Section section : ShortCaseChapter.Section.values()) {
                 assertTrue(contains(member.root, section.title));
             }
+            TextView browse = label(member.body, "Browse system-wise short cases");
+            assertNotNull(browse);
+            TextView firstSection = label(member.body, ShortCaseChapter.Section.SHORT_CASES.title);
+            TextView systemSection = label(member.body, ShortCaseChapter.Section.SYSTEM_WISE.title);
+            assertTrue(member.body.indexOfChild((View) browse.getParent()) < member.body.indexOfChild(firstSection));
+            browse.performClick();
+            assertTrue(systemSection.hasFocus());
+            int firstSystem = member.body.indexOfChild(systemSection) + 1;
+            ShortCaseChapter[] systems = {ShortCaseChapter.HEPATOBILIARY, ShortCaseChapter.GASTROINTESTINAL,
+                    ShortCaseChapter.PERIPHERAL_VASCULAR, ShortCaseChapter.LYMPHATIC, ShortCaseChapter.NEUROMUSCULAR};
+            for (int i = 0; i < systems.length; i++) {
+                assertEquals(ShortCaseChapter.Section.SYSTEM_WISE, systems[i].section);
+                View card = member.body.getChildAt(firstSystem + i);
+                assertTrue(contains(card, systems[i].title));
+                assertTrue(contains(card, "Read online"));
+            }
             assertFalse(contains(member.root, "Request access"));
             controller.pause().stop();
             Transport.status = "revoked";
@@ -80,6 +97,7 @@ public class ShortCaseBookTest {
             assertFalse(contains(member.root, "Cardiovascular System"));
             assertTrue(contains(member.root, "Request access"));
             assertFalse(contains(member.root, "Respiratory System"));
+            assertFalse(contains(member.root, "Browse system-wise short cases"));
         } finally { controller.pause().stop().destroy(); }
     }
 
@@ -108,6 +126,12 @@ public class ShortCaseBookTest {
             label(cardiovascular, "Read online").performClick();
             reader = (WebView) member.root.getChildAt(member.root.getChildCount() - 1);
             assertEquals(ShortCaseChapter.CARDIOVASCULAR.page, Shadows.shadowOf(reader).getLastLoadedUrl());
+            member.navigateUp();
+            finishRequest(member);
+            ViewGroup systemCard = (ViewGroup) label(member.root, ShortCaseChapter.HEPATOBILIARY.title).getParent();
+            label(systemCard, "Read online").performClick();
+            reader = (WebView) member.root.getChildAt(member.root.getChildCount() - 1);
+            assertEquals(ShortCaseChapter.HEPATOBILIARY.page, Shadows.shadowOf(reader).getLastLoadedUrl());
         } finally { controller.pause().stop().destroy(); }
     }
 

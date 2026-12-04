@@ -21,11 +21,17 @@ enum ShortCaseChapter {
     ECG_FOUNDATIONS("ecg-foundations", "ECG · Fundamentals and interpretation", Section.INTERPRETATIONS),
     ECG_TRACINGS("ecg-tracings", "ECG · Common tracings", Section.INTERPRETATIONS),
     PICTURES("pictures", "Pictures", Section.INTERPRETATIONS),
-    INSTRUMENTS("instruments", "Instruments", Section.INTERPRETATIONS);
+    INSTRUMENTS("instruments", "Instruments", Section.INTERPRETATIONS),
+    HEPATOBILIARY("system-hepatobiliary", "Hepatobiliary", Section.SYSTEM_WISE),
+    GASTROINTESTINAL("system-gastrointestinal", "Gastrointestinal", Section.SYSTEM_WISE),
+    PERIPHERAL_VASCULAR("system-peripheral-vascular", "Peripheral vascular", Section.SYSTEM_WISE),
+    LYMPHATIC("system-lymphatic", "Lymphatic", Section.SYSTEM_WISE),
+    NEUROMUSCULAR("system-neuromuscular", "Neuromuscular", Section.SYSTEM_WISE);
 
     enum Section {
         SHORT_CASES("Section A · Short Cases"),
-        INTERPRETATIONS("Section B · Common Interpretations in Medicine");
+        INTERPRETATIONS("Section B · Common Interpretations in Medicine"),
+        SYSTEM_WISE("System-wise short cases");
 
         final String title;
 

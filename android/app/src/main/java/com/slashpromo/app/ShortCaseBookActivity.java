@@ -17,6 +17,8 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.EditText;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
 import java.io.ByteArrayInputStream;
 import java.io.FilterInputStream;
 import java.io.IOException;
@@ -164,13 +166,23 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
         } else {
             OwnerUi.text(body, "Offline storage is unavailable on this device.", 14, OwnerUi.MUTED, false);
         }
+        LinearLayout shortcuts = OwnerUi.column(this);
+        body.addView(shortcuts);
         ShortCaseChapter.Section visibleSection = null;
         for (ShortCaseChapter system : ShortCaseChapter.values()) {
             boolean downloaded = offline.saved(grant, system);
             if (offlineMenu && !downloaded) continue;
             if (system.section != visibleSection) {
+                TextView heading = OwnerUi.text(body, system.section.title, 18, OwnerUi.INK, true);
+                if (android.os.Build.VERSION.SDK_INT >= 28) heading.setAccessibilityHeading(true);
+                if (system.section == ShortCaseChapter.Section.SYSTEM_WISE && visibleSection != null) {
+                    heading.setFocusableInTouchMode(true);
+                    OwnerUi.button(shortcuts, "Browse system-wise short cases", false, () -> {
+                        heading.requestFocus();
+                        ((ScrollView) body.getParent()).smoothScrollTo(0, heading.getTop());
+                    });
+                }
                 visibleSection = system.section;
-                OwnerUi.text(body, visibleSection.title, 18, OwnerUi.INK, true);
             }
             LinearLayout card = OwnerUi.card(body);
             OwnerUi.text(card, system.title, 19, OwnerUi.INK, true);
