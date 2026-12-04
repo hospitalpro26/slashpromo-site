@@ -6,6 +6,7 @@ import android.os.Looper;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.TextView;
 import java.nio.file.Files;
@@ -153,6 +154,7 @@ public class MlcPasswordFlowTest {
         assertNull(button("New MLC certificate"));
         assertEquals(1, edits().size());
         edits().get(0).setText(PASSWORD);
+        usePasswordOnlyAccess();
         button("Unlock MLC Centre").performClick();
         await(() -> button("New MLC certificate") != null);
     }
@@ -193,11 +195,13 @@ public class MlcPasswordFlowTest {
         button("Lock MLC Centre").performClick();
         await(() -> button("Unlock MLC Centre") != null);
         edits().get(0).setText("Synthetic-wrong-password");
+        usePasswordOnlyAccess();
         button("Unlock MLC Centre").performClick();
         await(() -> edits().size() == 1 && edits().get(0).getError() != null);
         assertTrue(edits().get(0).getError().toString().contains("Incorrect MLC password"));
         assertNull(button("New MLC certificate"));
         edits().get(0).setText(PASSWORD);
+        usePasswordOnlyAccess();
         button("Unlock MLC Centre").performClick();
         await(() -> button("New MLC certificate") != null);
     }
@@ -218,7 +222,17 @@ public class MlcPasswordFlowTest {
         assertEquals(2, entries.size());
         entries.get(0).setText(password);
         entries.get(1).setText(confirmation);
+        usePasswordOnlyAccess();
         button("Create private MLC vault").performClick();
+    }
+    private void usePasswordOnlyAccess() {
+        // Keep these original password/lifecycle regressions in the explicit opt-out mode.
+        for (View view : views()) if (view instanceof CheckBox
+                && "Remember MLC on this device".contentEquals(((CheckBox) view).getText())) {
+            ((CheckBox) view).setChecked(false);
+            return;
+        }
+        fail("Expected the Remember MLC on this device option");
     }
     private void workerBarrier() throws Exception {
         ExecutorService worker = ReflectionHelpers.getField(activity, "worker");

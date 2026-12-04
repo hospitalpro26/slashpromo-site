@@ -47,6 +47,7 @@ public final class MlcActivity extends Activity {
     private String exportAccount, exportSessionDigest, deferredExportMessage;
     private int exportRevision;
     private boolean exportDraft, exportBusy, exportPickerOpen, refreshing, saving, passwordBusy;
+    private boolean rememberSuppressed;
     private long passwordOperation;
     private EditText unlockPassword, unlockConfirmation;
     private volatile boolean stopped, resumed;
@@ -74,13 +75,14 @@ public final class MlcActivity extends Activity {
                 && !exportBusy && !passwordBusy && !refreshing) showExportRecovery(deferredExportMessage);
         else if (exportDestination != null && exportId != null && vault != null
                 && vault.isUnlocked() && !exportBusy && !passwordBusy && !refreshing) writeExport();
+        else if (vault == null) openRememberedAccess("Enter your MLC password to continue.");
     }
     @Override public void onPause() { resumed = false; super.onPause(); }
     @Override public void onUserInteraction() {
         super.onUserInteraction();
         if (vault != null && vault.isUnlocked()) {
             main.removeCallbacks(idle);
-            main.postDelayed(idle, IDLE_MS);
+            if (!vault.remembersAccess()) main.postDelayed(idle, IDLE_MS);
         }
     }
     @Override public void onStop() {
@@ -123,7 +125,10 @@ public final class MlcActivity extends Activity {
         } catch (Exception ignored) { clearExportRequest(); }
     }
     @Override public void onBackPressed() {
-        if (fields != null || vault != null) lockNow("Locked. Your previously saved drafts remain available.");
+        if (vault != null && vault.remembersAccess()) {
+            lockNow("Your encrypted drafts are saved on this device.");
+            finish();
+        } else if (fields != null || vault != null) lockNow("Locked. Your previously saved drafts remain available.");
         else super.onBackPressed();
     }
     private int dp(int n) { return Math.round(n * getResources().getDisplayMetrics().density); }
@@ -262,6 +267,11 @@ public final class MlcActivity extends Activity {
         EditText pass = input(body, "MLC password", "", "password", true);
         EditText confirm = existing ? null : input(body, "Confirm MLC password", "", "password", true);
         unlockPassword = pass; unlockConfirmation = confirm;
+        CheckBox remember = new CheckBox(this);
+        remember.setText("Remember MLC on this device"); remember.setTextSize(16);
+        remember.setChecked(true); remember.setSaveEnabled(false); remember.setSaveFromParentEnabled(false);
+        body.addView(remember);
+        text("Open MLC and issue reviewed certificates without entering the password again. Use Lock MLC to require it next time.", 14, 0xff52637a);
         final String displayedAccount = profile.optString("accountId"), displayedSession = client.session();
         final int displayedRevision = profile.optInt("revision"), passwordScreen = generation;
         Button unlock = button(existing ? "Unlock MLC Centre" : "Create private MLC vault", () -> {});
@@ -282,6 +292,7 @@ public final class MlcActivity extends Activity {
                 return;
             }
             if (repeated != null) Arrays.fill(repeated, '\0');
+            final boolean rememberThisDevice = remember.isChecked();
             passwordBusy = true;
             final long operation = ++passwordOperation;
             showLocked("Opening encrypted MLC records…");
@@ -301,6 +312,9 @@ public final class MlcActivity extends Activity {
                         if (existing) throw new SecurityException("The existing MLC vault is unavailable. Reopen the MLC Centre to check it.");
                         opened.create(value); created = true;
                     }
+                    passwordGrant(displayedSession, displayedAccount, displayedRevision);
+                    if (rememberThisDevice) opened.rememberAccess();
+                    else opened.forgetRememberedAccess();
                     passwordGrant(displayedSession, displayedAccount, displayedRevision);
                 } catch (Exception e) {
                     if (opened != null) opened.lock();
@@ -323,6 +337,37 @@ public final class MlcActivity extends Activity {
         button("Return to library", this::finish);
         if (INCORRECT_PASSWORD.equals(message)) { pass.setError(INCORRECT_PASSWORD); pass.requestFocus(); }
     }
+    /** Restore only on entry/foreground return, never from the general locked-screen renderer. */
+    private void openRememberedAccess(String fallbackMessage) {
+        if (rememberSuppressed || stopped || !resumed || refreshing || passwordBusy || exportBusy
+                || vault != null || worker.isShutdown() || isDestroyed() || isFinishing()) return;
+        final String session = client.session(), account;
+        final int revision;
+        try {
+            JSONObject profile = authorization.current().getJSONObject("profile");
+            account = profile.getString("accountId"); revision = profile.getInt("revision");
+        } catch (Exception unavailable) { return; }
+        passwordBusy = true;
+        final long operation = ++passwordOperation;
+        showLocked("Opening your remembered MLC access…");
+        final int version = generation;
+        worker.execute(() -> {
+            MlcVault opened = null;
+            String message = fallbackMessage;
+            try {
+                passwordGrant(session, account, revision);
+                opened = new MlcVault(this, account);
+                if (!opened.unlockRemembered()) { opened.lock(); opened = null; }
+                else passwordGrant(session, account, revision);
+            } catch (Exception error) {
+                if (opened != null) opened.lock();
+                opened = null; message = readable(error);
+            }
+            MlcVault ready = opened; String result = message;
+            runOnUiThread(() -> finishPassword(operation, version, session, account, revision,
+                    ready, result, false));
+        });
+    }
     private JSONObject passwordGrant(String expectedSession, String accountId, int revision) throws Exception {
         if (!expectedSession.equals(client.session()))
             throw new SecurityException("Your sign-in changed. Reopen MLC and check your approval.");
@@ -340,17 +385,20 @@ public final class MlcActivity extends Activity {
         passwordBusy = false;
         if (isDestroyed() || isFinishing()) { if (ready != null) ready.lock(); return; }
         if (!alive(version) || stopped || vault != null || refreshing) {
+            boolean canResumeRemembered = ready != null && ready.remembersAccess();
             if (ready != null) ready.lock();
             // A completed first-time setup stays on disk. Rebuild from actual vault
             // existence instead of leaving the old Create-password screen behind.
             if (vault == null && !refreshing) showLocked(error != null ? error : newlyCreated
                 ? "Your MLC password is set. Unlock the MLC Centre to continue."
                 : "MLC Centre locked. Enter your password to continue.");
+            if (canResumeRemembered) openRememberedAccess("Enter your MLC password to continue.");
             return;
         }
         if (ready == null) { showLocked(error == null ? "Unable to open the MLC Centre. Try again." : error); return; }
         try {
             grant = passwordGrant(expectedSession, accountId, revision);
+            rememberSuppressed = false;
             vault = ready; onUserInteraction();
             if (exportDestination != null && exportId != null) writeExport();
             else if (exportId != null) showExportRecovery("Your saved certificate is ready. Continue its download when you are ready.");
@@ -359,6 +407,16 @@ public final class MlcActivity extends Activity {
         } catch (Exception failure) {
             ready.lock(); vault = null; grant = null; showLocked(readable(failure));
         }
+    }
+    /** Explicit locking removes saved access before another Activity can restore it. */
+    private void lockAndForget(String message) {
+        rememberSuppressed = true;
+        try {
+            if (vault != null) vault.forgetRememberedAccess();
+        } catch (Exception failure) {
+            message = "MLC is locked, but saved access could not be removed. Reopen MLC and try Lock again.";
+        }
+        lockNow(message);
     }
     private void lockNow(String message) {
         if (client == null) return;
@@ -393,7 +451,7 @@ public final class MlcActivity extends Activity {
                 if (!requestSession.equals(client.session())) throw new SecurityException("Account changed during authorization check.");
                 if (response.ok()) {
                     authorization.accept(response.body, requestSession);
-                    result = "Owner approval synchronized. Unlock your MLC Centre.";
+                    result = "Owner approval synchronized.";
                 } else if (response.status == 401 || response.status == 403 || response.status == 404) {
                     authorization.revoke(); result = response.body.optString("error", "Ask the owner to enable your MLC hospital profile.");
                 } else {
@@ -408,7 +466,10 @@ public final class MlcActivity extends Activity {
                 refreshing = false;
                 // A background/resume cycle can replace the pending screen before this
                 // request finishes. Its result must still remove the pending state.
-                if (!isDestroyed() && !isFinishing() && vault == null && !passwordBusy) showLocked(message);
+                if (!isDestroyed() && !isFinishing() && vault == null && !passwordBusy) {
+                    showLocked(message);
+                    openRememberedAccess(message);
+                }
             });
         });
     }
@@ -423,12 +484,13 @@ public final class MlcActivity extends Activity {
             if (saveWarning != null) { status.setText(saveWarning); saveWarning = null; }
             String expiry = java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.MEDIUM, java.text.DateFormat.SHORT).format(new Date(grant.getLong("expiresAt")));
             text("Offline authorization until " + expiry + ". Refresh online after a device restart. Owner suspension takes effect on the next successful check, or when this authorization expires.", 14, 0xff52637a);
+            if (vault.remembersAccess()) text("MLC access is remembered on this device. You can return and issue reviewed certificates without entering your password again. Lock MLC Centre to require it next time.", 15, 0xff315d9b);
             if (grant.getJSONObject("profile").getJSONObject("doctor").optString("signaturePng").isEmpty())
                 text("Signature pending. You can fill forms and download unsigned draft PDFs. The owner can add the signature later.", 16, 0xff875308);
             button("New MLC certificate", this::newCertificate);
             button("Saved drafts & issued certificates", this::showRecords);
             button("Refresh owner authorization online", this::refreshAuthorization);
-            button("Lock MLC Centre", () -> lockNow("MLC Centre locked."));
+            button("Lock MLC Centre", () -> lockAndForget("MLC Centre locked. Enter your password next time."));
             text("Patient details and PDFs stay on this device. Use the official hospital register number; offline devices cannot reserve a shared serial number. Exported PDFs are normal files in the location you choose.", 14, 0xff52637a);
         } catch (Exception e) { lockNow(readable(e)); }
     }
@@ -486,7 +548,7 @@ public final class MlcActivity extends Activity {
                     saveAndReview(snapshot);
                 } catch (Exception e) { status.setText(readable(e)); }
             });
-            button("Save & lock", () -> lockNow("Locked. Your previously saved drafts remain available."));
+            button("Save & lock", () -> lockAndForget("Locked. Your previously saved drafts remain available."));
             status.setText("Drafts save automatically on this device.");
         } catch (Exception e) { lockNow(readable(e)); }
     }
@@ -611,9 +673,17 @@ public final class MlcActivity extends Activity {
     private void confirmIssue(JSONObject record) {
         LinearLayout panel = new LinearLayout(this); panel.setOrientation(LinearLayout.VERTICAL); panel.setPadding(dp(20), dp(8), dp(20), 0);
         boolean stampEnabled = MlcStamp.enabled(record.optJSONObject("form"));
-        EditText pass = input(panel, stampEnabled
+        boolean remembered = vault != null && vault.remembersAccess();
+        EditText pass = remembered ? null : input(panel, stampEnabled
             ? "Confirm your MLC password to apply the approved stamp and signature"
             : "Confirm your MLC password to apply the approved signature (stamp off)", "", "password", true);
+        if (remembered) {
+            TextView explanation = new TextView(this);
+            explanation.setText(stampEnabled
+                ? "MLC access is remembered on this device. Confirm your review to apply the approved stamp and signature."
+                : "MLC access is remembered on this device. Confirm your review to apply the approved signature (stamp off).");
+            explanation.setTextSize(16); explanation.setSaveEnabled(false); panel.addView(explanation);
+        }
         signingPassword = pass;
         CheckBox checked = new CheckBox(this); checked.setText("I reviewed this certificate and authorize its issue under my approved hospital profile."); checked.setSaveEnabled(false); panel.addView(checked);
         AlertDialog dialog = new AlertDialog.Builder(this).setTitle("Issue this MLC certificate?").setView(panel)
@@ -621,14 +691,15 @@ public final class MlcActivity extends Activity {
         signingDialog = dialog;
         dialog.setOnShowListener(unused -> dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
             if (!checked.isChecked()) { checked.setError("Confirm your review first."); return; }
-            char[] value = password(pass); dialog.dismiss(); MlcVault local = vault; int version = generation;
+            char[] value = pass == null ? new char[0] : password(pass); dialog.dismiss(); MlcVault local = vault; int version = generation;
             status.setText("Authorizing and creating the signed PDF offline…");
             worker.execute(() -> {
                 try {
                     JSONObject active = currentGrant(), form = record.getJSONObject("form");
                     List<String> errors = MlcForm.errors(form, true);
                     if (!errors.isEmpty()) throw new IllegalArgumentException(android.text.TextUtils.join("\n", errors));
-                    if (!local.confirmPassword(value)) throw new SecurityException("Incorrect MLC password. Certificate not issued.");
+                    if (remembered) local.confirmRememberedIssue();
+                    else if (!local.confirmPassword(value)) throw new SecurityException("Incorrect MLC password. Certificate not issued.");
                     byte[] pdf = MlcPdf.render(active.getJSONObject("profile"), form, false);
                     JSONObject issued;
                     try {
@@ -643,6 +714,10 @@ public final class MlcActivity extends Activity {
                 finally { Arrays.fill(value, '\0'); }
             });
         }));
+        dialog.setOnDismissListener(unused -> {
+            if (pass != null) pass.setText("");
+            if (signingDialog == dialog) { signingDialog = null; signingPassword = null; }
+        });
         dialog.show();
         ScreenshotPolicy.protectPrivateWindow(this, dialog.getWindow());
     }
@@ -669,7 +744,9 @@ public final class MlcActivity extends Activity {
             Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
                 .setType("application/pdf").putExtra(Intent.EXTRA_TITLE, fileName);
             exportPickerOpen = true;
-            status.setText("Choose where to save the PDF, then unlock MLC to finish saving it.");
+            status.setText(vault != null && vault.remembersAccess()
+                ? "Choose where to save the PDF. Your remembered MLC access will finish saving it when you return."
+                : "Choose where to save the PDF, then unlock MLC to finish saving it.");
             startActivityForResult(intent, SAVE_PDF);
         } catch (Exception e) {
             exportPickerOpen = false;
@@ -729,7 +806,7 @@ public final class MlcActivity extends Activity {
         status.setText(direct ? "Creating your PDF offline and saving it to Downloads / Slashview…"
             : "Saving your PDF to the selected destination…");
         ProgressBar progress = new ProgressBar(this); body.addView(progress);
-        button("Cancel & lock", () -> lockNow("Download interrupted. Unlock MLC to retry when you are ready."));
+        button("Cancel & lock", () -> lockAndForget("Download interrupted. Unlock MLC to retry when you are ready."));
         int version = generation;
         worker.execute(() -> {
             byte[] pdf = null;
@@ -757,8 +834,10 @@ public final class MlcActivity extends Activity {
                     exportBusy = false; clearExportRequest();
                     if (alive(version) && local == vault && !stopped)
                         showExportSuccess(completed, fileName, draft, direct);
-                    else if (!isDestroyed() && !isFinishing() && vault == null && !refreshing && !passwordBusy)
-                        showLocked(direct ? "PDF downloaded to Downloads / Slashview. Unlock MLC to continue." : "PDF saved to your selected destination. Unlock MLC to continue.");
+                    else if (!isDestroyed() && !isFinishing() && vault == null && !refreshing && !passwordBusy) {
+                        String message = direct ? "PDF downloaded to Downloads / Slashview." : "PDF saved to your selected destination.";
+                        showLocked(message); openRememberedAccess(message);
+                    }
                 });
             } catch (Exception e) {
                 finishExportFailure(local, version, e);
@@ -778,6 +857,7 @@ public final class MlcActivity extends Activity {
                 else deferredExportMessage = "PDF not saved. " + message;
             } else if (vault == null && !refreshing && !passwordBusy) {
                 showLocked("PDF not saved. " + message);
+                openRememberedAccess("PDF not saved. " + message);
             }
         });
     }
@@ -791,7 +871,7 @@ public final class MlcActivity extends Activity {
             button("Retry PDF download", this::retryExport).setEnabled(!exportBusy && !exportPickerOpen);
             if (exportPickerOpen) text("Finish or cancel Android's save dialog to continue.", 15, 0xff405470);
             button("Back to saved records", () -> { clearExportRequest(); showRecords(); });
-            button("Lock MLC", () -> lockNow("MLC Centre locked."));
+            button("Lock MLC", () -> lockAndForget("MLC Centre locked. Enter your password next time."));
         } catch (Exception error) { clearExportRequest(); lockNow(readable(error)); }
     }
     private void retryExport() {
@@ -825,7 +905,7 @@ public final class MlcActivity extends Activity {
         });
         button("Back to saved records", this::showRecords);
         button("Back to MLC Centre", this::showHome);
-        button("Lock MLC", () -> lockNow("MLC Centre locked."));
+        button("Lock MLC", () -> lockAndForget("MLC Centre locked. Enter your password next time."));
     }
     private void showRecords() {
         MlcVault local = vault; int version = generation; status.setText("Opening encrypted records…");
@@ -843,7 +923,7 @@ public final class MlcActivity extends Activity {
                         button(record.optString("certificateNumber", "Draft") + " • " + record.optString("status") + "\n" + record.optString("patientName") + "\n" + record.optString("hospitalName"), () -> openRecord(id));
                     }
                     button("Back to MLC Centre", this::showHome);
-                    button("Lock", () -> lockNow("MLC Centre locked."));
+                    button("Lock", () -> lockAndForget("MLC Centre locked. Enter your password next time."));
                 });
             } catch (Exception e) { report(version, e); }
         });

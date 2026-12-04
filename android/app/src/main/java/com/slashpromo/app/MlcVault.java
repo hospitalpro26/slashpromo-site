@@ -5,6 +5,7 @@ import android.os.SystemClock;
 import android.util.AtomicFile;
 import android.util.Base64;
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.security.GeneralSecurityException;
@@ -25,26 +26,177 @@ final class MlcVault {
     private static final Object FILE_LOCK = new Object();
     private final String accountId;
     private final File root;
+    private final AccountClient client;
     private final MlcAuthorization authorization;
     private byte[] masterKey;
+    private boolean rememberedAccess, mayRemember;
+    private String rememberedSessionDigest, rememberedInstallation;
     private long signatureConfirmationElapsed = -1;
+    private String signatureConfirmationSession, signatureConfirmationInstallation, signatureConfirmationHospital;
+    private int signatureConfirmationRevision = -1;
 
     MlcVault(Context context, String accountId) throws Exception {
         if (!accountId.matches("[a-f0-9]{32}")) throw new IllegalArgumentException("Invalid MLC account.");
         this.accountId = accountId;
         this.root = new File(new File(context.getNoBackupFilesDir(), "mlc-vaults-v1"),
                 MlcAuthorization.digest(accountId));
-        this.authorization = new MlcAuthorization(context, new AccountClient(context));
+        this.client = new AccountClient(context);
+        this.authorization = new MlcAuthorization(context, client);
     }
 
     boolean exists() { return new File(root, "vault.meta").exists(); }
 
     synchronized boolean isUnlocked() { return masterKey != null; }
 
+    synchronized boolean remembersAccess() { return masterKey != null && rememberedAccess; }
+
     synchronized void lock() {
         MlcCrypto.wipe(masterKey);
         masterKey = null;
+        rememberedAccess = false; mayRemember = false;
+        rememberedSessionDigest = null; rememberedInstallation = null;
+        clearSignatureConfirmation();
+    }
+
+    private void clearSignatureConfirmation() {
         signatureConfirmationElapsed = -1;
+        signatureConfirmationSession = null; signatureConfirmationInstallation = null;
+        signatureConfirmationHospital = null; signatureConfirmationRevision = -1;
+    }
+
+    /** Remember only a password-opened key, sealed by this installation's Android Keystore. */
+    synchronized void rememberAccess() throws Exception {
+        requireUnlocked();
+        if (!mayRemember) throw new SecurityException("Enter your MLC password before remembering access.");
+        synchronized (FILE_LOCK) {
+            String session = sessionDigest(), installation = client.deviceId();
+            JSONObject approved = requireAccount();
+            AtomicFile ticket = rememberedFile();
+            try {
+                byte[] sealed = MlcCrypto.encrypt(masterKey, MlcAuthorization.deviceKey(),
+                        rememberedPurpose(session, installation));
+                requireOrigin(approved, session, installation);
+                MlcAuthorization.write(ticket, sealed);
+                requireOrigin(approved, session, installation);
+                rememberedAccess = true; rememberedSessionDigest = session; rememberedInstallation = installation;
+                clearSignatureConfirmation();
+            } catch (Exception failure) {
+                ticket.delete();
+                rememberedAccess = false; rememberedSessionDigest = null; rememberedInstallation = null;
+                throw failure;
+            }
+        }
+    }
+
+    /** A missing or invalid ticket never resets the password, records or owner authorization. */
+    synchronized boolean unlockRemembered() {
+        lock();
+        byte[] recovered = null;
+        try {
+            synchronized (FILE_LOCK) {
+                String session = sessionDigest(), installation = client.deviceId();
+                JSONObject approved = requireAccount();
+                recovered = rememberedKey(session, installation);
+                requireOrigin(approved, session, installation);
+                masterKey = recovered; recovered = null;
+                rememberedAccess = true; rememberedSessionDigest = session; rememberedInstallation = installation;
+                return true;
+            }
+        } catch (Exception unavailable) {
+            lock();
+            return false;
+        } finally { MlcCrypto.wipe(recovered); }
+    }
+
+    /** Explicit lock/opt-out: retain the open key for a final draft save, but remove future access. */
+    synchronized void forgetRememberedAccess() throws IOException {
+        rememberedAccess = false; mayRemember = false;
+        rememberedSessionDigest = null; rememberedInstallation = null;
+        clearSignatureConfirmation();
+        synchronized (FILE_LOCK) {
+            AtomicFile ticket = rememberedFile();
+            ticket.delete();
+            File base = ticket.getBaseFile();
+            IOException invalidationFailure = null;
+            for (File remaining : new File[] {base, new File(base.getPath() + ".bak"), new File(base.getPath() + ".new")}) {
+                if (!remaining.exists()) continue;
+                // An unlink can fail even when a private file is writable. Invalidate every
+                // surviving AtomicFile component so backup recovery cannot restore an old key.
+                // Direct writes avoid depending on the same failing rename/unlink operation.
+                try (FileOutputStream output = new FileOutputStream(remaining, false)) {
+                    output.write(0); // Deliberately invalid AES-GCM ticket, containing no key.
+                    output.getFD().sync();
+                } catch (IOException failure) {
+                    if (invalidationFailure == null) invalidationFailure = failure;
+                    else invalidationFailure.addSuppressed(failure);
+                }
+            }
+            if (invalidationFailure != null)
+                throw new IOException("Remembered MLC access could not be removed. Try locking again.", invalidationFailure);
+        }
+    }
+
+    /** Called only after the doctor's explicit Issue confirmation; never by automatic unlocking. */
+    synchronized void confirmRememberedIssue() throws Exception {
+        clearSignatureConfirmation();
+        requireUnlocked();
+        if (!rememberedAccess) throw new SecurityException("Confirm your MLC password before issuing this certificate.");
+        byte[] recovered = null;
+        try {
+            synchronized (FILE_LOCK) {
+                String session = rememberedSessionDigest, installation = rememberedInstallation;
+                JSONObject approved = requireAccount();
+                recovered = rememberedKey(session, installation);
+                if (!MessageDigest.isEqual(masterKey, recovered)) throw new SecurityException("Remembered MLC access changed.");
+                requireOrigin(approved, session, installation);
+                confirmSignature(approved, session, installation);
+            }
+        } catch (Exception denied) {
+            lock();
+            throw denied;
+        } finally { MlcCrypto.wipe(recovered); }
+    }
+
+    private AtomicFile rememberedFile() { return new AtomicFile(new File(root, "remembered.access")); }
+
+    private String rememberedPurpose(String session, String installation) throws Exception {
+        JSONObject metadata = readDevice("vault.meta");
+        if (metadata.getInt("version") != 1) throw new IOException("Unsupported MLC vault version.");
+        String identity = metadata.getInt("version") + "\n" + metadata.getString("kdf") + "\n"
+                + metadata.getInt("iterations") + "\n" + metadata.getString("salt") + "\n" + metadata.getString("wrappedKey");
+        return purpose("remembered-access:" + installation + ":" + session + ":" + MlcAuthorization.digest(identity));
+    }
+
+    private byte[] rememberedKey(String session, String installation) throws Exception {
+        byte[] recovered = MlcCrypto.decrypt(MlcAuthorization.readBounded(rememberedFile(), 128),
+                MlcAuthorization.deviceKey(), rememberedPurpose(session, installation));
+        if (recovered.length != 32) {
+            MlcCrypto.wipe(recovered);
+            throw new GeneralSecurityException("Invalid remembered MLC key.");
+        }
+        return recovered;
+    }
+
+    private String sessionDigest() throws Exception {
+        String session = client.session();
+        if (session.isEmpty()) throw new SecurityException("Sign in to use the MLC Centre.");
+        return MlcAuthorization.digest(session);
+    }
+
+    private void requireOrigin(JSONObject grant, String session, String installation) throws Exception {
+        if (!session.equals(sessionDigest()) || !installation.equals(client.deviceId()))
+            throw new SecurityException("Your sign-in changed. Reopen MLC and check your approval.");
+        requireGrant(grant);
+        if (!session.equals(sessionDigest()) || !installation.equals(client.deviceId()))
+            throw new SecurityException("Your sign-in changed. Reopen MLC and check your approval.");
+    }
+
+    private void confirmSignature(JSONObject grant, String session, String installation) throws Exception {
+        JSONObject profile = grant.getJSONObject("profile");
+        signatureConfirmationSession = session; signatureConfirmationInstallation = installation;
+        signatureConfirmationRevision = profile.getInt("revision");
+        signatureConfirmationHospital = profile.getJSONObject("hospital").getString("id");
+        signatureConfirmationElapsed = SystemClock.elapsedRealtime();
     }
 
     /** The caller owns password entry only; this method always clears its char[] argument. */
@@ -69,6 +221,7 @@ final class MlcVault {
                 lock();
                 masterKey = nextMaster;
                 nextMaster = null;
+                mayRemember = true;
             }
         } finally {
             MlcCrypto.wipe(password);
@@ -87,6 +240,7 @@ final class MlcVault {
                 try { requireAccount(); }
                 catch (Exception changedAuthorization) { MlcCrypto.wipe(recovered); throw changedAuthorization; }
                 masterKey = recovered;
+                mayRemember = true;
                 return true;
             }
         } finally { MlcCrypto.wipe(password); }
@@ -95,13 +249,18 @@ final class MlcVault {
     /** Reconfirm the separate MLC password immediately before applying the saved signature. */
     synchronized boolean confirmPassword(char[] password) throws Exception {
         byte[] recovered = null;
+        clearSignatureConfirmation();
         try {
-            requireAccount();
+            String session = sessionDigest(), installation = client.deviceId();
+            JSONObject approved = requireAccount();
             requireUnlocked();
             synchronized (FILE_LOCK) {
                 recovered = passwordKey(password);
                 boolean confirmed = recovered != null && MessageDigest.isEqual(masterKey, recovered);
-                signatureConfirmationElapsed = confirmed ? SystemClock.elapsedRealtime() : -1;
+                if (confirmed) {
+                    requireOrigin(approved, session, installation);
+                    confirmSignature(approved, session, installation);
+                }
                 return confirmed;
             }
         } finally {
@@ -156,12 +315,17 @@ final class MlcVault {
     synchronized JSONObject issue(JSONObject grant, JSONObject form, String existingId, byte[] pdf) throws Exception {
         requireUnlocked();
         JSONObject approved = requireGrant(grant);
+        JSONObject profile = approved.getJSONObject("profile");
         long confirmationAge = SystemClock.elapsedRealtime() - signatureConfirmationElapsed;
-        if (signatureConfirmationElapsed < 0 || confirmationAge < 0 || confirmationAge > 120_000) {
-            throw new SecurityException("Confirm your MLC password before issuing this certificate.");
-        }
-        signatureConfirmationElapsed = -1;
-        JSONObject doctor = approved.getJSONObject("profile").getJSONObject("doctor");
+        boolean confirmed = signatureConfirmationElapsed >= 0 && confirmationAge >= 0 && confirmationAge <= 120_000
+                && sessionDigest().equals(signatureConfirmationSession)
+                && client.deviceId().equals(signatureConfirmationInstallation)
+                && profile.getInt("revision") == signatureConfirmationRevision
+                && profile.getJSONObject("hospital").getString("id").equals(signatureConfirmationHospital);
+        clearSignatureConfirmation();
+        if (!confirmed) throw new SecurityException(rememberedAccess
+                ? "Confirm this certificate before issuing it." : "Confirm your MLC password before issuing this certificate.");
+        JSONObject doctor = profile.getJSONObject("doctor");
         if (doctor.optString("signaturePng").isEmpty()) {
             throw new SecurityException("Your approved signature is pending. Only unsigned draft PDFs are available.");
         }
@@ -274,12 +438,18 @@ final class MlcVault {
     }
 
     private JSONObject requireAccount() throws Exception {
-        JSONObject grant = authorization.current();
-        if (!accountId.equals(grant.getJSONObject("profile").optString("accountId"))) {
+        try {
+            JSONObject grant = authorization.current();
+            if (!accountId.equals(grant.getJSONObject("profile").optString("accountId")))
+                throw new SecurityException("This MLC vault belongs to another account.");
+            if (rememberedAccess && (!sessionDigest().equals(rememberedSessionDigest)
+                    || !client.deviceId().equals(rememberedInstallation)))
+                throw new SecurityException("Your sign-in changed. Reopen MLC and check your approval.");
+            return grant;
+        } catch (Exception denied) {
             lock();
-            throw new SecurityException("This MLC vault belongs to another account.");
+            throw denied;
         }
-        return grant;
     }
 
     private JSONObject requireGrant(JSONObject supplied) throws Exception {
