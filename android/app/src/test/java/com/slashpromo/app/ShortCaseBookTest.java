@@ -58,15 +58,17 @@ public class ShortCaseBookTest {
         try {
             finishRequest(member);
             assertTrue(contains(member.root, "Awaiting owner approval"));
-            assertFalse(contains(member.root, "Respiratory System"));
-            assertFalse(contains(member.root, "Cardiovascular System"));
+            for (ShortCaseChapter chapter : ShortCaseChapter.values()) {
+                assertFalse(contains(member.root, chapter.title));
+            }
             controller.pause().stop();
             assertEquals(0, member.root.getChildCount());
             Transport.status = "approved";
             controller.restart().start().resume();
             finishRequest(member);
-            assertTrue(contains(member.root, "Cardiovascular System"));
-            assertTrue(contains(member.root, "Respiratory System"));
+            for (ShortCaseChapter chapter : ShortCaseChapter.values()) {
+                assertTrue(contains(member.root, chapter.title));
+            }
             assertFalse(contains(member.root, "Request access"));
             controller.pause().stop();
             Transport.status = "revoked";
