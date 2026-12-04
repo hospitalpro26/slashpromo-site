@@ -7,7 +7,8 @@ import {basename} from 'node:path';
 const chapters = ['general-examination','cardiovascular','respiratory','abdomen',
  'haematology','endocrinology','nephrology','neurology','rheumatology',
  'eye','dermatology','miscellaneous','data-interpretation','imaging',
- 'ecg-foundations','ecg-tracings','pictures','instruments'];
+ 'ecg-foundations','ecg-tracings','pictures','instruments',
+ 'system-hepatobiliary','system-gastrointestinal','system-peripheral-vascular','system-lymphatic','system-neuromuscular'];
 const inputName = basename(process.argv[2] || '');
 const chapter = process.argv[3] ?? chapters.find(id => inputName === id + '.html') ?? 'cardiovascular';
 if (![3,4].includes(process.argv.length) || !chapters.includes(chapter))
