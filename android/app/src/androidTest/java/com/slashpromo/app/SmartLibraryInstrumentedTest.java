@@ -1,8 +1,11 @@
 package com.slashpromo.app;
 
+import android.app.Activity;
+import android.content.res.Configuration;
+import android.content.res.Resources;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.util.TypedValue;
+import android.text.Layout;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
@@ -23,44 +26,75 @@ public class SmartLibraryInstrumentedTest {
     @Test public void shelfRendersAndRoutesAtPhoneWidths() {
         try (ActivityScenario<SupportActivity> scenario = ActivityScenario.launch(SupportActivity.class)) {
             scenario.onActivity(host -> {
-                AtomicInteger opens = new AtomicInteger();
-                Runnable ignore = () -> {};
-                SmartLibraryView shelf = new SmartLibraryView(host);
-                ViewGroup root = shelf.dashboard.root;
-                host.setContentView(root);
-                shelf.header(ignore, ignore, ignore);
-                shelf.resume("Clinical Medicine", 375, 500, opens::incrementAndGet);
-                shelf.shelf("All books", 3, ignore);
-                shelf.book("Clinical Medicine", "Medicine", true, "Page 375 of 500", 75,
-                        opens::incrementAndGet, ignore, ignore);
-                shelf.book("Bedside ECG", "Cardiology", false, "Page 42 of 180", 23,
-                        opens::incrementAndGet, ignore, ignore);
-                shelf.book("Clinical Examination", "", false, "Not started", -1,
-                        opens::incrementAndGet, ignore, ignore);
-                shelf.navigation(ignore, ignore, ignore);
-
+                Resources resources = host.getResources();
+                Configuration original = new Configuration(resources.getConfiguration());
                 File directory = new File(host.getExternalFilesDir(null), "exam-menu-test-artifacts");
                 assertTrue(directory.isDirectory() || directory.mkdirs());
-                render(root, 390, 844, new File(directory, "smart-library.png"));
-                View title = bookTitle(root, "Bedside ECG");
-                assertNotNull("Book title needs a direct tap action", title);
-                assertTrue(clickableAncestor(title).performClick());
-                assertEquals(1, opens.get());
-
-                enlargeText(root);
-                render(root, 320, 720, new File(directory, "smart-library-compact.png"));
-                TextView compactTitle = bookTitle(root, "Clinical Examination");
-                assertNotNull(compactTitle);
-                assertNotNull(compactTitle.getLayout());
-                assertTrue("The compact book title has no text area", compactTitle.getLayout().getWidth() > 0);
-                int lastLine = compactTitle.getLayout().getLineCount() - 1;
-                assertTrue(lastLine >= 0);
-                assertEquals("The compact shelf must show the complete book title",
-                        0, compactTitle.getLayout().getEllipsisCount(lastLine));
-                assertTrue("The shelf row must retain a 48dp tap target",
-                        clickableAncestor(compactTitle).getHeight() >= dp(root, 48));
+                try {
+                    ViewGroup regular = renderPhone(host, original, 390, 844, 1f,
+                            new File(directory, "smart-library.png"));
+                    float regularTitleSize = bookTitle(regular, "Bedside ECG").getTextSize();
+                    ViewGroup compact = renderPhone(host, original, 320, 720, 1.3f,
+                            new File(directory, "smart-library-compact.png"));
+                    TextView compactTitle = bookTitle(compact, "Clinical Examination");
+                    assertTrue(compactTitle.getTextSize() > regularTitleSize);
+                    Layout layout = compactTitle.getLayout();
+                    assertNotNull(layout);
+                    assertTrue("The compact book title has no text area", layout.getWidth() > 0);
+                    int lastLine = layout.getLineCount() - 1;
+                    assertTrue(lastLine >= 0);
+                    assertEquals("The compact shelf must show the complete book title",
+                            0, layout.getEllipsisCount(lastLine));
+                    assertTrue("The shelf row must retain a 48dp tap target",
+                            clickableAncestor(compactTitle).getHeight() >= dp(compact, 48));
+                } finally {
+                    resources.updateConfiguration(original, null);
+                }
             });
         }
+    }
+
+    private static ViewGroup renderPhone(Activity host, Configuration original, int width, int height,
+                                         float fontScale, File target) {
+        // Request the actual configuration before creating the views so adaptive layouts and sp
+        // metrics use the same device width and font size as the bitmap we capture.
+        Configuration device = new Configuration(original);
+        device.screenWidthDp = width;
+        device.screenHeightDp = height;
+        device.smallestScreenWidthDp = width;
+        device.fontScale = fontScale;
+        host.getResources().updateConfiguration(device, null);
+        AtomicInteger opens = new AtomicInteger();
+        Runnable ignore = () -> {};
+        SmartLibraryView shelf = new SmartLibraryView(host);
+        ViewGroup root = shelf.dashboard.root;
+        host.setContentView(root);
+        shelf.header(ignore, ignore, ignore);
+        shelf.resume("Clinical Medicine", 375, 500, opens::incrementAndGet);
+        shelf.shelf("All books", 3, ignore);
+        shelf.book("Clinical Medicine", "Medicine", true, "Page 375 of 500", 75,
+                opens::incrementAndGet, ignore, ignore);
+        shelf.book("Bedside ECG", "Cardiology", false, "Page 42 of 180", 23,
+                opens::incrementAndGet, ignore, ignore);
+        shelf.book("Clinical Examination", "", false, "Not started", -1,
+                opens::incrementAndGet, ignore, ignore);
+        shelf.navigation(ignore, ignore, ignore);
+        render(root, width, height, target);
+        TextView title = bookTitle(root, "Bedside ECG");
+        assertTrue(clickableAncestor(title).performClick());
+        assertEquals(1, opens.get());
+        for (String name : new String[]{"Home", "Library", "Study"}) {
+            TextView caption = bookTitle(root, name);
+            ViewGroup tab = (ViewGroup) clickableAncestor(caption);
+            View icon = tab.getChildAt(0);
+            Layout layout = caption.getLayout();
+            assertNotNull(layout);
+            float inkCenter = caption.getLeft() + caption.getCompoundPaddingLeft()
+                    + (layout.getLineLeft(0) + layout.getLineRight(0)) / 2f;
+            assertEquals(name + " caption should sit under its icon",
+                    icon.getLeft() + icon.getWidth() / 2f, inkCenter, dp(root, 2));
+        }
+        return root;
     }
 
     private static TextView bookTitle(ViewGroup root, String text) {
@@ -71,7 +105,7 @@ public class SmartLibraryInstrumentedTest {
                 return (TextView) match;
             }
         }
-        return null;
+        throw new AssertionError("Missing visible text " + text);
     }
 
     private static View clickableAncestor(View view) {
@@ -80,16 +114,6 @@ public class SmartLibraryInstrumentedTest {
         }
         assertTrue("Missing book action", view.isClickable());
         return view;
-    }
-
-    private static void enlargeText(View view) {
-        if (view instanceof TextView) {
-            TextView text = (TextView) view;
-            text.setTextSize(TypedValue.COMPLEX_UNIT_PX, text.getTextSize() * 1.3f);
-        } else if (view instanceof ViewGroup) {
-            ViewGroup group = (ViewGroup) view;
-            for (int i = 0; i < group.getChildCount(); i++) enlargeText(group.getChildAt(i));
-        }
     }
 
     private static int dp(View view, int value) {

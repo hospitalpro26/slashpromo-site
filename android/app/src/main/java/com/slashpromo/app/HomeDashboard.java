@@ -306,7 +306,9 @@ final class HomeDashboard {
         View picture = glyph(icon, active ? TEAL : MUTED, 21);
         if (active) surface(picture, MINT, 16, 0);
         tab.addView(picture, dp(54), dp(27));
-        tab.addView(text(title, 12, active ? TEAL : INK, true));
+        TextView caption = text(title, 12, active ? TEAL : INK, true);
+        caption.setGravity(Gravity.CENTER);
+        tab.addView(caption);
         action(tab, title, WHITE, 10, 0, open);
         tab.setSelected(active);
         bar.addView(tab, weighted());
