@@ -10,6 +10,9 @@ import android.view.*;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import java.io.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.TreeSet;
 import java.util.concurrent.*;
 import java.util.regex.*;
 import com.tom_roush.pdfbox.android.PDFBoxResourceLoader;
@@ -563,7 +566,7 @@ public final class LibraryActivity extends Activity {
     private static final int BACKUP_EXPORT=81,BACKUP_RESTORE=82;
     private void backupMenu(){
         if(busy)return;
-        menuScreen("Private backup & restore");
+        studyScreen("Private backup & restore", "Smart library", this::smartLibrary);
         body.addView(label("Password-protected backup of imported books, notes, highlights, bookmarks, flashcards and reading history. Account credentials and unfinished scans are excluded. Maximum 8 GB total, 1 GB per file. Restore needs temporary storage for the archive and extracted books. Restore only into an empty library.",15));
         if(Build.VERSION.SDK_INT<26){body.addView(label("Backup requires Android 8 or newer.",15));return;}
         button("Create encrypted backup",()->chooseBackupFile(false));
@@ -2548,16 +2551,123 @@ public final class LibraryActivity extends Activity {
         new AlertDialog.Builder(this).setTitle("Reader settings").setView(panel).setPositiveButton("Apply",(d,w)->{night=theme.getSelectedItemPosition()==1;prefs().edit().putInt("reader.theme",theme.getSelectedItemPosition()).putBoolean("study.night",night).putBoolean("reader.vertical",vertical.isChecked()).putBoolean("reader.systemBrightness",system.isChecked()).putInt("reader.brightness",brightness.getProgress()+10).apply();page(number);}).setNegativeButton("Cancel",null).show();
     }
     private void applyReaderBrightness(boolean reading){WindowManager.LayoutParams a=getWindow().getAttributes();a.screenBrightness=reading&&!prefs().getBoolean("reader.systemBrightness",true)?Math.max(0.1f,Math.min(1f,prefs().getInt("reader.brightness",70)/100f)):-1f;getWindow().setAttributes(a);}
-    private void smartLibrary(){
-        menuScreen("Smart library");java.util.ArrayList<String> ids=availableBooks();ids.sort((a,b)->Long.compare(prefs().getLong("study."+b+".lastOpened",0),prefs().getLong("study."+a+".lastOpened",0)));
-        button("Manage books", this::booksMenu);
-        button("Backup & restore", this::backupMenu);
-        java.util.ArrayList<String> filters=new java.util.ArrayList<>(java.util.Arrays.asList("All books","Favourites","Recently read"));java.util.TreeSet<String> subjects=new java.util.TreeSet<>();for(String id:ids){String subject=prefs().getString("study."+id+".subject","");if(!subject.isEmpty())subjects.add(subject);}for(String subject:subjects)filters.add("Subject: "+subject);
-        if(!filters.contains(libraryFilter))libraryFilter="All books";button("Filter: "+libraryFilter,()->new AlertDialog.Builder(this).setTitle("Library filter").setItems(filters.toArray(new String[0]),(d,w)->{libraryFilter=filters.get(w);smartLibrary();}).show());
-        int shown=0;for(String id:ids){String prefix="study."+id+".";boolean fav=prefs().getBoolean(prefix+"favourite",false);String subject=prefs().getString(prefix+"subject","");if(libraryFilter.equals("Favourites")&&!fav||libraryFilter.equals("Recently read")&&prefs().getLong(prefix+"lastOpened",0)==0||libraryFilter.startsWith("Subject: ")&&!libraryFilter.equals("Subject: "+subject))continue;shown++;int last=prefs().getInt(prefix+"lastPage",0);int total=prefs().getInt(prefix+"readerTotal",0);body.addView(label((fav?"★ ":"")+displayBookTitle(id)+(subject.isEmpty()?"":" • "+subject),18));body.addView(label("Last page "+(last+1)+(total>0?" / "+total+" • "+Math.min(100,Math.round(100f*(last+1)/total))+"% position":""),14));button("Continue reading",()->{selectBook(id);page(last);});button(fav?"Remove favourite":"Add favourite",()->{prefs().edit().putBoolean(prefix+"favourite",!fav).apply();smartLibrary();});button("Set subject folder",()->{EditText input=new EditText(this);input.setSingleLine(true);input.setText(subject);input.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(80)});new AlertDialog.Builder(this).setTitle("Subject (blank removes folder)").setView(input).setPositiveButton("Save",(d,w)->{prefs().edit().putString(prefix+"subject",input.getText().toString().trim()).apply();smartLibrary();}).setNegativeButton("Cancel",null).show();});}if(shown==0)body.addView(label("No books in this view.",15));
+    private void smartLibrary() {
+        showSmartLibrary(0);
     }
+
+    private void showSmartLibrary(int scrollY) {
+        endReading();
+        generation++;
+        prepareLibraryLayout();
+        SmartLibraryView shelf = new SmartLibraryView(this);
+        body = shelf.dashboard.body;
+        status = shelf.dashboard.status;
+        setContentView(shelf.dashboard.root);
+        applySafeArea(shelf.dashboard.root);
+        shelf.header(this::home, this::booksMenu, this::backupMenu);
+
+        SharedPreferences saved = prefs();
+        ArrayList<String> ids = availableBooks();
+        ids.sort((a, b) -> Long.compare(saved.getLong("study." + b + ".lastOpened", 0),
+                saved.getLong("study." + a + ".lastOpened", 0)));
+        TreeSet<String> subjects = new TreeSet<>();
+        for (String id : ids) {
+            String subject = saved.getString("study." + id + ".subject", "");
+            if (!subject.isEmpty()) subjects.add(subject);
+        }
+        ArrayList<String> filters = new ArrayList<>(Arrays.asList("All books", "Favourites", "Recently read"));
+        for (String subject : subjects) filters.add("Subject: " + subject);
+        if (!filters.contains(libraryFilter)) libraryFilter = "All books";
+
+        boolean allBooks = libraryFilter.equals("All books");
+        if (allBooks && !ids.isEmpty()) {
+            String recent = ids.get(0);
+            String prefix = "study." + recent + ".";
+            if (saved.getLong(prefix + "lastOpened", 0) > 0) {
+                int total = saved.getInt(prefix + "readerTotal", 0);
+                int pageIndex = libraryPageIndex(saved, prefix, total);
+                shelf.resume(displayBookTitle(recent), pageIndex + 1, total,
+                        () -> readFromShelf(recent, pageIndex));
+            }
+        }
+        ArrayList<String> visible = new ArrayList<>(ids);
+        visible.removeIf(id -> !matchesShelfFilter(saved, "study." + id + "."));
+        shelf.shelf(libraryFilter, visible.size(), () -> {
+            String[] options = filters.toArray(new String[0]);
+            new AlertDialog.Builder(this).setTitle("Library filter")
+                    .setSingleChoiceItems(options, filters.indexOf(libraryFilter), (dialog, index) -> {
+                        libraryFilter = options[index];
+                        dialog.dismiss();
+                        smartLibrary();
+                    }).setNegativeButton("Cancel", null).show();
+        });
+
+        ScrollView scroll = (ScrollView) body.getParent();
+        for (String id : visible) {
+            String prefix = "study." + id + ".";
+            String subject = saved.getString(prefix + "subject", "");
+            boolean favourite = saved.getBoolean(prefix + "favourite", false);
+            int total = saved.getInt(prefix + "readerTotal", 0);
+            int pageIndex = libraryPageIndex(saved, prefix, total);
+            boolean started = saved.contains(prefix + "lastPage") || saved.getLong(prefix + "lastOpened", 0) > 0;
+            int page = pageIndex + 1;
+            String progress = started ? "Page " + page + (total > 0 ? " of " + total : "") : "Not started";
+            int percent = started && total > 0 ? Math.round(100f * page / total) : -1;
+            shelf.book(displayBookTitle(id), subject, favourite, progress, percent,
+                    () -> readFromShelf(id, pageIndex),
+                    () -> {
+                        saved.edit().putBoolean(prefix + "favourite", !favourite).apply();
+                        showSmartLibrary(scroll.getScrollY());
+                    }, () -> editShelfSubject(prefix, subject, scroll.getScrollY()));
+        }
+        if (visible.isEmpty()) {
+            shelf.empty(!allBooks, allBooks ? this::pickBook : () -> {
+                libraryFilter = "All books";
+                smartLibrary();
+            });
+        }
+        shelf.navigation(this::home, this::smartLibrary, book.isFile() && index.isFile() ? this::revisionMenu : null);
+        if (scrollY > 0) scroll.post(() -> scroll.scrollTo(0, scrollY));
+    }
+
+    private boolean matchesShelfFilter(SharedPreferences saved, String prefix) {
+        switch (libraryFilter) {
+            case "All books": return true;
+            case "Favourites": return saved.getBoolean(prefix + "favourite", false);
+            case "Recently read": return saved.getLong(prefix + "lastOpened", 0) > 0;
+            default: return libraryFilter.equals("Subject: " + saved.getString(prefix + "subject", ""));
+        }
+    }
+
+    private int libraryPageIndex(SharedPreferences saved, String prefix, int total) {
+        int last = saved.getInt(prefix + "lastPage", 0);
+        return Math.max(0, Math.min(last, total > 0 ? total - 1 : Integer.MAX_VALUE - 1));
+    }
+
+    private void readFromShelf(String id, int pageIndex) {
+        selectBook(id);
+        studyBack = this::smartLibrary;
+        page(pageIndex);
+    }
+
+    private void editShelfSubject(String prefix, String subject, int scrollY) {
+        EditText input = new EditText(this);
+        input.setSingleLine(true);
+        input.setHint("Subject name");
+        input.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(80)});
+        input.setText(subject);
+        input.setSelection(input.length());
+        new AlertDialog.Builder(this).setTitle("Set subject folder")
+                .setMessage("Leave blank to remove this book from its folder.")
+                .setView(input).setNegativeButton("Cancel", null)
+                .setPositiveButton("Save", (dialog, which) -> {
+                    prefs().edit().putString(prefix + "subject", input.getText().toString().trim()).apply();
+                    showSmartLibrary(scrollY);
+                }).show();
+    }
+
     private void booksMenu(){
-        menuScreen("My books");body.addView(label("Choose a book to manage or read.",14));
+        studyScreen("My books", "Smart library", this::smartLibrary);body.addView(label("Choose a book to manage or read.",14));
         body.addView(label("Uploaded books: "+availableBooks().size(),18));
         File[] volumes=libraryRoot.listFiles(f->f.isDirectory()&&f.getName().matches("volume-[a-f0-9-]+")&&new File(f,"book.pdf").isFile()&&new File(f,"book.sqlite").isFile());
         if(new File(libraryRoot,"book.pdf").isFile()&&new File(libraryRoot,"book.sqlite").isFile()){String title=titleFor("legacy");button((bookId.equals("legacy")?"✓ ":"")+(title.isEmpty()?"Original medical book":title),()->{selectBook("legacy");booksMenu();});}
@@ -2766,8 +2876,8 @@ public final class LibraryActivity extends Activity {
     private void page(int number){if(number<0||(pageCount>0&&number>=pageCount))return;homeDashboard=null;endReading();int token=++generation;final File source=book;currentPage=number;releaseBitmap();applyReaderBrightness(true);
         body=new LinearLayout(this);body.setOrientation(1);body.setPadding(dp(6),dp(6),dp(6),dp(6));setContentView(body);applySafeArea(body);
         LinearLayout bar=new LinearLayout(this);body.addView(bar);
-        Button back=new Button(this);back.setText(lastQuery.isEmpty()?"Library":"Results");back.setOnClickListener(v->{if(lastQuery.isEmpty())home();else find(lastQuery);});bar.addView(back,new LinearLayout.LayoutParams(0,-2,1));
-        Button lib=new Button(this);lib.setText("Library");lib.setOnClickListener(v->home());bar.addView(lib,new LinearLayout.LayoutParams(0,-2,1));Button chapter=new Button(this);chapter.setText("☰ Chapters");chapter.setAllCaps(false);chapter.setOnClickListener(v->chapters());bar.addView(chapter,new LinearLayout.LayoutParams(0,-2,1));
+        Button back=new Button(this);back.setText(lastQuery.isEmpty()?"Library":"Results");back.setOnClickListener(v->{if(!lastQuery.isEmpty())find(lastQuery);else if(studyBack!=null)studyBack.run();else home();});bar.addView(back,new LinearLayout.LayoutParams(0,-2,1));
+        Button lib=new Button(this);lib.setText(studyBack!=null?"Home":"Library");lib.setOnClickListener(v->home());bar.addView(lib,new LinearLayout.LayoutParams(0,-2,1));Button chapter=new Button(this);chapter.setText("☰ Chapters");chapter.setAllCaps(false);chapter.setOnClickListener(v->chapters());bar.addView(chapter,new LinearLayout.LayoutParams(0,-2,1));
         TextView pageLabel=label("Loading PDF page "+(number+1)+"…",16);body.addView(pageLabel);
         worker.execute(()->{if(isDestroyed()||generation!=token)return;try(ParcelFileDescriptor fd=ParcelFileDescriptor.open(source,ParcelFileDescriptor.MODE_READ_ONLY);PdfRenderer renderer=new PdfRenderer(ParcelFileDescriptor.dup(fd.getFileDescriptor()))){
             int total=renderer.getPageCount();if(number<0||number>=total){runOnUiThread(()->{if(!isDestroyed()&&generation==token){pageCount=total;pageLabel.setText("Saved page is outside this PDF. Return to library or open page 1.");}});return;}
