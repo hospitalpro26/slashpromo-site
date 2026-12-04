@@ -31,17 +31,23 @@ public class AccountPreviewActivity extends Activity {
     AccountClient.Result r=client.request(path,payload,token);
     if(r.ok()&&(path.equals("/v1/login")||path.equals("/v1/google/login"))&&r.body.has("token")){client.saveSession(r.body.getString("token"));signedIn=true;message="Signed in. Checking membership…";}
     else if(r.ok()&&path.equals("/v1/me")){JSONObject a=r.body.getJSONObject("account");owner="owner".equals(r.body.optString("membership"));message="Membership: "+r.body.optString("membership")+"\nTrial ends: "+a.optString("trial_until")+"\nPaid until: "+a.optString("paid_until");}
-    else if(r.ok()&&path.equals("/v1/logout")){
-     client.clearSession();
-     runOnUiThread(()->{if(!isFinishing()&&!isDestroyed()&&generation==version)screen("Sign in");});
-     return;
-    }
     else{if(authenticated&&r.status==401){
      client.clearSession();message="Your session ended. Sign in again to continue.";
     }else message=r.body.optString(r.ok()?"message":"error",r.ok()?"Request completed":"Request failed");}
    }catch(Exception e){message="Account service unavailable. Your library is unchanged.";}
    final String result=message;final boolean showOwner=owner;final boolean openMembership=signedIn;runOnUiThread(()->{if(!isFinishing()&&!isDestroyed()&&generation==version){if(openMembership){screen("Membership");return;}status.setText(result);b.setEnabled(AccountClient.ENABLED);if(ownerButton!=null)ownerButton.setVisibility(showOwner?android.view.View.VISIBLE:android.view.View.GONE);}});
   });
+ }
+ private void signOut() {
+  String token = client.session();
+  client.clearSession();
+  screen("Sign in");
+  if (!token.isEmpty()) {
+   worker.execute(() -> {
+    try { client.request("/v1/logout", data(), token); }
+    catch (Exception unavailable) { /* Local sign-out also works without a connection. */ }
+   });
+  }
  }
  private void screen(String mode){
   if(mode.equals("Owner Centre")){startActivity(new android.content.Intent(this,OwnerCentreActivity.class));return;}
@@ -60,7 +66,7 @@ public class AccountPreviewActivity extends Activity {
    Button check=button("Check membership",()->{});check.setOnClickListener(v->call(check,status,"/v1/me",null,true));check.setEnabled(AccountClient.ENABLED);
    ownerButton=button("Owner Centre",()->screen("Owner Centre"));ownerButton.setVisibility(android.view.View.GONE);
    call(check,status,"/v1/me",null,true);
-   Button logout=button("Sign out",()->{});logout.setOnClickListener(v->call(logout,status,"/v1/logout",data(),true));logout.setEnabled(AccountClient.ENABLED);
+   button("Sign out", this::signOut).setEnabled(AccountClient.ENABLED);
   }else if(mode.equals("Register")){
    EditText name=field("Full name",InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_VARIATION_PERSON_NAME),email=field("Email address",emailType),password=field("Password (12–128 characters)",passType),confirm=field("Confirm password",passType);
    EditText city=field("City *",InputType.TYPE_CLASS_TEXT),address=field("Address (optional)",InputType.TYPE_CLASS_TEXT),whatsapp=field("WhatsApp (optional)",InputType.TYPE_CLASS_PHONE);

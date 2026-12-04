@@ -117,7 +117,7 @@ public class ShortCaseOfflineInstrumentedTest {
         assertFalse(store.saved(grant, SYSTEM));
     }
 
-    @Test public void downloadedChapterOpensThroughReaderInAirplaneMode() throws Exception {
+    @Test public void downloadedChapterOpensInAirplaneModeAndSignOutRemovesIt() throws Exception {
         byte[] bytes = fixture();
         save(bytes, digest(bytes));
         int airplane = Settings.Global.getInt(context.getContentResolver(), Settings.Global.AIRPLANE_MODE_ON, 0);
@@ -144,6 +144,21 @@ public class ShortCaseOfflineInstrumentedTest {
                     SystemClock.sleep(100);
                 } while (SystemClock.elapsedRealtime() < deadline);
                 assertEquals("Offline fixture", title.get());
+            }
+            try (ActivityScenario<AccountPreviewActivity> account = ActivityScenario.launch(AccountPreviewActivity.class)) {
+                account.onActivity(activity -> {
+                    View signOut = find(activity.getWindow().getDecorView(), "Sign out");
+                    assertNotNull(signOut);
+                    assertTrue(signOut.performClick());
+                    assertTrue(client.session().isEmpty());
+                    assertFalse(store.saved(grant, SYSTEM));
+                });
+            }
+            try (ActivityScenario<ShortCaseBookActivity> reader = ActivityScenario.launch(ShortCaseBookActivity.class)) {
+                reader.onActivity(activity -> {
+                    assertNotNull(find(activity.root, "Open account"));
+                    assertNull(find(activity.root, "Read offline"));
+                });
             }
         } finally {
             if (airplane == 0) shell("cmd connectivity airplane-mode disable");
