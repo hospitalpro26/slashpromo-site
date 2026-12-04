@@ -33,7 +33,7 @@ async function shortCases(req, env, account, isOwner, helpers) {
   if (latest.status === 'pending' || latest.status === 'approved') return json(latest);
   return json({error:'This code is unavailable for your account.'},403);
  }
- const contentRoute = /^\/v1\/short-cases\/content\/(cardiovascular|respiratory|abdomen)\.html$/.exec(path);
+ const contentRoute = /^\/v1\/short-cases\/content\/(cardiovascular|respiratory|abdomen|haematology|endocrinology|nephrology|neurology|rheumatology)\.html$/.exec(path);
  if (contentRoute) {
   if (req.method !== 'GET') return wrongMethod();
   if ((await current()).status !== 'approved') return json({error:'Owner approval required'},403);
@@ -45,7 +45,7 @@ async function shortCases(req, env, account, isOwner, helpers) {
   const stream = new ReadableStream({
    async pull(controller) {
     // Keep only a small batch in memory while streaming the immutable version.
-    const batch = await db.prepare('SELECT part,data,byte_count FROM short_case_content_chunks WHERE version=? AND part>=? ORDER BY part LIMIT 16')
+    const batch = await db.prepare('SELECT part,data,byte_count FROM short_case_content_chunks WHERE version=? AND part>=? ORDER BY part LIMIT 32')
      .bind(book.version,next).all();
     if (!batch.results.length) throw Error('Incomplete private chapter');
     for (const row of batch.results) {

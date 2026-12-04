@@ -6,7 +6,12 @@ import android.net.Uri;
 enum ShortCaseChapter {
     CARDIOVASCULAR("cardiovascular", "Cardiovascular System"),
     RESPIRATORY("respiratory", "Respiratory System"),
-    ABDOMEN("abdomen", "Abdomen");
+    ABDOMEN("abdomen", "Abdomen"),
+    HAEMATOLOGY("haematology", "Haematology"),
+    ENDOCRINOLOGY("endocrinology", "Endocrinology"),
+    NEPHROLOGY("nephrology", "Nephrology"),
+    NEUROLOGY("neurology", "Neurology"),
+    RHEUMATOLOGY("rheumatology", "Rheumatology");
 
     final String id;
     final String title;
