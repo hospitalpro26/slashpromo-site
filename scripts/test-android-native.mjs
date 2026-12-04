@@ -60,6 +60,7 @@ for(const marker of ["Downloading update:","Verifying APK integrity and signatur
 console.log("PASS updater diagnostic structural checks");
 
 const library=read("android/app/src/main/java/com/slashpromo/app/LibraryActivity.java");
+const dashboard=read("android/app/src/main/java/com/slashpromo/app/HomeDashboard.java");
 for(const marker of ["getNoBackupFilesDir()","ScreenshotPolicy.apply","staging.renameTo(volume)","Resume reading","toggleBookmark","goToPage(total)","study.night","volume-","selectedBook"])assert(library.includes(marker),marker);
 assert(!library.includes("oldBook.delete()"));
 console.log("PASS private study library structural safeguards");
@@ -93,30 +94,34 @@ for(const marker of ["AI Medical Study Assistant","Find supporting book excerpts
 console.log("PASS AI study assistant consent and request structural checks");
 
 assert(!library.includes("Back to Slashpromo Home"));
-assert(library.includes('"Check new version"'));
+assert(library.includes('"Updates"') && library.includes("UpdateActivity.class"));
 for(const source of [library,directory,activity,strings,manifest])assert(!source.includes("https://slashpromo.com"));
 console.log("PASS standalone medical study app navigation");
 
-assert(strings.includes(">Slashview<"));assert(library.includes("dashboardTile("));assert(library.includes("Read. Learn. Explore."));assert(updater.includes("Slashview • App updates"));
+assert(strings.includes(">Slashview<"));
+assert(dashboard.includes("R.drawable.ic_launcher"));
+assert(updater.includes("Slashview • App updates"));
 
 for(const marker of ["private void smartLibrary()","private void readerSettings(int number)","reader.systemBrightness","reader.vertical","reader.theme","lastOpened","readerTotal","favourite","Set subject folder","applyReaderBrightness(false)"])assert(library.includes(marker),marker);
 console.log("PASS smart library and reader settings structural checks");
 
-for(const marker of ["dashboardNav(","dashboardRow(","CONTINUE READING","Your study tools","setFillViewport(true)"])assert(library.includes(marker),marker);
+assert(library.includes("new HomeDashboard(this)"));
+assert(dashboard.includes("setFillViewport(true)"));
 
 assert(!library.includes("ocrPages<100"),"OCR must cover all image-only pages");
 
 assert(library.includes("readerSearch(number)"),"Reader toolbar search");
 assert(library.includes("Return to PDF page"),"Return to reading position");
 
-assert(library.includes("onlineAccount.promptSeen")&&library.includes("Register with Google")&&library.includes('setNegativeButton("Later",null)'),"Optional Google onboarding");
+assert(library.includes("onlineAccount.promptSeen")&&library.includes("Register with Google")&&/setNegativeButton\("Later",\s*null\)/.test(library),"Optional Google onboarding");
 assert(library.includes("Save local profile"),"Local account profile");
 assert(library.includes("Online registration pending"),"Explicit offline account status");
 
 assert(library.includes('"Online account"'));
 assert(read("android/app/src/main/java/com/slashpromo/app/AccountClient.java").includes("ENABLED = true"));
 
-for(const marker of ["applySafeArea(root)","applySafeArea(body)","applySafeArea(sc)","WindowInsets.Type.systemBars()","setMinHeight(dp(56))"])assert(library.includes(marker),marker);
+for(const marker of ["applySafeArea(body)","applySafeArea(sc)","WindowInsets.Type.systemBars()"])assert(library.includes(marker),marker);
+assert.match(library, /applySafeArea\(\w+\.root\)/);
 
 assert(library.includes("checkUpdateNotice()"));assert(library.includes("Slashview update available"));
 

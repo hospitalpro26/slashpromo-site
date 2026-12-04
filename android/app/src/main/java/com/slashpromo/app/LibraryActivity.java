@@ -19,6 +19,7 @@ import com.tom_roush.pdfbox.text.PDFTextStripper;
 public final class LibraryActivity extends Activity {
     private final ExecutorService worker=Executors.newSingleThreadExecutor();
     private LinearLayout body;
+    private HomeDashboard homeDashboard;
     private EditText search;
     private TextView status;
     private File book,index,libraryRoot;
@@ -65,10 +66,29 @@ public final class LibraryActivity extends Activity {
             long next=UpdateActivity.releaseCode(release);
             if(next<=UpdateActivity.code(getPackageManager().getPackageInfo(getPackageName(),0)))return;
             if(release.optBoolean("draft")||release.optBoolean("prerelease"))return;
-            org.json.JSONArray assets=release.getJSONArray("assets");boolean verified=false;
-            for(int i=0;i<assets.length();i++){org.json.JSONObject asset=assets.getJSONObject(i);if("slashpromo-release.apk".equals(asset.optString("name"))&&asset.optString("browser_download_url").equals("https://github.com/hospitalpro26/slashpromo-site/releases/download/"+release.getString("tag_name")+"/slashpromo-release.apk")&&asset.optString("digest").matches("sha256:[a-fA-F0-9]{64}"))verified=true;}
-            if(!verified)return;
-            runOnUiThread(()->{if(isFinishing()||isDestroyed())return;pendingUpdateNotice=release;showUpdateNotice();});
+            String expectedUrl = "https://github.com/hospitalpro26/slashpromo-site/releases/download/"
+                    + release.getString("tag_name") + "/slashpromo-release.apk";
+            org.json.JSONArray assets = release.getJSONArray("assets");
+            boolean verified = false;
+            for (int i = 0; i < assets.length(); i++) {
+                org.json.JSONObject asset = assets.getJSONObject(i);
+                if ("slashpromo-release.apk".equals(asset.optString("name"))
+                        && "uploaded".equals(asset.optString("state"))
+                        && expectedUrl.equals(asset.optString("browser_download_url"))
+                        && asset.optString("digest").matches("sha256:[a-fA-F0-9]{64}")) {
+                    verified = true;
+                    break;
+                }
+            }
+            if (!verified) return;
+            runOnUiThread(() -> {
+                if (isFinishing() || isDestroyed()) return;
+                pendingUpdateNotice = release;
+                if (homeDashboard != null && homeDashboard.root.isAttachedToWindow()) {
+                    homeDashboard.showAvailableUpdate(this::openUpdates);
+                }
+                showUpdateNotice();
+            });
         }catch(Exception ignored){}finally{runOnUiThread(()->updateNoticeRunning=false);}}).start();
     }
     @Override protected void onResume(){super.onResume();readingForeground=true;startReadingClock();checkUpdateNotice();}
@@ -182,15 +202,44 @@ public final class LibraryActivity extends Activity {
             menuCard(q,"Tap to reveal answer",()->new AlertDialog.Builder(this).setTitle(q).setMessage(answer).setPositiveButton("Close",null).show(),true);
         }
     }
-    private void studyProgress(){
-        int count=todayPages().size(),goal=prefs().getInt("offlineStudy.goal",10);
-        LinearLayout panel=new LinearLayout(this);panel.setOrientation(1);panel.setPadding(dp(16),dp(12),dp(16),dp(12));
-        panel.addView(label(count+" distinct PDF pages opened today",16));
-        ProgressBar bar=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);bar.setMax(goal);bar.setProgress(Math.min(count,goal));panel.addView(bar);
-        panel.addView(label("Daily page goal (1–500)",14));
-        EditText input=new EditText(this);input.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);input.setText(String.valueOf(goal));panel.addView(input);
-        AlertDialog dialog=new AlertDialog.Builder(this).setTitle("Offline study progress").setView(panel).setPositiveButton("Save goal",null).setNegativeButton("Close",null).create();
-        dialog.setOnShowListener(d->dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->{try{int n=Integer.parseInt(input.getText().toString());if(n<1||n>500)throw new NumberFormatException();prefs().edit().putInt("offlineStudy.goal",n).apply();dialog.dismiss();home();}catch(NumberFormatException e){input.setError("Enter 1–500");}}));dialog.show();
+    private void studyProgress() {
+        menuScreen("Daily study progress");
+        int count = todayPages().size();
+        int goal = prefs().getInt("offlineStudy.goal", 10);
+        body.addView(label(count + " of " + goal + " distinct PDF pages opened today", 17));
+        ProgressBar progress = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+        progress.setMax(goal);
+        progress.setProgress(Math.min(count, goal));
+        body.addView(progress);
+        button("Edit daily page goal", () -> editDailyGoal(goal));
+        button("Recent activity", this::recentActivity);
+        button("Study analytics", this::analytics);
+    }
+
+    private void editDailyGoal(int goal) {
+        EditText input = new EditText(this);
+        input.setSingleLine(true);
+        input.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+        input.setText(String.valueOf(goal));
+        input.selectAll();
+        AlertDialog dialog = new AlertDialog.Builder(this)
+                .setTitle("Daily page goal (1–500)")
+                .setView(input)
+                .setPositiveButton("Save goal", null)
+                .setNegativeButton("Cancel", null).create();
+        dialog.setOnShowListener(ignored -> dialog.getButton(AlertDialog.BUTTON_POSITIVE)
+                .setOnClickListener(v -> {
+                    try {
+                        int pages = Integer.parseInt(input.getText().toString());
+                        if (pages < 1 || pages > 500) throw new NumberFormatException();
+                        prefs().edit().putInt("offlineStudy.goal", pages).apply();
+                        dialog.dismiss();
+                        studyProgress();
+                    } catch (NumberFormatException error) {
+                        input.setError("Enter 1–500");
+                    }
+                }));
+        dialog.show();
     }
     private org.json.JSONArray recentEntries(String type){
         try{return new org.json.JSONArray(prefs().getString("offlineRecent."+type,"[]"));}catch(org.json.JSONException e){return new org.json.JSONArray();}
@@ -1690,7 +1739,12 @@ public final class LibraryActivity extends Activity {
         String section = prefs().getString(TOACS_RESUME + "section", "");
         String stationId = prefs().getString(TOACS_RESUME + "id", "");
         if (section.isEmpty() || stationId.isEmpty()) return;
-        ToacsCategory category = ToacsCategory.fromId(section);
+        ToacsCategory category;
+        try {
+            category = ToacsCategory.fromId(section);
+        } catch (IllegalArgumentException unknownCategory) {
+            return;
+        }
         int question = prefs().getInt(TOACS_RESUME + "question", 0) + 1;
         show.accept(category.title + " · Question " + question, () -> resumeStation(category, stationId));
     }
@@ -2343,6 +2397,7 @@ public final class LibraryActivity extends Activity {
         root.requestApplyInsets();
     }
     private void prepareLibraryLayout() {
+        homeDashboard = null;
         studyBack = null;
         applyReaderBrightness(false);
         setFullscreen(false);
@@ -2358,13 +2413,6 @@ public final class LibraryActivity extends Activity {
         TextView tagline=label("Read. Learn. Explore.",16);tagline.setGravity(Gravity.CENTER);body.addView(tagline);
     }
     private android.graphics.drawable.GradientDrawable dashboardShape(int color,int radius){android.graphics.drawable.GradientDrawable d=new android.graphics.drawable.GradientDrawable();d.setColor(color);d.setCornerRadius(dp(radius));return d;}
-    private TextView dashboardText(String value,int size,int color,boolean bold){TextView t=new TextView(this);t.setText(value);t.setTextSize(size);t.setTextColor(color);if(bold)t.setTypeface(null,android.graphics.Typeface.BOLD);return t;}
-    private void dashboardTile(LinearLayout row,String symbol,String title,String subtitle,int tint,Runnable action,boolean enabled){
-        LinearLayout tile=new LinearLayout(this);tile.setOrientation(1);tile.setPadding(dp(14),dp(14),dp(14),dp(14));tile.setBackground(dashboardShape(0xffffffff,20));tile.setElevation(dp(2));LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,dp(138),1);lp.setMargins(dp(4),dp(5),dp(4),dp(5));row.addView(tile,lp);
-        TextView glyph=dashboardText(symbol,25,tint,true);glyph.setGravity(Gravity.CENTER);glyph.setBackground(dashboardShape(0xffeef2f8,12));tile.addView(glyph,new LinearLayout.LayoutParams(dp(42),dp(42)));TextView heading=dashboardText(title,17,0xff142d58,true);heading.setPadding(0,dp(8),0,0);tile.addView(heading);tile.addView(dashboardText(subtitle,12,0xff53647d,false));tile.setAlpha(enabled?1f:0.5f);tile.setEnabled(enabled);tile.setFocusable(enabled);tile.setContentDescription(title+". "+subtitle);if(enabled)tile.setOnClickListener(v->action.run());
-    }
-    private LinearLayout dashboardRow(){LinearLayout row=new LinearLayout(this);row.setOrientation(0);body.addView(row,new LinearLayout.LayoutParams(-1,-2));return row;}
-    private void dashboardNav(LinearLayout nav,String symbol,String title,Runnable action,boolean enabled){TextView t=dashboardText(symbol+"\n"+title,14,0xff1744b6,true);t.setGravity(Gravity.CENTER);t.setPadding(0,dp(10),0,dp(10));t.setMinHeight(dp(56));nav.addView(t,new LinearLayout.LayoutParams(0,-2,1));t.setEnabled(enabled);t.setAlpha(enabled?1f:0.5f);t.setFocusable(enabled);t.setContentDescription(title);if(enabled)t.setOnClickListener(v->action.run());}
     private EditText accountField(String title,String key,int type){
         body.addView(label(title,15));EditText e=new EditText(this);e.setSingleLine(true);e.setInputType(type);e.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(160)});e.setText(prefs().getString("localAccount."+key,""));body.addView(e);return e;
     }
@@ -2408,44 +2456,88 @@ public final class LibraryActivity extends Activity {
             bulkStudyMenu(latestOnly, clinical);
             return;
         }
-        endReading();generation++;applyReaderBrightness(false);setFullscreen(false);releaseBitmap();
-        LinearLayout root=new LinearLayout(this);root.setOrientation(1);root.setBackgroundColor(0xffeef2f8);ScrollView sc=new ScrollView(this);sc.setFillViewport(true);body=new LinearLayout(this);body.setOrientation(1);body.setPadding(dp(16),dp(18),dp(16),dp(12));sc.addView(body);root.addView(sc,new LinearLayout.LayoutParams(-1,0,1));setContentView(root);applySafeArea(root);
-        LinearLayout header=dashboardRow();ImageView logo=new ImageView(this);logo.setImageResource(R.drawable.ic_launcher);header.addView(logo,new LinearLayout.LayoutParams(dp(48),dp(48)));TextView brand=dashboardText("Slashview",30,0xff1744b6,true);brand.setGravity(Gravity.CENTER_VERTICAL);header.addView(brand,new LinearLayout.LayoutParams(0,dp(48),1));TextView update=dashboardText("↑ Update",14,0xff1744b6,true);update.setGravity(Gravity.CENTER);header.addView(update,new LinearLayout.LayoutParams(dp(76),dp(48)));update.setOnClickListener(v->startActivity(new Intent(this,UpdateActivity.class)));update.setFocusable(true);
-        status = dashboardText(busy ? "Preparing library…" : "", 14, 0xff53647d, false);
-        body.addView(status);
-        status.setVisibility(busy ? View.VISIBLE : View.GONE);
-        if (busy) return;
-        header.setPadding(0, 0, 0, dp(16));
-        boolean ready=book.isFile()&&index.isFile();LinearLayout hero=new LinearLayout(this);hero.setOrientation(1);hero.setPadding(dp(20),dp(18),dp(20),dp(18));hero.setBackground(dashboardShape(0xff142d58,24));body.addView(hero,new LinearLayout.LayoutParams(-1,-2));hero.addView(dashboardText(ready?"CONTINUE READING":"START YOUR LIBRARY",12,0xffa8c8ef,true));
-        LinearLayout bookRow=new LinearLayout(this);bookRow.setGravity(Gravity.CENTER_VERTICAL);hero.addView(bookRow);TextView cover=dashboardText("✚\nMEDICAL\nLIBRARY",14,0xffffffff,true);cover.setGravity(Gravity.CENTER);cover.setBackground(dashboardShape(0xff287c82,12));LinearLayout.LayoutParams cp=new LinearLayout.LayoutParams(dp(84),dp(112));cp.setMargins(0,dp(12),dp(14),dp(12));bookRow.addView(cover,cp);LinearLayout details=new LinearLayout(this);details.setOrientation(1);bookRow.addView(details,new LinearLayout.LayoutParams(0,-2,1));details.addView(dashboardText(ready?displayBookTitle(bookId):"Your books, one place",20,0xffffffff,true));int last=prefs().getInt(key("lastPage"),0),total=prefs().getInt(key("readerTotal"),0);details.addView(dashboardText(ready?"Page "+(last+1)+(total>0?" of "+total:""):"Import a PDF to begin",13,0xffc4d8ee,false));if(ready&&total>0){ProgressBar progress=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);progress.setMax(total);progress.setProgress(Math.min(total,last+1));details.addView(progress,new LinearLayout.LayoutParams(-1,dp(12)));}
-        TextView resume=dashboardText(ready?"Continue reading  →":"Add your first book  +",16,0xff142d58,true);resume.setGravity(Gravity.CENTER);resume.setBackground(dashboardShape(0xffffffff,12));hero.addView(resume,new LinearLayout.LayoutParams(-1,dp(46)));resume.setOnClickListener(v->{if(ready)page(last);else pickBook();});resume.setFocusable(true);
-        if(!prefs().getBoolean("onlineAccount.promptSeen",false)){
-            prefs().edit().putBoolean("onlineAccount.promptSeen",true).apply();
-            new AlertDialog.Builder(this).setTitle("Welcome to Slashview").setMessage("Register with Google for three months free, then $1 per month. Your existing books and notes remain on this device.").setPositiveButton("Register with Google",(d,w)->startActivity(new Intent(this,AccountPreviewActivity.class))).setNegativeButton("Later",null).show();
+        endReading();
+        generation++;
+        prepareLibraryLayout();
+        HomeDashboard dashboard = new HomeDashboard(this);
+        homeDashboard = dashboard;
+        body = dashboard.body;
+        status = dashboard.status;
+        dashboard.header(busy ? null : this::accountOptions,
+                updateNoticeChecked || pendingUpdateNotice != null ? this::openUpdates : null);
+        setContentView(dashboard.root);
+        applySafeArea(dashboard.root);
+        if (busy) {
+            status.setText("Preparing library…");
+            status.setVisibility(View.VISIBLE);
+            return;
         }
-        TextView studyHeading = dashboardText("Study", 22, 0xff142d58, true);
-        studyHeading.setPadding(0, dp(20), 0, dp(8));
-        body.addView(studyHeading);
-        menuCard("Exam", "FCPS II TOACS practice and downloads", this::examMenu, true);
-        menuCard("🔒 MLC Certificates", "Approved hospital • private offline forms and PDFs", () -> startActivity(new Intent(this, MlcActivity.class)), true);
-        menuCard("Personal notes", "Write notes and attach photos", () -> openPersonalSpace(PersonalSpaceActivity.NOTES), true);
-        menuCard("Personal gallery", "Photos, quotes and albums", () -> openPersonalSpace(PersonalSpaceActivity.GALLERY), true);
-        menuCard("Share Slashview with friends", "Send the official Android download link", this::shareSlashview, true);
-        menuCard("Backup & restore","Password-protected local study archive",this::backupMenu,true);
-        menuCard("My account",prefs().getBoolean("localAccount.saved",false)?"Local profile • not synced":"Register your local profile",this::localAccount,true);
-        menuCard("Daily study progress",todayPages().size()+" / "+prefs().getInt("offlineStudy.goal",10)+" distinct pages opened today • stored on this device",this::studyProgress,true);
-        menuCard("Offline flashcards","Create questions and reveal answers without internet",this::offlineFlashcards,true);
-        menuCard("Study timer","Set a focused offline session",this::studyTimer,true);
-        menuCard("Recent activity","Search history, explored pages and recently read books",this::recentActivity,true);
-        menuCard("Study analytics","Daily, weekly and monthly reading history",this::analytics,true);
-        TextView section=dashboardText("Your study tools",22,0xff142d58,true);section.setPadding(0,dp(20),0,dp(6));body.addView(section);
-        LinearLayout row=dashboardRow();dashboardTile(row,"▤","My library",availableBooks().size()+" saved books",0xff1744b6,this::smartLibrary,true);dashboardTile(row,"＋","Import PDF","Add a new book",0xff17866e,this::pickBook,true);
-        row=dashboardRow();dashboardTile(row,"▣","Scan book","Camera & OCR",0xff17866e,this::batchScanner,true);
-        row=dashboardRow();dashboardTile(row,"⌕","Read & search","Topics & chapters",0xff1744b6,this::readingMenu,ready);dashboardTile(row,"★","Revision","Notes & highlights",0xffb67524,this::revisionMenu,ready);
-        row=dashboardRow();dashboardTile(row,"▥","Manage books","Details & rename",0xff1744b6,this::booksMenu,true);dashboardTile(row,"↻","Updates","Check new version",0xff17866e,()->startActivity(new Intent(this,UpdateActivity.class)),true);
-        menuCard("Nearby Chat","Message a nearby Android phone without internet",()->startActivity(new Intent(this,NearbyChatActivity.class)),true);
-        row=dashboardRow();dashboardTile(row,"?","Help & Support","Contact and privacy",0xff1744b6,()->startActivity(new Intent(this,SupportActivity.class)),true);dashboardTile(row,"◎","Online account","Google registration • 3 months free",0xff7949bb,()->startActivity(new Intent(this,AccountPreviewActivity.class)),true);
-        LinearLayout nav=new LinearLayout(this);nav.setBackgroundColor(0xffffffff);nav.setElevation(dp(6));nav.setPadding(0,0,0,dp(8));root.addView(nav,new LinearLayout.LayoutParams(-1,-2));dashboardNav(nav,"⌂","Home",this::home,true);dashboardNav(nav,"▤","Library",this::smartLibrary,true);dashboardNav(nav,"★","Study",this::revisionMenu,ready);
+
+        boolean ready = book.isFile() && index.isFile();
+        int totalPages = prefs().getInt(key("readerTotal"), 0);
+        int savedPage = Math.max(0, prefs().getInt(key("lastPage"), 0));
+        int pageToResume = totalPages > 0 ? Math.min(savedPage, totalPages - 1) : savedPage;
+        dashboard.reader(ready ? displayBookTitle(bookId) : null, pageToResume + 1, totalPages,
+                ready ? () -> page(pageToResume) : this::pickBook);
+        dashboard.exam(this::examMenu);
+        addResumeStation(dashboard::resumeStation);
+
+        dashboard.section("Study tools");
+        dashboard.shortcuts(new String[]{"revision", "flashcards", "timer"},
+                new String[]{"Revision", "Flashcards", "Study timer"},
+                ready ? this::revisionMenu : null, this::offlineFlashcards, this::studyTimer);
+        dashboard.group();
+        dashboard.row("goal", "Daily goal",
+                todayPages().size() + " of " + prefs().getInt("offlineStudy.goal", 10) + " pages",
+                this::studyProgress);
+
+        int bookCount = availableBooks().size();
+        dashboard.section("Library");
+        dashboard.group();
+        dashboard.row("library", "My library", bookCount + (bookCount == 1 ? " book" : " books"),
+                this::smartLibrary);
+        dashboard.row("search", "Read & search", null, ready ? this::readingMenu : null);
+        dashboard.shortcuts(new String[]{"import", "scan"}, new String[]{"Import PDF", "Scan book"},
+                this::pickBook, this::batchScanner);
+
+        dashboard.section("Personal workspace");
+        dashboard.group();
+        dashboard.row("notes", "Personal notes", null, () -> openPersonalSpace(PersonalSpaceActivity.NOTES));
+        dashboard.row("gallery", "Personal gallery", null, () -> openPersonalSpace(PersonalSpaceActivity.GALLERY));
+        dashboard.clinical(() -> startActivity(new Intent(this, MlcActivity.class)));
+
+        dashboard.section("More");
+        dashboard.group();
+        dashboard.row("chat", "Nearby Chat", null, () -> startActivity(new Intent(this, NearbyChatActivity.class)));
+        dashboard.row("account", "Online account", null, this::openOnlineAccount);
+        dashboard.row("updates", "Updates", null, this::openUpdates);
+        dashboard.row("help", "Help & Support", null, () -> startActivity(new Intent(this, SupportActivity.class)));
+        dashboard.share(this::shareSlashview);
+        dashboard.navigation(this::home, this::smartLibrary, ready ? this::revisionMenu : null);
+
+        if (!prefs().getBoolean("onlineAccount.promptSeen", false)) {
+            prefs().edit().putBoolean("onlineAccount.promptSeen", true).apply();
+            new AlertDialog.Builder(this).setTitle("Welcome to Slashview")
+                    .setMessage("Register with Google for three months free, then $1 per month. Your existing books and notes remain on this device.")
+                    .setPositiveButton("Register with Google", (d, w) -> openOnlineAccount())
+                    .setNegativeButton("Later", null).show();
+        }
+    }
+
+    private void openUpdates() {
+        startActivity(new Intent(this, UpdateActivity.class));
+    }
+
+    private void openOnlineAccount() {
+        startActivity(new Intent(this, AccountPreviewActivity.class));
+    }
+
+    private void accountOptions() {
+        new AlertDialog.Builder(this).setTitle("Account")
+                .setItems(new String[]{"Online account", "Local profile (this device)"}, (dialog, which) -> {
+                    if (which == 0) openOnlineAccount();
+                    else localAccount();
+                }).setNegativeButton("Close", null).show();
     }
     private void readerSettings(int number){
         LinearLayout panel=new LinearLayout(this);panel.setOrientation(1);panel.setPadding(dp(16),dp(8),dp(16),dp(8));
@@ -2458,6 +2550,8 @@ public final class LibraryActivity extends Activity {
     private void applyReaderBrightness(boolean reading){WindowManager.LayoutParams a=getWindow().getAttributes();a.screenBrightness=reading&&!prefs().getBoolean("reader.systemBrightness",true)?Math.max(0.1f,Math.min(1f,prefs().getInt("reader.brightness",70)/100f)):-1f;getWindow().setAttributes(a);}
     private void smartLibrary(){
         menuScreen("Smart library");java.util.ArrayList<String> ids=availableBooks();ids.sort((a,b)->Long.compare(prefs().getLong("study."+b+".lastOpened",0),prefs().getLong("study."+a+".lastOpened",0)));
+        button("Manage books", this::booksMenu);
+        button("Backup & restore", this::backupMenu);
         java.util.ArrayList<String> filters=new java.util.ArrayList<>(java.util.Arrays.asList("All books","Favourites","Recently read"));java.util.TreeSet<String> subjects=new java.util.TreeSet<>();for(String id:ids){String subject=prefs().getString("study."+id+".subject","");if(!subject.isEmpty())subjects.add(subject);}for(String subject:subjects)filters.add("Subject: "+subject);
         if(!filters.contains(libraryFilter))libraryFilter="All books";button("Filter: "+libraryFilter,()->new AlertDialog.Builder(this).setTitle("Library filter").setItems(filters.toArray(new String[0]),(d,w)->{libraryFilter=filters.get(w);smartLibrary();}).show());
         int shown=0;for(String id:ids){String prefix="study."+id+".";boolean fav=prefs().getBoolean(prefix+"favourite",false);String subject=prefs().getString(prefix+"subject","");if(libraryFilter.equals("Favourites")&&!fav||libraryFilter.equals("Recently read")&&prefs().getLong(prefix+"lastOpened",0)==0||libraryFilter.startsWith("Subject: ")&&!libraryFilter.equals("Subject: "+subject))continue;shown++;int last=prefs().getInt(prefix+"lastPage",0);int total=prefs().getInt(prefix+"readerTotal",0);body.addView(label((fav?"★ ":"")+displayBookTitle(id)+(subject.isEmpty()?"":" • "+subject),18));body.addView(label("Last page "+(last+1)+(total>0?" / "+total+" • "+Math.min(100,Math.round(100f*(last+1)/total))+"% position":""),14));button("Continue reading",()->{selectBook(id);page(last);});button(fav?"Remove favourite":"Add favourite",()->{prefs().edit().putBoolean(prefix+"favourite",!fav).apply();smartLibrary();});button("Set subject folder",()->{EditText input=new EditText(this);input.setSingleLine(true);input.setText(subject);input.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(80)});new AlertDialog.Builder(this).setTitle("Subject (blank removes folder)").setView(input).setPositiveButton("Save",(d,w)->{prefs().edit().putString(prefix+"subject",input.getText().toString().trim()).apply();smartLibrary();}).setNegativeButton("Cancel",null).show();});}if(shown==0)body.addView(label("No books in this view.",15));
@@ -2526,7 +2620,7 @@ public final class LibraryActivity extends Activity {
                 // Publish a new independent volume only after PDF and index are complete.
                 if(!staging.renameTo(volume))throw new IOException("Cannot activate new book");
                 prefs().edit().putString("study."+id+".title",importedName).apply();runOnUiThread(()->{busy=false;if(!isDestroyed()){selectBook(id);if(draftId!=null)batchScanner();else home();}});
-            }catch(Exception e){pending.delete();dbFile.delete();staging.delete();runOnUiThread(()->{busy=false;if(!isDestroyed()){home();status.setText("Import failed. Check file and free storage, then retry.");}});}
+            }catch(Exception e){pending.delete();dbFile.delete();staging.delete();runOnUiThread(()->{busy=false;if(!isDestroyed()){home();status.setVisibility(View.VISIBLE);status.setText("Import failed. Check file and free storage, then retry.");}});}
         });
     }
     private String recognizePage(File source,int pageNumber,com.google.mlkit.vision.text.TextRecognizer recognizer) throws Exception{
@@ -2669,7 +2763,7 @@ public final class LibraryActivity extends Activity {
         slider.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener(){public void onProgressChanged(SeekBar b,int p,boolean fromUser){position.setText("PDF page "+(p+1)+" / "+total);}public void onStartTrackingTouch(SeekBar b){}public void onStopTrackingTouch(SeekBar b){}});
         AlertDialog navigator=new AlertDialog.Builder(this).setTitle("Quick page navigation").setView(panel).setPositiveButton("Open page",(d,w)->page(slider.getProgress())).setNeutralButton("Enter page number",(d,w)->goToPage(total)).setNegativeButton("Cancel",null).create();thumbnails.setOnClickListener(v->{navigator.dismiss();pageThumbnails(current,total);});navigator.show();
     }
-    private void page(int number){if(number<0||(pageCount>0&&number>=pageCount))return;endReading();int token=++generation;final File source=book;currentPage=number;releaseBitmap();applyReaderBrightness(true);
+    private void page(int number){if(number<0||(pageCount>0&&number>=pageCount))return;homeDashboard=null;endReading();int token=++generation;final File source=book;currentPage=number;releaseBitmap();applyReaderBrightness(true);
         body=new LinearLayout(this);body.setOrientation(1);body.setPadding(dp(6),dp(6),dp(6),dp(6));setContentView(body);applySafeArea(body);
         LinearLayout bar=new LinearLayout(this);body.addView(bar);
         Button back=new Button(this);back.setText(lastQuery.isEmpty()?"Library":"Results");back.setOnClickListener(v->{if(lastQuery.isEmpty())home();else find(lastQuery);});bar.addView(back,new LinearLayout.LayoutParams(0,-2,1));
