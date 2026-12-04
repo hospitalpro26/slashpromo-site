@@ -4,10 +4,11 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {basename} from 'node:path';
 // The optional ID preserves the previous single-argument Cardiovascular import.
+const chapters = ['cardiovascular','respiratory','abdomen'];
 const inputName = basename(process.argv[2] || '');
-const chapter = process.argv[3] ?? (inputName === 'respiratory.html' ? 'respiratory' : 'cardiovascular');
-if (![3,4].includes(process.argv.length) || !['cardiovascular','respiratory'].includes(chapter))
- throw Error('Usage: node scripts/stage-slashview-short-cases.mjs /private/path/chapter.html [cardiovascular|respiratory] > /private/path/short-cases.sql');
+const chapter = process.argv[3] ?? chapters.find(id => inputName === id + '.html') ?? 'cardiovascular';
+if (![3,4].includes(process.argv.length) || !chapters.includes(chapter))
+ throw Error('Usage: node scripts/stage-slashview-short-cases.mjs /private/path/chapter.html [cardiovascular|respiratory|abdomen] > /private/path/short-cases.sql');
 const bytes=readFileSync(process.argv[2]);
 if (!bytes.length || bytes.length > 64*1024*1024) throw Error('Chapter must be between 1 byte and 64 MiB');
 const version=createHash('sha256').update(bytes).digest('hex');

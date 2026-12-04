@@ -17,7 +17,7 @@ final class ShortCaseService {
     static final String OWNER = "/v1/owner/short-cases";
     private static final Pattern OWNER_LIST = Pattern.compile(
             "/v1/owner/short-cases(?:\\?(?:q=[A-Za-z0-9%+_.~*\\-]{1,800}|status=pending)(?:&after=[a-f0-9]{32})?|\\?after=[a-f0-9]{32})?");
-    private static final long MAX_CHAPTER_BYTES = 64L * 1024 * 1024;
+    static final long MAX_CHAPTER_BYTES = 64L * 1024 * 1024;
 
     static boolean isJsonPath(String path) {
         return ACCESS.equals(path) || REQUEST.equals(path) || (path != null && OWNER_LIST.matcher(path).matches())
@@ -42,8 +42,8 @@ final class ShortCaseService {
         return object;
     }
 
-    /** Stream the approved chapter directly to the renderer; never allocate a whole-book buffer or temp file. */
-    static InputStream openChapter(AccountClient client, String token, ShortCaseChapter chapter) throws IOException {
+    /** Stream the approved chapter without buffering the whole file in memory. */
+    static ChapterStream openChapter(AccountClient client, String token, ShortCaseChapter chapter) throws IOException {
         if (token.isEmpty() || !token.equals(client.session())) throw new IOException("Session changed");
         HttpsURLConnection connection = (HttpsURLConnection) AccountClient.shortCaseChapterUrl(chapter).openConnection();
         try {
@@ -60,33 +60,46 @@ final class ShortCaseService {
             long expected = connection.getHeaderFieldLong("X-Slashview-Chapter-Bytes", -1);
             if (mime == null || !mime.toLowerCase(Locale.ROOT).split(";", 2)[0].trim().equals("text/html")
                     || expected < 1 || expected > MAX_CHAPTER_BYTES) throw new IOException("Invalid chapter");
-            return new FilterInputStream(connection.getInputStream()) {
-                private long size;
-
-                private int checked(int count) throws IOException {
-                    if (count > 0 && (size += count) > expected) throw new IOException("Unexpected chapter length");
-                    if (count == -1 && size != expected) throw new IOException("Incomplete chapter");
-                    return count;
-                }
-
-                @Override public int read(byte[] bytes, int offset, int length) throws IOException {
-                    return checked(super.read(bytes, offset, length));
-                }
-
-                @Override public int read() throws IOException {
-                    int next = super.read();
-                    checked(next == -1 ? -1 : 1);
-                    return next;
-                }
-
-                @Override public void close() throws IOException {
-                    try { super.close(); }
-                    finally { connection.disconnect(); }
-                }
-            };
+            return new ChapterStream(connection, expected, connection.getHeaderField("X-Slashview-Chapter-SHA256"));
         } catch (IOException | RuntimeException error) {
             connection.disconnect();
             throw error;
+        }
+    }
+
+    static final class ChapterStream extends FilterInputStream {
+        final long expected;
+        final String digest;
+        private final HttpsURLConnection connection;
+        private long size;
+
+        ChapterStream(HttpsURLConnection connection, long expected, String digest) throws IOException {
+            super(connection.getInputStream());
+            this.connection = connection;
+            this.expected = expected;
+            this.digest = digest;
+        }
+
+        private void checked(int count) throws IOException {
+            if (count > 0 && (size += count) > expected) throw new IOException("Unexpected chapter length");
+            if (count == -1 && size != expected) throw new IOException("Incomplete chapter");
+        }
+
+        @Override public int read(byte[] bytes, int offset, int length) throws IOException {
+            int count = super.read(bytes, offset, length);
+            checked(count);
+            return count;
+        }
+
+        @Override public int read() throws IOException {
+            int next = super.read();
+            checked(next == -1 ? -1 : 1);
+            return next;
+        }
+
+        @Override public void close() throws IOException {
+            try { super.close(); }
+            finally { connection.disconnect(); }
         }
     }
 

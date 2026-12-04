@@ -27,7 +27,8 @@ final class AccountClient {
  }
  private static final String ALIAS = "slashview.account.session.v1";
  private final SharedPreferences prefs;
- AccountClient(Context c){prefs=c.getSharedPreferences("slashview_account_v1",Context.MODE_PRIVATE);}
+ private final Context context;
+ AccountClient(Context c){context=c.getApplicationContext();prefs=c.getSharedPreferences("slashview_account_v1",Context.MODE_PRIVATE);}
  synchronized String deviceId(){
   String id=prefs.getString("installation",null);
   if(id!=null&&id.matches("[a-f0-9]{64}"))return id;
@@ -55,7 +56,7 @@ final class AccountClient {
    String token=new String(c.doFinal(Base64.decode(parts[1],Base64.NO_WRAP)),StandardCharsets.UTF_8);if(!token.matches("[a-f0-9]{64}"))throw new Exception();return token;
   }catch(Exception e){return "";}
  }
- void clearSession(){prefs.edit().remove("session").apply();}
+ void clearSession(){prefs.edit().remove("session").apply();new ShortCaseOffline(context,this).revoke();}
  static final class Result {
   final int status;final JSONObject body;
   Result(int s,JSONObject b){status=s;body=b;}
@@ -83,7 +84,10 @@ final class AccountClient {
     c.setRequestProperty("X-Slashview-Installation",deviceId());
    }
    if(payload!=null){c.setRequestMethod("POST");c.setDoOutput(true);c.setRequestProperty("Content-Type","application/json");byte[] data=payload.toString().getBytes(StandardCharsets.UTF_8);c.setFixedLengthStreamingMode(data.length);try(java.io.OutputStream out=c.getOutputStream()){out.write(data);}}
-   int status=c.getResponseCode();if(status>=300&&status<400)throw new Exception("Unexpected redirect");
+   int status=c.getResponseCode();
+   if(ShortCaseService.ACCESS.equals(path) && (status==401 || status==403))
+    return new Result(status,new JSONObject().put("error","Book access requires an approved account."));
+   if(status>=300&&status<400)throw new Exception("Unexpected redirect");
    InputStream raw=status>=400?c.getErrorStream():c.getInputStream();if(raw==null)throw new Exception("Empty response");
    try(InputStream in=raw;ByteArrayOutputStream out=new ByteArrayOutputStream()){byte[] buffer=new byte[4096];int n;while((n=in.read(buffer))!=-1){if(out.size()+n>responseLimit)throw new Exception("Response too large");out.write(buffer,0,n);}return new Result(status,new JSONObject(out.toString("UTF-8")));}
   }finally{c.disconnect();}
