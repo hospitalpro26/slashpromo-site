@@ -514,8 +514,8 @@ public final class MlcActivity extends Activity {
     }
     private JSONObject collect() throws Exception {
         JSONObject form = new JSONObject();
-        form.put("useStamp", useStamp == null || useStamp.isChecked());
         for (Map.Entry<String, EditText> field : fields.entrySet()) form.put(field.getKey(), field.getValue().getText().toString().trim());
+        form.put("useStamp", useStamp == null || useStamp.isChecked());
         JSONArray injuries = new JSONArray();
         for (Map<String, EditText> inputs : injuryFields) {
             JSONObject injury = new JSONObject();
