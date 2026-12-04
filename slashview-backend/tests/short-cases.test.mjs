@@ -13,7 +13,11 @@ const chapter=readerApi+'/content/cardiovascular.html';
 const others=['general-examination','respiratory','abdomen','haematology','endocrinology','nephrology','neurology','rheumatology',
  'eye','dermatology','miscellaneous','data-interpretation','imaging','ecg-foundations','ecg-tracings','pictures','instruments',
  'system-hepatobiliary','system-gastrointestinal','system-peripheral-vascular','system-lymphatic','system-neuromuscular',
- 'system-pleural','system-valvular','system-thyroid','system-renal-urinary','system-retinal'];
+ 'system-pleural','system-valvular','system-thyroid','system-renal-urinary','system-retinal',
+ 'system-congenital-heart','system-rhythm-conduction','system-obstructive-airways',
+ 'system-anaemia-marrow','system-pituitary-adrenal','system-diabetes',
+ 'system-cranial-nerves','system-movement-ataxia','system-inflammatory-arthritis',
+ 'system-inflammatory-skin'];
 const pathFor=id=>readerApi+'/content/'+id+'.html';
 
 test('an account-bound code must be redeemed and separately approved before any private bytes are returned',async t=>{

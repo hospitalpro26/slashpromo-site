@@ -61,7 +61,7 @@ public class ShortCaseBookTest {
             finishRequest(member);
             assertTrue(contains(member.root, "Awaiting owner approval"));
             assertFalse(contains(member.root, "Browse system-wise short cases"));
-            assertFalse(contains(member.root, "Search the book"));
+            assertFalse(contains(member.root, "Search the whole book"));
             for (ShortCaseChapter chapter : ShortCaseChapter.values()) {
                 assertFalse(contains(member.root, chapter.title));
             }
@@ -70,30 +70,34 @@ public class ShortCaseBookTest {
             Transport.status = "approved";
             controller.restart().start().resume();
             finishRequest(member);
-            for (ShortCaseChapter chapter : ShortCaseChapter.values()) {
-                assertTrue(contains(member.root, chapter.title));
-            }
-            for (ShortCaseChapter.Section section : ShortCaseChapter.Section.values()) {
-                assertTrue(contains(member.root, section.title));
-            }
-            TextView browse = label(member.body, "Browse system-wise short cases");
-            assertNotNull(browse);
-            TextView firstSection = label(member.body, ShortCaseChapter.Section.SHORT_CASES.title);
-            TextView systemSection = label(member.body, ShortCaseChapter.Section.SYSTEM_WISE.title);
-            assertTrue(member.body.indexOfChild((View) browse.getParent()) < member.body.indexOfChild(firstSection));
-            browse.performClick();
-            assertTrue(systemSection.hasFocus());
-            int firstSystem = member.body.indexOfChild(systemSection) + 1;
-            ShortCaseChapter[] systems = {ShortCaseChapter.HEPATOBILIARY, ShortCaseChapter.GASTROINTESTINAL,
-                    ShortCaseChapter.PERIPHERAL_VASCULAR, ShortCaseChapter.LYMPHATIC, ShortCaseChapter.NEUROMUSCULAR,
-                    ShortCaseChapter.PLEURAL, ShortCaseChapter.VALVULAR, ShortCaseChapter.THYROID,
-                    ShortCaseChapter.RENAL_URINARY, ShortCaseChapter.RETINAL};
-            for (int i = 0; i < systems.length; i++) {
-                assertEquals(ShortCaseChapter.Section.SYSTEM_WISE, systems[i].section);
-                View card = member.body.getChildAt(firstSystem + i);
-                assertTrue(contains(card, systems[i].title));
-                assertTrue(contains(card, "Read online"));
-            }
+            assertTrue(contains(member.root, "Clinical chapters"));
+            assertTrue(contains(member.root, "Interpretations"));
+            assertTrue(contains(member.root, "System collections"));
+            assertTrue(contains(member.root, "12 chapters"));
+            assertTrue(contains(member.root, "6 chapters"));
+            assertTrue(contains(member.root, "20 collections"));
+            assertFalse(contains(member.root, "Read online"));
+            tap(member.root, "System collections");
+            assertTrue(contains(member.root, "Hepatobiliary"));
+            assertFalse(contains(member.root, "Congenital heart disease"));
+            tap(member.root, "11–20");
+            assertTrue(contains(member.root, "Congenital heart disease"));
+            assertFalse(contains(member.root, "Hepatobiliary"));
+            EditText filter = findView(member.root, EditText.class);
+            filter.setText("pleural");
+            assertTrue(contains(member.root, "Pleural disease"));
+            tap(member.root, "Pleural disease");
+            finishRequest(member);
+            assertTrue(contains(member.body, "Pleural disease"));
+            member.navigateUp();
+            assertEquals("pleural", findView(member.root, EditText.class).getText().toString());
+            findView(member.root, EditText.class).setText("");
+            assertTrue(contains(member.root, "Congenital heart disease"));
+            tap(member.root, "Congenital heart disease");
+            finishRequest(member);
+            assertTrue(contains(member.body, "Congenital heart disease"));
+            member.navigateUp();
+            member.navigateUp();
             assertFalse(contains(member.root, "Request access"));
             controller.pause().stop();
             Transport.status = "revoked";
@@ -103,7 +107,7 @@ public class ShortCaseBookTest {
             assertTrue(contains(member.root, "Request access"));
             assertFalse(contains(member.root, "Respiratory System"));
             assertFalse(contains(member.root, "Browse system-wise short cases"));
-            assertFalse(contains(member.root, "Search the book"));
+            assertFalse(contains(member.root, "Search the whole book"));
         } finally { controller.pause().stop().destroy(); }
     }
 
@@ -121,23 +125,19 @@ public class ShortCaseBookTest {
         controller.start().resume();
         try {
             finishRequest(member);
-            TextView resume = label(member.root, "Continue reading · Respiratory System");
-            assertNotNull(resume);
-            resume.performClick();
+            assertTrue(contains(member.root, "Continue reading"));
+            tap(member.root, "Continue reading");
             WebView reader = (WebView) member.root.getChildAt(member.root.getChildCount() - 1);
             assertEquals(ShortCaseChapter.RESPIRATORY.page + "#topic-3", Shadows.shadowOf(reader).getLastLoadedUrl());
             member.navigateUp();
             finishRequest(member);
-            ViewGroup cardiovascular = (ViewGroup) label(member.root, "Cardiovascular System").getParent();
-            label(cardiovascular, "Read online").performClick();
-            reader = (WebView) member.root.getChildAt(member.root.getChildCount() - 1);
-            assertEquals(ShortCaseChapter.CARDIOVASCULAR.page, Shadows.shadowOf(reader).getLastLoadedUrl());
+            tap(member.root, "Downloads");
+            assertTrue(contains(member.root, "Available to download"));
+            assertTrue(contains(member.root, "Cardiovascular System"));
             member.navigateUp();
-            finishRequest(member);
-            ViewGroup systemCard = (ViewGroup) label(member.root, ShortCaseChapter.HEPATOBILIARY.title).getParent();
-            label(systemCard, "Read online").performClick();
-            reader = (WebView) member.root.getChildAt(member.root.getChildCount() - 1);
-            assertEquals(ShortCaseChapter.HEPATOBILIARY.page, Shadows.shadowOf(reader).getLastLoadedUrl());
+            tap(member.root, "Clinical chapters");
+            assertTrue(contains(member.root, "Cardiovascular System"));
+            assertFalse(contains(member.root, "Hepatobiliary"));
         } finally { controller.pause().stop().destroy(); }
     }
 
@@ -147,17 +147,16 @@ public class ShortCaseBookTest {
         ShortCaseBookActivity member = controller.create().start().resume().get();
         try {
             finishRequest(member);
-            label(member.root, "Search the book").performClick();
+            tap(member.root, "Search the whole book");
             finishRequest(member);
-            View popup = member.dialog.getWindow().getDecorView();
-            EditText query = findView(popup, EditText.class);
-            ListView list = findView(popup, ListView.class);
-            assertEquals(2, list.getAdapter().getCount());
+            EditText query = findView(member.body, EditText.class);
+            ListView list = findView(member.root, ListView.class);
+            assertEquals(2, list.getCount() - list.getHeaderViewsCount());
             query.setText("effusion pleural");
-            assertEquals(1, list.getAdapter().getCount());
-            // Simulate the periodic reader access check finishing just after the tap.
+            assertEquals(1, list.getCount() - list.getHeaderViewsCount());
             member.busy = true;
-            list.performItemClick(null, 0, 0);
+            int row = list.getHeaderViewsCount();
+            list.performItemClick(null, row, row);
             member.busy = false;
             Shadows.shadowOf(Looper.getMainLooper()).idleFor(101, TimeUnit.MILLISECONDS);
             WebView reader = (WebView) member.root.getChildAt(member.root.getChildCount() - 1);
@@ -167,7 +166,21 @@ public class ShortCaseBookTest {
             list = findView(member.dialog.getWindow().getDecorView(), ListView.class);
             assertEquals(1, list.getAdapter().getCount());
             assertSame(ShortCaseChapter.PLEURAL, ((ShortCaseTopics.Topic) list.getAdapter().getItem(0)).chapter);
+            member.dialog.dismiss();
+            member.navigateUp();
+            finishRequest(member);
+            finishRequest(member);
+            assertEquals("effusion pleural", findView(member.body, EditText.class).getText().toString());
+            list = findView(member.root, ListView.class);
+            assertEquals(1, list.getCount() - list.getHeaderViewsCount());
         } finally { controller.pause().stop().destroy(); }
+    }
+
+    private static void tap(View root, String title) {
+        View control = label(root, title);
+        assertNotNull("Missing " + title, control);
+        while (!control.isClickable() && control.getParent() instanceof View) control = (View) control.getParent();
+        assertTrue("No action for " + title, control.performClick());
     }
 
     private static <T extends View> T findView(View root, Class<T> type) {

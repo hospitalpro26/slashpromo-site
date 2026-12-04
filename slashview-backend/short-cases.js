@@ -31,7 +31,7 @@ export async function shortCases(req, env, account, isOwner, helpers) {
   if (latest.status === 'pending' || latest.status === 'approved') return json(latest);
   return json({error:'This code is unavailable for your account.'},403);
  }
- const contentRoute = /^\/v1\/short-cases\/content\/(general-examination|cardiovascular|respiratory|abdomen|haematology|endocrinology|nephrology|neurology|rheumatology|eye|dermatology|miscellaneous|data-interpretation|imaging|ecg-foundations|ecg-tracings|pictures|instruments|system-hepatobiliary|system-gastrointestinal|system-peripheral-vascular|system-lymphatic|system-neuromuscular|system-pleural|system-valvular|system-thyroid|system-renal-urinary|system-retinal)\.html$/.exec(path);
+ const contentRoute = /^\/v1\/short-cases\/content\/(general-examination|cardiovascular|respiratory|abdomen|haematology|endocrinology|nephrology|neurology|rheumatology|eye|dermatology|miscellaneous|data-interpretation|imaging|ecg-foundations|ecg-tracings|pictures|instruments|system-hepatobiliary|system-gastrointestinal|system-peripheral-vascular|system-lymphatic|system-neuromuscular|system-pleural|system-valvular|system-thyroid|system-renal-urinary|system-retinal|system-congenital-heart|system-rhythm-conduction|system-obstructive-airways|system-anaemia-marrow|system-pituitary-adrenal|system-diabetes|system-cranial-nerves|system-movement-ataxia|system-inflammatory-arthritis|system-inflammatory-skin)\.html$/.exec(path);
  const topicIndex = path === memberPath + '/topics';
  if (contentRoute || topicIndex) {
   if (req.method !== 'GET') return wrongMethod();
