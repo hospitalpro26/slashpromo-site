@@ -1,4 +1,14 @@
-# Slashview 0.15.5 (Android version code 95): private MLC certificates
+# Slashview 0.15.6 (Android version code 96): private MLC certificates
+
+## Remembered MLC access in 0.15.6
+
+The password screen includes **Remember MLC on this device**, selected by default. After one successful password entry or first-time vault setup, MLC can reopen on that device without another password prompt. Returning from another app or Android's PDF save dialog, reopening the app and passing the five-minute idle threshold no longer require repeated password entry while remembered access is enabled. Existing users enter their MLC password once after installing this update to enable it.
+
+Remembered access stores a device-encrypted vault key in the app's no-backup storage, bound to the current account, sign-in session, installation and vault metadata. It never stores the password. Backgrounding still clears the sensitive screen and in-memory vault key; foreground return restores access only after the existing owner-authorization checks pass. Signing out, changing accounts, losing owner approval or an invalid offline authorization cannot be bypassed by remembered access. Normal approval refreshes retain remembered access for the same sign-in.
+
+Signed issuance still requires reviewing the certificate, selecting the authorization checkbox and pressing **Issue**. Remembered access removes the repeated password field from that confirmation; it does not issue a certificate automatically. An explicit confirmation creates one-use signing permission under the current approved profile. The approved signature, selected stamp state and immutable issued PDF behavior are retained.
+
+**Lock MLC Centre**, **Save & lock** and other explicit Lock actions remove remembered access immediately. The next opening requires the password. Leaving **Remember MLC on this device** unchecked retains the earlier password-only behavior, including background/idle locking and password confirmation for issuance. Ordinary back navigation or leaving the app preserves remembered access. Existing passwords, encrypted drafts and issued PDFs do not require migration or reset.
 
 ## Optional certificate stamp in 0.15.5
 
@@ -42,9 +52,9 @@ In **Online account → Membership → Owner Centre → MLC access**, the owner 
 
 The doctor refreshes approval online, creates a separate 12–128 character MLC password, and fills the certificate. Inputs include the official register number, police reference, patient information, identification marks, incident/arrival dates and times, history, numbered injuries and their classifications, investigations and remarks. Medical findings are entered by the doctor. The app does not infer injury type, weapon, duration or legal classification.
 
-Drafts are automatically encrypted on the device. Review shows all entries and the selected stamp state, with printable stamp text when enabled. **Download unsigned draft PDF** is available before signature setup and marks every page as an unsigned draft. Signed issuance requires the owner's configured signature, all required certificate fields, explicit doctor confirmation and re-entry of the MLC password. The exact issued PDF is retained encrypted and cannot be overwritten in the app. Its original bytes can be downloaded again.
+Drafts are automatically encrypted on the device. Review shows all entries and the selected stamp state, with printable stamp text when enabled. **Download unsigned draft PDF** is available before signature setup and marks every page as an unsigned draft. Signed issuance requires the owner's configured signature, all required certificate fields and explicit doctor confirmation. Password re-entry is required only when remembered access is disabled. The exact issued PDF is retained encrypted and cannot be overwritten in the app. Its original bytes can be downloaded again.
 
-PDF generation uses native Android APIs entirely offline. Android 10 and later save to Downloads / Slashview; Android 7–9 use the device's Save dialog and require unlocking MLC again on return to finish saving. Filenames contain the certificate reference, never the patient's name. The exported PDF is an ordinary unencrypted document in that destination; its signature is the approved signature image, not a PKI digital signature or a claim of authority acceptance.
+PDF generation uses native Android APIs entirely offline. Android 10 and later save to Downloads / Slashview; Android 7–9 use the device's Save dialog. Remembered access reopens MLC on return to finish saving; users who disabled it enter their password. Filenames contain the certificate reference, never the patient's name. The exported PDF is an ordinary unencrypted document in that destination; its signature is the approved signature image, not a PKI digital signature or a claim of authority acceptance.
 
 Adding a signature or changing another approved field increments the profile revision. Existing drafts remain retained. If the hospital and proforma are unchanged, the doctor can explicitly copy an earlier draft into a new draft under the updated profile and review it. Drafts cannot be moved across hospitals. Previously issued PDFs always retain their original identity and content.
 
@@ -56,7 +66,7 @@ Adding a signature or changing another approved field increments the profile rev
 - Owner suspension cannot immediately reach an offline phone. Existing offline access ends at its bounded expiry; an authoritative denial during a refresh removes the local grant immediately.
 - A random per-account vault key encrypts forms, local audit events and issued PDFs using AES-256-GCM. The vault key is protected by the separate password with PBKDF2 (600,000 iterations, SHA-256 where supported, SHA-1 compatibility on older providers), and its metadata is additionally sealed with Android Keystore. Wrong-password attempts are throttled.
 - MLC screens and signature dialogs always block screenshots, independent of the study reader's owner screenshot setting. Patient fields are excluded from view-state saving, personalized keyboard learning where supported and Android backup.
-- MLC locks when backgrounded and after five minutes without interaction. The password cannot be recovered; uninstalling/clearing app data also removes device keys and local records. This release does not add an MLC backup/recovery mechanism.
+- MLC clears its sensitive screen and in-memory vault key when backgrounded. With remembered access enabled, the device-sealed key restores access after current account and owner authorization checks; explicit Lock actions remove that saved access. Password-only mode also locks after five minutes without interaction. The password cannot be recovered; uninstalling/clearing app data also removes device keys and local records. This release does not add an MLC backup/recovery mechanism.
 - Enter an official register number. Offline devices cannot reserve a global hospital serial number; duplicate prevention is local to the doctor's records on this device.
 - Stored records are encrypted and authenticated, and issued PDFs are immutable inside this app. This is not a guarantee against a compromised/rooted device or external editing of an exported PDF.
 
@@ -66,7 +76,7 @@ Adding a signature or changing another approved field increments the profile rev
 2. Apply only `slashview-backend/migrations/0012_mlc_authorization.sql` to the existing `slashview-auth` D1 database. It is additive and idempotent. Never run a destructive bootstrap or another site's schema against this database.
 3. Deploy the generated `slashview-backend/dashboard-worker.js` bundle to the existing `slashview-api` Worker, preserving every existing binding/secret and setting. No new secrets or global MLC activation flags are required.
 4. Verify service health and that unauthenticated MLC requests are denied. No real doctor should be activated as part of deployment.
-5. Merge the reviewed Android version bump to main. The existing **Android signed release (one approval)** workflow uses the protected `android-release` environment and existing signing key, then publishes `android-95`. Keep its signing and approval controls unchanged. The 0.15.1 through 0.15.5 updates only change Android code; the existing 0.15.0 backend deployment and database migration remain in place.
+5. Merge the reviewed Android version bump to main. The existing **Android signed release (one approval)** workflow uses the protected `android-release` environment and existing signing key, then publishes `android-96`. Keep its signing and approval controls unchanged. The 0.15.1 through 0.15.6 updates only change Android code; the existing 0.15.0 backend deployment and database migration remain in place.
 6. Verify the final release's APK/manifest and workflow conclusion before calling the Android update published.
 
 The authorized owner supplies the doctor's signature through the app. Deploying this module does not authorize an arbitrary doctor or assign the example form's stamped identity to another account.

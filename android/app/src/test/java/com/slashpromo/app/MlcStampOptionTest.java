@@ -6,6 +6,7 @@ import android.os.Looper;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.Switch;
 import android.widget.TextView;
@@ -194,8 +195,19 @@ public class MlcStampOptionTest {
         for (View view : views()) if (view instanceof EditText) {
             ((EditText) view).setText(PASSWORD); break;
         }
+        usePasswordOnlyAccess();
         button("Unlock MLC Centre").performClick();
         await(() -> unlockedVault() != null);
+    }
+
+    private void usePasswordOnlyAccess() {
+        // These stamp regressions intentionally verify restoration after password-only locking.
+        for (View view : views()) if (view instanceof CheckBox
+                && "Remember MLC on this device".contentEquals(((CheckBox) view).getText())) {
+            ((CheckBox) view).setChecked(false);
+            return;
+        }
+        fail("Expected the Remember MLC on this device option");
     }
 
     private MlcVault unlockedVault() { return ReflectionHelpers.getField(activity, "vault"); }
