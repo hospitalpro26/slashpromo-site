@@ -18,6 +18,12 @@ with ZipFile(sys.argv[1]) as apk:
         "system-anaemia-marrow.html", "system-pituitary-adrenal.html", "system-diabetes.html",
         "system-cranial-nerves.html", "system-movement-ataxia.html", "system-inflammatory-arthritis.html",
         "system-inflammatory-skin.html",
+        "system-examination-foundations.html", "system-myocardial-pericardial.html", "system-lung-parenchyma.html",
+        "system-thoracic-imaging.html", "system-abdominal-findings.html", "system-haemostasis.html",
+        "system-central-neurology.html", "system-autoimmune-vasculitis.html", "system-bone-joint.html",
+        "system-genetic-endocrine.html", "system-skin-infections.html", "system-skin-hair.html",
+        "system-head-neck-signs.html", "system-ecg-interpretation.html", "system-csf-imaging.html",
+        "system-bedside-instruments.html",
     }]
 if leaked:
     sys.exit(f"Study material found in APK: {', '.join(leaked)}")

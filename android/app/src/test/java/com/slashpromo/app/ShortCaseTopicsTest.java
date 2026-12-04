@@ -40,6 +40,26 @@ public class ShortCaseTopicsTest {
         assertEquals("12–13", scoped.get(0).pages);
     }
 
+    @Test public void repeatedIntroductionHeadingsKeepTheirSourceOnlineAndOffline() throws Exception {
+        ShortCaseChapter collection = ShortCaseChapter.byId("system-examination-foundations");
+        assertNotNull(collection);
+        JSONObject catalog = new JSONObject("{\"chapters\":[{\"id\":\"system-examination-foundations\",\"topics\":["
+                + "{\"anchor\":\"neurology-topic-0\",\"title\":\"Introduction\"},"
+                + "{\"anchor\":\"respiratory-topic-0\",\"title\":\"Introduction\"}]}]}");
+        List<ShortCaseTopics.Topic> matches = ShortCaseTopics.matches(
+                ShortCaseTopics.fromCatalog(catalog, collection), "neurology introduction");
+        assertEquals(1, matches.size());
+        ShortCaseTopics.Topic online = matches.get(0);
+        assertEquals("neurology-topic-0", online.anchor);
+        assertEquals("Introduction", online.title);
+        assertEquals("Neurology · Introduction", online.displayTitle);
+        String html = "<section class='topic' id='neurology-topic-0'><header><h2>Introduction</h2></header></section>";
+        ShortCaseTopics.Topic downloaded = ShortCaseTopics.fromDownload(collection,
+                new ByteArrayInputStream(html.getBytes(StandardCharsets.UTF_8))).get(0);
+        assertEquals(online.displayTitle, downloaded.displayTitle);
+        assertEquals(online.searchKey, downloaded.searchKey);
+    }
+
     @Test public void readsExistingPrivateHtmlAcrossBoundariesAndSkipsPracticeTitlesAndAnswerText() throws Exception {
         String source = "x".repeat(32760)
                 + "<section class=\"topic\" id=\"topic-0\"><nav class=\"bar\"><small>pp. 1–2</small></nav>"

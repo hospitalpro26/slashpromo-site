@@ -75,7 +75,7 @@ public class ShortCaseBookTest {
             assertTrue(contains(member.root, "System collections"));
             assertTrue(contains(member.root, "12 chapters"));
             assertTrue(contains(member.root, "6 chapters"));
-            assertTrue(contains(member.root, "20 collections"));
+            assertTrue(contains(member.root, "36 collections"));
             assertFalse(contains(member.root, "Read online"));
             tap(member.root, "System collections");
             assertTrue(contains(member.root, "Hepatobiliary"));
@@ -108,6 +108,37 @@ public class ShortCaseBookTest {
             assertFalse(contains(member.root, "Respiratory System"));
             assertFalse(contains(member.root, "Browse system-wise short cases"));
             assertFalse(contains(member.root, "Search the whole book"));
+        } finally { controller.pause().stop().destroy(); }
+    }
+
+    @Test public void finalRangePreservesNumberingAndSearchSpansAllCollections() throws Exception {
+        Transport.status = "approved";
+        ActivityController<ShortCaseBookActivity> controller = Robolectric.buildActivity(ShortCaseBookActivity.class);
+        ShortCaseBookActivity member = controller.create().start().resume().get();
+        try {
+            finishRequest(member);
+            tap(member.root, "System collections");
+            tap(member.root, "21–30");
+            assertTrue(contains(member.root, ShortCaseChapter.EXAMINATION_FOUNDATIONS.title));
+            assertTrue(contains(member.root, ShortCaseChapter.GENETIC_ENDOCRINE.title));
+            tap(member.root, "31–36");
+            assertTrue(label(member.root, "31–36").isSelected());
+            assertTrue(contains(member.root, ShortCaseChapter.SKIN_INFECTIONS.title));
+            assertTrue(contains(member.root, ShortCaseChapter.BEDSIDE_INSTRUMENTS.title));
+            assertTrue(contains(member.root, "36"));
+            assertFalse(contains(member.root, "31–40"));
+            assertFalse(contains(member.root, ShortCaseChapter.GENETIC_ENDOCRINE.title));
+            EditText filter = findView(member.root, EditText.class);
+            filter.setText("GENETIC   reproductive");
+            tap(member.root, ShortCaseChapter.GENETIC_ENDOCRINE.title);
+            finishRequest(member);
+            member.navigateUp();
+            assertEquals("GENETIC   reproductive", findView(member.root, EditText.class).getText().toString());
+            findView(member.root, EditText.class).setText("");
+            assertTrue(label(member.root, "31–36").isSelected());
+            tap(member.root, ShortCaseChapter.BEDSIDE_INSTRUMENTS.title);
+            finishRequest(member);
+            assertTrue(contains(member.body, ShortCaseChapter.BEDSIDE_INSTRUMENTS.title));
         } finally { controller.pause().stop().destroy(); }
     }
 

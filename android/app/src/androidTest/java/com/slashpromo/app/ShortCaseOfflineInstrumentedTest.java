@@ -126,7 +126,7 @@ public class ShortCaseOfflineInstrumentedTest {
         save(bytes, digest(bytes));
         for (ShortCaseChapter unit : ShortCaseChapter.values()) {
             if (unit == SYSTEM) continue;
-            byte[] tiny = ("<section class='topic' id='topic-0'><nav><small>1</small></nav><header><h2>"
+            byte[] tiny = ("<!doctype html><title>Downloaded collection</title><section class='topic' id='topic-0'><nav><small>1</small></nav><header><h2>"
                     + "Synthetic " + unit.title + "</h2></header></section>").getBytes(StandardCharsets.UTF_8);
             store.save(grant, TOKEN, unit, new ByteArrayInputStream(tiny), tiny.length, digest(tiny), null);
         }
@@ -162,6 +162,33 @@ public class ShortCaseOfflineInstrumentedTest {
                     ShortCaseLayoutChecks.capture(activity, "system-collections");
                     tap(activity.root, "11–20");
                     assertNotNull(find(activity.root, "Congenital heart disease"));
+                    tap(activity.root, "31–36");
+                    assertNotNull(find(activity.root, ShortCaseChapter.SKIN_INFECTIONS.title));
+                    assertNotNull(find(activity.root, ShortCaseChapter.BEDSIDE_INSTRUMENTS.title));
+                    ShortCaseLayoutChecks.capture(activity, "system-collections-last");
+                    activity.navigateUp();
+                });
+                // A member might have saved only the first and last collections in the final range.
+                for (ShortCaseChapter unit : ShortCaseChapter.values()) {
+                    if (unit.section == ShortCaseChapter.Section.SYSTEM_WISE && unit != ShortCaseChapter.SKIN_INFECTIONS
+                            && unit != ShortCaseChapter.BEDSIDE_INSTRUMENTS) assertTrue(store.remove(grant, unit));
+                }
+                scenario.onActivity(activity -> {
+                    tap(activity.root, "System collections");
+                    assertNull(find(activity.root, "1–10"));
+                    assertNull(find(activity.root, "11–20"));
+                    assertNull(find(activity.root, "21–30"));
+                    assertTrue(find(activity.root, "31–36").isSelected());
+                    assertNotNull(find(activity.root, "2 collections"));
+                    assertNotNull(find(activity.root, ShortCaseChapter.SKIN_INFECTIONS.title));
+                    tap(activity.root, ShortCaseChapter.BEDSIDE_INSTRUMENTS.title);
+                });
+                openDownloadedTopic(scenario, "Synthetic " + ShortCaseChapter.BEDSIDE_INSTRUMENTS.title,
+                        "Downloaded collection", ShortCaseChapter.BEDSIDE_INSTRUMENTS.page + "#topic-0");
+                scenario.onActivity(activity -> {
+                    activity.navigateUp(); // Reader → the collection's topics.
+                    activity.navigateUp(); // Topics → the filtered offline directory.
+                    assertTrue(find(activity.root, "31–36").isSelected());
                     activity.navigateUp();
                     tap(activity.root, "Search the whole book");
                 });
@@ -170,36 +197,7 @@ public class ShortCaseOfflineInstrumentedTest {
                     assertNotNull(input);
                     input.setText("Offline searchable fixture");
                 });
-                AtomicReference<Boolean> selected = new AtomicReference<>(false);
-                deadline = SystemClock.elapsedRealtime() + 15_000;
-                do {
-                    scenario.onActivity(activity -> {
-                        android.widget.ListView list = (android.widget.ListView) activity.root.getChildAt(activity.root.getChildCount() - 1);
-                        int pos = list.getHeaderViewsCount();
-                        if (list.getCount() == pos + 1 && list.getItemAtPosition(pos) instanceof ShortCaseTopics.Topic
-                                && "Offline searchable fixture".equals(((ShortCaseTopics.Topic) list.getItemAtPosition(pos)).title)) {
-                            list.performItemClick(null, pos, pos);
-                            selected.set(true);
-                        }
-                    });
-                    if (!selected.get()) SystemClock.sleep(100);
-                } while (!selected.get() && SystemClock.elapsedRealtime() < deadline);
-                assertTrue("Search should find and open the topic in the existing encrypted download", selected.get());
-                AtomicReference<String> title = new AtomicReference<>();
-                deadline = SystemClock.elapsedRealtime() + 15_000;
-                do {
-                    scenario.onActivity(activity -> {
-                        View reader = activity.root.getChildAt(activity.root.getChildCount() - 1);
-                        if (reader instanceof WebView) title.set(((WebView) reader).getTitle());
-                    });
-                    if ("Offline fixture".equals(title.get())) break;
-                    SystemClock.sleep(100);
-                } while (SystemClock.elapsedRealtime() < deadline);
-                assertEquals("Offline fixture", title.get());
-                scenario.onActivity(activity -> {
-                    WebView reader = (WebView) activity.root.getChildAt(activity.root.getChildCount() - 1);
-                    assertEquals(SYSTEM.page + "#topic-3", reader.getUrl());
-                });
+                openDownloadedTopic(scenario, "Offline searchable fixture", "Offline fixture", SYSTEM.page + "#topic-3");
             }
             try (ActivityScenario<AccountPreviewActivity> account = ActivityScenario.launch(AccountPreviewActivity.class)) {
                 account.onActivity(activity -> {
@@ -219,6 +217,41 @@ public class ShortCaseOfflineInstrumentedTest {
         } finally {
             if (airplane == 0) shell("cmd connectivity airplane-mode disable");
         }
+    }
+
+    private static void openDownloadedTopic(ActivityScenario<ShortCaseBookActivity> scenario, String topicTitle,
+                                            String documentTitle, String expectedUrl) {
+        AtomicReference<Boolean> clicked = new AtomicReference<>(false);
+        long deadline = SystemClock.elapsedRealtime() + 15_000;
+        do {
+            scenario.onActivity(activity -> {
+                android.widget.ListView list = (android.widget.ListView) activity.root.getChildAt(activity.root.getChildCount() - 1);
+                int position = list.getHeaderViewsCount();
+                if (list.getCount() == position + 1 && list.getItemAtPosition(position) instanceof ShortCaseTopics.Topic
+                        && topicTitle.equals(((ShortCaseTopics.Topic) list.getItemAtPosition(position)).title)) {
+                    list.performItemClick(null, position, position);
+                    clicked.set(true);
+                }
+            });
+            if (!clicked.get()) SystemClock.sleep(100);
+        } while (!clicked.get() && SystemClock.elapsedRealtime() < deadline);
+        assertTrue("Expected downloaded topic " + topicTitle, clicked.get());
+
+        AtomicReference<String> title = new AtomicReference<>();
+        deadline = SystemClock.elapsedRealtime() + 15_000;
+        do {
+            scenario.onActivity(activity -> {
+                View view = activity.root.getChildAt(activity.root.getChildCount() - 1);
+                if (view instanceof WebView) title.set(((WebView) view).getTitle());
+            });
+            if (documentTitle.equals(title.get())) break;
+            SystemClock.sleep(100);
+        } while (SystemClock.elapsedRealtime() < deadline);
+        assertEquals(documentTitle, title.get());
+        scenario.onActivity(activity -> {
+            WebView view = (WebView) activity.root.getChildAt(activity.root.getChildCount() - 1);
+            assertEquals(expectedUrl, view.getUrl());
+        });
     }
 
     private static void tap(View root, String title) {

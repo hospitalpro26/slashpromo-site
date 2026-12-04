@@ -30,6 +30,7 @@ import java.util.Map;
 import java.util.concurrent.Future;
 
 public final class ShortCaseBookActivity extends ShortCaseScreen {
+    private static final int COLLECTIONS_PER_RANGE = 10;
     private static final String TITLE = "Short Cases in Clinical Medicine";
     private final Handler timer = new Handler(Looper.getMainLooper());
     private WebView reader;
@@ -228,7 +229,7 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
             String noun = collections ? (n == 1 ? " collection" : " collections") : (n == 1 ? " chapter" : " chapters");
             ShortCaseLibraryUi.row(rows, ShortCaseLibraryUi.group(section), n + noun, icon, ShortCaseLibraryUi.tint(icon), "", () -> {
                 group = section; groupQuery = ""; groupScroll = 0;
-                series = offlineMenu && !seriesAvailable(0) ? 1 : 0;
+                series = 0;
                 switchMenu(Menu.GROUP);
             });
         }
@@ -278,23 +279,7 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
         results.removeAllViews();
         String query = ShortCaseTopics.normalize(groupQuery);
         if (!downloads && group == ShortCaseChapter.Section.SYSTEM_WISE && query.isEmpty()) {
-            LinearLayout tabs = OwnerUi.row(this);
-            results.addView(tabs, -1, -2);
-            for (int i = 0; i < 2; i++) {
-                if (offlineMenu && !seriesAvailable(i)) continue;
-                final int part = i;
-                String range = i == 0 ? "1–10" : "11–20";
-                TextView tab = OwnerUi.text(this, range, 15, i == series ? 0xffffffff : ShortCaseLibraryUi.INK, true);
-                tab.setGravity(android.view.Gravity.CENTER); tab.setMinimumHeight(dp(48));
-                tab.setSelected(i == series);
-                tab.setContentDescription("Collections " + range);
-                OwnerUi.clickable(tab, i == series ? 0xff095e54 : 0xfff1efec, 10, 0, () -> {
-                    series = part; groupScroll = 0; directoryRows(results, false);
-                });
-                LinearLayout.LayoutParams param = new LinearLayout.LayoutParams(0, -2, 1);param.setMarginEnd(dp(6));
-                tabs.addView(tab, param);
-            }
-            OwnerUi.gap(results, 10);
+            collectionRanges(results);
         }
         LinearLayout list = ShortCaseLibraryUi.rows(results);
         int ordinal = 0;
@@ -302,7 +287,7 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
             if (!downloads && unit.section != group) continue;
             boolean system = unit.section == ShortCaseChapter.Section.SYSTEM_WISE;
             if (system) ordinal++;
-            if (!downloads && system && query.isEmpty() && (ordinal - 1) / 10 != series) continue;
+            if (!downloads && system && query.isEmpty() && (ordinal - 1) / COLLECTIONS_PER_RANGE != series) continue;
             boolean saved = offline.saved(grant, unit);
             if (offlineMenu && !saved) continue;
             String key = ShortCaseTopics.normalize(unit.title + (system ? " " + ordinal : ""));
@@ -322,13 +307,50 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
         if (list.getChildCount() == 0) OwnerUi.text(results, "No matches", 15, ShortCaseLibraryUi.MUTED, false);
     }
 
-    private boolean seriesAvailable(int part) {
-        int index = 0;
+    private void collectionRanges(LinearLayout results) {
+        List<Integer> available = new ArrayList<>();
+        int total = 0;
         for (ShortCaseChapter unit : ShortCaseChapter.values()) {
             if (unit.section != ShortCaseChapter.Section.SYSTEM_WISE) continue;
-            if (index++ / 10 == part && offline.saved(grant, unit)) return true;
+            int range = total++ / COLLECTIONS_PER_RANGE;
+            if (offlineMenu && !offline.saved(grant, unit)) continue;
+            if (available.isEmpty() || available.get(available.size() - 1) != range) available.add(range);
         }
-        return false;
+        if (available.isEmpty()) return;
+        if (!available.contains(series)) series = available.get(0);
+
+        android.content.res.Configuration config = getResources().getConfiguration();
+        int minWidth = Math.round(68 * Math.max(1f, config.fontScale));
+        int columns = Math.max(1, Math.min(available.size(), (config.screenWidthDp - 32) / minWidth));
+        LinearLayout tabs = null;
+        for (int index = 0; index < available.size(); index++) {
+            if (index % columns == 0) {
+                if (index > 0) OwnerUi.gap(results, 4);
+                tabs = OwnerUi.row(this);
+                tabs.setWeightSum(columns);
+                results.addView(tabs, -1, -2);
+            }
+            int part = available.get(index);
+            int first = part * COLLECTIONS_PER_RANGE + 1;
+            int last = Math.min(total, first + COLLECTIONS_PER_RANGE - 1);
+            String range = first == last ? String.valueOf(first) : first + "–" + last;
+            boolean selected = part == series;
+            TextView tab = OwnerUi.text(this, range, 15, selected ? 0xffffffff : ShortCaseLibraryUi.INK, true);
+            tab.setGravity(android.view.Gravity.CENTER);
+            tab.setMinimumHeight(dp(48));
+            tab.setSelected(selected);
+            tab.setContentDescription((first == last ? "Collection " : "Collections ") + range);
+            OwnerUi.clickable(tab, selected ? 0xff095e54 : 0xfff1efec, 10, 0, () -> {
+                series = part;
+                groupScroll = 0;
+                directoryRows(results, false);
+                ((ScrollView) body.getParent()).scrollTo(0, 0);
+            });
+            LinearLayout.LayoutParams param = new LinearLayout.LayoutParams(0, -2, 1);
+            if (index % columns > 0) param.setMarginStart(dp(4));
+            tabs.addView(tab, param);
+        }
+        OwnerUi.gap(results, 10);
     }
 
     private void manage(ShortCaseChapter unit) {
