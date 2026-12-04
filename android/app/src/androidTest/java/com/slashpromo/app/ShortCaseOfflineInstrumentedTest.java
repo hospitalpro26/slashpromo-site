@@ -47,7 +47,9 @@ public class ShortCaseOfflineInstrumentedTest {
     private static byte[] fixture() {
         byte[] payload = new byte[300_000];
         Arrays.fill(payload, (byte) ' ');
-        byte[] html = "<!doctype html><title>Offline fixture</title><h1>Synthetic study chapter</h1>".getBytes(StandardCharsets.UTF_8);
+        byte[] html = ("<!doctype html><title>Offline fixture</title><h1>Synthetic study chapter</h1>"
+                + "<section class='topic' id='topic-3'><nav><small>p. 6</small></nav>"
+                + "<header><h2>Offline searchable fixture</h2></header></section>").getBytes(StandardCharsets.UTF_8);
         System.arraycopy(html, 0, payload, 0, html.length);
         return payload;
     }
@@ -131,8 +133,25 @@ public class ShortCaseOfflineInstrumentedTest {
                 scenario.onActivity(activity -> {
                     assertNotNull(find(activity.root, "Read offline"));
                     assertNull(find(activity.root, "Read online"));
-                    assertTrue(find(activity.root, "Read offline").performClick());
+                    assertTrue(find(activity.root, "Search the book").performClick());
                 });
+                AtomicReference<Boolean> selected = new AtomicReference<>(false);
+                deadline = SystemClock.elapsedRealtime() + 15_000;
+                do {
+                    scenario.onActivity(activity -> {
+                        View item = find(activity.dialog.getWindow().getDecorView(), "Offline searchable fixture");
+                        if (item != null) {
+                            android.view.ViewParent parent = item.getParent();
+                            while (parent != null && !(parent instanceof android.widget.ListView)) parent = parent.getParent();
+                            assertNotNull(parent);
+                            android.widget.ListView list = (android.widget.ListView) parent;
+                            list.performItemClick(list.getChildAt(0), 0, 0);
+                            selected.set(true);
+                        }
+                    });
+                    if (!selected.get()) SystemClock.sleep(100);
+                } while (!selected.get() && SystemClock.elapsedRealtime() < deadline);
+                assertTrue("Search should find and open the topic in the existing encrypted download", selected.get());
                 AtomicReference<String> title = new AtomicReference<>();
                 deadline = SystemClock.elapsedRealtime() + 15_000;
                 do {
@@ -144,6 +163,10 @@ public class ShortCaseOfflineInstrumentedTest {
                     SystemClock.sleep(100);
                 } while (SystemClock.elapsedRealtime() < deadline);
                 assertEquals("Offline fixture", title.get());
+                scenario.onActivity(activity -> {
+                    WebView reader = (WebView) activity.root.getChildAt(activity.root.getChildCount() - 1);
+                    assertEquals(SYSTEM.page + "#topic-3", reader.getUrl());
+                });
             }
             try (ActivityScenario<AccountPreviewActivity> account = ActivityScenario.launch(AccountPreviewActivity.class)) {
                 account.onActivity(activity -> {

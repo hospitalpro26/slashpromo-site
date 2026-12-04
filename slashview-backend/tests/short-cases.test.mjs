@@ -12,7 +12,8 @@ const ownerApi='/v1/owner/short-cases', readerApi='/v1/short-cases';
 const chapter=readerApi+'/content/cardiovascular.html';
 const others=['general-examination','respiratory','abdomen','haematology','endocrinology','nephrology','neurology','rheumatology',
  'eye','dermatology','miscellaneous','data-interpretation','imaging','ecg-foundations','ecg-tracings','pictures','instruments',
- 'system-hepatobiliary','system-gastrointestinal','system-peripheral-vascular','system-lymphatic','system-neuromuscular'];
+ 'system-hepatobiliary','system-gastrointestinal','system-peripheral-vascular','system-lymphatic','system-neuromuscular',
+ 'system-pleural','system-valvular','system-thyroid','system-renal-urinary','system-retinal'];
 const pathFor=id=>readerApi+'/content/'+id+'.html';
 
 test('an account-bound code must be redeemed and separately approved before any private bytes are returned',async t=>{
@@ -98,4 +99,52 @@ test('private routes reuse verified installations, membership and owner settings
  assert.equal((await call(env,readerApi+'/access',undefined,expired.auth)).status,403);
  env.REVIEW_ADMIN_ENABLED='false';
  assert.equal((await call(env,ownerApi,undefined,owner.auth)).status,403);
+});
+
+test('the complete private topic index uses the book grant and returns only the staged JSON',async t=>{
+ const {db,env,member}=setup();t.after(()=>db.close());
+ const owner=await member('owner@example.test');
+ const reader=await member('reader@example.test');
+ const other=await member('other@example.test');
+ const route=readerApi+'/topics';
+ const ownerChange=(action,expectedRevision)=>call(env,ownerApi+'/'+action,{accountId:reader.id,expectedRevision},owner.auth);
+ const get=auth=>call(env,route,undefined,auth);
+ assert.equal((await get()).status,401);
+ assert.equal((await get(reader.auth)).status,403);
+ const issued=await ownerChange('issue',0);
+ const pending=await call(env,readerApi+'/request',{code:issued.body.code},reader.auth);
+ assert.equal(pending.body.status,'pending');
+ assert.equal((await get(reader.auth)).status,403);
+ assert.equal((await ownerChange('approve',pending.body.revision)).body.status,'approved');
+ assert.equal((await get(reader.auth)).status,503);
+
+ const dir=mkdtempSync(join(tmpdir(),'slashview-topic-index-'));
+ t.after(()=>rmSync(dir,{recursive:true,force:true}));
+ const ids=['cardiovascular',...others];
+ const chapters=ids.map(id=>({id,topics:[{anchor:'topic-0',title:'Synthetic '+id,pages:'pp. 1–2'}]}));
+ const file=join(dir,'short-case-topics.json');
+ const importer=fileURLToPath(new URL('../../scripts/stage-slashview-short-cases.mjs',import.meta.url));
+ const stage=()=>spawnSync(process.execPath,[importer,file]);
+ writeFileSync(file,JSON.stringify({chapters:chapters.slice(1)}));
+ assert.notEqual(stage().status,0);
+ const bytes=Buffer.from(JSON.stringify({chapters}));
+ writeFileSync(file,bytes);
+ const result=stage();
+ assert.equal(result.status,0,result.stderr.toString());
+ db.exec(result.stdout.toString());
+ db.exec(result.stdout.toString());
+
+ const response=await worker.fetch(new Request('https://example.test'+route,{headers:reader.auth}),env);
+ assert.equal(response.status,200);
+ assert.equal(response.headers.get('Content-Type'),'application/json; charset=utf-8');
+ assert.equal(response.headers.get('Cache-Control'),'no-store');
+ assert.equal(response.headers.get('X-Slashview-Chapter-SHA256'),createHash('sha256').update(bytes).digest('hex'));
+ assert.equal(response.headers.get('X-Slashview-Chapter-Bytes'),String(bytes.length));
+ assert.deepEqual(Buffer.from(await response.arrayBuffer()),bytes);
+ assert.equal((await get(other.auth)).status,403);
+ assert.equal((await get({Authorization:reader.auth.Authorization})).status,401);
+ assert.equal((await call(env,readerApi+'/content/short-case-topics.json',undefined,reader.auth)).status,404);
+ assert.equal((await call(env,route,{},reader.auth)).status,405);
+ assert.equal((await ownerChange('revoke',3)).body.status,'revoked');
+ assert.equal((await get(reader.auth)).status,403);
 });
