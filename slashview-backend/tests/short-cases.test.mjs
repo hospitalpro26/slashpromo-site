@@ -10,7 +10,8 @@ import {setup,call,worker} from './account-fixture.mjs';
 
 const ownerApi='/v1/owner/short-cases', readerApi='/v1/short-cases';
 const chapter=readerApi+'/content/cardiovascular.html';
-const others=['respiratory','abdomen','haematology','endocrinology','nephrology','neurology','rheumatology'];
+const others=['respiratory','abdomen','haematology','endocrinology','nephrology','neurology','rheumatology',
+ 'eye','dermatology','miscellaneous','data-interpretation','imaging'];
 const pathFor=id=>readerApi+'/content/'+id+'.html';
 
 test('an account-bound code must be redeemed and separately approved before any private bytes are returned',async t=>{

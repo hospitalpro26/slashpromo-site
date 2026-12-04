@@ -9,6 +9,7 @@ with ZipFile(sys.argv[1]) as apk:
     ) or name.rsplit("/", 1)[-1].casefold() in {
         "cardiovascular.html", "respiratory.html", "abdomen.html", "haematology.html",
         "endocrinology.html", "nephrology.html", "neurology.html", "rheumatology.html",
+        "eye.html", "dermatology.html", "miscellaneous.html", "data-interpretation.html", "imaging.html",
     }]
 if leaked:
     sys.exit(f"Study material found in APK: {', '.join(leaked)}")
