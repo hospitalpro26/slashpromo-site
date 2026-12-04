@@ -41,7 +41,23 @@ enum ShortCaseChapter {
     CRANIAL_NERVES("system-cranial-nerves", "Cranial nerves and eye movements", Section.SYSTEM_WISE),
     MOVEMENT_ATAXIA("system-movement-ataxia", "Movement disorders and ataxia", Section.SYSTEM_WISE),
     INFLAMMATORY_ARTHRITIS("system-inflammatory-arthritis", "Inflammatory arthritis", Section.SYSTEM_WISE),
-    INFLAMMATORY_SKIN("system-inflammatory-skin", "Inflammatory and blistering skin disorders", Section.SYSTEM_WISE);
+    INFLAMMATORY_SKIN("system-inflammatory-skin", "Inflammatory and blistering skin disorders", Section.SYSTEM_WISE),
+    EXAMINATION_FOUNDATIONS("system-examination-foundations", "Examination by system", Section.SYSTEM_WISE),
+    MYOCARDIAL_PERICARDIAL("system-myocardial-pericardial", "Myocardial and pericardial disease", Section.SYSTEM_WISE),
+    LUNG_PARENCHYMA("system-lung-parenchyma", "Parenchymal lung disease", Section.SYSTEM_WISE),
+    THORACIC_IMAGING("system-thoracic-imaging", "Thoracic masses and chest radiographs", Section.SYSTEM_WISE),
+    ABDOMINAL_FINDINGS("system-abdominal-findings", "Abdominal masses, ascites and jaundice", Section.SYSTEM_WISE),
+    HAEMOSTASIS("system-haemostasis", "Purpura and haematology interpretation", Section.SYSTEM_WISE),
+    CENTRAL_NEUROLOGY("system-central-neurology", "Spinal cord and cerebral localisation", Section.SYSTEM_WISE),
+    AUTOIMMUNE_VASCULITIS("system-autoimmune-vasculitis", "Connective tissue disease and vasculitis", Section.SYSTEM_WISE),
+    BONE_JOINT("system-bone-joint", "Bone and joint signs", Section.SYSTEM_WISE),
+    GENETIC_ENDOCRINE("system-genetic-endocrine", "Genetic syndromes and reproductive endocrinology", Section.SYSTEM_WISE),
+    SKIN_INFECTIONS("system-skin-infections", "Cutaneous and mucosal infections", Section.SYSTEM_WISE),
+    SKIN_HAIR("system-skin-hair", "Skin, hair, nail changes and tumours", Section.SYSTEM_WISE),
+    HEAD_NECK_SIGNS("system-head-neck-signs", "Head, neck and eye signs", Section.SYSTEM_WISE),
+    ECG_INTERPRETATION("system-ecg-interpretation", "ECG interpretation and practice", Section.SYSTEM_WISE),
+    CSF_IMAGING("system-csf-imaging", "CSF, CT and MRI interpretation", Section.SYSTEM_WISE),
+    BEDSIDE_INSTRUMENTS("system-bedside-instruments", "Bedside instruments and emergency equipment", Section.SYSTEM_WISE);
 
     enum Section {
         SHORT_CASES("Section A · Short Cases"),

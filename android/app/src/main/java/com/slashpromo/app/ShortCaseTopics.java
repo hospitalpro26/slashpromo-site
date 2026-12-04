@@ -27,14 +27,26 @@ final class ShortCaseTopics {
 
     static final class Topic {
         final ShortCaseChapter chapter;
-        final String anchor, title, pages, titleKey, searchKey;
+        final String anchor, title, displayTitle, pages, titleKey, searchKey;
         Topic(ShortCaseChapter chapter, String anchor, String title, String pages) {
             this.chapter = chapter;
             this.anchor = anchor;
             this.title = title;
             this.pages = pages;
-            titleKey = normalize(title);
+            displayTitle = collectionHeading(chapter, anchor, title);
+            titleKey = normalize(displayTitle);
             searchKey = titleKey + " " + normalize(chapter.title);
+        }
+
+        private static String collectionHeading(ShortCaseChapter chapter, String anchor, String title) {
+            if (chapter.section != ShortCaseChapter.Section.SYSTEM_WISE || !"Introduction".equalsIgnoreCase(title))
+                return title;
+            // A curated topic keeps its original chapter ID before its original topic anchor.
+            int separator = anchor.lastIndexOf("-topic-");
+            if (separator < 1) return title;
+            ShortCaseChapter source = ShortCaseChapter.byId(anchor.substring(0, separator));
+            return source == null || source.section == ShortCaseChapter.Section.SYSTEM_WISE
+                    ? title : source.title + " · " + title;
         }
     }
 

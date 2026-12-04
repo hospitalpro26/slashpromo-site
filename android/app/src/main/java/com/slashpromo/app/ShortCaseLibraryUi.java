@@ -180,23 +180,29 @@ final class ShortCaseLibraryUi {
     }
 
     static int icon(ShortCaseChapter unit) {
-        String name=unit.id;
-        if(name.contains("congenital")||name.contains("valvular")||name.equals("cardiovascular"))return R.drawable.sc_heart;
-        if(name.contains("rhythm")||name.startsWith("ecg"))return R.drawable.sc_interpretations;
-        if(name.contains("gastro")||name.equals("abdomen"))return R.drawable.sc_gut;
-        if(name.contains("hepato"))return R.drawable.sc_liver;
-        if(name.contains("lymph"))return R.drawable.sc_lymph;
-        if(name.contains("vascular"))return R.drawable.sc_artery;
-        if(name.contains("pleural")||name.contains("airway")||name.equals("respiratory"))return R.drawable.sc_lung;
-        if(name.contains("renal")||name.equals("nephrology"))return R.drawable.sc_kidney;
-        if(name.contains("retina")||name.equals("eye"))return R.drawable.sc_eye;
-        if(name.contains("thyroid")||name.contains("pituitary")||name.equals("endocrinology"))return R.drawable.sc_thyroid;
-        if(name.contains("anaemia")||name.contains("diabetes")||name.equals("haematology"))return R.drawable.sc_blood;
-        if(name.contains("arthritis")||name.equals("rheumatology"))return R.drawable.sc_joint;
-        if(name.contains("skin")||name.equals("dermatology"))return R.drawable.sc_skin;
-        if(name.contains("nerve"))return R.drawable.sc_nerve;
-        if(name.contains("neuro")||name.contains("movement"))return R.drawable.sc_neuron;
-        return unit.section==ShortCaseChapter.Section.INTERPRETATIONS?R.drawable.sc_interpretations:R.drawable.sc_clinical;
+        switch (unit) {
+            case CARDIOVASCULAR: case CONGENITAL_HEART: case VALVULAR: case MYOCARDIAL_PERICARDIAL:
+                return R.drawable.sc_heart;
+            case ECG_FOUNDATIONS: case ECG_TRACINGS: case RHYTHM_CONDUCTION: case ECG_INTERPRETATION:
+            case CSF_IMAGING: case BEDSIDE_INSTRUMENTS:
+                return R.drawable.sc_interpretations;
+            case ABDOMEN: case GASTROINTESTINAL: case ABDOMINAL_FINDINGS: return R.drawable.sc_gut;
+            case HEPATOBILIARY: return R.drawable.sc_liver;
+            case LYMPHATIC: return R.drawable.sc_lymph;
+            case PERIPHERAL_VASCULAR: case AUTOIMMUNE_VASCULITIS: return R.drawable.sc_artery;
+            case RESPIRATORY: case PLEURAL: case OBSTRUCTIVE_AIRWAYS: case LUNG_PARENCHYMA: case THORACIC_IMAGING:
+                return R.drawable.sc_lung;
+            case NEPHROLOGY: case RENAL_URINARY: return R.drawable.sc_kidney;
+            case EYE: case RETINAL: case HEAD_NECK_SIGNS: return R.drawable.sc_eye;
+            case ENDOCRINOLOGY: case THYROID: case PITUITARY_ADRENAL: case GENETIC_ENDOCRINE: return R.drawable.sc_thyroid;
+            case HAEMATOLOGY: case ANAEMIA_MARROW: case DIABETES: case HAEMOSTASIS: return R.drawable.sc_blood;
+            case RHEUMATOLOGY: case INFLAMMATORY_ARTHRITIS: case BONE_JOINT: return R.drawable.sc_joint;
+            case DERMATOLOGY: case INFLAMMATORY_SKIN: case SKIN_INFECTIONS: case SKIN_HAIR: return R.drawable.sc_skin;
+            case CRANIAL_NERVES: return R.drawable.sc_nerve;
+            case NEUROLOGY: case NEUROMUSCULAR: case MOVEMENT_ATAXIA: case CENTRAL_NEUROLOGY: return R.drawable.sc_neuron;
+            default: return unit.section == ShortCaseChapter.Section.INTERPRETATIONS
+                    ? R.drawable.sc_interpretations : R.drawable.sc_clinical;
+        }
     }
 
     static int tint(int icon) {

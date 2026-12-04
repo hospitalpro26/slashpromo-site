@@ -134,7 +134,7 @@ final class ShortCaseSearchDialog {
             ShortCaseTopics.Topic item = getItem(index);
             TextView title = row.findViewById(android.R.id.text1);
             TextView detail = row.findViewById(android.R.id.text2);
-            title.setText(item.title);
+            title.setText(item.displayTitle);
             String source = item.chapter.title + (item.chapter.section == ShortCaseChapter.Section.SYSTEM_WISE ? " · System-wise" : "");
             detail.setText(item.pages.isEmpty() ? source : source + " · " + item.pages);
             return row;
