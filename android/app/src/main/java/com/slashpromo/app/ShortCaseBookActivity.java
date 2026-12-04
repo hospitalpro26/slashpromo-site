@@ -1,5 +1,6 @@
 package com.slashpromo.app;
 
+import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
@@ -23,20 +24,16 @@ import java.util.Map;
 
 public final class ShortCaseBookActivity extends ShortCaseScreen {
     private static final String TITLE = "Short Cases in Clinical Medicine";
-    static final String PAGE = "https://appassets.androidplatform.net/short-cases/cardiovascular";
     private final Handler timer = new Handler(Looper.getMainLooper());
     private WebView reader;
     private volatile Chapter chapter;
-    private String returningSession = "", returningFragment = "";
-    private int returningScroll;
+    private String approvedAccount = "", returningSession = "";
+    private ReadingPlace pausedPlace;
 
     @Override protected void onStop() {
         if (reader != null && chapter != null) {
+            pausedPlace = rememberPlace();
             returningSession = chapter.token;
-            String url = reader.getUrl();
-            Uri uri = url == null ? null : Uri.parse(url);
-            returningFragment = localPage(uri) && uri.getEncodedFragment() != null ? "#" + uri.getEncodedFragment() : "";
-            returningScroll = reader.getScrollY();
         }
         super.onStop();
     }
@@ -46,23 +43,33 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
         message("Checking book access…");
         call(ShortCaseService.ACCESS, null, result -> {
             if (result == null || !result.ok()) { retry(failure(result)); return; }
-            showAccess(result.body.optString("status"));
+            showAccess(result.body.optString("status"), result.body.optString("accountId"));
         });
     }
 
-    private void showAccess(String status) {
+    private void showAccess(String status, String accountId) {
         screen(TITLE);
-        if (!"approved".equals(status) || !returningSession.equals(client.session())) returningSession = "";
+        approvedAccount = "approved".equals(status) && accountId.matches("[a-f0-9]{32}") ? accountId : "";
+        if (!"approved".equals(status) || !returningSession.equals(client.session())) pausedPlace = null;
         LinearLayout card = OwnerUi.card(body);
         OwnerUi.text(card, "ABM Abdullah", 21, OwnerUi.INK, true);
         OwnerUi.text(card, "Sixth Edition", 15, OwnerUi.MUTED, false);
         switch (status) {
             case "approved":
-                if (!returningSession.isEmpty() && returningSession.equals(client.session())) {
-                    openChapter(); return;
+                if (pausedPlace != null) {
+                    ReadingPlace returning = pausedPlace;
+                    pausedPlace = null;
+                    openChapter(returning);
+                    return;
+                }
+                ReadingPlace saved = ReadingPlace.load(bookmarks(), approvedAccount);
+                if (saved != null) {
+                    OwnerUi.button(body, "Continue reading · " + saved.system.title, true, () -> openChapter(saved));
                 }
                 OwnerUi.text(body, "Systems", 20, OwnerUi.INK, true);
-                OwnerUi.button(body, "Cardiovascular System", true, this::openChapter);
+                for (ShortCaseChapter system : ShortCaseChapter.values()) {
+                    OwnerUi.button(body, system.title, false, () -> openChapter(new ReadingPlace(system, "", 0)));
+                }
                 break;
             case "pending":
                 OwnerUi.text(body, "Awaiting owner approval", 20, OwnerUi.INK, true);
@@ -89,7 +96,7 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
                     call(ShortCaseService.REQUEST, ShortCaseService.changes("code", value), result -> {
                         if (result == null || !result.ok()) { message(failure(result)); return; }
                         code.setText("");
-                        showAccess(result.body.optString("status"));
+                        showAccess(result.body.optString("status"), result.body.optString("accountId"));
                     });
                 });
                 OwnerUi.button(body, "Check access", false, this::refresh);
@@ -120,19 +127,65 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
 
     @Override public void onBackPressed() {
         if (reader != null && reader.canGoBack()) { reader.goBack(); return; }
-        if (reader != null) { refresh(); return; }
-        super.onBackPressed();
+        navigateUp();
     }
 
-    static boolean localPage(Uri uri) {
-        return uri != null && PAGE.equals(uri.buildUpon().fragment(null).build().toString());
+    @Override void navigateUp() {
+        if (reader == null) { super.onBackPressed(); return; }
+        rememberPlace();
+        refresh();
     }
 
-    private void openChapter() {
+    private SharedPreferences bookmarks() {
+        return getSharedPreferences("short_case_reading_places", MODE_PRIVATE);
+    }
+
+    private ReadingPlace rememberPlace() {
+        ReadingPlace place = chapter.openedAt;
+        String url = reader.getUrl();
+        if (chapter.loaded && url != null) {
+            Uri uri = Uri.parse(url);
+            if (place.system.contains(uri)) {
+                place = new ReadingPlace(place.system, uri.getEncodedFragment(), reader.getScrollY());
+                place.save(bookmarks(), approvedAccount);
+            }
+        }
+        return place;
+    }
+
+    /** A local bookmark contains only an allowlisted chapter/anchor and scroll offset. */
+    static final class ReadingPlace {
+        final ShortCaseChapter system;
+        final String anchor;
+        final int offset;
+
+        ReadingPlace(ShortCaseChapter system, String anchor, int offset) {
+            this.system = system;
+            this.anchor = anchor != null && anchor.matches("[A-Za-z0-9_-]{1,100}") ? anchor : "";
+            this.offset = Math.max(0, offset);
+        }
+
+        String location() { return anchor.isEmpty() ? system.page : system.page + "#" + anchor; }
+
+        void save(SharedPreferences prefs, String account) {
+            if (account.isEmpty()) return;
+            prefs.edit().putString(account + ".system", system.id).putString(account + ".anchor", anchor)
+                    .putInt(account + ".offset", offset).apply();
+        }
+
+        static ReadingPlace load(SharedPreferences prefs, String account) {
+            if (account.isEmpty()) return null;
+            ShortCaseChapter system = ShortCaseChapter.byId(prefs.getString(account + ".system", ""));
+            if (system == null) return null;
+            return new ReadingPlace(system, prefs.getString(account + ".anchor", ""), prefs.getInt(account + ".offset", 0));
+        }
+    }
+
+    private void openChapter(ReadingPlace place) {
         if (busy) return;
         String token = client.session();
         if (token.isEmpty()) { signIn(); return; }
-        screen("Cardiovascular System");
+        screen(place.system.title);
         message("Opening the chapter…");
         root.removeViewAt(root.getChildCount() - 1);
         reader = new WebView(this);
@@ -149,14 +202,12 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
         settings.setSupportZoom(true);
         settings.setBuiltInZoomControls(true);
         settings.setDisplayZoomControls(false);
-        boolean returning = token.equals(returningSession);
-        Chapter active = new Chapter(token, returning ? returningScroll : 0);
-        String location = PAGE + (returning ? returningFragment : "");
+        Chapter active = new Chapter(token, place);
         returningSession = "";
         chapter = active;
         reader.setWebViewClient(new ChapterNavigation(active));
         root.addView(reader, new LinearLayout.LayoutParams(-1, 0, 1));
-        reader.loadUrl(location);
+        reader.loadUrl(place.location());
         timer.postDelayed(() -> verifyOpenChapter(active), 60_000);
     }
 
@@ -167,7 +218,7 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
             if (active != chapter) return;
             if (result == null || !result.ok()) { retry(failure(result)); return; }
             String status = result.body.optString("status");
-            if (!status.equals("approved")) { showAccess(status); return; }
+            if (!status.equals("approved")) { showAccess(status, ""); return; }
             timer.postDelayed(() -> verifyOpenChapter(active), 60_000);
         });
     }
@@ -178,13 +229,13 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
         ChapterNavigation(Chapter value) { source = value; }
 
         @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-            return !request.isForMainFrame() || !localPage(request.getUrl());
+            return !request.isForMainFrame() || !source.openedAt.system.contains(request.getUrl());
         }
 
         @Override public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
             Uri uri = request.getUrl();
             if ("data".equals(uri.getScheme()) && !request.isForMainFrame()) return null;
-            if (request.isForMainFrame() && localPage(uri) && source == chapter) {
+            if (request.isForMainFrame() && source.openedAt.system.contains(uri) && source == chapter) {
                 try {
                     InputStream stream = source.open();
                     Map<String, String> headers = new HashMap<>();
@@ -201,8 +252,9 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
         }
 
         @Override public void onPageFinished(WebView view, String url) {
-            if (source == chapter && localPage(Uri.parse(url))) {
+            if (source == chapter && source.openedAt.system.contains(Uri.parse(url))) {
                 message("");
+                source.loaded = true;
                 int offset = source.scrollToRestore;
                 source.scrollToRestore = 0;
                 if (offset > 0) view.post(() -> { if (source == chapter) view.scrollTo(0, offset); });
@@ -227,15 +279,18 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
         private InputStream openStream;
         private boolean closed;
 
+        final ReadingPlace openedAt;
+        boolean loaded;
         int scrollToRestore;
 
-        Chapter(String token, int scrollToRestore) {
+        Chapter(String token, ReadingPlace place) {
             this.token = token;
-            this.scrollToRestore = scrollToRestore;
+            this.openedAt = place;
+            this.scrollToRestore = place.offset;
         }
 
         InputStream open() throws IOException {
-            InputStream remote = ShortCaseService.openChapter(client, token);
+            InputStream remote = ShortCaseService.openChapter(client, token, openedAt.system);
             synchronized (this) {
                 if (closed || this != chapter) { remote.close(); throw new IOException("Reader closed"); }
                 openStream = remote;

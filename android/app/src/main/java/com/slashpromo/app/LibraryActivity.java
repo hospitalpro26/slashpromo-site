@@ -620,15 +620,17 @@ public final class LibraryActivity extends Activity {
     }
 
     private void examMenu() {
-        studyScreen("Exam", "Library menu", this::home);
-        addResumeStation();
-        button("FCPS II TOACS", this::toacsMenu);
-        menuCard("Short Cases in Clinical Medicine", "ABM Abdullah · Sixth Edition",
-                () -> startActivity(new Intent(this, ShortCaseBookActivity.class)), true);
-        button("Diagnostic Criteria", this::diagnosticCriteria);
-        button("Tuberculosis", this::tuberculosisMenu);
-        menuCard("Hepatology", "Viral hepatitis · Liver disease · Procedures · Exam practice", this::hepatologyMenu, true);
-        button("FCPS-II Clinical", this::clinicalMenu);
+        endReading();
+        generation++;
+        prepareLibraryLayout();
+        studyBack = this::home;
+        ExamMenuView menu = new ExamMenuView(this, studyBack);
+        body = menu.content;
+        setContentView(menu);
+        applySafeArea(menu);
+        addResumeStation(menu::resume);
+        menu.sections(this::toacsMenu, () -> startActivity(new Intent(this, ShortCaseBookActivity.class)),
+                this::diagnosticCriteria, this::tuberculosisMenu, this::hepatologyMenu, this::clinicalMenu);
     }
 
     private void clinicalMenu() {
@@ -1681,13 +1683,16 @@ public final class LibraryActivity extends Activity {
     private static final String TOACS_RESUME = "offlineStudy.toacsResume.";
 
     private void addResumeStation() {
+        addResumeStation((location, open) -> menuCard("Resume station", location, open, true));
+    }
+
+    private void addResumeStation(java.util.function.BiConsumer<String, Runnable> show) {
         String section = prefs().getString(TOACS_RESUME + "section", "");
         String stationId = prefs().getString(TOACS_RESUME + "id", "");
         if (section.isEmpty() || stationId.isEmpty()) return;
         ToacsCategory category = ToacsCategory.fromId(section);
         int question = prefs().getInt(TOACS_RESUME + "question", 0) + 1;
-        menuCard("Resume station", category.title + " · Question " + question,
-                () -> resumeStation(category, stationId), true);
+        show.accept(category.title + " · Question " + question, () -> resumeStation(category, stationId));
     }
 
     private void resumeStation(ToacsCategory category, String stationId) {
@@ -2337,7 +2342,14 @@ public final class LibraryActivity extends Activity {
         });
         root.requestApplyInsets();
     }
-    private void layout(){studyBack=null;applyReaderBrightness(false);setFullscreen(false);releaseBitmap();ScrollView sc=new ScrollView(this);body=new LinearLayout(this);body.setOrientation(1);body.setPadding(dp(16),dp(16),dp(16),dp(16));sc.addView(body);setContentView(sc);applySafeArea(sc);}
+    private void prepareLibraryLayout() {
+        studyBack = null;
+        applyReaderBrightness(false);
+        setFullscreen(false);
+        releaseBitmap();
+    }
+
+    private void layout(){prepareLibraryLayout();ScrollView sc=new ScrollView(this);body=new LinearLayout(this);body.setOrientation(1);body.setPadding(dp(16),dp(16),dp(16),dp(16));sc.addView(body);setContentView(sc);applySafeArea(sc);}
     private void brandHeader(){
         ImageView logo=new ImageView(this);logo.setImageResource(R.drawable.ic_launcher);logo.setContentDescription("Slashview open book logo");body.addView(logo,new LinearLayout.LayoutParams(-1,dp(96)));
         TextView brand=label("Slashview",32);brand.setGravity(Gravity.CENTER);brand.setTypeface(null,android.graphics.Typeface.BOLD);

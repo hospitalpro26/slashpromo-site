@@ -54,6 +54,8 @@ abstract class ShortCaseScreen extends Activity {
         if (root != null) root.removeAllViews();
     }
 
+    void navigateUp() { onBackPressed(); }
+
     void screen(String title) {
         clearContent();
         generation++;
@@ -64,7 +66,7 @@ abstract class ShortCaseScreen extends Activity {
         LinearLayout toolbar = OwnerUi.row(this);
         toolbar.setPadding(dp(6), dp(2), dp(12), dp(2));
         toolbar.setBackgroundColor(OwnerUi.WHITE);
-        toolbar.addView(OwnerUi.iconButton(this, "back", "Back", this::onBackPressed), dp(48), dp(48));
+        toolbar.addView(OwnerUi.iconButton(this, "back", "Back", this::navigateUp), dp(48), dp(48));
         OwnerUi.text(toolbar, title, 18, OwnerUi.INK, true);
         root.addView(toolbar, -1, -2);
         notice = OwnerUi.text(this, "", 14, OwnerUi.INK, false);

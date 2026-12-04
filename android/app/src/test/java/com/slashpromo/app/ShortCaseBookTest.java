@@ -1,10 +1,12 @@
 package com.slashpromo.app;
 
 import android.app.Application;
+import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Looper;
 import android.view.View;
 import android.view.ViewGroup;
+import android.webkit.WebView;
 import android.widget.TextView;
 import java.util.concurrent.TimeUnit;
 import org.json.JSONObject;
@@ -32,9 +34,12 @@ public class ShortCaseBookTest {
         assertTrue(ShortCaseService.isJsonPath(ShortCaseService.listPath(false, "", id)));
         assertFalse(ShortCaseService.isJsonPath(ShortCaseService.OWNER + "?after=bad"));
         assertFalse(ShortCaseService.isJsonPath(ShortCaseService.OWNER + "/issue/other"));
-        assertTrue(ShortCaseBookActivity.localPage(Uri.parse(ShortCaseBookActivity.PAGE + "#case-15")));
-        assertFalse(ShortCaseBookActivity.localPage(Uri.parse(ShortCaseBookActivity.PAGE + "?redirect=outside")));
-        assertFalse(ShortCaseBookActivity.localPage(Uri.parse("https://example.org/#case-15")));
+        for (ShortCaseChapter chapter : ShortCaseChapter.values()) {
+            assertTrue(chapter.contains(Uri.parse(chapter.page + "#topic-15")));
+            assertFalse(chapter.contains(Uri.parse(chapter.page + "?redirect=outside")));
+            assertFalse(chapter.contains(Uri.parse("https://example.org/#topic-15")));
+        }
+        assertFalse(ShortCaseChapter.RESPIRATORY.contains(Uri.parse(ShortCaseChapter.CARDIOVASCULAR.page)));
     }
 
     @Test public void memberApprovalIsCheckedAgainAfterLeavingScreen() throws Exception {
@@ -44,6 +49,7 @@ public class ShortCaseBookTest {
         try {
             finishRequest(member);
             assertTrue(contains(member.root, "Awaiting owner approval"));
+            assertFalse(contains(member.root, "Respiratory System"));
             assertFalse(contains(member.root, "Cardiovascular System"));
             controller.pause().stop();
             assertEquals(0, member.root.getChildCount());
@@ -51,6 +57,7 @@ public class ShortCaseBookTest {
             controller.restart().start().resume();
             finishRequest(member);
             assertTrue(contains(member.root, "Cardiovascular System"));
+            assertTrue(contains(member.root, "Respiratory System"));
             assertFalse(contains(member.root, "Request access"));
             controller.pause().stop();
             Transport.status = "revoked";
@@ -58,6 +65,33 @@ public class ShortCaseBookTest {
             finishRequest(member);
             assertFalse(contains(member.root, "Cardiovascular System"));
             assertTrue(contains(member.root, "Request access"));
+            assertFalse(contains(member.root, "Respiratory System"));
+        } finally { controller.pause().stop().destroy(); }
+    }
+
+    @Test public void savedPositionIsScopedToTheApprovedAccountAndSystem() throws Exception {
+        Transport.status = "approved";
+        ActivityController<ShortCaseBookActivity> controller = Robolectric.buildActivity(ShortCaseBookActivity.class);
+        ShortCaseBookActivity member = controller.create().get();
+        SharedPreferences prefs = member.getSharedPreferences("short_case_reading_places", 0);
+        ShortCaseBookActivity.ReadingPlace saved = new ShortCaseBookActivity.ReadingPlace(
+                ShortCaseChapter.RESPIRATORY, "topic-3", 420);
+        saved.save(prefs, Transport.ACCOUNT);
+        assertNull(ShortCaseBookActivity.ReadingPlace.load(prefs, "different-account"));
+        assertEquals(420, ShortCaseBookActivity.ReadingPlace.load(prefs, Transport.ACCOUNT).offset);
+        controller.start().resume();
+        try {
+            finishRequest(member);
+            TextView resume = label(member.root, "Continue reading · Respiratory System");
+            assertNotNull(resume);
+            resume.performClick();
+            WebView reader = (WebView) member.root.getChildAt(member.root.getChildCount() - 1);
+            assertEquals(ShortCaseChapter.RESPIRATORY.page + "#topic-3", Shadows.shadowOf(reader).getLastLoadedUrl());
+            member.navigateUp();
+            finishRequest(member);
+            label(member.root, "Cardiovascular System").performClick();
+            reader = (WebView) member.root.getChildAt(member.root.getChildCount() - 1);
+            assertEquals(ShortCaseChapter.CARDIOVASCULAR.page, Shadows.shadowOf(reader).getLastLoadedUrl());
         } finally { controller.pause().stop().destroy(); }
     }
 
@@ -67,23 +101,31 @@ public class ShortCaseBookTest {
     }
 
     private static boolean contains(View view, String label) {
-        if (view instanceof TextView && ((TextView) view).getText().toString().equals(label)) return true;
+        return label(view, label) != null;
+    }
+
+    private static TextView label(View view, String label) {
+        if (view instanceof TextView && ((TextView) view).getText().toString().equals(label)) return (TextView) view;
         if (view instanceof ViewGroup) {
             ViewGroup group = (ViewGroup) view;
-            for (int i = 0; i < group.getChildCount(); i++) if (contains(group.getChildAt(i), label)) return true;
+            for (int i = 0; i < group.getChildCount(); i++) {
+                TextView match = label(group.getChildAt(i), label);
+                if (match != null) return match;
+            }
         }
-        return false;
+        return null;
     }
 
     @Implements(value = AccountClient.class, isInAndroidSdk = false)
     public static class Transport {
+        static final String ACCOUNT = "0123456789abcdef0123456789abcdef";
         static volatile String status;
 
         @Implementation protected String session() { return "a".repeat(64); }
 
         @Implementation protected AccountClient.Result request(String path, JSONObject payload, String token) throws Exception {
             assertEquals(ShortCaseService.ACCESS, path);
-            return new AccountClient.Result(200, new JSONObject().put("status", status));
+            return new AccountClient.Result(200, new JSONObject().put("status", status).put("accountId", ACCOUNT));
         }
     }
 }
