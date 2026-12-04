@@ -233,6 +233,9 @@ public class MlcRememberedAccessFlowTest {
         button("Review & download PDF").performClick();
         await(() -> button("Issue & download signed PDF") != null && button("Issue & download signed PDF").isEnabled());
         button("Issue & download signed PDF").performClick();
+        // Dialog.show posts OnShow; let the Activity install its explicit Issue handler
+        // before simulating a separate user button press on the paused main looper.
+        Shadows.shadowOf(Looper.getMainLooper()).idle();
 
         AlertDialog dialog = ReflectionHelpers.getField(activity, "signingDialog");
         assertNotNull(dialog);
@@ -247,6 +250,7 @@ public class MlcRememberedAccessFlowTest {
 
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).performClick();
         workerBarrier();
+        Shadows.shadowOf(Looper.getMainLooper()).idle();
         assertTrue("Issue without the review checkbox must leave confirmation open", dialog.isShowing());
         assertEquals(0, PdfBoundary.calls);
         assertEquals(0, DownloadBoundary.saved);
