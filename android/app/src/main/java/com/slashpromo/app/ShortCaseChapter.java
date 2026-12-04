@@ -5,7 +5,8 @@ import android.net.Uri;
 /** Only these private chapters can be requested or navigated inside the reader. */
 enum ShortCaseChapter {
     CARDIOVASCULAR("cardiovascular", "Cardiovascular System"),
-    RESPIRATORY("respiratory", "Respiratory System");
+    RESPIRATORY("respiratory", "Respiratory System"),
+    ABDOMEN("abdomen", "Abdomen");
 
     final String id;
     final String title;

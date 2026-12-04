@@ -1,6 +1,8 @@
 package com.slashpromo.app;
 
 import android.content.SharedPreferences;
+import android.net.ConnectivityManager;
+import android.os.Bundle;
 import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
@@ -29,22 +31,70 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
     private volatile Chapter chapter;
     private String approvedAccount = "", returningSession = "";
     private ReadingPlace pausedPlace;
+    private ShortCaseOffline offline;
+    private ShortCaseOffline.Grant grant;
+    private boolean offlineMenu, pausedOffline;
+
+    @Override protected void onCreate(Bundle state) {
+        super.onCreate(state);
+        offline = new ShortCaseOffline(this, client);
+    }
+
+    private boolean disconnected() {
+        ConnectivityManager network = (ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
+        return network != null && network.getActiveNetwork() == null;
+    }
+
+    private ShortCaseOffline.Grant cached(String token) {
+        try { return offline.current(token); }
+        catch (Exception unavailable) { return null; }
+    }
 
     @Override protected void onStop() {
         if (reader != null && chapter != null) {
             pausedPlace = rememberPlace();
             returningSession = chapter.token;
+            pausedOffline = chapter.offline;
         }
         super.onStop();
     }
 
     @Override void refresh() {
         screen(TITLE);
+        String token = client.session();
+        if (token.isEmpty()) { signIn(); return; }
+        if (disconnected() && showDownloads(token)) return;
         message("Checking book access…");
         call(ShortCaseService.ACCESS, null, result -> {
-            if (result == null || !result.ok()) { retry(failure(result)); return; }
-            showAccess(result.body.optString("status"), result.body.optString("accountId"));
+            if (result == null || !result.ok()) {
+                if ((result == null || result.status >= 500) && showDownloads(token)) return;
+                if (result != null && result.status == 403) forgetAccess();
+                retry(failure(result) + " Connect to verify or renew offline access.");
+                return;
+            }
+            String status = result.body.optString("status");
+            String account = result.body.optString("accountId");
+            if ("approved".equals(status)) {
+                try { grant = offline.accept(account, result.body.optInt("revision"), token); }
+                catch (Exception unavailable) { grant = null; }
+            } else forgetAccess();
+            offlineMenu = false;
+            showAccess(status, account);
         });
+    }
+
+    private boolean showDownloads(String token) {
+        grant = cached(token);
+        if (grant == null) return false;
+        offlineMenu = true;
+        showAccess("approved", grant.account);
+        return true;
+    }
+
+    private void forgetAccess() {
+        offline.revoke();
+        grant = null;
+        pausedPlace = null;
     }
 
     private void showAccess(String status, String accountId) {
@@ -59,17 +109,13 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
                 if (pausedPlace != null) {
                     ReadingPlace returning = pausedPlace;
                     pausedPlace = null;
-                    openChapter(returning);
-                    return;
+                    boolean local = pausedOffline || offlineMenu;
+                    if (!local || offline.saved(grant, returning.system)) {
+                        openChapter(returning, local);
+                        return;
+                    }
                 }
-                ReadingPlace saved = ReadingPlace.load(bookmarks(), approvedAccount);
-                if (saved != null) {
-                    OwnerUi.button(body, "Continue reading · " + saved.system.title, true, () -> openChapter(saved));
-                }
-                OwnerUi.text(body, "Systems", 20, OwnerUi.INK, true);
-                for (ShortCaseChapter system : ShortCaseChapter.values()) {
-                    OwnerUi.button(body, system.title, false, () -> openChapter(new ReadingPlace(system, "", 0)));
-                }
+                readingOptions();
                 break;
             case "pending":
                 OwnerUi.text(body, "Awaiting owner approval", 20, OwnerUi.INK, true);
@@ -96,13 +142,96 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
                     call(ShortCaseService.REQUEST, ShortCaseService.changes("code", value), result -> {
                         if (result == null || !result.ok()) { message(failure(result)); return; }
                         code.setText("");
-                        showAccess(result.body.optString("status"), result.body.optString("accountId"));
+                        refresh();
                     });
                 });
                 OwnerUi.button(body, "Check access", false, this::refresh);
                 break;
             default: retry("The book access status could not be verified.");
         }
+    }
+
+    private void readingOptions() {
+        if (offlineMenu) message("Offline · showing downloaded systems");
+        ReadingPlace saved = ReadingPlace.load(bookmarks(), approvedAccount);
+        if (saved != null && (!offlineMenu || offline.saved(grant, saved.system))) {
+            OwnerUi.button(body, "Continue reading · " + saved.system.title, true,
+                    () -> openChapter(saved, offlineMenu));
+        }
+        if (grant != null) {
+            String date = java.text.DateFormat.getDateInstance().format(new java.util.Date(grant.expires));
+            OwnerUi.text(body, "Offline access until " + date + ". Open this section online to renew.", 14, OwnerUi.MUTED, false);
+        } else {
+            OwnerUi.text(body, "Offline storage is unavailable on this device.", 14, OwnerUi.MUTED, false);
+        }
+        int visible = 0;
+        for (ShortCaseChapter system : ShortCaseChapter.values()) {
+            boolean downloaded = offline.saved(grant, system);
+            if (offlineMenu && !downloaded) continue;
+            visible++;
+            LinearLayout card = OwnerUi.card(body);
+            OwnerUi.text(card, system.title, 19, OwnerUi.INK, true);
+            ReadingPlace place = new ReadingPlace(system, "", 0);
+            if (!offlineMenu) OwnerUi.button(card, "Read online", true, () -> openChapter(place, false));
+            if (downloaded) {
+                OwnerUi.button(card, "Read offline", offlineMenu, () -> openChapter(place, true));
+                if (!offlineMenu) OwnerUi.button(card, "Update download", false, () -> download(system));
+                OwnerUi.button(card, "Remove download", false, () -> confirmRemoval(system));
+            } else if (grant != null) {
+                OwnerUi.button(card, "Download for offline", false, () -> download(system));
+            }
+        }
+        if (visible == 0) OwnerUi.text(body, "Connect to download your first system.", 16, OwnerUi.INK, false);
+        if (offlineMenu) OwnerUi.button(body, "Check connection", false, this::refresh);
+    }
+
+    private void confirmRemoval(ShortCaseChapter system) {
+        if (busy || grant == null) return;
+        showDialog(new android.app.AlertDialog.Builder(this).setTitle("Remove offline download?")
+                .setMessage(system.title + " will still be available to read online.")
+                .setNegativeButton("Cancel", null).setPositiveButton("Remove", (unused, which) -> {
+                    boolean removed = offline.remove(grant, system);
+                    showAccess("approved", approvedAccount);
+                    message(removed ? "Download removed." : "Could not remove the download. Try again.");
+                }));
+    }
+
+    private void download(ShortCaseChapter system) {
+        if (busy || grant == null) return;
+        String token = client.session();
+        ShortCaseOffline.Grant origin = grant;
+        int version = generation;
+        busy = true;
+        message("Downloading " + system.title + "…");
+        worker.execute(() -> {
+            try (ShortCaseService.ChapterStream source = ShortCaseService.openChapter(client, token, system)) {
+                int[] last = {-1};
+                offline.save(origin, token, system, source, source.expected, source.digest, (read, total) -> {
+                    int percent = (int) (100 * read / total);
+                    if (percent / 5 == last[0]) return;
+                    last[0] = percent / 5;
+                    runOnUiThread(() -> {
+                        if (current(version)) message("Downloading " + system.title + " · " + percent + "%");
+                    });
+                });
+                runOnUiThread(() -> {
+                    if (!current(version)) return;
+                    if (!token.equals(client.session())) { refresh(); return; }
+                    showAccess("approved", approvedAccount);
+                    message(system.title + " is ready to read offline.");
+                });
+            } catch (Exception error) {
+                boolean denied = error instanceof ShortCaseService.ChapterError &&
+                        (((ShortCaseService.ChapterError) error).status == 401 || ((ShortCaseService.ChapterError) error).status == 403);
+                if (denied && token.equals(client.session())) offline.revoke();
+                runOnUiThread(() -> {
+                    if (!current(version)) return;
+                    busy = false;
+                    if (denied || !token.equals(client.session())) refresh();
+                    else message("Download incomplete. Check your connection and available storage, then try again.");
+                });
+            }
+        });
     }
 
     private void retry(String explanation) {
@@ -187,10 +316,11 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
         }
     }
 
-    private void openChapter(ReadingPlace place) {
+    private void openChapter(ReadingPlace place, boolean local) {
         if (busy) return;
         String token = client.session();
         if (token.isEmpty()) { signIn(); return; }
+        if (local && !offline.saved(grant, place.system)) { refresh(); return; }
         screen(place.system.title);
         message("Opening the chapter…");
         root.removeViewAt(root.getChildCount() - 1);
@@ -208,7 +338,7 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
         settings.setSupportZoom(true);
         settings.setBuiltInZoomControls(true);
         settings.setDisplayZoomControls(false);
-        Chapter active = new Chapter(token, place);
+        Chapter active = new Chapter(token, place, local, grant);
         returningSession = "";
         chapter = active;
         reader.setWebViewClient(new ChapterNavigation(active));
@@ -220,11 +350,28 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
     private void verifyOpenChapter(Chapter active) {
         if (active != chapter) return;
         if (!active.token.equals(client.session())) { refresh(); return; }
+        if (active.offline && !active.stillAuthorized()) { refresh(); return; }
+        if (active.offline && disconnected()) {
+            timer.postDelayed(() -> verifyOpenChapter(active), 60_000);
+            return;
+        }
         call(ShortCaseService.ACCESS, null, result -> {
             if (active != chapter) return;
-            if (result == null || !result.ok()) { retry(failure(result)); return; }
+            if (result == null || !result.ok()) {
+                if (active.offline && (result == null || result.status >= 500) && active.stillAuthorized()) {
+                    timer.postDelayed(() -> verifyOpenChapter(active), 60_000);
+                    return;
+                }
+                if (result != null && result.status == 403) forgetAccess();
+                retry(failure(result));
+                return;
+            }
             String status = result.body.optString("status");
-            if (!status.equals("approved")) { showAccess(status, ""); return; }
+            if (!status.equals("approved")) { forgetAccess(); showAccess(status, ""); return; }
+            if (!approvedAccount.equals(result.body.optString("accountId"))
+                    || (grant != null && grant.revision != result.body.optInt("revision"))) {
+                forgetAccess(); refresh(); return;
+            }
             timer.postDelayed(() -> verifyOpenChapter(active), 60_000);
         });
     }
@@ -275,9 +422,10 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
             if (!foreground || failed != chapter) return;
             if (error instanceof ShortCaseService.ChapterError) {
                 int status = ((ShortCaseService.ChapterError) error).status;
-                if (status == 401 || status == 403) { refresh(); return; }
+                if (status == 401 || status == 403) { forgetAccess(); refresh(); return; }
             }
-            retry("Could not load the complete chapter. Check your connection and try again.");
+            retry(failed.offline ? "Could not read this download. Connect and update the chapter."
+                    : "Could not load the complete chapter. Check your connection and try again.");
         });
     }
 
@@ -291,14 +439,25 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
         boolean loaded;
         int scrollToRestore;
 
-        Chapter(String token, ReadingPlace place) {
+        final boolean offline;
+        final ShortCaseOffline.Grant origin;
+
+        Chapter(String token, ReadingPlace place, boolean offline, ShortCaseOffline.Grant origin) {
+            this.offline = offline;
+            this.origin = origin;
             this.token = token;
             this.openedAt = place;
             this.scrollToRestore = place.offset;
         }
 
+        boolean stillAuthorized() {
+            ShortCaseOffline.Grant current = cached(token);
+            return current != null && origin != null && origin.scope.equals(current.scope);
+        }
+
         InputStream open() throws IOException {
-            InputStream remote = ShortCaseService.openChapter(client, token, openedAt.system);
+            InputStream remote = offline ? ShortCaseBookActivity.this.offline.open(origin, token, openedAt.system)
+                    : ShortCaseService.openChapter(client, token, openedAt.system);
             synchronized (this) {
                 if (closed || this != chapter) { remote.close(); throw new IOException("Reader closed"); }
                 openStream = remote;

@@ -5,6 +5,7 @@ on:
     paths:
       - 'android/app/src/main/java/com/slashpromo/app/Mlc*.java'
       - 'android/app/src/main/java/com/slashpromo/app/ExamMenuView.java'
+      - 'android/app/src/main/java/com/slashpromo/app/ShortCase*.java'
       - 'android/app/src/main/res/drawable-nodpi/exam_*.webp'
       - 'android/app/src/androidTest/**'
       - 'android/app/build.gradle'
@@ -36,7 +37,7 @@ jobs:
         run: |
           SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
           "$SDK/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;35.0.0"
-      - name: Test the MLC documents and illustrated Exam menu on Android
+      - name: Test MLC documents, the Exam menu and private offline reading on Android
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 35
@@ -46,7 +47,7 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
           working-directory: android
           script: |
-            gradle --no-daemon :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.slashpromo.app.MlcDocumentInstrumentedTest,com.slashpromo.app.ExamMenuInstrumentedTest -Pandroid.injected.androidTest.leaveApksInstalledAfterRun=true
+            gradle --no-daemon :app:connectedDebugAndroidTest -Pandroid.injected.androidTest.leaveApksInstalledAfterRun=true
             adb pull /sdcard/Android/data/com.slashpromo.app.debug/files/mlc-test-artifacts app/build/mlc-test-artifacts
             adb pull /sdcard/Android/data/com.slashpromo.app.debug/files/exam-menu-test-artifacts app/build/exam-menu-test-artifacts
       - name: Keep synthetic test reports

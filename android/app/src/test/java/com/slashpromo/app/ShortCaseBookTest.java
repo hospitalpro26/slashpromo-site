@@ -27,6 +27,15 @@ import static org.junit.Assert.*;
         instrumentedPackages = {"com.slashpromo.app"}, shadows = ShortCaseBookTest.Transport.class)
 @LooperMode(LooperMode.Mode.PAUSED)
 public class ShortCaseBookTest {
+    @Test public void offlineGrantExpiresAtThirtyDaysAndRejectsClockRollback() {
+        long start = 1_800_000_000_000L;
+        assertTrue(ShortCaseOffline.validTime(start, start + 100, 10, 110, true));
+        assertTrue(ShortCaseOffline.validTime(start, start + 100, 10, 1, false));
+        assertFalse(ShortCaseOffline.validTime(start, start - 1, 10, 110, false));
+        assertFalse(ShortCaseOffline.validTime(start, start + ShortCaseOffline.VALIDITY, 10, 11, false));
+        assertFalse(ShortCaseOffline.validTime(start, start + 10, 10, 10 + ShortCaseOffline.VALIDITY, true));
+    }
+
     @Test public void ownerCanPageWithRealAccountIdAndEscapedSearch() {
         String id = "0123456789abcdef0123456789abcdef";
         assertTrue(ShortCaseService.isJsonPath(ShortCaseService.listPath(false, "a+b@example.pk", id)));
@@ -90,7 +99,8 @@ public class ShortCaseBookTest {
             assertEquals(ShortCaseChapter.RESPIRATORY.page + "#topic-3", Shadows.shadowOf(reader).getLastLoadedUrl());
             member.navigateUp();
             finishRequest(member);
-            label(member.root, "Cardiovascular System").performClick();
+            ViewGroup cardiovascular = (ViewGroup) label(member.root, "Cardiovascular System").getParent();
+            label(cardiovascular, "Read online").performClick();
             reader = (WebView) member.root.getChildAt(member.root.getChildCount() - 1);
             assertEquals(ShortCaseChapter.CARDIOVASCULAR.page, Shadows.shadowOf(reader).getLastLoadedUrl());
         } finally { controller.pause().stop().destroy(); }
@@ -126,7 +136,7 @@ public class ShortCaseBookTest {
 
         @Implementation protected AccountClient.Result request(String path, JSONObject payload, String token) throws Exception {
             assertEquals(ShortCaseService.ACCESS, path);
-            return new AccountClient.Result(200, new JSONObject().put("status", status).put("accountId", ACCOUNT));
+            return new AccountClient.Result(200, new JSONObject().put("status", status).put("accountId", ACCOUNT).put("revision", 3));
         }
     }
 }

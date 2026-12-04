@@ -1,4 +1,5 @@
 import {test} from 'node:test';
+import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {mkdtempSync,writeFileSync,rmSync} from 'node:fs';
@@ -9,7 +10,8 @@ import {setup,call,worker} from './account-fixture.mjs';
 
 const ownerApi='/v1/owner/short-cases', readerApi='/v1/short-cases';
 const chapter=readerApi+'/content/cardiovascular.html';
-const respiratory=readerApi+'/content/respiratory.html';
+const others=['respiratory','abdomen'];
+const pathFor=id=>readerApi+'/content/'+id+'.html';
 
 test('an account-bound code must be redeemed and separately approved before any private bytes are returned',async t=>{
  const {db,env,member}=setup();
@@ -20,7 +22,7 @@ test('an account-bound code must be redeemed and separately approved before any 
  const change=(action,revision,auth=owner.auth)=>call(env,ownerApi+'/'+action,{accountId:first.id,expectedRevision:revision},auth);
  const redeem=(code,auth)=>call(env,readerApi+'/request',{code},auth);
  assert.equal((await call(env,chapter)).status,401);
- assert.equal((await call(env,respiratory)).status,401);
+ for (const id of others) assert.equal((await call(env,pathFor(id))).status,401);
  assert.equal((await call(env,chapter,undefined,owner.auth)).status,403);
  assert.equal((await call(env,readerApi+'/access',undefined,first.auth)).body.status,'locked');
  assert.equal((await call(env,ownerApi,undefined,first.auth)).status,403);
@@ -39,7 +41,7 @@ test('an account-bound code must be redeemed and separately approved before any 
  const listed=await call(env,ownerApi+'?status=pending',undefined,owner.auth);
  assert.deepEqual(listed.body.accounts.map(a=>a.id),[first.id]);
  assert.equal((await call(env,chapter,undefined,first.auth)).status,403);
- assert.equal((await call(env,respiratory,undefined,first.auth)).status,403);
+ for (const id of others) assert.equal((await call(env,pathFor(id),undefined,first.auth)).status,403);
  assert.equal((await change('approve',2)).body.status,'approved');
  const granted=(await call(env,readerApi+'/access',undefined,first.auth)).body;
  assert.equal(granted.status,'approved');
@@ -54,16 +56,19 @@ test('an account-bound code must be redeemed and separately approved before any 
  assert.equal(staged.status,0,staged.stderr.toString());
  db.exec(staged.stdout.toString());
  db.exec(staged.stdout.toString());
- const respiratoryBytes=Buffer.from('Synthetic private respiratory chapter');
- const respiratoryFile=join(privateDir,'respiratory.html');
- writeFileSync(respiratoryFile,respiratoryBytes);
  const importer=fileURLToPath(new URL('../../scripts/stage-slashview-short-cases.mjs',import.meta.url));
- const secondImport=spawnSync(process.execPath,[importer,respiratoryFile]);
- assert.equal(secondImport.status,0,secondImport.stderr.toString());
- db.exec(secondImport.stdout.toString());
- const secondPayload=await worker.fetch(new Request('https://example.test'+respiratory,{headers:first.auth}),env);
- assert.equal(secondPayload.status,200);
- assert.deepEqual(Buffer.from(await secondPayload.arrayBuffer()),respiratoryBytes);
+ for (const id of others) {
+  const chapterBytes=Buffer.from('Synthetic private '+id+' chapter');
+  const file=join(privateDir,id+'.html');
+  writeFileSync(file,chapterBytes);
+  const imported=spawnSync(process.execPath,[importer,file]);
+  assert.equal(imported.status,0,imported.stderr.toString());
+  db.exec(imported.stdout.toString());
+  const result=await worker.fetch(new Request('https://example.test'+pathFor(id),{headers:first.auth}),env);
+  assert.equal(result.status,200);
+  assert.equal(result.headers.get('X-Slashview-Chapter-SHA256'),createHash('sha256').update(chapterBytes).digest('hex'));
+  assert.deepEqual(Buffer.from(await result.arrayBuffer()),chapterBytes);
+ }
  assert.equal((await call(env,readerApi+'/content/unknown.html',undefined,first.auth)).status,404);
  const payload=await worker.fetch(new Request('https://example.test'+chapter,{headers:first.auth}),env);
  assert.equal(payload.status,200);
@@ -72,9 +77,9 @@ test('an account-bound code must be redeemed and separately approved before any 
  assert.equal(Number(payload.headers.get('X-Slashview-Chapter-Bytes')),bytes.length);
  assert.deepEqual(Buffer.from(await payload.arrayBuffer()),bytes);
  assert.equal((await call(env,chapter,undefined,second.auth)).status,403);
- assert.equal((await call(env,respiratory,undefined,second.auth)).status,403);
+ for (const id of others) assert.equal((await call(env,pathFor(id),undefined,second.auth)).status,403);
  assert.equal((await change('revoke',3)).body.status,'revoked');
- assert.equal((await call(env,respiratory,undefined,first.auth)).status,403);
+ for (const id of others) assert.equal((await call(env,pathFor(id),undefined,first.auth)).status,403);
  assert.equal((await call(env,chapter,undefined,first.auth)).status,403);
  assert.equal((await redeem(issued.code,first.auth)).status,403);
  const replacement=await change('issue',4);

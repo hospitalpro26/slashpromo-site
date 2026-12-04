@@ -31,7 +31,7 @@ export async function shortCases(req, env, account, isOwner, helpers) {
   if (latest.status === 'pending' || latest.status === 'approved') return json(latest);
   return json({error:'This code is unavailable for your account.'},403);
  }
- const contentRoute = /^\/v1\/short-cases\/content\/(cardiovascular|respiratory)\.html$/.exec(path);
+ const contentRoute = /^\/v1\/short-cases\/content\/(cardiovascular|respiratory|abdomen)\.html$/.exec(path);
  if (contentRoute) {
   if (req.method !== 'GET') return wrongMethod();
   if ((await current()).status !== 'approved') return json({error:'Owner approval required'},403);
@@ -63,6 +63,7 @@ export async function shortCases(req, env, account, isOwner, helpers) {
   return new Response(stream,{headers:{
    'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store',
    'X-Slashview-Chapter-Bytes':String(book.byte_count),
+   'X-Slashview-Chapter-SHA256':book.version,
    'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer',
    'Content-Security-Policy':"sandbox; default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
   }});
