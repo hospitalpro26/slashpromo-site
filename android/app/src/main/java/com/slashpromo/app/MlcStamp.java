@@ -1,8 +1,6 @@
 package com.slashpromo.app;
 
 import org.json.JSONObject;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.regex.Pattern;
 
 /** Certificate presentation only; approved identity and signature data are never changed. */
@@ -57,7 +55,7 @@ final class MlcStamp {
         Pattern exact = registration.isEmpty() ? null : Pattern.compile(
                 "(?<![\\p{L}\\p{N}_/-])" + registrationToken(registration)
                 + "(?![\\p{L}\\p{N}_/-])", Pattern.CASE_INSENSITIVE);
-        List<String> lines = new ArrayList<>();
+        StringBuilder printable = new StringBuilder();
         for (String source : stamp.split("\n", -1)) {
             String line = exact == null ? source : exact.matcher(source).replaceAll(" ");
             line = LABELLED_REGISTRATION.matcher(line).replaceAll(" ");
@@ -66,9 +64,12 @@ final class MlcStamp {
             line = line.replaceAll("([|;•])\\s*(?:[|;•]\\s*)+", "$1 ")
                     .replaceAll("[ \\t]+", " ")
                     .replaceAll("^[\\s|;•,:=\\-–—]+|[\\s|;•,:=\\-–—]+$", "").trim();
-            if (!line.isEmpty()) lines.add(line);
+            if (!line.isEmpty()) {
+                if (printable.length() > 0) printable.append('\n');
+                printable.append(line);
+            }
         }
-        return String.join("\n", lines);
+        return printable.toString();
     }
 
     private static String registrationToken(String registration) {
