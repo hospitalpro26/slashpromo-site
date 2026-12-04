@@ -1,0 +1,144 @@
+package com.slashpromo.app;
+
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import org.json.JSONObject;
+
+/** Common lifecycle for member and owner screens that show restricted book data. */
+abstract class ShortCaseScreen extends Activity {
+    final ExecutorService worker = Executors.newSingleThreadExecutor();
+    AccountClient client;
+    LinearLayout root, body;
+    TextView notice;
+    AlertDialog dialog;
+    int generation;
+    boolean foreground, busy;
+
+    @Override protected void onCreate(Bundle saved) {
+        super.onCreate(saved);
+        client = new AccountClient(this);
+        ScreenshotPolicy.apply(this, getWindow());
+    }
+
+    @Override protected void onStart() {
+        super.onStart();
+        foreground = true;
+        refresh();
+    }
+
+    @Override protected void onStop() {
+        foreground = false;
+        generation++;
+        busy = false;
+        clearContent();
+        super.onStop();
+    }
+
+    @Override protected void onDestroy() {
+        worker.shutdownNow();
+        super.onDestroy();
+    }
+
+    abstract void refresh();
+
+    void clearContent() {
+        if (dialog != null) { dialog.dismiss(); dialog = null; }
+        if (root != null) root.removeAllViews();
+    }
+
+    void screen(String title) {
+        clearContent();
+        generation++;
+        busy = false;
+        root = OwnerUi.column(this);
+        root.setSaveFromParentEnabled(false);
+        root.setBackgroundColor(OwnerUi.BACKGROUND);
+        LinearLayout toolbar = OwnerUi.row(this);
+        toolbar.setPadding(dp(6), dp(2), dp(12), dp(2));
+        toolbar.setBackgroundColor(OwnerUi.WHITE);
+        toolbar.addView(OwnerUi.iconButton(this, "back", "Back", this::onBackPressed), dp(48), dp(48));
+        OwnerUi.text(toolbar, title, 18, OwnerUi.INK, true);
+        root.addView(toolbar, -1, -2);
+        notice = OwnerUi.text(this, "", 14, OwnerUi.INK, false);
+        notice.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        notice.setBackgroundColor(OwnerUi.PALE_AMBER);
+        notice.setPadding(dp(16), dp(10), dp(16), dp(10));
+        root.addView(notice, -1, -2);
+        message("");
+        ScrollView scroll = new ScrollView(this);
+        body = OwnerUi.column(this);
+        body.setPadding(dp(16), dp(16), dp(16), dp(20));
+        body.setSaveFromParentEnabled(false);
+        scroll.addView(body);
+        root.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
+        root.setOnApplyWindowInsetsListener((view, insets) -> {
+            view.setPadding(insets.getSystemWindowInsetLeft(), insets.getSystemWindowInsetTop(),
+                    insets.getSystemWindowInsetRight(), insets.getSystemWindowInsetBottom());
+            return insets;
+        });
+        setContentView(root);
+        root.requestApplyInsets();
+    }
+
+    void message(String value) {
+        notice.setText(value);
+        notice.setVisibility(value.isEmpty() ? View.GONE : View.VISIBLE);
+    }
+
+    int dp(int value) { return OwnerUi.dp(this, value); }
+
+    boolean current(int version) {
+        return foreground && !isFinishing() && !isDestroyed() && version == generation;
+    }
+
+    void signIn() {
+        screen("Book access");
+        message("Sign in to your Slashview account to continue.");
+        OwnerUi.button(body, "Open account", true,
+                () -> startActivity(new Intent(this, AccountPreviewActivity.class)));
+    }
+
+    interface Response { void receive(AccountClient.Result result); }
+
+    void call(String path, JSONObject payload, Response completed) {
+        if (busy || !foreground) return;
+        String token = client.session();
+        if (token.isEmpty()) { signIn(); return; }
+        busy = true;
+        int version = generation;
+        worker.execute(() -> {
+            AccountClient.Result pending = null;
+            try {
+                if (token.equals(client.session())) pending = client.request(path, payload, token);
+            } catch (Exception ignored) { }
+            final AccountClient.Result result = pending;
+            runOnUiThread(() -> {
+                if (!current(version)) return;
+                busy = false;
+                if (!token.equals(client.session())) { refresh(); return; }
+                if (result != null && result.status == 401) { client.clearSession(); signIn(); return; }
+                completed.receive(result);
+            });
+        });
+    }
+
+    String failure(AccountClient.Result result) {
+        return result == null ? "Could not connect. Check your connection and try again."
+                : result.body.optString("error", "Could not complete this request.");
+    }
+
+    void showDialog(AlertDialog.Builder builder) {
+        if (dialog != null) dialog.dismiss();
+        dialog = builder.create();
+        dialog.show();
+        ScreenshotPolicy.protectPrivateWindow(this, dialog.getWindow());
+    }
+}
