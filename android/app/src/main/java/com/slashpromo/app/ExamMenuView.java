@@ -87,7 +87,9 @@ final class ExamMenuView extends LinearLayout {
         LinearLayout brand = column();
         brand.setGravity(Gravity.CENTER_HORIZONTAL);
         brand.setPadding(dp(4), dp(4), dp(4), dp(4));
-        brand.addView(text("Slashview", 19, INK, SERIF));
+        TextView name = text("Slashview", 19, INK, SERIF);
+        name.setSingleLine(true);
+        brand.addView(name, new LayoutParams(WRAP, WRAP));
         View rule = new View(getContext());
         rule.setBackground(rounded(GOLD, 1));
         brand.addView(rule, new LayoutParams(dp(34), dp(2)));
@@ -200,7 +202,7 @@ final class ExamMenuView extends LinearLayout {
         view.setTextSize(sp);
         view.setTypeface(typeface);
         view.setTextColor(color);
-        view.setIncludeFontPadding(false);
+        view.setIncludeFontPadding(true);
         return view;
     }
 

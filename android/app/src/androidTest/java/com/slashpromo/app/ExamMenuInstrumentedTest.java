@@ -85,7 +85,6 @@ public class ExamMenuInstrumentedTest {
         menu.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
                 View.MeasureSpec.makeMeasureSpec(height, View.MeasureSpec.EXACTLY));
         menu.layout(0, 0, width, height);
-        checkText(menu);
         Bitmap bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
         try (FileOutputStream output = new FileOutputStream(target)) {
             menu.draw(new Canvas(bitmap));
@@ -95,6 +94,7 @@ public class ExamMenuInstrumentedTest {
         } finally {
             bitmap.recycle();
         }
+        checkText(menu);
     }
 
     private static void checkText(View view) {
@@ -106,7 +106,8 @@ public class ExamMenuInstrumentedTest {
             for (int i = 0; i < layout.getLineCount(); i++) {
                 assertEquals(text.getText().toString(), 0, layout.getEllipsisCount(i));
             }
-            assertTrue(text.getText().toString(), layout.getHeight() <= text.getHeight());
+            assertTrue(text.getText() + " needs " + layout.getHeight() + " px of text height, view has "
+                    + text.getHeight() + " px at width " + text.getWidth(), layout.getHeight() <= text.getHeight());
         } else if (view instanceof ViewGroup) {
             ViewGroup group = (ViewGroup) view;
             for (int i = 0; i < group.getChildCount(); i++) checkText(group.getChildAt(i));
