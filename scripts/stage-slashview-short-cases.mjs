@@ -4,9 +4,10 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {basename} from 'node:path';
 // The optional ID preserves the previous single-argument Cardiovascular import.
-const chapters = ['cardiovascular','respiratory','abdomen',
+const chapters = ['general-examination','cardiovascular','respiratory','abdomen',
  'haematology','endocrinology','nephrology','neurology','rheumatology',
- 'eye','dermatology','miscellaneous','data-interpretation','imaging'];
+ 'eye','dermatology','miscellaneous','data-interpretation','imaging',
+ 'ecg-foundations','ecg-tracings','pictures','instruments'];
 const inputName = basename(process.argv[2] || '');
 const chapter = process.argv[3] ?? chapters.find(id => inputName === id + '.html') ?? 'cardiovascular';
 if (![3,4].includes(process.argv.length) || !chapters.includes(chapter))

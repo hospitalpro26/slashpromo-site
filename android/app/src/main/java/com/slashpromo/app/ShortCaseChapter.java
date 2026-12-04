@@ -4,6 +4,7 @@ import android.net.Uri;
 
 /** Only these private chapters can be requested or navigated inside the reader. */
 enum ShortCaseChapter {
+    GENERAL_EXAMINATION("general-examination", "General Examination"),
     CARDIOVASCULAR("cardiovascular", "Cardiovascular System"),
     RESPIRATORY("respiratory", "Respiratory System"),
     ABDOMEN("abdomen", "Abdomen"),
@@ -16,7 +17,11 @@ enum ShortCaseChapter {
     DERMATOLOGY("dermatology", "Dermatology"),
     MISCELLANEOUS("miscellaneous", "Miscellaneous"),
     DATA_INTERPRETATION("data-interpretation", "Data Interpretation", Section.INTERPRETATIONS),
-    IMAGING("imaging", "X-ray, CT and MRI", Section.INTERPRETATIONS);
+    IMAGING("imaging", "X-ray, CT and MRI", Section.INTERPRETATIONS),
+    ECG_FOUNDATIONS("ecg-foundations", "ECG · Fundamentals and interpretation", Section.INTERPRETATIONS),
+    ECG_TRACINGS("ecg-tracings", "ECG · Common tracings", Section.INTERPRETATIONS),
+    PICTURES("pictures", "Pictures", Section.INTERPRETATIONS),
+    INSTRUMENTS("instruments", "Instruments", Section.INTERPRETATIONS);
 
     enum Section {
         SHORT_CASES("Section A · Short Cases"),
