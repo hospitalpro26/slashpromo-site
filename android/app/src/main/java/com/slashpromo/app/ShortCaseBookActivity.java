@@ -152,7 +152,7 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
     }
 
     private void readingOptions() {
-        if (offlineMenu) message("Offline · showing downloaded systems");
+        if (offlineMenu) message("Offline · showing downloaded chapters");
         ReadingPlace saved = ReadingPlace.load(bookmarks(), approvedAccount);
         if (saved != null && (!offlineMenu || offline.saved(grant, saved.system))) {
             OwnerUi.button(body, "Continue reading · " + saved.system.title, true,
@@ -164,11 +164,14 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
         } else {
             OwnerUi.text(body, "Offline storage is unavailable on this device.", 14, OwnerUi.MUTED, false);
         }
-        int visible = 0;
+        ShortCaseChapter.Section visibleSection = null;
         for (ShortCaseChapter system : ShortCaseChapter.values()) {
             boolean downloaded = offline.saved(grant, system);
             if (offlineMenu && !downloaded) continue;
-            visible++;
+            if (system.section != visibleSection) {
+                visibleSection = system.section;
+                OwnerUi.text(body, visibleSection.title, 18, OwnerUi.INK, true);
+            }
             LinearLayout card = OwnerUi.card(body);
             OwnerUi.text(card, system.title, 19, OwnerUi.INK, true);
             ReadingPlace place = new ReadingPlace(system, "", 0);
@@ -181,7 +184,7 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
                 OwnerUi.button(card, "Download for offline", false, () -> download(system));
             }
         }
-        if (visible == 0) OwnerUi.text(body, "Connect to download your first system.", 16, OwnerUi.INK, false);
+        if (visibleSection == null) OwnerUi.text(body, "Connect to download your first chapter.", 16, OwnerUi.INK, false);
         if (offlineMenu) OwnerUi.button(body, "Check connection", false, this::refresh);
     }
 

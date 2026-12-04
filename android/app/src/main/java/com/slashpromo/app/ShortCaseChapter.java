@@ -11,13 +11,34 @@ enum ShortCaseChapter {
     ENDOCRINOLOGY("endocrinology", "Endocrinology"),
     NEPHROLOGY("nephrology", "Nephrology"),
     NEUROLOGY("neurology", "Neurology"),
-    RHEUMATOLOGY("rheumatology", "Rheumatology");
+    RHEUMATOLOGY("rheumatology", "Rheumatology"),
+    EYE("eye", "Examination of the Eye"),
+    DERMATOLOGY("dermatology", "Dermatology"),
+    MISCELLANEOUS("miscellaneous", "Miscellaneous"),
+    DATA_INTERPRETATION("data-interpretation", "Data Interpretation", Section.INTERPRETATIONS),
+    IMAGING("imaging", "X-ray, CT and MRI", Section.INTERPRETATIONS);
+
+    enum Section {
+        SHORT_CASES("Section A · Short Cases"),
+        INTERPRETATIONS("Section B · Common Interpretations in Medicine");
+
+        final String title;
+
+        Section(String title) { this.title = title; }
+    }
+
+    final Section section;
 
     final String id;
     final String title;
     final String page;
 
     ShortCaseChapter(String id, String title) {
+        this(id, title, Section.SHORT_CASES);
+    }
+
+    ShortCaseChapter(String id, String title, Section section) {
+        this.section = section;
         this.id = id;
         this.title = title;
         page = "https://appassets.androidplatform.net/short-cases/" + id;

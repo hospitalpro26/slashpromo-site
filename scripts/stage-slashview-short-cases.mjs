@@ -5,7 +5,8 @@ import {createHash} from 'node:crypto';
 import {basename} from 'node:path';
 // The optional ID preserves the previous single-argument Cardiovascular import.
 const chapters = ['cardiovascular','respiratory','abdomen',
- 'haematology','endocrinology','nephrology','neurology','rheumatology'];
+ 'haematology','endocrinology','nephrology','neurology','rheumatology',
+ 'eye','dermatology','miscellaneous','data-interpretation','imaging'];
 const inputName = basename(process.argv[2] || '');
 const chapter = process.argv[3] ?? chapters.find(id => inputName === id + '.html') ?? 'cardiovascular';
 if (![3,4].includes(process.argv.length) || !chapters.includes(chapter))

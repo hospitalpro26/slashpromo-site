@@ -33,7 +33,7 @@ async function shortCases(req, env, account, isOwner, helpers) {
   if (latest.status === 'pending' || latest.status === 'approved') return json(latest);
   return json({error:'This code is unavailable for your account.'},403);
  }
- const contentRoute = /^\/v1\/short-cases\/content\/(cardiovascular|respiratory|abdomen|haematology|endocrinology|nephrology|neurology|rheumatology)\.html$/.exec(path);
+ const contentRoute = /^\/v1\/short-cases\/content\/(cardiovascular|respiratory|abdomen|haematology|endocrinology|nephrology|neurology|rheumatology|eye|dermatology|miscellaneous|data-interpretation|imaging)\.html$/.exec(path);
  if (contentRoute) {
   if (req.method !== 'GET') return wrongMethod();
   if ((await current()).status !== 'approved') return json({error:'Owner approval required'},403);

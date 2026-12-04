@@ -69,6 +69,9 @@ public class ShortCaseBookTest {
             for (ShortCaseChapter chapter : ShortCaseChapter.values()) {
                 assertTrue(contains(member.root, chapter.title));
             }
+            for (ShortCaseChapter.Section section : ShortCaseChapter.Section.values()) {
+                assertTrue(contains(member.root, section.title));
+            }
             assertFalse(contains(member.root, "Request access"));
             controller.pause().stop();
             Transport.status = "revoked";
