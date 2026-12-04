@@ -321,6 +321,29 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
         String token = client.session();
         if (token.isEmpty()) { signIn(); return; }
         if (local && !offline.saved(grant, place.system)) { refresh(); return; }
+        if (local && !disconnected()) {
+            message("Checking offline reading access…");
+            call(ShortCaseService.ACCESS, null, result -> {
+                if (result == null || result.status >= 500) {
+                    if (cached(token) != null) renderChapter(place, true, token);
+                    else retry("Connect to renew offline book access.");
+                    return;
+                }
+                if (!result.ok() || !"approved".equals(result.body.optString("status"))
+                        || !grant.account.equals(result.body.optString("accountId"))
+                        || grant.revision != result.body.optInt("revision")) {
+                    if (result.ok() || result.status == 403) forgetAccess();
+                    refresh();
+                    return;
+                }
+                renderChapter(place, true, token);
+            });
+            return;
+        }
+        renderChapter(place, local, token);
+    }
+
+    private void renderChapter(ReadingPlace place, boolean local, String token) {
         screen(place.system.title);
         message("Opening the chapter…");
         root.removeViewAt(root.getChildCount() - 1);
