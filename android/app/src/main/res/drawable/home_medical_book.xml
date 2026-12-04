@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="76dp" android:height="100dp"
+    android:viewportWidth="76" android:viewportHeight="100">
+    <!-- Bound volume with cream page edges and a gilt stethoscope on the cover. -->
+    <path android:fillColor="#062B37" android:pathData="M8,9 Q8,5 13,4 L62,1 Q66,1 67,5 L72,83 Q72,87 67,89 L18,98 Q11,99 10,91 Z"/>
+    <path android:fillColor="#EFE6C7" android:pathData="M12,8 L62,4 Q64,4 64,8 L15,15 Q11,15 12,8Z"/>
+    <path android:fillColor="#25827F" android:pathData="M9,12 Q8,8 13,8 L15,12 L20,94 Q14,98 12,91 Z"/>
+    <path android:fillColor="#13565B" android:pathData="M15,12 L66,5 Q68,5 68,8 L72,84 L19,94Z"/>
+    <path android:strokeColor="#BFA36B" android:strokeWidth="0.9" android:fillColor="@android:color/transparent"
+        android:pathData="M20,16 L63.5,10 L67.5,80 L24,87 Z M25,19 L60.5,14 L64,77 L28,83 Z"/>
+    <path android:strokeColor="#EFDAA1" android:strokeWidth="1.7" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="@android:color/transparent"
+        android:pathData="M34,35 L32.5,36 L33,43 C33.5,54 44,53 44.5,42 L44.5,34 L42.5,34 M38.5,50 C38.5,59 40,64 45.5,63 C50.5,62 52,56 51.5,51 M51,45 A3,3 0,1 1,51,51 A3,3 0,1 1,51,45 M34,32.5 L36,32.5 L36,37 L34,37 Z M40,31.5 L42,31.5 L42,36 L40,36 Z"/>
+    <path android:strokeColor="#AF9867" android:strokeWidth="1.1" android:fillColor="@android:color/transparent"
+        android:pathData="M31,24 L55,21 M35,27 L52,25 M34,73 L55,69 M39,75 L51,73"/>
+</vector>
