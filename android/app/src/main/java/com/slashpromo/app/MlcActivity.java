@@ -42,6 +42,7 @@ public final class MlcActivity extends Activity {
     private Map<String, EditText> fields;
     private List<Map<String, EditText>> injuryFields;
     private LinearLayout injuryRows;
+    private Switch useStamp;
     private String editingId, resumeId, exportId;
     private String exportAccount, exportSessionDigest, deferredExportMessage;
     private int exportRevision;
@@ -131,7 +132,7 @@ public final class MlcActivity extends Activity {
         clearUnlockInputs();
         generation++;
         main.removeCallbacks(autosave);
-        fields = null; injuryFields = null; injuryRows = null; editingId = null;
+        fields = null; injuryFields = null; injuryRows = null; useStamp = null; editingId = null;
         ScrollView scroll = new ScrollView(this);
         scroll.setBackgroundColor(0xffeef3f9);
         body = new LinearLayout(this); body.setOrientation(LinearLayout.VERTICAL);
@@ -414,7 +415,7 @@ public final class MlcActivity extends Activity {
     private void showProfile() throws Exception {
         JSONObject profile = grant.getJSONObject("profile"), hospital = profile.getJSONObject("hospital"), doctor = profile.getJSONObject("doctor");
         text("🔒 " + hospital.getString("name") + "\n" + hospital.optString("district"), 19, 0xff153359);
-        text(doctor.getString("name") + " • " + doctor.getString("designation") + "\nPMDC: " + doctor.optString("pmdc") + "\nProvisional medicolegal certificate", 15, 0xff405470);
+        text(doctor.getString("name") + " • " + doctor.getString("designation") + "\nPMDC (profile only): " + doctor.optString("pmdc") + "\nProvisional medicolegal certificate", 15, 0xff405470);
     }
     private void showHome() {
         try {
@@ -445,8 +446,20 @@ public final class MlcActivity extends Activity {
         try {
             currentGrant(); JSONObject form = record.getJSONObject("form"); String id = record.getString("id");
             screen("New provisional MLC"); showProfile();
-            text("Hospital, proforma, stamp and signature come from the owner-approved profile. Enter findings yourself; no medical opinion is filled automatically. Dates: long-press to clear.", 14, 0xff52637a);
+            text("Your hospital, proforma and signature are approved by the owner. Choose whether to include the approved stamp on this certificate. Enter findings yourself; no medical opinion is filled automatically. Dates: long-press to clear.", 14, 0xff52637a);
             fields = new LinkedHashMap<>(); injuryFields = new ArrayList<>(); editingId = id;
+            heading("Certificate stamp");
+            useStamp = new Switch(this);
+            useStamp.setText("Use stamp on certificate"); useStamp.setTextSize(16); useStamp.setTextColor(0xff153359);
+            useStamp.setMinHeight(dp(52)); useStamp.setSwitchPadding(dp(12)); useStamp.setShowText(false);
+            useStamp.setSaveEnabled(false); useStamp.setSaveFromParentEnabled(false);
+            useStamp.setChecked(MlcStamp.enabled(form));
+            body.addView(useStamp, new LinearLayout.LayoutParams(-1, -2));
+            TextView stampStatus = text(stampSummary(useStamp.isChecked()), 14, 0xff52637a);
+            useStamp.setOnCheckedChangeListener((view, checked) -> {
+                stampStatus.setText(stampSummary(checked));
+                if (fields != null) { main.removeCallbacks(autosave); main.postDelayed(autosave, 500); }
+            });
             for (String[] field : MlcForm.FIELDS) {
                 if (field[0].equals("certificateNumber")) heading("Certificate & police referral");
                 if (field[0].equals("patientName")) heading("Patient details");
@@ -501,6 +514,7 @@ public final class MlcActivity extends Activity {
     }
     private JSONObject collect() throws Exception {
         JSONObject form = new JSONObject();
+        form.put("useStamp", useStamp == null || useStamp.isChecked());
         for (Map.Entry<String, EditText> field : fields.entrySet()) form.put(field.getKey(), field.getValue().getText().toString().trim());
         JSONArray injuries = new JSONArray();
         for (Map<String, EditText> inputs : injuryFields) {
@@ -509,6 +523,11 @@ public final class MlcActivity extends Activity {
             injuries.put(injury);
         }
         return form.put("injuries", injuries);
+    }
+    private String stampSummary(boolean enabled) {
+        return enabled
+            ? "Stamp: On. Your approved stamp will be included. PMDC stays in your profile."
+            : "Stamp: Off. The stamp will not be printed. The approved signature is still used when issuing.";
     }
     private void saveEditor(boolean showMessage) {
         if (fields == null || vault == null) return;
@@ -529,6 +548,7 @@ public final class MlcActivity extends Activity {
         main.removeCallbacks(autosave); MlcVault local = vault; JSONObject active = currentGrant(); String id = editingId; int version = generation;
         for (EditText edit : fields.values()) edit.setEnabled(false);
         for (Map<String, EditText> injury : injuryFields) for (EditText edit : injury.values()) edit.setEnabled(false);
+        if (useStamp != null) useStamp.setEnabled(false);
         status.setText("Saving the certificate for review…");
         worker.execute(() -> {
             try { JSONObject record = local.saveDraft(active, form, id);
@@ -538,6 +558,7 @@ public final class MlcActivity extends Activity {
                 runOnUiThread(() -> { if (alive(version) && fields != null) {
                     for (EditText edit : fields.values()) edit.setEnabled(true);
                     for (Map<String, EditText> injury : injuryFields) for (EditText edit : injury.values()) edit.setEnabled(true);
+                    if (useStamp != null) useStamp.setEnabled(true);
                 } });
             }
         });
@@ -546,16 +567,20 @@ public final class MlcActivity extends Activity {
         try {
             currentGrant(); screen("Review certificate"); showProfile();
             JSONObject form = record.getJSONObject("form"); String id = record.getString("id");
+            boolean stampEnabled = MlcStamp.enabled(form);
             text("Check every entry before issuing. Issued PDFs are retained as an unchanged encrypted copy on this device.", 15, 0xff52637a);
-            text("Single-page A4 proforma. The approved stamp and signature stay together at the bottom of the same page.", 15, 0xff243f60);
+            text(stampEnabled
+                ? "Single-page A4 proforma. The approved stamp and signature stay together at the bottom of the same page."
+                : "Single-page A4 proforma. The approved signature stays at the bottom of the page; the stamp is turned off.", 15, 0xff243f60);
             for (String[] field : MlcForm.FIELDS) text(field[1] + "\n" + (form.optString(field[0]).isEmpty() ? "—" : form.optString(field[0])), 16, 0xff243f60);
             JSONArray injuries = form.getJSONArray("injuries");
             for (int i = 0; i < injuries.length(); i++) {
                 heading("Injury " + (i + 1)); JSONObject injury = injuries.getJSONObject(i);
                 for (String[] field : MlcForm.INJURY_FIELDS) text(field[1] + ": " + injury.optString(field[0], "—"), 16, 0xff243f60);
             }
-            heading("Approved stamp");
-            text(grant.getJSONObject("profile").getJSONObject("doctor").optString("stampText"), 18, 0xff24539b);
+            heading(stampEnabled ? "Stamp: On" : "Stamp: Off");
+            text(stampEnabled ? MlcStamp.text(grant.getJSONObject("profile"))
+                : "No stamp will be printed on this certificate.", 18, 0xff24539b);
             List<String> errors = MlcForm.errors(form, true);
             boolean signature = !grant.getJSONObject("profile").getJSONObject("doctor").optString("signaturePng").isEmpty();
             if (!signature) text("Signature pending: only an unsigned draft can be downloaded.", 16, 0xff875308);
@@ -573,7 +598,9 @@ public final class MlcActivity extends Activity {
                     MlcPdf.checkSinglePage(profile, form);
                     runOnUiThread(() -> {
                         if (!alive(version) || local != vault) return;
-                        status.setText("One-page layout ready, including the stamp and signature area.");
+                        status.setText(stampEnabled
+                            ? "One-page layout ready, including the stamp and signature area."
+                            : "One-page layout ready, with the signature area and no stamp.");
                         draftButton.setEnabled(true);
                         issueButton.setEnabled(signature && errors.isEmpty());
                     });
@@ -583,7 +610,10 @@ public final class MlcActivity extends Activity {
     }
     private void confirmIssue(JSONObject record) {
         LinearLayout panel = new LinearLayout(this); panel.setOrientation(LinearLayout.VERTICAL); panel.setPadding(dp(20), dp(8), dp(20), 0);
-        EditText pass = input(panel, "Confirm your MLC password to apply the approved stamp and signature", "", "password", true);
+        boolean stampEnabled = MlcStamp.enabled(record.optJSONObject("form"));
+        EditText pass = input(panel, stampEnabled
+            ? "Confirm your MLC password to apply the approved stamp and signature"
+            : "Confirm your MLC password to apply the approved signature (stamp off)", "", "password", true);
         signingPassword = pass;
         CheckBox checked = new CheckBox(this); checked.setText("I reviewed this certificate and authorize its issue under my approved hospital profile."); checked.setSaveEnabled(false); panel.addView(checked);
         AlertDialog dialog = new AlertDialog.Builder(this).setTitle("Issue this MLC certificate?").setView(panel)

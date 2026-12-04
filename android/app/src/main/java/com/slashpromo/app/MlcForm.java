@@ -35,6 +35,7 @@ final class MlcForm {
         JSONObject form = new JSONObject();
         for (String[] field : FIELDS) form.put(field[0], "");
         form.put("certificateDate", today());
+        form.put("useStamp", true);
         form.put("injuries", new JSONArray().put(new JSONObject()));
         return form;
     }
@@ -49,6 +50,8 @@ final class MlcForm {
     static List<String> errors(JSONObject form, boolean issue) {
         List<String> errors = new ArrayList<>();
         if (form == null) { errors.add("Enter the certificate information."); return errors; }
+        try { MlcStamp.enabled(form); }
+        catch (IllegalArgumentException invalidStampChoice) { errors.add(invalidStampChoice.getMessage()); }
         if (form.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8).length > 160000)
             errors.add("The certificate is too large. Shorten the entries before saving.");
         for (String[] field : FIELDS) {
