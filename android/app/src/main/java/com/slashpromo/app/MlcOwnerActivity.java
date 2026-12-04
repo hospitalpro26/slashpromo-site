@@ -269,7 +269,7 @@ public final class MlcOwnerActivity extends Activity {
     private void authorizationHelp() {
         modal = new AlertDialog.Builder(this).setTitle("MLC authorization guide")
             .setMessage("1. Add an approved hospital, then select a verified doctor.\n\n"
-                + "2. Review the doctor's hospital, proforma, stamp and authorized signature, then save and approve the profile. Doctors cannot change these details.\n\n"
+                + "2. Review the doctor's hospital, proforma, stamp and authorized signature, then save and approve the profile. PMDC stays in the doctor's profile and is not printed in the stamp. Doctors can turn the approved stamp on or off for each certificate.\n\n"
                 + "3. Ask the doctor to connect and tap Refresh owner authorization online in MLC Centre before issuing a signed PDF.\n\n"
                 + "Offline approvals last up to 7 days. A suspension or change reaches the doctor at the next online check; an offline device keeps its previous approval until expiry.")
             .setPositiveButton("Got it", null).show();
@@ -313,13 +313,14 @@ public final class MlcOwnerActivity extends Activity {
         View dropdown = OwnerUi.icon(this, "chevron", OwnerUi.MUTED, OwnerUi.BACKGROUND); dropdown.setRotation(90);
         dropdown.setOnClickListener(view -> hospital.performClick()); hospitalChoice.addView(dropdown, new LinearLayout.LayoutParams(dp(40), dp(48))); body.addView(hospitalChoice);
         text("Locked proforma: Sindh provisional medicolegal certificate, version 1", 14);
-        section("2. Doctor & stamp", "Review the exact details that will appear on the certificate.");
+        section("2. Doctor profile", "PMDC is kept in this profile and is excluded from the printed stamp.");
         JSONObject doctor = existing == null ? new JSONObject() : existing.optJSONObject("doctor");
         EditText name = field("Doctor's name on certificate", doctor.optString("name", account.optString("name")), 160, false);
         EditText designation = field("Designation", doctor.optString("designation"), 160, false);
-        EditText pmdc = field("PMDC registration number", doctor.optString("pmdc"), 80, false);
+        EditText pmdc = field("PMDC registration number (profile only)", doctor.optString("pmdc"), 80, false);
+        section("3. Approved stamp", "Enter the name, designation and hospital details to print. The doctor can turn this stamp on or off for each certificate. Keep the PMDC number in the profile field above.");
         EditText stamp = field("Approved stamp text (one line per stamp line)", doctor.optString("stampText"), 500, true);
-        section("3. Authorized signature", "Select the doctor's signature and review the full image before saving.");
+        section("4. Authorized signature", "Select the doctor's signature and review the full image before saving.");
         savedSignatureStatus = existing != null && existing.optBoolean("signatureConfigured")
             ? "Signature saved on the server. It is retained if the doctor and hospital identity stay the same."
             : "Signature pending. Unsigned draft PDFs only until an approved signature is saved.";

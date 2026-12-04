@@ -50,7 +50,7 @@ final class MlcPdf {
     /** A non-mutating layout check, also used before enabling issue/download. */
     static void checkSinglePage(JSONObject profile, JSONObject form) {
         JSONArray injuries = validate(profile, form, true);
-        Planner planner = new Planner(profile.optJSONObject("hospital"), profile.optJSONObject("doctor"), form, true, null);
+        Planner planner = new Planner(profile, form, true, null);
         planner.compose(injuries);
     }
 
@@ -60,7 +60,7 @@ final class MlcPdf {
         PdfDocument document = new PdfDocument();
         try {
             if (!draft) signature = signature(value(profile.optJSONObject("doctor"), "signaturePng"));
-            Planner planner = new Planner(profile.optJSONObject("hospital"), profile.optJSONObject("doctor"), form, draft, signature);
+            Planner planner = new Planner(profile, form, draft, signature);
             planner.compose(injuries);
             PdfDocument.Page page = document.startPage(new PdfDocument.PageInfo.Builder(PAGE_WIDTH, PAGE_HEIGHT, 1).create());
             try {
@@ -91,7 +91,8 @@ final class MlcPdf {
         JSONArray injuries = form.optJSONArray("injuries");
         if (injuries == null) injuries = new JSONArray();
         if (injuries.length() > MAX_INJURIES) throw new IllegalArgumentException(TOO_LONG);
-        if (value(doctor, "stampText").length() > 1200) throw new IllegalArgumentException("The approved stamp text is too long.");
+        if (MlcStamp.enabled(form) && MlcStamp.text(profile).length() > 1200)
+            throw new IllegalArgumentException("The approved stamp text is too long.");
         if (!draft && (value(form, "certificateNumber").isEmpty() || value(form, "certificateDate").isEmpty()
                 || value(form, "patientName").isEmpty()))
             throw new IllegalArgumentException("Certificate number, date and injured person's name are required.");
@@ -119,19 +120,20 @@ final class MlcPdf {
     }
 
     private static final class Planner {
-        final JSONObject hospital, doctor, form;
+        final JSONObject hospital, form;
         final boolean draft;
         final Bitmap signature;
-        final String reference;
+        final String reference, printableStamp;
         final List<PagePlan> pages = new ArrayList<>();
         PagePlan page;
         float y, bodySize, tableBottom, signingHeight;
         StaticLayout stampLayout, signingLabel;
         final float stampWidth = 248f;
 
-        Planner(JSONObject hospital, JSONObject doctor, JSONObject form, boolean draft, Bitmap signature) {
-            this.hospital = hospital; this.doctor = doctor; this.form = form;
+        Planner(JSONObject profile, JSONObject form, boolean draft, Bitmap signature) {
+            this.hospital = profile.optJSONObject("hospital"); this.form = form;
             this.draft = draft; this.signature = signature;
+            printableStamp = MlcStamp.enabled(form) ? MlcStamp.text(profile) : "";
             String prefix = value(hospital, "referencePrefix"), number = value(form, "certificateNumber");
             reference = number.startsWith(prefix) ? number : prefix + number;
         }
@@ -164,16 +166,11 @@ final class MlcPdf {
         }
 
         void prepareSigningArea() {
-            String stamp = value(doctor, "stampText");
-            if (stamp.isEmpty()) stamp = value(doctor, "name") + "\n" + value(doctor, "designation") + "\n" + value(hospital, "name");
-            String pmdc = value(doctor, "pmdc");
-            boolean pmdcAlreadyPrinted = Arrays.stream(stamp.split("\n"))
-                    .anyMatch(line -> line.trim().equalsIgnoreCase("PMDC: " + pmdc));
-            if (!pmdc.isEmpty() && !pmdcAlreadyPrinted) stamp += "\nPMDC: " + pmdc;
-            stampLayout = layout(stamp, stampWidth, bodySize, true, Layout.Alignment.ALIGN_CENTER, STAMP_BLUE);
+            stampLayout = printableStamp.isEmpty() ? null
+                    : layout(printableStamp, stampWidth, bodySize, true, Layout.Alignment.ALIGN_CENTER, STAMP_BLUE);
             signingLabel = layout(draft ? "Unsigned draft - not issued" : "Authorized medical officer",
                     stampWidth, 8.5f, false, Layout.Alignment.ALIGN_CENTER, INK);
-            signingHeight = 41f + stampLayout.getHeight() + 4f + signingLabel.getHeight();
+            signingHeight = 41f + (stampLayout == null ? 0f : stampLayout.getHeight() + 4f) + signingLabel.getHeight();
             tableBottom = BODY_BOTTOM - signingHeight - 8f;
         }
 
@@ -299,8 +296,8 @@ final class MlcPdf {
                 addLayout(layout("SIGNATURE NOT APPLIED", stampWidth, 8.5f, false,
                         Layout.Alignment.ALIGN_CENTER, Color.DKGRAY), x, top + 14f);
             }
-            addLayout(stampLayout, x, top + 41f);
-            addLayout(signingLabel, x, top + 41f + stampLayout.getHeight() + 4f);
+            if (stampLayout != null) addLayout(stampLayout, x, top + 41f);
+            addLayout(signingLabel, x, top + 41f + (stampLayout == null ? 0f : stampLayout.getHeight() + 4f));
         }
 
         void addLayout(StaticLayout block, float x, float top) {

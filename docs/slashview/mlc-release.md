@@ -1,4 +1,14 @@
-# Slashview 0.15.3 (Android version code 93): private MLC certificates
+# Slashview 0.15.5 (Android version code 95): private MLC certificates
+
+## Optional certificate stamp in 0.15.5
+
+The PMDC registration number remains part of the owner-approved doctor profile and identity checks. It is labelled **profile only** in the doctor and owner screens. It is not appended to the printed stamp. A shared printable-stamp helper removes PMDC registration fragments already present in older approved stamp text without modifying the saved profile or signature image.
+
+Each certificate form has a **Use stamp on certificate** switch. **On** includes the approved printable stamp; **Off** omits the stamp while retaining the approved signature and signing label. New forms and older drafts without the setting default to On, preserving the previous behavior until the doctor chooses Off. The choice is stored with the encrypted draft, restored when it is reopened, and carried into review, copied drafts and the issued PDF. It does not change the doctor's hospital, authorization revision or approved signature.
+
+Review displays **Stamp: On** with the exact printable text, or **Stamp: Off**. The one-page layout reserves only the signing area actually needed. Signature approval and password confirmation still apply to signed issuance. Existing issued PDFs continue to download with their original bytes; this change applies to newly rendered drafts and newly issued certificates.
+
+No backend deployment, database migration or profile reapproval is needed for this update. The existing Android build and native PDF workflow verify stamp-on/off output, profile-only PMDC, signature placement and draft persistence before release.
 
 ## Single-page paper proforma in 0.15.3
 
@@ -28,11 +38,11 @@ The authorization refresh and password operation are serialized so that a delaye
 
 The home screen has a separate **MLC Certificates** entry. The doctor must already be signed into an approved Slashview account. MLC access remains disabled until the owner assigns that account one hospital, one supported proforma, a doctor identity and stamp. These fields are read-only for the doctor.
 
-In **Online account → Membership → Owner Centre → MLC hospital authorizations**, the owner selects a verified member, selects an approved hospital, supplies the doctor's name, designation, PMDC number and stamp text, and approves the assignment. The original supplied Taluka Hospital Lakhi Ghulam Shah provisional form is included as `sindh-provisional-v1`. The owner can add hospitals using this reviewed layout; a different proforma layout requires a new reviewed template implementation. No doctor identity, real stamp or signature from the example photograph is distributed as a default signing identity.
+In **Online account → Membership → Owner Centre → MLC access**, the owner selects a verified member, selects an approved hospital, supplies the doctor's name, designation, profile-only PMDC number and stamp text, and approves the assignment. The original supplied Taluka Hospital Lakhi Ghulam Shah provisional form is included as `sindh-provisional-v1`. The owner can add hospitals using this reviewed layout; a different proforma layout requires a new reviewed template implementation. No doctor identity, real stamp or signature from the example photograph is distributed as a default signing identity.
 
 The doctor refreshes approval online, creates a separate 12–128 character MLC password, and fills the certificate. Inputs include the official register number, police reference, patient information, identification marks, incident/arrival dates and times, history, numbered injuries and their classifications, investigations and remarks. Medical findings are entered by the doctor. The app does not infer injury type, weapon, duration or legal classification.
 
-Drafts are automatically encrypted on the device. Review shows all entries and the approved stamp. **Download unsigned draft PDF** is available before signature setup and marks every page as an unsigned draft. Signed issuance requires the owner's configured signature, all required certificate fields, explicit doctor confirmation and re-entry of the MLC password. The exact issued PDF is retained encrypted and cannot be overwritten in the app. Its original bytes can be downloaded again.
+Drafts are automatically encrypted on the device. Review shows all entries and the selected stamp state, with printable stamp text when enabled. **Download unsigned draft PDF** is available before signature setup and marks every page as an unsigned draft. Signed issuance requires the owner's configured signature, all required certificate fields, explicit doctor confirmation and re-entry of the MLC password. The exact issued PDF is retained encrypted and cannot be overwritten in the app. Its original bytes can be downloaded again.
 
 PDF generation uses native Android APIs entirely offline. Android 10 and later save to Downloads / Slashview; Android 7–9 use the device's Save dialog and require unlocking MLC again on return to finish saving. Filenames contain the certificate reference, never the patient's name. The exported PDF is an ordinary unencrypted document in that destination; its signature is the approved signature image, not a PKI digital signature or a claim of authority acceptance.
 
@@ -56,7 +66,7 @@ Adding a signature or changing another approved field increments the profile rev
 2. Apply only `slashview-backend/migrations/0012_mlc_authorization.sql` to the existing `slashview-auth` D1 database. It is additive and idempotent. Never run a destructive bootstrap or another site's schema against this database.
 3. Deploy the generated `slashview-backend/dashboard-worker.js` bundle to the existing `slashview-api` Worker, preserving every existing binding/secret and setting. No new secrets or global MLC activation flags are required.
 4. Verify service health and that unauthenticated MLC requests are denied. No real doctor should be activated as part of deployment.
-5. Merge the reviewed Android version bump to main. The existing **Android signed release (one approval)** workflow uses the protected `android-release` environment and existing signing key, then publishes `android-93`. Keep its signing and approval controls unchanged. The 0.15.1, 0.15.2 and 0.15.3 updates only change Android code; the existing 0.15.0 backend deployment and database migration remain in place.
+5. Merge the reviewed Android version bump to main. The existing **Android signed release (one approval)** workflow uses the protected `android-release` environment and existing signing key, then publishes `android-95`. Keep its signing and approval controls unchanged. The 0.15.1 through 0.15.5 updates only change Android code; the existing 0.15.0 backend deployment and database migration remain in place.
 6. Verify the final release's APK/manifest and workflow conclusion before calling the Android update published.
 
 The authorized owner supplies the doctor's signature through the app. Deploying this module does not authorize an arbitrary doctor or assign the example form's stamped identity to another account.

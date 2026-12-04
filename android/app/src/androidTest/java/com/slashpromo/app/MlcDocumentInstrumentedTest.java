@@ -71,7 +71,8 @@ public class MlcDocumentInstrumentedTest {
     @Test public void signedFiveInjuryPdfKeepsAllTextStampAndSignatureOnOneA4Page() throws Exception {
         JSONObject profile = profile();
         profile.getJSONObject("doctor").put("signaturePng", syntheticSignature());
-        JSONObject form = form();
+        String approvedProfile = profile.toString();
+        JSONObject form = form().put("useStamp", true);
         JSONArray injuries = new JSONArray();
         for (int i = 1; i <= 5; i++) injuries.put(new JSONObject()
             .put("description", "DESC_" + i + ": Synthetic observation measuring 2 x 1 cm, entered for layout testing only. END_" + i)
@@ -90,16 +91,78 @@ public class MlcDocumentInstrumentedTest {
             String[] expected = {"SYNTHETIC-ONLY-001", "03-12-2026", "Test Police Station", "SYNTHETIC TEST PATIENT",
                 "35 years", "Male", "Test caste", "AddressMarker", "IdentificationOne", "IdentificationTwo",
                 "Police", "POLICE-REF-002", "02-12-2026", "10:15", "11:30", "HistoryMarker",
-                "InvestigationsMarker", "OpinionEndMarker", "SYNTHETIC TEST STAMP", "NOT FOR CLINICAL USE", "TEST-PMDC-001"};
+                "InvestigationsMarker", "OpinionEndMarker", "SYNTHETIC TEST STAMP", "NOT FOR CLINICAL USE"};
             for (String marker : expected) assertTrue("Missing field in PDF: " + marker, text.contains(marker));
+            assertFalse("Registration stays in the doctor profile, never in the printed stamp", text.contains("TEST-PMDC-001"));
+            assertFalse("Legacy registration labels must also be absent", text.contains("PMDC"));
             for (int i = 1; i <= 5; i++) for (String prefix : new String[]{"DESC_", "END_", "NATURE_", "WEAPON_", "DURATION_"})
                 assertTrue("Missing injury entry " + prefix + i, text.contains(prefix + i));
         }
         try (ParcelFileDescriptor file = context.getContentResolver().openFileDescriptor(uri, "r");
              PdfRenderer renderer = new PdfRenderer(file)) {
             assertSingleA4Page(renderer);
-            assertSigningAreaOnSamePage(renderer);
+            assertSigningAreaOnSamePage(renderer, true, true);
             retainSyntheticPreview("signed-one-page", pdf, renderer);
+        } finally { Arrays.fill(pdf, (byte)0); }
+        assertEquals("Rendering must not rewrite the approved doctor profile", approvedProfile, profile.toString());
+    }
+
+    @Test public void stampOffKeepsApprovedSignatureAndOfficerLabelOnTheSameA4Page() throws Exception {
+        JSONObject profile = profile();
+        profile.getJSONObject("doctor").put("signaturePng", syntheticSignature());
+        String approvedProfile = profile.toString();
+        JSONObject form = form().put("useStamp", false);
+        MlcPdf.checkSinglePage(profile, form);
+        byte[] pdf = MlcPdf.render(profile, form, false);
+        assertPdfHeader(pdf);
+        Uri uri = MlcDownloads.save(context, fileName("signed-no-stamp"), pdf, () -> {});
+        createdDownloads.add(uri);
+        assertPublishedDownload(uri);
+        assertArrayEquals(pdf, read(uri));
+        try (PDDocument document = PDDocument.load(pdf)) {
+            assertEquals(1, document.getNumberOfPages());
+            String text = new PDFTextStripper().getText(document);
+            assertTrue("The signature's issuing role remains visible", text.contains("Authorized medical officer"));
+            assertTrue(text.contains("SYNTHETIC TEST PATIENT"));
+            assertFalse(text.contains("SYNTHETIC TEST STAMP"));
+            assertFalse("Stamp off must not substitute the fallback stamp", text.contains("SYNTHETIC TEST DOCTOR"));
+            assertFalse(text.contains("TEST-PMDC-001"));
+            assertFalse(text.contains("PMDC"));
+            assertFalse(text.contains("SIGNATURE NOT APPLIED"));
+        }
+        try (ParcelFileDescriptor file = context.getContentResolver().openFileDescriptor(uri, "r");
+             PdfRenderer renderer = new PdfRenderer(file)) {
+            assertSingleA4Page(renderer);
+            assertSigningAreaOnSamePage(renderer, false, true);
+            retainSyntheticPreview("signed-no-stamp", pdf, renderer);
+        } finally { Arrays.fill(pdf, (byte)0); }
+        assertEquals("The display choice cannot remove registration or signature from the approved profile",
+                approvedProfile, profile.toString());
+    }
+
+    @Test public void unsignedDraftRespectsStampOffAndNeverAppliesTheApprovedSignature() throws Exception {
+        JSONObject profile = profile();
+        profile.getJSONObject("doctor").put("signaturePng", syntheticSignature());
+        JSONObject form = form().put("useStamp", false);
+        MlcPdf.checkSinglePage(profile, form);
+        byte[] pdf = MlcPdf.render(profile, form, true);
+        Uri uri = MlcDownloads.save(context, fileName("draft-no-stamp"), pdf, () -> {});
+        createdDownloads.add(uri);
+        try (PDDocument document = PDDocument.load(pdf)) {
+            assertEquals(1, document.getNumberOfPages());
+            String text = new PDFTextStripper().getText(document);
+            assertTrue(text.contains("SIGNATURE NOT APPLIED"));
+            assertTrue(text.contains("Unsigned draft - not issued"));
+            assertFalse(text.contains("SYNTHETIC TEST STAMP"));
+            assertFalse(text.contains("TEST-PMDC-001"));
+            assertFalse(text.contains("PMDC"));
+        }
+        try (ParcelFileDescriptor file = context.getContentResolver().openFileDescriptor(uri, "r");
+             PdfRenderer renderer = new PdfRenderer(file)) {
+            assertSingleA4Page(renderer);
+            assertSigningAreaOnSamePage(renderer, false, false);
+            assertTrue(countInk(renderer, false) > 500);
+            retainSyntheticPreview("unsigned-no-stamp", pdf, renderer);
         } finally { Arrays.fill(pdf, (byte)0); }
     }
 
@@ -146,7 +209,7 @@ public class MlcDocumentInstrumentedTest {
         }
     }
 
-    private static void assertSigningAreaOnSamePage(PdfRenderer renderer) {
+    private static void assertSigningAreaOnSamePage(PdfRenderer renderer, boolean stampExpected, boolean signatureExpected) {
         try (PdfRenderer.Page page = renderer.openPage(0)) {
             Bitmap bitmap = Bitmap.createBitmap(page.getWidth(), page.getHeight(), Bitmap.Config.ARGB_8888);
             try {
@@ -163,8 +226,10 @@ public class MlcDocumentInstrumentedTest {
                         if (stamp) blue++;
                     }
                 }
-                assertTrue("Approved signature must be visible on this page", magenta > 20);
-                assertTrue("Approved blue stamp must be visible on this page", blue > 20);
+                if (signatureExpected) assertTrue("Approved signature must be visible on this page", magenta > 20);
+                else assertEquals("Unsigned drafts must not apply the signature", 0, magenta);
+                if (stampExpected) assertTrue("Approved blue stamp must be visible on this page", blue > 20);
+                else assertEquals("Stamp off must leave no stamp-colored text", 0, blue);
             } finally { bitmap.recycle(); }
         }
     }
@@ -245,7 +310,7 @@ public class MlcDocumentInstrumentedTest {
             .put("templateId", "sindh-provisional-v1").put("templateVersion", 1);
         JSONObject doctor = new JSONObject().put("name", "SYNTHETIC TEST DOCTOR")
             .put("designation", "TEST ONLY").put("pmdc", "TEST-PMDC-001")
-            .put("stampText", "SYNTHETIC TEST STAMP\nNOT FOR CLINICAL USE").put("signaturePng", "");
+            .put("stampText", "SYNTHETIC TEST STAMP\nPMDC: TEST-PMDC-001\nNOT FOR CLINICAL USE").put("signaturePng", "");
         return new JSONObject().put("accountId", "11111111111111111111111111111111")
             .put("revision", 1).put("hospital", hospital).put("doctor", doctor);
     }
