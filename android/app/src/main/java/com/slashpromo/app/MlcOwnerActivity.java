@@ -4,11 +4,18 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Intent;
 import android.graphics.Bitmap;
+import android.graphics.Typeface;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.text.InputFilter;
 import android.text.InputType;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.RelativeSizeSpan;
+import android.text.style.StyleSpan;
+import android.view.Gravity;
 import android.view.View;
 import android.widget.*;
 import org.json.JSONArray;
@@ -26,7 +33,7 @@ public final class MlcOwnerActivity extends Activity {
     private final Handler main = new Handler(Looper.getMainLooper());
     private final Runnable timeout = this::lock;
     private AccountClient client;
-    private LinearLayout body;
+    private LinearLayout body, content;
     private TextView status, signatureStatus;
     private JSONObject catalogue;
     private AlertDialog modal;
@@ -69,28 +76,58 @@ public final class MlcOwnerActivity extends Activity {
         generation++;
         clearSignatureEditor();
         overview = false;
-        ScrollView scroll = new ScrollView(this); scroll.setBackgroundColor(0xffeef3f9);
-        body = new LinearLayout(this); body.setOrientation(LinearLayout.VERTICAL); body.setPadding(dp(20), dp(20), dp(20), dp(30));
-        body.setSaveFromParentEnabled(false); scroll.addView(body); setContentView(scroll);
-        scroll.setOnApplyWindowInsetsListener((view, insets) -> { view.setPadding(insets.getSystemWindowInsetLeft(), insets.getSystemWindowInsetTop(), insets.getSystemWindowInsetRight(), insets.getSystemWindowInsetBottom()); return insets; });
-        scroll.requestApplyInsets();
-        text("SLASHVIEW  /  OWNER CENTRE", 12); text(title, 26);
-        status = text("", 15); status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        LinearLayout shell = OwnerUi.column(this); shell.setBackgroundColor(OwnerUi.BACKGROUND);
+        LinearLayout toolbar = OwnerUi.row(this); toolbar.setPadding(dp(12), dp(8), dp(18), dp(8));
+        toolbar.addView(OwnerUi.iconButton(this, "back", "Back", this::onBackPressed), new LinearLayout.LayoutParams(dp(48), dp(48)));
+        TextView context = OwnerUi.text(this, "Owner Centre", 16, OwnerUi.INK, true);
+        LinearLayout.LayoutParams contextLayout = new LinearLayout.LayoutParams(0, -2, 1); contextLayout.setMarginStart(dp(10));
+        toolbar.addView(context, contextLayout);
+        toolbar.addView(OwnerUi.badge(this, "Private", OwnerUi.TEAL, OwnerUi.MINT)); shell.addView(toolbar);
+        ScrollView scroll = new ScrollView(this); scroll.setFillViewport(true); scroll.setClipToPadding(false);
+        content = OwnerUi.column(this); content.setPadding(dp(20), dp(8), dp(20), dp(30));
+        content.setFocusableInTouchMode(true); content.requestFocus();
+        content.setSaveFromParentEnabled(false); body = content; scroll.addView(content);
+        shell.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1)); setContentView(shell);
+        shell.setOnApplyWindowInsetsListener((view, insets) -> { view.setPadding(insets.getSystemWindowInsetLeft(), insets.getSystemWindowInsetTop(), insets.getSystemWindowInsetRight(), insets.getSystemWindowInsetBottom()); return insets; });
+        shell.requestApplyInsets();
+        text("MEDICOLEGAL CERTIFICATES", 11); text(title, 27);
+        status = text("", 14); status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        status.setPadding(dp(12), dp(10), dp(12), dp(10));
+        status.setBackground(OwnerUi.background(this, OwnerUi.PALE_BLUE, 12, 0));
+        content.removeView(status);
+        LinearLayout.LayoutParams statusLayout = new LinearLayout.LayoutParams(-1, -2);
+        statusLayout.setMargins(dp(20), 0, dp(20), dp(10)); shell.addView(status, 1, statusLayout);
+        final TextView screenStatus = status;
+        status.addTextChangedListener(new android.text.TextWatcher() {
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
+            public void onTextChanged(CharSequence s, int start, int before, int count) { screenStatus.setVisibility(s.length() == 0 ? View.GONE : View.VISIBLE); }
+            public void afterTextChanged(android.text.Editable value) { }
+        });
+        status.setVisibility(View.GONE); OwnerUi.gap(content, 12);
     }
     private TextView text(String value, int size) {
-        TextView view = new TextView(this); view.setText(value); view.setTextSize(size); view.setTextColor(0xff19395e);
-        view.setPadding(0, dp(6), 0, dp(8)); view.setSaveEnabled(false); body.addView(view); return view;
+        TextView view = OwnerUi.text(body, value, size, size >= 18 ? OwnerUi.INK : OwnerUi.MUTED, size >= 18 || size <= 12);
+        view.setPadding(0, dp(5), 0, dp(8)); return view;
+    }
+    private void section(String title, String description) {
+        body = OwnerUi.card(content);
+        text(title, 18);
+        if (!description.isEmpty()) text(description, 14);
     }
     private Button button(String value, Runnable action) {
-        Button b = new Button(this); b.setText(value); b.setAllCaps(false); b.setMinHeight(dp(48)); b.setOnClickListener(v -> action.run()); body.addView(b); return b;
+        return OwnerUi.button(body, value, false, action);
+    }
+    private Button primaryButton(String value, Runnable action) {
+        return OwnerUi.button(body, value, true, action);
     }
     private EditText field(String title, String value, int limit, boolean multiline) {
-        text(title, 14); EditText edit = new EditText(this);
+        TextView label = text(title, 14); EditText edit = new EditText(this);
+        edit.setId(View.generateViewId()); label.setLabelFor(edit.getId());
         edit.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS | (multiline ? InputType.TYPE_TEXT_FLAG_MULTI_LINE : 0));
         edit.setSingleLine(!multiline); if (multiline) edit.setMinLines(3);
         edit.setSaveEnabled(false); edit.setSaveFromParentEnabled(false);
         if (android.os.Build.VERSION.SDK_INT >= 26) edit.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS);
-        edit.setFilters(new InputFilter[]{new InputFilter.LengthFilter(limit)}); edit.setText(value); body.addView(edit); return edit;
+        edit.setFilters(new InputFilter[]{new InputFilter.LengthFilter(limit)}); edit.setText(value); OwnerUi.styleField(edit); body.addView(edit); return edit;
     }
     private String value(EditText edit) { return edit.getText().toString().trim(); }
     private JSONObject json(Object... pairs) {
@@ -138,8 +175,9 @@ public final class MlcOwnerActivity extends Activity {
     private void lock() {
         active = false; busy = false; catalogue = null; ownerSession = ""; lastSaveMessage = null;
         main.removeCallbacks(timeout); screen("MLC owner controls locked");
+        section("Unlock this workspace", "");
         text("Connect to recheck your owner account before managing hospital authorizations.", 16);
-        button("Unlock owner controls online", () -> load(query));
+        primaryButton("Unlock owner controls online", () -> load(query));
         button("Back to Owner Centre", this::finish);
     }
     private void load(String search) {
@@ -182,15 +220,15 @@ public final class MlcOwnerActivity extends Activity {
         screen("MLC hospital authorizations");
         overview = true;
         if (lastSaveMessage != null) status.setText(lastSaveMessage);
-        text("Access starts OFF. Assign one verified hospital and proforma to a doctor, then enable access. Doctors cannot change the hospital, proforma, stamp or signature.", 16);
-        text("Offline approvals last up to 7 days. A suspension or change is received at the doctor's next online check; an offline device keeps its previous approval until expiry.", 14);
-        text("After a signature is saved, the doctor should connect and tap Refresh owner authorization online in MLC Centre before issuing a signed PDF.", 14);
-        button("Open my MLC Centre & refresh approval", () -> startActivity(new Intent(this, MlcActivity.class)));
+        section("Hospital, stamp & signature", "Assign each doctor one approved hospital and certificate profile. MLC access stays off until you approve it.");
+        button("How MLC authorization works", this::authorizationHelp);
+        section("Find a doctor", "Search verified members to review or update their MLC access.");
         EditText search = field("Find a doctor by name or email", query, 100, false);
-        button("Search members", () -> load(value(search)));
+        primaryButton("Search members", () -> load(value(search)));
         button("Add an approved hospital", this::hospitalForm);
         button("Refresh", () -> load(query));
         JSONArray accounts = catalogue.optJSONArray("accounts");
+        body = content;
         text("Doctor assignments", 21);
         if (accounts == null || accounts.length() == 0) text("No eligible verified members match. Approve the member's account first.", 16);
         else for (int i = 0; i < accounts.length(); i++) {
@@ -199,12 +237,43 @@ public final class MlcOwnerActivity extends Activity {
             String label = account.optString("name") + "\n" + account.optString("email") + "\n";
             label += profile == null ? "MLC disabled • no hospital assigned" : (profile.optBoolean("enabled") ? "Enabled • " : "Suspended • ") + profile.optJSONObject("hospital").optString("name");
             if (profile != null) label += profile.optBoolean("signatureConfigured") ? "\nSignature saved" : "\nSignature pending";
-            button(label, () -> edit(account, profile));
+            assignmentCard(label, profile != null && profile.optBoolean("enabled"), () -> edit(account, profile));
         }
         if (catalogue.optBoolean("hasMoreAccounts") || catalogue.optBoolean("hasMoreProfiles"))
             text("More results are available. Search by the doctor's exact name or email to narrow the list.", 14);
+        OwnerUi.gap(content, 18);
+        section("My certificates & access", "After saving a profile, refresh its owner authorization in MLC Centre before issuing a signed certificate.");
+        button("Open my MLC Centre & refresh approval", () -> startActivity(new Intent(this, MlcActivity.class)));
         button("Lock owner controls", this::lock);
         button("Back to Owner Centre", this::finish);
+    }
+    private void assignmentCard(String label, boolean enabled, Runnable open) {
+        Button card = button(label, open);
+        card.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
+        card.setPadding(dp(18), dp(17), dp(18), dp(17));
+        card.setLineSpacing(dp(5), 1); card.setTypeface(Typeface.create("sans-serif", Typeface.NORMAL));
+        SpannableString styled = new SpannableString(label);
+        int nameEnd = label.indexOf('\n'), emailEnd = nameEnd < 0 ? -1 : label.indexOf('\n', nameEnd + 1);
+        if (nameEnd > 0) {
+            styled.setSpan(new StyleSpan(Typeface.BOLD), 0, nameEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            styled.setSpan(new RelativeSizeSpan(17f / 14f), 0, nameEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
+        if (emailEnd > nameEnd) {
+            styled.setSpan(new RelativeSizeSpan(13f / 14f), nameEnd + 1, label.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            styled.setSpan(new ForegroundColorSpan(OwnerUi.MUTED), nameEnd + 1, emailEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            styled.setSpan(new ForegroundColorSpan(enabled ? OwnerUi.TEAL : OwnerUi.AMBER), emailEnd + 1, label.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
+        card.setText(styled);
+        OwnerUi.clickable(card, OwnerUi.WHITE, 18, OwnerUi.BORDER, open);
+    }
+    private void authorizationHelp() {
+        modal = new AlertDialog.Builder(this).setTitle("MLC authorization guide")
+            .setMessage("1. Add an approved hospital, then select a verified doctor.\n\n"
+                + "2. Review the doctor's hospital, proforma, stamp and authorized signature, then save and approve the profile. Doctors cannot change these details.\n\n"
+                + "3. Ask the doctor to connect and tap Refresh owner authorization online in MLC Centre before issuing a signed PDF.\n\n"
+                + "Offline approvals last up to 7 days. A suspension or change reaches the doctor at the next online check; an offline device keeps its previous approval until expiry.")
+            .setPositiveButton("Got it", null).show();
+        ScreenshotPolicy.protectPrivateWindow(this, modal.getWindow());
     }
     private void edit(JSONObject account, JSONObject existing) {
         if (!ownerReady() || busy) return;
@@ -213,7 +282,8 @@ public final class MlcOwnerActivity extends Activity {
         editingAccountId = account.optString("id");
         lastSaveMessage = null;
         final int editorGeneration = generation;
-        text(account.optString("name") + "\n" + account.optString("email"), 18);
+        section("Selected doctor", "");
+        text(account.optString("name"), 20); text(account.optString("email"), 14);
         JSONArray hospitals = catalogue.optJSONArray("hospitals");
         if (hospitals != null && existing != null) {
             JSONObject assignedHospital = existing.optJSONObject("hospital"); boolean found = false;
@@ -229,23 +299,34 @@ public final class MlcOwnerActivity extends Activity {
             names[i] = hospital.optString("name") + " • " + hospital.optString("district");
             if (existing != null && hospital.optString("id").equals(existing.optJSONObject("hospital").optString("id"))) selected = i;
         }
+        section("1. Hospital & proforma", "This hospital and certificate layout will be locked to the doctor's profile.");
         text("Approved hospital (owner selection)", 14);
         Spinner hospital = new Spinner(this); hospital.setSaveEnabled(false);
+        hospital.setContentDescription("Approved hospital"); hospital.setMinimumHeight(dp(54));
+        hospital.setPadding(dp(8), dp(6), dp(8), dp(6));
+        hospital.setBackgroundColor(android.graphics.Color.TRANSPARENT);
         ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, names);
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item); hospital.setAdapter(adapter); hospital.setSelection(selected); body.addView(hospital);
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item); hospital.setAdapter(adapter); hospital.setSelection(selected);
+        LinearLayout hospitalChoice = OwnerUi.row(this);
+        hospitalChoice.setBackground(OwnerUi.background(this, OwnerUi.BACKGROUND, 12, OwnerUi.BORDER));
+        hospitalChoice.addView(hospital, new LinearLayout.LayoutParams(0, -2, 1));
+        View dropdown = OwnerUi.icon(this, "chevron", OwnerUi.MUTED, OwnerUi.BACKGROUND); dropdown.setRotation(90);
+        dropdown.setOnClickListener(view -> hospital.performClick()); hospitalChoice.addView(dropdown, new LinearLayout.LayoutParams(dp(40), dp(48))); body.addView(hospitalChoice);
         text("Locked proforma: Sindh provisional medicolegal certificate, version 1", 14);
+        section("2. Doctor & stamp", "Review the exact details that will appear on the certificate.");
         JSONObject doctor = existing == null ? new JSONObject() : existing.optJSONObject("doctor");
         EditText name = field("Doctor's name on certificate", doctor.optString("name", account.optString("name")), 160, false);
         EditText designation = field("Designation", doctor.optString("designation"), 160, false);
         EditText pmdc = field("PMDC registration number", doctor.optString("pmdc"), 80, false);
         EditText stamp = field("Approved stamp text (one line per stamp line)", doctor.optString("stampText"), 500, true);
+        section("3. Authorized signature", "Select the doctor's signature and review the full image before saving.");
         savedSignatureStatus = existing != null && existing.optBoolean("signatureConfigured")
             ? "Signature saved on the server. It is retained if the doctor and hospital identity stay the same."
             : "Signature pending. Unsigned draft PDFs only until an approved signature is saved.";
         signatureStatus = text(savedSignatureStatus, 15);
         signaturePreview = new ImageView(this); signaturePreview.setAdjustViewBounds(true);
         signaturePreview.setMaxHeight(dp(180)); signaturePreview.setPadding(dp(10), dp(10), dp(10), dp(10));
-        signaturePreview.setBackgroundColor(0xffe2e8ef); signaturePreview.setVisibility(View.GONE);
+        signaturePreview.setBackground(OwnerUi.background(this, OwnerUi.BACKGROUND, 12, OwnerUi.BORDER)); signaturePreview.setVisibility(View.GONE);
         signaturePreview.setContentDescription("Selected signature preview, not saved yet"); body.addView(signaturePreview);
         signatureChoose = button("Choose authorized signature image", () -> {
             if (!ownerReady() || busy || importingSignature || !alive(editorGeneration)) return;
@@ -266,9 +347,11 @@ public final class MlcOwnerActivity extends Activity {
             signaturePreview.setVisibility(View.GONE);
             pendingSignature = ""; signatureChanged = true; showSignatureStatus();
         });
+        signatureRemove.setTextColor(OwnerUi.RED);
         text("Choose only the authorized doctor's signature. PNG, JPG and WebP up to 12 MB are resized and converted on this device. Review the full image before saving. A hospital or doctor identity change clears the previous signature unless you select its replacement.", 14);
+        section("Review & approve", "Your changes take effect after you confirm the profile. Then refresh the doctor's MLC authorization online.");
         int revision = existing == null ? 0 : existing.optInt("revision");
-        Button save = button("Save profile & signature", () -> {}); profileSave = save;
+        Button save = primaryButton("Save profile & signature", () -> {}); profileSave = save;
         save.setOnClickListener(v -> {
             if (!ownerReady() || busy || importingSignature || !alive(editorGeneration)) return;
             if (value(name).isEmpty() || value(designation).isEmpty() || value(pmdc).isEmpty() || value(stamp).isEmpty()) { status.setText("Enter the doctor name, designation, PMDC number and approved stamp text."); return; }
@@ -288,7 +371,9 @@ public final class MlcOwnerActivity extends Activity {
             ScreenshotPolicy.protectPrivateWindow(this, modal.getWindow());
         });
         if (existing != null && existing.optBoolean("enabled")) {
+            section("Suspend access", "Use this if the doctor should stop issuing new certificates under this authorization.");
             Button suspend = button("Suspend MLC access", () -> {}); profileSuspend = suspend;
+            suspend.setTextColor(OwnerUi.RED);
             suspend.setOnClickListener(v -> {
                 if (!ownerReady() || busy || importingSignature || !alive(editorGeneration)) return;
                 modal = new AlertDialog.Builder(this).setTitle("Suspend this doctor's MLC access?")
@@ -299,19 +384,23 @@ public final class MlcOwnerActivity extends Activity {
                 ScreenshotPolicy.protectPrivateWindow(this, modal.getWindow());
             });
         }
+        body = content;
         button("Back to doctor assignments", this::home);
     }
     private void hospitalForm() {
         if (!active) { lock(); return; }
         screen("Add an approved hospital");
+        section("Hospital identity", "");
         text("Only the owner can add hospital identities. Choose a proforma matching the hospital's approved form before assigning it to doctors. Existing hospital records are retained unchanged.", 16);
         EditText name = field("Official hospital name", "", 160, false);
         EditText district = field("District", "", 100, false);
+        section("Certificate header", "Enter the hospital's approved heading and reference details.");
         EditText heading = field("Office / department heading", "OFFICE OF THE CASUALTY MEDICAL OFFICER", 160, false);
         EditText phone = field("Official phone (optional)", "", 40, false);
         EditText prefix = field("Certificate reference prefix", "", 40, false);
+        section("Proforma & approval", "");
         text("Available proforma: Sindh provisional medicolegal certificate (the supplied form). Other layouts require a reviewed template update.", 15);
-        Button save = button("Add hospital to approved catalogue", () -> {});
+        Button save = primaryButton("Add hospital to approved catalogue", () -> {});
         save.setOnClickListener(v -> {
             if (value(name).isEmpty() || value(district).isEmpty() || value(heading).isEmpty() || value(prefix).isEmpty()) { status.setText("Complete the hospital name, district, office heading and certificate prefix."); return; }
             JSONObject payload = json("name", value(name), "district", value(district), "heading", value(heading), "phone", value(phone), "referencePrefix", value(prefix), "templateId", "sindh-provisional-v1");
@@ -319,6 +408,7 @@ public final class MlcOwnerActivity extends Activity {
                 .setNegativeButton("Cancel", null).setPositiveButton("Add hospital", (dialog, which) -> mutate(save, "/v1/owner/mlc/hospital", payload)).show();
             ScreenshotPolicy.protectPrivateWindow(this, modal.getWindow());
         });
+        body = content;
         button("Back to assignments", this::home);
     }
     private void mutate(Button button, String path, JSONObject payload) {

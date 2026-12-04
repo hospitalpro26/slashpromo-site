@@ -58,10 +58,13 @@ final class AccountClient {
   Result(int s,JSONObject b){status=s;body=b;}
   boolean ok(){return status>=200&&status<300;}
  }
+ static boolean isAllowedMessagePath(String path) {
+  return path != null && path.matches("/v1/messages(?:/[0-9a-f-]{36}(?:\\?before=[0-9]{1,16})?|/members\\?q=[A-Za-z0-9%+_.~*\\-]{1,1200}|/broadcast|\\?(?:before=[0-9]{1,16}(?:&notifications=1)?(?:&sent=1)?|notifications=1(?:&sent=1)?|sent=1))?");
+ }
  Result request(String path,JSONObject payload,String token) throws Exception {
   if(!ENABLED)throw new IllegalStateException("Account service is not enabled");
   boolean accountPath=path.matches("/v1/(register|login|me|logout|verification/request|verification/confirm|recovery/request|recovery/confirm|google/nonce|google/login|owner/summary|owner/approve|owner/devices/reset|owner/screenshot-policy|screenshot-policy)");
-  boolean messagePath=path.matches("/v1/messages(?:/[0-9a-f-]{36}(?:\\?before=[0-9]{1,16})?|/members\\?q=[A-Za-z0-9%+_.~*\\-]{1,1200}|/broadcast|\\?(?:before=[0-9]{1,16}(?:&sent=1)?|sent=1))?");
+  boolean messagePath=isAllowedMessagePath(path);
   boolean mlcPath=path.matches("/v1/mlc/profile|/v1/owner/mlc(?:/(?:assign|suspend|hospital)|\\?q=[A-Za-z0-9%+_.~*\\-]{1,1200})?");
   if(!accountPath&&!messagePath&&!mlcPath)throw new IllegalArgumentException("Invalid endpoint");
   int responseLimit=mlcPath?1048576:messagePath?262144:65536;
