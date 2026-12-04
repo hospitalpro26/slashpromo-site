@@ -124,6 +124,14 @@ public class ShortCaseOfflineInstrumentedTest {
     @Test public void downloadedChapterOpensInAirplaneModeAndSignOutRemovesIt() throws Exception {
         byte[] bytes = fixture();
         save(bytes, digest(bytes));
+        for (ShortCaseChapter unit : ShortCaseChapter.values()) {
+            if (unit == SYSTEM) continue;
+            byte[] tiny = ("<section class='topic' id='topic-0'><nav><small>1</small></nav><header><h2>"
+                    + "Synthetic " + unit.title + "</h2></header></section>").getBytes(StandardCharsets.UTF_8);
+            store.save(grant, TOKEN, unit, new ByteArrayInputStream(tiny), tiny.length, digest(tiny), null);
+        }
+        new ShortCaseBookActivity.ReadingPlace(ShortCaseChapter.RHEUMATOLOGY, "topic-0", 0).save(
+                context.getSharedPreferences("short_case_reading_places", 0), ACCOUNT);
         int airplane = Settings.Global.getInt(context.getContentResolver(), Settings.Global.AIRPLANE_MODE_ON, 0);
         try {
             shell("cmd connectivity airplane-mode enable");
@@ -137,7 +145,7 @@ public class ShortCaseOfflineInstrumentedTest {
                 long deadline = SystemClock.elapsedRealtime() + 30_000;
                 do {
                     scenario.onActivity(activity -> {
-                        menuReady.set(find(activity.root, "Read offline") != null);
+                        menuReady.set(find(activity.root, "Search the whole book") != null);
                         notice.set(activity.notice.getText().toString());
                     });
                     if (!menuReady.get()) SystemClock.sleep(100);
@@ -145,19 +153,32 @@ public class ShortCaseOfflineInstrumentedTest {
                 assertTrue("Approved offline menu did not open. Last status: " + notice.get(), menuReady.get());
                 scenario.onActivity(activity -> {
                     assertNull(find(activity.root, "Read online"));
-                    assertTrue(find(activity.root, "Search the book").performClick());
+                    ShortCaseLayoutChecks.capture(activity, "book-home");
+                    tap(activity.root, "System collections");
+                });
+                InstrumentationRegistry.getInstrumentation().waitForIdleSync();
+                scenario.onActivity(activity -> {
+                    assertNotNull(find(activity.root, "1–10"));
+                    ShortCaseLayoutChecks.capture(activity, "system-collections");
+                    tap(activity.root, "11–20");
+                    assertNotNull(find(activity.root, "Congenital heart disease"));
+                    activity.navigateUp();
+                    tap(activity.root, "Search the whole book");
+                });
+                scenario.onActivity(activity -> {
+                    android.widget.EditText input = (android.widget.EditText) findInput(activity.body);
+                    assertNotNull(input);
+                    input.setText("Offline searchable fixture");
                 });
                 AtomicReference<Boolean> selected = new AtomicReference<>(false);
                 deadline = SystemClock.elapsedRealtime() + 15_000;
                 do {
                     scenario.onActivity(activity -> {
-                        View item = find(activity.dialog.getWindow().getDecorView(), "Offline searchable fixture");
-                        if (item != null) {
-                            android.view.ViewParent parent = item.getParent();
-                            while (parent != null && !(parent instanceof android.widget.ListView)) parent = parent.getParent();
-                            assertNotNull(parent);
-                            android.widget.ListView list = (android.widget.ListView) parent;
-                            list.performItemClick(list.getChildAt(0), 0, 0);
+                        android.widget.ListView list = (android.widget.ListView) activity.root.getChildAt(activity.root.getChildCount() - 1);
+                        int pos = list.getHeaderViewsCount();
+                        if (list.getCount() == pos + 1 && list.getItemAtPosition(pos) instanceof ShortCaseTopics.Topic
+                                && "Offline searchable fixture".equals(((ShortCaseTopics.Topic) list.getItemAtPosition(pos)).title)) {
+                            list.performItemClick(null, pos, pos);
                             selected.set(true);
                         }
                     });
@@ -198,6 +219,25 @@ public class ShortCaseOfflineInstrumentedTest {
         } finally {
             if (airplane == 0) shell("cmd connectivity airplane-mode disable");
         }
+    }
+
+    private static void tap(View root, String title) {
+        View control = find(root, title);
+        assertNotNull("Missing " + title, control);
+        while (!control.isClickable() && control.getParent() instanceof View) control = (View) control.getParent();
+        assertTrue("No action for " + title, control.performClick());
+    }
+
+    private static View findInput(View view) {
+        if (view instanceof android.widget.EditText) return view;
+        if (view instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) view;
+            for (int i = 0; i < group.getChildCount(); i++) {
+                View child = findInput(group.getChildAt(i));
+                if (child != null) return child;
+            }
+        }
+        return null;
     }
 
     private static void awaitAirplaneNetworkShutdown(ConnectivityManager cm) {

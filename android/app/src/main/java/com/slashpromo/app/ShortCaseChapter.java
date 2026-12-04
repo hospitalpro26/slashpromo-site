@@ -31,7 +31,17 @@ enum ShortCaseChapter {
     VALVULAR("system-valvular", "Valvular heart disease", Section.SYSTEM_WISE),
     THYROID("system-thyroid", "Thyroid disorders", Section.SYSTEM_WISE),
     RENAL_URINARY("system-renal-urinary", "Renal masses and urinary findings", Section.SYSTEM_WISE),
-    RETINAL("system-retinal", "Retina and optic disc", Section.SYSTEM_WISE);
+    RETINAL("system-retinal", "Retina and optic disc", Section.SYSTEM_WISE),
+    CONGENITAL_HEART("system-congenital-heart", "Congenital heart disease", Section.SYSTEM_WISE),
+    RHYTHM_CONDUCTION("system-rhythm-conduction", "Cardiac rhythm and conduction", Section.SYSTEM_WISE),
+    OBSTRUCTIVE_AIRWAYS("system-obstructive-airways", "Obstructive airway disease", Section.SYSTEM_WISE),
+    ANAEMIA_MARROW("system-anaemia-marrow", "Anaemia and marrow disorders", Section.SYSTEM_WISE),
+    PITUITARY_ADRENAL("system-pituitary-adrenal", "Pituitary and adrenal disorders", Section.SYSTEM_WISE),
+    DIABETES("system-diabetes", "Diabetes and its complications", Section.SYSTEM_WISE),
+    CRANIAL_NERVES("system-cranial-nerves", "Cranial nerves and eye movements", Section.SYSTEM_WISE),
+    MOVEMENT_ATAXIA("system-movement-ataxia", "Movement disorders and ataxia", Section.SYSTEM_WISE),
+    INFLAMMATORY_ARTHRITIS("system-inflammatory-arthritis", "Inflammatory arthritis", Section.SYSTEM_WISE),
+    INFLAMMATORY_SKIN("system-inflammatory-skin", "Inflammatory and blistering skin disorders", Section.SYSTEM_WISE);
 
     enum Section {
         SHORT_CASES("Section A · Short Cases"),

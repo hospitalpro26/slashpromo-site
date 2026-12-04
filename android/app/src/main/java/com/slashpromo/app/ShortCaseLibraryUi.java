@@ -1,0 +1,184 @@
+package com.slashpromo.app;
+
+import android.content.Context;
+import android.graphics.Typeface;
+import android.os.Build;
+import android.text.Editable;
+import android.text.InputType;
+import android.text.TextWatcher;
+import android.view.Gravity;
+import android.view.View;
+import android.widget.EditText;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.function.Consumer;
+
+/** The book's navigation and reading controls share the typography and colors of its printed index. */
+final class ShortCaseLibraryUi {
+    static final int PAPER = 0xfffaf8f5, INK = 0xff15202d, MUTED = 0xff596065, RULE = 0xffdedbd6;
+    private static final int TEAL = 0xff065c52;
+    static int d(Context c, int n) { return OwnerUi.dp(c,n); }
+
+    static String group(ShortCaseChapter.Section section) {
+        switch (section) {
+            case SHORT_CASES: return "Clinical chapters";
+            case INTERPRETATIONS: return "Interpretations";
+            default: return "System collections";
+        }
+    }
+
+    static ImageView icon(Context c, int image, int side) {
+        ImageView v = new ImageView(c);
+        v.setImageResource(image);
+        v.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        v.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        v.setLayoutParams(new LinearLayout.LayoutParams(d(c,side),d(c,side)));
+        return v;
+    }
+
+    static void toolbar(ShortCaseScreen host, String back, String action, int image, Runnable act) {
+        LinearLayout bar = (LinearLayout) host.root.getChildAt(0);
+        bar.removeAllViews();
+        bar.setBackgroundColor(PAPER);
+        LinearLayout left=OwnerUi.row(host);
+        left.setMinimumHeight(host.dp(48));
+        left.addView(icon(host,R.drawable.sc_back,20));
+        TextView label=OwnerUi.text(host,back,16,INK,true);
+        label.setPadding(host.dp(8),0,0,0); left.addView(label);
+        action(left, "Back to " + back, host::navigateUp);
+        bar.addView(left);
+        bar.addView(new View(host),new LinearLayout.LayoutParams(0,1,1));
+        if (act != null) {
+            LinearLayout right=OwnerUi.row(host);
+            right.setMinimumHeight(host.dp(48));
+            right.addView(icon(host,image,19));
+            TextView title=OwnerUi.text(host,action,14,INK,false);
+            title.setPadding(host.dp(6),0,0,0); right.addView(title);
+            action(right,action,act); bar.addView(right);
+        }
+        bar.setPadding(host.dp(16),0,host.dp(16),0);
+        host.root.setBackgroundColor(PAPER);
+        host.body.setPadding(host.dp(16),host.dp(12),host.dp(16),host.dp(22));
+        host.body.setFocusableInTouchMode(true);
+    }
+
+    private static void action(View view,String label,Runnable task) {
+        view.setFocusable(true); view.setClickable(true); view.setContentDescription(label);
+        view.setOnClickListener(v->task.run());
+    }
+
+    static TextView title(LinearLayout parent,String text,int sp) {
+        TextView v=OwnerUi.text(parent,text,sp,INK,true);
+        v.setTypeface(Typeface.create("serif",Typeface.BOLD));
+        v.setIncludeFontPadding(true);
+        if(Build.VERSION.SDK_INT>=28) v.setAccessibilityHeading(true);
+        return v;
+    }
+
+    static void searchAction(LinearLayout parent,String label,Runnable open) {
+        Context c=parent.getContext();
+        LinearLayout row=OwnerUi.row(c);
+        row.setMinimumHeight(d(c,49)); row.setPadding(d(c,14),0,d(c,10),0);
+        row.addView(icon(c,R.drawable.sc_search,20));
+        TextView text=OwnerUi.text(c,label,16,MUTED,false); text.setPadding(d(c,12),0,0,0);row.addView(text);
+        OwnerUi.clickable(row,0xffffffff,12,RULE,open);row.setContentDescription(label);
+        parent.addView(row,-1,-2);
+    }
+
+    static EditText filter(LinearLayout parent,String hint,String initial,Consumer<String> onChange) {
+        Context c=parent.getContext();
+        LinearLayout row=OwnerUi.row(c);row.setPadding(d(c,12),0,d(c,8),0);
+        row.setBackground(OwnerUi.background(c,0xffffffff,12,RULE));row.addView(icon(c,R.drawable.sc_search,19));
+        EditText input=new EditText(c);
+        input.setSingleLine(true); input.setTextSize(16);input.setTextColor(INK);input.setHintTextColor(MUTED);
+        input.setHint(hint); input.setContentDescription(hint);input.setSaveEnabled(false);
+        input.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        input.setBackgroundColor(0);input.setMinimumHeight(d(c,48));input.setPadding(d(c,10),0,0,0);
+        input.setText(initial); input.setSelection(initial.length());row.addView(input,new LinearLayout.LayoutParams(0,-2,1));
+        parent.addView(row,-1,-2);
+        input.addTextChangedListener(new TextWatcher() {
+            public void afterTextChanged(Editable s){onChange.accept(s.toString());}
+            public void beforeTextChanged(CharSequence s,int a,int b,int n){}
+            public void onTextChanged(CharSequence s,int a,int b,int n){}
+        });
+        return input;
+    }
+
+    static LinearLayout rows(LinearLayout parent) {
+        LinearLayout list=OwnerUi.column(parent.getContext());
+        list.setBackground(OwnerUi.background(parent.getContext(),0xffffffff,13,RULE));
+        list.setClipToOutline(true);parent.addView(list,-1,-2);return list;
+    }
+
+    static void row(LinearLayout list,String title,String sub,int image,int tint,String number,Runnable open) {
+        Context c=list.getContext();
+        if(list.getChildCount()>0){View line=new View(c);line.setBackgroundColor(RULE);list.addView(line,-1,d(c,1));}
+        LinearLayout row=OwnerUi.row(c);
+        row.setMinimumHeight(d(c,sub.isEmpty()?52:69));row.setPadding(d(c,12),d(c,7),d(c,10),d(c,7));
+        if(image!=0){
+            ImageView tile=icon(c,image,sub.isEmpty()?36:43);
+            int inset=d(c,7);tile.setPadding(inset,inset,inset,inset);
+            tile.setBackground(OwnerUi.background(c,tint,9,0));row.addView(tile);
+        }
+        LinearLayout words=OwnerUi.column(c);words.setPadding(d(c,image==0?2:12),0,d(c,8),0);
+        TextView text=OwnerUi.text(words,title,17,INK,true);
+        if(!sub.isEmpty())OwnerUi.text(words,sub,14,MUTED,false);
+        row.addView(words,new LinearLayout.LayoutParams(0,-2,1));
+        if(!number.isEmpty()){
+            TextView n=OwnerUi.text(c,number,12,MUTED,false); n.setPadding(0,0,d(c,6),0);row.addView(n);
+        }
+        row.addView(icon(c,R.drawable.sc_chevron,16));
+        String spoken=title+(number.isEmpty()?"":", collection "+number)+(sub.isEmpty()?"":", "+sub);
+        OwnerUi.clickable(row,0xffffffff,0,0,open);row.setContentDescription(spoken);
+        list.addView(row,-1,-2);
+    }
+
+    static void resume(LinearLayout parent,String name,Runnable read) {
+        Context c=parent.getContext();FrameLayout card=new FrameLayout(c);
+        OwnerUi.clickable(card,TEAL,15,0,read);card.setClipToOutline(true);
+        card.setContentDescription("Continue reading, "+name);
+        ImageView hand=icon(c,R.drawable.sc_hand,110);
+        card.addView(hand,new FrameLayout.LayoutParams(d(c,119),d(c,118),Gravity.RIGHT|Gravity.BOTTOM));
+        LinearLayout copy=OwnerUi.column(c);copy.setPadding(d(c,19),d(c,17),d(c,78),d(c,16));
+        OwnerUi.text(copy,"Continue reading",15,0xffecfffa,true);
+        TextView title=title(copy,name,26);title.setTextColor(0xffffffff);
+        card.addView(copy,new FrameLayout.LayoutParams(-1,-2,Gravity.CENTER_VERTICAL));
+        TextView arrow=OwnerUi.text(c,"→",21,INK,true); arrow.setGravity(Gravity.CENTER);
+        arrow.setBackground(OwnerUi.background(c,0xfffcfaf7,22,0));arrow.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        FrameLayout.LayoutParams ap=new FrameLayout.LayoutParams(d(c,34),d(c,34),Gravity.RIGHT|Gravity.CENTER_VERTICAL);
+        ap.rightMargin=d(c,11);card.addView(arrow,ap);
+        card.setMinimumHeight(d(c,111));parent.addView(card,-1,-2);
+    }
+
+    static int icon(ShortCaseChapter unit) {
+        String name=unit.id;
+        if(name.contains("congenital")||name.contains("valvular")||name.equals("cardiovascular"))return R.drawable.sc_heart;
+        if(name.contains("rhythm")||name.startsWith("ecg"))return R.drawable.sc_interpretations;
+        if(name.contains("gastro")||name.equals("abdomen"))return R.drawable.sc_gut;
+        if(name.contains("hepato"))return R.drawable.sc_liver;
+        if(name.contains("lymph"))return R.drawable.sc_lymph;
+        if(name.contains("vascular"))return R.drawable.sc_artery;
+        if(name.contains("pleural")||name.contains("airway")||name.equals("respiratory"))return R.drawable.sc_lung;
+        if(name.contains("renal")||name.equals("nephrology"))return R.drawable.sc_kidney;
+        if(name.contains("retina")||name.equals("eye"))return R.drawable.sc_eye;
+        if(name.contains("thyroid")||name.contains("pituitary")||name.equals("endocrinology"))return R.drawable.sc_thyroid;
+        if(name.contains("anaemia")||name.contains("diabetes")||name.equals("haematology"))return R.drawable.sc_blood;
+        if(name.contains("arthritis")||name.equals("rheumatology"))return R.drawable.sc_joint;
+        if(name.contains("skin")||name.equals("dermatology"))return R.drawable.sc_skin;
+        if(name.contains("nerve"))return R.drawable.sc_nerve;
+        if(name.contains("neuro")||name.contains("movement"))return R.drawable.sc_neuron;
+        return unit.section==ShortCaseChapter.Section.INTERPRETATIONS?R.drawable.sc_interpretations:R.drawable.sc_clinical;
+    }
+
+    static int tint(int icon) {
+        if(icon==R.drawable.sc_liver||icon==R.drawable.sc_thyroid||icon==R.drawable.sc_interpretations||icon==R.drawable.sc_skin)return 0xfffbefdd;
+        if(icon==R.drawable.sc_neuron||icon==R.drawable.sc_nerve||icon==R.drawable.sc_eye||icon==R.drawable.sc_collections)return 0xfff1eaf8;
+        if(icon==R.drawable.sc_artery||icon==R.drawable.sc_blood||icon==R.drawable.sc_heart)return 0xfffbe9e7;
+        if(icon==R.drawable.sc_lung)return 0xffe6f2fa;
+        return 0xffe4f4ed;
+    }
+
+    private ShortCaseLibraryUi() {}
+}

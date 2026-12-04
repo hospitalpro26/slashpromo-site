@@ -61,6 +61,7 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
             returningSession = chapter.token;
             pausedOffline = chapter.offline;
         }
+        if (menu == Menu.TOPICS) saveTopicPosition();
         super.onStop();
     }
 
@@ -100,15 +101,19 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
         offline.revoke();
         grant = null;
         pausedPlace = null;
+        resetNavigation();
     }
 
     private void showAccess(String status, String accountId) {
         screen(TITLE);
+        if (!"approved".equals(status) || (!approvedAccount.isEmpty() && !approvedAccount.equals(accountId))) resetNavigation();
         approvedAccount = "approved".equals(status) && accountId.matches("[a-f0-9]{32}") ? accountId : "";
         if (!"approved".equals(status) || !returningSession.equals(client.session())) pausedPlace = null;
-        LinearLayout card = OwnerUi.card(body);
-        OwnerUi.text(card, "ABM Abdullah", 21, OwnerUi.INK, true);
-        OwnerUi.text(card, "Sixth Edition", 15, OwnerUi.MUTED, false);
+        if (!"approved".equals(status)) {
+            LinearLayout card = OwnerUi.card(body);
+            OwnerUi.text(card, "ABM Abdullah", 21, OwnerUi.INK, true);
+            OwnerUi.text(card, "Sixth Edition", 15, OwnerUi.MUTED, false);
+        }
         switch (status) {
             case "approved":
                 if (pausedPlace != null) {
@@ -156,64 +161,232 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
         }
     }
 
+    private enum Menu { HOME, GROUP, DOWNLOADS, TOPICS }
+    private Menu menu = Menu.HOME;
+    private ShortCaseChapter.Section group = ShortCaseChapter.Section.SHORT_CASES;
+    private ShortCaseChapter selected;
+    private String groupQuery = "", topicQuery = "";
+    private int groupScroll, topicIndex, topicOffset, series;
+    private ShortCaseSearchDialog topicPanel;
+
+    private void resetNavigation() {
+        menu = Menu.HOME;
+        selected = null;
+        groupQuery = topicQuery = "";
+        groupScroll = topicIndex = topicOffset = series = 0;
+    }
+
+    private int count(ShortCaseChapter.Section section) {
+        int total = 0;
+        for (ShortCaseChapter unit : ShortCaseChapter.values())
+            if ((section == null || unit.section == section) && (!offlineMenu || offline.saved(grant, unit))) total++;
+        return total;
+    }
+
     private void readingOptions() {
-        if (offlineMenu) message("Offline · showing downloaded chapters");
+        if (offlineMenu) message("Offline · downloaded material");
+        if (menu == Menu.TOPICS && selected != null && offlineMenu && !offline.saved(grant, selected)) menu = Menu.GROUP;
+        switch (menu) {
+            case HOME: home(); break;
+            case GROUP: case DOWNLOADS: directory(); break;
+            case TOPICS: topics(); break;
+        }
+    }
+
+    private void switchMenu(Menu next) {
+        menu = next;
+        showAccess("approved", approvedAccount);
+    }
+
+    private void home() {
+        ShortCaseLibraryUi.toolbar(this, "Exam", "Downloads", R.drawable.sc_download, () -> {
+            groupQuery = ""; groupScroll = 0; switchMenu(Menu.DOWNLOADS);
+        });
+        ShortCaseLibraryUi.title(body, TITLE, 33);
+        OwnerUi.text(body, "ABM Abdullah · Sixth Edition", 17, ShortCaseLibraryUi.MUTED, false);
+        OwnerUi.gap(body, 17);
+        ShortCaseLibraryUi.searchAction(body, "Search the whole book", () -> {
+            selected = null; topicQuery = ""; topicIndex = topicOffset = 0; switchMenu(Menu.TOPICS);
+        });
         ReadingPlace saved = ReadingPlace.load(bookmarks(), approvedAccount);
         if (saved != null && (!offlineMenu || offline.saved(grant, saved.system))) {
-            OwnerUi.button(body, "Continue reading · " + saved.system.title, true,
-                    () -> openChapter(saved, offlineMenu));
+            OwnerUi.gap(body, 18);
+            ShortCaseLibraryUi.resume(body, saved.system.title, () -> openChapter(saved, offline.saved(grant, saved.system)));
         }
-        if (grant != null) {
-            String date = java.text.DateFormat.getDateInstance().format(new java.util.Date(grant.expires));
-            OwnerUi.text(body, "Offline access until " + date + ". Open this section online to renew.", 14, OwnerUi.MUTED, false);
-        } else {
-            OwnerUi.text(body, "Offline storage is unavailable on this device.", 14, OwnerUi.MUTED, false);
+        OwnerUi.gap(body, 20);
+        ShortCaseLibraryUi.title(body, "Browse the book", 23);
+        OwnerUi.gap(body, 8);
+        LinearLayout rows = ShortCaseLibraryUi.rows(body);
+        for (ShortCaseChapter.Section section : ShortCaseChapter.Section.values()) {
+            int n = count(section);
+            if (offlineMenu && n == 0) continue;
+            boolean collections = section == ShortCaseChapter.Section.SYSTEM_WISE;
+            int icon = collections ? R.drawable.sc_collections : section == ShortCaseChapter.Section.SHORT_CASES
+                    ? R.drawable.sc_clinical : R.drawable.sc_interpretations;
+            String noun = collections ? (n == 1 ? " collection" : " collections") : (n == 1 ? " chapter" : " chapters");
+            ShortCaseLibraryUi.row(rows, ShortCaseLibraryUi.group(section), n + noun, icon, ShortCaseLibraryUi.tint(icon), "", () -> {
+                group = section; groupQuery = ""; groupScroll = 0;
+                series = offlineMenu && !seriesAvailable(0) ? 1 : 0;
+                switchMenu(Menu.GROUP);
+            });
         }
-        LinearLayout shortcuts = OwnerUi.column(this);
-        body.addView(shortcuts);
-        OwnerUi.button(shortcuts, "Search the book", false, () -> searchTopics(null, offlineMenu));
-        ShortCaseChapter.Section visibleSection = null;
-        for (ShortCaseChapter system : ShortCaseChapter.values()) {
-            boolean downloaded = offline.saved(grant, system);
-            if (offlineMenu && !downloaded) continue;
-            if (system.section != visibleSection) {
-                TextView heading = OwnerUi.text(body, system.section.title, 18, OwnerUi.INK, true);
-                if (android.os.Build.VERSION.SDK_INT >= 28) heading.setAccessibilityHeading(true);
-                if (system.section == ShortCaseChapter.Section.SYSTEM_WISE && visibleSection != null) {
-                    heading.setFocusableInTouchMode(true);
-                    OwnerUi.button(shortcuts, "Browse system-wise short cases", false, () -> {
-                        heading.requestFocus();
-                        ((ScrollView) body.getParent()).smoothScrollTo(0, heading.getTop());
-                    });
-                }
-                visibleSection = system.section;
-            }
-            LinearLayout card = OwnerUi.card(body);
-            OwnerUi.text(card, system.title, 19, OwnerUi.INK, true);
-            ReadingPlace place = new ReadingPlace(system, "", 0);
-            OwnerUi.button(card, "Search this chapter", false, () -> searchTopics(system, offlineMenu));
-            if (!offlineMenu) OwnerUi.button(card, "Read online", true, () -> openChapter(place, false));
-            if (downloaded) {
-                OwnerUi.button(card, "Read offline", offlineMenu, () -> openChapter(place, true));
-                if (!offlineMenu) OwnerUi.button(card, "Update download", false, () -> download(system));
-                OwnerUi.button(card, "Remove download", false, () -> confirmRemoval(system));
-            } else if (grant != null) {
-                OwnerUi.button(card, "Download for offline", false, () -> download(system));
-            }
-        }
-        if (visibleSection == null) OwnerUi.text(body, "Connect to download your first chapter.", 16, OwnerUi.INK, false);
+        if (offlineMenu && count(null) == 0) OwnerUi.text(body, "Connect to download your first chapter.", 16, OwnerUi.INK, false);
         if (offlineMenu) OwnerUi.button(body, "Check connection", false, this::refresh);
     }
 
+    private void accessFooter() {
+        OwnerUi.gap(body, 18);
+        if (grant != null) {
+            String date = java.text.DateFormat.getDateInstance().format(new java.util.Date(grant.expires));
+            OwnerUi.text(body, "Offline access until " + date, 13, ShortCaseLibraryUi.MUTED, false);
+        } else OwnerUi.text(body, "Offline storage is unavailable on this device.", 13, ShortCaseLibraryUi.MUTED, false);
+        if (offlineMenu) OwnerUi.button(body, "Check connection", false, this::refresh);
+    }
+
+    private void directory() {
+        boolean downloads = menu == Menu.DOWNLOADS;
+        boolean systems = !downloads && group == ShortCaseChapter.Section.SYSTEM_WISE;
+        ShortCaseLibraryUi.toolbar(this, "Book home", null, 0, null);
+        ShortCaseLibraryUi.title(body, downloads ? "Downloads" : ShortCaseLibraryUi.group(group), 31);
+        int total = count(downloads ? null : group);
+        int saved = 0;
+        for (ShortCaseChapter unit : ShortCaseChapter.values()) if (offline.saved(grant, unit)) saved++;
+        OwnerUi.text(body, downloads ? saved + " saved on this device" : total + (systems ? " collections" : " chapters"),
+                16, ShortCaseLibraryUi.MUTED, false);
+        OwnerUi.gap(body, 14);
+        LinearLayout results = OwnerUi.column(this);
+        ShortCaseLibraryUi.filter(body, systems ? "Find a system" : "Find a chapter", groupQuery, value -> {
+            groupQuery = value; groupScroll = 0; directoryRows(results, downloads);
+        });
+        OwnerUi.gap(body, 14); body.addView(results, -1, -2);
+        directoryRows(results, downloads);
+        if (downloads) accessFooter();
+        if (groupScroll > 0) {
+            ScrollView scroll = (ScrollView) body.getParent();
+            int y = groupScroll;
+            scroll.post(() -> scroll.scrollTo(0, y));
+        }
+    }
+
+    private void directoryRows(LinearLayout results, boolean downloads) {
+        results.removeAllViews();
+        String query = ShortCaseTopics.normalize(groupQuery);
+        if (!downloads && group == ShortCaseChapter.Section.SYSTEM_WISE && query.isEmpty()) {
+            LinearLayout tabs = OwnerUi.row(this);
+            results.addView(tabs, -1, -2);
+            for (int i = 0; i < 2; i++) {
+                if (offlineMenu && !seriesAvailable(i)) continue;
+                final int part = i;
+                String range = i == 0 ? "1–10" : "11–20";
+                TextView tab = OwnerUi.text(this, range, 15, i == series ? 0xffffffff : ShortCaseLibraryUi.INK, true);
+                tab.setGravity(android.view.Gravity.CENTER); tab.setMinimumHeight(dp(48));
+                tab.setSelected(i == series);
+                tab.setContentDescription("Collections " + range);
+                OwnerUi.clickable(tab, i == series ? 0xff095e54 : 0xfff1efec, 10, 0, () -> {
+                    series = part; groupScroll = 0; directoryRows(results, false);
+                });
+                LinearLayout.LayoutParams param = new LinearLayout.LayoutParams(0, -2, 1);param.setMarginEnd(dp(6));
+                tabs.addView(tab, param);
+            }
+            OwnerUi.gap(results, 10);
+        }
+        LinearLayout list = ShortCaseLibraryUi.rows(results);
+        int ordinal = 0;
+        for (ShortCaseChapter unit : ShortCaseChapter.values()) {
+            if (!downloads && unit.section != group) continue;
+            boolean system = unit.section == ShortCaseChapter.Section.SYSTEM_WISE;
+            if (system) ordinal++;
+            if (!downloads && system && query.isEmpty() && (ordinal - 1) / 10 != series) continue;
+            boolean saved = offline.saved(grant, unit);
+            if (offlineMenu && !saved) continue;
+            String key = ShortCaseTopics.normalize(unit.title + (system ? " " + ordinal : ""));
+            boolean matches = true;
+            for (String word : query.split(" ")) if (!key.contains(word)) { matches = false; break; }
+            if (!matches) continue;
+            int image = ShortCaseLibraryUi.icon(unit);
+            String sub = saved ? "Downloaded" : downloads ? "Available to download" : "";
+            ShortCaseLibraryUi.row(list, unit.title, sub, image, ShortCaseLibraryUi.tint(image),
+                    system && !downloads ? String.valueOf(ordinal) : "", () -> {
+                groupScroll = ((ScrollView) body.getParent()).getScrollY();
+                if (downloads) { manage(unit); return; }
+                selected = unit; topicQuery = ""; topicIndex = topicOffset = 0;
+                switchMenu(Menu.TOPICS);
+            });
+        }
+        if (list.getChildCount() == 0) OwnerUi.text(results, "No matches", 15, ShortCaseLibraryUi.MUTED, false);
+    }
+
+    private boolean seriesAvailable(int part) {
+        int index = 0;
+        for (ShortCaseChapter unit : ShortCaseChapter.values()) {
+            if (unit.section != ShortCaseChapter.Section.SYSTEM_WISE) continue;
+            if (index++ / 10 == part && offline.saved(grant, unit)) return true;
+        }
+        return false;
+    }
+
+    private void manage(ShortCaseChapter unit) {
+        if (busy) return;
+        saveTopicPosition();
+        boolean saved = offline.saved(grant, unit);
+        List<String> labels = new ArrayList<>();
+        List<Runnable> actions = new ArrayList<>();
+        if (saved) {
+            labels.add("Read offline");
+            actions.add(() -> openChapter(new ReadingPlace(unit, "", 0), true));
+        }
+        if (!offlineMenu) {
+            labels.add("Read online");
+            actions.add(() -> openChapter(new ReadingPlace(unit, "", 0), false));
+        }
+        if (grant != null && !offlineMenu) {
+            labels.add(saved ? "Update download" : "Download for offline");
+            actions.add(() -> download(unit));
+        }
+        if (saved) {
+            labels.add("Remove download");
+            actions.add(() -> confirmRemoval(unit));
+        }
+        showDialog(new android.app.AlertDialog.Builder(this).setTitle(unit.title)
+                .setItems(labels.toArray(new String[0]), (dialog, index) -> actions.get(index).run())
+                .setNegativeButton("Close", null));
+    }
+
+    private void topics() {
+        ShortCaseChapter unit = selected;
+        ShortCaseLibraryUi.toolbar(this, unit == null ? "Book home" : ShortCaseLibraryUi.group(group),
+                unit == null ? null : "Downloads", R.drawable.sc_download, unit == null ? null : () -> manage(unit));
+        ShortCaseLibraryUi.title(body, unit == null ? "Search the whole book" : unit.title, 29);
+        if (unit != null && offline.saved(grant, unit)) OwnerUi.text(body, "Downloaded", 14, OwnerUi.TEAL, true);
+        OwnerUi.gap(body, 12);
+        searchTopics(unit, offlineMenu || (unit != null && offline.saved(grant, unit)), true);
+    }
+
+    private void saveTopicPosition() {
+        if (topicPanel == null) return;
+        topicQuery = topicPanel.query();
+        topicIndex = topicPanel.first();
+        topicOffset = topicPanel.offset();
+    }
+
     private void searchTopics(ShortCaseChapter scope, boolean preferLocal) {
+        searchTopics(scope, preferLocal, false);
+    }
+
+    private void searchTopics(ShortCaseChapter scope, boolean preferLocal, boolean inline) {
         if (busy || approvedAccount.isEmpty()) return;
         String token = client.session();
         if (token.isEmpty()) { signIn(); return; }
         int version = generation;
         String account = approvedAccount;
         ShortCaseOffline.Grant origin = grant;
-        ShortCaseSearchDialog search = new ShortCaseSearchDialog(this, scope, (topic, local) ->
-                openSearchResult(topic, local, version, account, token, origin));
+        ShortCaseSearchDialog search = new ShortCaseSearchDialog(this, scope, inline,
+                inline ? topicQuery : "", inline ? topicIndex : 0, inline ? topicOffset : 0,
+                (topic, local) -> {
+                    if (inline) saveTopicPosition();
+                    openSearchResult(topic, local, version, account, token, origin);
+                });
+        if (inline) topicPanel = search;
         Future<?> task = worker.submit(() -> loadTopics(search, scope, preferLocal, version, account, token, origin));
         search.onClose(() -> task.cancel(true));
     }
@@ -377,6 +550,10 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
     }
 
     @Override void clearContent() {
+        if (topicPanel != null) {
+            topicPanel.closePanel();
+            topicPanel = null;
+        }
         timer.removeCallbacksAndMessages(null);
         Chapter old = chapter;
         chapter = null;
@@ -400,9 +577,10 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
     }
 
     @Override void navigateUp() {
-        if (reader == null) { super.onBackPressed(); return; }
-        rememberPlace();
-        refresh();
+        if (reader != null) { rememberPlace(); refresh(); return; }
+        if (approvedAccount.isEmpty() || menu == Menu.HOME) { super.onBackPressed(); return; }
+        if (menu == Menu.TOPICS && selected != null) switchMenu(Menu.GROUP);
+        else { resetNavigation(); switchMenu(Menu.HOME); }
     }
 
     private SharedPreferences bookmarks() {

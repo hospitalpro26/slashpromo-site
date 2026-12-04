@@ -9,7 +9,11 @@ const chapters = ['general-examination','cardiovascular','respiratory','abdomen'
  'eye','dermatology','miscellaneous','data-interpretation','imaging',
  'ecg-foundations','ecg-tracings','pictures','instruments',
  'system-hepatobiliary','system-gastrointestinal','system-peripheral-vascular','system-lymphatic','system-neuromuscular',
- 'system-pleural','system-valvular','system-thyroid','system-renal-urinary','system-retinal'];
+ 'system-pleural','system-valvular','system-thyroid','system-renal-urinary','system-retinal',
+ 'system-congenital-heart','system-rhythm-conduction','system-obstructive-airways',
+ 'system-anaemia-marrow','system-pituitary-adrenal','system-diabetes',
+ 'system-cranial-nerves','system-movement-ataxia','system-inflammatory-arthritis',
+ 'system-inflammatory-skin'];
 const inputName = basename(process.argv[2] || '');
 const indexName = 'short-case-topics.json';
 const isIndex = inputName === indexName;
