@@ -77,6 +77,7 @@ public class ShortCaseBookTest {
         ShortCaseBookActivity.ReadingPlace saved = new ShortCaseBookActivity.ReadingPlace(
                 ShortCaseChapter.RESPIRATORY, "topic-3", 420);
         saved.save(prefs, Transport.ACCOUNT);
+        new ShortCaseBookActivity.ReadingPlace(ShortCaseChapter.RESPIRATORY, "contents", 0).save(prefs, Transport.ACCOUNT);
         assertNull(ShortCaseBookActivity.ReadingPlace.load(prefs, "different-account"));
         assertEquals(420, ShortCaseBookActivity.ReadingPlace.load(prefs, Transport.ACCOUNT).offset);
         controller.start().resume();

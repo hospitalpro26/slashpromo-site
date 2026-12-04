@@ -126,7 +126,11 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
     }
 
     @Override public void onBackPressed() {
-        if (reader != null && reader.canGoBack()) { reader.goBack(); return; }
+        if (reader != null && reader.canGoBack()) {
+            rememberPlace();
+            reader.goBack();
+            return;
+        }
         navigateUp();
     }
 
@@ -169,6 +173,8 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
 
         void save(SharedPreferences prefs, String account) {
             if (account.isEmpty()) return;
+            // Returning through the contents should keep the last topic available to resume.
+            if ((anchor.isEmpty() || "contents".equals(anchor)) && prefs.contains(account + ".system")) return;
             prefs.edit().putString(account + ".system", system.id).putString(account + ".anchor", anchor)
                     .putInt(account + ".offset", offset).apply();
         }
@@ -229,7 +235,9 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
         ChapterNavigation(Chapter value) { source = value; }
 
         @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-            return !request.isForMainFrame() || !source.openedAt.system.contains(request.getUrl());
+            if (!request.isForMainFrame() || !source.openedAt.system.contains(request.getUrl())) return true;
+            if (source == chapter && source.loaded) rememberPlace();
+            return false;
         }
 
         @Override public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
