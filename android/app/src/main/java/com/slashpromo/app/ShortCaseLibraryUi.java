@@ -1,6 +1,7 @@
 package com.slashpromo.app;
 
 import android.content.Context;
+import android.content.res.Configuration;
 import android.graphics.Typeface;
 import android.os.Build;
 import android.text.Editable;
@@ -20,6 +21,12 @@ final class ShortCaseLibraryUi {
     static final int PAPER = 0xfffaf8f5, INK = 0xff15202d, MUTED = 0xff596065, RULE = 0xffdedbd6;
     private static final int TEAL = 0xff065c52;
     static int d(Context c, int n) { return OwnerUi.dp(c,n); }
+
+    static boolean compact(Context context) {
+        Configuration size = context.getResources().getConfiguration();
+        return (size.screenWidthDp > 0 && size.screenWidthDp <= 360)
+                || (size.screenHeightDp > 0 && size.screenHeightDp < 700);
+    }
 
     static String group(ShortCaseChapter.Section section) {
         switch (section) {
@@ -60,8 +67,23 @@ final class ShortCaseLibraryUi {
         }
         bar.setPadding(host.dp(16),0,host.dp(16),0);
         host.root.setBackgroundColor(PAPER);
-        host.body.setPadding(host.dp(16),host.dp(12),host.dp(16),host.dp(22));
+        boolean compact = compact(host);
+        int side = host.dp(compact ? 12 : 16);
+        host.body.setPadding(side,host.dp(compact ? 4 : 12),side,host.dp(compact ? 12 : 22));
         host.body.setFocusableInTouchMode(true);
+    }
+
+    static void offlineBadge(ShortCaseScreen host) {
+        TextView status = OwnerUi.badge(host, "Offline", TEAL, 0xffe3f2ea);
+        status.setContentDescription("Offline, showing downloaded material");
+        if (host.getResources().getConfiguration().fontScale > 1.3f) {
+            host.body.addView(status, -2, -2);
+        } else {
+            LinearLayout bar = (LinearLayout) host.root.getChildAt(0);
+            LinearLayout.LayoutParams layout = new LinearLayout.LayoutParams(-2, -2);
+            layout.setMarginStart(host.dp(8));
+            bar.addView(status, 1, layout);
+        }
     }
 
     private static void action(View view,String label,Runnable task) {
@@ -72,7 +94,8 @@ final class ShortCaseLibraryUi {
     static TextView title(LinearLayout parent,String text,int sp) {
         TextView v=OwnerUi.text(parent,text,sp,INK,true);
         v.setTypeface(Typeface.create("serif",Typeface.BOLD));
-        v.setIncludeFontPadding(true);
+        if (compact(parent.getContext())) v.setLineSpacing(0, 1);
+        else v.setIncludeFontPadding(true);
         if(Build.VERSION.SDK_INT>=28) v.setAccessibilityHeading(true);
         return v;
     }
@@ -116,15 +139,18 @@ final class ShortCaseLibraryUi {
         Context c=list.getContext();
         if(list.getChildCount()>0){View line=new View(c);line.setBackgroundColor(RULE);list.addView(line,-1,d(c,1));}
         LinearLayout row=OwnerUi.row(c);
-        row.setMinimumHeight(d(c,sub.isEmpty()?52:69));row.setPadding(d(c,12),d(c,7),d(c,10),d(c,7));
+        boolean compact = compact(c);
+        int vertical = d(c, compact ? 4 : 7);
+        row.setMinimumHeight(d(c, compact ? 53 : sub.isEmpty() ? 52 : 69));
+        row.setPadding(d(c,12),vertical,d(c,10),vertical);
         if(image!=0){
-            ImageView tile=icon(c,image,sub.isEmpty()?36:43);
+            ImageView tile=icon(c,image,compact ? 34 : sub.isEmpty() ? 36 : 43);
             int inset=d(c,7);tile.setPadding(inset,inset,inset,inset);
             tile.setBackground(OwnerUi.background(c,tint,9,0));row.addView(tile);
         }
         LinearLayout words=OwnerUi.column(c);words.setPadding(d(c,image==0?2:12),0,d(c,8),0);
-        TextView text=OwnerUi.text(words,title,17,INK,true);
-        if(!sub.isEmpty())OwnerUi.text(words,sub,14,MUTED,false);
+        OwnerUi.text(words,title,compact ? 16 : 17,INK,true);
+        if(!sub.isEmpty())OwnerUi.text(words,sub,compact ? 13 : 14,MUTED,false);
         row.addView(words,new LinearLayout.LayoutParams(0,-2,1));
         if(!number.isEmpty()){
             TextView n=OwnerUi.text(c,number,12,MUTED,false); n.setPadding(0,0,d(c,6),0);row.addView(n);
@@ -139,17 +165,18 @@ final class ShortCaseLibraryUi {
         Context c=parent.getContext();FrameLayout card=new FrameLayout(c);
         OwnerUi.clickable(card,TEAL,15,0,read);card.setClipToOutline(true);
         card.setContentDescription("Continue reading, "+name);
+        boolean compact = compact(c);
         ImageView hand=icon(c,R.drawable.sc_hand,110);
-        card.addView(hand,new FrameLayout.LayoutParams(d(c,119),d(c,118),Gravity.RIGHT|Gravity.BOTTOM));
-        LinearLayout copy=OwnerUi.column(c);copy.setPadding(d(c,19),d(c,17),d(c,78),d(c,16));
-        OwnerUi.text(copy,"Continue reading",15,0xffecfffa,true);
-        TextView title=title(copy,name,26);title.setTextColor(0xffffffff);
+        card.addView(hand,new FrameLayout.LayoutParams(d(c,compact ? 88 : 119),d(c,compact ? 82 : 118),Gravity.RIGHT|Gravity.BOTTOM));
+        LinearLayout copy=OwnerUi.column(c);copy.setPadding(d(c,compact ? 14 : 19),d(c,compact ? 8 : 17),d(c,compact ? 62 : 78),d(c,compact ? 8 : 16));
+        OwnerUi.text(copy,"Continue reading",compact ? 13 : 15,0xffecfffa,true);
+        TextView title=title(copy,name,compact ? 22 : 26);title.setTextColor(0xffffffff);
         card.addView(copy,new FrameLayout.LayoutParams(-1,-2,Gravity.CENTER_VERTICAL));
         TextView arrow=OwnerUi.text(c,"→",21,INK,true); arrow.setGravity(Gravity.CENTER);
         arrow.setBackground(OwnerUi.background(c,0xfffcfaf7,22,0));arrow.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        FrameLayout.LayoutParams ap=new FrameLayout.LayoutParams(d(c,34),d(c,34),Gravity.RIGHT|Gravity.CENTER_VERTICAL);
+        FrameLayout.LayoutParams ap=new FrameLayout.LayoutParams(d(c,compact ? 30 : 34),d(c,compact ? 30 : 34),Gravity.RIGHT|Gravity.CENTER_VERTICAL);
         ap.rightMargin=d(c,11);card.addView(arrow,ap);
-        card.setMinimumHeight(d(c,111));parent.addView(card,-1,-2);
+        card.setMinimumHeight(d(c,compact ? 82 : 111));parent.addView(card,-1,-2);
     }
 
     static int icon(ShortCaseChapter unit) {

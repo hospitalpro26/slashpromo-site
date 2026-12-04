@@ -184,7 +184,7 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
     }
 
     private void readingOptions() {
-        if (offlineMenu) message("Offline · downloaded material");
+        if (offlineMenu && menu == Menu.DOWNLOADS) message("Offline · downloaded material");
         if (menu == Menu.TOPICS && selected != null && offlineMenu && !offline.saved(grant, selected)) menu = Menu.GROUP;
         switch (menu) {
             case HOME: home(); break;
@@ -202,20 +202,22 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
         ShortCaseLibraryUi.toolbar(this, "Exam", "Downloads", R.drawable.sc_download, () -> {
             groupQuery = ""; groupScroll = 0; switchMenu(Menu.DOWNLOADS);
         });
-        ShortCaseLibraryUi.title(body, TITLE, 33);
-        OwnerUi.text(body, "ABM Abdullah · Sixth Edition", 17, ShortCaseLibraryUi.MUTED, false);
-        OwnerUi.gap(body, 17);
+        boolean compact = ShortCaseLibraryUi.compact(this);
+        if (offlineMenu) ShortCaseLibraryUi.offlineBadge(this);
+        ShortCaseLibraryUi.title(body, TITLE, compact ? 25 : 33);
+        OwnerUi.text(body, "ABM Abdullah · Sixth Edition", compact ? 15 : 17, ShortCaseLibraryUi.MUTED, false);
+        OwnerUi.gap(body, compact ? 9 : 17);
         ShortCaseLibraryUi.searchAction(body, "Search the whole book", () -> {
             selected = null; topicQuery = ""; topicIndex = topicOffset = 0; switchMenu(Menu.TOPICS);
         });
         ReadingPlace saved = ReadingPlace.load(bookmarks(), approvedAccount);
         if (saved != null && (!offlineMenu || offline.saved(grant, saved.system))) {
-            OwnerUi.gap(body, 18);
+            OwnerUi.gap(body, compact ? 10 : 18);
             ShortCaseLibraryUi.resume(body, saved.system.title, () -> openChapter(saved, offline.saved(grant, saved.system)));
         }
-        OwnerUi.gap(body, 20);
-        ShortCaseLibraryUi.title(body, "Browse the book", 23);
-        OwnerUi.gap(body, 8);
+        OwnerUi.gap(body, compact ? 12 : 20);
+        ShortCaseLibraryUi.title(body, "Browse the book", compact ? 20 : 23);
+        OwnerUi.gap(body, compact ? 5 : 8);
         LinearLayout rows = ShortCaseLibraryUi.rows(body);
         for (ShortCaseChapter.Section section : ShortCaseChapter.Section.values()) {
             int n = count(section);
@@ -230,8 +232,10 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
                 switchMenu(Menu.GROUP);
             });
         }
-        if (offlineMenu && count(null) == 0) OwnerUi.text(body, "Connect to download your first chapter.", 16, OwnerUi.INK, false);
-        if (offlineMenu) OwnerUi.button(body, "Check connection", false, this::refresh);
+        if (offlineMenu && count(null) == 0) {
+            OwnerUi.text(body, "Connect to download your first chapter.", 16, OwnerUi.INK, false);
+            OwnerUi.button(body, "Check connection", false, this::refresh);
+        }
     }
 
     private void accessFooter() {
@@ -247,18 +251,20 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
         boolean downloads = menu == Menu.DOWNLOADS;
         boolean systems = !downloads && group == ShortCaseChapter.Section.SYSTEM_WISE;
         ShortCaseLibraryUi.toolbar(this, "Book home", null, 0, null);
-        ShortCaseLibraryUi.title(body, downloads ? "Downloads" : ShortCaseLibraryUi.group(group), 31);
+        boolean compact = ShortCaseLibraryUi.compact(this);
+        if (offlineMenu && !downloads) ShortCaseLibraryUi.offlineBadge(this);
+        ShortCaseLibraryUi.title(body, downloads ? "Downloads" : ShortCaseLibraryUi.group(group), compact ? 25 : 31);
         int total = count(downloads ? null : group);
         int saved = 0;
         for (ShortCaseChapter unit : ShortCaseChapter.values()) if (offline.saved(grant, unit)) saved++;
         OwnerUi.text(body, downloads ? saved + " saved on this device" : total + (systems ? " collections" : " chapters"),
                 16, ShortCaseLibraryUi.MUTED, false);
-        OwnerUi.gap(body, 14);
+        OwnerUi.gap(body, compact ? 10 : 14);
         LinearLayout results = OwnerUi.column(this);
         ShortCaseLibraryUi.filter(body, systems ? "Find a system" : "Find a chapter", groupQuery, value -> {
             groupQuery = value; groupScroll = 0; directoryRows(results, downloads);
         });
-        OwnerUi.gap(body, 14); body.addView(results, -1, -2);
+        OwnerUi.gap(body, compact ? 10 : 14); body.addView(results, -1, -2);
         directoryRows(results, downloads);
         if (downloads) accessFooter();
         if (groupScroll > 0) {
@@ -356,7 +362,7 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
         ShortCaseChapter unit = selected;
         ShortCaseLibraryUi.toolbar(this, unit == null ? "Book home" : ShortCaseLibraryUi.group(group),
                 unit == null ? null : "Downloads", R.drawable.sc_download, unit == null ? null : () -> manage(unit));
-        ShortCaseLibraryUi.title(body, unit == null ? "Search the whole book" : unit.title, 29);
+        ShortCaseLibraryUi.title(body, unit == null ? "Search the whole book" : unit.title, ShortCaseLibraryUi.compact(this) ? 25 : 29);
         if (unit != null && offline.saved(grant, unit)) OwnerUi.text(body, "Downloaded", 14, OwnerUi.TEAL, true);
         OwnerUi.gap(body, 12);
         searchTopics(unit, offlineMenu || (unit != null && offline.saved(grant, unit)), true);
