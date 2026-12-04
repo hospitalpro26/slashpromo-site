@@ -22,6 +22,9 @@ final class AccountClient {
  // Review build only. Never turn on before staging, policy publication and security tests.
  static final boolean ENABLED = true;
  private static final String BASE = "https://slashview-api.slashview.workers.dev";
+ static URL shortCaseChapterUrl() throws java.net.MalformedURLException {
+  return new URL(BASE + "/v1/short-cases/content/cardiovascular.html");
+ }
  private static final String ALIAS = "slashview.account.session.v1";
  private final SharedPreferences prefs;
  AccountClient(Context c){prefs=c.getSharedPreferences("slashview_account_v1",Context.MODE_PRIVATE);}
@@ -66,8 +69,9 @@ final class AccountClient {
   boolean accountPath=path.matches("/v1/(register|login|me|logout|verification/request|verification/confirm|recovery/request|recovery/confirm|google/nonce|google/login|owner/summary|owner/approve|owner/devices/reset|owner/screenshot-policy|screenshot-policy)");
   boolean messagePath=isAllowedMessagePath(path);
   boolean mlcPath=path.matches("/v1/mlc/profile|/v1/owner/mlc(?:/(?:assign|suspend|hospital)|\\?q=[A-Za-z0-9%+_.~*\\-]{1,1200})?");
-  if(!accountPath&&!messagePath&&!mlcPath)throw new IllegalArgumentException("Invalid endpoint");
-  int responseLimit=mlcPath?1048576:messagePath?262144:65536;
+  boolean shortCasePath=ShortCaseService.isJsonPath(path);
+  if(!accountPath&&!messagePath&&!mlcPath&&!shortCasePath)throw new IllegalArgumentException("Invalid endpoint");
+  int responseLimit=mlcPath?1048576:messagePath||shortCasePath?262144:65536;
   HttpsURLConnection c=(HttpsURLConnection)new URL(BASE+path).openConnection();
   try{
    c.setInstanceFollowRedirects(false);c.setConnectTimeout(10000);c.setReadTimeout(15000);c.setUseCaches(false);

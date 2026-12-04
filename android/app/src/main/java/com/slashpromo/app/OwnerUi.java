@@ -215,6 +215,8 @@ final class OwnerUi {
                     Path bell = new Path(); bell.moveTo(5, 17); bell.lineTo(7, 14); bell.lineTo(7, 9);
                     bell.cubicTo(7, 2, 17, 2, 17, 9); bell.lineTo(17, 14); bell.lineTo(19, 17); bell.close();
                     canvas.drawPath(bell, paint); canvas.drawArc(new RectF(9, 17, 15, 23), 0, 180, false, paint); break;
+                case "book":
+                    line(canvas, 12, 6, 7, 4, 2, 4, 2, 18, 7, 18, 12, 20, 17, 18, 22, 18, 22, 4, 17, 4, 12, 6, 12, 20); break;
                 case "mlc":
                     canvas.drawRoundRect(new RectF(5, 3, 19, 21), 2, 2, paint);
                     line(canvas, 12, 6, 12, 12); line(canvas, 9, 9, 15, 9);

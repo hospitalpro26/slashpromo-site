@@ -1,0 +1,76 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
+import {mkdtempSync,writeFileSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {setup,call,worker} from './account-fixture.mjs';
+
+const ownerApi='/v1/owner/short-cases', readerApi='/v1/short-cases';
+const chapter=readerApi+'/content/cardiovascular.html';
+
+test('an account-bound code must be redeemed and separately approved before any private bytes are returned',async t=>{
+ const {db,env,member}=setup();
+ t.after(()=>db.close());
+ const owner=await member('owner@example.test');
+ const first=await member('first@example.test');
+ const second=await member('second@example.test');
+ const change=(action,revision,auth=owner.auth)=>call(env,ownerApi+'/'+action,{accountId:first.id,expectedRevision:revision},auth);
+ const redeem=(code,auth)=>call(env,readerApi+'/request',{code},auth);
+ assert.equal((await call(env,chapter)).status,401);
+ assert.equal((await call(env,chapter,undefined,owner.auth)).status,403);
+ assert.equal((await call(env,readerApi+'/access',undefined,first.auth)).body.status,'locked');
+ assert.equal((await call(env,ownerApi,undefined,first.auth)).status,403);
+ assert.equal((await change('issue',0,first.auth)).status,403);
+ const results=await Promise.all([change('issue',0),change('issue',0)]);
+ assert.deepEqual(results.map(r=>r.status).sort(),[200,409]);
+ const issued=results.find(r=>r.status===200).body;
+ assert.equal(issued.revision,1);
+ assert.match(issued.code,/^([A-F0-9]{4}-){7}[A-F0-9]{4}$/);
+ assert.equal((await change('approve',1)).status,409);
+ assert.equal((await redeem(issued.code,second.auth)).status,403);
+ assert.equal((await call(env,chapter,undefined,first.auth)).status,403);
+ assert.equal((await redeem(issued.code,first.auth)).body.status,'pending');
+ assert.equal((await redeem(issued.code,first.auth)).body.revision,2);
+ assert.equal(db.prepare('SELECT code_hash FROM short_case_access WHERE account_id=?').get(first.id).code_hash,null);
+ const listed=await call(env,ownerApi+'?status=pending',undefined,owner.auth);
+ assert.deepEqual(listed.body.accounts.map(a=>a.id),[first.id]);
+ assert.equal((await call(env,chapter,undefined,first.auth)).status,403);
+ assert.equal((await change('approve',2)).body.status,'approved');
+ assert.equal((await call(env,readerApi+'/access',undefined,first.auth)).body.status,'approved');
+ assert.equal((await call(env,chapter,undefined,first.auth)).status,503);
+
+ const privateDir=mkdtempSync(join(tmpdir(),'slashview-chapter-test-'));
+ t.after(()=>rmSync(privateDir,{recursive:true,force:true}));
+ const bytes=Buffer.from('<details><summary>Synthetic question</summary>Example answer</details>\n'.repeat(20000));
+ writeFileSync(join(privateDir,'cardiovascular.html'),bytes);
+ const staged=spawnSync(process.execPath,[fileURLToPath(new URL('../../scripts/stage-slashview-short-cases.mjs',import.meta.url)),join(privateDir,'cardiovascular.html')],{maxBuffer:5*1024*1024});
+ assert.equal(staged.status,0,staged.stderr.toString());
+ db.exec(staged.stdout.toString());
+ db.exec(staged.stdout.toString());
+ const payload=await worker.fetch(new Request('https://example.test'+chapter,{headers:first.auth}),env);
+ assert.equal(payload.status,200);
+ assert.equal(payload.headers.get('Cache-Control'),'no-store');
+ assert.equal(payload.headers.get('Content-Type'),'text/html; charset=utf-8');
+ assert.equal(Number(payload.headers.get('X-Slashview-Chapter-Bytes')),bytes.length);
+ assert.deepEqual(Buffer.from(await payload.arrayBuffer()),bytes);
+ assert.equal((await call(env,chapter,undefined,second.auth)).status,403);
+ assert.equal((await change('revoke',3)).body.status,'revoked');
+ assert.equal((await call(env,chapter,undefined,first.auth)).status,403);
+ assert.equal((await redeem(issued.code,first.auth)).status,403);
+ const replacement=await change('issue',4);
+ assert.notEqual(replacement.body.code,issued.code);
+ assert.equal((await redeem(issued.code,first.auth)).status,403);
+ assert.equal((await redeem(replacement.body.code,first.auth)).body.status,'pending');
+});
+
+test('private routes reuse verified installations, membership and owner settings',async t=>{
+ const {db,env,member}=setup();t.after(()=>db.close());
+ const owner=await member('owner@example.test',{persistent:0});
+ const expired=await member('expired@example.test',{trialUntil:'2001-01-01T00:00:00Z'});
+ assert.equal((await call(env,ownerApi,undefined,{Authorization:owner.auth.Authorization})).status,403);
+ assert.equal((await call(env,readerApi+'/access',undefined,expired.auth)).status,403);
+ env.REVIEW_ADMIN_ENABLED='false';
+ assert.equal((await call(env,ownerApi,undefined,owner.auth)).status,403);
+});

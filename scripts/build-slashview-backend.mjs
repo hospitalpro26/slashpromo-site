@@ -1,7 +1,7 @@
 import {readFileSync,writeFileSync} from 'node:fs';
 const root=new URL('../slashview-backend/',import.meta.url);
 let source=readFileSync(new URL('worker.js',root),'utf8');
-for(const [name,file] of [['accessOwner','access-owner.js'],['verifyGoogle','google-identity.js']]){
+for(const [name,file] of [['accessOwner','access-owner.js'],['verifyGoogle','google-identity.js'],['shortCases','short-cases.js']]){
  const module=readFileSync(new URL(file,root),'utf8').replace('export async function','async function');
  source=source.replace(`import {${name}} from "./${file}";`,`const ${name} = (() => {\n${module}\nreturn ${name};\n})();`);
 }

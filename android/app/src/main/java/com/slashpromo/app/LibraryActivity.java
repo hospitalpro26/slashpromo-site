@@ -623,6 +623,8 @@ public final class LibraryActivity extends Activity {
         studyScreen("Exam", "Library menu", this::home);
         addResumeStation();
         button("FCPS II TOACS", this::toacsMenu);
+        menuCard("Short Cases in Clinical Medicine", "ABM Abdullah · Sixth Edition",
+                () -> startActivity(new Intent(this, ShortCaseBookActivity.class)), true);
         button("Diagnostic Criteria", this::diagnosticCriteria);
         button("Tuberculosis", this::tuberculosisMenu);
         menuCard("Hepatology", "Viral hepatitis · Liver disease · Procedures · Exam practice", this::hepatologyMenu, true);
