@@ -2,6 +2,8 @@ package com.slashpromo.app;
 
 import android.content.Context;
 import android.net.ConnectivityManager;
+import android.net.Network;
+import android.net.NetworkCapabilities;
 import android.os.ParcelFileDescriptor;
 import android.os.SystemClock;
 import android.provider.Settings;
@@ -47,7 +49,9 @@ public class ShortCaseOfflineInstrumentedTest {
     private static byte[] fixture() {
         byte[] payload = new byte[300_000];
         Arrays.fill(payload, (byte) ' ');
-        byte[] html = "<!doctype html><title>Offline fixture</title><h1>Synthetic study chapter</h1>".getBytes(StandardCharsets.UTF_8);
+        byte[] html = ("<!doctype html><title>Offline fixture</title><h1>Synthetic study chapter</h1>"
+                + "<section class='topic' id='topic-3'><nav><small>p. 6</small></nav>"
+                + "<header><h2>Offline searchable fixture</h2></header></section>").getBytes(StandardCharsets.UTF_8);
         System.arraycopy(html, 0, payload, 0, html.length);
         return payload;
     }
@@ -124,15 +128,42 @@ public class ShortCaseOfflineInstrumentedTest {
         try {
             shell("cmd connectivity airplane-mode enable");
             ConnectivityManager cm = (ConnectivityManager) context.getSystemService(Context.CONNECTIVITY_SERVICE);
-            long deadline = SystemClock.elapsedRealtime() + 10_000;
-            while (cm.getActiveNetwork() != null && SystemClock.elapsedRealtime() < deadline) SystemClock.sleep(100);
-            assertNull("emulator must be disconnected for this test", cm.getActiveNetwork());
+            awaitAirplaneNetworkShutdown(cm);
+            assertEquals("Existing grant must remain bound to the signed-in installation", grant.scope, store.current(TOKEN).scope);
+            assertTrue("Encrypted download must exist before launching the reader", store.saved(grant, SYSTEM));
             try (ActivityScenario<ShortCaseBookActivity> scenario = ActivityScenario.launch(ShortCaseBookActivity.class)) {
+                AtomicReference<Boolean> menuReady = new AtomicReference<>(false);
+                AtomicReference<String> notice = new AtomicReference<>("");
+                long deadline = SystemClock.elapsedRealtime() + 30_000;
+                do {
+                    scenario.onActivity(activity -> {
+                        menuReady.set(find(activity.root, "Read offline") != null);
+                        notice.set(activity.notice.getText().toString());
+                    });
+                    if (!menuReady.get()) SystemClock.sleep(100);
+                } while (!menuReady.get() && SystemClock.elapsedRealtime() < deadline);
+                assertTrue("Approved offline menu did not open. Last status: " + notice.get(), menuReady.get());
                 scenario.onActivity(activity -> {
-                    assertNotNull(find(activity.root, "Read offline"));
                     assertNull(find(activity.root, "Read online"));
-                    assertTrue(find(activity.root, "Read offline").performClick());
+                    assertTrue(find(activity.root, "Search the book").performClick());
                 });
+                AtomicReference<Boolean> selected = new AtomicReference<>(false);
+                deadline = SystemClock.elapsedRealtime() + 15_000;
+                do {
+                    scenario.onActivity(activity -> {
+                        View item = find(activity.dialog.getWindow().getDecorView(), "Offline searchable fixture");
+                        if (item != null) {
+                            android.view.ViewParent parent = item.getParent();
+                            while (parent != null && !(parent instanceof android.widget.ListView)) parent = parent.getParent();
+                            assertNotNull(parent);
+                            android.widget.ListView list = (android.widget.ListView) parent;
+                            list.performItemClick(list.getChildAt(0), 0, 0);
+                            selected.set(true);
+                        }
+                    });
+                    if (!selected.get()) SystemClock.sleep(100);
+                } while (!selected.get() && SystemClock.elapsedRealtime() < deadline);
+                assertTrue("Search should find and open the topic in the existing encrypted download", selected.get());
                 AtomicReference<String> title = new AtomicReference<>();
                 deadline = SystemClock.elapsedRealtime() + 15_000;
                 do {
@@ -144,6 +175,10 @@ public class ShortCaseOfflineInstrumentedTest {
                     SystemClock.sleep(100);
                 } while (SystemClock.elapsedRealtime() < deadline);
                 assertEquals("Offline fixture", title.get());
+                scenario.onActivity(activity -> {
+                    WebView reader = (WebView) activity.root.getChildAt(activity.root.getChildCount() - 1);
+                    assertEquals(SYSTEM.page + "#topic-3", reader.getUrl());
+                });
             }
             try (ActivityScenario<AccountPreviewActivity> account = ActivityScenario.launch(AccountPreviewActivity.class)) {
                 account.onActivity(activity -> {
@@ -163,6 +198,22 @@ public class ShortCaseOfflineInstrumentedTest {
         } finally {
             if (airplane == 0) shell("cmd connectivity airplane-mode disable");
         }
+    }
+
+    private static void awaitAirplaneNetworkShutdown(ConnectivityManager cm) {
+        // Android can briefly report no default while handing over from cellular to Wi-Fi.
+        // Wait for the advertised internet-capable transports themselves to disconnect.
+        long deadline = SystemClock.elapsedRealtime() + 15_000;
+        do {
+            boolean online = cm.getActiveNetwork() != null;
+            for (Network network : cm.getAllNetworks()) {
+                NetworkCapabilities caps = cm.getNetworkCapabilities(network);
+                if (caps != null && caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)) online = true;
+            }
+            if (!online) return;
+            SystemClock.sleep(100);
+        } while (SystemClock.elapsedRealtime() < deadline);
+        fail("The emulator still has an internet-capable network in airplane mode");
     }
 
     private static void shell(String command) throws Exception {

@@ -33,13 +33,14 @@ async function shortCases(req, env, account, isOwner, helpers) {
   if (latest.status === 'pending' || latest.status === 'approved') return json(latest);
   return json({error:'This code is unavailable for your account.'},403);
  }
- const contentRoute = /^\/v1\/short-cases\/content\/(general-examination|cardiovascular|respiratory|abdomen|haematology|endocrinology|nephrology|neurology|rheumatology|eye|dermatology|miscellaneous|data-interpretation|imaging|ecg-foundations|ecg-tracings|pictures|instruments|system-hepatobiliary|system-gastrointestinal|system-peripheral-vascular|system-lymphatic|system-neuromuscular)\.html$/.exec(path);
- if (contentRoute) {
+ const contentRoute = /^\/v1\/short-cases\/content\/(general-examination|cardiovascular|respiratory|abdomen|haematology|endocrinology|nephrology|neurology|rheumatology|eye|dermatology|miscellaneous|data-interpretation|imaging|ecg-foundations|ecg-tracings|pictures|instruments|system-hepatobiliary|system-gastrointestinal|system-peripheral-vascular|system-lymphatic|system-neuromuscular|system-pleural|system-valvular|system-thyroid|system-renal-urinary|system-retinal)\.html$/.exec(path);
+ const topicIndex = path === memberPath + '/topics';
+ if (contentRoute || topicIndex) {
   if (req.method !== 'GET') return wrongMethod();
   if ((await current()).status !== 'approved') return json({error:'Owner approval required'},403);
   const book = await db.prepare('SELECT version,parts,byte_count FROM short_case_content WHERE file=?')
-   .bind(contentRoute[1] + '.html').first();
-  if (!book) return json({error:'The approved chapter is not available yet.'},503);
+   .bind(topicIndex ? 'short-case-topics.json' : contentRoute[1] + '.html').first();
+  if (!book) return json({error:topicIndex ? 'The topic index is not available yet.' : 'The approved chapter is not available yet.'},503);
   let next = 0;
   let transferred = 0;
   const stream = new ReadableStream({
@@ -63,7 +64,7 @@ async function shortCases(req, env, account, isOwner, helpers) {
    }
   });
   return new Response(stream,{headers:{
-   'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store',
+   'Content-Type':topicIndex ? 'application/json; charset=utf-8' : 'text/html; charset=utf-8','Cache-Control':'no-store',
    'X-Slashview-Chapter-Bytes':String(book.byte_count),
    'X-Slashview-Chapter-SHA256':book.version,
    'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer',

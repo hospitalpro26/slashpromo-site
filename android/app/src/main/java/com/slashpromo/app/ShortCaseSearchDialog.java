@@ -1,0 +1,113 @@
+package com.slashpromo.app;
+
+import android.app.AlertDialog;
+import android.content.Context;
+import android.text.Editable;
+import android.text.InputFilter;
+import android.text.InputType;
+import android.text.TextWatcher;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.BaseAdapter;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.ListView;
+import android.widget.TextView;
+import java.util.Collections;
+import java.util.List;
+
+final class ShortCaseSearchDialog {
+    interface Open { void topic(ShortCaseTopics.Topic topic, boolean local); }
+
+    private final AlertDialog dialog;
+    private final EditText query;
+    private final TextView status;
+    private final Rows rows = new Rows();
+    private List<ShortCaseTopics.Topic> topics = Collections.emptyList();
+    private boolean ready, local;
+    private int unreadable;
+
+    ShortCaseSearchDialog(ShortCaseScreen host, ShortCaseChapter scope, Open open) {
+        LinearLayout panel = OwnerUi.column(host);
+        panel.setPadding(host.dp(16), host.dp(8), host.dp(16), 0);
+        if (scope != null) OwnerUi.text(panel, scope.title, 14, OwnerUi.MUTED, true);
+        query = new EditText(host);
+        query.setSingleLine(true);
+        query.setSaveEnabled(false);
+        query.setHint("Search topics");
+        query.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        query.setFilters(new InputFilter[]{new InputFilter.LengthFilter(160)});
+        OwnerUi.styleField(query);
+        panel.addView(query);
+        status = OwnerUi.text(panel, "Loading topics…", 14, OwnerUi.MUTED, false);
+        status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        ListView list = new ListView(host);
+        list.setSaveEnabled(false);
+        list.setAdapter(rows);
+        panel.addView(list, new LinearLayout.LayoutParams(-1, host.dp(280)));
+        host.showDialog(new AlertDialog.Builder(host).setTitle(scope == null ? "Search the book" : "Search this chapter")
+                .setView(panel).setNegativeButton("Close", null));
+        dialog = host.dialog;
+        list.setOnItemClickListener((parent, view, index, id) -> {
+            ShortCaseTopics.Topic topic = rows.getItem(index);
+            dialog.dismiss();
+            open.topic(topic, local);
+        });
+        query.addTextChangedListener(new TextWatcher() {
+            @Override public void onTextChanged(CharSequence text, int start, int before, int count) { filter(); }
+            @Override public void beforeTextChanged(CharSequence text, int start, int count, int after) {}
+            @Override public void afterTextChanged(Editable text) {}
+        });
+    }
+
+    boolean showing() { return dialog.isShowing(); }
+    void onClose(Runnable action) {
+        dialog.setOnDismissListener(unused -> {
+            ready = false;
+            topics = Collections.emptyList();
+            rows.values = Collections.emptyList();
+            rows.notifyDataSetChanged();
+            action.run();
+        });
+    }
+    void status(String value) { status.setText(value); }
+
+    void loaded(List<ShortCaseTopics.Topic> values, boolean offline, int damaged) {
+        topics = values;
+        local = offline;
+        unreadable = damaged;
+        ready = true;
+        filter();
+    }
+
+    private void filter() {
+        if (!ready) return;
+        rows.values = ShortCaseTopics.matches(topics, query.getText().toString());
+        rows.notifyDataSetChanged();
+        int count = rows.getCount();
+        String label = count == 0 ? "No matching topics" : count + (count == 1 ? " topic" : " topics");
+        if (local && topics.isEmpty() && unreadable == 0) label = "No downloaded topics available. Download a chapter while online.";
+        else if (local) label += " · Downloaded on this device";
+        if (unreadable > 0) label += " · " + unreadable + (unreadable == 1 ? " download needs updating" : " downloads need updating");
+        status.setText(label);
+    }
+
+    private static final class Rows extends BaseAdapter {
+        List<ShortCaseTopics.Topic> values = Collections.emptyList();
+        @Override public int getCount() { return values.size(); }
+        @Override public ShortCaseTopics.Topic getItem(int index) { return values.get(index); }
+        @Override public long getItemId(int index) { return index; }
+        @Override public View getView(int index, View reuse, ViewGroup parent) {
+            Context context = parent.getContext();
+            View row = reuse == null ? LayoutInflater.from(context).inflate(android.R.layout.simple_list_item_2, parent, false) : reuse;
+            ShortCaseTopics.Topic item = getItem(index);
+            TextView title = row.findViewById(android.R.id.text1);
+            TextView detail = row.findViewById(android.R.id.text2);
+            title.setText(item.title);
+            String source = item.chapter.title + (item.chapter.section == ShortCaseChapter.Section.SYSTEM_WISE ? " · System-wise" : "");
+            detail.setText(item.pages.isEmpty() ? source : source + " · " + item.pages);
+            return row;
+        }
+    }
+}

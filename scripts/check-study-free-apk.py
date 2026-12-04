@@ -12,7 +12,8 @@ with ZipFile(sys.argv[1]) as apk:
         "eye.html", "dermatology.html", "miscellaneous.html", "data-interpretation.html", "imaging.html",
         "general-examination.html", "ecg-foundations.html", "ecg-tracings.html", "pictures.html", "instruments.html",
         "system-hepatobiliary.html", "system-gastrointestinal.html", "system-peripheral-vascular.html",
-        "system-lymphatic.html", "system-neuromuscular.html",
+        "system-lymphatic.html", "system-neuromuscular.html", "system-pleural.html", "system-valvular.html",
+        "system-thyroid.html", "system-renal-urinary.html", "system-retinal.html", "short-case-topics.json",
     }]
 if leaked:
     sys.exit(f"Study material found in APK: {', '.join(leaked)}")

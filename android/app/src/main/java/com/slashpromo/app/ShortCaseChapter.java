@@ -26,7 +26,12 @@ enum ShortCaseChapter {
     GASTROINTESTINAL("system-gastrointestinal", "Gastrointestinal", Section.SYSTEM_WISE),
     PERIPHERAL_VASCULAR("system-peripheral-vascular", "Peripheral vascular", Section.SYSTEM_WISE),
     LYMPHATIC("system-lymphatic", "Lymphatic", Section.SYSTEM_WISE),
-    NEUROMUSCULAR("system-neuromuscular", "Neuromuscular", Section.SYSTEM_WISE);
+    NEUROMUSCULAR("system-neuromuscular", "Neuromuscular", Section.SYSTEM_WISE),
+    PLEURAL("system-pleural", "Pleural disease", Section.SYSTEM_WISE),
+    VALVULAR("system-valvular", "Valvular heart disease", Section.SYSTEM_WISE),
+    THYROID("system-thyroid", "Thyroid disorders", Section.SYSTEM_WISE),
+    RENAL_URINARY("system-renal-urinary", "Renal masses and urinary findings", Section.SYSTEM_WISE),
+    RETINAL("system-retinal", "Retina and optic disc", Section.SYSTEM_WISE);
 
     enum Section {
         SHORT_CASES("Section A · Short Cases"),

@@ -23,8 +23,11 @@ import java.io.ByteArrayInputStream;
 import java.io.FilterInputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.Future;
 
 public final class ShortCaseBookActivity extends ShortCaseScreen {
     private static final String TITLE = "Short Cases in Clinical Medicine";
@@ -168,6 +171,7 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
         }
         LinearLayout shortcuts = OwnerUi.column(this);
         body.addView(shortcuts);
+        OwnerUi.button(shortcuts, "Search the book", false, () -> searchTopics(null, offlineMenu));
         ShortCaseChapter.Section visibleSection = null;
         for (ShortCaseChapter system : ShortCaseChapter.values()) {
             boolean downloaded = offline.saved(grant, system);
@@ -187,6 +191,7 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
             LinearLayout card = OwnerUi.card(body);
             OwnerUi.text(card, system.title, 19, OwnerUi.INK, true);
             ReadingPlace place = new ReadingPlace(system, "", 0);
+            OwnerUi.button(card, "Search this chapter", false, () -> searchTopics(system, offlineMenu));
             if (!offlineMenu) OwnerUi.button(card, "Read online", true, () -> openChapter(place, false));
             if (downloaded) {
                 OwnerUi.button(card, "Read offline", offlineMenu, () -> openChapter(place, true));
@@ -198,6 +203,122 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
         }
         if (visibleSection == null) OwnerUi.text(body, "Connect to download your first chapter.", 16, OwnerUi.INK, false);
         if (offlineMenu) OwnerUi.button(body, "Check connection", false, this::refresh);
+    }
+
+    private void searchTopics(ShortCaseChapter scope, boolean preferLocal) {
+        if (busy || approvedAccount.isEmpty()) return;
+        String token = client.session();
+        if (token.isEmpty()) { signIn(); return; }
+        int version = generation;
+        String account = approvedAccount;
+        ShortCaseOffline.Grant origin = grant;
+        ShortCaseSearchDialog search = new ShortCaseSearchDialog(this, scope, (topic, local) ->
+                openSearchResult(topic, local, version, account, token, origin));
+        Future<?> task = worker.submit(() -> loadTopics(search, scope, preferLocal, version, account, token, origin));
+        search.onClose(() -> task.cancel(true));
+    }
+
+    private void openSearchResult(ShortCaseTopics.Topic topic, boolean local, int version, String account,
+                                  String token, ShortCaseOffline.Grant origin) {
+        if (!current(version)) return;
+        if (!token.equals(client.session()) || !account.equals(approvedAccount)
+                || (local && !validSearchGrant(token, origin))) { refresh(); return; }
+        // Let a pending access check finish first. A denial changes the screen generation.
+        if (busy) {
+            timer.postDelayed(() -> openSearchResult(topic, local, version, account, token, origin), 100);
+            return;
+        }
+        if (reader != null && chapter != null) rememberPlace();
+        openChapter(new ReadingPlace(topic.chapter, topic.anchor, 0), local);
+    }
+
+    private boolean validSearchGrant(String token, ShortCaseOffline.Grant origin) {
+        ShortCaseOffline.Grant now = cached(token);
+        return origin != null && now != null && origin.scope.equals(now.scope);
+    }
+
+    private void loadTopics(ShortCaseSearchDialog search, ShortCaseChapter scope, boolean preferLocal,
+                            int version, String account, String token, ShortCaseOffline.Grant origin) {
+        List<ShortCaseTopics.Topic> topics = new ArrayList<>();
+        boolean local = preferLocal;
+        int unreadable = 0;
+        try {
+            if (!local || !disconnected()) {
+                String path = local ? ShortCaseService.ACCESS : ShortCaseService.TOPICS;
+                AccountClient.Result result = null;
+                try { result = client.request(path, null, token); }
+                catch (Exception unavailable) {
+                    if (!validSearchGrant(token, origin)) throw unavailable;
+                }
+                if (result != null && result.status < 500) {
+                    if (!result.ok() || (local && (!"approved".equals(result.body.optString("status"))
+                            || !account.equals(result.body.optString("accountId"))
+                            || origin == null || origin.revision != result.body.optInt("revision")))) {
+                        final int status = result.status;
+                        runOnUiThread(() -> {
+                            if (!current(version) || !search.showing()) return;
+                            if (status == 401) client.clearSession();
+                            if (status == 401 || status == 403 || status == 200) { forgetAccess(); refresh(); }
+                            else search.status("Could not load the topic index. Close search and try again.");
+                        });
+                        return;
+                    }
+                    if (!local) topics.addAll(ShortCaseTopics.fromCatalog(result.body, scope));
+                } else local = true;
+            }
+            if (local) {
+                if (!validSearchGrant(token, origin)) throw new IOException("Offline access unavailable");
+                for (ShortCaseChapter system : ShortCaseChapter.values()) {
+                    if ((scope != null && scope != system) || !offline.saved(origin, system)) continue;
+                    List<ShortCaseTopics.Topic> extracted;
+                    try (InputStream in = offline.open(origin, token, system)) {
+                        extracted = ShortCaseTopics.fromDownload(system, in);
+                    } catch (IOException error) {
+                        if (Thread.currentThread().isInterrupted()) return;
+                        unreadable++;
+                        continue;
+                    }
+                    if (extracted.isEmpty()) unreadable++;
+                    topics.addAll(extracted);
+                }
+            }
+            final boolean downloaded = local;
+            final int damaged = unreadable;
+            runOnUiThread(() -> {
+                if (!current(version) || !search.showing()) return;
+                if (!token.equals(client.session()) || !account.equals(approvedAccount)
+                        || (downloaded && !validSearchGrant(token, origin))) { refresh(); return; }
+                search.loaded(topics, downloaded, damaged);
+                timer.postDelayed(() -> verifyTopicSearch(search, version, account, token, downloaded, origin), 60_000);
+            });
+        } catch (Exception error) {
+            runOnUiThread(() -> {
+                if (current(version) && search.showing()) search.status("Topic search is unavailable. Connect to verify book access or update your download.");
+            });
+        }
+    }
+
+    private void verifyTopicSearch(ShortCaseSearchDialog search, int version, String account, String token,
+                                   boolean downloaded, ShortCaseOffline.Grant origin) {
+        if (!current(version) || !search.showing()) return;
+        if (!token.equals(client.session()) || (downloaded && !validSearchGrant(token, origin))) { refresh(); return; }
+        Runnable next = () -> verifyTopicSearch(search, version, account, token, downloaded, origin);
+        if (downloaded && disconnected()) { timer.postDelayed(next, 60_000); return; }
+        // A chapter access check may already be in progress underneath this dialog.
+        if (busy) { timer.postDelayed(next, 2_000); return; }
+        call(ShortCaseService.ACCESS, null, result -> {
+            if (!search.showing()) return;
+            if (result == null || result.status >= 500) {
+                if (!downloaded || !validSearchGrant(token, origin)) { refresh(); return; }
+            } else if (!result.ok() || !"approved".equals(result.body.optString("status"))
+                    || !account.equals(result.body.optString("accountId"))
+                    || (downloaded && result.body.optInt("revision") != origin.revision)) {
+                forgetAccess();
+                refresh();
+                return;
+            }
+            timer.postDelayed(next, 60_000);
+        });
     }
 
     private void confirmRemoval(ShortCaseChapter system) {
@@ -362,6 +483,14 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
         screen(place.system.title);
         message("Opening the chapter…");
         root.removeViewAt(root.getChildCount() - 1);
+        LinearLayout toolbar = (LinearLayout) root.getChildAt(0);
+        toolbar.getChildAt(1).setLayoutParams(new LinearLayout.LayoutParams(0, -2, 1));
+        android.widget.Button search = new android.widget.Button(this);
+        search.setText("Search");
+        search.setAllCaps(false);
+        search.setContentDescription("Search topics in " + place.system.title);
+        search.setOnClickListener(view -> searchTopics(place.system, local));
+        toolbar.addView(search, -2, dp(48));
         reader = new WebView(this);
         reader.setSaveEnabled(false);
         reader.setSaveFromParentEnabled(false);

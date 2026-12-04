@@ -8,6 +8,8 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.webkit.WebView;
 import android.widget.TextView;
+import android.widget.EditText;
+import android.widget.ListView;
 import java.util.concurrent.TimeUnit;
 import org.json.JSONObject;
 import org.junit.Test;
@@ -59,6 +61,7 @@ public class ShortCaseBookTest {
             finishRequest(member);
             assertTrue(contains(member.root, "Awaiting owner approval"));
             assertFalse(contains(member.root, "Browse system-wise short cases"));
+            assertFalse(contains(member.root, "Search the book"));
             for (ShortCaseChapter chapter : ShortCaseChapter.values()) {
                 assertFalse(contains(member.root, chapter.title));
             }
@@ -82,7 +85,9 @@ public class ShortCaseBookTest {
             assertTrue(systemSection.hasFocus());
             int firstSystem = member.body.indexOfChild(systemSection) + 1;
             ShortCaseChapter[] systems = {ShortCaseChapter.HEPATOBILIARY, ShortCaseChapter.GASTROINTESTINAL,
-                    ShortCaseChapter.PERIPHERAL_VASCULAR, ShortCaseChapter.LYMPHATIC, ShortCaseChapter.NEUROMUSCULAR};
+                    ShortCaseChapter.PERIPHERAL_VASCULAR, ShortCaseChapter.LYMPHATIC, ShortCaseChapter.NEUROMUSCULAR,
+                    ShortCaseChapter.PLEURAL, ShortCaseChapter.VALVULAR, ShortCaseChapter.THYROID,
+                    ShortCaseChapter.RENAL_URINARY, ShortCaseChapter.RETINAL};
             for (int i = 0; i < systems.length; i++) {
                 assertEquals(ShortCaseChapter.Section.SYSTEM_WISE, systems[i].section);
                 View card = member.body.getChildAt(firstSystem + i);
@@ -98,6 +103,7 @@ public class ShortCaseBookTest {
             assertTrue(contains(member.root, "Request access"));
             assertFalse(contains(member.root, "Respiratory System"));
             assertFalse(contains(member.root, "Browse system-wise short cases"));
+            assertFalse(contains(member.root, "Search the book"));
         } finally { controller.pause().stop().destroy(); }
     }
 
@@ -135,6 +141,47 @@ public class ShortCaseBookTest {
         } finally { controller.pause().stop().destroy(); }
     }
 
+    @Test public void wholeBookAndReaderSearchOpenExactScopedTopic() throws Exception {
+        Transport.status = "approved";
+        ActivityController<ShortCaseBookActivity> controller = Robolectric.buildActivity(ShortCaseBookActivity.class);
+        ShortCaseBookActivity member = controller.create().start().resume().get();
+        try {
+            finishRequest(member);
+            label(member.root, "Search the book").performClick();
+            finishRequest(member);
+            View popup = member.dialog.getWindow().getDecorView();
+            EditText query = findView(popup, EditText.class);
+            ListView list = findView(popup, ListView.class);
+            assertEquals(2, list.getAdapter().getCount());
+            query.setText("effusion pleural");
+            assertEquals(1, list.getAdapter().getCount());
+            // Simulate the periodic reader access check finishing just after the tap.
+            member.busy = true;
+            list.performItemClick(null, 0, 0);
+            member.busy = false;
+            Shadows.shadowOf(Looper.getMainLooper()).idleFor(101, TimeUnit.MILLISECONDS);
+            WebView reader = (WebView) member.root.getChildAt(member.root.getChildCount() - 1);
+            assertEquals(ShortCaseChapter.PLEURAL.page + "#respiratory-topic-3", Shadows.shadowOf(reader).getLastLoadedUrl());
+            label(member.root, "Search").performClick();
+            finishRequest(member);
+            list = findView(member.dialog.getWindow().getDecorView(), ListView.class);
+            assertEquals(1, list.getAdapter().getCount());
+            assertSame(ShortCaseChapter.PLEURAL, ((ShortCaseTopics.Topic) list.getAdapter().getItem(0)).chapter);
+        } finally { controller.pause().stop().destroy(); }
+    }
+
+    private static <T extends View> T findView(View root, Class<T> type) {
+        if (type.isInstance(root)) return type.cast(root);
+        if (root instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) root;
+            for (int i = 0; i < group.getChildCount(); i++) {
+                T child = findView(group.getChildAt(i), type);
+                if (child != null) return child;
+            }
+        }
+        return null;
+    }
+
     private static void finishRequest(ShortCaseScreen screen) throws Exception {
         screen.worker.submit(() -> {}).get(5, TimeUnit.SECONDS);
         Shadows.shadowOf(Looper.getMainLooper()).idle();
@@ -164,6 +211,12 @@ public class ShortCaseBookTest {
         @Implementation protected String session() { return "a".repeat(64); }
 
         @Implementation protected AccountClient.Result request(String path, JSONObject payload, String token) throws Exception {
+            if (ShortCaseService.TOPICS.equals(path)) {
+                if (!"approved".equals(status)) return new AccountClient.Result(403, new JSONObject());
+                return new AccountClient.Result(200, new JSONObject("{\"chapters\":[{\"id\":\"system-pleural\",\"topics\":["
+                        + "{\"anchor\":\"respiratory-topic-3\",\"title\":\"Pleural effusion\"}]},"
+                        + "{\"id\":\"abdomen\",\"topics\":[{\"anchor\":\"topic-4\",\"title\":\"Another case\"}]}]}"));
+            }
             assertEquals(ShortCaseService.ACCESS, path);
             return new AccountClient.Result(200, new JSONObject().put("status", status).put("accountId", ACCOUNT).put("revision", 3));
         }

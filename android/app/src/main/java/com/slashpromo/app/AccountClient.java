@@ -72,7 +72,7 @@ final class AccountClient {
   boolean mlcPath=path.matches("/v1/mlc/profile|/v1/owner/mlc(?:/(?:assign|suspend|hospital)|\\?q=[A-Za-z0-9%+_.~*\\-]{1,1200})?");
   boolean shortCasePath=ShortCaseService.isJsonPath(path);
   if(!accountPath&&!messagePath&&!mlcPath&&!shortCasePath)throw new IllegalArgumentException("Invalid endpoint");
-  int responseLimit=mlcPath?1048576:messagePath||shortCasePath?262144:65536;
+  int responseLimit=mlcPath||ShortCaseService.TOPICS.equals(path)?1048576:messagePath||shortCasePath?262144:65536;
   HttpsURLConnection c=(HttpsURLConnection)new URL(BASE+path).openConnection();
   try{
    c.setInstanceFollowRedirects(false);c.setConnectTimeout(10000);c.setReadTimeout(15000);c.setUseCaches(false);
@@ -85,7 +85,7 @@ final class AccountClient {
    }
    if(payload!=null){c.setRequestMethod("POST");c.setDoOutput(true);c.setRequestProperty("Content-Type","application/json");byte[] data=payload.toString().getBytes(StandardCharsets.UTF_8);c.setFixedLengthStreamingMode(data.length);try(java.io.OutputStream out=c.getOutputStream()){out.write(data);}}
    int status=c.getResponseCode();
-   if(ShortCaseService.ACCESS.equals(path) && (status==401 || status==403))
+   if((ShortCaseService.ACCESS.equals(path)||ShortCaseService.TOPICS.equals(path)) && (status==401 || status==403))
     return new Result(status,new JSONObject().put("error","Book access requires an approved account."));
    if(status>=300&&status<400)throw new Exception("Unexpected redirect");
    InputStream raw=status>=400?c.getErrorStream():c.getInputStream();if(raw==null)throw new Exception("Empty response");

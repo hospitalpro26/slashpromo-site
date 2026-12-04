@@ -13,6 +13,7 @@ import org.json.JSONObject;
 /** The member and owner services use the same device-bound Slashview account session. */
 final class ShortCaseService {
     static final String ACCESS = "/v1/short-cases/access";
+    static final String TOPICS = "/v1/short-cases/topics";
     static final String REQUEST = "/v1/short-cases/request";
     static final String OWNER = "/v1/owner/short-cases";
     private static final Pattern OWNER_LIST = Pattern.compile(
@@ -20,7 +21,7 @@ final class ShortCaseService {
     static final long MAX_CHAPTER_BYTES = 64L * 1024 * 1024;
 
     static boolean isJsonPath(String path) {
-        return ACCESS.equals(path) || REQUEST.equals(path) || (path != null && OWNER_LIST.matcher(path).matches())
+        return ACCESS.equals(path) || TOPICS.equals(path) || REQUEST.equals(path) || (path != null && OWNER_LIST.matcher(path).matches())
                 || (OWNER + "/issue").equals(path) || (OWNER + "/approve").equals(path) || (OWNER + "/revoke").equals(path);
     }
 
