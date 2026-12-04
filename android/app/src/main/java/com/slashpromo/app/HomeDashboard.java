@@ -19,11 +19,11 @@ import android.widget.TextView;
 import static android.view.ViewGroup.LayoutParams.MATCH_PARENT;
 import static android.view.ViewGroup.LayoutParams.WRAP_CONTENT;
 
-/** Presentation of the reader home. All data and actions belong to LibraryActivity. */
+/** Shared reader shell and presentation of the home screen. LibraryActivity owns data and actions. */
 final class HomeDashboard {
-    private static final int PAPER = 0xfff6f8fa, WHITE = Color.WHITE, INK = 0xff15253c;
-    private static final int NAVY = 0xff102f51, BLUE = 0xff1248ba, TEAL = 0xff086f66;
-    private static final int MINT = 0xffdef4ee, BORDER = 0xffd6dfe6, MUTED = 0xff506274;
+    static final int PAPER = 0xfff6f8fa, WHITE = Color.WHITE, INK = 0xff15253c;
+    static final int NAVY = 0xff102f51, BLUE = 0xff1248ba, TEAL = 0xff086f66;
+    static final int MINT = 0xffdef4ee, BORDER = 0xffd6dfe6, MUTED = 0xff506274;
 
     private final Activity context;
     final LinearLayout root, body;
@@ -47,21 +47,21 @@ final class HomeDashboard {
         status.setVisibility(View.GONE);
     }
 
-    private int dp(int value) { return OwnerUi.dp(context, value); }
+    int dp(int value) { return OwnerUi.dp(context, value); }
 
-    private void pad(View view, int left, int top, int right, int bottom) {
+    void pad(View view, int left, int top, int right, int bottom) {
         view.setPaddingRelative(dp(left), dp(top), dp(right), dp(bottom));
     }
 
-    private TextView text(String value, int size, int color, boolean bold) {
+    TextView text(String value, int size, int color, boolean bold) {
         return OwnerUi.text(context, value, size, color, bold);
     }
 
-    private void surface(View view, int color, int radius, int border) {
+    void surface(View view, int color, int radius, int border) {
         view.setBackground(OwnerUi.background(context, color, radius, border));
     }
 
-    private void action(View view, String label, int fill, int radius, int border, Runnable callback) {
+    void action(View view, String label, int fill, int radius, int border, Runnable callback) {
         view.setContentDescription(label);
         if (callback == null) {
             surface(view, fill, radius, border);
@@ -72,28 +72,34 @@ final class HomeDashboard {
         }
     }
 
-    private void addBlock(View view, int top) {
+    void addBlock(View view, int top) {
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT);
         params.topMargin = dp(top);
         body.addView(view, params);
     }
 
-    private LinearLayout.LayoutParams weighted() {
+    LinearLayout.LayoutParams weighted() {
         return new LinearLayout.LayoutParams(0, WRAP_CONTENT, 1);
     }
 
-    private View glyph(String name, int color, int size) {
+    View glyph(String name, int color, int size) {
         View icon = new Glyph(context, name, color, dp(size));
         icon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         return icon;
     }
 
-    void header(Runnable account, Runnable availableUpdate) {
+    LinearLayout toolbar() {
         toolbar = OwnerUi.row(context);
         toolbar.setBackgroundColor(WHITE);
         toolbar.setElevation(dp(1));
         toolbar.setMinimumHeight(dp(56));
         pad(toolbar, 8, 2, 8, 2);
+        root.addView(toolbar, 0, new LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT));
+        return toolbar;
+    }
+
+    void header(Runnable account, Runnable availableUpdate) {
+        toolbar();
         ImageView logo = new ImageView(context);
         logo.setImageResource(R.drawable.ic_launcher);
         logo.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
@@ -105,7 +111,6 @@ final class HomeDashboard {
         action(profile, "Account options", WHITE, 24, 0, account);
         profile.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
         toolbar.addView(profile, dp(48), dp(48));
-        root.addView(toolbar, 0, new LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT));
         if (availableUpdate != null) showAvailableUpdate(availableUpdate);
     }
 
@@ -194,14 +199,15 @@ final class HomeDashboard {
         addBlock(title, 19);
     }
 
-    void group() {
+    LinearLayout group() {
         rows = OwnerUi.column(context);
         surface(rows, WHITE, 13, BORDER);
         pad(rows, 1, 1, 1, 1);
         addBlock(rows, 0);
+        return rows;
     }
 
-    private void divider(LinearLayout parent) {
+    void divider(LinearLayout parent) {
         View line = new View(context);
         line.setBackgroundColor(BORDER);
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(MATCH_PARENT, dp(1));
@@ -279,12 +285,16 @@ final class HomeDashboard {
     }
 
     void navigation(Runnable home, Runnable library, Runnable study) {
+        navigation(home, library, study, false);
+    }
+
+    void navigation(Runnable home, Runnable library, Runnable study, boolean libraryActive) {
         LinearLayout bar = OwnerUi.row(context);
         bar.setBackgroundColor(WHITE);
         bar.setElevation(dp(3));
         pad(bar, 8, 4, 8, 4);
-        navItem(bar, "home", "Home", true, home);
-        navItem(bar, "library", "Library", false, library);
+        navItem(bar, "home", "Home", !libraryActive, home);
+        navItem(bar, "library", "Library", libraryActive, library);
         navItem(bar, "study", "Study", false, study);
         root.addView(bar, new LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT));
     }
@@ -296,7 +306,9 @@ final class HomeDashboard {
         View picture = glyph(icon, active ? TEAL : MUTED, 21);
         if (active) surface(picture, MINT, 16, 0);
         tab.addView(picture, dp(54), dp(27));
-        tab.addView(text(title, 12, active ? TEAL : INK, true));
+        TextView caption = text(title, 12, active ? TEAL : INK, true);
+        caption.setGravity(Gravity.CENTER);
+        tab.addView(caption);
         action(tab, title, WHITE, 10, 0, open);
         tab.setSelected(active);
         bar.addView(tab, weighted());
@@ -304,21 +316,32 @@ final class HomeDashboard {
 
     private static final class ReadingProgress extends View {
         private final float proportion;
+        private final int trackColor, fillColor;
         private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
         ReadingProgress(Context context, float proportion) {
+            this(context, proportion, 0xff44637c, 0xff57dfc0);
+        }
+
+        ReadingProgress(Context context, float proportion, int trackColor, int fillColor) {
             super(context);
             this.proportion = proportion;
+            this.trackColor = trackColor;
+            this.fillColor = fillColor;
             setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
         }
 
         @Override protected void onDraw(Canvas canvas) {
             float radius = getHeight() / 2f;
-            paint.setColor(0xff44637c);
+            paint.setColor(trackColor);
             canvas.drawRoundRect(0, 0, getWidth(), getHeight(), radius, radius, paint);
-            paint.setColor(0xff57dfc0);
+            paint.setColor(fillColor);
             canvas.drawRoundRect(0, 0, getWidth() * proportion, getHeight(), radius, radius, paint);
         }
+    }
+
+    View shelfProgress(int percent) {
+        return new ReadingProgress(context, Math.min(100, Math.max(0, percent)) / 100f, MINT, TEAL);
     }
 
     /** Home icons use a shared 24-unit stroke grid and scale to the available space. */
@@ -351,6 +374,18 @@ final class HomeDashboard {
             c.translate((getWidth() - side) / 2, (getHeight() - side) / 2);
             c.scale(side / 24f, side / 24f);
             switch (name) {
+                case "back":
+                    path(c, 10,5, 3,12, 10,19); path(c, 3,12, 21,12); break;
+                case "more":
+                    c.drawCircle(12,5,.65f,pen); c.drawCircle(12,12,.65f,pen); c.drawCircle(12,19,.65f,pen); break;
+                case "filter":
+                    path(c, 3,6, 21,6); path(c, 6,12, 18,12); path(c, 9,18, 15,18); break;
+                case "volume":
+                    c.drawRoundRect(4,2,20,22,2,2,pen); path(c, 8,3, 8,21);
+                    path(c, 11,7, 17,7); path(c, 11,10, 15,10); break;
+                case "favourite":
+                    path(c, 12,2, 15,8.5f, 22,9.5f, 17,14.5f, 18.4f,22,
+                            12,18.3f, 5.6f,22, 7,14.5f, 2,9.5f, 9,8.5f, 12,2); break;
                 case "home":
                     path(c, 2,11, 12,3, 22,11); path(c, 5,10, 5,21, 10,21, 10,15, 14,15, 14,21, 19,21, 19,10); break;
                 case "library":

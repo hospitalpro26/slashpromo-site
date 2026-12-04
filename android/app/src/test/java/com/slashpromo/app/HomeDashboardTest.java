@@ -1,11 +1,15 @@
 package com.slashpromo.app;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.app.Application;
 import android.app.KeyguardManager;
 import android.content.Intent;
+import android.view.Menu;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ListView;
+import android.widget.PopupMenu;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import java.io.File;
@@ -23,6 +27,8 @@ import org.robolectric.annotation.Config;
 import org.robolectric.annotation.Implementation;
 import org.robolectric.annotation.Implements;
 import org.robolectric.annotation.LooperMode;
+import org.robolectric.shadows.ShadowAlertDialog;
+import org.robolectric.shadows.ShadowPopupMenu;
 import static org.junit.Assert.*;
 
 @RunWith(RobolectricTestRunner.class)
@@ -127,8 +133,81 @@ public class HomeDashboardTest {
         assertTrue(libraryTab.performClick());
         List<View> library = descendants(screen());
         label(library, "Smart library");
-        label(library, "Manage books");
-        label(library, "Backup & restore");
+        controller.visible();
+        assertTrue(control("Library options").performClick());
+        Menu tools = ShadowPopupMenu.getLatestPopupMenu().getMenu();
+        assertEquals(2, tools.size());
+        assertEquals("Manage books", tools.getItem(0).getTitle().toString());
+        assertEquals("Backup & restore", tools.getItem(1).getTitle().toString());
+    }
+
+    @Test public void smartShelfFiltersExistingBooksAndRecoversFromAnEmptySelection() throws Exception {
+        File directory = new File(activity.getNoBackupFilesDir(), "medical-library");
+        for (File volume : new File[]{directory, new File(directory, "volume-a")}) {
+            assertTrue(volume.isDirectory() || volume.mkdirs());
+            assertTrue(new File(volume, "book.pdf").createNewFile());
+            assertTrue(new File(volume, "book.sqlite").createNewFile());
+        }
+        activity.getPreferences(Activity.MODE_PRIVATE).edit()
+                .putString("bookTitle", "Clinical Medicine")
+                .putString("study.volume-a.title", "Bedside ECG")
+                .putString("study.volume-a.subject", "Cardiology")
+                .putInt("study.legacy.lastPage", 74)
+                .putInt("study.legacy.readerTotal", 100)
+                .putLong("study.legacy.lastOpened", 20L).apply();
+        unlock();
+        controller.visible();
+        assertTrue(action(label(descendants(screen()), "My library")).performClick());
+        assertNotNull(control("Options for Clinical Medicine"));
+        assertNotNull(control("Options for Bedside ECG"));
+        chooseFilter("All books", "Subject: Cardiology");
+        assertNull(controlOrNull("Options for Clinical Medicine"));
+        assertNotNull(control("Options for Bedside ECG"));
+        chooseFilter("Subject: Cardiology", "Recently read");
+        assertNotNull(control("Options for Clinical Medicine"));
+        assertNull(controlOrNull("Options for Bedside ECG"));
+        chooseFilter("Recently read", "Favourites");
+        assertNull(controlOrNull("Options for Clinical Medicine"));
+        assertNull(controlOrNull("Options for Bedside ECG"));
+        assertTrue(action(label(descendants(screen()), "Show all books")).performClick());
+        assertNotNull(control("Options for Clinical Medicine"));
+        assertTrue(control("Options for Bedside ECG").performClick());
+        PopupMenu popup = ShadowPopupMenu.getLatestPopupMenu();
+        Menu options = popup.getMenu();
+        assertEquals("Add favourite", options.getItem(0).getTitle().toString());
+        assertEquals("Set subject folder", options.getItem(1).getTitle().toString());
+        assertTrue(options.performIdentifierAction(options.getItem(0).getItemId(), 0));
+        popup.dismiss();
+        assertTrue(activity.getPreferences(Activity.MODE_PRIVATE).getBoolean("study.volume-a.favourite", false));
+        chooseFilter("All books", "Favourites");
+        assertNotNull(control("Options for Bedside ECG"));
+        assertNull(controlOrNull("Options for Clinical Medicine"));
+    }
+
+    private void chooseFilter(String current, String target) {
+        assertTrue(control("Filter: " + current).performClick());
+        AlertDialog dialog = ShadowAlertDialog.getLatestAlertDialog();
+        ListView choices = dialog.getListView();
+        for (int i = 0; i < choices.getCount(); i++) {
+            if (target.equals(choices.getItemAtPosition(i))) {
+                assertTrue(choices.performItemClick(null, i, choices.getItemIdAtPosition(i)));
+                return;
+            }
+        }
+        fail("Missing filter option " + target);
+    }
+
+    private View controlOrNull(String description) {
+        for (View view : descendants(screen())) {
+            if (description.equals(view.getContentDescription())) return view;
+        }
+        return null;
+    }
+
+    private View control(String description) {
+        View result = controlOrNull(description);
+        assertNotNull("Missing control " + description, result);
+        return result;
     }
 
     private void unlock() {
