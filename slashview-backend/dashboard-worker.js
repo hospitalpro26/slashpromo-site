@@ -4071,6 +4071,15 @@ async function oxfordClinical(req, env, account, isOwner, helpers, cmdt = false)
   const state = await current();
   return json(state.status === 'approved' ? {...state, accountId:account.id} : state);
  }
+ if (cmdt && path === memberPath + '/mcqs/cardiovascular/v1') {
+  if (req.method !== 'GET') return wrongMethod();
+  if ((await current()).status !== 'approved') return json({error:'CMDT approval required.'},403);
+  const {results}=await db.prepare("SELECT position,payload FROM cmdt_mcq_sets WHERE system='cardiovascular' AND version=1 ORDER BY position").all();
+  if (results.length !== 12 || results.some((row,i)=>row.position!==i+1)) {
+   return json({error:'The cardiovascular question bank is temporarily unavailable.'},503);
+  }
+  return json({version:1,system:'Cardiovascular medicine',sets:results.map(row=>JSON.parse(row.payload))});
+ }
  if (path.startsWith(memberPath + '/download/')) {
   if (req.method !== 'GET') return wrongMethod();
   if ((await current()).status !== 'approved') return json({error:'Owner approval is required for this book.'},403);

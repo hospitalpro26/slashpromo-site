@@ -15,6 +15,7 @@ enum BookEdition {
     }
 
     boolean allows(String path){
+        if(this==CMDT && CmdtMcqBank.PATH.equals(path))return true;
         if(access.equals(path)||request.equals(path))return true;
         return path!=null && path.startsWith(owner) &&
                 OxfordClinicalService.isJsonPath(OxfordClinicalService.OWNER+path.substring(owner.length()));
