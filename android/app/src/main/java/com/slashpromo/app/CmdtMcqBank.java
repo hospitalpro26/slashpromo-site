@@ -16,7 +16,12 @@ final class CmdtMcqBank {
     static final String PATH="/v1/cmdt-2026/mcqs/cardiovascular/v1";
     enum Subject {
         CARDIO("cardiovascular","Cardiovascular medicine","Cardiovascular","cardio",3,313,482),
-        LUNG("pulmonology","Pulmonology","Pulmonology","pulmonology",2,240,312);
+        LUNG("pulmonology","Pulmonology","Pulmonology","pulmonology",2,240,312),
+        HEME("hematology","Hematology","Hematology","hematology",4,483,561);
+        static Subject fromRoute(String slug){
+            for(Subject subject:values())if(subject.slug.equals(slug))return subject;
+            return CARDIO;
+        }
         final String slug, title, label, prefs, path;
         final int system, first, last;
         Subject(String slug,String title,String label,String prefs,int system,int first,int last){

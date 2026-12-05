@@ -14,10 +14,19 @@ public final class StudyTransfer extends JobService {
     enum Kind {
         UPDATE(8510,"Slashview update",null), CMDT(8511,"CMDT 2026",BookEdition.CMDT),
         OXFORD(8512,"Oxford Handbook",BookEdition.OXFORD),
-        CARDIO(8513,"Cardiovascular MCQs",BookEdition.CMDT), LUNG(8514,"Pulmonology MCQs",BookEdition.CMDT),
+        CARDIO(8513,CmdtMcqBank.Subject.CARDIO), LUNG(8514,CmdtMcqBank.Subject.LUNG),
+        HEME(8515,CmdtMcqBank.Subject.HEME),
         SHORT(8600,"ABM Short Cases",null), LONG(8700,"ABM Long Cases",null);
         final int id; final String title; final BookEdition edition;
-        Kind(int id,String title,BookEdition edition){this.id=id;this.title=title;this.edition=edition;}
+        final CmdtMcqBank.Subject subject;
+        Kind(int id,String title,BookEdition edition){this.id=id;this.title=title;this.edition=edition;this.subject=null;}
+        Kind(int id,CmdtMcqBank.Subject subject){
+            this.id=id;this.subject=subject;this.title=subject.label+" MCQs";this.edition=BookEdition.CMDT;
+        }
+        static Kind forBank(CmdtMcqBank.Subject subject){
+            for(Kind kind:values())if(kind.subject==subject && subject!=null)return kind;
+            throw new IllegalArgumentException("Unknown question bank");
+        }
     }
     private static final String CHANNEL="user_downloads";
     private static final String QUEUED="Waiting for Android and a network connection";
@@ -114,8 +123,8 @@ public final class StudyTransfer extends JobService {
             } else {
                 AccountClient client=new AccountClient(this);String token=client.session();
                 approve(client,k.edition,account,token);
-                if(k==Kind.LUNG||k==Kind.CARDIO){
-                    CmdtMcqBank.Subject bank=k==Kind.LUNG?CmdtMcqBank.Subject.LUNG:CmdtMcqBank.Subject.CARDIO;
+                if(k.subject!=null){
+                    CmdtMcqBank.Subject bank=k.subject;
                     AccountClient.Result data=client.request(bank.path,null,token);
                     checkResponse(data);approve(client,k.edition,account,token);
                     if(self.isInterrupted()||!valid(info))throw new InterruptedIOException();
