@@ -89,6 +89,7 @@ public class OxfordClinicalReaderInstrumentedTest {
                     assertTrue(hasImage(a.body));
                     assertNotNull(find(a.body,"Printed p. 160"));
                 });
+                tap(reader,"Enlarge page · Full screen"); BookZoomChecks.check(reader,false);
                 tap(reader,"Text");
                 await(reader,MARKER);
                 tap(reader,"Study questions");

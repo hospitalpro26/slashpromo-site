@@ -19,6 +19,7 @@ abstract class ShortCaseScreen extends Activity {
     LinearLayout root, body;
     TextView notice;
     AlertDialog dialog;
+    android.app.Dialog bookZoomWindow;
     int generation;
     boolean foreground, busy;
 
@@ -50,6 +51,7 @@ abstract class ShortCaseScreen extends Activity {
     abstract void refresh();
 
     void clearContent() {
+        if (bookZoomWindow != null) { bookZoomWindow.dismiss(); bookZoomWindow = null; }
         if (dialog != null) { dialog.dismiss(); dialog = null; }
         if (root != null) root.removeAllViews();
     }

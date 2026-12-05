@@ -28,7 +28,6 @@ public final class OxfordClinicalActivity extends BookApprovalActivity {
     private enum Location { HOME, CHAPTER, TOPIC, ORIGINAL, ENLARGED, RECALL, SEARCH, BOOKMARKS }
     private Location location=Location.HOME;
     private int chapter=0,topic=-1,printedPage=0;
-    private float zoom=1f;
     private int fontSize=20;
     private boolean studyQuestions, pickingStudy;
     private int studyCard;
@@ -372,15 +371,9 @@ public final class OxfordClinicalActivity extends BookApprovalActivity {
                         image.setScaleType(ImageView.ScaleType.FIT_CENTER);
                         image.setContentDescription(section.label+" · "+OxfordClinicalIndex.pageLabel(section.page));
                         image.setImageBitmap(result.image);answer.addView(image,-1,-2);
-                        OwnerUi.button(answer,"Enlarge excerpt",false,()->{
-                            ScrollView vertical=new ScrollView(this);
-                            HorizontalScrollView horizontal=new HorizontalScrollView(this);
-                            ImageView zoomed=new ImageView(this);zoomed.setAdjustViewBounds(true);
-                            zoomed.setImageBitmap(result.image);
-                            horizontal.addView(zoomed,Math.max(dp(640),getResources().getDisplayMetrics().widthPixels),-2);
-                            vertical.addView(horizontal);
-                            showDialog(new AlertDialog.Builder(this).setTitle(section.label).setView(vertical).setPositiveButton("Close",null));
-                        });
+                        Runnable enlarge=()->BookPageZoom.showImage(this,result.image,section.label);
+                        image.setOnClickListener(v->enlarge.run());
+                        OwnerUi.button(answer,"Enlarge excerpt · Full screen",false,enlarge);
                     }else{
                         TextView note=OwnerUi.text(answer,result.text,18,questions?0xff174f8f:OwnerUi.INK,false);
                         note.setTextIsSelectable(true);note.setLineSpacing(dp(3),1.06f);
@@ -427,10 +420,11 @@ public final class OxfordClinicalActivity extends BookApprovalActivity {
         final String savedKey=key("bookmark."+page);
         boolean marked=prefs().getBoolean(savedKey,false);
         OwnerUi.button(body,marked?"Remove bookmark":"Bookmark this page",false,()->{prefs().edit().putBoolean(savedKey,!marked).apply();readPage(page,mode);});
+        File source=document();
+        Runnable enlarge=()->BookPageZoom.showPdf(this,source,page,-9,OxfordClinicalIndex.LAST,
+                OxfordClinicalIndex::physicalIndex,OxfordClinicalIndex::pageLabel,n->readPage(n,Location.ORIGINAL));
         if(mode==Location.ORIGINAL){
-            LinearLayout sizes=OwnerUi.row(this);body.addView(sizes);
-            rowButton(sizes,"Zoom −",false,()->{zoom=Math.max(1f,zoom/1.25f);readPage(page,mode);});
-            rowButton(sizes,"Zoom +",false,()->{zoom=Math.min(3f,zoom*1.25f);readPage(page,mode);});
+            OwnerUi.button(body,"Enlarge page · Full screen",true,enlarge);
         }else if(mode==Location.ENLARGED){
             LinearLayout sizes=OwnerUi.row(this);body.addView(sizes);
             rowButton(sizes,"A−",false,()->{fontSize=Math.max(16,fontSize-2);readPage(page,mode);});
@@ -440,7 +434,6 @@ public final class OxfordClinicalActivity extends BookApprovalActivity {
             OwnerUi.text(body,"Extracted text may change the layout of tables or medical symbols. Verify against Original print.",13,OwnerUi.MUTED,false);
         }
         int version=generation;
-        File source=document();
         message(mode==Location.ORIGINAL?"Rendering the original page…":"Reading text from your local PDF…");
         worker.execute(()->{
             if(mode==Location.ORIGINAL){
@@ -455,9 +448,8 @@ public final class OxfordClinicalActivity extends BookApprovalActivity {
                         if(!canRead(version)){ready.recycle();return;}message("");
                         ImageView view=new ImageView(this);view.setAdjustViewBounds(true);view.setImageBitmap(ready);
                         view.setScaleType(ImageView.ScaleType.FIT_CENTER);
-                        HorizontalScrollView horizontal=new HorizontalScrollView(this);horizontal.setFillViewport(true);
-                        int scaled=Math.max(1,Math.round((getResources().getDisplayMetrics().widthPixels-dp(32))*zoom));
-                        horizontal.addView(view,new android.widget.FrameLayout.LayoutParams(scaled,-2));body.addView(horizontal);
+                        view.setOnClickListener(v->enlarge.run());view.setContentDescription("Original page · Open full screen");
+                        body.addView(view,-1,-2);
                         navigation(page,mode);
                     });
                 }catch(Exception error){if(image!=null)image.recycle();runOnUiThread(()->{if(canRead(version)){message("Cannot render original page.");navigation(page,mode);}});}

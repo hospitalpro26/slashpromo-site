@@ -34,6 +34,9 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
     private static final String TITLE = "Short Cases in Clinical Medicine";
     private final Handler timer = new Handler(Looper.getMainLooper());
     private WebView reader;
+    private LinearLayout readingControls;
+    private boolean fullScreen;
+    private int savedSystemUi, readingTextSize=150;
     private volatile Chapter chapter;
     private String approvedAccount = "", returningSession = "";
     private ReadingPlace pausedPlace;
@@ -578,6 +581,8 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
     }
 
     @Override void clearContent() {
+        if(fullScreen) leaveFullScreen();
+        readingControls=null;
         if (topicPanel != null) {
             topicPanel.closePanel();
             topicPanel = null;
@@ -596,6 +601,7 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
     }
 
     @Override public void onBackPressed() {
+        if(fullScreen){leaveFullScreen();return;}
         if (reader != null && reader.canGoBack()) {
             rememberPlace();
             reader.goBack();
@@ -697,6 +703,10 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
         search.setContentDescription("Search topics in " + place.system.title);
         search.setOnClickListener(view -> searchTopics(place.system, local));
         toolbar.addView(search, -2, dp(48));
+        android.widget.Button expand=new android.widget.Button(this);
+        expand.setAllCaps(false);expand.setText("Full screen");
+        expand.setOnClickListener(v->enterFullScreen());
+        toolbar.addView(expand,-2,dp(48));
         reader = new WebView(this);
         reader.setSaveEnabled(false);
         reader.setSaveFromParentEnabled(false);
@@ -718,6 +728,38 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
         root.addView(reader, new LinearLayout.LayoutParams(-1, 0, 1));
         reader.loadUrl(place.location());
         timer.postDelayed(() -> verifyOpenChapter(active), 60_000);
+    }
+
+    private void enterFullScreen() {
+        if (fullScreen || reader==null) return;
+        fullScreen=true;
+        savedSystemUi=getWindow().getDecorView().getSystemUiVisibility();
+        root.getChildAt(0).setVisibility(View.GONE);
+        BookPageZoom.immersive(getWindow());
+        reader.getSettings().setTextZoom(readingTextSize);
+        readingControls=OwnerUi.row(this);root.addView(readingControls,-1,-2);
+        readingAction("A−","Smaller text",()->resizeText(-25));
+        readingAction("A+","Larger text",()->resizeText(25));
+        readingAction("−","Zoom out",()->reader.zoomOut());
+        readingAction("+","Zoom in",()->reader.zoomIn());
+        readingAction("×","Close full screen",this::leaveFullScreen);
+    }
+    private void readingAction(String label,String description,Runnable action) {
+        android.widget.Button button=OwnerUi.button(readingControls,label,false,action);
+        button.setPadding(0,0,0,0);button.setMinWidth(0);button.setContentDescription(description);
+        button.setLayoutParams(new LinearLayout.LayoutParams(0,dp(48),1));
+    }
+    private void resizeText(int change) {
+        readingTextSize=Math.max(75,Math.min(350,readingTextSize+change));
+        reader.getSettings().setTextZoom(readingTextSize);
+    }
+    private void leaveFullScreen() {
+        if (!fullScreen) return;
+        fullScreen=false;
+        getWindow().getDecorView().setSystemUiVisibility(savedSystemUi);
+        if (readingControls!=null) root.removeView(readingControls);
+        readingControls=null;root.getChildAt(0).setVisibility(View.VISIBLE);
+        if (reader!=null) reader.getSettings().setTextZoom(100);
     }
 
     private void verifyOpenChapter(Chapter active) {
