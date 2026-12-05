@@ -71,17 +71,17 @@ for(const [slug,table,other,size] of [
  });
 }
 
-test('cardiovascular MCQ bank requires current CMDT approval and returns only a complete bank',async t=>{
+for(const slug of ['cardiovascular','pulmonology'])test(slug+' MCQ bank requires current CMDT approval and returns only a complete bank',async t=>{
  const {db,env,member}=setup();t.after(()=>db.close());
- const r=await member('quiz@example.test'), path='/v1/cmdt-2026/mcqs/cardiovascular/v1';
+ const r=await member('quiz@example.test'), path='/v1/cmdt-2026/mcqs/'+slug+'/v1';
  assert.equal((await call(env,path)).status,401);
  assert.equal((await call(env,path,undefined,r.auth)).status,403);
  db.prepare("INSERT INTO cmdt_2026_access(account_id,status,revision,updated_at,updated_by) VALUES (?,'approved',1,'now',?)").run(r.id,r.id);
  assert.equal((await call(env,path,undefined,r.auth)).status,503);
- const insert=db.prepare("INSERT INTO cmdt_mcq_sets VALUES ('cardiovascular',1,?,?)");
- for(let i=12;i>=1;i--)insert.run(i,JSON.stringify({title:'Synthetic set '+i,items:Array.from({length:25},(_,j)=>({id:(i-1)*25+j+1}))}));
+ const insert=db.prepare("INSERT INTO cmdt_mcq_sets VALUES (?,1,?,?)");
+ for(let i=12;i>=1;i--)insert.run(slug,i,JSON.stringify({title:'Synthetic set '+i,items:Array.from({length:25},(_,j)=>({id:(i-1)*25+j+1}))}));
  const result=await call(env,path,undefined,r.auth);
- assert.equal(result.status,200);assert.equal(result.body.sets.flatMap(s=>s.items).length,300);
+ assert.equal(result.body.system,slug==='pulmonology'?'Pulmonology':'Cardiovascular medicine');assert.equal(result.status,200);assert.equal(result.body.sets.flatMap(s=>s.items).length,300);
  assert.equal(result.body.sets[0].items[0].id,1);assert.equal(result.body.sets[11].items[24].id,300);
  assert.equal((await call(env,path,{},r.auth)).status,405);
  assert.equal((await call(env,path,undefined,{Authorization:r.auth.Authorization})).status,401);

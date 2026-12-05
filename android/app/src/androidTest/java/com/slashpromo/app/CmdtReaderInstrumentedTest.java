@@ -50,7 +50,8 @@ public class CmdtReaderInstrumentedTest {
                 assertEquals("Android page search",1,CmdtBook.searchPages(db,words," AND c.id=9",0).size());
                 assertEquals("Single search term",1,CmdtBook.searchPages(db,CmdtBook.expressions("pulmonary"),"",0).size());
             }
-            CmdtMcqBank.install(context,ACCOUNT,quizFixture());
+            CmdtMcqBank.install(context,ACCOUNT,quizFixture(false));
+            CmdtMcqBank.install(context,ACCOUNT,CmdtMcqBank.Subject.LUNG,quizFixture(true));
             assertNull(CmdtMcqBank.load(context,"f123456789abcdef0123456789abcdef"));
             try(ActivityScenario<CmdtActivity> app=ActivityScenario.launch(CmdtActivity.class)){
                 app.onActivity(a->a.getPreferences(0).edit().remove("cmdt."+ACCOUNT+".mcq.cardio.v1.answer.0").apply());
@@ -60,7 +61,11 @@ public class CmdtReaderInstrumentedTest {
                 tap(app,"Next question");await(app,"Synthetic item 2");app.onActivity(CmdtActivity::onBackPressed);
                 await(app,"1 of 25 answered · 1 correct");tap(app,"Resume · Question 2");tap(app,"Previous question");
                 await(app,"Correct · B. Two");app.onActivity(CmdtActivity::onBackPressed);app.onActivity(CmdtActivity::onBackPressed);
-                tap(app,"Pulmonology");tap(app,"Pulmonary Disorders");tap(app,"Asthma");
+                tap(app,"Pulmonology MCQs");tap(app,"Synthetic set 1");await(app,"Respiratory item 1");
+                app.onActivity(a->assertNull(find(a.body,"Synthetic explanation")));
+                app.recreate();await(app,"Respiratory item 1");
+                app.onActivity(CmdtActivity::onBackPressed);app.onActivity(CmdtActivity::onBackPressed);
+                tap(app,"Pulmonology collection");tap(app,"Pulmonary Disorders");tap(app,"Asthma");
                 await(app,"Synthetic asthma note");
                 tap(app,"Practice recall");app.onActivity(a->assertFalse(find(a.body,"Synthetic asthma note").isShown()));
                 tap(app,"Reveal answer");app.onActivity(a->assertTrue(find(a.body,"Synthetic asthma note").isShown()));
@@ -76,6 +81,18 @@ public class CmdtReaderInstrumentedTest {
                 await(app,"Chronic obstructive pulmonary disease");
                 tap(app,"Chronic obstructive pulmonary disease");await(app,"Synthetic airflow note");
             }
+            try(ActivityScenario<CmdtActivity> app=ActivityScenario.launch(CmdtActivity.class)){
+                await(app,"Browse by system");
+                app.onActivity(a->a.startTransfer(StudyTransfer.Kind.CMDT));
+                app.moveToState(androidx.lifecycle.Lifecycle.State.CREATED);
+                assertTrue(StudyTransfer.pending(context,StudyTransfer.Kind.CMDT,ACCOUNT));
+                android.app.job.JobInfo job=context.getSystemService(android.app.job.JobScheduler.class)
+                        .getPendingJob(StudyTransfer.Kind.CMDT.id);
+                assertTrue(job.isPersisted());
+                if(android.os.Build.VERSION.SDK_INT>=34)assertTrue(job.isUserInitiated());
+                app.moveToState(androidx.lifecycle.Lifecycle.State.RESUMED);
+                assertTrue(StudyTransfer.pending(context,StudyTransfer.Kind.CMDT,ACCOUNT));
+            }finally{StudyTransfer.cancel(context,StudyTransfer.Kind.CMDT,ACCOUNT);}
             client.clearSession();
             try{cmdt.current(TOKEN);fail("Sign-out must invalidate CMDT");}catch(Exception expected){}
         }finally{
@@ -104,8 +121,8 @@ public class CmdtReaderInstrumentedTest {
                 "CREATE TABLE systems(id INTEGER PRIMARY KEY,title TEXT)","CREATE TABLE chapters(id INTEGER PRIMARY KEY,system INTEGER,title TEXT,first INTEGER,last INTEGER)",
                 "CREATE TABLE topics(id INTEGER PRIMARY KEY,chapter INTEGER,title TEXT,page INTEGER)","CREATE TABLE sections(id INTEGER PRIMARY KEY,topic INTEGER,title TEXT,page INTEGER,notes TEXT)",
                 "CREATE TABLE pages(id INTEGER PRIMARY KEY,chapter INTEGER,label TEXT)","CREATE VIRTUAL TABLE topic_search USING fts4(title,section,tokenize=unicode61)",
-                "CREATE VIRTUAL TABLE page_search USING fts4(text,tokenize=unicode61)","INSERT INTO systems VALUES(0,'Pulmonology')",
-                "INSERT INTO chapters VALUES(9,0,'Pulmonary Disorders',1,1)","INSERT INTO topics VALUES(1,9,'Asthma',1),(2,9,'Chronic obstructive pulmonary disease',1)",
+                "CREATE VIRTUAL TABLE page_search USING fts4(text,tokenize=unicode61)","INSERT INTO systems VALUES(2,'Pulmonology collection')",
+                "INSERT INTO chapters VALUES(9,2,'Pulmonary Disorders',1,1)","INSERT INTO topics VALUES(1,9,'Asthma',1),(2,9,'Chronic obstructive pulmonary disease',1)",
                 "INSERT INTO sections VALUES(1,1,'Diagnosis',1,'Synthetic asthma note'),(2,2,'Overview',1,'Synthetic airflow note')",
                 "INSERT INTO pages VALUES(1,9,'1')","INSERT INTO topic_search(docid,title,section) SELECT id,title,'' FROM topics",
                 "INSERT INTO page_search(docid,text) VALUES(1,'Synthetic text about chronic obstructive pulmonary disease')"
@@ -132,19 +149,19 @@ public class CmdtReaderInstrumentedTest {
         if(v instanceof ImageView&&((ImageView)v).getDrawable() instanceof android.graphics.drawable.BitmapDrawable)return true;
         if(v instanceof ViewGroup){ViewGroup g=(ViewGroup)v;for(int i=0;i<g.getChildCount();i++)if(hasPage(g.getChildAt(i)))return true;}return false;
     }
-    private static org.json.JSONObject quizFixture() throws org.json.JSONException {
+    private static org.json.JSONObject quizFixture(boolean lung) throws org.json.JSONException {
         org.json.JSONArray sets=new org.json.JSONArray();
         for(int s=0;s<12;s++){
             org.json.JSONArray items=new org.json.JSONArray();
             for(int n=0;n<25;n++){
                 int id=s*25+n+1;
-                items.put(new org.json.JSONObject().put("id",id).put("stem","Synthetic item "+id)
+                items.put(new org.json.JSONObject().put("id",id).put("stem",(lung?"Respiratory item ":"Synthetic item ")+id)
                         .put("options",new org.json.JSONArray().put("One").put("Two").put("Three").put("Four"))
-                        .put("answer",1).put("why","Synthetic explanation").put("page",348).put("source",""));
+                        .put("answer",1).put("why","Synthetic explanation").put("page",lung?241:348).put("source",""));
             }
             sets.put(new org.json.JSONObject().put("title","Synthetic set "+(s+1)).put("items",items).put("sources",new org.json.JSONObject()));
         }
-        return new org.json.JSONObject().put("system","Cardiovascular medicine").put("version",1).put("sets",sets);
+        return new org.json.JSONObject().put("system",lung?"Pulmonology":"Cardiovascular medicine").put("version",1).put("sets",sets);
     }
     private static void await(ActivityScenario<CmdtActivity> app,String text){
         for(int i=0;i<120;i++){AtomicBoolean found=new AtomicBoolean();app.onActivity(a->found.set(find(a.body,text)!=null));
