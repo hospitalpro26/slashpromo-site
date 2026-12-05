@@ -305,26 +305,28 @@ public final class CmdtActivity extends BookApprovalActivity {
     private String pageLabel(int page){return val("SELECT label FROM pages WHERE id=?",""+page);}
     private void openPage(int number){go(route("page",number));}
     private void page(){
-        int number=state.getInt("id"),zoom=state.getInt("zoom",1);
+        int number=state.getInt("id");
         heading("Original print","Back");
         OwnerUi.text(body,"Printed p. "+pageLabel(number)+" · PDF "+number+" / "+CmdtBook.PAGES,16,OwnerUi.TEAL,true);
         LinearLayout nav=OwnerUi.row(this);body.addView(nav);
         if(number>1)control(nav,"Previous",()->{state.putInt("id",number-1);render();});
         control(nav,"Go to page",this::jump);
         if(number<CmdtBook.PAGES)control(nav,"Next",()->{state.putInt("id",number+1);render();});
-        OwnerUi.button(body,zoom==1?"Enlarge page":"Fit page",false,()->{state.putInt("zoom",zoom==1?2:1);render();});
         File file=new File(directory(),"original.pdf");int version=generation;
+        Runnable enlarge=()->BookPageZoom.showPdf(this,file,number,1,CmdtBook.PAGES,n->n-1,
+                n->"Printed p. "+pageLabel(n),n->{state.putInt("id",n);render();});
+        OwnerUi.button(body,"Enlarge page · Full screen",true,enlarge);
         worker.execute(()->{
             try(ParcelFileDescriptor fd=ParcelFileDescriptor.open(file,ParcelFileDescriptor.MODE_READ_ONLY);
                 PdfRenderer reader=new PdfRenderer(fd);PdfRenderer.Page p=reader.openPage(number-1)){
-                int width=zoom==1?1200:1800;
+                int width=1200;
                 Bitmap image=Bitmap.createBitmap(width,(int)((long)width*p.getHeight()/p.getWidth()),Bitmap.Config.ARGB_8888);
                 image.eraseColor(Color.WHITE);p.render(image,null,null,PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY);
                 runOnUiThread(()->{
                     if(!canRead(version)){image.recycle();return;}
-                    HorizontalScrollView scroll=new HorizontalScrollView(this);ImageView view=new ImageView(this);
-                    view.setAdjustViewBounds(true);view.setImageBitmap(image);view.setContentDescription("CMDT page "+pageLabel(number));
-                    scroll.addView(view,Math.max(1,getResources().getDisplayMetrics().widthPixels-dp(44))*zoom,-2);body.addView(scroll);
+                    ImageView view=new ImageView(this);view.setAdjustViewBounds(true);
+                    view.setImageBitmap(image);view.setContentDescription("CMDT page "+pageLabel(number)+" · Open full screen");
+                    view.setOnClickListener(v->enlarge.run());body.addView(view,-1,-2);
                 });
             }catch(Exception e){runOnUiThread(()->{if(canRead(version))message("This page could not be rendered.");});}
         });

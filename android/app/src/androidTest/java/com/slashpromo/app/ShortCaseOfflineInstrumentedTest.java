@@ -186,6 +186,11 @@ public class ShortCaseOfflineInstrumentedTest {
                 openDownloadedTopic(scenario, "Synthetic " + ShortCaseChapter.BEDSIDE_INSTRUMENTS.title,
                         "Downloaded collection", ShortCaseChapter.BEDSIDE_INSTRUMENTS.page + "#topic-0");
                 scenario.onActivity(activity -> {
+                    tap(activity.root,"Full screen");
+                    assertEquals(View.GONE,activity.root.getChildAt(0).getVisibility());
+                    assertTrue(BookZoomChecks.described(activity.root,"Larger text").performClick());
+                    activity.onBackPressed();
+                    assertNotNull(find(activity.root,"Full screen"));
                     activity.navigateUp(); // Reader → the collection's topics.
                     activity.navigateUp(); // Topics → the filtered offline directory.
                     assertTrue(find(activity.root, "31–36").isSelected());

@@ -207,7 +207,6 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
 
     private int activeCase = -1;
     private int printedPage = START[0];
-    private float zoom = 1f;
     private boolean largeStudy;
     private int studyQuestion;
     private static final int MAX_QUESTIONS=60;
@@ -710,11 +709,12 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         screen("Original print · "+CASES[index]);
         OwnerUi.text(body,"Printed p. "+page+" / "+END[index],16,OwnerUi.TEAL,true);
         LinearLayout controls=OwnerUi.row(this);body.addView(controls);
-        rowButton(controls,"−",false,()->{zoom=Math.max(1f,zoom/1.25f);originalPage(index,page);});
-        rowButton(controls,"Enlarge text",false,()->enlargedPage(index,page));
-        rowButton(controls,"+",false,()->{zoom=Math.min(3f,zoom*1.25f);originalPage(index,page);});
         int version=generation;
         File source=document();
+        Runnable enlarge=()->BookPageZoom.showPdf(this,source,page,START[index],END[index],
+                n->n+LongCaseQuestions.offset(n)-1,n->"Printed p. "+n,n->originalPage(index,n));
+        rowButton(controls,"Full screen",true,enlarge);
+        rowButton(controls,"Enlarge text",false,()->enlargedPage(index,page));
         message("Rendering original page…");
         worker.execute(()->{
             Bitmap image=null;
@@ -727,10 +727,8 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
                 runOnUiThread(()->{if(!current(version)){ready.recycle();return;}message("");
                     ImageView view=new ImageView(this);view.setAdjustViewBounds(true);view.setImageBitmap(ready);
                     view.setScaleType(ImageView.ScaleType.FIT_CENTER);
-                    HorizontalScrollView horiz=new HorizontalScrollView(this);horiz.setFillViewport(true);
-                    int scaled=Math.max(getResources().getDisplayMetrics().widthPixels-dp(32),
-                        Math.round((getResources().getDisplayMetrics().widthPixels-dp(32))*zoom));
-                    horiz.addView(view,new android.widget.FrameLayout.LayoutParams(scaled,-2));body.addView(horiz);
+                    view.setContentDescription("Original page · Open full screen");view.setOnClickListener(v->enlarge.run());
+                    body.addView(view,-1,-2);
                     navPages(index,page,false);
                 });
             }catch(Exception ex){if(image!=null)image.recycle();runOnUiThread(()->{if(current(version))message("Cannot display original page");});}

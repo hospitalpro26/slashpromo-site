@@ -103,6 +103,7 @@ public class LongCaseReaderInstrumentedTest {
                 reader.onActivity(activity -> assertTrue("The original page should contain a rendered image",
                         hasImage(activity.body)));
                 reader.onActivity(a -> ShortCaseLayoutChecks.capture(a, "long-cases-original-print"));
+                click(reader,"Full screen"); BookZoomChecks.check(reader,false);
                 click(reader, "Next");
                 awaitText(reader, "Next");
                 reader.onActivity(activity -> assertNotNull("Original page navigation must reach p. 60",

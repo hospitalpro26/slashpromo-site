@@ -60,6 +60,7 @@ public class CmdtReaderInstrumentedTest {
                     AtomicBoolean rendered=new AtomicBoolean();app.onActivity(a->rendered.set(hasPage(a.body)));
                     if(rendered.get())break;SystemClock.sleep(50);
                 }
+                tap(app,"Enlarge page"); BookZoomChecks.check(app,true);
                 app.onActivity(a->{assertTrue(hasPage(a.body));a.onBackPressed();a.onBackPressed();});
                 tap(app,"Search within this chapter");
                 app.onActivity(a->field(a.body).setText("COPD"));
@@ -104,6 +105,9 @@ public class CmdtReaderInstrumentedTest {
         PdfDocument pdf=new PdfDocument();
         try(FileOutputStream out=new FileOutputStream(new File(dir,"original.pdf"))){
             PdfDocument.Page page=pdf.startPage(new PdfDocument.PageInfo.Builder(320,440,1).create());
+            android.graphics.Paint paint=new android.graphics.Paint();
+            paint.setColor(android.graphics.Color.RED);page.getCanvas().drawRect(0,0,160,440,paint);
+            paint.setColor(android.graphics.Color.BLUE);page.getCanvas().drawRect(160,220,320,440,paint);
             pdf.finishPage(page);pdf.writeTo(out);
         }finally{pdf.close();}
     }
