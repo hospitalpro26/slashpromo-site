@@ -131,7 +131,13 @@ public class LongCaseReaderInstrumentedTest {
                     assertTrue(hasImage(activity.body));
                     assertNotNull("The source link must return to the question's printed page",
                             findText(activity.body, "Printed p. 59"));
+                    activity.onBackPressed();activity.onBackPressed();activity.onBackPressed();
                 });
+                click(reader,"Cardiovascular System · 17 cases");
+                click(reader,"01  Mitral Stenosis");
+                click(reader,"Enlarged print · readable text");
+                awaitText(reader,"Synthetic cardiovascular first page");
+                reader.onActivity(activity->assertNotNull(findText(activity.body,"Printed p. 162")));
             }
         } finally {
             client.clearSession();
@@ -148,6 +154,7 @@ public class LongCaseReaderInstrumentedTest {
         assertTrue(directory.isDirectory()||directory.mkdirs());
         File original=new File(directory,ACCOUNT+"-first-edition.pdf");
         File downloaded=new File(directory,ACCOUNT+"-respiratory-study.enc");
+        File cardioDownloaded=new File(directory,ACCOUNT+"-cardiovascular-study.enc");
         int airplane=Settings.Global.getInt(context.getContentResolver(),Settings.Global.AIRPLANE_MODE_ON,0);
         try{
             if(original.exists())assertTrue(original.delete());
@@ -160,7 +167,7 @@ public class LongCaseReaderInstrumentedTest {
             names.setAccessible(true);
             String[] titles=(String[])names.get(null);
             org.json.JSONArray cases=new org.json.JSONArray();
-            for(int i=0;i<titles.length;i++)cases.put(new org.json.JSONObject()
+            for(int i=0;i<15;i++)cases.put(new org.json.JSONObject()
                     .put("id",i+1).put("title",titles[i]).put("scenario","Synthetic practice presentation")
                     .put("reference","Synthetic reference")
                     .put("questions",new org.json.JSONArray().put(new org.json.JSONObject()
@@ -168,6 +175,17 @@ public class LongCaseReaderInstrumentedTest {
             offline.saveStudy(ACCOUNT,TOKEN,new org.json.JSONObject().put("schema",1).put("revision",1)
                     .put("kind","original-practice").put("system","respiratory").put("cases",cases));
             assertTrue(downloaded.isFile());
+            org.json.JSONArray cardiac=new org.json.JSONArray();
+            for(int i=15;i<32;i++)cardiac.put(new org.json.JSONObject()
+                    .put("id",i-14).put("title",titles[i]).put("scenario","Synthetic cardiovascular presentation")
+                    .put("reference","Synthetic reference")
+                    .put("questions",new org.json.JSONArray().put(new org.json.JSONObject()
+                            .put("question","Synthetic cardiac question?").put("answer","Synthetic cardiac answer."))));
+            offline.saveStudy(ACCOUNT,TOKEN,new org.json.JSONObject().put("schema",1).put("revision",1)
+                    .put("kind","original-practice").put("system","cardiovascular").put("cases",cardiac));
+            assertTrue(cardioDownloaded.isFile());
+            assertEquals("respiratory",offline.readStudy(ACCOUNT,TOKEN).getString("system"));
+            assertEquals("cardiovascular",offline.readStudy(ACCOUNT,TOKEN,"cardiovascular").getString("system"));
             try(ActivityScenario<LongCaseBookActivity> reader=ActivityScenario.launch(LongCaseBookActivity.class)){
                 awaitText(reader,"Respiratory System · 15 cases");
                 assertFalse("Prepared study must never require a personal PDF",original.exists());
@@ -187,14 +205,29 @@ public class LongCaseReaderInstrumentedTest {
                 });
                 click(reader,"Enlarge text");
                 awaitText(reader,QUESTION);
-                reader.onActivity(a->assertEquals(View.GONE,findText(a.body,ANSWER).getVisibility()));
+                reader.onActivity(a->{
+                    assertEquals(View.GONE,findText(a.body,ANSWER).getVisibility());
+                    a.onBackPressed();a.onBackPressed();a.onBackPressed();
+                });
+                click(reader,"Cardiovascular System · 17 cases");
+                click(reader,"01  Mitral Stenosis");
+                click(reader,"Read case and examiner questions");
+                awaitText(reader,"Synthetic cardiac question?");
+                reader.onActivity(a->{
+                    TextView answer=findText(a.body,"Synthetic cardiac answer.");
+                    assertNotNull(answer);assertEquals(View.GONE,answer.getVisibility());
+                    tap(a.body,"Reveal answer");assertEquals(View.VISIBLE,answer.getVisibility());
+                });
             }
             offline.revoke();
+            try {offline.readStudy(ACCOUNT,TOKEN,"cardiovascular");fail("Revocation must lock both collections");}
+            catch(Exception expected) { }
             try {offline.readStudy(ACCOUNT,TOKEN);fail("Revoked approval must not open the cache");}
             catch(Exception expected) { }
         }finally{
             client.clearSession();
             if(downloaded.exists())assertTrue(downloaded.delete());
+            if(cardioDownloaded.exists())assertTrue(cardioDownloaded.delete());
             if(airplane==0)ShortCaseOfflineInstrumentedTest.shell("cmd connectivity airplane-mode disable");
         }
     }
@@ -206,6 +239,7 @@ public class LongCaseReaderInstrumentedTest {
             writeLines(pdf, 3, "Long Cases synthetic fixture");
             writeLines(pdf, 75, "Bronchial Asthma", "Q. " + QUESTION, "A. " + ANSWER);
             writeLines(pdf, 76, SECOND_PAGE);
+            writeLines(pdf, 177, "Synthetic cardiovascular first page");
             // A valid, uncompressed PDF comment stream meets the real importer's minimum file size.
             PDStream padding = new PDStream(pdf);
             byte[] comment = new byte[1024];

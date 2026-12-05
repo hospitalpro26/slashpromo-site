@@ -15,14 +15,20 @@ public final class LongCaseReviewTest {
         titles.setAccessible(true);starts.setAccessible(true);ends.setAccessible(true);
         String[] names=(String[])titles.get(null);
         int[] first=(int[])starts.get(null),last=(int[])ends.get(null);
-        assertEquals(15,names.length);assertEquals(15,first.length);assertEquals(15,last.length);
+        assertEquals(32,names.length);assertEquals(32,first.length);assertEquals(32,last.length);
         assertEquals("Bronchial Asthma",names[0]);
         assertEquals("Cystic Fibrosis",names[14]);
         assertEquals(59,first[0]);assertEquals(157,last[14]);
+        assertEquals("Mitral Stenosis",names[15]);assertEquals("Hypertrophic Cardiomyopathy",names[31]);
+        assertEquals(162,first[15]);assertEquals(260,last[31]);
         for(int i=0;i<names.length;i++) {
             assertTrue(first[i]<=last[i]);
-            if(i>0)assertEquals(last[i-1]+1,first[i]);
+            if(i>0&&i!=15)assertEquals(last[i-1]+1,first[i]);
         }
+        assertEquals(16,LongCaseQuestions.offset(59));
+        assertEquals(16,LongCaseQuestions.offset(157));
+        assertEquals(15,LongCaseQuestions.offset(162));
+        assertEquals(15,LongCaseQuestions.offset(260));
     }
     @Test public void questionsKeepTheirOriginalPageAndDoNotAbsorbTheNextSection() {
         List<LongCaseQuestions.Entry> entries = LongCaseQuestions.parse(Arrays.asList(
@@ -40,6 +46,8 @@ public final class LongCaseReviewTest {
     @Test public void longCaseApprovalNeverAliasesShortCaseRoutes() {
         assertTrue(LongCaseService.isJsonPath(LongCaseService.ACCESS));
         assertTrue(LongCaseService.isJsonPath(LongCaseService.REQUEST));
+        assertTrue(LongCaseService.isJsonPath(LongCaseService.CARDIOVASCULAR));
+        assertFalse(LongCaseService.isJsonPath("/v1/long-cases/study/unknown"));
         assertTrue(LongCaseService.isJsonPath(LongCaseService.OWNER+"/issue"));
         assertTrue(LongCaseService.isJsonPath(LongCaseService.OWNER+"/approve"));
         assertTrue(LongCaseService.isJsonPath(LongCaseService.OWNER+"/revoke"));

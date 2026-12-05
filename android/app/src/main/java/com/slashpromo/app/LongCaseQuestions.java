@@ -13,7 +13,8 @@ import java.util.Locale;
 
 /** Reads a range from the member's verified first edition, retaining printed page references. */
 final class LongCaseQuestions {
-    private static final int FRONT_MATTER = 16;
+    // The cardiovascular chapter has a different physical offset in the reviewed PDF.
+    static int offset(int printed){return printed>=159?15:16;}
 
     static final class Entry {
         final String question;
@@ -28,6 +29,8 @@ final class LongCaseQuestions {
     }
 
     static List<String> pages(PDDocument pdf, int first, int last) throws IOException {
+        if(first>last||offset(first)!=offset(last))throw new IOException("Read one system at a time");
+        final int front=offset(first);
         List<String> result = new ArrayList<>(Collections.nCopies(last - first + 1, ""));
         StringWriter pageBuffer = new StringWriter();
         PDFTextStripper strip = new PDFTextStripper() {
@@ -42,12 +45,12 @@ final class LongCaseQuestions {
 
             @Override protected void endPage(PDPage page) throws IOException {
                 super.endPage(page);
-                result.set(getCurrentPageNo() - FRONT_MATTER - first, pageBuffer.toString().trim());
+                result.set(getCurrentPageNo() - front - first, pageBuffer.toString().trim());
                 pageBuffer.getBuffer().setLength(0);
             }
         };
-        strip.setStartPage(first + FRONT_MATTER);
-        strip.setEndPage(last + FRONT_MATTER);
+        strip.setStartPage(first + front);
+        strip.setEndPage(last + front);
         strip.setSortByPosition(true);
         strip.setLineSeparator("\n");
         strip.writeText(pdf, pageBuffer);
