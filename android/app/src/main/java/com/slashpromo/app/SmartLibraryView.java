@@ -57,6 +57,15 @@ final class SmartLibraryView {
         parent.addView(button, dashboard.dp(48), dashboard.dp(48));
     }
 
+    void search(Runnable open) {
+        TextView button = dashboard.text("⌕  Search across books and notes", 15, TEAL, true);
+        button.setGravity(Gravity.CENTER_VERTICAL);
+        button.setMinimumHeight(dashboard.dp(52));
+        dashboard.pad(button, 16, 10, 16, 10);
+        dashboard.action(button, "Universal smart search", WHITE, 13, BORDER, open);
+        dashboard.addBlock(button, 12);
+    }
+
     void resume(String title, int page, int total, Runnable read) {
         dashboard.reader(title, page, total, read);
     }

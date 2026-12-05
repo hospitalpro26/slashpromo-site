@@ -2262,16 +2262,80 @@ public final class LibraryActivity extends Activity {
     private void menuScreen(String title){endReading();generation++;layout();button("← Library menu",this::home);body.addView(label(title,24));}
     private void searchAllBooks(){searchAllBooks("");}
     private void searchAllBooks(String initial){
-        menuScreen("Search all books");EditText query=new EditText(this);query.setSingleLine(true);query.setHint("Medical topic or phrase");query.setText(initial);body.addView(query);
-        button("Search library",()->{
-            String clean=query.getText().toString().replaceAll("[^\\p{L}\\p{N}]+"," ").trim();if(clean.isEmpty()){query.setError("Enter a topic");return;}
-            recordRecent("search","",query.getText().toString().trim(),-1);final java.util.ArrayList<String> ids=availableBooks();menuScreen("Library search results");final int token=generation;TextView progress=label("Searching local indexes…",15);body.addView(progress);
+        studyScreen("Universal smart search","Library",this::home);
+        body.addView(label("Search downloaded books, saved reading notes and chapter references. Your search stays on this device.",14));
+        EditText query=new EditText(this);
+        query.setSingleLine(true);query.setHint("Search a medical topic");query.setText(initial);
+        query.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(120)});
+        body.addView(query);
+        button("Search everything",()->{
+            final String term=query.getText().toString().trim();
+            final String clean=term.replaceAll("[^\\p{L}\\p{N}]+"," ").trim();
+            if(clean.isEmpty()){query.setError("Enter a topic");return;}
+            recordRecent("search","",term,-1);
+            final java.util.ArrayList<String> ids=availableBooks();
+            studyScreen("Search results","Search again",()->searchAllBooks(term));
+            final int token=generation;
+            body.addView(label("“"+term+"”",20));
+            TextView progress=label("Searching local library…",14);body.addView(progress);
+            final LinearLayout results=new LinearLayout(this);results.setOrientation(1);body.addView(results);
             worker.execute(()->{
-                java.util.ArrayList<String> resultIds=new java.util.ArrayList<>(),snippets=new java.util.ArrayList<>();java.util.ArrayList<Integer> numbers=new java.util.ArrayList<>();int failed=0;
-                for(String id:ids){if(generation!=token)return;try(SQLiteDatabase db=SQLiteDatabase.openDatabase(new File(bookDir(id),"book.sqlite").getPath(),null,SQLiteDatabase.OPEN_READONLY);Cursor c=db.rawQuery("SELECT docid,snippet(pages, '[', ']', ' … ', 0, 24) FROM pages WHERE pages MATCH ? ORDER BY docid LIMIT 100",new String[]{"\""+clean+"\""})){while(c.moveToNext()){resultIds.add(id);numbers.add(c.getInt(0)-1);snippets.add(c.getString(1));}}catch(Exception e){failed++;}}
-                final int errors=failed;runOnUiThread(()->{if(isDestroyed()||generation!=token)return;progress.setText(resultIds.size()+" matching pages (up to 100 per book)"+(errors>0?" • "+errors+" indexes unavailable":""));for(int i=0;i<resultIds.size();i++){String id=resultIds.get(i);int p=numbers.get(i);button(displayBookTitle(id)+" • PDF page "+(p+1)+"\\n"+snippets.get(i),()->{selectBook(id);page(p);});}});
+                final java.util.ArrayList<String> foundIds=new java.util.ArrayList<>();
+                final java.util.ArrayList<Integer> foundPages=new java.util.ArrayList<>();
+                final java.util.ArrayList<String> foundLabels=new java.util.ArrayList<>();
+                int failed=0;
+                final String phrase="\""+clean.replace("\"","")+"\"";
+                final String lower=term.toLowerCase(java.util.Locale.ROOT);
+                final java.util.Map<String,?> saved=prefs().getAll();
+                for(String id:ids){
+                    if(isDestroyed()||generation!=token)return;
+                    try(SQLiteDatabase db=SQLiteDatabase.openDatabase(new File(bookDir(id),"book.sqlite").getPath(),null,SQLiteDatabase.OPEN_READONLY);
+                        Cursor c=db.rawQuery("SELECT docid,snippet(pages, '[', ']', ' … ', 0, 20) FROM pages WHERE pages MATCH ? ORDER BY docid LIMIT 60",new String[]{phrase})){
+                        while(c.moveToNext()&&foundIds.size()<400){
+                            foundIds.add(id);foundPages.add(Math.max(0,c.getInt(0)-1));
+                            foundLabels.add("Book text • "+c.getString(1));
+                        }
+                    }catch(Exception e){failed++;}
+                    String prefix="study."+id+".note.";
+                    java.util.ArrayList<String> keys=new java.util.ArrayList<>(saved.keySet());
+                    java.util.Collections.sort(keys);
+                    for(String k:keys){
+                        if(!k.startsWith(prefix))continue;
+                        Object raw=saved.get(k);
+                        if(!(raw instanceof String))continue;
+                        String note=(String)raw;
+                        if(!note.toLowerCase(java.util.Locale.ROOT).contains(lower))continue;
+                        try{
+                            int pg=Integer.parseInt(k.substring(prefix.length()));
+                            if(pg<0)continue;
+                            foundIds.add(id);foundPages.add(pg);
+                            foundLabels.add("Personal note • "+note.substring(0,Math.min(note.length(),140)));
+                        }catch(NumberFormatException ignored){}
+                    }
+                }
+                final int errors=failed;
+                runOnUiThread(()->{
+                    if(isDestroyed()||generation!=token)return;
+                    progress.setText(foundIds.size()+" matching results"+(errors>0?" • "+errors+" book indexes unavailable":""));
+                    if(foundIds.isEmpty())results.addView(label("No matches in downloaded books or saved notes. Download the material first to include it in offline search.",15));
+                    for(int i=0;i<foundIds.size();i++){
+                        final String id=foundIds.get(i);final int pg=foundPages.get(i);
+                        final String desc=foundLabels.get(i).replace('\n',' ');
+                        Button item=new Button(this);item.setAllCaps(false);
+                        item.setText(displayBookTitle(id)+" • Page "+(pg+1)+"\n"+desc);
+                        item.setContentDescription("Open "+displayBookTitle(id)+" page "+(pg+1));
+                        item.setOnClickListener(v->{selectBook(id);studyBack=()->searchAllBooks(term);page(pg);});
+                        results.addView(item);
+                    }
+                });
             });
         });
+    }
+    private void readerSearchChoices(int origin){
+        new AlertDialog.Builder(this).setTitle("Where would you like to search?")
+          .setItems(new String[]{"This book","All downloaded books & saved notes"},(d,w)->{
+              if(w==0)readerSearch(origin);else searchAllBooks();
+          }).show();
     }
     private void readingMenu(){
         menuScreen("Read & search");
@@ -2500,6 +2564,7 @@ public final class LibraryActivity extends Activity {
         dashboard.row("library", "My library", bookCount + (bookCount == 1 ? " book" : " books"),
                 this::smartLibrary);
         dashboard.row("search", "Read & search", null, ready ? this::readingMenu : null);
+        dashboard.row("search", "Universal smart search", "Books and saved notes", this::searchAllBooks);
         dashboard.shortcuts(new String[]{"import", "scan"}, new String[]{"Import PDF", "Scan book"},
                 this::pickBook, this::batchScanner);
 
@@ -2565,6 +2630,7 @@ public final class LibraryActivity extends Activity {
         setContentView(shelf.dashboard.root);
         applySafeArea(shelf.dashboard.root);
         shelf.header(this::home, this::booksMenu, this::backupMenu);
+        shelf.search(this::searchAllBooks);
 
         SharedPreferences saved = prefs();
         ArrayList<String> ids = availableBooks();
@@ -2890,7 +2956,7 @@ public final class LibraryActivity extends Activity {
                 for(int i=0;i<labels.length;i++){final int k=i;Button btn=new Button(this);btn.setText(labels[i]);btn.setMinWidth(0);btn.setMinimumWidth(0);btn.setPadding(0,0,0,0);btn.setOnClickListener(v->actions[k].run());tools.addView(btn,new LinearLayout.LayoutParams(0,-2,1));}
                 LinearLayout marks=new LinearLayout(this);body.addView(marks);Button mark=new Button(this);mark.setText(bookmarks().contains(number)?"★ Saved":"☆ Bookmark");mark.setOnClickListener(v->{toggleBookmark(number);mark.setText(bookmarks().contains(number)?"★ Saved":"☆ Bookmark");});marks.addView(mark,new LinearLayout.LayoutParams(0,-2,1));Button list=new Button(this);list.setText("Bookmarks");list.setOnClickListener(v->bookmarkDialog());marks.addView(list,new LinearLayout.LayoutParams(0,-2,1));
                 LinearLayout study=new LinearLayout(this);body.addView(study);Button highlight=new Button(this);highlight.setText("Highlight");highlight.setOnClickListener(v->img.toggleMarking(highlight));highlight.setOnLongClickListener(v->{img.annotationMenu(highlight);return true;});highlight.setContentDescription("Highlight; long press for underline, pen and reading mode");study.addView(highlight,new LinearLayout.LayoutParams(0,-2,1));Button undo=new Button(this);undo.setText("Undo mark");undo.setOnClickListener(v->img.undoHighlight());study.addView(undo,new LinearLayout.LayoutParams(0,-2,1));Button noteButton=new Button(this);noteButton.setText("Notes");noteButton.setOnClickListener(v->studyNote(number));study.addView(noteButton,new LinearLayout.LayoutParams(0,-2,1));Button revision=new Button(this);revision.setText("Revise");revision.setOnClickListener(v->revisionHub());study.addView(revision,new LinearLayout.LayoutParams(0,-2,1));
-                LinearLayout nav=new LinearLayout(this);body.addView(nav);Button prev=new Button(this);prev.setText("← Previous");prev.setEnabled(number>0);prev.setOnClickListener(v->page(number-1));nav.addView(prev,new LinearLayout.LayoutParams(0,dp(52),1));Button searchHere=new Button(this);searchHere.setText("Search");searchHere.setContentDescription("Search in this book");searchHere.setOnClickListener(v->readerSearch(number));nav.addView(searchHere,new LinearLayout.LayoutParams(0,dp(52),1));Button next=new Button(this);next.setText("Next →");next.setEnabled(number+1<total);next.setOnClickListener(v->page(number+1));nav.addView(next,new LinearLayout.LayoutParams(0,dp(52),1));
+                LinearLayout nav=new LinearLayout(this);body.addView(nav);Button prev=new Button(this);prev.setText("← Previous");prev.setEnabled(number>0);prev.setOnClickListener(v->page(number-1));nav.addView(prev,new LinearLayout.LayoutParams(0,dp(52),1));Button searchHere=new Button(this);searchHere.setText("Search");searchHere.setContentDescription("Search in this book");searchHere.setOnClickListener(v->readerSearchChoices(number));nav.addView(searchHere,new LinearLayout.LayoutParams(0,dp(52),1));Button next=new Button(this);next.setText("Next →");next.setEnabled(number+1<total);next.setOnClickListener(v->page(number+1));nav.addView(next,new LinearLayout.LayoutParams(0,dp(52),1));
                 Button focus=new Button(this);focus.setAllCaps(false);body.addView(focus);Runnable applyFocus=()->{int visibility=fullscreen?View.GONE:View.VISIBLE;for(View view:new View[]{bar,pageLabel,tools,marks,study,nav})view.setVisibility(visibility);focus.setText(fullscreen?"Exit full screen":"Full-screen reading");};focus.setOnClickListener(v->{setFullscreen(!fullscreen);applyFocus.run();});applyFocus.run();
             });
         }catch(Exception e){runOnUiThread(()->{if(!isDestroyed()&&generation==token)body.addView(label("Unable to open page",16));});}});
