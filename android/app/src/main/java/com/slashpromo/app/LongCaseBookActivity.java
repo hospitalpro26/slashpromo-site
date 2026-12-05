@@ -281,6 +281,11 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         OwnerUi.gap(body,10);
     }
     private String studyKey(String suffix){return "longcase."+approvedAccount+".study."+suffix;}
+    private void rememberStudyCase(int index){
+        SystemGroup group=SystemGroup.of(index);
+        getPreferences(MODE_PRIVATE).edit().putInt(studyKey("case"),index)
+                .putInt(studyKey("case."+group.id),index).apply();
+    }
     private void showCollections(){
         location=Location.HOME;activeCase=-1;
         styledScreen(BOOK,"Exam");
@@ -395,7 +400,8 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         styledScreen(group.label+" System","Long Cases");
         OwnerUi.text(body,group.count()+" cases · presentation, examination and viva practice",15,OwnerUi.MUTED,false);
         OwnerUi.gap(body,10);
-        int saved=getPreferences(MODE_PRIVATE).getInt(studyKey("case"),-1);
+        int saved=getPreferences(MODE_PRIVATE).getInt(studyKey("case."+group.id),
+            getPreferences(MODE_PRIVATE).getInt(studyKey("case"),-1));
         if(group.contains(saved)){
             int index=saved;
             ShortCaseLibraryUi.resume(body,CASES[index],()->preparedCase(index,false,getPreferences(MODE_PRIVATE).getInt(studyKey("question."+index),0)));
@@ -423,7 +429,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
     private void caseMenu(int index){
         system=SystemGroup.of(index);
         location=Location.CASE;activeCase=index;printedPage=START[index];
-        getPreferences(MODE_PRIVATE).edit().putInt(studyKey("case"),index).apply();
+        rememberStudyCase(index);
         styledScreen(CASES[index],system.label);
         OwnerUi.text(body,"CASE "+(index-system.first+1)+" / "+system.count(),14,OwnerUi.TEAL,true);
         OwnerUi.gap(body,12);
@@ -509,7 +515,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         final SystemGroup group=SystemGroup.of(index);system=group;
         location=Location.STUDY;activeCase=index;largeStudy=large;studyQuestion=resume;
         styledScreen(CASES[index],"Case");
-        getPreferences(MODE_PRIVATE).edit().putInt(studyKey("case"),index).apply();
+        rememberStudyCase(index);
         OwnerUi.button(body,large?"Standard text":"Enlarge text",false,()->preparedCase(index,!large,studyQuestion));
         loadStudy(group,false,pack->{
             JSONObject item=validateStudy(pack,group).getJSONObject(index-group.first);
