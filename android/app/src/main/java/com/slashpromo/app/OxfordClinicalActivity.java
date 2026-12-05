@@ -24,14 +24,16 @@ import com.tom_roush.pdfbox.android.PDFBoxResourceLoader;
 /** Protected, local-only Oxford Clinical Medicine reader. Original PDF is never bundled or sent to a server. */
 public final class OxfordClinicalActivity extends ShortCaseScreen {
     private static final String BOOK="Oxford Handbook of Clinical Medicine";
-    private static final int PICK_PDF=304;
+    private static final int PICK_PDF=304, PICK_STUDY=305;
     private static final OxfordClinicalIndex.Chapter[] CHAPTERS=OxfordClinicalIndex.CHAPTERS;
     private enum Location { HOME, CHAPTER, TOPIC, ORIGINAL, ENLARGED, RECALL, SEARCH, BOOKMARKS }
     private Location location=Location.HOME;
     private int chapter=0,topic=-1,printedPage=0;
     private float zoom=1f;
     private int fontSize=20;
-    private boolean reveal=false;
+    private boolean studyQuestions, pickingStudy;
+    private int studyCard;
+    private final OxfordTopicStudy study = new OxfordTopicStudy();
     private volatile int localJob;
     private String navigationAccount = "";
     private String approvedAccount = "";
@@ -84,6 +86,9 @@ public final class OxfordClinicalActivity extends ShortCaseScreen {
         offline=new OxfordClinicalOffline(this,client);
         if(saved!=null){
             pickerAccount=saved.getString("pickerAccount","");
+            pickingStudy=saved.getBoolean("pickingStudy");
+            studyQuestions=saved.getBoolean("studyQuestions");
+            studyCard=saved.getInt("studyCard");
             pendingSource=saved.getParcelable("pendingSource");
             navigationAccount=saved.getString("navigationAccount","");
             try{location=Location.valueOf(saved.getString("location","HOME"));}catch(Exception ignored){location=Location.HOME;}
@@ -93,7 +98,8 @@ public final class OxfordClinicalActivity extends ShortCaseScreen {
     }
     @Override protected void onSaveInstanceState(Bundle state){
         super.onSaveInstanceState(state);
-        state.putString("pickerAccount",pickerAccount);state.putParcelable("pendingSource",pendingSource);
+        state.putBoolean("pickingStudy",pickingStudy);state.putBoolean("studyQuestions",studyQuestions);
+        state.putInt("studyCard",studyCard);state.putString("pickerAccount",pickerAccount);state.putParcelable("pendingSource",pendingSource);
         state.putString("navigationAccount",navigationAccount);state.putString("location",location.name());
         state.putInt("chapter",chapter);state.putInt("topic",topic);state.putInt("printedPage",printedPage);
     }
@@ -142,13 +148,13 @@ public final class OxfordClinicalActivity extends ShortCaseScreen {
     private void forgetAccess(){
         accessTimer.removeCallbacks(verifyOpenReader);offline.revoke();
         approvedAccount=approvedSession=pickerAccount=navigationAccount="";
-        pendingSource=null;location=Location.HOME;chapter=0;topic=-1;printedPage=0;reveal=false;
+        pendingSource=null;location=Location.HOME;chapter=0;topic=-1;printedPage=0;
     }
     private void accessGranted(String account,String token){
         approvedAccount=account;approvedSession=token;
         accessTimer.removeCallbacks(verifyOpenReader);accessTimer.postDelayed(verifyOpenReader,60_000L);
         if(!account.equals(navigationAccount)){
-            navigationAccount=account;location=Location.HOME;chapter=0;topic=-1;printedPage=0;reveal=false;
+            navigationAccount=account;location=Location.HOME;chapter=0;topic=-1;printedPage=0;
         }
         if(!account.equals(pickerAccount)){
             boolean discarded=pendingSource!=null;pickerAccount="";pendingSource=null;
@@ -158,7 +164,7 @@ public final class OxfordClinicalActivity extends ShortCaseScreen {
         if(!validChapter(chapter))chapter=0;
         switch(location){
             case CHAPTER:showChapter(chapter);return;
-            case TOPIC:if(validTopic(chapter,topic)){topicMenu(chapter,topic);return;}break;
+            case TOPIC:if(validTopic(chapter,topic)){showStudy(chapter,topic,studyCard,studyQuestions);return;}break;
             case ORIGINAL:case ENLARGED:case RECALL:
                 if(document().isFile()){readPage(printedPage,location);return;}break;
             case SEARCH:search();return;
@@ -208,18 +214,24 @@ public final class OxfordClinicalActivity extends ShortCaseScreen {
         ShortCaseLibraryUi.title(body,title,28);
         OwnerUi.gap(body,10);
     }
-    private void pickSource(){
+    private File studyFile() {
+        return new File(document().getParentFile(), approvedAccount + "-topic-study.zip");
+    }
+    private void pickSource(){pickFile(false);}
+    private void pickFile(boolean isStudy){
         if (approvedSession.isEmpty() || !approvedSession.equals(client.session())
                 || !approvedAccount.matches("[a-f0-9]{32}")) { refresh(); return; }
         pickerAccount = approvedAccount;
+        pickingStudy = isStudy;
         Intent intent=new Intent(Intent.ACTION_OPEN_DOCUMENT);
         intent.addCategory(Intent.CATEGORY_OPENABLE);
-        intent.setType("application/pdf");
-        startActivityForResult(intent,PICK_PDF);
+        intent.setType(isStudy ? "*/*" : "application/pdf");
+        startActivityForResult(intent,isStudy ? PICK_STUDY : PICK_PDF);
     }
     @Override protected void onActivityResult(int request,int result,Intent data){
         super.onActivityResult(request,result,data);
-        if (request != PICK_PDF) return;
+        if (request != PICK_PDF && request != PICK_STUDY) return;
+        pickingStudy = request == PICK_STUDY;
         pendingSource = result == RESULT_OK && data != null ? data.getData() : null;
         if (pendingSource == null) { pickerAccount = ""; return; }
         // Android can deliver this result before or after onStart. Wait for this
@@ -229,10 +241,11 @@ public final class OxfordClinicalActivity extends ShortCaseScreen {
     }
 
     private void importSource(Uri uri) {
-        File target = document();
+        boolean isStudy = pickingStudy;
+        File target = isStudy ? studyFile() : document();
         String token = approvedSession;
-        screen("Importing your book");
-        message("Verifying the 2024 eleventh edition and all 888 PDF pages…");
+        screen(isStudy ? "Importing topic study file" : "Importing your book");
+        message(isStudy ? "Checking the private topic study file…" : "Verifying the 2024 eleventh edition and all 888 PDF pages…");
         int version=generation;
         worker.execute(()->{
             File stage=null;
@@ -240,17 +253,22 @@ public final class OxfordClinicalActivity extends ShortCaseScreen {
                 stage=File.createTempFile("oxford-",".part",target.getParentFile());
                 long count=0;
                 try(InputStream in=getContentResolver().openInputStream(uri);FileOutputStream out=new FileOutputStream(stage)){
-                    if(in==null)throw new IOException("Cannot open selected PDF");
+                    if(in==null)throw new IOException("Cannot open selected file");
                     byte[] buffer=new byte[65536];int n;
                     while((n=in.read(buffer))!=-1){
                         count+=n;
-                        if(count>160L*1024*1024)throw new IOException("PDF is too large");
+                        if(count>192L*1024*1024)throw new IOException("Selected file is too large");
                         out.write(buffer,0,n);
                     }
                     out.getFD().sync();
                 }
-                if(count<1000000)throw new IOException("Selected file is not the complete book");
-                OxfordClinicalPdf.verify(stage);
+                if(count<1000000)throw new IOException("Select the complete Oxford PDF or study file.");
+                if (isStudy) {
+                    if (!OxfordTopicStudy.PACK_HASH.equals(OxfordTopicStudy.digest(stage)))
+                        throw new IOException("Select the Oxford Clinical Study 11 ZIP supplied for this edition.");
+                } else {
+                    OxfordClinicalPdf.verify(stage);
+                }
                 File pending=stage;
                 runOnUiThread(()->{
                     if (!current(version)) { pending.delete(); return; }
@@ -262,16 +280,18 @@ public final class OxfordClinicalActivity extends ShortCaseScreen {
                         Os.rename(pending.getPath(), target.getPath());
                     } catch (ErrnoException moveError) {
                         pending.delete();
-                        message("Could not save the verified PDF.");
-                        OwnerUi.button(body, "Choose another PDF", true, this::pickSource);
+                        message("Could not save the verified file.");
+                        OwnerUi.button(body, "Choose another file", true, ()->pickFile(isStudy));
                         return;
                     }
-                    showCollections();
+                    if (location == Location.TOPIC && validTopic(chapter, topic)) {
+                        showStudy(chapter, topic, studyCard, studyQuestions);
+                    } else showCollections();
                 });
             }catch(Exception error){
                 if(stage!=null)stage.delete();
                 String msg=error.getMessage();
-                runOnUiThread(()->{if(current(version)){pendingSource=null;pickerAccount="";message(msg==null?"PDF import failed":msg);OwnerUi.button(body,"Choose another PDF",true,this::pickSource);}});
+                runOnUiThread(()->{if(current(version)){pendingSource=null;pickerAccount="";message(msg==null?"File import failed":msg);OwnerUi.button(body,"Choose another file",true,()->pickFile(isStudy));}});
             }
         });
     }
@@ -286,24 +306,28 @@ public final class OxfordClinicalActivity extends ShortCaseScreen {
     private String chapterName(int c){return validChapter(c)?CHAPTERS[c].title:"Front matter";}
     private String activeTitle(){return validTopic(chapter,topic)?CHAPTERS[chapter].topics.get(topic).title:chapterName(chapter);}
     private void showCollections(){
-        location=Location.HOME;topic=-1;reveal=false;
+        location=Location.HOME;topic=-1;
         styledScreen("Oxford Clinical Medicine","Exam");
         OwnerUi.text(body,"11th edition · 2024 · 888 PDF pages",15,OwnerUi.MUTED,false);
         OwnerUi.text(body,"20 chapters · "+OxfordClinicalIndex.TOPIC_COUNT+" indexed entries",14,OwnerUi.TEAL,true);
         OwnerUi.gap(body,12);
-        if(document().isFile()){
-            OwnerUi.text(body,"Your private PDF is available offline.",14,OwnerUi.TEAL,true);
-            if(prefs().contains(key("page"))){
-                int last=prefs().getInt(key("page"),0);
-                ShortCaseLibraryUi.resume(body,OxfordClinicalIndex.pageLabel(last)+" · "+chapterName(OxfordClinicalIndex.chapterAt(last)),()->resume(last));
+        boolean pdf = document().isFile(), deck = studyFile().isFile();
+        if (pdf || deck) {
+            OwnerUi.text(body, deck ? "Your topic study file is ready offline." : "Topic study is available from your private PDF.",14,OwnerUi.TEAL,true);
+            if (prefs().contains(key("page"))) {
+                int last = prefs().getInt(key("page"),0);
+                int c = OxfordClinicalIndex.chapterAt(last), t = prefs().getInt(key("topic"),-1);
+                String label = validTopic(c,t) ? CHAPTERS[c].topics.get(t).title : chapterName(c);
+                ShortCaseLibraryUi.resume(body,label+" · "+OxfordClinicalIndex.pageLabel(last),()->resume(last));
                 OwnerUi.gap(body,12);
             }
-        }else{
-            LinearLayout card=OwnerUi.card(body);
-            OwnerUi.text(card,"Import your personal copy once",20,OwnerUi.INK,true);
-            OwnerUi.text(card,"The entire book stays on this device. You can browse the index now; reading and recall require the matching 888-page edition.",14,OwnerUi.MUTED,false);
-            OwnerUi.button(card,"Import Oxford Clinical Medicine PDF",true,this::pickSource);
+        } else {
+            LinearLayout card = OwnerUi.card(body);
+            OwnerUi.text(card,"Set up offline study",20,OwnerUi.INK,true);
+            OwnerUi.text(card,"Choose the Oxford topic study ZIP for notes and question cards, or import your matching 11th-edition PDF for study and Original print.",14,OwnerUi.MUTED,false);
         }
+        if (!deck) OwnerUi.button(body,"Import topic study file",!pdf,()->pickFile(true));
+        if (!pdf) OwnerUi.button(body,"Import Oxford Clinical Medicine PDF",false,this::pickSource);
         ShortCaseLibraryUi.searchAction(body,"Search topics or the entire book",this::search);
         OwnerUi.gap(body,8);
         ShortCaseLibraryUi.searchAction(body,"Saved pages and revision",this::bookmarks);
@@ -318,16 +342,19 @@ public final class OxfordClinicalActivity extends ShortCaseScreen {
         OwnerUi.gap(body,12);
         OwnerUi.button(body,"Front matter and full contents",false,()->{chapter=-1;topic=-1;readPage(-9,Location.ORIGINAL);});
         if(document().isFile())OwnerUi.button(body,"Replace my personal PDF",false,this::pickSource);
-        OwnerUi.text(body,"Book content is from the imported edition. Always verify current clinical guidance, doses and safety advice before patient care.",13,OwnerUi.MUTED,false);
+        OwnerUi.text(body,"Study material follows the 2024 edition. Check current guidance before using it in patient care.",13,OwnerUi.MUTED,false);
     }
     private void showChapter(int c){
         if(!validChapter(c)){showCollections();return;}
-        chapter=c;topic=-1;location=Location.CHAPTER;reveal=false;
+        chapter=c;topic=-1;location=Location.CHAPTER;
         OxfordClinicalIndex.Chapter group=CHAPTERS[c];
         styledScreen(group.title,"Oxford");
         OwnerUi.text(body,group.topics.size()+" topics and index entries · Printed p. "+group.start+"–"+group.end,14,OwnerUi.MUTED,false);
-        OwnerUi.button(body,"Open original chapter",true,()->{topic=-1;readPage(group.start,Location.ORIGINAL);});
+        if(document().isFile()) OwnerUi.button(body,"Open original chapter",false,()->{topic=-1;readPage(group.start,Location.ORIGINAL);});
         OwnerUi.button(body,"Search within this chapter",false,()->searchChapter(c));
+        int revised=0;
+        for(int i=0;i<group.topics.size();i++)if(prefs().getBoolean(topicKey(c,i),false))revised++;
+        OwnerUi.text(body,revised+" of "+group.topics.size()+" revised",14,OwnerUi.TEAL,true);
         final LinearLayout[] rows={null};
         ShortCaseLibraryUi.filter(body,"Find a topic in this chapter","",query->{if(rows[0]!=null)fillTopics(rows[0],c,query);});
         OwnerUi.gap(body,10);rows[0]=ShortCaseLibraryUi.rows(body);fillTopics(rows[0],c,"");
@@ -345,46 +372,159 @@ public final class OxfordClinicalActivity extends ShortCaseScreen {
         if(matches==0)OwnerUi.text(rows,"No matching topics",15,OwnerUi.MUTED,false);
     }
     private void topicMenu(int c,int t){
-        if(!validTopic(c,t)){showChapter(c);return;}
-        chapter=c;topic=t;location=Location.TOPIC;reveal=false;
-        OxfordClinicalIndex.Chapter group=CHAPTERS[c];OxfordClinicalIndex.Topic item=group.topics.get(t);
+        showStudy(c,t,0,false);
+    }
+
+    private void showStudy(int c, int t, int index, boolean questions) {
+        if (!validTopic(c,t)) { showChapter(c); return; }
+        chapter = c; topic = t; location = Location.TOPIC;
+        studyQuestions = questions; studyCard = index;
+        OxfordClinicalIndex.Chapter group = CHAPTERS[c];
+        OxfordClinicalIndex.Topic item = group.topics.get(t);
+        printedPage = item.page;
         styledScreen(item.title,"Topics");
-        OwnerUi.text(body,group.title+" · "+(t+1)+"/"+group.topics.size()+" · "+OxfordClinicalIndex.pageLabel(item.page),14,OwnerUi.MUTED,false);
-        if(!document().isFile()){
-            OwnerUi.button(body,"Import Oxford Clinical Medicine PDF",true,this::pickSource);
-        }else{
-            LinearLayout rows=ShortCaseLibraryUi.rows(body);
-            ShortCaseLibraryUi.row(rows,"Original print","View the actual page, tables and illustrations",R.drawable.exam_book,0xffe4f4ed,"",()->readPage(item.page,Location.ORIGINAL));
-            ShortCaseLibraryUi.row(rows,"Enlarged print","Comfortable text reading, with original page link",R.drawable.sc_collections,0xffe6f2fa,"",()->readPage(item.page,Location.ENLARGED));
-            ShortCaseLibraryUi.row(rows,"Recall and reveal","Try recalling the topic before revealing its original page text",R.drawable.exam_toacs,0xfff1eaf8,"",()->readPage(item.page,Location.RECALL));
+        OwnerUi.text(body,group.title+" · "+OxfordClinicalIndex.pageLabel(item.page),14,OwnerUi.MUTED,false);
+        prefs().edit().putInt(key("page"),item.page).putInt(key("topic"),t)
+                .putInt(key("studyCard"),index).putString(key("mode"),questions?"QUESTIONS":"NOTES").apply();
+        if (item.title.equals("Medicine and...") || item.title.equals("Special populations")) {
+            int children = item.title.equals("Special populations") ? 2 : 5;
+            LinearLayout rows = ShortCaseLibraryUi.rows(body);
+            for (int i=t+1;i<=t+children;i++) {
+                final int child=i;
+                ShortCaseLibraryUi.row(rows,group.topics.get(i).title,"Open topic",0,0,"",()->topicMenu(c,child));
+            }
+        } else if (c == 20) {
+            OwnerUi.text(body,"Find an indexed topic by name or open the alphabetical pages in Original print.",15,OwnerUi.INK,false);
+            OwnerUi.button(body,"Find a topic",true,this::search);
+        } else if (studyFile().isFile() || document().isFile()) {
+            showStudyCards(c,t,index,questions);
+        } else {
+            OwnerUi.text(body,"Choose the topic study ZIP or your matching Oxford PDF to open the notes and questions offline.",15,OwnerUi.INK,false);
+            OwnerUi.button(body,"Import topic study file",true,()->pickFile(true));
         }
-        OwnerUi.text(body,"Topics that share a folio open the same complete original page. Use Original print to verify symbols, doses, tables and diagrams.",13,OwnerUi.MUTED,false);
+        if (document().isFile()) {
+            LinearLayout rows=ShortCaseLibraryUi.rows(body);
+            ShortCaseLibraryUi.row(rows,"Original print","Open printed page "+item.page,R.drawable.exam_book,0xffe4f4ed,"",()->readPage(item.page,Location.ORIGINAL));
+            ShortCaseLibraryUi.row(rows,"Enlarged print","Read the full page as text",R.drawable.sc_collections,0xffe6f2fa,"",()->readPage(item.page,Location.ENLARGED));
+        } else OwnerUi.button(body,"Import PDF for Original print",false,this::pickSource);
         boolean revised=prefs().getBoolean(topicKey(c,t),false);
-        OwnerUi.button(body,revised?"Mark for revision again":"Mark topic revised",false,()->{prefs().edit().putBoolean(topicKey(c,t),!revised).apply();topicMenu(c,t);});
+        OwnerUi.button(body,revised?"Mark for revision again":"Mark topic revised",false,()->{
+            prefs().edit().putBoolean(topicKey(c,t),!revised).apply();showStudy(c,t,studyCard,studyQuestions);
+        });
         if(t>0)OwnerUi.button(body,"← Previous topic",false,()->topicMenu(c,t-1));
         if(t+1<group.topics.size())OwnerUi.button(body,"Next topic →",false,()->topicMenu(c,t+1));
     }
+
+    private void showStudyCards(int c,int t,int requested,boolean questions) {
+        String id=c+"-"+t, title=CHAPTERS[c].topics.get(t).title;
+        List<OxfordTopicStudy.Section> sections;
+        try { sections = study.sections(this,id); }
+        catch (Exception invalid) { message("This topic’s study index could not be opened."); return; }
+        studyCard = Math.max(0,Math.min(requested,sections.size()-1));
+        final int at = studyCard;
+        OxfordTopicStudy.Section section=sections.get(at);
+        LinearLayout modes=OwnerUi.row(this);body.addView(modes);
+        rowButton(modes,"Topic notes",!questions,()->showStudy(c,t,at,false));
+        rowButton(modes,"Study questions",questions,()->showStudy(c,t,at,true));
+        LinearLayout card=OwnerUi.card(body);
+        OwnerUi.text(card,(questions?"Question ":"Section ")+(at+1)+" of "+sections.size()+" · "+OxfordClinicalIndex.pageLabel(section.page),13,OwnerUi.MUTED,false);
+        OwnerUi.text(card,questions?OxfordTopicStudy.question(title,section.label):section.label,
+                20,questions?0xff992637:OwnerUi.INK,true);
+        LinearLayout answer=OwnerUi.column(this);
+        File pdf=document(), pack=studyFile();
+        Runnable load=()->loadAnswer(answer,id,at,section,pack,pdf,questions);
+        if (questions) {
+            answer.setVisibility(View.GONE);
+            Button toggle=OwnerUi.button(card,"Reveal answer",true,()->{});
+            toggle.setOnClickListener(v->{
+                boolean open=answer.getVisibility()!=View.VISIBLE;
+                answer.setVisibility(open?View.VISIBLE:View.GONE);
+                toggle.setText(open?"Hide answer":"Reveal answer");
+                if(open && answer.getChildCount()==0)load.run();
+            });
+        }
+        card.addView(answer);
+        if(!questions)load.run();
+        if(sections.size()>1){
+            LinearLayout nav=OwnerUi.row(this);body.addView(nav);
+            if(at>0)rowButton(nav,"← Previous",false,()->showStudy(c,t,at-1,questions));
+            if(at+1<sections.size())rowButton(nav,"Next →",true,()->showStudy(c,t,at+1,questions));
+            OwnerUi.button(body,"Choose a section",false,()->{
+                String[] names=new String[sections.size()];
+                for(int i=0;i<names.length;i++)names[i]=(i+1)+". "+sections.get(i).label;
+                showDialog(new AlertDialog.Builder(this).setTitle(title).setItems(names,(dialog,i)->showStudy(c,t,i,questions)));
+            });
+        }
+    }
+
+    private void loadAnswer(LinearLayout answer,String id,int at,OxfordTopicStudy.Section section,
+                            File pack,File pdf,boolean questions) {
+        final int version=generation, job=localJob;
+        OwnerUi.text(answer,"Opening section…",14,OwnerUi.MUTED,false);
+        worker.execute(()->{
+            if (job != localJob) return;
+            try {
+                OxfordTopicStudy.Answer result=study.read(id,at,section,pack,pdf);
+                runOnUiThread(()->{
+                    if(!canRead(version)){if(result.image!=null)result.image.recycle();return;}
+                    answer.removeAllViews();
+                    if(result.image!=null){
+                        if(questions)OwnerUi.text(answer,"Source answer",15,0xff174f8f,true);
+                        ImageView image=new ImageView(this);image.setAdjustViewBounds(true);
+                        image.setScaleType(ImageView.ScaleType.FIT_CENTER);
+                        image.setContentDescription(section.label+" · "+OxfordClinicalIndex.pageLabel(section.page));
+                        image.setImageBitmap(result.image);answer.addView(image,-1,-2);
+                        OwnerUi.button(answer,"Enlarge excerpt",false,()->{
+                            ScrollView vertical=new ScrollView(this);
+                            HorizontalScrollView horizontal=new HorizontalScrollView(this);
+                            ImageView zoomed=new ImageView(this);zoomed.setAdjustViewBounds(true);
+                            zoomed.setImageBitmap(result.image);
+                            horizontal.addView(zoomed,Math.max(dp(640),getResources().getDisplayMetrics().widthPixels),-2);
+                            vertical.addView(horizontal);
+                            showDialog(new AlertDialog.Builder(this).setTitle(section.label).setView(vertical).setPositiveButton("Close",null));
+                        });
+                    }else{
+                        TextView note=OwnerUi.text(answer,result.text,18,questions?0xff174f8f:OwnerUi.INK,false);
+                        note.setTextIsSelectable(true);note.setLineSpacing(dp(3),1.06f);
+                    }
+                });
+            }catch(Exception failure){
+                runOnUiThread(()->{if(canRead(version)){
+                    answer.removeAllViews();
+                    OwnerUi.text(answer,"This section needs the matching Oxford study file or PDF.",14,OwnerUi.MUTED,false);
+                    OwnerUi.button(answer,"Import topic study file",false,()->pickFile(true));
+                }});
+            }
+        });
+    }
+
     private void resume(int page){
         chapter=OxfordClinicalIndex.chapterAt(page);topic=prefs().getInt(key("topic"),-1);
         if(!validTopic(chapter,topic)||CHAPTERS[chapter].topics.get(topic).page>page||CHAPTERS[chapter].topicEnd(topic)<page)topic=-1;
+        String saved=prefs().getString(key("mode"),"ORIGINAL");
+        if(validTopic(chapter,topic) && ("QUESTIONS".equals(saved)||"NOTES".equals(saved)||"RECALL".equals(saved))){
+            showStudy(chapter,topic,prefs().getInt(key("studyCard"),0),!"NOTES".equals(saved));return;
+        }
         Location mode=Location.ORIGINAL;
         try{mode=Location.valueOf(prefs().getString(key("mode"),"ORIGINAL"));}catch(Exception ignored){}
         readPage(page,mode==Location.ENLARGED||mode==Location.RECALL?mode:Location.ORIGINAL);
     }
     private void openResult(int page){chapter=OxfordClinicalIndex.chapterAt(page);topic=-1;readPage(page,Location.ORIGINAL);}
     private void readPage(int page,Location mode){
+        if(mode==Location.RECALL && validTopic(chapter,topic)){showStudy(chapter,topic,0,true);return;}
+        if(mode==Location.RECALL){readPage(page,Location.ENLARGED);return;}
         if(page< -9||page>OxfordClinicalIndex.LAST){showCollections();return;}
         if(!document().isFile()){showCollections();message("Import your own matching PDF to open this page.");return;}
         int next=OxfordClinicalIndex.chapterAt(page);
         if(next!=chapter||!validTopic(chapter,topic)||page<CHAPTERS[chapter].topics.get(topic).page||page>CHAPTERS[chapter].topicEnd(topic))topic=-1;
-        chapter=next;printedPage=page;location=mode;reveal=false;
+        chapter=next;printedPage=page;location=mode;
         prefs().edit().putInt(key("page"),page).putInt(key("topic"),topic).putString(key("mode"),mode.name()).apply();
         styledScreen(activeTitle(),"Topics");
         OwnerUi.text(body,OxfordClinicalIndex.pageLabel(page)+" · PDF "+(OxfordClinicalIndex.physicalIndex(page)+1)+" / 888",14,OwnerUi.TEAL,true);
         LinearLayout controls=OwnerUi.row(this);body.addView(controls);
         rowButton(controls,"Original",mode==Location.ORIGINAL,()->readPage(page,Location.ORIGINAL));
         rowButton(controls,"Text",mode==Location.ENLARGED,()->readPage(page,Location.ENLARGED));
-        rowButton(controls,"Recall",mode==Location.RECALL,()->readPage(page,Location.RECALL));
+        if(validTopic(chapter,topic))rowButton(controls,"Study questions",false,()->showStudy(chapter,topic,0,true));
         final String savedKey=key("bookmark."+page);
         boolean marked=prefs().getBoolean(savedKey,false);
         OwnerUi.button(body,marked?"Remove bookmark":"Bookmark this page",false,()->{prefs().edit().putBoolean(savedKey,!marked).apply();readPage(page,mode);});
@@ -397,11 +537,7 @@ public final class OxfordClinicalActivity extends ShortCaseScreen {
             rowButton(sizes,"A−",false,()->{fontSize=Math.max(16,fontSize-2);readPage(page,mode);});
             rowButton(sizes,"A+",false,()->{fontSize=Math.min(32,fontSize+2);readPage(page,mode);});
         }
-        if(mode==Location.RECALL){
-            OwnerUi.text(body,"Recall before reading",19,0xffa52a32,true);
-            OwnerUi.text(body,"What are the key points of "+activeTitle()+" on this page? For clinical topics, consider presentation, diagnosis, investigations and management as appropriate.",17,0xffa52a32,false);
-            OwnerUi.text(body,"Self-assessment prompt · not an examiner-authored textbook question",13,OwnerUi.MUTED,false);
-        }else if(mode==Location.ENLARGED){
+        if(mode==Location.ENLARGED){
             OwnerUi.text(body,"Extracted text may change the layout of tables or medical symbols. Verify against Original print.",13,OwnerUi.MUTED,false);
         }
         int version=generation;
@@ -432,15 +568,8 @@ public final class OxfordClinicalActivity extends ShortCaseScreen {
                     runOnUiThread(()->{
                         if(!canRead(version))return;message("");
                         String display=value.trim().isEmpty()?"No extractable text on this page. Open Original print to view it.":value;
-                        TextView answer=OwnerUi.text(body,display,fontSize,mode==Location.RECALL?0xff174f8f:OwnerUi.INK,false);
+                        TextView answer=OwnerUi.text(body,display,fontSize,OwnerUi.INK,false);
                         answer.setTextIsSelectable(true);answer.setLineSpacing(dp(5),1.12f);
-                        if(mode==Location.RECALL){
-                            answer.setVisibility(View.GONE);
-                            Button toggle=OwnerUi.button(body,"Reveal source text",true,()->{});
-                            toggle.setOnClickListener(v->{reveal=!reveal;answer.setVisibility(reveal?View.VISIBLE:View.GONE);toggle.setText(reveal?"Hide source text":"Reveal source text");});
-                            body.removeView(answer);body.addView(answer);
-                            if(validTopic(chapter,topic))OwnerUi.button(body,"Mark topic revised",false,()->{prefs().edit().putBoolean(topicKey(chapter,topic),true).apply();message("Topic marked revised.");});
-                        }
                         navigation(page,mode);
                     });
                 }catch(Exception error){runOnUiThread(()->{if(canRead(version)){message("Enlarged text unavailable; try Original print.");navigation(page,mode);}});}
@@ -473,7 +602,7 @@ public final class OxfordClinicalActivity extends ShortCaseScreen {
     }
     private void search(){searchChapter(-1);}
     private void searchChapter(int scope){
-        location=Location.SEARCH;topic=-1;reveal=false;
+        location=Location.SEARCH;topic=-1;
         styledScreen(scope<0?"Search Oxford":"Search "+chapterName(scope),"Oxford");
         OwnerUi.text(body,"Find a topic instantly, or search the text of your imported book offline.",14,OwnerUi.MUTED,false);
         final LinearLayout[] results={null};
@@ -537,13 +666,13 @@ public final class OxfordClinicalActivity extends ShortCaseScreen {
         if(approvedSession.isEmpty()||!approvedSession.equals(client.session())){super.onBackPressed();return;}
         switch(location){
             case ORIGINAL:case ENLARGED:case RECALL:
-                if(validTopic(chapter,topic))topicMenu(chapter,topic);else if(validChapter(chapter))showChapter(chapter);else showCollections();return;
+                if(validTopic(chapter,topic))showStudy(chapter,topic,studyCard,studyQuestions);else if(validChapter(chapter))showChapter(chapter);else showCollections();return;
             case TOPIC:showChapter(chapter);return;
             case CHAPTER:case SEARCH:case BOOKMARKS:showCollections();return;
             default:super.onBackPressed();
         }
     }
     @Override protected void onStop(){
-        localJob++;accessTimer.removeCallbacks(verifyOpenReader);approvedAccount=approvedSession="";reveal=false;super.onStop();
+        localJob++;accessTimer.removeCallbacks(verifyOpenReader);approvedAccount=approvedSession="";super.onStop();
     }
 }
