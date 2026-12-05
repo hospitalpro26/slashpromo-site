@@ -458,7 +458,7 @@ export default {
     const result=await env.DB.prepare("DELETE FROM sessions WHERE token_hash=? AND (persistent=0 OR device_hash=?)").bind(hash,deviceHash).run();
     return result.meta.changes===1?json({message:"Signed out"}):json({error:"Unauthorized"},401);
    }
-   if(!messageRoute && !ownerAction && !mlcRoute && !shortCaseRoute && !longCaseRoute && path!=="/v1/owner/screenshot-policy" && (!["/v1/me","/v1/owner/summary"].includes(path)||req.method!=="GET"))return json({error:"Not found"},404);
+   if(!messageRoute && !ownerAction && !mlcRoute && !shortCaseRoute && !longCaseRoute && !oxfordClinicalRoute && path!=="/v1/owner/screenshot-policy" && (!["/v1/me","/v1/owner/summary"].includes(path)||req.method!=="GET"))return json({error:"Not found"},404);
    const now=Math.floor(Date.now()/1000);
    const account=await env.DB.prepare("SELECT a.id,a.name,a.email,a.status,a.email_verified_at,a.trial_until,a.paid_until,s.device_hash,s.persistent FROM accounts a JOIN sessions s ON s.account_id=a.id WHERE s.token_hash=? AND ((s.persistent=0 AND s.expires_at>?) OR (s.persistent=1 AND s.device_hash=?)) AND EXISTS(SELECT 1 FROM devices d WHERE d.account_id=a.id AND d.device_hash=s.device_hash)").bind(hash,now,deviceHash).first();
    if(!account||account.status!=="approved"||!account.email_verified_at)return json({error:"Unauthorized"},401);

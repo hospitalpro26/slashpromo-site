@@ -4,13 +4,14 @@ import {setup,call} from './account-fixture.mjs';
 const root='/v1/oxford-clinical',ownerApi='/v1/owner/oxford-clinical';
 test('Oxford Clinical uses a separate account-bound one-time code and owner approval',async t=>{
  const {db,env,member}=setup();t.after(()=>db.close());
- const owner=await member('owner@example.test'),reader=await member('oxford@example.test'),other=await member('other@example.test');
+ const owner=await member('owner@example.test'),reader=await member('oxford@example.test'),other=await member('other@example.test',{persistent:0});
  const action=(op,rev,auth=owner.auth)=>call(env,ownerApi+'/'+op,{accountId:reader.id,expectedRevision:rev},auth);
  const access=(auth)=>call(env,root+'/access',undefined,auth);
  const redeem=(code,auth)=>call(env,root+'/request',{code},auth);
  assert.equal((await access()).status,401);
  assert.equal((await access(reader.auth)).body.status,'locked');
- assert.equal((await access({Authorization:reader.auth.Authorization})).status,403);
+ assert.equal((await access({Authorization:reader.auth.Authorization})).status,401);
+ assert.equal((await access({Authorization:other.auth.Authorization})).status,403);
  assert.equal((await action('issue',0,reader.auth)).status,403);
  const long=(await call(env,'/v1/owner/long-cases/issue',{accountId:reader.id,expectedRevision:0},owner.auth)).body.code;
  assert.equal((await redeem(long,reader.auth)).status,403);

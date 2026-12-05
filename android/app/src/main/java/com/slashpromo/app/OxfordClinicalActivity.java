@@ -1,5 +1,6 @@
 package com.slashpromo.app;
 
+import android.app.AlertDialog;
 import android.system.ErrnoException;
 import android.system.Os;
 import android.content.*;
