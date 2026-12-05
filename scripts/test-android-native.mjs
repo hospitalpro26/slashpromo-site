@@ -97,6 +97,12 @@ assert(!library.includes("Back to Slashpromo Home"));
 assert(library.includes('"Updates"') && library.includes("UpdateActivity.class"));
 for(const source of [library,directory,activity,strings,manifest])assert(!source.includes("https://slashpromo.com"));
 console.log("PASS standalone medical study app navigation");
+const releaseFeed=read("android/app/src/main/java/com/slashpromo/app/ReleaseFeed.java");
+assert(releaseFeed.includes("/releases/latest/download/slashview-update.json"));
+assert(updater.includes("ReleaseFeed.latest(UpdateActivity::readRelease)"));
+assert(releaseWorkflow.indexOf("Sign and verify candidate") < releaseWorkflow.indexOf("python scripts/make-android-update-feed.py"));
+assert(releaseWorkflow.includes('candidate/slashpromo-release.apk candidate/slashview-update.json --target'));
+console.log("PASS API-independent Android release feed wiring");
 
 assert(strings.includes(">Slashview<"));
 assert(dashboard.includes("R.drawable.ic_launcher"));

@@ -17,6 +17,7 @@ import com.tom_roush.pdfbox.text.PDFTextStripper;
 import com.tom_roush.pdfbox.io.MemoryUsageSetting;
 import java.io.*;
 import java.util.*;
+import org.json.*;
 import com.tom_roush.pdfbox.android.PDFBoxResourceLoader;
 
 /**
@@ -37,7 +38,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
     };
     private static final int[] START={59,72,77,84,89,94,99,109,114,123,132,139,143,147,154};
     private static final int[] END={71,76,83,88,93,98,108,113,122,131,138,142,146,153,157};
-    private enum Location { HOME, CASES, CASE, ORIGINAL, ENLARGED, QUESTIONS, SEARCH, RESULTS }
+    private enum Location { HOME, CASES, CASE, ORIGINAL, ENLARGED, QUESTIONS, SEARCH, RESULTS, STUDY, STUDY_SEARCH, DOWNLOADS }
     private Location location = Location.HOME;
     private String navigationAccount = "";
     private String approvedAccount = "";
@@ -86,6 +87,9 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
     private int activeCase = -1;
     private int printedPage = START[0];
     private float zoom = 1f;
+    private boolean largeStudy;
+    private int studyQuestion;
+    private static final int MAX_QUESTIONS=60;
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -98,6 +102,8 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
             location = Location.valueOf(saved.getString("location", Location.HOME.name()));
             activeCase = saved.getInt("activeCase", -1);
             printedPage = saved.getInt("printedPage", START[0]);
+            largeStudy = saved.getBoolean("largeStudy",false);
+            studyQuestion = saved.getInt("studyQuestion",0);
         }
     }
 
@@ -109,6 +115,8 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         state.putString("location", location.name());
         state.putInt("activeCase", activeCase);
         state.putInt("printedPage", printedPage);
+        state.putBoolean("largeStudy",largeStudy);
+        state.putInt("studyQuestion",studyQuestion);
     }
 
     @Override void refresh() {
@@ -181,17 +189,20 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
             }
         }
         if (pendingSource != null) { importSource(pendingSource); return; }
-        if (!document().isFile()) { showCollections(); return; }
+        boolean personal=document().isFile();
         if (activeCase >= 0 && activeCase < CASES.length) {
             switch (location) {
-                case ORIGINAL: originalPage(activeCase, printedPage); return;
-                case ENLARGED: enlargedPage(activeCase, printedPage); return;
-                case QUESTIONS: questionSeries(activeCase); return;
+                case STUDY: preparedCase(activeCase,largeStudy,studyQuestion); return;
+                case ORIGINAL: if(personal) originalPage(activeCase,printedPage); else caseMenu(activeCase); return;
+                case ENLARGED: if(personal) enlargedPage(activeCase,printedPage); else caseMenu(activeCase); return;
+                case QUESTIONS: if(personal) questionSeries(activeCase); else caseMenu(activeCase); return;
                 case CASE: caseMenu(activeCase); return;
                 default: break;
             }
         }
-        if (location == Location.SEARCH || location == Location.RESULTS) searchPages(activeCase);
+        if (location == Location.STUDY_SEARCH) searchStudy();
+        else if (location == Location.DOWNLOADS) downloads();
+        else if ((location == Location.SEARCH || location == Location.RESULTS) && personal) searchPages(activeCase);
         else if (location == Location.CASES) showCases();
         else showCollections();
     }
@@ -230,22 +241,40 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         if(!dir.isDirectory()&&!dir.mkdirs())throw new IllegalStateException("Private storage unavailable");
         return new File(dir,approvedAccount+"-first-edition.pdf");
     }
+    private void styledScreen(String title,String back){
+        screen(title);
+        ShortCaseLibraryUi.toolbar(this,back,"",0,null);
+        ShortCaseLibraryUi.title(body,title,28);
+        OwnerUi.gap(body,10);
+    }
+    private String studyKey(String suffix){return "longcase."+approvedAccount+".study."+suffix;}
     private void showCollections(){
-        location = Location.HOME;
-        activeCase=-1;
-        screen(BOOK);
-        LinearLayout title=OwnerUi.card(body);
-        OwnerUi.text(title,"System collections",23,OwnerUi.INK,true);
-        OwnerUi.text(title,"ABM Abdullah · First Edition (2013)",14,OwnerUi.MUTED,false);
-        OwnerUi.text(title,"Phase 1 review: Respiratory System only · 15 source cases",14,OwnerUi.TEAL,true);
-        if(!document().isFile()){
-            OwnerUi.text(body,"Import your personal copy once. The PDF stays on this device; it is never uploaded to Slashview.",14,OwnerUi.MUTED,false);
-            OwnerUi.button(body,"Import original Long Cases PDF",true,this::pickSource);
-        } else {
-            OwnerUi.button(body,"Respiratory System · 15 cases",true,this::showCases);
-            OwnerUi.button(body,"Replace my personal PDF",false,this::pickSource);
+        location=Location.HOME;activeCase=-1;
+        styledScreen(BOOK,"Exam");
+        OwnerUi.text(body,"Respiratory · 15 clinical long cases",15,OwnerUi.MUTED,false);
+        OwnerUi.gap(body,12);
+        int last=getPreferences(MODE_PRIVATE).getInt(studyKey("case"),-1);
+        if(last>=0&&last<CASES.length){
+            final int index=last;
+            ShortCaseLibraryUi.resume(body,CASES[index],()->preparedCase(index,false,getPreferences(MODE_PRIVATE).getInt(studyKey("question."+index),0)));
+            OwnerUi.gap(body,12);
         }
-        OwnerUi.text(body,"Other systems will be added only after the first system is reviewed and approved.",14,OwnerUi.MUTED,false);
+        ShortCaseLibraryUi.searchAction(body,"Search the Respiratory collection",this::searchStudy);
+        OwnerUi.gap(body,14);
+        ShortCaseLibraryUi.title(body,"System collections",23);
+        LinearLayout rows=ShortCaseLibraryUi.rows(body);
+        ShortCaseLibraryUi.row(rows,"Respiratory System · 15 cases","Read prepared cases, presentations and viva questions",
+            R.drawable.sc_lung,ShortCaseLibraryUi.tint(R.drawable.sc_lung),"01",this::showCases);
+        OwnerUi.gap(body,14);
+        ShortCaseLibraryUi.title(body,"Study tools",22);
+        LinearLayout tools=ShortCaseLibraryUi.rows(body);
+        ShortCaseLibraryUi.row(tools,"Downloads","Save the Respiratory study collection for offline use",R.drawable.sc_collections,0xffe6f2fa,"",this::downloads);
+        OwnerUi.gap(body,14);
+        OwnerUi.text(body,"Prepared clinical practice · independently written; not the textbook's original questions or print.",14,OwnerUi.MUTED,false);
+        OwnerUi.gap(body,8);
+        OwnerUi.text(body,"Optional: original ABM Abdullah first-edition reference",14,OwnerUi.MUTED,true);
+        OwnerUi.button(body,document().isFile()?"Replace my personal PDF":"Import original Long Cases PDF",false,this::pickSource);
+        OwnerUi.text(body,"The personal PDF is optional and stays on this device. Other systems remain pending your review.",13,OwnerUi.MUTED,false);
     }
     private void pickSource(){
         if (approvedSession.isEmpty() || !approvedSession.equals(client.session())
@@ -324,50 +353,181 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         });
     }
     private void showCases(){
-        if(!document().isFile()){showCollections();return;}
-        activeCase = -1;
-        location = Location.CASES;
-        screen("Respiratory System");
-        OwnerUi.text(body,"15 clinical long cases · printed pages "+START[0]+"–"+END[END.length-1],15,OwnerUi.MUTED,false);
-        int saved=getPreferences(MODE_PRIVATE).getInt("longcase."+approvedAccount+".case",-1);
-        if(saved>=0&&saved<CASES.length){final int index=saved;OwnerUi.button(body,"Resume · "+CASES[index],true,()->resumeCase(index));}
-        EditText filter=new EditText(this);filter.setSingleLine(true);filter.setHint("Find a respiratory case");
-        OwnerUi.styleField(filter);body.addView(filter);
-        LinearLayout results=OwnerUi.column(this);body.addView(results);
+        activeCase=-1;location=Location.CASES;
+        styledScreen("Respiratory System","Long Cases");
+        OwnerUi.text(body,"15 cases · presentation, examination and viva practice",15,OwnerUi.MUTED,false);
+        OwnerUi.gap(body,10);
+        int saved=getPreferences(MODE_PRIVATE).getInt(studyKey("case"),-1);
+        if(saved>=0&&saved<CASES.length){
+            int index=saved;
+            ShortCaseLibraryUi.resume(body,CASES[index],()->preparedCase(index,false,getPreferences(MODE_PRIVATE).getInt(studyKey("question."+index),0)));
+            OwnerUi.gap(body,12);
+        }
+        LinearLayout list=OwnerUi.column(this);
+        final String[] filter={""};
         Runnable render=()->{
-            results.removeAllViews();
-            String query=filter.getText().toString().toLowerCase(Locale.ROOT).trim();
+            list.removeAllViews();
+            LinearLayout rows=ShortCaseLibraryUi.rows(list);
             for(int i=0;i<CASES.length;i++){
-                if(!CASES[i].toLowerCase(Locale.ROOT).contains(query))continue;
-                final int k=i;
-                OwnerUi.button(results,String.format(Locale.ROOT,"%02d  %s  •  p. %d",i+1,CASES[i],START[i]),false,()->caseMenu(k));
+                if(!searchText(CASES[i]).contains(searchText(filter[0])))continue;
+                int index=i;
+                ShortCaseLibraryUi.row(rows,String.format(Locale.ROOT,"%02d  %s",i+1,CASES[i]),"Open long case",R.drawable.sc_lung,0xffe6f2fa,"",()->caseMenu(index));
             }
+            if(rows.getChildCount()==0)OwnerUi.text(list,"No matching cases",15,OwnerUi.MUTED,false);
         };
-        filter.addTextChangedListener(new android.text.TextWatcher(){
-            public void beforeTextChanged(CharSequence s,int a,int c,int n){}
-            public void onTextChanged(CharSequence s,int a,int before,int count){render.run();}
-            public void afterTextChanged(android.text.Editable e){}
-        });
-        render.run();
-        OwnerUi.button(body,"Search all Respiratory pages",false,()->searchPages(-1));
+        ShortCaseLibraryUi.filter(body,"Find a respiratory case","",query->{filter[0]=query;render.run();});
+        OwnerUi.gap(body,10);
+        body.addView(list,-1,-2);render.run();
+        OwnerUi.gap(body,10);
+        ShortCaseLibraryUi.searchAction(body,"Search all case questions and answers",this::searchStudy);
+        if(document().isFile())OwnerUi.button(body,"Search original printed pages",false,()->searchPages(-1));
     }
     private void caseMenu(int index){
-        location = Location.CASE;
-        activeCase=index;
-        printedPage=START[index];
-        getPreferences(MODE_PRIVATE).edit().putInt("longcase."+approvedAccount+".case",index).apply();
-        screen(CASES[index]);
-        LinearLayout card=OwnerUi.card(body);
-        OwnerUi.text(card,"RESPIRATORY · CASE "+(index+1)+" / 15",14,OwnerUi.TEAL,true);
-        OwnerUi.text(card,CASES[index],22,OwnerUi.INK,true);
-        OwnerUi.text(card,"Original printed pages "+START[index]+"–"+END[index],14,OwnerUi.MUTED,false);
-        OwnerUi.text(body,"Historical 2013 textbook. Verify diagnostic and treatment recommendations against current guidelines before patient care.",14,OwnerUi.MUTED,false);
-        final int resume=savedPage(index);
-        OwnerUi.button(body,"Original print · page-by-page",true,()->originalPage(index,resume));
-        OwnerUi.button(body,"Enlarged print · readable text",false,()->enlargedPage(index,resume));
-        OwnerUi.button(body,"Examiner question series · reveal answers",false,()->questionSeries(index));
-        OwnerUi.button(body,"Search inside this case",false,()->searchPages(index));
-        OwnerUi.button(body,"Back to Respiratory collection",false,this::showCases);
+        location=Location.CASE;activeCase=index;printedPage=START[index];
+        getPreferences(MODE_PRIVATE).edit().putInt(studyKey("case"),index).apply();
+        styledScreen(CASES[index],"Respiratory");
+        OwnerUi.text(body,"CASE "+(index+1)+" / "+CASES.length,14,OwnerUi.TEAL,true);
+        OwnerUi.gap(body,12);
+        LinearLayout rows=ShortCaseLibraryUi.rows(body);
+        ShortCaseLibraryUi.row(rows,"Read case and examiner questions","Presentation and six revealable answers",R.drawable.sc_clinical,0xffe4f4ed,"",()->preparedCase(index,false,0));
+        ShortCaseLibraryUi.row(rows,"Enlarged study print","Larger type for reading and revision",R.drawable.sc_clinical,0xfffbefdd,"",()->preparedCase(index,true,0));
+        ShortCaseLibraryUi.row(rows,"Resume question series","Continue from your last revealed question",R.drawable.sc_collections,0xffe6f2fa,"",()->preparedCase(index,false,getPreferences(MODE_PRIVATE).getInt(studyKey("question."+index),0)));
+        OwnerUi.gap(body,14);
+        OwnerUi.text(body,"Optional original reference · pp. "+START[index]+"–"+END[index],14,OwnerUi.MUTED,true);
+        if(document().isFile()){
+            final int resume=savedPage(index);
+            OwnerUi.button(body,"Original print · page-by-page",false,()->originalPage(index,resume));
+            OwnerUi.button(body,"Enlarged print · readable text",false,()->enlargedPage(index,resume));
+            OwnerUi.button(body,"Original textbook question series",false,()->questionSeries(index));
+            OwnerUi.button(body,"Search inside this case",false,()->searchPages(index));
+            OwnerUi.text(body,"Historical 2013 textbook: check current clinical guidance before patient care.",13,OwnerUi.MUTED,false);
+        }else OwnerUi.button(body,"Import personal original PDF (optional)",false,this::pickSource);
+    }
+    private static JSONArray validateStudy(JSONObject pack)throws Exception{
+        if(pack.optInt("schema")!=1||pack.optInt("revision")<1||!"respiratory".equals(pack.optString("system"))||!"original-practice".equals(pack.optString("kind")))
+            throw new Exception("Unsupported study collection");
+        JSONArray cases=pack.getJSONArray("cases");
+        if(cases.length()!=CASES.length)throw new Exception("Incomplete study collection");
+        for(int i=0;i<cases.length();i++){
+            JSONObject item=cases.getJSONObject(i);
+            if(item.optInt("id")!=i+1||!CASES[i].equals(item.optString("title"))||item.optString("scenario").trim().isEmpty())
+                throw new Exception("Incorrect case order");
+            JSONArray questions=item.getJSONArray("questions");
+            if(questions.length()<1||questions.length()>MAX_QUESTIONS)throw new Exception("Invalid question count");
+            for(int k=0;k<questions.length();k++){
+                JSONObject qa=questions.getJSONObject(k);
+                if(qa.optString("question").trim().isEmpty()||qa.optString("answer").trim().isEmpty())
+                    throw new Exception("Incomplete question");
+            }
+        }
+        return cases;
+    }
+    private JSONObject cachedStudy(){
+        try{
+            JSONObject pack=offline.readStudy(approvedAccount,approvedSession);
+            validateStudy(pack);return pack;
+        }catch(Exception missing){return null;}
+    }
+    private interface StudyAction {void ready(JSONObject pack)throws Exception;}
+    private void loadStudy(boolean download,StudyAction action){
+        if(approvedSession.isEmpty()||!approvedSession.equals(client.session())){refresh();return;}
+        if(disconnected()){
+            JSONObject local=cachedStudy();
+            if(local==null){message("No downloaded collection. Connect to the internet to read or download.");return;}
+            try{action.ready(local);}catch(Exception e){message("Downloaded collection could not be opened.");}
+            return;
+        }
+        final String account=approvedAccount,token=approvedSession;
+        message(download?"Downloading protected Respiratory collection…":"Opening protected Respiratory collection…");
+        call(LongCaseService.RESPIRATORY,null,result->{
+            if(!account.equals(approvedAccount)||!token.equals(client.session())){refresh();return;}
+            if(result!=null&&result.status==403){forgetAccess();showCode("locked");return;}
+            try{
+                JSONObject pack=result!=null&&result.ok()?result.body:null;
+                if(pack==null&&!download&&(result==null||result.status>=500))pack=cachedStudy();
+                if(pack==null){message("Study collection unavailable. Reconnect and retry.");return;}
+                validateStudy(pack);
+                if(download)offline.saveStudy(account,token,pack);
+                message("");action.ready(pack);
+            }catch(Exception failure){message(download?"Download could not be saved. Check approval and reconnect.":"Study collection could not be opened.");}
+        });
+    }
+    private void downloads(){
+        location=Location.DOWNLOADS;activeCase=-1;
+        styledScreen("Downloads","Long Cases");
+        boolean saved=cachedStudy()!=null;
+        OwnerUi.text(body,saved?"Respiratory System · Downloaded":"Respiratory System · Available to download",18,OwnerUi.INK,true);
+        OwnerUi.text(body,"15 cases · 90 original practice questions · separate from your app update.",14,OwnerUi.MUTED,false);
+        OwnerUi.button(body,saved?"Refresh downloaded collection":"Download Respiratory collection",true,()->loadStudy(true,pack->downloads()));
+        if(saved)OwnerUi.button(body,"Open downloaded collection",false,this::showCases);
+        OwnerUi.text(body,"Offline access requires a valid device-bound approval. Reconnect within 30 days to renew.",14,OwnerUi.MUTED,false);
+    }
+    private void preparedCase(int index,boolean large,int resume){
+        if(index<0||index>=CASES.length)return;
+        location=Location.STUDY;activeCase=index;largeStudy=large;studyQuestion=resume;
+        styledScreen(CASES[index],"Case");
+        getPreferences(MODE_PRIVATE).edit().putInt(studyKey("case"),index).apply();
+        OwnerUi.button(body,large?"Standard text":"Enlarge text",false,()->preparedCase(index,!large,studyQuestion));
+        loadStudy(false,pack->{
+            JSONObject item=validateStudy(pack).getJSONObject(index);
+            OwnerUi.text(body,"Original Slashview practice · not a textbook reproduction",13,OwnerUi.MUTED,true);
+            ShortCaseLibraryUi.title(body,"Clinical presentation",21);
+            OwnerUi.text(body,item.getString("scenario"),large?21:17,OwnerUi.INK,false);
+            OwnerUi.gap(body,12);
+            ShortCaseLibraryUi.title(body,"Examiner question series",22);
+            JSONArray qs=item.getJSONArray("questions");
+            LinearLayout resumeCard=null;
+            for(int i=0;i<qs.length();i++){
+                int number=i;JSONObject qa=qs.getJSONObject(i);
+                LinearLayout card=OwnerUi.card(body);
+                if(i==resume)resumeCard=card;
+                OwnerUi.text(card,"QUESTION "+(i+1)+" / "+qs.length(),13,OwnerUi.TEAL,true);
+                OwnerUi.text(card,qa.getString("question"),large?22:17,OwnerUi.RED,true);
+                TextView answer=OwnerUi.text(card,qa.getString("answer"),large?21:16,OwnerUi.BLUE,false);
+                answer.setVisibility(View.GONE);answer.setTextIsSelectable(true);
+                Button reveal=OwnerUi.button(card,"Reveal answer",false,()->{});
+                reveal.setOnClickListener(v->{
+                    if(!approvedSession.equals(client.session())){refresh();return;}
+                    boolean hidden=answer.getVisibility()==View.GONE;
+                    answer.setVisibility(hidden?View.VISIBLE:View.GONE);
+                    reveal.setText(hidden?"Hide answer":"Reveal answer");
+                    studyQuestion=number;
+                    getPreferences(MODE_PRIVATE).edit().putInt(studyKey("question."+index),number).apply();
+                });
+            }
+            OwnerUi.text(body,"Clinical reference for further review: "+item.optString("reference"),13,OwnerUi.MUTED,false).setTextIsSelectable(true);
+            OwnerUi.text(body,"Educational practice only. Verify treatment and local protocols before patient care.",13,OwnerUi.MUTED,false);
+            if(index+1<CASES.length)OwnerUi.button(body,"Next case",true,()->preparedCase(index+1,large,0));
+            OwnerUi.button(body,"Back to case",false,()->caseMenu(index));
+            if(resume>0&&resumeCard!=null&&body.getParent() instanceof ScrollView){
+                ScrollView scroll=(ScrollView)body.getParent();
+                final View target=resumeCard;scroll.post(()->scroll.smoothScrollTo(0,target.getTop()));
+            }
+        });
+    }
+    private void searchStudy(){
+        location=Location.STUDY_SEARCH;activeCase=-1;
+        styledScreen("Search Respiratory","Long Cases");
+        loadStudy(false,pack->{
+            JSONArray entries=validateStudy(pack);
+            LinearLayout results=OwnerUi.column(this);
+            java.util.function.Consumer<String> render=q->{
+                results.removeAllViews();
+                String term=searchText(q);
+                if(term.length()<2){OwnerUi.text(results,"Enter at least two characters.",14,OwnerUi.MUTED,false);return;}
+                LinearLayout rows=ShortCaseLibraryUi.rows(results);
+                for(int i=0;i<entries.length();i++){
+                    JSONObject entry=entries.optJSONObject(i);
+                    if(!searchText(entry.toString()).contains(term))continue;
+                    int index=i;
+                    ShortCaseLibraryUi.row(rows,CASES[i],"Matching case or question",R.drawable.sc_lung,0xffe6f2fa,"",()->preparedCase(index,false,0));
+                }
+                if(rows.getChildCount()==0)OwnerUi.text(results,"No matching cases.",15,OwnerUi.MUTED,false);
+            };
+            ShortCaseLibraryUi.filter(body,"Search a condition or phrase","",render);
+            OwnerUi.gap(body,10);
+            body.addView(results,-1,-2);render.accept("");
+        });
     }
     private void originalPage(int index,int page){
         if(page<START[index]||page>END[index])return;
@@ -537,7 +697,8 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
             return;
         }
         switch (location) {
-            case CASES: showCollections(); break;
+            case CASES: case DOWNLOADS: case STUDY_SEARCH: showCollections(); break;
+            case STUDY: caseMenu(activeCase); break;
             case CASE: showCases(); break;
             case ORIGINAL: case ENLARGED: case QUESTIONS: case SEARCH:
                 if (activeCase >= 0) caseMenu(activeCase);

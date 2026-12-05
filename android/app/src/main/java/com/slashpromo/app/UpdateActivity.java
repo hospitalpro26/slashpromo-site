@@ -13,7 +13,6 @@ import java.security.*;
 import java.util.Arrays;
 
 public final class UpdateActivity extends Activity {
-    private static final String API="https://api.github.com/repos/hospitalpro26/slashpromo-site/releases/latest";
     private static final String PREFIX="https://github.com/hospitalpro26/slashpromo-site/releases/download/";
     private static final java.util.concurrent.atomic.AtomicBoolean downloading=new java.util.concurrent.atomic.AtomicBoolean();
     private final Handler refresh=new Handler(Looper.getMainLooper());
@@ -35,18 +34,27 @@ public final class UpdateActivity extends Activity {
     static long code(PackageInfo p){return Build.VERSION.SDK_INT>=28?p.getLongVersionCode():p.versionCode;}
     static int flags(){return Build.VERSION.SDK_INT>=28?PackageManager.GET_SIGNING_CERTIFICATES:PackageManager.GET_SIGNATURES;}
     static android.content.pm.Signature[] signers(PackageInfo p){return Build.VERSION.SDK_INT>=28?p.signingInfo.getApkContentsSigners():p.signatures;}
-    static HttpURLConnection connect(String address,boolean apk)throws Exception{
+    static HttpURLConnection connect(String address,boolean releaseAsset)throws Exception{
         for(int i=0;i<6;i++){
             URL u=new URL(address);String host=u.getHost();
             if(!"https".equals(u.getProtocol())||u.getUserInfo()!=null||u.getPort()!=-1||
-               !(apk?host.equals("github.com")||host.equals("release-assets.githubusercontent.com")||host.equals("objects.githubusercontent.com"):host.equals("api.github.com")))throw new IOException("Untrusted update address");
+               !(releaseAsset?host.equals("github.com")||host.equals("release-assets.githubusercontent.com")||host.equals("objects.githubusercontent.com"):host.equals("api.github.com")))throw new IOException("Untrusted update address");
             HttpURLConnection c=(HttpURLConnection)u.openConnection();c.setInstanceFollowRedirects(false);c.setConnectTimeout(12000);c.setReadTimeout(20000);c.setRequestProperty("User-Agent","Slashview-Android");
+            c.setUseCaches(false);c.setRequestProperty("Cache-Control","no-cache");
             int rc=c.getResponseCode();if(rc>=300&&rc<400){String next=c.getHeaderField("Location");c.disconnect();if(next==null)throw new IOException("Missing redirect");address=new URL(u,next).toString();continue;}
             if(rc!=200){c.disconnect();throw new IOException("HTTP "+rc);}return c;
         }throw new IOException("Too many redirects");
     }
     static JSONObject latest()throws Exception{
-        HttpURLConnection c=connect(API,false);try(InputStream in=c.getInputStream();ByteArrayOutputStream out=new ByteArrayOutputStream()){byte[] b=new byte[4096];int n;while((n=in.read(b))!=-1){if(out.size()+n>1000000)throw new IOException("Response too large");out.write(b,0,n);}return new JSONObject(out.toString("UTF-8"));}finally{c.disconnect();}
+        return ReleaseFeed.latest(UpdateActivity::readRelease);
+    }
+    private static JSONObject readRelease(String address)throws Exception{
+        HttpURLConnection c=connect(address,ReleaseFeed.ASSET.equals(address));
+        try(InputStream in=c.getInputStream();ByteArrayOutputStream out=new ByteArrayOutputStream()){
+            byte[] b=new byte[4096];int n;
+            while((n=in.read(b))!=-1){if(out.size()+n>1000000)throw new IOException("Response too large");out.write(b,0,n);}
+            return new JSONObject(out.toString("UTF-8"));
+        }finally{c.disconnect();}
     }
     static long releaseCode(JSONObject j)throws Exception{String tag=j.getString("tag_name");if(!tag.matches("android-[0-9]+"))throw new IOException("Unknown release tag");return Long.parseLong(tag.substring(8));}
     static boolean hasNewerVerifiedRelease(long currentVersion) throws Exception {
@@ -97,7 +105,7 @@ public final class UpdateActivity extends Activity {
             url=link;digest=hash.substring(7);remoteCode=version;show(installedText+"\nAvailable: "+j.optString("name",j.getString("tag_name"))+"\n"+j.optString("body",""),true);return;}
         throw new IOException("No verified APK in release");
     }catch(Exception e){show("Update check failed: "+safeError(e)+". Your library is unchanged.",false);}}).start();}
-    private static String safeError(Exception e){String m=e.getMessage();if(e instanceof java.net.SocketTimeoutException)return "Connection timed out";if(e instanceof java.net.UnknownHostException)return "Network host unavailable";if(m!=null&&(m.matches("HTTP [0-9]{3}")||Arrays.asList("Untrusted update address","Missing redirect","Too many redirects","Response too large","Unknown release tag","Updates are for the signed production app only","Release integrity information unavailable","No verified APK in release","APK too large","Checksum mismatch","Package or certificate mismatch","APK metadata unreadable","Package name mismatch","Version mismatch","Signing certificate mismatch").contains(m)))return m;return "Network or package processing error";}
+    private static String safeError(Exception e){String m=e.getMessage();if(e instanceof ReleaseFeed.Unavailable)return "Update sources temporarily unavailable. Use the official browser download below";if(e instanceof java.net.SocketTimeoutException)return "Connection timed out";if(e instanceof java.net.UnknownHostException)return "Network host unavailable";if(m!=null&&(m.matches("HTTP [0-9]{3}")||Arrays.asList("Untrusted update address","Missing redirect","Too many redirects","Response too large","Unknown release tag","Updates are for the signed production app only","Release integrity information unavailable","No verified APK in release","APK too large","Checksum mismatch","Package or certificate mismatch","APK metadata unreadable","Package name mismatch","Version mismatch","Signing certificate mismatch").contains(m)))return m;return "Network or package processing error";}
     private void show(String message,boolean enabled){runOnUiThread(()->{if(isDestroyed())return;busy=false;status.setText(message);download.setEnabled(enabled);});}
     private static boolean storeDownload(Context context, String url, String digest, long version,
                                          boolean automatic, java.util.function.IntConsumer progress) throws Exception {
