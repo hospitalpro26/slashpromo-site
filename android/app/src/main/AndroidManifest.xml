@@ -24,6 +24,8 @@
         <activity android:name=".SupportActivity" android:exported="false"/>
         <activity android:name=".AccountPreviewActivity" android:exported="false"/>
         <activity android:name=".OwnerCentreActivity" android:exported="false" android:windowSoftInputMode="adjustResize"/>
+        <activity android:name=".LongCaseBookActivity" android:exported="false" android:windowSoftInputMode="adjustResize"/>
+        <activity android:name=".LongCaseOwnerActivity" android:exported="false" android:windowSoftInputMode="adjustResize"/>
         <activity android:name=".ShortCaseBookActivity" android:exported="false" android:windowSoftInputMode="adjustResize"/>
         <activity android:name=".ShortCaseOwnerActivity" android:exported="false" android:windowSoftInputMode="adjustResize"/>
         <activity android:name=".MlcActivity" android:exported="false" android:windowSoftInputMode="adjustResize"/>

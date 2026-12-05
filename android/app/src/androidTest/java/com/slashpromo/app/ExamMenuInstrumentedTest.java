@@ -21,7 +21,7 @@ import static org.junit.Assert.*;
 @RunWith(AndroidJUnit4.class)
 public class ExamMenuInstrumentedTest {
     private static final String[] DESTINATIONS = {"FCPS II TOACS", "Short Cases in Clinical Medicine",
-            "Diagnostic Criteria", "Tuberculosis", "Hepatology", "FCPS-II Clinical"};
+            "Diagnostic Criteria", "Tuberculosis", "Hepatology", "Long Cases in Clinical Medicine"};
 
     @Test public void illustratedMenuRendersAndRoutesAtRegularAndCompactWidths() {
         try (ActivityScenario<SupportActivity> host = ActivityScenario.launch(SupportActivity.class)) {
