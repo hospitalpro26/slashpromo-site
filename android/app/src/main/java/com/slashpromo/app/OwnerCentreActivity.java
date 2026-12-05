@@ -261,6 +261,7 @@ public final class OwnerCentreActivity extends Activity {
         if (destination.equals("mlc")) startActivity(new Intent(this, MlcOwnerActivity.class));
         else if (destination.equals("short-cases")) startActivity(new Intent(this, ShortCaseOwnerActivity.class));
         else if (destination.equals("long-cases")) startActivity(new Intent(this, LongCaseOwnerActivity.class));
+        else if (destination.equals("oxford-clinical")) startActivity(new Intent(this, OxfordClinicalOwnerActivity.class));
         else showPage(destination);
     }
 
@@ -317,6 +318,7 @@ public final class OwnerCentreActivity extends Activity {
         }
         destination(body, "short-cases", "Short Cases", "Book codes and approvals", "book", OwnerUi.TEAL, OwnerUi.MINT, "short_cases_book", false);
         destination(body, "long-cases", "Long Cases", "Separate book codes and approvals", "book", OwnerUi.TEAL, OwnerUi.MINT, "long_cases_book", false);
+        destination(body, "oxford-clinical", "Oxford Clinical Medicine", "Personal codes and book approvals", "book", OwnerUi.TEAL, OwnerUi.MINT, "oxford_clinical_book", false);
         destination(body, "settings", "App privacy", "Screenshot & screen-recording controls", "shield", OwnerUi.TEAL, OwnerUi.MINT, null, false);
         OwnerUi.gap(body, 8);
         OwnerUi.text(body, "Updated " + DateFormat.getTimeInstance(DateFormat.SHORT).format(new Date(lastUpdated)), 12, OwnerUi.MUTED, false);
