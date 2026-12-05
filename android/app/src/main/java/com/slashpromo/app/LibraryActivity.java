@@ -814,6 +814,9 @@ public final class LibraryActivity extends Activity {
                 LinearLayout actions = new LinearLayout(this);
                 actions.setOrientation(LinearLayout.VERTICAL);
                 body.addView(actions);
+                boolean alreadyQueued=false;
+                for(ToacsCategory category:plan.keySet())if(BulkStudyService.selected(this,category)){alreadyQueued=true;break;}
+                if(alreadyQueued){bulkStudyStep(screen,plan,status,actions,false,section,openSection);return;}
                 addCategoryAction(actions, "Download and install", () -> {
                     actions.removeAllViews();
                     bulkStudyStep(screen, plan, status, actions, true, section, openSection);
@@ -827,48 +830,18 @@ public final class LibraryActivity extends Activity {
                                TextView status, LinearLayout actions, boolean start,
                                String section, Runnable openSection) {
         if (isDestroyed() || generation != screen) return;
+        if(start&&!BulkStudyService.start(this,plan)){
+            status.setText("Android could not queue the selected packs.");
+            addCategoryAction(actions,"Retry",()->bulkStudyStep(screen,plan,status,actions,true,section,openSection));
+            return;
+        }
         worker.execute(() -> {
             ToacsPackStore store = new ToacsPackStore(this);
-            ToacsDownloadState state = new ToacsDownloadState(this);
-            ToacsDownloadController downloads = new ToacsDownloadController(this);
-            ToacsInstallCoordinator installer = new ToacsInstallCoordinator(this);
-            int finished = 0;
-            int failed = 0;
-            int active = 0;
-            for (java.util.Map.Entry<ToacsCategory, ToacsCatalog.Entry> item : plan.entrySet()) {
-                if (isDestroyed() || generation != screen) return;
-                ToacsCategory category = item.getKey();
-                ToacsCatalog.Entry entry = item.getValue();
-                try {
-                    if (store.matchesInstalled(category, entry)) {
-                        finished++;
-                        continue;
-                    }
-                    long id = state.jobId(category);
-                    ToacsCatalog.Entry selected = state.selectedEntry(category);
-                    int progress = downloads.progress(category).status;
-                    if (start && (id < 0 || progress == 0
-                            || progress == android.app.DownloadManager.STATUS_FAILED
-                            || selected == null || !entry.digest.equals(selected.digest))) {
-                        if (id >= 0 && !downloads.discardJob(category, id))
-                            throw new IOException("Cannot replace previous job");
-                        downloads.enqueueSelected(this, category, entry, false);
-                        active++;
-                    } else if (progress == android.app.DownloadManager.STATUS_SUCCESSFUL
-                            && selected != null && entry.digest.equals(selected.digest)) {
-                        installer.installCompleted(category, id, entry.bytes, entry.digest, entry.manifest);
-                        finished++;
-                    } else if (progress == android.app.DownloadManager.STATUS_PENDING
-                            || progress == android.app.DownloadManager.STATUS_RUNNING
-                            || progress == android.app.DownloadManager.STATUS_PAUSED) {
-                        active++;
-                    } else {
-                        failed++;
-                    }
-                } catch (Exception error) {
-                    android.util.Log.w("Slashview", "Study download failed for " + category.id, error);
-                    failed++;
-                }
+            int finished=0,failed=0,active=0;
+            for(java.util.Map.Entry<ToacsCategory,ToacsCatalog.Entry> item:plan.entrySet()){
+                if(store.matchesInstalled(item.getKey(),item.getValue()))finished++;
+                else if(BulkStudyService.selected(this,item.getKey()))active++;
+                else failed++;
             }
             int done = finished;
             int pending = active;
@@ -1042,6 +1015,7 @@ public final class LibraryActivity extends Activity {
                             status, "Removing download…", "Could not remove the download.",
                             () -> {
                                 long id = state.jobId(category);
+                                BulkStudyService.forget(this,category,null);
                                 if (id >= 0 && !downloads.discardJob(category, id))
                                     throw new IOException("Cannot clear download");
                                 new ToacsPackInstaller(new ToacsPackStore(this)).remove(category);
@@ -1083,7 +1057,10 @@ public final class LibraryActivity extends Activity {
             case android.app.DownloadManager.STATUS_RUNNING:
                 addCategoryAction(actions, "Cancel download", () -> runCategoryAction(category, screen, actions,
                         status, "Cancelling download…", "Could not cancel the download.", () -> {
-                            if (!downloads.discardJob(category, id)) throw new IOException("Cannot cancel download");
+                            synchronized(ToacsDownloadController.class){
+                                BulkStudyService.forget(this,category,null);
+                                if (!downloads.discardJob(category, id)) throw new IOException("Cannot cancel download");
+                            }
                         }));
                 refreshCategoryProgress(category, screen, progress.status, status, downloads);
                 return;

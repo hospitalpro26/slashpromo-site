@@ -102,14 +102,7 @@ public final class OxfordClinicalActivity extends BookApprovalActivity {
         return new File(document().getParentFile(), approvedAccount + "-topic-study.zip");
     }
     private void downloadEdition(){
-        File print=document(), deck=studyFile();
-        ArrayList<PrivateBookDownload.Part> missing=new ArrayList<>();
-        if(!print.isFile())missing.add(PrivateBookDownload.Part.OXFORD_PRINT);
-        if(!deck.isFile())missing.add(PrivateBookDownload.Part.OXFORD_STUDY);
-        download(missing.toArray(new PrivateBookDownload.Part[0]),(part,file)->{
-            File target=part==PrivateBookDownload.Part.OXFORD_PRINT?print:deck;
-            if(!target.isFile())Os.rename(file.getPath(),target.getPath());
-        });
+        startTransfer(StudyTransfer.Kind.OXFORD);
     }
     private void pickSource(){pickFile(false);}
     private void pickFile(boolean isStudy){

@@ -371,7 +371,8 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
             actions.add(() -> openChapter(new ReadingPlace(unit, "", 0), false));
         }
         if (grant != null && !offlineMenu) {
-            labels.add(saved ? "Update download" : "Download for offline");
+            boolean queued=StudyTransfer.pending(this,StudyTransfer.Kind.SHORT,approvedAccount,unit.name());
+            labels.add(queued?"View download progress":saved?"Update download":"Download for offline");
             actions.add(() -> download(unit));
         }
         if (saved) {
@@ -530,6 +531,7 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
         showDialog(new android.app.AlertDialog.Builder(this).setTitle("Remove offline download?")
                 .setMessage(system.title + " will still be available to read online.")
                 .setNegativeButton("Cancel", null).setPositiveButton("Remove", (unused, which) -> {
+                    StudyTransfer.cancel(this,StudyTransfer.Kind.SHORT,approvedAccount,system.name());
                     boolean removed = offline.remove(grant, system);
                     showAccess("approved", approvedAccount);
                     message(removed ? "Download removed." : "Could not remove the download. Try again.");
@@ -538,39 +540,8 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
 
     private void download(ShortCaseChapter system) {
         if (busy || grant == null) return;
-        String token = client.session();
-        ShortCaseOffline.Grant origin = grant;
-        int version = generation;
-        busy = true;
-        message("Downloading " + system.title + "…");
-        worker.execute(() -> {
-            try (ShortCaseService.ChapterStream source = ShortCaseService.openChapter(client, token, system)) {
-                int[] last = {-1};
-                offline.save(origin, token, system, source, source.expected, source.digest, (read, total) -> {
-                    int percent = (int) (100 * read / total);
-                    if (percent / 5 == last[0]) return;
-                    last[0] = percent / 5;
-                    runOnUiThread(() -> {
-                        if (current(version)) message("Downloading " + system.title + " · " + percent + "%");
-                    });
-                });
-                runOnUiThread(() -> {
-                    if (!current(version)) return;
-                    if (!token.equals(client.session())) { refresh(); return; }
-                    showAccess("approved", approvedAccount);
-                    message(system.title + " is ready to read offline.");
-                });
-            } catch (Exception error) {
-                boolean denied = error instanceof ShortCaseService.ChapterError &&
-                        (((ShortCaseService.ChapterError) error).status == 401 || ((ShortCaseService.ChapterError) error).status == 403);
-                if (denied && token.equals(client.session())) offline.revoke();
-                runOnUiThread(() -> {
-                    if (!current(version)) return;
-                    busy = false;
-                    if (denied || !token.equals(client.session())) refresh();
-                    else message("Download incomplete. Check your connection and available storage, then try again.");
-                });
-            }
+        downloadCase(StudyTransfer.Kind.SHORT,system.name(),approvedAccount,()->{
+            showAccess("approved",approvedAccount);message(system.title+" is ready to read offline.");
         });
     }
 

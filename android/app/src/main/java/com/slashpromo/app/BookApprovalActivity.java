@@ -9,54 +9,29 @@ import android.widget.*;
 abstract class BookApprovalActivity extends ShortCaseScreen {
     String approvedAccount="", approvedSession="";
     private OxfordClinicalOffline offline;
-    private volatile int downloadTicket;
-    @Override void screen(String title) { downloadTicket++; super.screen(title); }
-
-    void download(PrivateBookDownload.Part[] parts, PrivateBookDownload.Installer install) {
-        final String token = approvedSession, account = approvedAccount;
-        if (token.isEmpty() || !token.equals(client.session()) || account.isEmpty()) { refresh(); return; }
-        if (parts.length == 0) { refresh(); return; }
-        if (disconnected()) { message("Connect to the internet to download this book. Completed portions are saved."); return; }
-        long bytes = 0;
-        for (PrivateBookDownload.Part part : parts) {
-            if (part.edition != book()) throw new IllegalArgumentException("Wrong book");
-            bytes += part.bytes;
-        }
-        final long total = bytes;
-        screen("Download " + book().title);
-        final int ticket = downloadTicket;
-        OwnerUi.text(body, "Keep this screen open. If you leave, tap download again to resume.", 16, OwnerUi.INK, false);
-        ProgressBar bar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
-        bar.setMax(100); body.addView(bar,-1,-2);
-        TextView amount = OwnerUi.text(body, "Connecting…", 16, OwnerUi.TEAL, true);
-        OwnerUi.button(body, "Pause download", false, this::refresh);
-        java.io.File root = new java.io.File(getNoBackupFilesDir(), "private-book-downloads");
-        worker.execute(() -> {
-            long finished = 0;
-            try {
-                for (PrivateBookDownload.Part part : parts) {
-                    long previous = finished;
-                    PrivateBookDownload.install(root, client, account, token, part, () -> ticket == downloadTicket,
-                        received -> runOnUiThread(() -> {
-                            if (ticket != downloadTicket) return;
-                            long count = previous + received;
-                            bar.setProgress((int)(count*100/total));
-                            amount.setText(count == total ? "Verifying and installing…" :
-                                Math.round(count/1000000.0)+" of "+Math.round(total/1000000.0)+" MB");
-                        }), install);
-                    finished += part.bytes;
-                }
-                runOnUiThread(() -> { if (ticket == downloadTicket) refresh(); });
-            } catch (Exception error) {
-                runOnUiThread(() -> {
-                    if (ticket != downloadTicket) return;
-                    if (error instanceof PrivateBookDownload.AccessChanged || !token.equals(client.session())) { refresh(); return; }
-                    String msg = error.getMessage();
-                    message(error instanceof java.io.IOException && msg != null ? msg : "Could not finish the download.");
-                    OwnerUi.button(body, "Back to book", true, this::refresh);
-                });
+    private final Handler downloads=new Handler(Looper.getMainLooper());
+    private void showTransfer(StudyTransfer.Kind kind){
+        screen(kind.title);
+        final int view=generation;
+        final String account=approvedAccount;
+        OwnerUi.text(body,"You can leave Slashview while Android downloads this material.",16,OwnerUi.INK,false);
+        TextView progress=OwnerUi.text(body,"Queued",16,OwnerUi.TEAL,true);
+        OwnerUi.button(body,"Pause download",false,()->{StudyTransfer.cancel(this,kind,account);refresh();});
+        downloads.post(new Runnable(){public void run(){
+            if(!canRead(view))return;
+            if(!StudyTransfer.pending(BookApprovalActivity.this,kind,account)){
+                String result=StudyTransfer.status(BookApprovalActivity.this,kind,account);
+                if("Complete".equals(result)){refresh();return;}
+                progress.setText(result);OwnerUi.button(body,"Retry download",true,()->startTransfer(kind));return;
             }
-        });
+            progress.setText(StudyTransfer.status(BookApprovalActivity.this,kind,account));
+            downloads.postDelayed(this,800);
+        }});
+    }
+    void startTransfer(StudyTransfer.Kind kind){
+        if(approvedSession.isEmpty()||!approvedSession.equals(client.session())){refresh();return;}
+        if(!StudyTransfer.enqueue(this,kind,approvedAccount,new PersistableBundle())){message("Android could not queue the download. Please retry.");return;}
+        showTransfer(kind);
     }
     abstract BookEdition book();
     abstract void approved(String account,String token);
@@ -183,10 +158,13 @@ abstract class BookApprovalActivity extends ShortCaseScreen {
     private void accessGranted(String account,String token){
         approvedAccount=account;approvedSession=token;
         accessTimer.removeCallbacks(verifyOpenReader);accessTimer.postDelayed(verifyOpenReader,60_000L);
+        for(StudyTransfer.Kind kind:StudyTransfer.Kind.values()){
+            if(kind.edition==book()&&StudyTransfer.pending(this,kind,account)){showTransfer(kind);return;}
+        }
         approved(account,token);
     }
     boolean canRead(int version){return current(version)&&!approvedSession.isEmpty()&&approvedSession.equals(client.session());}
     @Override protected void onStop(){
-        downloadTicket++;accessTimer.removeCallbacks(verifyOpenReader);approvedAccount=approvedSession="";super.onStop();
+        downloads.removeCallbacksAndMessages(null);accessTimer.removeCallbacks(verifyOpenReader);approvedAccount=approvedSession="";super.onStop();
     }
 }

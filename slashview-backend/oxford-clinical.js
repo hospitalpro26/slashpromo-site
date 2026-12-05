@@ -19,14 +19,15 @@ export async function oxfordClinical(req, env, account, isOwner, helpers, cmdt =
   const state = await current();
   return json(state.status === 'approved' ? {...state, accountId:account.id} : state);
  }
- if (cmdt && path === memberPath + '/mcqs/cardiovascular/v1') {
+ const bank = cmdt && /^\/v1\/cmdt-2026\/mcqs\/(cardiovascular|pulmonology)\/v1$/.exec(path);
+ if (bank) {
   if (req.method !== 'GET') return wrongMethod();
   if ((await current()).status !== 'approved') return json({error:'CMDT approval required.'},403);
-  const {results}=await db.prepare("SELECT position,payload FROM cmdt_mcq_sets WHERE system='cardiovascular' AND version=1 ORDER BY position").all();
+  const {results}=await db.prepare("SELECT position,payload FROM cmdt_mcq_sets WHERE system=? AND version=1 ORDER BY position").bind(bank[1]).all();
   if (results.length !== 12 || results.some((row,i)=>row.position!==i+1)) {
-   return json({error:'The cardiovascular question bank is temporarily unavailable.'},503);
+   return json({error:'The question bank is temporarily unavailable.'},503);
   }
-  return json({version:1,system:'Cardiovascular medicine',sets:results.map(row=>JSON.parse(row.payload))});
+  return json({version:1,system:bank[1]==='pulmonology'?'Pulmonology':'Cardiovascular medicine',sets:results.map(row=>JSON.parse(row.payload))});
  }
  if (path.startsWith(memberPath + '/download/')) {
   if (req.method !== 'GET') return wrongMethod();

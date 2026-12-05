@@ -56,7 +56,9 @@ assert(releaseWorkflow.includes("paths: ['android/app/build.gradle']"));
 assert(releaseWorkflow.includes("default: false"));
 console.log("PASS signed update structural safeguards");
 
-for(const marker of ["Downloading update:","Verifying APK integrity and signature","Signing certificate mismatch","safeError(e)","setOnApplyWindowInsetsListener","url=null;digest=null;remoteCode=0"])assert(updater.includes(marker),marker);
+const transfer=read("android/app/src/main/java/com/slashpromo/app/StudyTransfer.java");
+for(const marker of ["setPersisted(true)","setUserInitiated(true)","setNotification(","getPendingJob(","jobFinished(job,again)"])assert(transfer.includes(marker),marker);
+for(const marker of ["StudyTransfer.enqueue(","Verifying saved update","Signing certificate mismatch","safeError(e)","setOnApplyWindowInsetsListener","url=null;digest=null;remoteCode=0"])assert(updater.includes(marker),marker);
 console.log("PASS updater diagnostic structural checks");
 
 const library=read("android/app/src/main/java/com/slashpromo/app/LibraryActivity.java");

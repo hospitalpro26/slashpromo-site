@@ -13,10 +13,18 @@ import java.security.*;
 import java.util.Arrays;
 
 public final class UpdateActivity extends Activity {
+    static final class InvalidUpdate extends IOException { InvalidUpdate(String message){super(message);} }
     private static final String PREFIX="https://github.com/hospitalpro26/slashpromo-site/releases/download/";
     private static final java.util.concurrent.atomic.AtomicBoolean downloading=new java.util.concurrent.atomic.AtomicBoolean();
     private final Handler refresh=new Handler(Looper.getMainLooper());
-    private final Runnable refreshDownload=new Runnable(){public void run(){if(isDestroyed()||isFinishing())return;if(downloading.get()){status.setText("Downloading update in background…");download.setEnabled(false);refresh.postDelayed(this,1000);}else{busy=false;check();}}};
+    private boolean activeScreen;
+    private final Runnable refreshDownload=new Runnable(){public void run(){
+        if(!activeScreen||isDestroyed()||isFinishing())return;
+        if(StudyTransfer.pending(UpdateActivity.this,StudyTransfer.Kind.UPDATE,"")||downloading.get()){
+            status.setText(StudyTransfer.status(UpdateActivity.this,StudyTransfer.Kind.UPDATE,""));
+            download.setEnabled(false);refresh.postDelayed(this,1000);
+        }else{busy=false;check();}
+    }};
     static File savedApk(Context context){return new File(context.getFilesDir(),"updates/slashpromo-release.apk");}
     static SharedPreferences saved(Context context){return context.getSharedPreferences("verified_update",MODE_PRIVATE);}
     static void verify(Context context,File apk,String expected,long version)throws Exception{
@@ -35,14 +43,19 @@ public final class UpdateActivity extends Activity {
     static int flags(){return Build.VERSION.SDK_INT>=28?PackageManager.GET_SIGNING_CERTIFICATES:PackageManager.GET_SIGNATURES;}
     static android.content.pm.Signature[] signers(PackageInfo p){return Build.VERSION.SDK_INT>=28?p.signingInfo.getApkContentsSigners():p.signatures;}
     static HttpURLConnection connect(String address,boolean releaseAsset)throws Exception{
+        return connect(address,releaseAsset,0);
+    }
+    static HttpURLConnection connect(String address,boolean releaseAsset,long offset)throws Exception{
         for(int i=0;i<6;i++){
             URL u=new URL(address);String host=u.getHost();
             if(!"https".equals(u.getProtocol())||u.getUserInfo()!=null||u.getPort()!=-1||
                !(releaseAsset?host.equals("github.com")||host.equals("release-assets.githubusercontent.com")||host.equals("objects.githubusercontent.com"):host.equals("api.github.com")))throw new IOException("Untrusted update address");
             HttpURLConnection c=(HttpURLConnection)u.openConnection();c.setInstanceFollowRedirects(false);c.setConnectTimeout(12000);c.setReadTimeout(20000);c.setRequestProperty("User-Agent","Slashview-Android");
             c.setUseCaches(false);c.setRequestProperty("Cache-Control","no-cache");
+            c.setRequestProperty("Accept-Encoding","identity");
+            if(offset>0)c.setRequestProperty("Range","bytes="+offset+"-");
             int rc=c.getResponseCode();if(rc>=300&&rc<400){String next=c.getHeaderField("Location");c.disconnect();if(next==null)throw new IOException("Missing redirect");address=new URL(u,next).toString();continue;}
-            if(rc!=200){c.disconnect();throw new IOException("HTTP "+rc);}return c;
+            if(rc!=200 && !(offset>0&&(rc==206||rc==416))){c.disconnect();throw new IOException("HTTP "+rc);}return c;
         }throw new IOException("Too many redirects");
     }
     static JSONObject latest()throws Exception{
@@ -90,7 +103,7 @@ public final class UpdateActivity extends Activity {
         layout.addView(automatic);
     }
 
-    private void check(){if(downloading.get()){refresh.removeCallbacks(refreshDownload);refresh.post(refreshDownload);return;}if(busy||awaitingPermission)return;pendingInstall=null;awaitingPermission=false;busy=true;download.setEnabled(false);status.setText("Checking official release…");new Thread(()->{try{
+    private void check(){if(StudyTransfer.pending(this,StudyTransfer.Kind.UPDATE,"")||downloading.get()){refresh.removeCallbacks(refreshDownload);refresh.post(refreshDownload);return;}if(busy||awaitingPermission)return;pendingInstall=null;awaitingPermission=false;busy=true;download.setEnabled(false);status.setText("Checking official release…");new Thread(()->{try{
         File retained=savedApk(this);if(retained.isFile()){
             try{verify(this,retained,saved(this).getString("digest",""),saved(this).getLong("code",0));runOnUiThread(()->{if(!isDestroyed())ready(retained);});return;}
             catch(Exception invalid){retained.delete();saved(this).edit().clear().commit();}
@@ -102,7 +115,10 @@ public final class UpdateActivity extends Activity {
         if(version<=code(installed)){show(installedText+"\nYou are up to date.",false);return;}
         JSONArray assets=j.getJSONArray("assets");for(int i=0;i<assets.length();i++){JSONObject a=assets.getJSONObject(i);if(!a.optString("name").equals("slashpromo-release.apk"))continue;
             String link=a.getString("browser_download_url"),hash=a.optString("digest");if(!link.equals(PREFIX+j.getString("tag_name")+"/slashpromo-release.apk")||!hash.matches("sha256:[a-fA-F0-9]{64}"))throw new IOException("Release integrity information unavailable");
-            url=link;digest=hash.substring(7);remoteCode=version;show(installedText+"\nAvailable: "+j.optString("name",j.getString("tag_name"))+"\n"+j.optString("body",""),true);return;}
+            url=link;digest=hash.substring(7);remoteCode=version;
+            String prior=StudyTransfer.status(this,StudyTransfer.Kind.UPDATE,"");
+            String hint=prior.startsWith("Download could not")||prior.equals("Paused")?"\n"+prior:"";
+            show(installedText+hint+"\nAvailable: "+j.optString("name",j.getString("tag_name"))+"\n"+j.optString("body",""),true);return;}
         throw new IOException("No verified APK in release");
     }catch(Exception e){show("Update check failed: "+safeError(e)+". Your library is unchanged.",false);}}).start();}
     private static String safeError(Exception e){String m=e.getMessage();if(e instanceof ReleaseFeed.Unavailable)return "Update sources temporarily unavailable. Use the official browser download below";if(e instanceof java.net.SocketTimeoutException)return "Connection timed out";if(e instanceof java.net.UnknownHostException)return "Network host unavailable";if(m!=null&&(m.matches("HTTP [0-9]{3}")||Arrays.asList("Untrusted update address","Missing redirect","Too many redirects","Response too large","Unknown release tag","Updates are for the signed production app only","Release integrity information unavailable","No verified APK in release","APK too large","Checksum mismatch","Package or certificate mismatch","APK metadata unreadable","Package name mismatch","Version mismatch","Signing certificate mismatch").contains(m)))return m;return "Network or package processing error";}
@@ -110,7 +126,7 @@ public final class UpdateActivity extends Activity {
     private static boolean storeDownload(Context context, String url, String digest, long version,
                                          boolean automatic, java.util.function.IntConsumer progress) throws Exception {
         if (!downloading.compareAndSet(false, true)) return false;
-        File part = new File(context.getFilesDir(), "updates/slashpromo-release.apk.part");
+        File part = new File(context.getFilesDir(), "updates/"+version+"-"+digest.toLowerCase(java.util.Locale.ROOT)+".part");
         try {
             if (automatic && savedApk(context).isFile()) {
                 try {
@@ -123,29 +139,32 @@ public final class UpdateActivity extends Activity {
             }
             File directory = part.getParentFile();
             if (!directory.isDirectory() && !directory.mkdirs()) throw new IOException("Cannot create update directory");
-            HttpURLConnection connection = connect(url, true);
-            try (InputStream input = connection.getInputStream(); OutputStream output = new FileOutputStream(part)) {
-                byte[] buffer = new byte[65536];
-                long count = 0;
-                long total = connection.getContentLengthLong();
-                int last = -1;
-                int read;
-                while ((read = input.read(buffer)) != -1) {
-                    if (automatic && (Thread.currentThread().isInterrupted()
-                            || !AutomaticUpdateService.enabled(context) || !AutomaticUpdateService.onWifi(context)))
-                        throw new java.io.InterruptedIOException("Automatic download paused");
-                    count += read;
-                    if (count > 150L * 1024 * 1024) throw new IOException("APK too large");
-                    output.write(buffer, 0, read);
-                    int percent = total > 0 ? (int) Math.min(100, count * 100 / total) : -1;
-                    if (progress != null && percent >= 0 && percent != last) progress.accept(percent);
-                    last = percent;
-                }
-            } finally {
+            long offset=part.length();
+            if(offset>150L*1024*1024){part.delete();offset=0;}
+            HttpURLConnection connection=connect(url,true,offset);
+            if(connection.getResponseCode()==416){
                 connection.disconnect();
+                try {verify(context,part,digest,version);}
+                catch(Exception incomplete){part.delete();throw new IOException("Partial update needs a fresh download",incomplete);}
+                connection=null;
+            }
+            if(connection!=null){
+                try {
+                    boolean resume=connection.getResponseCode()==206;
+                    if(resume && !validRange(connection.getHeaderField("Content-Range"),offset)){
+                        part.delete();throw new IOException("Invalid update range");
+                    }
+                    long length=connection.getContentLengthLong();
+                    try(InputStream input=connection.getInputStream()){
+                        copyApk(input,part,resume,length,()->!Thread.currentThread().isInterrupted()
+                                && (!automatic||AutomaticUpdateService.enabled(context)&&AutomaticUpdateService.onWifi(context)),progress);
+                    }
+                }finally{connection.disconnect();}
             }
             if (progress != null) progress.accept(-1);
-            verify(context, part, digest, version);
+            try{verify(context, part, digest, version);}
+            catch(Exception invalid){part.delete();throw new InvalidUpdate(safeError(invalid));}
+            if(Thread.currentThread().isInterrupted())throw new InterruptedIOException();
             if (automatic && (Thread.currentThread().isInterrupted() || !AutomaticUpdateService.enabled(context)))
                 return false;
             if (!saved(context).edit().putString("digest", digest).putLong("code", version).commit())
@@ -153,13 +172,39 @@ public final class UpdateActivity extends Activity {
             if (!part.renameTo(savedApk(context))) throw new IOException("Could not save update");
             return true;
         } finally {
-            part.delete();
             downloading.set(false);
         }
     }
 
+    static boolean validRange(String value,long offset){
+        if(value==null)return false;
+        java.util.regex.Matcher m=java.util.regex.Pattern.compile("bytes ([0-9]+)-([0-9]+)/([0-9]+)").matcher(value);
+        if(!m.matches())return false;
+        try{
+            long end=Long.parseLong(m.group(2)),size=Long.parseLong(m.group(3));
+            return offset==Long.parseLong(m.group(1)) && end>=offset && end==size-1 && size<=150L*1024*1024;
+        }catch(NumberFormatException invalid){return false;}
+    }
+    static void copyApk(InputStream input,File part,boolean append,long length,
+                        java.util.function.BooleanSupplier active,java.util.function.IntConsumer progress)throws IOException{
+        long count=append?part.length():0,total=length>=0?count+length:-1;
+        try(OutputStream output=new FileOutputStream(part,append)){
+            byte[] buffer=new byte[65536];int last=-1;
+            for(int n;(n=input.read(buffer))!=-1;){
+                if(!active.getAsBoolean())throw new InterruptedIOException();
+                count+=n;
+                if(count>150L*1024*1024)throw new InvalidUpdate("APK too large");
+                output.write(buffer,0,n);
+                int percent=total>0?(int)Math.min(100,count*100/total):-1;
+                if(progress!=null&&percent>=0&&percent!=last)progress.accept(percent);
+                last=percent;
+            }
+            if(total>=0&&count!=total)throw new EOFException();
+        }catch(InvalidUpdate invalid){part.delete();throw invalid;}
+    }
+
     static boolean downloadAutomatically(Context context) throws Exception {
-        if (!"com.slashpromo.app".equals(context.getPackageName())) return false;
+        if (!"com.slashpromo.app".equals(context.getPackageName())||StudyTransfer.pending(context,StudyTransfer.Kind.UPDATE,"")) return false;
         PackageInfo installed = context.getPackageManager().getPackageInfo(context.getPackageName(), flags());
         JSONObject release = latest();
         long version = releaseCode(release);
@@ -185,33 +230,27 @@ public final class UpdateActivity extends Activity {
         busy = true;
         download.setEnabled(false);
         status.setText("Downloading and verifying update…");
-        String address = url;
         String expectedDigest = digest;
         long version = remoteCode;
-        new Thread(() -> {
-            try {
-                boolean stored = storeDownload(getApplicationContext(), address, expectedDigest, version, false,
-                        percent -> runOnUiThread(() -> {
-                            if (!isDestroyed() && !isFinishing()) status.setText(percent < 0
-                                    ? "Verifying APK integrity and signature…" : "Downloading update: " + percent + "%");
-                        }));
-                if (stored) {
-                    runOnUiThread(() -> { if (!isDestroyed() && !isFinishing()) ready(savedApk(this)); });
-                } else {
-                    runOnUiThread(() -> { if (!isDestroyed() && !isFinishing()) refresh.post(refreshDownload); });
-                }
-            } catch (Exception error) {
-                show("Update failed: " + safeError(error) + ". Nothing installed.", true);
-            }
-        }, "Slashview manual update").start();
+        PersistableBundle metadata=new PersistableBundle();
+        metadata.putLong("version",version);metadata.putString("digest",expectedDigest);
+        if(!StudyTransfer.enqueue(this,StudyTransfer.Kind.UPDATE,"",metadata)){
+            show("Android could not queue the update. Please retry.",true);return;
+        }
+        refresh.removeCallbacks(refreshDownload);refresh.post(refreshDownload);
+    }
+    static boolean manualDownload(Context context,long version,String digest,java.util.function.IntConsumer progress)throws Exception{
+        if(!"com.slashpromo.app".equals(context.getPackageName())||version<=0||digest==null||
+                !digest.matches("[a-fA-F0-9]{64}"))throw new InvalidUpdate("Invalid release information");
+        return storeDownload(context,PREFIX+"android-"+version+"/slashpromo-release.apk",digest,version,false,progress);
     }
     private void install(File apk){if(busy)return;busy=true;download.setEnabled(false);status.setText("Verifying saved update…");new Thread(()->{try{verify(this,apk,saved(this).getString("digest",""),saved(this).getLong("code",0));runOnUiThread(()->{busy=false;if(!isDestroyed()&&!isFinishing())launchInstaller(apk);});}catch(Exception e){show("Saved update could not be verified. Check for updates to download again.",false);}}).start();}
     private void launchInstaller(File apk){try{if(Build.VERSION.SDK_INT>=26&&!getPackageManager().canRequestPackageInstalls()){pendingInstall=apk;awaitingPermission=true;status.setText("Allow Slashview to install updates in Android settings. Installation will resume when you return.");download.setEnabled(false);startActivity(new Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,Uri.parse("package:"+getPackageName())));return;}
         pendingInstall=apk;awaitingPermission=false;Intent i=new Intent(Intent.ACTION_VIEW);i.setDataAndType(Uri.parse("content://"+getPackageName()+".updates/slashpromo-release.apk"),"application/vnd.android.package-archive");i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);startActivity(i);download.setEnabled(true);
     }catch(Exception e){pendingInstall=apk;awaitingPermission=false;show("Android installer unavailable. Use the official browser download if needed.",true);}}
-    @Override protected void onResume(){super.onResume();
+    @Override protected void onResume(){super.onResume();activeScreen=true;
         if(awaitingPermission){awaitingPermission=false;File apk=pendingInstall;if(apk!=null&&apk.isFile()){if(Build.VERSION.SDK_INT<26||getPackageManager().canRequestPackageInstalls())install(apk);else ready(apk);}return;}
-        if(downloading.get()){refresh.removeCallbacks(refreshDownload);refresh.post(refreshDownload);}else if(!busy)check();
+        if(StudyTransfer.pending(this,StudyTransfer.Kind.UPDATE,"")||downloading.get()||busy&&url!=null){refresh.removeCallbacks(refreshDownload);refresh.post(refreshDownload);}else if(!busy)check();
     }
-    @Override protected void onPause(){refresh.removeCallbacks(refreshDownload);super.onPause();}
+    @Override protected void onPause(){activeScreen=false;refresh.removeCallbacks(refreshDownload);super.onPause();}
 }
