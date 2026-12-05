@@ -41,11 +41,21 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
     private int printedPage=59;
     private Bitmap displayed;
     private float zoom=1f;
+    // The document picker can deliver its result before onStart, which refreshes approval.
+    private Uri pendingSource;
+    private String pickerAccount="";
 
-    @Override protected void onCreate(Bundle saved){super.onCreate(saved);offline=new LongCaseOffline(this,client);}
+    @Override protected void onCreate(Bundle saved){
+        super.onCreate(saved);offline=new LongCaseOffline(this,client);
+        if(saved!=null)pickerAccount=saved.getString("longcase.pickerAccount","");
+    }
+    @Override protected void onSaveInstanceState(Bundle out){
+        super.onSaveInstanceState(out);out.putString("longcase.pickerAccount",pickerAccount);
+    }
     @Override void refresh(){
+        approvedAccount="";
         screen(BOOK);
-        if(client.session().isEmpty()){signIn();return;}
+        if(client.session().isEmpty()){pendingSource=null;pickerAccount="";signIn();return;}
         message("Checking your separate Long Cases approval…");
         final String token=client.session();
         call(LongCaseService.ACCESS,null,result->{
@@ -54,7 +64,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
                     try{approvedAccount=offline.current(token);showCollections();message("Offline access · reconnect within 30 days to renew approval");return;}
                     catch(Exception ignored){}
                 }
-                if(result!=null&&result.status==403)offline.revoke();
+                if(result!=null&&result.status==403){offline.revoke();pendingSource=null;pickerAccount="";}
                 message(result!=null&&result.status==403?"Owner approval is required.":"Could not verify approval; the book stays locked.");
                 OwnerUi.button(body,"Retry access check",true,this::refresh);return;
             }
@@ -65,7 +75,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
                 try{offline.accept(approvedAccount,result.body.optInt("revision"),token);}catch(Exception ignored){}
                 showCollections();
             }
-            else {offline.revoke();showCode(status);}
+            else {offline.revoke();pendingSource=null;pickerAccount="";showCode(status);}
         });
     }
     private void showCode(String status){
@@ -108,6 +118,12 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         OwnerUi.text(title,"System collections",23,OwnerUi.INK,true);
         OwnerUi.text(title,"ABM Abdullah · First Edition (2013)",14,OwnerUi.MUTED,false);
         OwnerUi.text(title,"Phase 1 review: Respiratory System only · 15 source cases",14,OwnerUi.TEAL,true);
+        if(pendingSource!=null){
+            Uri source=pendingSource;pendingSource=null;
+            String requestedBy=pickerAccount;pickerAccount="";
+            if(approvedAccount.equals(requestedBy)){importSource(source);return;}
+            message("Account changed while selecting the PDF. Please select it again.");
+        }
         if(!document().isFile()){
             OwnerUi.text(body,"Import your personal copy once. The PDF stays on this device; it is never uploaded to Slashview.",14,OwnerUi.MUTED,false);
             OwnerUi.button(body,"Import original Long Cases PDF",true,this::pickSource);
@@ -118,6 +134,8 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         OwnerUi.text(body,"Other systems will be added only after the first system is reviewed and approved.",14,OwnerUi.MUTED,false);
     }
     private void pickSource(){
+        if(!approvedAccount.matches("[a-f0-9]{32}")){refresh();return;}
+        pickerAccount=approvedAccount;
         Intent intent=new Intent(Intent.ACTION_OPEN_DOCUMENT);
         intent.addCategory(Intent.CATEGORY_OPENABLE);
         intent.setType("application/pdf");
@@ -125,9 +143,16 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
     }
     @Override protected void onActivityResult(int request,int result,Intent data){
         super.onActivityResult(request,result,data);
-        if(request!=PICK_PDF||result!=RESULT_OK||data==null||data.getData()==null)return;
-        if(approvedAccount.isEmpty()){refresh();return;}
-        Uri uri=data.getData();File target=document();
+        if(request!=PICK_PDF)return;
+        if(result!=RESULT_OK||data==null||data.getData()==null){pendingSource=null;pickerAccount="";return;}
+        if(!pickerAccount.matches("[a-f0-9]{32}"))return;
+        pendingSource=data.getData();
+        // onStart will recheck access if the result arrived while stopped.
+        // If already started, the in-flight access check consumes the pending URI.
+        if(foreground&&!busy)refresh();
+    }
+    private void importSource(Uri uri){
+        File target=document();
         screen("Importing your book");
         message("Verifying title, edition and 844 original PDF pages…");
         int version=generation;
@@ -233,10 +258,10 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         if(page<START[index]||page>END[index])return;
         activeCase=index;printedPage=page;
         savePlace(index,page);
-        if(displayed!=null){displayed.recycle();displayed=null;}
+        File source=document();
         screen("Original print · "+CASES[index]);
-        TextView label=OwnerUi.text(body,"Printed p. "+page+" / "+END[index],16,OwnerUi.TEAL,true);
-        body.addView(label);
+        if(displayed!=null){displayed.recycle();displayed=null;}
+        OwnerUi.text(body,"Printed p. "+page+" / "+END[index],16,OwnerUi.TEAL,true);
         LinearLayout controls=OwnerUi.row(this);body.addView(controls);
         OwnerUi.button(controls,"−",false,()->{zoom=Math.max(.8f,zoom/1.25f);originalPage(index,page);});
         OwnerUi.button(controls,"Enlarge text",false,()->enlargedPage(index,page));
@@ -245,7 +270,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         message("Rendering original page…");
         worker.execute(()->{
             Bitmap image=null;
-            try(ParcelFileDescriptor fd=ParcelFileDescriptor.open(document(),ParcelFileDescriptor.MODE_READ_ONLY);
+            try(ParcelFileDescriptor fd=ParcelFileDescriptor.open(source,ParcelFileDescriptor.MODE_READ_ONLY);
                 PdfRenderer pdf=new PdfRenderer(fd);PdfRenderer.Page sheet=pdf.openPage(page+15)){
                 int width=1600;int height=Math.max(1,(int)((long)width*sheet.getHeight()/sheet.getWidth()));
                 image=Bitmap.createBitmap(width,Math.min(height,3200),Bitmap.Config.ARGB_8888);
@@ -268,17 +293,18 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         if(page<START[index]||page>END[index])return;
         activeCase=index;printedPage=page;
         savePlace(index,page);
+        File source=document();
         screen("Enlarged print · "+CASES[index]);
+        if(displayed!=null){displayed.recycle();displayed=null;}
         message("Extracting enlarged text from the local original…");
         int version=generation;
         worker.execute(()->{
-            try(PDDocument pdf=PDDocument.load(document(),MemoryUsageSetting.setupTempFileOnly())){
+            try(PDDocument pdf=PDDocument.load(source,MemoryUsageSetting.setupTempFileOnly())){
                 PDFTextStripper strip=new PDFTextStripper();strip.setStartPage(page+16);strip.setEndPage(page+16);
                 String extracted=strip.getText(pdf);
                 runOnUiThread(()->{if(!current(version))return;message("");
                     TextView pageText=OwnerUi.text(body,extracted,20,OwnerUi.INK,false);
                     pageText.setTextIsSelectable(true);pageText.setLineSpacing(dp(5),1.15f);
-                    body.addView(pageText);
                     navPages(index,page,true);
                 });
             }catch(Exception e){runOnUiThread(()->{if(current(version))message("Enlarged print unavailable for this page");});}
@@ -324,11 +350,12 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         return qs;
     }
     private void questionSeries(int index){
+        File source=document();
         screen("Question series · "+CASES[index]);
         message("Extracting printed Q&A from your personal copy…");
         int version=generation;
         worker.execute(()->{
-            try(PDDocument pdf=PDDocument.load(document(),MemoryUsageSetting.setupTempFileOnly())){
+            try(PDDocument pdf=PDDocument.load(source,MemoryUsageSetting.setupTempFileOnly())){
                 ArrayList<Qa> questions=extractQuestions(pdf,index);
                 runOnUiThread(()->{if(!current(version))return;message("");
                     OwnerUi.text(body,questions.size()+" source questions · tap Reveal Answer",14,OwnerUi.TEAL,true);
@@ -356,10 +383,11 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
             if(term.length()<2){query.setError("Enter at least two characters");return;}
             screen("Search results · "+term);
             message("Searching your personal PDF offline…");
+            File source=document();
             int version=generation;
             worker.execute(()->{
                 ArrayList<Integer> found=new ArrayList<>();
-                try(PDDocument pdf=PDDocument.load(document(),MemoryUsageSetting.setupTempFileOnly())){
+                try(PDDocument pdf=PDDocument.load(source,MemoryUsageSetting.setupTempFileOnly())){
                     PDFTextStripper strip=new PDFTextStripper();
                     int first=index<0?59:START[index],last=index<0?158:END[index];
                     for(int p=first;p<=last;p++){
@@ -380,5 +408,8 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
             });
         });
     }
-    @Override protected void onStop(){if(displayed!=null){displayed.recycle();displayed=null;}super.onStop();}
+    @Override protected void onStop(){
+        super.onStop();approvedAccount="";
+        if(displayed!=null){displayed.recycle();displayed=null;}
+    }
 }
