@@ -155,3 +155,16 @@ assert(!examIndex.includes('section(R.drawable.exam_clinical, "FCPS-II Clinical"
 assert(examIndex.includes('Short Cases in Clinical Medicine') && examIndex.includes('Diagnostic Criteria') && examIndex.includes('Hepatology'),"Preserve other Exam entries");
 assert(library.includes('private void clinicalMenu()') && library.includes('private void longCasesMenu()'),"Existing clinical study material is retained");
 console.log("PASS Exam menu clinical tile removal without content deletion");
+
+const oxford=read("android/app/src/main/java/com/slashpromo/app/OxfordClinicalActivity.java");
+const oxfordIndex=read("android/app/src/main/java/com/slashpromo/app/OxfordClinicalIndex.java");
+const oxfordPdf=read("android/app/src/main/java/com/slashpromo/app/OxfordClinicalPdf.java");
+assert(manifest.includes('android:name=".OxfordClinicalActivity" android:exported="false"'));
+assert(manifest.includes('android:name=".OxfordClinicalOwnerActivity" android:exported="false"'));
+assert(library.includes("OxfordClinicalActivity.class"));
+assert(read("android/app/src/main/java/com/slashpromo/app/OwnerCentreActivity.java").includes("OxfordClinicalOwnerActivity.class"));
+assert(read("android/app/src/main/java/com/slashpromo/app/AccountClient.java").includes("new OxfordClinicalOffline(context,this).revoke()"));
+for(const marker of ["ACTION_OPEN_DOCUMENT","getNoBackupFilesDir()","OxfordClinicalPdf.verify(stage)","Os.rename(pending.getPath(), target.getPath())","Reveal source text","Search entire PDF text","canRead(version)","cachedAccount(token)"])assert(oxford.includes(marker),marker);
+assert(!oxford.includes("https://")&&!oxfordPdf.includes("https://"));
+assert(oxfordIndex.includes("TOPIC_COUNT=585")&&oxfordIndex.includes("PDF_PAGES=888"));
+console.log("PASS Oxford independent approval, local-only book reader, and full-edition index structural checks");

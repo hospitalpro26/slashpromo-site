@@ -20,18 +20,18 @@ import static org.junit.Assert.*;
 /** Real Android typography, drawable decoding and section controls, using a synthetic resume entry. */
 @RunWith(AndroidJUnit4.class)
 public class ExamMenuInstrumentedTest {
-    // Keep the assertions in the same order as the six callbacks in ExamMenuView.sections.
+    // Keep the assertions in the same order as the seven callbacks in ExamMenuView.sections.
     private static final String[] DESTINATIONS = {"FCPS II TOACS", "Short Cases in Clinical Medicine",
-            "Long Cases in Clinical Medicine", "Diagnostic Criteria", "Tuberculosis", "Hepatology"};
+            "Long Cases in Clinical Medicine", "Diagnostic Criteria", "Tuberculosis", "Hepatology", "Oxford Handbook of Clinical Medicine"};
 
     @Test public void illustratedMenuRendersAndRoutesAtRegularAndCompactWidths() {
         try (ActivityScenario<SupportActivity> host = ActivityScenario.launch(SupportActivity.class)) {
             host.onActivity(activity -> {
                 AtomicInteger opened = new AtomicInteger(-1);
-                ExamMenuView menu = new ExamMenuView(activity, () -> opened.set(6));
+                ExamMenuView menu = new ExamMenuView(activity, () -> opened.set(7));
                 activity.setContentView(menu);
                 menu.sections(() -> opened.set(0), () -> opened.set(1), () -> opened.set(2),
-                        () -> opened.set(3), () -> opened.set(4), () -> opened.set(5));
+                        () -> opened.set(3), () -> opened.set(4), () -> opened.set(5), () -> opened.set(6));
                 assertNull(control(menu, "Resume station"));
                 for (int i = 0; i < DESTINATIONS.length; i++) {
                     View destination = control(menu, DESTINATIONS[i]);
@@ -40,12 +40,12 @@ public class ExamMenuInstrumentedTest {
                     assertEquals(i, opened.get());
                 }
                 assertTrue(control(menu, "Library menu").performClick());
-                assertEquals(6, opened.get());
-                menu.resume("Gastroenterology · Question 5", () -> opened.set(7));
+                assertEquals(7, opened.get());
+                menu.resume("Gastroenterology · Question 5", () -> opened.set(8));
                 View resume = control(menu, "Resume station");
                 assertEquals("Resume station, Gastroenterology · Question 5", resume.getContentDescription());
                 assertTrue(resume.performClick());
-                assertEquals(7, opened.get());
+                assertEquals(8, opened.get());
 
                 File output = new File(activity.getExternalFilesDir(null), "exam-menu-test-artifacts");
                 assertTrue(output.isDirectory() || output.mkdirs());

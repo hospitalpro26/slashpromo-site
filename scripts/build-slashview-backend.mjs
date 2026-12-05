@@ -1,7 +1,7 @@
 import {readFileSync,writeFileSync} from 'node:fs';
 const root=new URL('../slashview-backend/',import.meta.url);
 let source=readFileSync(new URL('worker.js',root),'utf8');
-for(const [name,file] of [['accessOwner','access-owner.js'],['verifyGoogle','google-identity.js'],['shortCases','short-cases.js'],['longCases','long-cases.js']]){
+for(const [name,file] of [['accessOwner','access-owner.js'],['verifyGoogle','google-identity.js'],['shortCases','short-cases.js'],['longCases','long-cases.js'],['oxfordClinical','oxford-clinical.js']]){
  let module=readFileSync(new URL(file,root),'utf8').replace('export async function','async function');
  if(name==='longCases'){
   const expansion=readFileSync(new URL('long-case-expansion.js',root),'utf8').replace('export const additionalPractice','const additionalPractice');
