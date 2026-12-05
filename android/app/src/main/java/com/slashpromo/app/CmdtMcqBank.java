@@ -18,7 +18,8 @@ final class CmdtMcqBank {
         CARDIO("cardiovascular","Cardiovascular medicine","Cardiovascular","cardio",3,313,482),
         LUNG("pulmonology","Pulmonology","Pulmonology","pulmonology",2,240,312),
         HEME("hematology","Hematology","Hematology","hematology",4,483,561),
-        GI("gastroenterology","Gastroenterology & hepatology","Gastroenterology & Hepatology","gastroenterology",5,562,715);
+        GI("gastroenterology","Gastroenterology & hepatology","Gastroenterology & Hepatology","gastroenterology",5,562,715),
+        OBGYN("breast-gynecology-obstetrics","Breast, gynecology & obstetrics","Breast, Gynecology & Obstetrics","breast-gynecology-obstetrics",6,716,803);
         static Subject fromRoute(String slug){
             for(Subject subject:values())if(subject.slug.equals(slug))return subject;
             return CARDIO;

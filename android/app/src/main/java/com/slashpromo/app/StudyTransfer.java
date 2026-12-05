@@ -16,6 +16,7 @@ public final class StudyTransfer extends JobService {
         OXFORD(8512,"Oxford Handbook",BookEdition.OXFORD),
         CARDIO(8513,CmdtMcqBank.Subject.CARDIO), LUNG(8514,CmdtMcqBank.Subject.LUNG),
         HEME(8515,CmdtMcqBank.Subject.HEME), GI(8516,CmdtMcqBank.Subject.GI),
+        OBGYN(8517,CmdtMcqBank.Subject.OBGYN),
         SHORT(8600,"ABM Short Cases",null), LONG(8700,"ABM Long Cases",null);
         final int id; final String title; final BookEdition edition;
         final CmdtMcqBank.Subject subject;
