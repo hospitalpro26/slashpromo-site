@@ -70,8 +70,8 @@ export async function oxfordClinical(req, env, account, isOwner, helpers, cmdt =
   if (query.length > 150 || (after && !idPattern.test(after)) || !['','locked','issued','pending','approved','revoked'].includes(status))
    return json({error:'Invalid member filter'},400);
   const rows = await db.prepare(`SELECT a.id,a.name,a.email,COALESCE(b.status,'locked') AS status,COALESCE(b.revision,0) AS revision
-   FROM accounts a LEFT JOIN ${table} b ON b.account_id=a.id
-   WHERE a.status='approved' AND a.email_verified_at IS NOT NULL AND a.id>?
+   FROM membership_accounts a LEFT JOIN ${table} b ON b.account_id=a.id
+   WHERE a.status='approved' AND a.eligible_for_approval=1 AND a.id>?
     AND (?='' OR instr(lower(a.name),lower(?))>0 OR instr(lower(a.email),lower(?))>0)
     AND (?='' OR COALESCE(b.status,'locked')=?)
    ORDER BY a.id LIMIT 51`).bind(after,query,query,query,status,status).all();
@@ -87,7 +87,7 @@ export async function oxfordClinical(req, env, account, isOwner, helpers, cmdt =
  const target = body.accountId;
  const revision = body.expectedRevision;
  const timestamp = new Date().toISOString();
- const eligible = "EXISTS(SELECT 1 FROM accounts WHERE id=? AND status='approved' AND email_verified_at IS NOT NULL)";
+ const eligible = "EXISTS(SELECT 1 FROM membership_accounts WHERE id=? AND status='approved' AND eligible_for_approval=1)";
  if (action === 'issue') {
   const secret = random(16);
   const codeHash = await digest(secret);

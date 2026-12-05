@@ -46,7 +46,7 @@ public final class OwnerCentreActivity extends Activity {
         client = new AccountClient(this);
         if (state != null) {
             String saved = state.getString("owner.page", "overview");
-            if (saved.equals("members") || saved.equals("settings")) page = saved;
+            if (saved.equals("members") || saved.equals("settings") || saved.equals("registration")) page = saved;
         }
         refreshOwner();
     }
@@ -251,6 +251,7 @@ public final class OwnerCentreActivity extends Activity {
                 messages.open();
                 break;
             case "settings": showSettings(); break;
+            case "registration": showRegistration(); break;
             default: page = "overview"; showOverview();
         }
     }
@@ -286,7 +287,7 @@ public final class OwnerCentreActivity extends Activity {
         OwnerUi.gap(attention, 14);
         OwnerUi.text(attention, pending == 0 ? "No pending registrations" : pending + " pending registration" + (pending == 1 ? "" : "s"), 22, OwnerUi.WHITE, true);
         OwnerUi.gap(attention, 8);
-        OwnerUi.text(attention, "Review recent requests and approve verified members.", 13, 0xffd0dfea, false);
+        OwnerUi.text(attention, "Review recent requests and approve new members.", 13, 0xffd0dfea, false);
         OwnerUi.gap(attention, 16);
         OwnerUi.text(attention, "Review registrations  →", 14, 0xffa7eed8, true);
         body.addView(attention, new LinearLayout.LayoutParams(-1, -2));
@@ -317,6 +318,7 @@ public final class OwnerCentreActivity extends Activity {
             destination(second, "notifications", "Notifications", "Member announcements", "notifications", OwnerUi.AMBER, OwnerUi.PALE_AMBER, "member_notifications", true);
             body.addView(second, new LinearLayout.LayoutParams(-1, -2));
         }
+        destination(body, "registration", "Registration", "Email and Google sign-up options", "members", OwnerUi.TEAL, OwnerUi.MINT, "registration_options", false);
         destination(body, "short-cases", "Short Cases", "Book codes and approvals", "book", OwnerUi.TEAL, OwnerUi.MINT, "short_cases_book", false);
         destination(body, "long-cases", "Long Cases", "Separate book codes and approvals", "book", OwnerUi.TEAL, OwnerUi.MINT, "long_cases_book", false);
         destination(body, "cmdt-2026", "CMDT 2026", "Personal codes and book approvals", "book", OwnerUi.TEAL, OwnerUi.MINT, "cmdt_2026_book", false);
@@ -455,6 +457,7 @@ public final class OwnerCentreActivity extends Activity {
             if (member == null) continue;
             String state = member.optString("status");
             boolean verified = member.optInt("verified") == 1;
+            boolean manual = member.optInt("manual_request") == 1;
             if (!member.optString("name").toLowerCase(Locale.ROOT).contains(query)) continue;
             if (memberFilter.equals("Pending") && !state.equals("pending")) continue;
             if (memberFilter.equals("Approved") && !state.equals("approved")) continue;
@@ -468,7 +471,7 @@ public final class OwnerCentreActivity extends Activity {
             String displayState = member.optBoolean("self") ? "Your account" : state.equals("pending") ? "Pending" : state.equals("approved") ? "Approved" : state;
             badges.addView(OwnerUi.badge(this, displayState, state.equals("pending") ? OwnerUi.AMBER : OwnerUi.TEAL, state.equals("pending") ? OwnerUi.PALE_AMBER : OwnerUi.MINT));
             if (!verified) {
-                TextView unverified = OwnerUi.badge(this, "Email unverified", OwnerUi.MUTED, OwnerUi.BACKGROUND);
+                TextView unverified = OwnerUi.badge(this, manual ? "Manual registration" : "Email unverified", OwnerUi.MUTED, OwnerUi.BACKGROUND);
                 LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-2, -2); params.setMarginStart(dp(8));
                 badges.addView(unverified, params);
             }
@@ -479,9 +482,9 @@ public final class OwnerCentreActivity extends Activity {
             if (!member.isNull("paid_until") && !member.optString("paid_until").isEmpty()) {
                 OwnerUi.gap(card, 6); OwnerUi.text(card, "Paid until  " + displayDate(member.optString("paid_until")), 13, OwnerUi.MUTED, false);
             }
-            if (!verified && state.equals("pending")) {
+            if (!verified && !manual && state.equals("pending")) {
                 OwnerUi.gap(card, 10); OwnerUi.text(card, "Waiting for email verification before approval.", 13, OwnerUi.MUTED, false);
-            } else if (verified && !member.optBoolean("self") && (state.equals("pending") || state.equals("approved"))) {
+            } else if ((verified || manual) && !member.optBoolean("self") && (state.equals("pending") || state.equals("approved"))) {
                 boolean approve = state.equals("pending");
                 Button action = OwnerUi.button(card, approve ? "Approve & start trial" : "Reset authorized devices", approve, () -> confirmMember(member, approve));
                 action.setTag("owner-" + (approve ? "approve-" : "reset-") + member.optString("id"));
@@ -597,6 +600,68 @@ public final class OwnerCentreActivity extends Activity {
         });
         change.setTag("owner-policy-change");
         change.setEnabled(!mutating);
+    }
+
+    private void showRegistration() {
+        shell("Registration", "Choose how new members can create a Slashview account.");
+        LinearLayout card = OwnerUi.card(body);
+        android.widget.Switch toggle = new android.widget.Switch(this);
+        toggle.setText("Email and password registration");
+        toggle.setTag("owner-registration-switch");
+        toggle.setTextSize(17);
+        toggle.setMinHeight(dp(56));
+        toggle.setEnabled(false);
+        card.addView(toggle);
+        TextView detail = OwnerUi.text(card, "Loading registration settings…", 14, OwnerUi.MUTED, false);
+        requestRegistration(null, toggle, detail);
+    }
+
+    private void requestRegistration(Boolean choice, android.widget.Switch toggle, TextView detail) {
+        if (!ownerReady() || mutating || policyLoading) return;
+        final int version = generation;
+        final String token = ownerSession;
+        policyLoading = true;
+        mutating = choice != null;
+        toggle.setEnabled(false);
+        refresh.setEnabled(false);
+        if (mutating) status.setText("Saving registration setting…");
+        worker.execute(() -> {
+            AccountClient.Result response = null;
+            try {
+                if (token.equals(client.session())) response = client.request("/v1/owner/registration-policy",
+                        choice == null ? null : json("emailEnabled", choice), token);
+            } catch (Exception unavailable) { }
+            final AccountClient.Result result = response;
+            runOnUiThread(() -> {
+                if (!alive(version)) return;
+                policyLoading = false;
+                mutating = false;
+                if (!token.equals(client.session()) || (result != null && (result.status == 401 || result.status == 403))) {
+                    accessUnavailable("Recheck your owner account to manage registration.");
+                    return;
+                }
+                refresh.setEnabled(true);
+                if (result == null || !result.ok() || !(result.body.opt("emailEnabled") instanceof Boolean)) {
+                    status.setText(result == null ? "Could not confirm the registration setting. Refresh to try again."
+                            : result.body.optString("error", "Could not load the registration setting."));
+                    detail.setText("Refresh to see the current setting.");
+                    toggle.setVisibility(View.INVISIBLE);
+                    if (choice != null) requestRegistration(null, toggle, detail);
+                    return;
+                }
+                boolean on = result.body.optBoolean("emailEnabled");
+                boolean google = result.body.optBoolean("googleEnabled");
+                toggle.setOnCheckedChangeListener(null);
+                toggle.setVisibility(View.VISIBLE);
+                toggle.setChecked(on);
+                toggle.setEnabled(!on || google);
+                String methods = google ? (on ? "New members can register with email or continue with Google." : "New members register with Continue with Google.")
+                        : (on ? "New members can register with email." : "New registrations are closed.");
+                detail.setText(methods + (on ? " Manual registrations wait for your approval under Members." : ""));
+                if (choice != null) status.setText("Registration setting saved.");
+                toggle.setOnCheckedChangeListener((view, checked) -> requestRegistration(checked, toggle, detail));
+            });
+        });
     }
 
     private void requestPolicy(Boolean choice) {

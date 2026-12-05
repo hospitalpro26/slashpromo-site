@@ -93,6 +93,21 @@ public class OwnerCentreActivityTest {
         RuntimeEnvironment.setFontScale(1f);
     }
 
+    @Test public void ownerCanSwitchManualRegistrationOnAndOff() throws Exception {
+        OwnerTransport.manualRegistration = false;
+        launchAndLoad();
+        click("owner-registration");
+        await(() -> tagged("owner-registration-switch") != null && tagged("owner-registration-switch").isEnabled());
+        android.widget.Switch toggle = (android.widget.Switch) tagged("owner-registration-switch");
+        assertFalse(toggle.isChecked());
+        toggle.performClick();
+        await(() -> OwnerTransport.manualRegistration && toggle.isEnabled());
+        assertTrue(toggle.isChecked());
+        toggle.performClick();
+        await(() -> !OwnerTransport.manualRegistration && toggle.isEnabled());
+        assertFalse(toggle.isChecked());
+    }
+
     @Test public void verifiedOwnerGetsFocusedNavigationAndANameFilteredRecentList() throws Exception {
         launchAndLoad();
         for (String target : new String[]{"members", "messages", "notifications", "mlc", "settings"})
@@ -389,7 +404,7 @@ public class OwnerCentreActivityTest {
         static volatile JSONObject summary;
         static volatile int summaryStatus, policySaveStatus, summaryLoads, approvals, resets, policySaves;
         static volatile String lastMember;
-        static volatile boolean allow;
+        static volatile boolean allow, manualRegistration;
         static volatile CountDownLatch entered, release, policyEntered, policyRelease;
 
         @Implementation protected String session() { return session; }
@@ -405,6 +420,10 @@ public class OwnerCentreActivityTest {
                 assertTrue("Synthetic response gate not released", release.await(15, TimeUnit.SECONDS));
                 return status == 200 ? new AccountClient.Result(200, response)
                     : new AccountClient.Result(status, new JSONObject().put("error", "Owner access is required."));
+            }
+            if (path.equals("/v1/owner/registration-policy")) {
+                if (payload != null) manualRegistration = payload.getBoolean("emailEnabled");
+                return new AccountClient.Result(200, new JSONObject().put("emailEnabled", manualRegistration).put("googleEnabled", true));
             }
             if (path.equals("/v1/screenshot-policy")) {
                 policyEntered.countDown();
