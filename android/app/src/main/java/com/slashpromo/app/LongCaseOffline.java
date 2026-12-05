@@ -71,23 +71,29 @@ final class LongCaseOffline {
             throw new Exception("Approval is invalid");
         return account;
     }
-    private AtomicFile studyFile(String account) throws Exception {
-        if(!account.matches("[a-f0-9]{32}"))throw new Exception("Invalid account");
-        return new AtomicFile(new File(context.getNoBackupFilesDir(),"long-cases-private-v1/"+account+"-respiratory-study.enc"));
+    private static String studySystem(String system) throws Exception {
+        if(!"respiratory".equals(system)&&!"cardiovascular".equals(system))throw new Exception("Invalid system");
+        return system;
     }
-    private String studyBinding(String account,String token) throws Exception {
+    private AtomicFile studyFile(String account,String system) throws Exception {
+        if(!account.matches("[a-f0-9]{32}"))throw new Exception("Invalid account");
+        return new AtomicFile(new File(context.getNoBackupFilesDir(),"long-cases-private-v1/"+account+"-"+studySystem(system)+"-study.enc"));
+    }
+    private String studyBinding(String account,String token,String system) throws Exception {
         if(!account.equals(current(token)))throw new Exception("Offline approval required");
-        return binding(token)+":respiratory-study:"+account;
+        return binding(token)+":"+studySystem(system)+"-study:"+account;
     }
     void saveStudy(String account,String token,JSONObject pack) throws Exception {
+        String system=studySystem(pack.getString("system"));
         byte[] bytes=pack.toString().getBytes(StandardCharsets.UTF_8);
         try{
             if(bytes.length>250_000)throw new Exception("Study download too large");
-            MlcAuthorization.write(studyFile(account),MlcCrypto.encrypt(bytes,deviceKey(),studyBinding(account,token)));
+            MlcAuthorization.write(studyFile(account,system),MlcCrypto.encrypt(bytes,deviceKey(),studyBinding(account,token,system)));
         }finally{MlcCrypto.wipe(bytes);}
     }
-    JSONObject readStudy(String account,String token) throws Exception {
-        byte[] bytes=MlcCrypto.decrypt(MlcAuthorization.readBounded(studyFile(account),262144),deviceKey(),studyBinding(account,token));
+    JSONObject readStudy(String account,String token) throws Exception { return readStudy(account,token,"respiratory"); }
+    JSONObject readStudy(String account,String token,String system) throws Exception {
+        byte[] bytes=MlcCrypto.decrypt(MlcAuthorization.readBounded(studyFile(account,system),262144),deviceKey(),studyBinding(account,token,system));
         try{return new JSONObject(new String(bytes,StandardCharsets.UTF_8));}
         finally{MlcCrypto.wipe(bytes);}
     }

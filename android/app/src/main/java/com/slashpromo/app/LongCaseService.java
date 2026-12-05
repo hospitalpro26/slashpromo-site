@@ -10,11 +10,12 @@ final class LongCaseService {
     static final String ACCESS = "/v1/long-cases/access";
     static final String REQUEST = "/v1/long-cases/request";
     static final String RESPIRATORY = "/v1/long-cases/study/respiratory";
+    static final String CARDIOVASCULAR = "/v1/long-cases/study/cardiovascular";
     static final String OWNER = "/v1/owner/long-cases";
     private static final Pattern OWNER_LIST=Pattern.compile(
         "/v1/owner/long-cases(?:\\?(?:q=[A-Za-z0-9%+_.~*\\-]{1,800}|status=pending)(?:&after=[a-f0-9]{32})?|\\?after=[a-f0-9]{32})?");
     static boolean isJsonPath(String path) {
-        return ACCESS.equals(path) || REQUEST.equals(path) || RESPIRATORY.equals(path)
+        return ACCESS.equals(path) || REQUEST.equals(path) || RESPIRATORY.equals(path) || CARDIOVASCULAR.equals(path)
             || (path != null && OWNER_LIST.matcher(path).matches())
             || (OWNER + "/issue").equals(path)
             || (OWNER + "/approve").equals(path)
