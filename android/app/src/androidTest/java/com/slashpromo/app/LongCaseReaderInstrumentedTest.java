@@ -354,7 +354,9 @@ public class LongCaseReaderInstrumentedTest {
     }
 
     private static TextView findText(View view, String prefix) {
-        if (view instanceof TextView && ((TextView) view).getText().toString().startsWith(prefix)) {
+        // The query input is also a TextView. Only match displayed labels/results, not typed text.
+        if (view instanceof TextView && !(view instanceof android.widget.EditText)
+                && ((TextView) view).getText().toString().startsWith(prefix)) {
             return (TextView) view;
         }
         if (view instanceof ViewGroup) {
