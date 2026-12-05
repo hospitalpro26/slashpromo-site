@@ -1,9 +1,11 @@
 package com.slashpromo.app;
 
-import android.app.*;
+import android.system.ErrnoException;
+import android.system.Os;
 import android.content.*;
 import android.graphics.*;
 import android.graphics.pdf.PdfRenderer;
+import android.net.ConnectivityManager;
 import android.net.Uri;
 import android.os.*;
 import android.text.InputFilter;
@@ -15,7 +17,7 @@ import com.tom_roush.pdfbox.text.PDFTextStripper;
 import com.tom_roush.pdfbox.io.MemoryUsageSetting;
 import java.io.*;
 import java.util.*;
-import org.json.JSONObject;
+import com.tom_roush.pdfbox.android.PDFBoxResourceLoader;
 
 /**
  * First-review collection: ABM Abdullah, Long Cases in Clinical Medicine (First Edition).
@@ -26,57 +28,172 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
     private static final int PICK_PDF=301;
     private static final String BOOK="Long Cases in Clinical Medicine";
     private static final String[] CASES={
-        "Bronchial Asthma","Chronic Bronchitis","Chronic Obstructive Pulmonary Disease",
+        "Bronchial Asthma","Chronic Bronchitis","Chronic Obstructive Pulmonary Disease (COPD)",
         "Chronic Bronchitis with Emphysema","Chronic Bronchitis with Cor Pulmonale",
         "Bronchiectasis","Pleural Effusion (Tubercular)","Lung Abscess",
         "Bronchial Carcinoma","Consolidation","Pneumothorax",
-        "Collapse of the Lung","Superior Vena Cava Obstruction",
-        "Diffuse Parenchymal Lung Disease","Cystic Fibrosis"
+        "Collapse of the Lung","Superior Vena Cava (SVC) Obstruction",
+        "Diffuse Parenchymal Lung Disease (DPLD)","Cystic Fibrosis"
     };
     private static final int[] START={59,72,77,84,89,94,99,109,114,123,132,139,143,147,154};
-    private static final int[] END={71,76,83,88,93,98,108,113,122,131,138,142,146,153,158};
-    private String approvedAccount="";
-    private LongCaseOffline offline;
-    private int activeCase=-1;
-    private int printedPage=59;
-    private Bitmap displayed;
-    private float zoom=1f;
-    // The document picker can deliver its result before onStart, which refreshes approval.
+    private static final int[] END={71,76,83,88,93,98,108,113,122,131,138,142,146,153,157};
+    private enum Location { HOME, CASES, CASE, ORIGINAL, ENLARGED, QUESTIONS, SEARCH, RESULTS }
+    private Location location = Location.HOME;
+    private String navigationAccount = "";
+    private String approvedAccount = "";
+    private String approvedSession = "";
+    private String pickerAccount = "";
     private Uri pendingSource;
-    private String pickerAccount="";
-
-    @Override protected void onCreate(Bundle saved){
-        super.onCreate(saved);offline=new LongCaseOffline(this,client);
-        if(saved!=null)pickerAccount=saved.getString("longcase.pickerAccount","");
-    }
-    @Override protected void onSaveInstanceState(Bundle out){
-        super.onSaveInstanceState(out);out.putString("longcase.pickerAccount",pickerAccount);
-    }
-    @Override void refresh(){
-        approvedAccount="";
-        screen(BOOK);
-        if(client.session().isEmpty()){pendingSource=null;pickerAccount="";signIn();return;}
-        message("Checking your separate Long Cases approval…");
-        final String token=client.session();
-        call(LongCaseService.ACCESS,null,result->{
-            if(result==null||!result.ok()){
-                if(result==null||result.status>=500){
-                    try{approvedAccount=offline.current(token);showCollections();message("Offline access · reconnect within 30 days to renew approval");return;}
-                    catch(Exception ignored){}
+    private LongCaseOffline offline;
+    private final Handler accessTimer = new Handler(Looper.getMainLooper());
+    private final Runnable verifyOpenReader = new Runnable() {
+        @Override public void run() {
+            if (!foreground || approvedSession.isEmpty()) return;
+            accessTimer.postDelayed(this, 60_000L);
+            String token = approvedSession;
+            if (!token.equals(client.session())) { refresh(); return; }
+            if (disconnected()) {
+                if (!approvedAccount.equals(cachedAccount(token))) refresh();
+                return;
+            }
+            call(LongCaseService.ACCESS, null, result -> {
+                if (result == null || result.status >= 500) {
+                    if (!approvedAccount.equals(cachedAccount(token))) refresh();
+                    return;
                 }
-                if(result!=null&&result.status==403){offline.revoke();pendingSource=null;pickerAccount="";}
-                message(result!=null&&result.status==403?"Owner approval is required.":"Could not verify approval; the book stays locked.");
-                OwnerUi.button(body,"Retry access check",true,this::refresh);return;
+                if (result.ok() && "approved".equals(result.body.optString("status"))
+                        && approvedAccount.equals(result.body.optString("accountId"))) {
+                    try { offline.accept(approvedAccount, result.body.optInt("revision"), token); }
+                    catch (Exception unavailable) { /* The online approval is still valid. */ }
+                    return;
+                }
+                forgetAccess();
+                showCode(result.ok() ? result.body.optString("status", "locked") : "locked");
+            });
+        }
+    };
+
+    private String cachedAccount(String token) {
+        try { return offline.current(token); }
+        catch (Exception expired) { return ""; }
+    }
+
+    private boolean disconnected() {
+        ConnectivityManager network = (ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
+        return network != null && network.getActiveNetwork() == null;
+    }
+
+    private int activeCase = -1;
+    private int printedPage = START[0];
+    private float zoom = 1f;
+
+    @Override protected void onCreate(Bundle saved) {
+        super.onCreate(saved);
+        PDFBoxResourceLoader.init(getApplicationContext());
+        offline = new LongCaseOffline(this, client);
+        if (saved != null) {
+            pickerAccount = saved.getString("longcase.pickerAccount", "");
+            pendingSource = saved.getParcelable("pendingSource");
+            navigationAccount = saved.getString("navigationAccount", "");
+            location = Location.valueOf(saved.getString("location", Location.HOME.name()));
+            activeCase = saved.getInt("activeCase", -1);
+            printedPage = saved.getInt("printedPage", START[0]);
+        }
+    }
+
+    @Override protected void onSaveInstanceState(Bundle state) {
+        super.onSaveInstanceState(state);
+        state.putString("longcase.pickerAccount", pickerAccount);
+        state.putParcelable("pendingSource", pendingSource);
+        state.putString("navigationAccount", navigationAccount);
+        state.putString("location", location.name());
+        state.putInt("activeCase", activeCase);
+        state.putInt("printedPage", printedPage);
+    }
+
+    @Override void refresh() {
+        accessTimer.removeCallbacks(verifyOpenReader);
+        screen(BOOK);
+        approvedAccount = "";
+        approvedSession = "";
+        String token = client.session();
+        if (token.isEmpty()) { forgetAccess(); signIn(); return; }
+        if (disconnected() && useCachedApproval(token)) return;
+        message("Checking your Long Cases approval…");
+        call(LongCaseService.ACCESS, null, result -> {
+            if (result == null || !result.ok()) {
+                if ((result == null || result.status >= 500) && useCachedApproval(token)) return;
+                if (result != null && result.status == 403) forgetAccess();
+                message(result != null && result.status == 403 ? "Owner approval is required." :
+                        "Could not verify your approval. Reconnect and try again.");
+                OwnerUi.button(body, "Retry access check", true, this::refresh);
+                return;
             }
-            String status=result.body.optString("status","locked");
-            approvedAccount="approved".equals(status)?result.body.optString("accountId",""):"";
-            if(!approvedAccount.matches("[a-f0-9]{32}"))approvedAccount="";
-            if(!approvedAccount.isEmpty()){
-                try{offline.accept(approvedAccount,result.body.optInt("revision"),token);}catch(Exception ignored){}
-                showCollections();
+            String status = result.body.optString("status", "locked");
+            String account = result.body.optString("accountId");
+            if ("approved".equals(status) && account.matches("[a-f0-9]{32}")) {
+                try { offline.accept(account, result.body.optInt("revision"), token); }
+                catch (Exception unavailable) { /* The current online approval is still valid. */ }
+                accessGranted(account, token);
+            } else {
+                forgetAccess();
+                showCode(status);
             }
-            else {offline.revoke();pendingSource=null;pickerAccount="";showCode(status);}
         });
+    }
+
+    private boolean useCachedApproval(String token) {
+        String account = cachedAccount(token);
+        if (account.isEmpty()) return false;
+        accessGranted(account, token);
+        if (location == Location.HOME && pendingSource == null && notice.getText().length() == 0)
+            message("Offline access · reconnect within 30 days to renew approval");
+        return true;
+    }
+
+    private void forgetAccess() {
+        accessTimer.removeCallbacks(verifyOpenReader);
+        offline.revoke();
+        approvedAccount = approvedSession = pickerAccount = navigationAccount = "";
+        pendingSource = null;
+        location = Location.HOME;
+        activeCase = -1;
+    }
+
+    private void accessGranted(String account, String token) {
+        approvedAccount = account;
+        approvedSession = token;
+        accessTimer.removeCallbacks(verifyOpenReader);
+        accessTimer.postDelayed(verifyOpenReader, 60_000L);
+        if (!account.equals(navigationAccount)) {
+            location = Location.HOME;
+            activeCase = -1;
+            navigationAccount = account;
+        }
+        if (!account.equals(pickerAccount)) {
+            boolean discardedSelection = pendingSource != null;
+            pickerAccount = "";
+            pendingSource = null;
+            if (discardedSelection) {
+                showCollections();
+                message("Account changed while selecting the PDF. Please select it again.");
+                return;
+            }
+        }
+        if (pendingSource != null) { importSource(pendingSource); return; }
+        if (!document().isFile()) { showCollections(); return; }
+        if (activeCase >= 0 && activeCase < CASES.length) {
+            switch (location) {
+                case ORIGINAL: originalPage(activeCase, printedPage); return;
+                case ENLARGED: enlargedPage(activeCase, printedPage); return;
+                case QUESTIONS: questionSeries(activeCase); return;
+                case CASE: caseMenu(activeCase); return;
+                default: break;
+            }
+        }
+        if (location == Location.SEARCH || location == Location.RESULTS) searchPages(activeCase);
+        else if (location == Location.CASES) showCases();
+        else showCollections();
     }
     private void showCode(String status){
         screen("Long Cases · Access");
@@ -90,6 +207,8 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         }
         OwnerUi.text(body,"Enter your personal one-time code",18,OwnerUi.INK,true);
         EditText code=new EditText(this);code.setSingleLine(true);
+        code.setSaveEnabled(false);
+        if (Build.VERSION.SDK_INT >= 26) code.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);
         code.setHint("XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX");
         code.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_VARIATION_PASSWORD);
         code.setFilters(new InputFilter[]{new InputFilter.LengthFilter(39)});
@@ -112,18 +231,13 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         return new File(dir,approvedAccount+"-first-edition.pdf");
     }
     private void showCollections(){
+        location = Location.HOME;
         activeCase=-1;
         screen(BOOK);
         LinearLayout title=OwnerUi.card(body);
         OwnerUi.text(title,"System collections",23,OwnerUi.INK,true);
         OwnerUi.text(title,"ABM Abdullah · First Edition (2013)",14,OwnerUi.MUTED,false);
         OwnerUi.text(title,"Phase 1 review: Respiratory System only · 15 source cases",14,OwnerUi.TEAL,true);
-        if(pendingSource!=null){
-            Uri source=pendingSource;pendingSource=null;
-            String requestedBy=pickerAccount;pickerAccount="";
-            if(approvedAccount.equals(requestedBy)){importSource(source);return;}
-            message("Account changed while selecting the PDF. Please select it again.");
-        }
         if(!document().isFile()){
             OwnerUi.text(body,"Import your personal copy once. The PDF stays on this device; it is never uploaded to Slashview.",14,OwnerUi.MUTED,false);
             OwnerUi.button(body,"Import original Long Cases PDF",true,this::pickSource);
@@ -134,8 +248,9 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         OwnerUi.text(body,"Other systems will be added only after the first system is reviewed and approved.",14,OwnerUi.MUTED,false);
     }
     private void pickSource(){
-        if(!approvedAccount.matches("[a-f0-9]{32}")){refresh();return;}
-        pickerAccount=approvedAccount;
+        if (approvedSession.isEmpty() || !approvedSession.equals(client.session())
+                || !approvedAccount.matches("[a-f0-9]{32}")) { refresh(); return; }
+        pickerAccount = approvedAccount;
         Intent intent=new Intent(Intent.ACTION_OPEN_DOCUMENT);
         intent.addCategory(Intent.CATEGORY_OPENABLE);
         intent.setType("application/pdf");
@@ -143,16 +258,18 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
     }
     @Override protected void onActivityResult(int request,int result,Intent data){
         super.onActivityResult(request,result,data);
-        if(request!=PICK_PDF)return;
-        if(result!=RESULT_OK||data==null||data.getData()==null){pendingSource=null;pickerAccount="";return;}
-        if(!pickerAccount.matches("[a-f0-9]{32}"))return;
-        pendingSource=data.getData();
-        // onStart will recheck access if the result arrived while stopped.
-        // If already started, the in-flight access check consumes the pending URI.
-        if(foreground&&!busy)refresh();
+        if (request != PICK_PDF) return;
+        pendingSource = result == RESULT_OK && data != null ? data.getData() : null;
+        if (pendingSource == null) { pickerAccount = ""; return; }
+        // Android can deliver this result before or after onStart. Wait for this
+        // foreground session's approval before reading or replacing any account's file.
+        if (!pickerAccount.matches("[a-f0-9]{32}")) { pendingSource = null; return; }
+        if (foreground) refresh();
     }
-    private void importSource(Uri uri){
-        File target=document();
+
+    private void importSource(Uri uri) {
+        File target = document();
+        String token = approvedSession;
         screen("Importing your book");
         message("Verifying title, edition and 844 original PDF pages…");
         int version=generation;
@@ -184,39 +301,36 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
                 }
                 File pending=stage;
                 runOnUiThread(()->{
-                    if(!current(version)){pending.delete();return;}
-                    // Same-directory atomic replacement: keep the previous copy if the move fails.
-                    if(android.os.Build.VERSION.SDK_INT>=26){
-                        try{java.nio.file.Files.move(pending.toPath(),target.toPath(),
-                            java.nio.file.StandardCopyOption.ATOMIC_MOVE,
-                            java.nio.file.StandardCopyOption.REPLACE_EXISTING);}
-                        catch(Exception moveError){pending.delete();message("Could not safely replace the previous PDF.");return;}
-                    } else {
-                        File backup=new File(target.getParentFile(),target.getName()+".previous");
-                        if(target.exists() && (backup.exists()&&!backup.delete() || !target.renameTo(backup))){
-                            pending.delete();message("Cannot preserve the previous PDF.");return;
-                        }
-                        if(!pending.renameTo(target)){
-                            if(backup.exists())backup.renameTo(target);
-                            pending.delete();message("Could not save the verified PDF.");return;
-                        }
-                        backup.delete();
+                    if (!current(version)) { pending.delete(); return; }
+                    if (!token.equals(client.session())) { pending.delete(); refresh(); return; }
+                    pendingSource = null;
+                    pickerAccount = "";
+                    try {
+                        // POSIX rename atomically replaces the destination on the same filesystem.
+                        Os.rename(pending.getPath(), target.getPath());
+                    } catch (ErrnoException moveError) {
+                        pending.delete();
+                        message("Could not save the verified PDF.");
+                        OwnerUi.button(body, "Choose another PDF", true, this::pickSource);
+                        return;
                     }
                     showCollections();
                 });
             }catch(Exception error){
                 if(stage!=null)stage.delete();
                 String msg=error.getMessage();
-                runOnUiThread(()->{if(current(version)){message(msg==null?"PDF import failed":msg);OwnerUi.button(body,"Choose another PDF",true,this::pickSource);}});
+                runOnUiThread(()->{if(current(version)){pendingSource=null;pickerAccount="";message(msg==null?"PDF import failed":msg);OwnerUi.button(body,"Choose another PDF",true,this::pickSource);}});
             }
         });
     }
     private void showCases(){
         if(!document().isFile()){showCollections();return;}
+        activeCase = -1;
+        location = Location.CASES;
         screen("Respiratory System");
-        OwnerUi.text(body,"15 clinical long cases · printed pages 57–158",15,OwnerUi.MUTED,false);
+        OwnerUi.text(body,"15 clinical long cases · printed pages "+START[0]+"–"+END[END.length-1],15,OwnerUi.MUTED,false);
         int saved=getPreferences(MODE_PRIVATE).getInt("longcase."+approvedAccount+".case",-1);
-        if(saved>=0&&saved<CASES.length){final int index=saved;OwnerUi.button(body,"Resume · "+CASES[index],true,()->caseMenu(index));}
+        if(saved>=0&&saved<CASES.length){final int index=saved;OwnerUi.button(body,"Resume · "+CASES[index],true,()->resumeCase(index));}
         EditText filter=new EditText(this);filter.setSingleLine(true);filter.setHint("Find a respiratory case");
         OwnerUi.styleField(filter);body.addView(filter);
         LinearLayout results=OwnerUi.column(this);body.addView(results);
@@ -238,6 +352,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         OwnerUi.button(body,"Search all Respiratory pages",false,()->searchPages(-1));
     }
     private void caseMenu(int index){
+        location = Location.CASE;
         activeCase=index;
         printedPage=START[index];
         getPreferences(MODE_PRIVATE).edit().putInt("longcase."+approvedAccount+".case",index).apply();
@@ -247,9 +362,9 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         OwnerUi.text(card,CASES[index],22,OwnerUi.INK,true);
         OwnerUi.text(card,"Original printed pages "+START[index]+"–"+END[index],14,OwnerUi.MUTED,false);
         OwnerUi.text(body,"Historical 2013 textbook. Verify diagnostic and treatment recommendations against current guidelines before patient care.",14,OwnerUi.MUTED,false);
-        final int resume=getPreferences(MODE_PRIVATE).getInt("longcase."+approvedAccount+".page."+index,START[index]);
-        OwnerUi.button(body,"Original print · page-by-page",true,()->originalPage(index,Math.max(START[index],Math.min(END[index],resume))));
-        OwnerUi.button(body,"Enlarged print · readable text",false,()->enlargedPage(index,START[index]));
+        final int resume=savedPage(index);
+        OwnerUi.button(body,"Original print · page-by-page",true,()->originalPage(index,resume));
+        OwnerUi.button(body,"Enlarged print · readable text",false,()->enlargedPage(index,resume));
         OwnerUi.button(body,"Examiner question series · reveal answers",false,()->questionSeries(index));
         OwnerUi.button(body,"Search inside this case",false,()->searchPages(index));
         OwnerUi.button(body,"Back to Respiratory collection",false,this::showCases);
@@ -257,16 +372,16 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
     private void originalPage(int index,int page){
         if(page<START[index]||page>END[index])return;
         activeCase=index;printedPage=page;
+        location = Location.ORIGINAL;
         savePlace(index,page);
-        File source=document();
         screen("Original print · "+CASES[index]);
-        if(displayed!=null){displayed.recycle();displayed=null;}
         OwnerUi.text(body,"Printed p. "+page+" / "+END[index],16,OwnerUi.TEAL,true);
         LinearLayout controls=OwnerUi.row(this);body.addView(controls);
-        OwnerUi.button(controls,"−",false,()->{zoom=Math.max(.8f,zoom/1.25f);originalPage(index,page);});
-        OwnerUi.button(controls,"Enlarge text",false,()->enlargedPage(index,page));
-        OwnerUi.button(controls,"+",false,()->{zoom=Math.min(3f,zoom*1.25f);originalPage(index,page);});
+        rowButton(controls,"−",false,()->{zoom=Math.max(1f,zoom/1.25f);originalPage(index,page);});
+        rowButton(controls,"Enlarge text",false,()->enlargedPage(index,page));
+        rowButton(controls,"+",false,()->{zoom=Math.min(3f,zoom*1.25f);originalPage(index,page);});
         int version=generation;
+        File source=document();
         message("Rendering original page…");
         worker.execute(()->{
             Bitmap image=null;
@@ -283,7 +398,6 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
                     int scaled=Math.max(getResources().getDisplayMetrics().widthPixels-dp(32),
                         Math.round((getResources().getDisplayMetrics().widthPixels-dp(32))*zoom));
                     horiz.addView(view,new android.widget.FrameLayout.LayoutParams(scaled,-2));body.addView(horiz);
-                    displayed=ready; 
                     navPages(index,page,false);
                 });
             }catch(Exception ex){if(image!=null)image.recycle();runOnUiThread(()->{if(current(version))message("Cannot display original page");});}
@@ -292,16 +406,16 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
     private void enlargedPage(int index,int page){
         if(page<START[index]||page>END[index])return;
         activeCase=index;printedPage=page;
+        location = Location.ENLARGED;
         savePlace(index,page);
-        File source=document();
         screen("Enlarged print · "+CASES[index]);
-        if(displayed!=null){displayed.recycle();displayed=null;}
+        OwnerUi.text(body,"Printed p. "+page+" / "+END[index],16,OwnerUi.TEAL,true);
         message("Extracting enlarged text from the local original…");
         int version=generation;
+        File source=document();
         worker.execute(()->{
             try(PDDocument pdf=PDDocument.load(source,MemoryUsageSetting.setupTempFileOnly())){
-                PDFTextStripper strip=new PDFTextStripper();strip.setStartPage(page+16);strip.setEndPage(page+16);
-                String extracted=strip.getText(pdf);
+                String extracted = LongCaseQuestions.pages(pdf, page, page).get(0);
                 runOnUiThread(()->{if(!current(version))return;message("");
                     TextView pageText=OwnerUi.text(body,extracted,20,OwnerUi.INK,false);
                     pageText.setTextIsSelectable(true);pageText.setLineSpacing(dp(5),1.15f);
@@ -310,63 +424,65 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
             }catch(Exception e){runOnUiThread(()->{if(current(version))message("Enlarged print unavailable for this page");});}
         });
     }
+    private int savedPage(int index) {
+        int stored = getPreferences(MODE_PRIVATE).getInt("longcase."+approvedAccount+".page."+index,START[index]);
+        return Math.max(START[index], Math.min(END[index], stored));
+    }
+
+    private void resumeCase(int index) {
+        String mode = getPreferences(MODE_PRIVATE).getString("longcase."+approvedAccount+".mode."+index, "");
+        if (Location.ENLARGED.name().equals(mode)) enlargedPage(index, savedPage(index));
+        else if (Location.ORIGINAL.name().equals(mode)) originalPage(index, savedPage(index));
+        else if (Location.QUESTIONS.name().equals(mode)) questionSeries(index);
+        else caseMenu(index);
+    }
+
     private void savePlace(int index,int page){
         getPreferences(MODE_PRIVATE).edit()
+          .putString("longcase."+approvedAccount+".mode."+index,location.name())
           .putInt("longcase."+approvedAccount+".case",index)
           .putInt("longcase."+approvedAccount+".page."+index,page).apply();
     }
+    private void rowButton(LinearLayout row, String title, boolean primary, Runnable action) {
+        Button button = OwnerUi.button(row, title, primary, action);
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, -2, 1f);
+        params.topMargin = dp(8);
+        button.setLayoutParams(params);
+    }
+
     private void navPages(int index,int page,boolean large){
         LinearLayout actions=OwnerUi.row(this);body.addView(actions);
-        if(page>START[index])OwnerUi.button(actions,"← Previous",false,()->{if(large)enlargedPage(index,page-1);else originalPage(index,page-1);});
-        OwnerUi.button(actions,"Questions",false,()->questionSeries(index));
-        if(page<END[index])OwnerUi.button(actions,"Next →",false,()->{if(large)enlargedPage(index,page+1);else originalPage(index,page+1);});
+        if(page>START[index])rowButton(actions,"← Previous",false,()->{if(large)enlargedPage(index,page-1);else originalPage(index,page-1);});
+        rowButton(actions,"Questions",false,()->questionSeries(index));
+        if(page<END[index])rowButton(actions,"Next →",false,()->{if(large)enlargedPage(index,page+1);else originalPage(index,page+1);});
         OwnerUi.button(body,"Back to case",false,()->caseMenu(index));
     }
-    private static final class Qa {
-        final String question,answer;
-        final int page;
-        Qa(String q,String a,int p){question=q;answer=a;page=p;}
-    }
-    private ArrayList<Qa> extractQuestions(PDDocument pdf,int index) throws Exception {
-        ArrayList<Qa> qs=new ArrayList<>();String question=null;StringBuilder answer=new StringBuilder();int source=0;boolean answerMode=false;
-        PDFTextStripper strip=new PDFTextStripper();strip.setSortByPosition(true);
-        for(int printed=START[index];printed<=END[index];printed++){
-            strip.setStartPage(printed+16);strip.setEndPage(printed+16);
-            String[] lines=strip.getText(pdf).split("\\R");
-            for(String line:lines){
-                String t=line.trim();
-                if(t.matches("^Q\\.\\s*.*")){
-                    if(question!=null && answer.length()>0)qs.add(new Qa(question,answer.toString().trim(),source));
-                    question=t.replaceFirst("^Q\\.\\s*","").trim();answer.setLength(0);source=printed;answerMode=false;
-                }else if(t.matches("^A\\.\\s*.*") && question!=null){
-                    answerMode=true;answer.append(t.replaceFirst("^A\\.\\s*","")).append('\n');
-                }else if(question!=null && !t.isEmpty()){
-                    if(answerMode)answer.append(t).append('\n');
-                    else question+=" "+t;
-                }
-            }
-        }
-        if(question!=null && answer.length()>0)qs.add(new Qa(question,answer.toString().trim(),source));
-        return qs;
-    }
     private void questionSeries(int index){
-        File source=document();
+        activeCase = index;
+        location = Location.QUESTIONS;
+        savePlace(index,savedPage(index));
         screen("Question series · "+CASES[index]);
         message("Extracting printed Q&A from your personal copy…");
         int version=generation;
+        File source=document();
         worker.execute(()->{
             try(PDDocument pdf=PDDocument.load(source,MemoryUsageSetting.setupTempFileOnly())){
-                ArrayList<Qa> questions=extractQuestions(pdf,index);
+                List<LongCaseQuestions.Entry> questions = LongCaseQuestions.read(pdf,START[index],END[index]);
                 runOnUiThread(()->{if(!current(version))return;message("");
                     OwnerUi.text(body,questions.size()+" source questions · tap Reveal Answer",14,OwnerUi.TEAL,true);
                     if(questions.isEmpty())OwnerUi.text(body,"No printed Q&A found. Use Original print instead.",15,OwnerUi.MUTED,false);
-                    int n=0;for(Qa qa:questions){
+                    int n=0;for(LongCaseQuestions.Entry qa:questions){
                         LinearLayout card=OwnerUi.card(body);
                         OwnerUi.text(card,"Q"+(++n)+" · Original p. "+qa.page,13,OwnerUi.TEAL,true);
-                        OwnerUi.text(card,qa.question,17,OwnerUi.INK,true);
-                        TextView ans=OwnerUi.text(card,qa.answer,16,OwnerUi.MUTED,false);
+                        OwnerUi.text(card,qa.question,17,OwnerUi.RED,true);
+                        TextView ans=OwnerUi.text(card,qa.answer,16,OwnerUi.BLUE,false);
                         ans.setVisibility(View.GONE);ans.setTextIsSelectable(true);
-                        OwnerUi.button(card,"Reveal / hide answer",false,()->ans.setVisibility(ans.getVisibility()==View.VISIBLE?View.GONE:View.VISIBLE));
+                        Button reveal = OwnerUi.button(card,"Reveal answer",false,() -> {});
+                        reveal.setOnClickListener(view -> {
+                            boolean hidden = ans.getVisibility() == View.GONE;
+                            ans.setVisibility(hidden ? View.VISIBLE : View.GONE);
+                            reveal.setText(hidden ? "Hide answer" : "Reveal answer");
+                        });
                         OwnerUi.button(card,"See original page",false,()->originalPage(index,qa.page));
                     }
                     OwnerUi.button(body,"Back to case",false,()->caseMenu(index));
@@ -374,25 +490,32 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
             }catch(Exception e){runOnUiThread(()->{if(current(version))message("Could not extract questions. Open the original printed page instead.");});}
         });
     }
+    private static String searchText(String text) {
+        return text.toLowerCase(Locale.ROOT).replaceAll("\\s+", " ").trim();
+    }
+
     private void searchPages(int index){
+        location = Location.SEARCH;
+        activeCase = index;
         screen(index<0?"Search Respiratory System":"Search · "+CASES[index]);
         EditText query=new EditText(this);query.setSingleLine(true);query.setHint("Search a word or medical phrase");
         OwnerUi.styleField(query);body.addView(query);
         OwnerUi.button(body,"Search original pages",true,()->{
-            String term=query.getText().toString().trim().toLowerCase(Locale.ROOT);
+            String term = searchText(query.getText().toString());
             if(term.length()<2){query.setError("Enter at least two characters");return;}
+            location = Location.RESULTS;
             screen("Search results · "+term);
             message("Searching your personal PDF offline…");
-            File source=document();
             int version=generation;
+            File source=document();
             worker.execute(()->{
                 ArrayList<Integer> found=new ArrayList<>();
                 try(PDDocument pdf=PDDocument.load(source,MemoryUsageSetting.setupTempFileOnly())){
-                    PDFTextStripper strip=new PDFTextStripper();
-                    int first=index<0?59:START[index],last=index<0?158:END[index];
-                    for(int p=first;p<=last;p++){
-                        strip.setStartPage(p+16);strip.setEndPage(p+16);
-                        if(strip.getText(pdf).toLowerCase(Locale.ROOT).contains(term))found.add(p);
+                    int first = index < 0 ? START[0] : START[index];
+                    int last = index < 0 ? END[END.length-1] : END[index];
+                    List<String> pages = LongCaseQuestions.pages(pdf, first, last);
+                    for (int i = 0; i < pages.size(); i++) {
+                        if (searchText(pages.get(i)).contains(term)) found.add(first + i);
                     }
                     runOnUiThread(()->{if(!current(version))return;message("");
                         OwnerUi.text(body,found.size()+" matching printed pages",16,OwnerUi.TEAL,true);
@@ -408,8 +531,26 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
             });
         });
     }
-    @Override protected void onStop(){
-        super.onStop();approvedAccount="";
-        if(displayed!=null){displayed.recycle();displayed=null;}
+    @Override public void onBackPressed() {
+        if (approvedSession.isEmpty() || !approvedSession.equals(client.session())) {
+            super.onBackPressed();
+            return;
+        }
+        switch (location) {
+            case CASES: showCollections(); break;
+            case CASE: showCases(); break;
+            case ORIGINAL: case ENLARGED: case QUESTIONS: case SEARCH:
+                if (activeCase >= 0) caseMenu(activeCase);
+                else showCases();
+                break;
+            case RESULTS: searchPages(activeCase); break;
+            default: super.onBackPressed();
+        }
+    }
+
+    @Override protected void onStop() {
+        accessTimer.removeCallbacks(verifyOpenReader);
+        approvedAccount = approvedSession = "";
+        super.onStop();
     }
 }

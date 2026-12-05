@@ -2,6 +2,8 @@ package com.slashpromo.app;
 
 import org.junit.Test;
 import java.lang.reflect.Field;
+import java.util.Arrays;
+import java.util.List;
 import static org.junit.Assert.*;
 
 /** Metadata and endpoint guardrails for the first protected Long Cases review system. */
@@ -16,11 +18,24 @@ public final class LongCaseReviewTest {
         assertEquals(15,names.length);assertEquals(15,first.length);assertEquals(15,last.length);
         assertEquals("Bronchial Asthma",names[0]);
         assertEquals("Cystic Fibrosis",names[14]);
-        assertEquals(59,first[0]);assertEquals(158,last[14]);
+        assertEquals(59,first[0]);assertEquals(157,last[14]);
         for(int i=0;i<names.length;i++) {
             assertTrue(first[i]<=last[i]);
             if(i>0)assertEquals(last[i-1]+1,first[i]);
         }
+    }
+    @Test public void questionsKeepTheirOriginalPageAndDoNotAbsorbTheNextSection() {
+        List<LongCaseQuestions.Entry> entries = LongCaseQuestions.parse(Arrays.asList(
+                "Case introduction\nQ. Which printed\nmarker is visible?\nA. First line",
+                "Continued answer\nRelated Questions and Answers\nSection introduction\n"
+                        + "Q. Second prompt?\nA. Separate answer.\nRead the following topics\nExtra reading"), 61);
+        assertEquals(2, entries.size());
+        assertEquals("Which printed marker is visible?", entries.get(0).question);
+        assertEquals("First line\nContinued answer", entries.get(0).answer);
+        assertEquals(61, entries.get(0).page);
+        assertEquals("Second prompt?", entries.get(1).question);
+        assertEquals("Separate answer.", entries.get(1).answer);
+        assertEquals(62, entries.get(1).page);
     }
     @Test public void longCaseApprovalNeverAliasesShortCaseRoutes() {
         assertTrue(LongCaseService.isJsonPath(LongCaseService.ACCESS));
