@@ -141,6 +141,64 @@ public class LongCaseReaderInstrumentedTest {
         }
     }
 
+    @Test public void downloadedPracticeOpensWithoutImportingAnyBookAndAnswersStartHidden() throws Exception {
+        Context context=InstrumentationRegistry.getInstrumentation().getTargetContext();
+        AccountClient client=new AccountClient(context);
+        File directory=new File(context.getNoBackupFilesDir(),"long-cases-private-v1");
+        assertTrue(directory.isDirectory()||directory.mkdirs());
+        File original=new File(directory,ACCOUNT+"-first-edition.pdf");
+        File downloaded=new File(directory,ACCOUNT+"-respiratory-study.enc");
+        int airplane=Settings.Global.getInt(context.getContentResolver(),Settings.Global.AIRPLANE_MODE_ON,0);
+        try{
+            if(original.exists())assertTrue(original.delete());
+            ShortCaseOfflineInstrumentedTest.shell("cmd connectivity airplane-mode enable");
+            ShortCaseOfflineInstrumentedTest.awaitAirplaneNetworkShutdown((ConnectivityManager)context.getSystemService(Context.CONNECTIVITY_SERVICE));
+            client.saveSession(TOKEN);
+            LongCaseOffline offline=new LongCaseOffline(context,client);
+            offline.accept(ACCOUNT,3,TOKEN);
+            java.lang.reflect.Field names=LongCaseBookActivity.class.getDeclaredField("CASES");
+            names.setAccessible(true);
+            String[] titles=(String[])names.get(null);
+            org.json.JSONArray cases=new org.json.JSONArray();
+            for(int i=0;i<titles.length;i++)cases.put(new org.json.JSONObject()
+                    .put("id",i+1).put("title",titles[i]).put("scenario","Synthetic practice presentation")
+                    .put("reference","Synthetic reference")
+                    .put("questions",new org.json.JSONArray().put(new org.json.JSONObject()
+                            .put("question",QUESTION).put("answer",ANSWER))));
+            offline.saveStudy(ACCOUNT,TOKEN,new org.json.JSONObject().put("schema",1).put("revision",1)
+                    .put("kind","original-practice").put("system","respiratory").put("cases",cases));
+            assertTrue(downloaded.isFile());
+            try(ActivityScenario<LongCaseBookActivity> reader=ActivityScenario.launch(LongCaseBookActivity.class)){
+                awaitText(reader,"Respiratory System · 15 cases");
+                assertFalse("Prepared study must never require a personal PDF",original.exists());
+                click(reader,"Respiratory System · 15 cases");
+                click(reader,"01  Bronchial Asthma");
+                click(reader,"Read case and examiner questions");
+                awaitText(reader,QUESTION);
+                reader.onActivity(a->{
+                    assertNotNull(findText(a.body,"Synthetic practice presentation"));
+                    TextView answer=findText(a.body,ANSWER);
+                    assertNotNull(answer);
+                    assertEquals(View.GONE,answer.getVisibility());
+                    tap(a.body,"Reveal answer");
+                    assertEquals(View.VISIBLE,answer.getVisibility());
+                    tap(a.body,"Hide answer");
+                    assertEquals(View.GONE,answer.getVisibility());
+                });
+                click(reader,"Enlarge text");
+                awaitText(reader,QUESTION);
+                reader.onActivity(a->assertEquals(View.GONE,findText(a.body,ANSWER).getVisibility()));
+            }
+            offline.revoke();
+            try {offline.readStudy(ACCOUNT,TOKEN);fail("Revoked approval must not open the cache");}
+            catch(Exception expected) { }
+        }finally{
+            client.clearSession();
+            if(downloaded.exists())assertTrue(downloaded.delete());
+            if(airplane==0)ShortCaseOfflineInstrumentedTest.shell("cmd connectivity airplane-mode disable");
+        }
+    }
+
     /** Print p. 59 starts on physical PDF page 75 in the reviewed edition. */
     private static void createSyntheticBook(OutputStream output) throws IOException {
         try (PDDocument pdf = new PDDocument()) {
