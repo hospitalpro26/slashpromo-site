@@ -85,7 +85,7 @@ public class LongCaseReaderInstrumentedTest {
                         new Instrumentation.ActivityResult(Activity.RESULT_OK, selection), true);
                 try {
                     click(reader, "Import original Long Cases PDF");
-                    awaitText(reader, "Respiratory System · 15 cases");
+                    awaitText(reader, "Replace my personal PDF");
                     assertEquals("Reader must launch Android's document picker", 1, picker.getHits());
                     assertTrue("The verified PDF should be imported privately", imported.length() >= 1_000_000);
                 } finally {
@@ -197,6 +197,7 @@ public class LongCaseReaderInstrumentedTest {
     private static void tap(View root, String prefix) {
         View button = findText(root, prefix);
         assertNotNull("Missing action " + prefix, button);
+        while(!button.isClickable()&&button.getParent() instanceof View)button=(View)button.getParent();
         assertTrue("Inactive action " + prefix, button.performClick());
     }
 

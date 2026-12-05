@@ -71,5 +71,25 @@ final class LongCaseOffline {
             throw new Exception("Approval is invalid");
         return account;
     }
+    private AtomicFile studyFile(String account) throws Exception {
+        if(!account.matches("[a-f0-9]{32}"))throw new Exception("Invalid account");
+        return new AtomicFile(new File(context.getNoBackupFilesDir(),"long-cases-private-v1/"+account+"-respiratory-study.enc"));
+    }
+    private String studyBinding(String account,String token) throws Exception {
+        if(!account.equals(current(token)))throw new Exception("Offline approval required");
+        return binding(token)+":respiratory-study:"+account;
+    }
+    void saveStudy(String account,String token,JSONObject pack) throws Exception {
+        byte[] bytes=pack.toString().getBytes(StandardCharsets.UTF_8);
+        try{
+            if(bytes.length>250_000)throw new Exception("Study download too large");
+            MlcAuthorization.write(studyFile(account),MlcCrypto.encrypt(bytes,deviceKey(),studyBinding(account,token)));
+        }finally{MlcCrypto.wipe(bytes);}
+    }
+    JSONObject readStudy(String account,String token) throws Exception {
+        byte[] bytes=MlcCrypto.decrypt(MlcAuthorization.readBounded(studyFile(account),262144),deviceKey(),studyBinding(account,token));
+        try{return new JSONObject(new String(bytes,StandardCharsets.UTF_8));}
+        finally{MlcCrypto.wipe(bytes);}
+    }
     void revoke(){ticket.delete();}
 }

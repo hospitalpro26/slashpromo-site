@@ -48,7 +48,8 @@ public class LongCasePickerTest {
         try {
             finishRequest(member);
             Button choose = button(member.body, "Import original Long Cases PDF");
-            assertNotNull("Approved member must be able to choose a local PDF", choose);
+            assertNotNull("Approved member must be able to choose an optional local PDF", choose);
+            assertNotNull("The system collection is accessible without importing a PDF", findText(member.body,"Respiratory System · 15 cases"));
             assertTrue(choose.performClick());
             var request = Shadows.shadowOf(member).getNextStartedActivityForResult();
             assertEquals(Intent.ACTION_OPEN_DOCUMENT, request.intent.getAction());
@@ -84,6 +85,12 @@ public class LongCasePickerTest {
     private static void finishRequest(ShortCaseScreen screen) throws Exception {
         screen.worker.submit(() -> {}).get(10, TimeUnit.SECONDS);
         Shadows.shadowOf(Looper.getMainLooper()).idle();
+    }
+
+    private static android.widget.TextView findText(View view,String text){
+        if(view instanceof android.widget.TextView&&((android.widget.TextView)view).getText().toString().equals(text))return (android.widget.TextView)view;
+        if(view instanceof ViewGroup){ViewGroup group=(ViewGroup)view;for(int i=0;i<group.getChildCount();i++){android.widget.TextView match=findText(group.getChildAt(i),text);if(match!=null)return match;}}
+        return null;
     }
 
     private static Button button(View view, String text) {
