@@ -155,6 +155,8 @@ public class LongCaseReaderInstrumentedTest {
         File original=new File(directory,ACCOUNT+"-first-edition.pdf");
         File downloaded=new File(directory,ACCOUNT+"-respiratory-study.enc");
         File cardioDownloaded=new File(directory,ACCOUNT+"-cardiovascular-study.enc");
+        String[] newSystems={"gastroenterology","hepatobiliary","nephrology","rheumatology","neurology","endocrinology","hematology","dermatology","miscellaneous"};
+        int[] bounds={32,39,48,55,62,76,86,95,108,112};
         int airplane=Settings.Global.getInt(context.getContentResolver(),Settings.Global.AIRPLANE_MODE_ON,0);
         try{
             if(original.exists())assertTrue(original.delete());
@@ -186,6 +188,22 @@ public class LongCaseReaderInstrumentedTest {
             assertTrue(cardioDownloaded.isFile());
             assertEquals("respiratory",offline.readStudy(ACCOUNT,TOKEN).getString("system"));
             assertEquals("cardiovascular",offline.readStudy(ACCOUNT,TOKEN,"cardiovascular").getString("system"));
+            for(int group=0;group<newSystems.length;group++){
+                String id=newSystems[group];
+                org.json.JSONArray prepared=new org.json.JSONArray();
+                for(int i=bounds[group];i<bounds[group+1];i++)prepared.put(new org.json.JSONObject()
+                        .put("id",i-bounds[group]+1).put("title",titles[i]).put("scenario","Synthetic "+id+" presentation")
+                        .put("reference","Synthetic reference")
+                        .put("questions",new org.json.JSONArray().put(new org.json.JSONObject()
+                                .put("question","Synthetic "+id+" question?").put("answer","Synthetic "+id+" answer."))));
+                offline.saveStudy(ACCOUNT,TOKEN,new org.json.JSONObject().put("schema",1).put("revision",1)
+                        .put("kind","original-practice").put("system",id).put("cases",prepared));
+            }
+            for(int group=0;group<newSystems.length;group++){
+                org.json.JSONObject pack=offline.readStudy(ACCOUNT,TOKEN,newSystems[group]);
+                assertEquals(newSystems[group],pack.getString("system"));
+                assertEquals(bounds[group+1]-bounds[group],pack.getJSONArray("cases").length());
+            }
             try(ActivityScenario<LongCaseBookActivity> reader=ActivityScenario.launch(LongCaseBookActivity.class)){
                 awaitText(reader,"Respiratory System · 15 cases");
                 assertFalse("Prepared study must never require a personal PDF",original.exists());
@@ -217,9 +235,39 @@ public class LongCaseReaderInstrumentedTest {
                     TextView answer=findText(a.body,"Synthetic cardiac answer.");
                     assertNotNull(answer);assertEquals(View.GONE,answer.getVisibility());
                     tap(a.body,"Reveal answer");assertEquals(View.VISIBLE,answer.getVisibility());
+                    a.onBackPressed();a.onBackPressed();a.onBackPressed();
                 });
+                reader.onActivity(a->{
+                    String[] labels={"Gastroenterology · 7 cases","Hepatobiliary System · 9 cases",
+                        "Nephrology · 7 cases","Rheumatology · 7 cases","Neurology · 14 cases",
+                        "Endocrinology · 10 cases","Hematology · 9 cases","Dermatology · 13 cases","Miscellaneous · 4 cases"};
+                    for(String label:labels)assertNotNull(label,findText(a.body,label));
+                });
+                click(reader,"Miscellaneous · 4 cases");
+                click(reader,"01  Kala-azar");
+                click(reader,"Read case and examiner questions");
+                awaitText(reader,"Synthetic miscellaneous question?");
+                reader.onActivity(a->{
+                    TextView answer=findText(a.body,"Synthetic miscellaneous answer.");
+                    assertNotNull(answer);assertEquals(View.GONE,answer.getVisibility());
+                    tap(a.body,"Reveal answer");assertEquals(View.VISIBLE,answer.getVisibility());
+                    a.onBackPressed();a.onBackPressed();a.onBackPressed();
+                });
+                click(reader,"Search all case titles");
+                reader.onActivity(a->{
+                    android.widget.EditText field=findSearchField(a.body);
+                    assertNotNull("Cross-system title search",field);
+                    field.setText("Lupus Nephritis");
+                    tap(a.body,"Lupus Nephritis");
+                });
+                click(reader,"Read case and examiner questions");
+                awaitText(reader,"Synthetic nephrology question?");
             }
             offline.revoke();
+            for(String id:newSystems){
+                try{offline.readStudy(ACCOUNT,TOKEN,id);fail("Revoked approval opened "+id);}
+                catch(Exception expected){}
+            }
             try {offline.readStudy(ACCOUNT,TOKEN,"cardiovascular");fail("Revocation must lock both collections");}
             catch(Exception expected) { }
             try {offline.readStudy(ACCOUNT,TOKEN);fail("Revoked approval must not open the cache");}
@@ -228,6 +276,7 @@ public class LongCaseReaderInstrumentedTest {
             client.clearSession();
             if(downloaded.exists())assertTrue(downloaded.delete());
             if(cardioDownloaded.exists())assertTrue(cardioDownloaded.delete());
+            for(String id:newSystems){File cache=new File(directory,ACCOUNT+"-"+id+"-study.enc");if(cache.exists())assertTrue(cache.delete());}
             if(airplane==0)ShortCaseOfflineInstrumentedTest.shell("cmd connectivity airplane-mode disable");
         }
     }
@@ -282,6 +331,17 @@ public class LongCaseReaderInstrumentedTest {
         fail("Missing " + prefix + " in reader. Status: " + notice.get());
     }
 
+    private static android.widget.EditText findSearchField(View view){
+        if(view instanceof android.widget.EditText)return (android.widget.EditText)view;
+        if(view instanceof ViewGroup){
+            ViewGroup group=(ViewGroup)view;
+            for(int i=0;i<group.getChildCount();i++){
+                android.widget.EditText found=findSearchField(group.getChildAt(i));if(found!=null)return found;
+            }
+        }
+        return null;
+    }
+
     private static void click(ActivityScenario<LongCaseBookActivity> reader, String prefix) {
         reader.onActivity(activity -> tap(activity.body, prefix));
     }
@@ -294,7 +354,9 @@ public class LongCaseReaderInstrumentedTest {
     }
 
     private static TextView findText(View view, String prefix) {
-        if (view instanceof TextView && ((TextView) view).getText().toString().startsWith(prefix)) {
+        // The query input is also a TextView. Only match displayed labels/results, not typed text.
+        if (view instanceof TextView && !(view instanceof android.widget.EditText)
+                && ((TextView) view).getText().toString().startsWith(prefix)) {
             return (TextView) view;
         }
         if (view instanceof ViewGroup) {

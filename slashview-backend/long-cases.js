@@ -1,3 +1,5 @@
+import {additionalPractice} from "./long-case-expansion.js";
+
 // Independently authored study prompts aligned to the Respiratory case index; not a reproduction of the textbook.
 const respiratoryPractice = {
  "schema": 1,
@@ -1042,6 +1044,8 @@ const cardiovascularPractice = {
  ]
 };
 
+const studyCollections = {respiratory:respiratoryPractice, cardiovascular:cardiovascularPractice, ...additionalPractice};
+
 export async function longCases(req, env, account, isOwner, helpers) {
  const {json, readJson, limited, random, digest} = helpers;
  const db = env.DB;
@@ -1075,10 +1079,11 @@ export async function longCases(req, env, account, isOwner, helpers) {
   if (latest.status === 'pending' || latest.status === 'approved') return json(latest);
   return json({error:'This code is unavailable for your account.'},403);
  }
- if (path === memberPath + '/study/respiratory' || path === memberPath + '/study/cardiovascular') {
+ const studyMatch = /^\/v1\/long-cases\/study\/([a-z-]+)$/.exec(path);
+ if (studyMatch && Object.prototype.hasOwnProperty.call(studyCollections,studyMatch[1])) {
   if (req.method !== 'GET') return wrongMethod();
   if ((await current()).status !== 'approved') return json({error:'Owner approval required'},403);
-  return json(path.endsWith('/cardiovascular') ? cardiovascularPractice : respiratoryPractice);
+  return json(studyCollections[studyMatch[1]]);
  }
  if (path !== ownerPath && !path.startsWith(ownerPath + '/')) return json({error:'Not found'},404);
  if (!isOwner) return json({error:'Forbidden'},403);

@@ -51,24 +51,115 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         "Atrial Septal Defect (ASD)",
         "Patent Ductus Arteriosus (PDA)",
         "Coarctation of Aorta",
-        "Hypertrophic Cardiomyopathy"
+        "Hypertrophic Cardiomyopathy",
+        "Chronic Duodenal Ulcer",
+        "Chronic Duodenal Ulcer with Pyloric Stenosis",
+        "Carcinoma of the Stomach",
+        "Carcinoma Head of the Pancreas",
+        "Inflammatory Bowel Disease",
+        "Ileocecal Tuberculosis",
+        "Carcinoma of Colon",
+        "Obstructive Jaundice",
+        "Acute Viral Hepatitis",
+        "Chronic Liver Disease (Cirrhosis of Liver)",
+        "Liver Abscess",
+        "Primary Biliary Cirrhosis",
+        "Hepatoma",
+        "Secondaries in the Liver",
+        "Hemochromatosis",
+        "Budd-Chiari Syndrome",
+        "Nephrotic Syndrome",
+        "Post-Streptococcal Glomerulonephritis",
+        "Polycystic Kidney Disease",
+        "Chronic Kidney Disease (Diabetic Nephropathy)",
+        "Hypertension with Chronic Kidney Disease",
+        "Lupus Nephritis",
+        "Pyrexia of Unknown Origin in Hemodialysis Patient",
+        "Systemic Lupus Erythematosus",
+        "Rheumatoid Arthritis",
+        "Dermatomyositis",
+        "Ankylosing Spondylitis",
+        "Systemic Sclerosis",
+        "Juvenile Idiopathic Arthritis",
+        "Hemophilic Arthritis",
+        "Parkinsonism",
+        "Motor Neuron Disease",
+        "Multiple Sclerosis",
+        "Cerebrovascular Disease",
+        "Friedreich’s Ataxia",
+        "Peripheral Neuropathy",
+        "Guillain-Barré Syndrome",
+        "Chronic Inflammatory Demyelinating Polyneuropathy",
+        "Myasthenia Gravis",
+        "Spastic Paraplegia (Cord Compression)",
+        "Transverse Myelitis",
+        "Myopathy",
+        "Wilson’s Disease",
+        "Intracranial Space Occupying Lesion",
+        "Hypothyroidism",
+        "Graves’ Disease (with Thyrotoxicosis)",
+        "Cushing’s Syndrome",
+        "Addison’s Disease",
+        "Hypopituitarism (due to Sheehan’s Syndrome)",
+        "Acromegaly",
+        "Diabetes Mellitus",
+        "Obesity",
+        "Short Stature",
+        "Multiple Endocrine Neoplasia",
+        "Chronic Myeloid Leukemia",
+        "Chronic Lymphatic Leukemia",
+        "Lymphoma",
+        "Aplastic Anemia",
+        "Hereditary Hemolytic Anemia",
+        "Idiopathic Thrombocytopenic Purpura",
+        "Henoch-Schönlein Purpura",
+        "Hemophilia",
+        "Anemia",
+        "Exfoliative Dermatitis or Erythroderma",
+        "Psoriasis",
+        "Darier’s Disease or Keratosis Follicularis",
+        "Post Kala-Azar Dermal Leishmaniasis",
+        "Lepromatous Leprosy",
+        "Pityriasis Rubra Pilaris",
+        "Pemphigus Vulgaris",
+        "Bullous Pemphigoid",
+        "Lichen Planus",
+        "Arsenicosis",
+        "Leg Ulcer (Venous Ulcer)",
+        "Leukocytoclastic Vasculitis (Small Vessel Vasculitis)",
+        "Erythema Nodosum",
+        "Kala-azar",
+        "Pyrexia of Unknown Origin",
+        "Takayasu’s Disease",
+        "Pyrexia of Unknown Origin (HIV/AIDS)"
     };
-    private static final int[] START={59,72,77,84,89,94,99,109,114,123,132,139,143,147,154,162,175,181,183,189,196,199,208,217,224,231,235,240,244,248,252,257};
-    private static final int[] END={71,76,83,88,93,98,108,113,122,131,138,142,146,153,157,174,180,182,188,195,198,207,216,223,230,234,239,243,247,251,256,260};
+    private static final int[] START={59,72,77,84,89,94,99,109,114,123,132,139,143,147,154,162,175,181,183,189,196,199,208,217,224,231,235,240,244,248,252,257,263,271,274,279,283,293,296,305,311,320,338,343,348,353,356,361,367,374,379,384,396,401,404,409,421,434,441,448,455,460,469,479,487,495,507,511,518,524,527,533,542,546,554,558,565,573,583,591,597,601,608,619,623,627,633,638,642,651,655,660,668,672,677,687,695,707,715,721,733,740,748,753,759,763,767,771,777,785,790,793};
+    private static final int[] END={71,76,83,88,93,98,108,113,122,131,138,142,146,153,157,174,180,182,188,195,198,207,216,223,230,234,239,243,247,251,256,260,270,273,278,282,292,295,302,310,319,337,342,347,352,355,360,364,373,378,383,395,400,403,406,420,433,440,447,454,459,466,478,486,494,506,510,517,523,526,532,541,545,553,557,562,572,582,590,596,600,607,618,622,626,630,637,641,650,654,659,667,671,676,683,694,706,714,720,732,739,747,752,758,762,766,770,774,784,789,792,805};
     private static final int CARDIO_START=15;
     private enum SystemGroup {
         RESPIRATORY("respiratory","Respiratory",0,CARDIO_START,R.drawable.sc_lung,LongCaseService.RESPIRATORY),
-        CARDIOVASCULAR("cardiovascular","Cardiovascular",CARDIO_START,CASES.length,R.drawable.sc_heart,LongCaseService.CARDIOVASCULAR);
+        CARDIOVASCULAR("cardiovascular","Cardiovascular",CARDIO_START,32,R.drawable.sc_heart,LongCaseService.CARDIOVASCULAR),
+        GASTROENTEROLOGY("gastroenterology","Gastroenterology",32,39,R.drawable.sc_gut,LongCaseService.studyPath("gastroenterology")),
+        HEPATOBILIARY("hepatobiliary","Hepatobiliary",39,48,R.drawable.sc_liver,LongCaseService.studyPath("hepatobiliary")),
+        NEPHROLOGY("nephrology","Nephrology",48,55,R.drawable.sc_kidney,LongCaseService.studyPath("nephrology")),
+        RHEUMATOLOGY("rheumatology","Rheumatology",55,62,R.drawable.sc_joint,LongCaseService.studyPath("rheumatology")),
+        NEUROLOGY("neurology","Neurology",62,76,R.drawable.sc_neuron,LongCaseService.studyPath("neurology")),
+        ENDOCRINOLOGY("endocrinology","Endocrinology",76,86,R.drawable.sc_thyroid,LongCaseService.studyPath("endocrinology")),
+        HEMATOLOGY("hematology","Hematology",86,95,R.drawable.sc_blood,LongCaseService.studyPath("hematology")),
+        DERMATOLOGY("dermatology","Dermatology",95,108,R.drawable.sc_skin,LongCaseService.studyPath("dermatology")),
+        MISCELLANEOUS("miscellaneous","Miscellaneous",108,112,R.drawable.sc_clinical,LongCaseService.studyPath("miscellaneous"));
         final String id,label,path;final int first,end,icon;
         SystemGroup(String id,String label,int first,int end,int icon,String path){
             this.id=id;this.label=label;this.first=first;this.end=end;this.icon=icon;this.path=path;
         }
         int count(){return end-first;}
         boolean contains(int index){return index>=first&&index<end;}
-        static SystemGroup of(int index){return index>=CARDIO_START?CARDIOVASCULAR:RESPIRATORY;}
+        String display(){return this==RESPIRATORY||this==CARDIOVASCULAR||this==HEPATOBILIARY?label+" System":label;}
+        static SystemGroup of(int index){for(SystemGroup group:values())if(group.contains(index))return group;throw new IllegalArgumentException("Invalid long case");}
+        static SystemGroup fromId(String id){for(SystemGroup group:values())if(group.id.equals(id))return group;return RESPIRATORY;}
     }
     private SystemGroup system=SystemGroup.RESPIRATORY;
-    private enum Location { HOME, CASES, CASE, ORIGINAL, ENLARGED, QUESTIONS, SEARCH, RESULTS, STUDY, STUDY_SEARCH, DOWNLOADS }
+    private enum Location { HOME, CASES, CASE, ORIGINAL, ENLARGED, QUESTIONS, SEARCH, RESULTS, STUDY, STUDY_SEARCH, COLLECTION_SEARCH, DOWNLOADS }
     private Location location = Location.HOME;
     private String navigationAccount = "";
     private String approvedAccount = "";
@@ -134,7 +225,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
             printedPage = saved.getInt("printedPage", START[0]);
             largeStudy = saved.getBoolean("largeStudy",false);
             studyQuestion = saved.getInt("studyQuestion",0);
-            system = saved.getBoolean("cardio",false)?SystemGroup.CARDIOVASCULAR:SystemGroup.RESPIRATORY;
+            system=SystemGroup.fromId(saved.getString("system",saved.getBoolean("cardio",false)?"cardiovascular":"respiratory"));
         }
     }
 
@@ -148,7 +239,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         state.putInt("printedPage", printedPage);
         state.putBoolean("largeStudy",largeStudy);
         state.putInt("studyQuestion",studyQuestion);
-        state.putBoolean("cardio",system==SystemGroup.CARDIOVASCULAR);
+        state.putString("system",system.id);
     }
 
     @Override void refresh() {
@@ -210,6 +301,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
             location = Location.HOME;
             activeCase = -1;
             navigationAccount = account;
+            system=SystemGroup.RESPIRATORY;
         }
         if (!account.equals(pickerAccount)) {
             boolean discardedSelection = pendingSource != null;
@@ -233,7 +325,8 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
                 default: break;
             }
         }
-        if (location == Location.STUDY_SEARCH) searchStudy();
+        if (location == Location.COLLECTION_SEARCH) searchCollectionIndex();
+        else if (location == Location.STUDY_SEARCH) searchStudy();
         else if (location == Location.DOWNLOADS) downloads();
         else if ((location == Location.SEARCH || location == Location.RESULTS) && personal) searchPages(activeCase);
         else if (location == Location.CASES) showCases();
@@ -289,7 +382,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
     private void showCollections(){
         location=Location.HOME;activeCase=-1;
         styledScreen(BOOK,"Exam");
-        OwnerUi.text(body,"2 systems · 32 clinical long cases",15,OwnerUi.MUTED,false);
+        OwnerUi.text(body,SystemGroup.values().length+" systems · "+CASES.length+" clinical long cases · "+(CASES.length*6)+" practice questions",15,OwnerUi.MUTED,false);
         OwnerUi.gap(body,12);
         int last=getPreferences(MODE_PRIVATE).getInt(studyKey("case"),-1);
         if(last>=0&&last<CASES.length){
@@ -297,26 +390,55 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
             ShortCaseLibraryUi.resume(body,CASES[index],()->preparedCase(index,false,getPreferences(MODE_PRIVATE).getInt(studyKey("question."+index),0)));
             OwnerUi.gap(body,12);
         }
-        ShortCaseLibraryUi.searchAction(body,"Search the Respiratory collection",()->{system=SystemGroup.RESPIRATORY;searchStudy();});
-        OwnerUi.gap(body,8);
-        ShortCaseLibraryUi.searchAction(body,"Search the Cardiovascular collection",()->{system=SystemGroup.CARDIOVASCULAR;searchStudy();});
+        ShortCaseLibraryUi.searchAction(body,"Search all case titles",this::searchCollectionIndex);
         OwnerUi.gap(body,14);
         ShortCaseLibraryUi.title(body,"System collections",23);
         LinearLayout rows=ShortCaseLibraryUi.rows(body);
         for(SystemGroup group:SystemGroup.values()){
-            ShortCaseLibraryUi.row(rows,group.label+" System · "+group.count()+" cases","Read prepared cases, presentations and viva questions",
-                group.icon,ShortCaseLibraryUi.tint(group.icon),group==SystemGroup.RESPIRATORY?"01":"02",()->{system=group;showCases();});
+            ShortCaseLibraryUi.row(rows,group.display()+" · "+group.count()+" cases",(group.count()*6)+" practice questions · clinical presentations",
+                group.icon,ShortCaseLibraryUi.tint(group.icon),String.format(Locale.ROOT,"%02d",group.ordinal()+1),()->{system=group;showCases();});
         }
         OwnerUi.gap(body,14);
         ShortCaseLibraryUi.title(body,"Study tools",22);
         LinearLayout tools=ShortCaseLibraryUi.rows(body);
-        ShortCaseLibraryUi.row(tools,"Downloads","Save either system collection for offline use",R.drawable.sc_collections,0xffe6f2fa,"",this::downloads);
+        ShortCaseLibraryUi.row(tools,"Downloads","Download individual system collections for offline use",R.drawable.sc_collections,0xffe6f2fa,"",this::downloads);
         OwnerUi.gap(body,14);
         OwnerUi.text(body,"Prepared clinical practice · independently written; not the textbook's original questions or print.",14,OwnerUi.MUTED,false);
         OwnerUi.gap(body,8);
         OwnerUi.text(body,"Optional: original ABM Abdullah first-edition reference",14,OwnerUi.MUTED,true);
         OwnerUi.button(body,document().isFile()?"Replace my personal PDF":"Import original Long Cases PDF",false,this::pickSource);
-        OwnerUi.text(body,"The personal PDF is optional and stays on this device. Other systems remain pending your review.",13,OwnerUi.MUTED,false);
+        OwnerUi.text(body,"The personal PDF is optional and stays on this device. All eleven clinical systems are included.",13,OwnerUi.MUTED,false);
+    }
+    private void searchCollectionIndex(){
+        location=Location.COLLECTION_SEARCH;activeCase=-1;
+        styledScreen("Search Long Cases","Long Cases");
+        LinearLayout results=ShortCaseLibraryUi.rows(body);
+        OwnerUi.text(results,"Enter a case name or system. Search within each system for question and answer text.",14,OwnerUi.MUTED,false);
+        ShortCaseLibraryUi.filter(body,"Search all 112 case titles","",query->{
+            results.removeAllViews();
+            String term=searchText(query);
+            if(term.isEmpty()){
+                OwnerUi.text(results,"Enter a case name or system. Search within each system for question and answer text.",14,OwnerUi.MUTED,false);
+                return;
+            }
+            int matches=0;
+            for(SystemGroup group:SystemGroup.values()){
+                if(searchText(group.display()).contains(term)){
+                    ShortCaseLibraryUi.row(results,group.display(),group.count()+" cases",group.icon,ShortCaseLibraryUi.tint(group.icon),"",()->{system=group;showCases();});
+                    matches++;
+                }
+                for(int i=group.first;i<group.end;i++){
+                    if(!searchText(CASES[i]).contains(term))continue;
+                    final int index=i;
+                    ShortCaseLibraryUi.row(results,CASES[index],group.display(),group.icon,ShortCaseLibraryUi.tint(group.icon),"",()->caseMenu(index));
+                    matches++;
+                }
+            }
+            if(matches==0)OwnerUi.text(results,"No matching cases",14,OwnerUi.MUTED,false);
+        });
+        OwnerUi.gap(body,10);
+        // The filter helper adds its field to body; move the results below it.
+        if(results.getParent()==body){body.removeView(results);body.addView(results);}
     }
     private void pickSource(){
         if (approvedSession.isEmpty() || !approvedSession.equals(client.session())
@@ -397,7 +519,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
     private void showCases(){
         activeCase=-1;location=Location.CASES;
         final SystemGroup group=system;
-        styledScreen(group.label+" System","Long Cases");
+        styledScreen(group.display(),"Long Cases");
         OwnerUi.text(body,group.count()+" cases · presentation, examination and viva practice",15,OwnerUi.MUTED,false);
         OwnerUi.gap(body,10);
         int saved=getPreferences(MODE_PRIVATE).getInt(studyKey("case."+group.id),
@@ -503,7 +625,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         for(SystemGroup group:SystemGroup.values()){
             LinearLayout card=OwnerUi.card(body);
             boolean saved=cachedStudy(group)!=null;
-            OwnerUi.text(card,group.label+" System · "+(saved?"Downloaded":"Available to download"),18,OwnerUi.INK,true);
+            OwnerUi.text(card,group.display()+" · "+(saved?"Downloaded":"Available to download"),18,OwnerUi.INK,true);
             OwnerUi.text(card,group.count()+" cases · "+(group.count()*6)+" original practice questions · separate from your app update.",14,OwnerUi.MUTED,false);
             OwnerUi.button(card,saved?"Refresh "+group.label+" collection":"Download "+group.label+" collection",true,()->loadStudy(group,true,pack->downloads()));
             if(saved)OwnerUi.button(card,"Open downloaded "+group.label,false,()->{system=group;showCases();});
@@ -711,7 +833,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         location = Location.SEARCH;
         activeCase = index;
         final SystemGroup group=index<0?system:SystemGroup.of(index);
-        screen(index<0?"Search "+group.label+" System":"Search · "+CASES[index]);
+        screen(index<0?"Search "+group.display():"Search · "+CASES[index]);
         EditText query=new EditText(this);query.setSingleLine(true);query.setHint("Search a word or medical phrase");
         OwnerUi.styleField(query);body.addView(query);
         OwnerUi.button(body,"Search original pages",true,()->{
@@ -752,7 +874,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
             return;
         }
         switch (location) {
-            case CASES: case DOWNLOADS: case STUDY_SEARCH: showCollections(); break;
+            case CASES: case DOWNLOADS: case STUDY_SEARCH: case COLLECTION_SEARCH: showCollections(); break;
             case STUDY: caseMenu(activeCase); break;
             case CASE: showCases(); break;
             case ORIGINAL: case ENLARGED: case QUESTIONS: case SEARCH:

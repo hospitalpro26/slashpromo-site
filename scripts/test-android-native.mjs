@@ -148,6 +148,7 @@ console.log("PASS reader navigation and annotation structural checks");
 for(const marker of ["Freehand pen","saveInk()","pageThumbnails","Browse page thumbnails"])assert(library.includes(marker),marker);
 
 await import('./test-long-case-source-questions.mjs');
+await import('./test-long-case-expansion.mjs');
 
 const examIndex = read("android/app/src/main/java/com/slashpromo/app/ExamMenuView.java");
 assert(!examIndex.includes('section(R.drawable.exam_clinical, "FCPS-II Clinical"'),"Deprecated clinical tile must not appear on Exam");
