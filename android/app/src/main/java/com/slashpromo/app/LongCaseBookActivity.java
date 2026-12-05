@@ -221,6 +221,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         OwnerUi.text(card,"RESPIRATORY · CASE "+(index+1)+" / 15",14,OwnerUi.TEAL,true);
         OwnerUi.text(card,CASES[index],22,OwnerUi.INK,true);
         OwnerUi.text(card,"Original printed pages "+START[index]+"–"+END[index],14,OwnerUi.MUTED,false);
+        OwnerUi.text(body,"Historical 2013 textbook. Verify diagnostic and treatment recommendations against current guidelines before patient care.",14,OwnerUi.MUTED,false);
         final int resume=getPreferences(MODE_PRIVATE).getInt("longcase."+approvedAccount+".page."+index,START[index]);
         OwnerUi.button(body,"Original print · page-by-page",true,()->originalPage(index,Math.max(START[index],Math.min(END[index],resume))));
         OwnerUi.button(body,"Enlarged print · readable text",false,()->enlargedPage(index,START[index]));

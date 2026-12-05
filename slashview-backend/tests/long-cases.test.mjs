@@ -40,7 +40,7 @@ test('Long Cases codes are account-bound, single-use and independently approved'
 
 test('Long Cases owner and member endpoints require verified installation and active membership',async t=>{
  const {db,env,member}=setup();t.after(()=>db.close());
- const owner=await member('owner@example.test');
+ const owner=await member('owner@example.test',{persistent:0});
  const expired=await member('expired@example.test',{trialUntil:'2001-01-01T00:00:00Z'});
  assert.equal((await call(env,ownerApi,undefined,{Authorization:owner.auth.Authorization})).status,403);
  assert.equal((await call(env,memberApi+'/access',undefined,expired.auth)).status,403);
