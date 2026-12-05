@@ -684,7 +684,8 @@ public final class LibraryActivity extends Activity {
         menu.sections(this::toacsMenu, () -> startActivity(new Intent(this, ShortCaseBookActivity.class)),
                 () -> startActivity(new Intent(this, LongCaseBookActivity.class)),
                 this::diagnosticCriteria, this::tuberculosisMenu, this::hepatologyMenu,
-                () -> startActivity(new Intent(this, OxfordClinicalActivity.class)));
+                () -> startActivity(new Intent(this, OxfordClinicalActivity.class)),
+                () -> startActivity(new Intent(this, CmdtActivity.class)));
     }
 
     private void clinicalMenu() {

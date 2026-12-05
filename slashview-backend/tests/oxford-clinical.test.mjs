@@ -1,8 +1,9 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {setup,call} from './account-fixture.mjs';
-const root='/v1/oxford-clinical',ownerApi='/v1/owner/oxford-clinical';
-test('Oxford Clinical uses a separate account-bound one-time code and owner approval',async t=>{
+for (const [slug,table,otherBook] of [['oxford-clinical','oxford_clinical_access','cmdt-2026'],['cmdt-2026','cmdt_2026_access','oxford-clinical']]) {
+const root='/v1/'+slug,ownerApi='/v1/owner/'+slug;
+test(slug+' uses a separate account-bound one-time code and owner approval',async t=>{
  const {db,env,member}=setup();t.after(()=>db.close());
  const owner=await member('owner@example.test'),reader=await member('oxford@example.test'),other=await member('other@example.test',{persistent:0});
  const action=(op,rev,auth=owner.auth)=>call(env,ownerApi+'/'+op,{accountId:reader.id,expectedRevision:rev},auth);
@@ -15,15 +16,18 @@ test('Oxford Clinical uses a separate account-bound one-time code and owner appr
  assert.equal((await action('issue',0,reader.auth)).status,403);
  const long=(await call(env,'/v1/owner/long-cases/issue',{accountId:reader.id,expectedRevision:0},owner.auth)).body.code;
  assert.equal((await redeem(long,reader.auth)).status,403);
+ const otherBookCode=(await call(env,'/v1/owner/'+otherBook+'/issue',{accountId:reader.id,expectedRevision:0},owner.auth)).body.code;
+ assert.equal((await redeem(otherBookCode,reader.auth)).status,403);
  const code=(await action('issue',0)).body.code;
  assert.match(code,/^([A-F0-9]{4}-){7}[A-F0-9]{4}$/);
  assert.equal((await action('approve',1)).status,409);
  assert.equal((await redeem(code,other.auth)).status,403);
  assert.equal((await redeem(code,reader.auth)).body.status,'pending');
- assert.equal(db.prepare('SELECT code_hash FROM oxford_clinical_access WHERE account_id=?').get(reader.id).code_hash,null);
+ assert.equal(db.prepare('SELECT code_hash FROM '+table+' WHERE account_id=?').get(reader.id).code_hash,null);
  assert.equal((await call(env,ownerApi+'?status=pending',undefined,owner.auth)).body.accounts[0].id,reader.id);
  assert.equal((await action('approve',2)).body.status,'approved');
  assert.equal((await access(reader.auth)).body.accountId,reader.id);
+ assert.equal((await call(env,'/v1/'+otherBook+'/access',undefined,reader.auth)).body.status,'issued');
  assert.equal((await access(other.auth)).body.status,'locked');
  assert.equal((await call(env,'/v1/long-cases/access',undefined,reader.auth)).body.status,'issued');
  assert.equal((await call(env,'/v1/short-cases/access',undefined,reader.auth)).body.status,'locked');
@@ -34,3 +38,4 @@ test('Oxford Clinical uses a separate account-bound one-time code and owner appr
  env.REVIEW_ADMIN_ENABLED='false';
  assert.equal((await call(env,ownerApi,undefined,owner.auth)).status,403);
 });
+}

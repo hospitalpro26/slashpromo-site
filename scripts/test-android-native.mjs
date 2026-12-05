@@ -156,7 +156,7 @@ assert(examIndex.includes('Short Cases in Clinical Medicine') && examIndex.inclu
 assert(library.includes('private void clinicalMenu()') && library.includes('private void longCasesMenu()'),"Existing clinical study material is retained");
 console.log("PASS Exam menu clinical tile removal without content deletion");
 
-const oxford=read("android/app/src/main/java/com/slashpromo/app/OxfordClinicalActivity.java");
+const oxford=read("android/app/src/main/java/com/slashpromo/app/OxfordClinicalActivity.java")+read("android/app/src/main/java/com/slashpromo/app/BookApprovalActivity.java");
 const oxfordIndex=read("android/app/src/main/java/com/slashpromo/app/OxfordClinicalIndex.java");
 const oxfordPdf=read("android/app/src/main/java/com/slashpromo/app/OxfordClinicalPdf.java");
 assert(manifest.includes('android:name=".OxfordClinicalActivity" android:exported="false"'));

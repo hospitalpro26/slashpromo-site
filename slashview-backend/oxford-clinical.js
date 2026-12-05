@@ -1,15 +1,17 @@
-// Independent Oxford Handbook access only. No textbook content is served or uploaded.
-export async function oxfordClinical(req, env, account, isOwner, helpers) {
+// Independent, owner-issued book access. Only these two server-defined tables are used.
+export async function oxfordClinical(req, env, account, isOwner, helpers, cmdt = false) {
  const {json, readJson, limited, random, digest} = helpers;
  const db = env.DB;
  const url = new URL(req.url);
  const path = url.pathname;
- const ownerPath = '/v1/owner/oxford-clinical';
- const memberPath = '/v1/oxford-clinical';
+ const slug = cmdt ? 'cmdt-2026' : 'oxford-clinical';
+ const table = cmdt ? 'cmdt_2026_access' : 'oxford_clinical_access';
+ const ownerPath = '/v1/owner/' + slug;
+ const memberPath = '/v1/' + slug;
  const idPattern = /^[a-f0-9]{32}$/;
  const unavailable = () => json({error:'Book access changed. Refresh and try again.'},409);
  const wrongMethod = () => json({error:'Method not allowed'},405);
- const current = async () => await db.prepare('SELECT status,revision FROM oxford_clinical_access WHERE account_id=?')
+ const current = async () => await db.prepare(`SELECT status,revision FROM ${table} WHERE account_id=?`)
   .bind(account.id).first() || {status:'locked', revision:0};
 
  if (path === memberPath + '/access') {
@@ -21,11 +23,11 @@ export async function oxfordClinical(req, env, account, isOwner, helpers) {
   if (req.method !== 'POST') return wrongMethod();
   const state = await current();
   if (state.status === 'pending' || state.status === 'approved') return json(state);
-  if (await limited(db,'oxford-clinical-code:'+account.id,10,900)) return json({error:'Too many attempts. Try again in 15 minutes.'},429);
+  if (await limited(db,slug+'-code:'+account.id,10,900)) return json({error:'Too many attempts. Try again in 15 minutes.'},429);
   const body = await readJson(req,512);
   const code = typeof body?.code === 'string' ? body.code.replace(/[ -]/g,'').toLowerCase() : '';
   if (!idPattern.test(code)) return json({error:'Enter the personal code issued for your account.'},400);
-  const result = await db.prepare("UPDATE oxford_clinical_access SET status='pending', code_hash=NULL, revision=revision+1, updated_at=?, updated_by=? WHERE account_id=? AND status='issued' AND code_hash=? RETURNING status,revision")
+  const result = await db.prepare(`UPDATE ${table} SET status='pending', code_hash=NULL, revision=revision+1, updated_at=?, updated_by=? WHERE account_id=? AND status='issued' AND code_hash=? RETURNING status,revision`)
    .bind(new Date().toISOString(),account.id,account.id,await digest(code)).first();
   if (result) return json(result);
   const latest = await current();
@@ -42,7 +44,7 @@ export async function oxfordClinical(req, env, account, isOwner, helpers) {
   if (query.length > 150 || (after && !idPattern.test(after)) || !['','locked','issued','pending','approved','revoked'].includes(status))
    return json({error:'Invalid member filter'},400);
   const rows = await db.prepare(`SELECT a.id,a.name,a.email,COALESCE(b.status,'locked') AS status,COALESCE(b.revision,0) AS revision
-   FROM accounts a LEFT JOIN oxford_clinical_access b ON b.account_id=a.id
+   FROM accounts a LEFT JOIN ${table} b ON b.account_id=a.id
    WHERE a.status='approved' AND a.email_verified_at IS NOT NULL AND a.id>?
     AND (?='' OR instr(lower(a.name),lower(?))>0 OR instr(lower(a.email),lower(?))>0)
     AND (?='' OR COALESCE(b.status,'locked')=?)
@@ -52,7 +54,7 @@ export async function oxfordClinical(req, env, account, isOwner, helpers) {
  const action = path.slice(ownerPath.length+1);
  if (!['issue','approve','revoke'].includes(action)) return json({error:'Not found'},404);
  if (req.method !== 'POST') return wrongMethod();
- if (await limited(db,'oxford-clinical-owner:'+account.id,120,600)) return json({error:'Too many changes. Try again later.'},429);
+ if (await limited(db,slug+'-owner:'+account.id,120,600)) return json({error:'Too many changes. Try again later.'},429);
  const body = await readJson(req,1024);
  if (!body || !idPattern.test(body.accountId || '') || !Number.isSafeInteger(body.expectedRevision) || body.expectedRevision < 0)
   return json({error:'Select an account and refresh its book status.'},400);
@@ -64,15 +66,15 @@ export async function oxfordClinical(req, env, account, isOwner, helpers) {
   const secret = random(16);
   const codeHash = await digest(secret);
   const changed = revision === 0
-   ? await db.prepare("INSERT INTO oxford_clinical_access(account_id,status,code_hash,revision,updated_at,updated_by) SELECT ?,'issued',?,1,?,? WHERE "+eligible+" ON CONFLICT(account_id) DO NOTHING RETURNING status,revision")
+   ? await db.prepare(`INSERT INTO ${table}(account_id,status,code_hash,revision,updated_at,updated_by) SELECT ?,'issued',?,1,?,? WHERE `+eligible+" ON CONFLICT(account_id) DO NOTHING RETURNING status,revision")
      .bind(target,codeHash,timestamp,account.id,target).first()
-   : await db.prepare("UPDATE oxford_clinical_access SET status='issued',code_hash=?,revision=revision+1,updated_at=?,updated_by=? WHERE account_id=? AND revision=? AND status IN ('issued','revoked') AND "+eligible+" RETURNING status,revision")
+   : await db.prepare(`UPDATE ${table} SET status='issued',code_hash=?,revision=revision+1,updated_at=?,updated_by=? WHERE account_id=? AND revision=? AND status IN ('issued','revoked') AND `+eligible+" RETURNING status,revision")
      .bind(codeHash,timestamp,account.id,target,revision,target).first();
   return changed ? json({...changed,code:secret.toUpperCase().match(/.{4}/g).join('-')}) : unavailable();
  }
  const nextState = action === 'approve' ? 'approved' : 'revoked';
  const allowed = action === 'approve' ? "status='pending'" : "status IN ('issued','pending','approved')";
- const changed = await db.prepare('UPDATE oxford_clinical_access SET status=?,code_hash=NULL,revision=revision+1,updated_at=?,updated_by=? WHERE account_id=? AND revision=? AND '+allowed+' AND '+eligible+' RETURNING status,revision')
+ const changed = await db.prepare(`UPDATE ${table} SET status=?,code_hash=NULL,revision=revision+1,updated_at=?,updated_by=? WHERE account_id=? AND revision=? AND `+allowed+' AND '+eligible+' RETURNING status,revision')
   .bind(nextState,timestamp,account.id,target,revision,target).first();
  return changed ? json(changed) : unavailable();
 }
