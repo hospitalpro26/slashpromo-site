@@ -53,6 +53,7 @@ public class CmdtReaderInstrumentedTest {
             CmdtMcqBank.install(context,ACCOUNT,quizFixture(CmdtMcqBank.Subject.CARDIO));
             CmdtMcqBank.install(context,ACCOUNT,CmdtMcqBank.Subject.LUNG,quizFixture(CmdtMcqBank.Subject.LUNG));
             CmdtMcqBank.install(context,ACCOUNT,CmdtMcqBank.Subject.HEME,quizFixture(CmdtMcqBank.Subject.HEME));
+            CmdtMcqBank.install(context,ACCOUNT,CmdtMcqBank.Subject.GI,quizFixture(CmdtMcqBank.Subject.GI));
             assertNull(CmdtMcqBank.load(context,"f123456789abcdef0123456789abcdef"));
             try(ActivityScenario<CmdtActivity> app=ActivityScenario.launch(CmdtActivity.class)){
                 app.onActivity(a->a.getPreferences(0).edit().remove("cmdt."+ACCOUNT+".mcq.cardio.v1.answer.0").apply());
@@ -69,6 +70,10 @@ public class CmdtReaderInstrumentedTest {
                 tap(app,"Hematology MCQs");tap(app,"Synthetic set 1");await(app,"Hematology item 1");
                 app.onActivity(a->assertNull(find(a.body,"Synthetic explanation")));
                 tap(app,"B. Two");await(app,"Correct · B. Two");app.recreate();await(app,"Correct · B. Two");
+                app.onActivity(CmdtActivity::onBackPressed);app.onActivity(CmdtActivity::onBackPressed);
+                tap(app,"Gastroenterology & Hepatology MCQs");tap(app,"Synthetic set 1");await(app,"Gastroenterology & Hepatology item 1");
+                app.onActivity(a->assertNull(find(a.body,"Synthetic explanation")));
+                tap(app,"B. Two");app.recreate();await(app,"Correct · B. Two");
                 app.onActivity(CmdtActivity::onBackPressed);app.onActivity(CmdtActivity::onBackPressed);
                 tap(app,"Pulmonology collection");tap(app,"Pulmonary Disorders");tap(app,"Asthma");
                 await(app,"Synthetic asthma note");
@@ -160,7 +165,7 @@ public class CmdtReaderInstrumentedTest {
             org.json.JSONArray items=new org.json.JSONArray();
             for(int n=0;n<25;n++){
                 int id=s*25+n+1;
-                items.put(new org.json.JSONObject().put("id",id).put("stem",(subject==CmdtMcqBank.Subject.CARDIO?"Synthetic item ":subject==CmdtMcqBank.Subject.LUNG?"Respiratory item ":"Hematology item ")+id)
+                items.put(new org.json.JSONObject().put("id",id).put("stem",(subject==CmdtMcqBank.Subject.CARDIO?"Synthetic item ":subject==CmdtMcqBank.Subject.LUNG?"Respiratory item ":subject.label+" item ")+id)
                         .put("options",new org.json.JSONArray().put("One").put("Two").put("Three").put("Four"))
                         .put("answer",1).put("why","Synthetic explanation").put("page",subject.first).put("source",""));
             }

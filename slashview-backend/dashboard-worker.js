@@ -4054,7 +4054,8 @@ const oxfordClinical = (() => {
 const questionBanks = new Map([
  ['/v1/cmdt-2026/mcqs/cardiovascular/v1',['cardiovascular','Cardiovascular medicine']],
  ['/v1/cmdt-2026/mcqs/pulmonology/v1',['pulmonology','Pulmonology']],
- ['/v1/cmdt-2026/mcqs/hematology/v1',['hematology','Hematology']]
+ ['/v1/cmdt-2026/mcqs/hematology/v1',['hematology','Hematology']],
+ ['/v1/cmdt-2026/mcqs/gastroenterology/v1',['gastroenterology','Gastroenterology & hepatology']]
 ]);
 async function oxfordClinical(req, env, account, isOwner, helpers, cmdt = false) {
  const {json, readJson, limited, random, digest} = helpers;
