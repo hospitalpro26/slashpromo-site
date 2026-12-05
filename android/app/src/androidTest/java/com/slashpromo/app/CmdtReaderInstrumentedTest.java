@@ -95,10 +95,11 @@ public class CmdtReaderInstrumentedTest {
                 "INSERT INTO page_search(docid,text) VALUES(1,'Synthetic text about chronic obstructive pulmonary disease')"
             };for(String stmt:sql)db.execSQL(stmt);
         }
-        try(PdfDocument pdf=new PdfDocument();FileOutputStream out=new FileOutputStream(new File(dir,"original.pdf"))){
+        PdfDocument pdf=new PdfDocument();
+        try(FileOutputStream out=new FileOutputStream(new File(dir,"original.pdf"))){
             PdfDocument.Page page=pdf.startPage(new PdfDocument.PageInfo.Builder(320,440,1).create());
             pdf.finishPage(page);pdf.writeTo(out);
-        }
+        }finally{pdf.close();}
     }
     private static TextView find(View v,String text){
         if(v instanceof TextView && !(v instanceof EditText)&&((TextView)v).getText().toString().startsWith(text))return (TextView)v;
