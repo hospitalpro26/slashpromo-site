@@ -1,0 +1,132 @@
+package com.slashpromo.app;
+
+import android.content.Context;
+import android.net.ConnectivityManager;
+import android.provider.Settings;
+import android.os.SystemClock;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.TextView;
+import android.widget.EditText;
+import androidx.test.core.app.ActivityScenario;
+import androidx.test.ext.junit.runners.AndroidJUnit4;
+import androidx.test.filters.SdkSuppress;
+import androidx.test.platform.app.InstrumentationRegistry;
+import com.tom_roush.pdfbox.android.PDFBoxResourceLoader;
+import com.tom_roush.pdfbox.pdmodel.PDDocument;
+import com.tom_roush.pdfbox.pdmodel.PDPage;
+import com.tom_roush.pdfbox.pdmodel.PDPageContentStream;
+import com.tom_roush.pdfbox.pdmodel.font.PDType1Font;
+import java.io.File;
+import java.io.IOException;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import static org.junit.Assert.*;
+
+@RunWith(AndroidJUnit4.class)
+@SdkSuppress(minSdkVersion=29)
+public class OxfordClinicalReaderInstrumentedTest {
+    private static final String ACCOUNT="01112222333344445555666677778888";
+    private static final String TOKEN="1999888877776666555544443333222211112222333344445555666677778888";
+    private static final String MARKER="Synthetic Oxford asthma reference marker";
+    @Test public void privateSourcePageAndRecallWorkOfflineWithSeparateApproval()throws Exception{
+        Context context=InstrumentationRegistry.getInstrumentation().getTargetContext();
+        PDFBoxResourceLoader.init(context);
+        AccountClient client=new AccountClient(context);
+        File directory=new File(context.getNoBackupFilesDir(),"oxford-clinical-private-v1");
+        assertTrue(directory.isDirectory()||directory.mkdirs());
+        File file=new File(directory,ACCOUNT+"-eleventh-edition.pdf");
+        int airplane=Settings.Global.getInt(context.getContentResolver(),Settings.Global.AIRPLANE_MODE_ON,0);
+        OxfordClinicalOffline offline=new OxfordClinicalOffline(context,client);
+        try{
+            ShortCaseOfflineInstrumentedTest.shell("cmd connectivity airplane-mode enable");
+            ShortCaseOfflineInstrumentedTest.awaitAirplaneNetworkShutdown((ConnectivityManager)context.getSystemService(Context.CONNECTIVITY_SERVICE));
+            client.saveSession(TOKEN);
+            new LongCaseOffline(context,client).accept(ACCOUNT,3,TOKEN);
+            try{offline.current(TOKEN);fail("Long Cases approval must not unlock Oxford");}catch(Exception expected){}
+            offline.accept(ACCOUNT,3,TOKEN);
+            createBook(file);
+            OxfordClinicalPdf.verify(file);
+            assertTrue(OxfordClinicalPdf.readPage(file,160).contains(MARKER));
+            OxfordClinicalPdf.SearchResult matches=OxfordClinicalPdf.search(file,152,195,OxfordClinicalIndex.normal(MARKER),()->false);
+            assertEquals(1,matches.total);assertEquals(Integer.valueOf(160),matches.pages.get(0));
+            try(ActivityScenario<OxfordClinicalActivity> reader=ActivityScenario.launch(OxfordClinicalActivity.class)){
+                await(reader,"Chest medicine");
+                tap(reader,"Chest medicine");
+                tap(reader,"Asthma");
+                tap(reader,"Original print");
+                await(reader,"Next →");
+                reader.onActivity(a->{
+                    assertTrue(hasImage(a.body));
+                    assertNotNull(find(a.body,"Printed p. 160"));
+                });
+                tap(reader,"Text");
+                await(reader,MARKER);
+                tap(reader,"Recall");
+                await(reader,"Reveal source text");
+                reader.onActivity(a->{
+                    TextView answer=find(a.body,MARKER);
+                    assertNotNull(answer);assertEquals(View.GONE,answer.getVisibility());
+                    click(a.body,"Reveal source text");
+                    assertEquals(View.VISIBLE,answer.getVisibility());
+                    click(a.body,"Hide source text");assertEquals(View.GONE,answer.getVisibility());
+                    a.onBackPressed();a.onBackPressed();a.onBackPressed();
+                });
+                tap(reader,"Search topics or the entire book");
+                reader.onActivity(a->{EditText field=findField(a.body);assertNotNull(field);field.setText("Coeliac disease");});
+                tap(reader,"Coeliac disease");
+                tap(reader,"Enlarged print");
+                await(reader,"Synthetic Oxford coeliac reference marker");
+            }
+            offline.revoke();
+            try{offline.current(TOKEN);fail("Revoked book approval must not open");}catch(Exception expected){}
+        }finally{
+            client.clearSession();if(file.exists())assertTrue(file.delete());
+            if(airplane==0)ShortCaseOfflineInstrumentedTest.shell("cmd connectivity airplane-mode disable");
+        }
+    }
+    private static void createBook(File file)throws IOException{
+        try(PDDocument pdf=new PDDocument()){
+            for(int p=0;p<888;p++)pdf.addPage(new PDPage());
+            put(pdf,-8,"Oxford Handbook of Clinical Medicine Eleventh Edition");
+            put(pdf,-7,"Copyright 2024");
+            for(int c=0;c<20;c++)put(pdf,OxfordClinicalIndex.CHAPTERS[c].start,OxfordClinicalIndex.CHAPTERS[c].title);
+            put(pdf,878,"Cardiac arrest");
+            put(pdf,160,MARKER);put(pdf,262,"Synthetic Oxford coeliac reference marker");
+            pdf.save(file);
+        }
+    }
+    private static void put(PDDocument pdf,int printed,String text)throws IOException{
+        try(PDPageContentStream out=new PDPageContentStream(pdf,pdf.getPage(OxfordClinicalIndex.physicalIndex(printed)))){
+            out.beginText();out.setFont(PDType1Font.HELVETICA,14);out.newLineAtOffset(50,700);out.showText(text);out.endText();
+        }
+    }
+    private static TextView find(View v,String text){
+        if(v instanceof TextView&&!(v instanceof EditText)&&((TextView)v).getText().toString().startsWith(text))return (TextView)v;
+        if(v instanceof ViewGroup){ViewGroup g=(ViewGroup)v;for(int i=0;i<g.getChildCount();i++){TextView found=find(g.getChildAt(i),text);if(found!=null)return found;}}
+        return null;
+    }
+    private static EditText findField(View v){
+        if(v instanceof EditText)return (EditText)v;
+        if(v instanceof ViewGroup){ViewGroup g=(ViewGroup)v;for(int i=0;i<g.getChildCount();i++){EditText found=findField(g.getChildAt(i));if(found!=null)return found;}}return null;
+    }
+    private static boolean hasImage(View v){
+        if(v instanceof ImageView&&((ImageView)v).getDrawable() instanceof android.graphics.drawable.BitmapDrawable)return true;
+        if(v instanceof ViewGroup){ViewGroup g=(ViewGroup)v;for(int i=0;i<g.getChildCount();i++)if(hasImage(g.getChildAt(i)))return true;}return false;
+    }
+    private static void click(View root,String text){
+        View v=find(root,text);assertNotNull(text,v);
+        while(v!=null&&!v.isClickable()){android.view.ViewParent p=v.getParent();v=p instanceof View?(View)p:null;}
+        assertNotNull("Clickable "+text,v);assertTrue(v.performClick());
+    }
+    private static void tap(ActivityScenario<OxfordClinicalActivity> a,String text){await(a,text);a.onActivity(v->click(v.body,text));}
+    private static void await(ActivityScenario<OxfordClinicalActivity> a,String text){
+        for(int i=0;i<120;i++){
+            AtomicBoolean found=new AtomicBoolean(false);a.onActivity(v->found.set(v.body!=null&&find(v.body,text)!=null));
+            if(found.get())return;SystemClock.sleep(250);
+        }
+        fail("Could not find "+text);
+    }
+}
