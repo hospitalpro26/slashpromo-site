@@ -488,6 +488,560 @@ const respiratoryPractice = {
  ]
 };
 
+// Original cardiovascular clinical practice aligned to Chapter 3 topic titles.
+const cardiovascularPractice = {
+ "schema": 1,
+ "system": "cardiovascular",
+ "revision": 1,
+ "kind": "original-practice",
+ "cases": [
+  {
+   "id": 1,
+   "title": "Mitral Stenosis",
+   "scenario": "A young adult with previous rheumatic fever develops exertional dyspnoea and palpitations, with an apical diastolic rumble.",
+   "reference": "https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/All-ESC-Practice-Guidelines/Valvular-Heart-Disease",
+   "questions": [
+    {
+     "question": "Explain the haemodynamics.",
+     "answer": "Obstructed left ventricular filling increases left atrial pressure and can produce pulmonary congestion."
+    },
+    {
+     "question": "Which auscultatory findings support the diagnosis?",
+     "answer": "An apical low-pitched diastolic murmur, opening snap and loud S1 may occur with mobile rheumatic leaflets; calcification and low flow can alter them."
+    },
+    {
+     "question": "What complications should be assessed?",
+     "answer": "Atrial fibrillation, embolism, haemoptysis, pulmonary hypertension and right-heart failure."
+    },
+    {
+     "question": "How is severity investigated?",
+     "answer": "Echocardiography evaluates valve area, morphology, gradient at the recorded heart rate, regurgitation and pulmonary pressure."
+    },
+    {
+     "question": "What is the anticoagulation consideration in AF?",
+     "answer": "For rheumatic moderate or severe mitral stenosis with atrial fibrillation, vitamin K antagonist therapy is generally preferred over direct oral anticoagulants."
+    },
+    {
+     "question": "When is definitive intervention considered?",
+     "answer": "Significant symptoms or high-risk findings require valve-team assessment for balloon commissurotomy or surgery based on anatomy, regurgitation and atrial thrombus."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "title": "Mitral Regurgitation",
+   "scenario": "A middle-aged patient with exertional breathlessness has a displaced apex and a pansystolic murmur radiating toward the axilla.",
+   "reference": "https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/All-ESC-Practice-Guidelines/Valvular-Heart-Disease",
+   "questions": [
+    {
+     "question": "What causes the murmur?",
+     "answer": "Systolic leakage through an incompletely closed mitral valve loads the left atrium and ventricle."
+    },
+    {
+     "question": "Differentiate primary from secondary MR.",
+     "answer": "Primary disease involves the valve apparatus; secondary regurgitation arises from ventricular or atrial remodelling."
+    },
+    {
+     "question": "How can acute severe MR present?",
+     "answer": "Acute pulmonary oedema or shock, sometimes after infarction or infection; chronic physical signs may be absent."
+    },
+    {
+     "question": "What does echo establish?",
+     "answer": "Mechanism, severity, chamber size, ventricular function and pulmonary pressure using integrated measurements."
+    },
+    {
+     "question": "What complications follow chronic MR?",
+     "answer": "Atrial fibrillation, heart failure, pulmonary hypertension and ventricular dysfunction."
+    },
+    {
+     "question": "How is management planned?",
+     "answer": "Treat contributing disease and refer significant lesions for evaluation of repair, replacement or selected transcatheter intervention."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "title": "Mixed Mitral Stenosis with Mitral Regurgitation",
+   "scenario": "A person with rheumatic valve disease has both apical systolic and diastolic murmurs and reduced exercise tolerance.",
+   "reference": "https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/All-ESC-Practice-Guidelines/Valvular-Heart-Disease",
+   "questions": [
+    {
+     "question": "Why can both lesions coexist?",
+     "answer": "Commissural fusion limits opening while distorted leaflets may fail to close."
+    },
+    {
+     "question": "What determines symptoms?",
+     "answer": "Combined pressure and volume load, rhythm, heart rate and ventricular function."
+    },
+    {
+     "question": "Why not rely on one Doppler number?",
+     "answer": "Regurgitation changes transmitral flow; gradients must be interpreted with anatomy and regurgitation severity."
+    },
+    {
+     "question": "Which complications are important?",
+     "answer": "Atrial arrhythmia, embolism, pulmonary hypertension and congestion."
+    },
+    {
+     "question": "Is balloon commissurotomy suitable for every case?",
+     "answer": "No. Significant associated regurgitation generally makes isolated balloon treatment unsuitable."
+    },
+    {
+     "question": "What is the treatment strategy?",
+     "answer": "Manage symptoms and assess the combined lesions with a specialist valve team before choosing intervention."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "title": "Aortic Stenosis",
+   "scenario": "An older adult has exertional presyncope and chest pressure, with an ejection murmur radiating to the carotids.",
+   "reference": "https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/All-ESC-Practice-Guidelines/Valvular-Heart-Disease",
+   "questions": [
+    {
+     "question": "Which signs support stenosis?",
+     "answer": "A delayed carotid upstroke and crescendo-decrescendo systolic murmur may occur; their intensity depends on flow."
+    },
+    {
+     "question": "What are common causes?",
+     "answer": "Age-related calcification, bicuspid valve and rheumatic disease."
+    },
+    {
+     "question": "Why may syncope occur on exertion?",
+     "answer": "Fixed outflow obstruction limits cardiac output augmentation."
+    },
+    {
+     "question": "What is the key investigation?",
+     "answer": "Echo with jet velocity, mean gradient, valve area, flow and ventricular function; discordant findings may need additional testing."
+    },
+    {
+     "question": "Which symptoms need expedited referral?",
+     "answer": "New exertional angina, syncope, dyspnoea or decline in functional capacity."
+    },
+    {
+     "question": "What determines replacement strategy?",
+     "answer": "Severity, symptoms, anatomy, age, procedural risk, durability and preferences guide surgical versus transcatheter assessment."
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "title": "Aortic Regurgitation",
+   "scenario": "A patient with exertional dyspnoea and pounding heartbeats has wide pulse pressure and an early diastolic murmur.",
+   "reference": "https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/All-ESC-Practice-Guidelines/Valvular-Heart-Disease",
+   "questions": [
+    {
+     "question": "What is the haemodynamic defect?",
+     "answer": "Diastolic flow into the left ventricle adds volume load; acute regurgitation may rapidly increase filling pressure."
+    },
+    {
+     "question": "What causes should be considered?",
+     "answer": "Valve disease, bicuspid valve, endocarditis, root dilatation and acute aortic dissection."
+    },
+    {
+     "question": "How can the murmur be elicited?",
+     "answer": "Listen along the left sternal edge with the patient leaning forward at end-expiration."
+    },
+    {
+     "question": "Which imaging is required?",
+     "answer": "Echo evaluates severity, ventricular dimensions and function, valve and root; CT or MRI can define aortic anatomy."
+    },
+    {
+     "question": "Which presentation is an emergency?",
+     "answer": "Abrupt chest or back pain, shock or pulmonary oedema with possible acute regurgitation needs urgent assessment."
+    },
+    {
+     "question": "When is intervention considered?",
+     "answer": "Severe disease with symptoms, ventricular enlargement or dysfunction, or relevant aortic indications prompts specialist referral."
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "title": "Mixed Aortic Stenosis and Regurgitation",
+   "scenario": "A patient with progressive exertional limitation has both a systolic ejection and early diastolic murmur.",
+   "reference": "https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/All-ESC-Practice-Guidelines/Valvular-Heart-Disease",
+   "questions": [
+    {
+     "question": "How do the lesions load the ventricle?",
+     "answer": "Stenosis increases pressure load; regurgitation increases volume load."
+    },
+    {
+     "question": "Can pulse pressure grade both lesions?",
+     "answer": "No. Opposing effects on pulse contour make bedside grading unreliable."
+    },
+    {
+     "question": "What should imaging report?",
+     "answer": "Both lesions, flow state, valve morphology, aorta and ventricular size and function."
+    },
+    {
+     "question": "Why may velocity be increased?",
+     "answer": "Regurgitation increases forward systolic flow and may influence gradients."
+    },
+    {
+     "question": "What indicates progression?",
+     "answer": "Angina, presyncope, declining exercise capacity, congestion or deteriorating ventricular measurements."
+    },
+    {
+     "question": "How is intervention planned?",
+     "answer": "Integrate combined burden, symptoms and imaging trends with specialist valve-team review."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "title": "Congestive Cardiac Failure with Valvular Lesion",
+   "scenario": "A patient with known valve disease develops orthopnoea, crackles, elevated JVP and peripheral oedema.",
+   "reference": "https://hfsa.org/hfguidelines2022",
+   "questions": [
+    {
+     "question": "What syndrome is suggested?",
+     "answer": "Heart failure with pulmonary and systemic congestion; identify the mechanical lesion and ventricular physiology."
+    },
+    {
+     "question": "What must be assessed urgently?",
+     "answer": "Oxygenation, work of breathing, blood pressure, perfusion and rhythm; identify shock or acute pulmonary oedema."
+    },
+    {
+     "question": "Which tests help define the cause?",
+     "answer": "ECG, chest imaging, renal function, electrolytes, natriuretic peptides when useful, and echocardiography."
+    },
+    {
+     "question": "What may precipitate decompensation?",
+     "answer": "Arrhythmia, infection, ischaemia, anaemia, uncontrolled pressure or progression of valve disease."
+    },
+    {
+     "question": "How should congestion be treated?",
+     "answer": "Monitored diuretic therapy and respiratory support when indicated, adjusted to perfusion, renal function and valve haemodynamics."
+    },
+    {
+     "question": "Why is definitive valve assessment essential?",
+     "answer": "Medical therapy may relieve symptoms and treat ventricular dysfunction but cannot remove a severe fixed mechanical lesion."
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "title": "Hypertension",
+   "scenario": "A 46-year-old with repeated elevated clinic blood pressure is asymptomatic and has a family history of early stroke.",
+   "reference": "https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/all-esc-practice-guidelines/elevated-blood-pressure-and-hypertension",
+   "questions": [
+    {
+     "question": "How is persistent hypertension confirmed?",
+     "answer": "Use repeated standardised readings and out-of-office monitoring where feasible unless urgent circumstances require action."
+    },
+    {
+     "question": "Describe correct office measurement.",
+     "answer": "Validated device, appropriate cuff, rest, supported arm, initial measurements in both arms; standing readings when indicated."
+    },
+    {
+     "question": "Which baseline assessments matter?",
+     "answer": "Cardiovascular risk, renal function, urine albumin, glucose, lipids and ECG, with targeted assessment for organ injury."
+    },
+    {
+     "question": "When suspect a secondary cause?",
+     "answer": "Young or abrupt onset, resistant hypertension, hypokalaemia, renal disease or suggestive endocrine or sleep symptoms."
+    },
+    {
+     "question": "What defines hypertensive emergency?",
+     "answer": "Severe pressure elevation with acute target-organ injury, not the numerical reading alone."
+    },
+    {
+     "question": "Outline chronic management.",
+     "answer": "Lifestyle measures and individualised medicines and targets; monitor response, tolerance, organ risk and adherence."
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "title": "Subacute Bacterial Endocarditis",
+   "scenario": "A patient with a valve abnormality has several weeks of fever, weight loss and a new murmur.",
+   "reference": "https://www.acc.org/latest-in-cardiology/ten-points-to-remember/2023/08/29/20/49/2023-esc-guidelines-for-endocarditis-esc-2023",
+   "questions": [
+    {
+     "question": "What diagnosis is concerning?",
+     "answer": "Infective endocarditis, including a subacute native or prosthetic valve presentation."
+    },
+    {
+     "question": "How should cultures be obtained?",
+     "answer": "Obtain multiple peripheral blood culture sets before antibiotics when feasible; do not delay emergency treatment in an unstable patient."
+    },
+    {
+     "question": "What imaging is appropriate?",
+     "answer": "Start with transthoracic echo; transoesophageal echo or additional imaging is needed in selected cases, including high suspicion with nondiagnostic findings."
+    },
+    {
+     "question": "Which complications should be sought?",
+     "answer": "Valve destruction, heart failure, embolic events, abscess and conduction abnormalities."
+    },
+    {
+     "question": "What guides antimicrobial treatment?",
+     "answer": "Organism, susceptibility, native versus prosthetic valve, renal function and specialist guidance."
+    },
+    {
+     "question": "When is surgery considered urgently?",
+     "answer": "Heart failure from severe valve dysfunction, uncontrolled infection or abscess, or high embolic risk warrants prompt team assessment."
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "title": "Rheumatic Fever",
+   "scenario": "A teenager develops migratory large-joint pain and fever following a sore throat, with a new apical murmur.",
+   "reference": "https://www.who.int/publications/i/item/9789240100077",
+   "questions": [
+    {
+     "question": "Explain the mechanism.",
+     "answer": "An immune-mediated inflammatory illness following group A streptococcal infection."
+    },
+    {
+     "question": "How is diagnosis supported?",
+     "answer": "Use risk-adjusted Jones criteria and evidence of preceding streptococcal infection in the appropriate context, recognising exceptions."
+    },
+    {
+     "question": "Why obtain echocardiography?",
+     "answer": "It can demonstrate clinical or subclinical carditis and define valve involvement."
+    },
+    {
+     "question": "What differential diagnoses matter?",
+     "answer": "Septic arthritis, infective endocarditis, reactive arthritis and other inflammatory disorders."
+    },
+    {
+     "question": "What is initial management?",
+     "answer": "Eradicate streptococcal infection, treat inflammation, assess carditis and manage heart failure if present."
+    },
+    {
+     "question": "Why is secondary prophylaxis important?",
+     "answer": "Recurrences can worsen chronic valve damage; arrange appropriate long-term antibiotic prophylaxis and follow-up."
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "title": "Eisenmenger’s Syndrome",
+   "scenario": "A young adult with a longstanding unrepaired congenital shunt has cyanosis, clubbing and exercise limitation.",
+   "reference": "https://doi.org/10.1161/CIR.0000000000001402",
+   "questions": [
+    {
+     "question": "Explain the physiology.",
+     "answer": "Longstanding pulmonary overcirculation and pressure may cause high pulmonary vascular resistance with bidirectional or reversed shunting."
+    },
+    {
+     "question": "Which defects can cause it?",
+     "answer": "Large VSD, ASD, PDA and other systemic-to-pulmonary communications."
+    },
+    {
+     "question": "What assessments are needed?",
+     "answer": "Specialist echo, oxygen saturation, blood counts, iron status and selected advanced haemodynamic evaluation."
+    },
+    {
+     "question": "Why is closure hazardous?",
+     "answer": "Removing the communication in irreversible pulmonary vascular disease may precipitate right ventricular failure."
+    },
+    {
+     "question": "Should erythrocytosis automatically be treated by venesection?",
+     "answer": "No. Evaluate hydration, iron status and symptoms; avoid routine phlebotomy for haematocrit alone."
+    },
+    {
+     "question": "What is the long-term approach?",
+     "answer": "Adult congenital and pulmonary hypertension care, targeted therapy when indicated, prevention of complications and counselling on high-risk pregnancy."
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "title": "Tetralogy of Fallot",
+   "scenario": "An adult with childhood cyanotic congenital heart disease has reduced exercise capacity and an ejection systolic murmur.",
+   "reference": "https://doi.org/10.1161/CIR.0000000000001402",
+   "questions": [
+    {
+     "question": "Name the four components.",
+     "answer": "VSD, right ventricular outflow obstruction, overriding aorta and right ventricular hypertrophy."
+    },
+    {
+     "question": "What determines cyanosis?",
+     "answer": "Outflow obstruction and systemic vascular resistance influence right-to-left flow across the VSD."
+    },
+    {
+     "question": "Which signs may occur before repair?",
+     "answer": "Cyanosis, clubbing and an outflow ejection murmur, whose loudness does not directly grade cyanosis."
+    },
+    {
+     "question": "How is anatomy evaluated?",
+     "answer": "Echo, ECG and oxygenation; MRI or CT and haemodynamic assessment as indicated."
+    },
+    {
+     "question": "What complications can follow repair?",
+     "answer": "Pulmonary regurgitation, RV enlargement or dysfunction, residual obstruction and arrhythmias."
+    },
+    {
+     "question": "What surveillance is needed?",
+     "answer": "Lifelong adult congenital follow-up with ventricular, valve, rhythm and functional assessment."
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "title": "Ventricular Septal Defect (VSD)",
+   "scenario": "A young adult has a childhood murmur, reduced exercise tolerance and a harsh lower left parasternal pansystolic murmur.",
+   "reference": "https://doi.org/10.1161/CIR.0000000000001402",
+   "questions": [
+    {
+     "question": "Define VSD.",
+     "answer": "A communication between ventricles whose impact depends on size, pressure gradient and pulmonary vascular resistance."
+    },
+    {
+     "question": "Why can a small defect be loud?",
+     "answer": "A restrictive opening can generate high-velocity turbulent flow despite a small shunt."
+    },
+    {
+     "question": "What consequences follow a large shunt?",
+     "answer": "Pulmonary overcirculation, ventricular volume loading, heart failure and pulmonary vascular disease."
+    },
+    {
+     "question": "Which tests establish significance?",
+     "answer": "Echo defines site, size, direction and cardiac effects; additional haemodynamic studies when necessary."
+    },
+    {
+     "question": "What complications should be considered?",
+     "answer": "Aortic cusp prolapse or regurgitation, infection, ventricular dysfunction and pulmonary hypertension."
+    },
+    {
+     "question": "How is closure selected?",
+     "answer": "Assess shunt burden, chamber enlargement, complications and operability; established Eisenmenger physiology generally precludes closure."
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "title": "Atrial Septal Defect (ASD)",
+   "scenario": "A 31-year-old with exertional fatigue has a wide relatively fixed split second heart sound and pulmonary flow murmur.",
+   "reference": "https://doi.org/10.1161/CIR.0000000000001402",
+   "questions": [
+    {
+     "question": "Explain the lesion.",
+     "answer": "An atrial communication may cause left-to-right shunting and right-heart volume overload."
+    },
+    {
+     "question": "Why may S2 splitting be fixed?",
+     "answer": "Increased right-sided filling and altered respiratory variation delay pulmonary valve closure."
+    },
+    {
+     "question": "Which types are important?",
+     "answer": "Secundum, primum and sinus venosus defects have different anatomy and repair options."
+    },
+    {
+     "question": "What should imaging assess?",
+     "answer": "Defect type, right-heart enlargement, shunting, pulmonary pressures and associated venous anomalies."
+    },
+    {
+     "question": "Which late complications occur?",
+     "answer": "Atrial arrhythmia, right ventricular dysfunction, pulmonary hypertension and possible paradoxical embolism."
+    },
+    {
+     "question": "When is closure appropriate?",
+     "answer": "Use specialist assessment of right-heart load, shunt direction, resistance and anatomy; irreversible pulmonary vascular disease is a contraindication."
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "title": "Patent Ductus Arteriosus (PDA)",
+   "scenario": "A young adult has bounding pulses and a continuous murmur below the left clavicle.",
+   "reference": "https://doi.org/10.1161/CIR.0000000000001402",
+   "questions": [
+    {
+     "question": "Define PDA.",
+     "answer": "Persistence of the fetal connection between proximal descending aorta and pulmonary artery."
+    },
+    {
+     "question": "Why is the murmur continuous?",
+     "answer": "An aortic-to-pulmonary pressure gradient can persist through systole and diastole."
+    },
+    {
+     "question": "What is differential cyanosis?",
+     "answer": "Right-to-left ductal flow may produce lower-limb cyanosis greater than right upper-limb cyanosis."
+    },
+    {
+     "question": "What does echo evaluate?",
+     "answer": "Duct anatomy, flow, ventricular loading and function, pulmonary pressures and associated lesions."
+    },
+    {
+     "question": "What complications may occur?",
+     "answer": "Heart failure, pulmonary vascular disease and infective complications."
+    },
+    {
+     "question": "How is closure considered?",
+     "answer": "Refer significant or otherwise indicated shunts for assessment; closure can be harmful with established irreversible pulmonary vascular disease."
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "title": "Coarctation of Aorta",
+   "scenario": "A young adult has upper-limb hypertension, leg fatigue and delayed weak femoral pulses.",
+   "reference": "https://doi.org/10.1161/CIR.0000000000001402",
+   "questions": [
+    {
+     "question": "Describe the anatomical defect.",
+     "answer": "Aortic narrowing, usually near the isthmus, producing proximal hypertension and distal flow limitation."
+    },
+    {
+     "question": "What is the bedside approach?",
+     "answer": "Compare arm and leg pressures, assess radiofemoral delay and listen over the chest and back."
+    },
+    {
+     "question": "Which associated conditions matter?",
+     "answer": "Bicuspid aortic valve, other congenital lesions and aortic dilatation."
+    },
+    {
+     "question": "How is anatomy defined?",
+     "answer": "Echo assesses cardiac effects; CT or MR angiography defines narrowing, arch and collaterals."
+    },
+    {
+     "question": "What complications persist after repair?",
+     "answer": "Residual hypertension, recurrent obstruction, aneurysm, dissection and associated valve disease."
+    },
+    {
+     "question": "How is management planned?",
+     "answer": "Treat hypertension and refer significant narrowing for congenital specialist catheter or surgical evaluation; lifelong surveillance is needed."
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "title": "Hypertrophic Cardiomyopathy",
+   "scenario": "A young adult with exertional presyncope and family history of sudden death has a murmur increasing on standing.",
+   "reference": "https://professional.heart.org/en/science-news/2024-guideline-for-the-management-of-hypertrophic-cardiomyopathy/",
+   "questions": [
+    {
+     "question": "What is the suspected phenotype?",
+     "answer": "Otherwise unexplained myocardial hypertrophy; exclude loading conditions and other phenocopies."
+    },
+    {
+     "question": "Why may standing increase the murmur?",
+     "answer": "Lower ventricular filling can increase dynamic outflow obstruction."
+    },
+    {
+     "question": "What imaging is useful?",
+     "answer": "Echo for hypertrophy, obstruction and function; MRI can refine anatomy and tissue characterisation."
+    },
+    {
+     "question": "What contributes to sudden death risk assessment?",
+     "answer": "Prior ventricular arrhythmia, unexplained syncope, family history and relevant imaging findings in structured specialist assessment."
+    },
+    {
+     "question": "What should relatives be offered?",
+     "answer": "Family counselling, ECG and echo screening, and genetic counselling or testing when indicated."
+    },
+    {
+     "question": "Outline treatment principles.",
+     "answer": "Individualise symptom and obstruction management, AF care, activity counselling and sudden death prevention, including device or advanced treatment assessment when indicated."
+    }
+   ]
+  }
+ ]
+};
+
 export async function longCases(req, env, account, isOwner, helpers) {
  const {json, readJson, limited, random, digest} = helpers;
  const db = env.DB;
@@ -521,10 +1075,10 @@ export async function longCases(req, env, account, isOwner, helpers) {
   if (latest.status === 'pending' || latest.status === 'approved') return json(latest);
   return json({error:'This code is unavailable for your account.'},403);
  }
- if (path === memberPath + '/study/respiratory') {
+ if (path === memberPath + '/study/respiratory' || path === memberPath + '/study/cardiovascular') {
   if (req.method !== 'GET') return wrongMethod();
   if ((await current()).status !== 'approved') return json({error:'Owner approval required'},403);
-  return json(respiratoryPractice);
+  return json(path.endsWith('/cardiovascular') ? cardiovascularPractice : respiratoryPractice);
  }
  if (path !== ownerPath && !path.startsWith(ownerPath + '/')) return json({error:'Not found'},404);
  if (!isOwner) return json({error:'Forbidden'},403);

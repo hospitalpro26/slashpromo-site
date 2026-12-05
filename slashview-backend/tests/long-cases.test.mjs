@@ -13,7 +13,9 @@ test('Long Cases codes are account-bound, single-use and independently approved'
  const redeem=(code,auth)=>call(env,memberApi+'/request',{code},auth);
  assert.equal((await call(env,memberApi+'/access')).status,401);
  assert.equal((await call(env,memberApi+'/study/respiratory')).status,401);
+ assert.equal((await call(env,memberApi+'/study/cardiovascular')).status,401);
  assert.equal((await call(env,memberApi+'/study/respiratory',undefined,first.auth)).status,403);
+ assert.equal((await call(env,memberApi+'/study/cardiovascular',undefined,first.auth)).status,403);
  assert.equal((await call(env,ownerApi,undefined,first.auth)).status,403);
  assert.equal((await call(env,memberApi+'/access',undefined,first.auth)).body.status,'locked');
  assert.equal((await action('issue',0,first.auth)).status,403);
@@ -27,10 +29,18 @@ test('Long Cases codes are account-bound, single-use and independently approved'
  assert.equal((await call(env,memberApi+'/access',undefined,first.auth)).body.status,'pending');
  assert.equal((await call(env,ownerApi+'?status=pending',undefined,owner.auth)).body.accounts[0].id,first.id);
  assert.equal((await call(env,memberApi+'/study/respiratory',undefined,first.auth)).status,403);
+ assert.equal((await call(env,memberApi+'/study/cardiovascular',undefined,first.auth)).status,403);
  assert.equal((await action('approve',2)).body.status,'approved');
  const pack=(await call(env,memberApi+'/study/respiratory',undefined,first.auth));
  assert.equal(pack.status,200);assert.equal(pack.body.kind,'original-practice');assert.equal(pack.body.cases.length,15);
  assert.equal(pack.body.cases.reduce((n,c)=>n+c.questions.length,0),90);
+ const cardio=await call(env,memberApi+'/study/cardiovascular',undefined,first.auth);
+ assert.equal(cardio.status,200);assert.equal(cardio.body.system,'cardiovascular');
+ assert.equal(cardio.body.cases.length,17);
+ assert.equal(cardio.body.cases.reduce((n,c)=>n+c.questions.length,0),102);
+ assert.equal(cardio.body.cases[0].title,'Mitral Stenosis');
+ assert.equal(cardio.body.cases[16].title,'Hypertrophic Cardiomyopathy');
+ assert.equal((await call(env,memberApi+'/study/cardiovascular',undefined,second.auth)).status,403);
  assert.equal((await call(env,memberApi+'/study/respiratory',undefined,second.auth)).status,403);
  const result=(await call(env,memberApi+'/access',undefined,first.auth)).body;
  assert.equal(result.accountId,first.id);
@@ -39,6 +49,7 @@ test('Long Cases codes are account-bound, single-use and independently approved'
  assert.equal((await call(env,memberApi+'/access',undefined,second.auth)).body.status,'locked');
  assert.equal((await action('revoke',3)).body.status,'revoked');
  assert.equal((await call(env,memberApi+'/study/respiratory',undefined,first.auth)).status,403);
+ assert.equal((await call(env,memberApi+'/study/cardiovascular',undefined,first.auth)).status,403);
  assert.equal((await call(env,memberApi+'/access',undefined,first.auth)).body.status,'revoked');
  assert.equal((await redeem(code,first.auth)).status,403);
  const replacement=(await action('issue',4)).body.code;
