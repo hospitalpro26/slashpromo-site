@@ -6,6 +6,7 @@ on:
       - 'android/app/src/main/java/com/slashpromo/app/Mlc*.java'
       - 'android/app/src/main/java/com/slashpromo/app/ExamMenuView.java'
       - 'android/app/src/main/java/com/slashpromo/app/ShortCase*.java'
+      - 'android/app/src/main/java/com/slashpromo/app/LongCase*.java'
       - 'android/app/src/main/res/drawable-nodpi/exam_*.webp'
       - 'android/app/src/androidTest/**'
       - 'android/app/build.gradle'

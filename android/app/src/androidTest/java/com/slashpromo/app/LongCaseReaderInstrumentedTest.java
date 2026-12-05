@@ -1,0 +1,227 @@
+package com.slashpromo.app;
+
+import android.app.Activity;
+import android.app.Instrumentation;
+import android.content.ContentValues;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.net.ConnectivityManager;
+import android.net.Uri;
+import android.os.SystemClock;
+import android.provider.MediaStore;
+import android.provider.Settings;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.TextView;
+import androidx.test.core.app.ActivityScenario;
+import androidx.test.ext.junit.runners.AndroidJUnit4;
+import androidx.test.filters.SdkSuppress;
+import androidx.test.platform.app.InstrumentationRegistry;
+import com.tom_roush.pdfbox.pdmodel.PDDocument;
+import com.tom_roush.pdfbox.pdmodel.PDPage;
+import com.tom_roush.pdfbox.pdmodel.PDPageContentStream;
+import com.tom_roush.pdfbox.pdmodel.common.PDStream;
+import com.tom_roush.pdfbox.pdmodel.font.PDType1Font;
+import java.io.File;
+import java.io.IOException;
+import java.io.OutputStream;
+import java.util.Arrays;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicReference;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+
+import static org.junit.Assert.*;
+
+@RunWith(AndroidJUnit4.class)
+@SdkSuppress(minSdkVersion = 29) // The system Downloads collection starts with API 29.
+public class LongCaseReaderInstrumentedTest {
+    private static final String ACCOUNT = "11112222333344445555666677778888";
+    private static final String TOKEN = "9999888877776666555544443333222211112222333344445555666677778888";
+    private static final String QUESTION = "Which marker is printed?";
+    private static final String ANSWER = "The synthetic blue marker.";
+    private static final String SECOND_PAGE = "Synthetic second page";
+
+    @Test public void approvedReaderRendersOriginalAndEnlargedPagesAndRevealsAnswersOnTap()
+            throws Exception {
+        Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        AccountClient client = new AccountClient(context);
+        File directory = new File(context.getNoBackupFilesDir(), "long-cases-private-v1");
+        assertTrue(directory.isDirectory() || directory.mkdirs());
+        File imported = new File(directory, ACCOUNT + "-first-edition.pdf");
+        Uri pickedFile = null;
+        int airplane = Settings.Global.getInt(context.getContentResolver(), Settings.Global.AIRPLANE_MODE_ON, 0);
+        try {
+            ShortCaseOfflineInstrumentedTest.shell("cmd connectivity airplane-mode enable");
+            ShortCaseOfflineInstrumentedTest.awaitAirplaneNetworkShutdown(
+                    (ConnectivityManager) context.getSystemService(Context.CONNECTIVITY_SERVICE));
+            client.saveSession(TOKEN);
+            new LongCaseOffline(context, client).accept(ACCOUNT, 3, TOKEN);
+            if (imported.exists()) assertTrue(imported.delete());
+
+            try (ActivityScenario<LongCaseBookActivity> reader = ActivityScenario.launch(LongCaseBookActivity.class)) {
+                awaitText(reader, "Import original Long Cases PDF");
+                ContentValues values = new ContentValues();
+                values.put(MediaStore.Downloads.DISPLAY_NAME, "Slashview synthetic reader test.pdf");
+                values.put(MediaStore.Downloads.MIME_TYPE, "application/pdf");
+                values.put(MediaStore.Downloads.IS_PENDING, 1);
+                pickedFile = context.getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values);
+                assertNotNull(pickedFile);
+                try (OutputStream file = context.getContentResolver().openOutputStream(pickedFile)) {
+                    assertNotNull(file);
+                    createSyntheticBook(file);
+                }
+                values.clear();
+                values.put(MediaStore.Downloads.IS_PENDING, 0);
+                assertEquals(1, context.getContentResolver().update(pickedFile, values, null, null));
+                Instrumentation instrumentation = InstrumentationRegistry.getInstrumentation();
+                IntentFilter openPdf = new IntentFilter(Intent.ACTION_OPEN_DOCUMENT);
+                openPdf.addCategory(Intent.CATEGORY_OPENABLE);
+                openPdf.addDataType("application/pdf");
+                Intent selection = new Intent().setData(pickedFile).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                Instrumentation.ActivityMonitor picker = instrumentation.addMonitor(openPdf,
+                        new Instrumentation.ActivityResult(Activity.RESULT_OK, selection), true);
+                try {
+                    click(reader, "Import original Long Cases PDF");
+                    awaitText(reader, "Respiratory System · 15 cases");
+                    assertEquals("Reader must launch Android's document picker", 1, picker.getHits());
+                    assertTrue("The verified PDF should be imported privately", imported.length() >= 1_000_000);
+                } finally {
+                    instrumentation.removeMonitor(picker);
+                }
+                reader.onActivity(a -> a.getPreferences(Context.MODE_PRIVATE).edit()
+                        .remove("longcase." + ACCOUNT + ".case")
+                        .remove("longcase." + ACCOUNT + ".page.0")
+                        .remove("longcase." + ACCOUNT + ".mode.0").apply());
+                click(reader, "Respiratory System · 15 cases");
+                reader.onActivity(a -> ShortCaseLayoutChecks.capture(a, "long-cases-respiratory-index"));
+                click(reader, "01  Bronchial Asthma");
+                click(reader, "Original print · page-by-page");
+                awaitText(reader, "Next");
+                reader.onActivity(activity -> assertTrue("The original page should contain a rendered image",
+                        hasImage(activity.body)));
+                reader.onActivity(a -> ShortCaseLayoutChecks.capture(a, "long-cases-original-print"));
+                click(reader, "Next");
+                awaitText(reader, "Next");
+                reader.onActivity(activity -> assertNotNull("Original page navigation must reach p. 60",
+                        findText(activity.body, "Printed p. 60")));
+                click(reader, "Enlarge text");
+                awaitText(reader, SECOND_PAGE);
+                reader.onActivity(a -> ShortCaseLayoutChecks.capture(a, "long-cases-enlarged-print"));
+                click(reader, "← Previous");
+                awaitText(reader, "Bronchial Asthma");
+                click(reader, "Questions");
+                awaitText(reader, QUESTION);
+                reader.onActivity(activity -> {
+                    TextView answer = findText(activity.body, ANSWER);
+                    assertNotNull("A separate answer view must exist", answer);
+                    assertEquals("Answers start hidden", View.GONE, answer.getVisibility());
+                    ShortCaseLayoutChecks.capture(activity, "long-cases-question-hidden");
+                    tap(activity.body, "Reveal answer");
+                    assertEquals(View.VISIBLE, answer.getVisibility());
+                    ShortCaseLayoutChecks.capture(activity, "long-cases-answer-revealed");
+                    tap(activity.body, "Hide answer");
+                    assertEquals(View.GONE, answer.getVisibility());
+                    tap(activity.body, "See original page");
+                });
+                awaitText(reader, "Next");
+                reader.onActivity(activity -> {
+                    assertTrue(hasImage(activity.body));
+                    assertNotNull("The source link must return to the question's printed page",
+                            findText(activity.body, "Printed p. 59"));
+                });
+            }
+        } finally {
+            client.clearSession();
+            if (airplane == 0) ShortCaseOfflineInstrumentedTest.shell("cmd connectivity airplane-mode disable");
+            if (pickedFile != null) context.getContentResolver().delete(pickedFile, null, null);
+            if (imported.exists()) assertTrue(imported.delete());
+        }
+    }
+
+    /** Print p. 59 starts on physical PDF page 75 in the reviewed edition. */
+    private static void createSyntheticBook(OutputStream output) throws IOException {
+        try (PDDocument pdf = new PDDocument()) {
+            for (int n = 1; n <= 844; n++) pdf.addPage(new PDPage());
+            writeLines(pdf, 3, "Long Cases synthetic fixture");
+            writeLines(pdf, 75, "Bronchial Asthma", "Q. " + QUESTION, "A. " + ANSWER);
+            writeLines(pdf, 76, SECOND_PAGE);
+            // A valid, uncompressed PDF comment stream meets the real importer's minimum file size.
+            PDStream padding = new PDStream(pdf);
+            byte[] comment = new byte[1024];
+            Arrays.fill(comment, (byte) ' ');
+            comment[0] = '%';
+            comment[comment.length - 1] = '\n';
+            try (OutputStream comments = padding.createOutputStream()) {
+                for (int line = 0; line < 1024; line++) comments.write(comment);
+            }
+            pdf.getPage(843).setContents(padding);
+            pdf.save(output);
+        }
+    }
+
+    private static void writeLines(PDDocument pdf, int number, String... lines) throws IOException {
+        try (PDPageContentStream text = new PDPageContentStream(pdf, pdf.getPage(number - 1))) {
+            text.beginText();
+            text.setFont(PDType1Font.HELVETICA, 14);
+            text.newLineAtOffset(40, 720);
+            for (String line : lines) {
+                text.showText(line);
+                text.newLineAtOffset(0, -30);
+            }
+            text.endText();
+        }
+    }
+
+    private static void awaitText(ActivityScenario<LongCaseBookActivity> reader, String prefix) {
+        AtomicBoolean ready = new AtomicBoolean();
+        AtomicReference<String> notice = new AtomicReference<>("");
+        long deadline = SystemClock.elapsedRealtime() + 30_000;
+        do {
+            reader.onActivity(activity -> {
+                notice.set(activity.notice.getText().toString());
+                ready.set(findText(activity.body, prefix) != null);
+            });
+            if (ready.get()) return;
+            SystemClock.sleep(100);
+        } while (SystemClock.elapsedRealtime() < deadline);
+        fail("Missing " + prefix + " in reader. Status: " + notice.get());
+    }
+
+    private static void click(ActivityScenario<LongCaseBookActivity> reader, String prefix) {
+        reader.onActivity(activity -> tap(activity.body, prefix));
+    }
+
+    private static void tap(View root, String prefix) {
+        View button = findText(root, prefix);
+        assertNotNull("Missing action " + prefix, button);
+        assertTrue("Inactive action " + prefix, button.performClick());
+    }
+
+    private static TextView findText(View view, String prefix) {
+        if (view instanceof TextView && ((TextView) view).getText().toString().startsWith(prefix)) {
+            return (TextView) view;
+        }
+        if (view instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) view;
+            for (int i = 0; i < group.getChildCount(); i++) {
+                TextView child = findText(group.getChildAt(i), prefix);
+                if (child != null) return child;
+            }
+        }
+        return null;
+    }
+
+    private static boolean hasImage(View view) {
+        if (view instanceof ImageView) return ((ImageView) view).getDrawable() != null;
+        if (view instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) view;
+            for (int i = 0; i < group.getChildCount(); i++) {
+                if (hasImage(group.getChildAt(i))) return true;
+            }
+        }
+        return false;
+    }
+}

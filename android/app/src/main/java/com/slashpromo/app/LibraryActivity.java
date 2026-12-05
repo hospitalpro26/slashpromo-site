@@ -682,7 +682,8 @@ public final class LibraryActivity extends Activity {
         applySafeArea(menu);
         addResumeStation(menu::resume);
         menu.sections(this::toacsMenu, () -> startActivity(new Intent(this, ShortCaseBookActivity.class)),
-                this::diagnosticCriteria, this::tuberculosisMenu, this::hepatologyMenu, this::clinicalMenu);
+                () -> startActivity(new Intent(this, LongCaseBookActivity.class)),
+                this::diagnosticCriteria, this::tuberculosisMenu, this::hepatologyMenu);
     }
 
     private void clinicalMenu() {

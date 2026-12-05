@@ -273,7 +273,7 @@ public class ShortCaseOfflineInstrumentedTest {
         return null;
     }
 
-    private static void awaitAirplaneNetworkShutdown(ConnectivityManager cm) {
+    static void awaitAirplaneNetworkShutdown(ConnectivityManager cm) {
         // Android can briefly report no default while handing over from cellular to Wi-Fi.
         // Wait for the advertised internet-capable transports themselves to disconnect.
         long deadline = SystemClock.elapsedRealtime() + 15_000;
@@ -289,7 +289,7 @@ public class ShortCaseOfflineInstrumentedTest {
         fail("The emulator still has an internet-capable network in airplane mode");
     }
 
-    private static void shell(String command) throws Exception {
+    static void shell(String command) throws Exception {
         ParcelFileDescriptor descriptor = InstrumentationRegistry.getInstrumentation().getUiAutomation().executeShellCommand(command);
         try (InputStream in = new ParcelFileDescriptor.AutoCloseInputStream(descriptor)) {
             byte[] output = new byte[256];

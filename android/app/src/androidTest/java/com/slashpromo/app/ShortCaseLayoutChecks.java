@@ -14,7 +14,7 @@ import static org.junit.Assert.assertTrue;
 
 /** Records the book navigation layouts exercised by the synthetic airplane-mode fixture. */
 final class ShortCaseLayoutChecks {
-    static void capture(ShortCaseBookActivity activity, String name) {
+    static void capture(ShortCaseScreen activity, String name) {
         View root = activity.root;
         View decor = activity.getWindow().getDecorView();
         int width = root.getWidth() > 0 ? root.getWidth() : decor.getWidth();
@@ -42,7 +42,7 @@ final class ShortCaseLayoutChecks {
         }
     }
 
-    private static void checkCompactHome(ShortCaseBookActivity activity, Bitmap image) {
+    private static void checkCompactHome(ShortCaseScreen activity, Bitmap image) {
         ArrayList<View> matches = new ArrayList<>();
         activity.root.findViewsWithText(matches, "Short Cases in Clinical Medicine", View.FIND_VIEWS_WITH_TEXT);
         assertEquals(1, matches.size());

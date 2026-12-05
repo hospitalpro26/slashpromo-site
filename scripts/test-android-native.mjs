@@ -142,3 +142,9 @@ console.log("PASS reader navigation and annotation structural checks");
 for(const marker of ["Freehand pen","saveInk()","pageThumbnails","Browse page thumbnails"])assert(library.includes(marker),marker);
 
 await import('./test-long-case-source-questions.mjs');
+
+const examIndex = read("android/app/src/main/java/com/slashpromo/app/ExamMenuView.java");
+assert(!examIndex.includes('section(R.drawable.exam_clinical, "FCPS-II Clinical"'),"Deprecated clinical tile must not appear on Exam");
+assert(examIndex.includes('Short Cases in Clinical Medicine') && examIndex.includes('Diagnostic Criteria') && examIndex.includes('Hepatology'),"Preserve other Exam entries");
+assert(library.includes('private void clinicalMenu()') && library.includes('private void longCasesMenu()'),"Existing clinical study material is retained");
+console.log("PASS Exam menu clinical tile removal without content deletion");

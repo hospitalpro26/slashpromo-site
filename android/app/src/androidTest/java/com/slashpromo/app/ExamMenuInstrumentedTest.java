@@ -20,8 +20,9 @@ import static org.junit.Assert.*;
 /** Real Android typography, drawable decoding and section controls, using a synthetic resume entry. */
 @RunWith(AndroidJUnit4.class)
 public class ExamMenuInstrumentedTest {
+    // Keep the assertions in the same order as the six callbacks in ExamMenuView.sections.
     private static final String[] DESTINATIONS = {"FCPS II TOACS", "Short Cases in Clinical Medicine",
-            "Diagnostic Criteria", "Tuberculosis", "Hepatology", "FCPS-II Clinical"};
+            "Long Cases in Clinical Medicine", "Diagnostic Criteria", "Tuberculosis", "Hepatology"};
 
     @Test public void illustratedMenuRendersAndRoutesAtRegularAndCompactWidths() {
         try (ActivityScenario<SupportActivity> host = ActivityScenario.launch(SupportActivity.class)) {
