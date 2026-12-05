@@ -13,8 +13,8 @@ import java.util.Locale;
 
 /** Reads a range from the member's verified first edition, retaining printed page references. */
 final class LongCaseQuestions {
-    // The cardiovascular chapter has a different physical offset in the reviewed PDF.
-    static int offset(int printed){return printed>=159?15:16;}
+    // Verified chapter boundary folios in the reviewed 844-page PDF; omitted blank folios shift the physical offset.
+    static int offset(int printed){return printed>=685?14:printed>=159?15:16;}
 
     static final class Entry {
         final String question;

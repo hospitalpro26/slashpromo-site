@@ -72,7 +72,7 @@ final class LongCaseOffline {
         return account;
     }
     private static String studySystem(String system) throws Exception {
-        if(!"respiratory".equals(system)&&!"cardiovascular".equals(system))throw new Exception("Invalid system");
+        if(!LongCaseService.isStudySystem(system))throw new Exception("Invalid system");
         return system;
     }
     private AtomicFile studyFile(String account,String system) throws Exception {

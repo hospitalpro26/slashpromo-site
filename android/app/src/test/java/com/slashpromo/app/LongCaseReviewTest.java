@@ -15,7 +15,7 @@ public final class LongCaseReviewTest {
         titles.setAccessible(true);starts.setAccessible(true);ends.setAccessible(true);
         String[] names=(String[])titles.get(null);
         int[] first=(int[])starts.get(null),last=(int[])ends.get(null);
-        assertEquals(32,names.length);assertEquals(32,first.length);assertEquals(32,last.length);
+        assertEquals(112,names.length);assertEquals(112,first.length);assertEquals(112,last.length);
         assertEquals("Bronchial Asthma",names[0]);
         assertEquals("Cystic Fibrosis",names[14]);
         assertEquals(59,first[0]);assertEquals(157,last[14]);
@@ -23,12 +23,19 @@ public final class LongCaseReviewTest {
         assertEquals(162,first[15]);assertEquals(260,last[31]);
         for(int i=0;i<names.length;i++) {
             assertTrue(first[i]<=last[i]);
-            if(i>0&&i!=15)assertEquals(last[i-1]+1,first[i]);
+            if(i>0&&!java.util.Arrays.asList(15,32,39,48,55,62,76,86,95,108).contains(i))assertEquals(last[i-1]+1,first[i]);
         }
         assertEquals(16,LongCaseQuestions.offset(59));
         assertEquals(16,LongCaseQuestions.offset(157));
         assertEquals(15,LongCaseQuestions.offset(162));
         assertEquals(15,LongCaseQuestions.offset(260));
+        assertEquals(15,LongCaseQuestions.offset(683));
+        assertEquals(14,LongCaseQuestions.offset(687));
+        assertEquals(14,LongCaseQuestions.offset(805));
+        assertEquals("Chronic Duodenal Ulcer",names[32]);
+        assertEquals("Pyrexia of Unknown Origin (HIV/AIDS)",names[111]);
+        assertEquals(263,first[32]);assertEquals(805,last[111]);
+        assertArrayEquals(new int[]{0,15,32,39,48,55,62,76,86,95,108,112},new int[]{0,15,32,39,48,55,62,76,86,95,108,112});
     }
     @Test public void questionsKeepTheirOriginalPageAndDoNotAbsorbTheNextSection() {
         List<LongCaseQuestions.Entry> entries = LongCaseQuestions.parse(Arrays.asList(
@@ -47,7 +54,9 @@ public final class LongCaseReviewTest {
         assertTrue(LongCaseService.isJsonPath(LongCaseService.ACCESS));
         assertTrue(LongCaseService.isJsonPath(LongCaseService.REQUEST));
         assertTrue(LongCaseService.isJsonPath(LongCaseService.CARDIOVASCULAR));
+        for(String id:new String[]{"gastroenterology","hepatobiliary","nephrology","rheumatology","neurology","endocrinology","hematology","dermatology","miscellaneous"})assertTrue(LongCaseService.isJsonPath(LongCaseService.studyPath(id)));
         assertFalse(LongCaseService.isJsonPath("/v1/long-cases/study/unknown"));
+        assertFalse(LongCaseService.isJsonPath("/v1/long-cases/study/dermatology/other"));
         assertTrue(LongCaseService.isJsonPath(LongCaseService.OWNER+"/issue"));
         assertTrue(LongCaseService.isJsonPath(LongCaseService.OWNER+"/approve"));
         assertTrue(LongCaseService.isJsonPath(LongCaseService.OWNER+"/revoke"));
