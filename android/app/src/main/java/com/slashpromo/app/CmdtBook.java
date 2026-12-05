@@ -80,7 +80,7 @@ final class CmdtBook {
         return SQLiteDatabase.openDatabase(new File(dir,"study.db").getPath(),null,
                 SQLiteDatabase.OPEN_READONLY|SQLiteDatabase.NO_LOCALIZED_COLLATORS);
     }
-    static String expression(String input){
+    static String[] expressions(String input){
         String q=input.trim().toLowerCase(Locale.ROOT);
         String alt=q.replace("anaemia","anemia").replace("haem","hem").replace("oedema","edema")
                 .replace("coeliac","celiac").replace("ischaem","ischem").replace("oesoph","esoph")
@@ -93,7 +93,27 @@ final class CmdtBook {
             case "pbc":alt="primary biliary cholangitis";break;case "hcc":alt="hepatocellular carcinoma";break;
         }
         String original=terms(q),alternate=terms(alt);
-        return original.equals(alternate)||alternate.isEmpty()?original:"("+original+") OR ("+alternate+")";
+        if(original.isEmpty())return new String[0];
+        return original.equals(alternate)||alternate.isEmpty()?new String[]{original}:new String[]{original,alternate};
+    }
+    static ArrayList<String[]> searchTitles(SQLiteDatabase db,String[] terms,String scope,String query,int offset){
+        String match="SELECT docid FROM topic_search WHERE title MATCH ?";
+        String matches=terms.length==1?match:match+" UNION "+match;
+        String sql="WITH hits(id) AS ("+matches+") SELECT t.id,t.title,c.title,p.label FROM hits JOIN topics t ON t.id=hits.id "+
+                "JOIN chapters c ON c.id=t.chapter JOIN pages p ON p.id=t.page WHERE 1=1"+scope+
+                " ORDER BY (t.title=? COLLATE NOCASE) DESC,t.title COLLATE NOCASE,t.id LIMIT 36 OFFSET ?";
+        ArrayList<String> args=new ArrayList<>(java.util.Arrays.asList(terms));
+        args.add(query.trim());args.add(String.valueOf(offset));
+        return rows(db,sql,args.toArray(new String[0]));
+    }
+    static ArrayList<String[]> searchPages(SQLiteDatabase db,String[] terms,String scope,int offset){
+        String match="SELECT docid,snippet(page_search,'','',' … ',0,14) FROM page_search WHERE page_search MATCH ?";
+        String matches=terms.length==1?match:match+" UNION ALL "+match;
+        String sql="WITH hits(id,excerpt) AS ("+matches+" LIMIT -1 OFFSET 0) SELECT p.id,p.label,c.title,min(hits.excerpt) "+
+                "FROM hits JOIN pages p ON p.id=hits.id JOIN chapters c ON c.id=p.chapter WHERE 1=1"+scope+
+                " GROUP BY p.id ORDER BY p.id LIMIT 36 OFFSET ?";
+        ArrayList<String> args=new ArrayList<>(java.util.Arrays.asList(terms));args.add(String.valueOf(offset));
+        return rows(db,sql,args.toArray(new String[0]));
     }
     private static String terms(String text){
         Matcher matcher=WORD.matcher(text);ArrayList<String> terms=new ArrayList<>();

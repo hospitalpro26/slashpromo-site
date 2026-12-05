@@ -262,8 +262,8 @@ public final class CmdtActivity extends BookApprovalActivity {
         if(pendingSearch!=null)handler.removeCallbacks(pendingSearch);
         results.removeAllViews();
         message("");
-        String expression=CmdtBook.expression(query);
-        if(query.trim().length()<2||expression.isEmpty()){
+        String[] expressions=CmdtBook.expressions(query);
+        if(query.trim().length()<2||expressions.length==0){
             OwnerUi.text(results,"Enter at least two characters to search topic titles and original pages.",15,OwnerUi.MUTED,false);return;
         }
         int system=state.getInt("system",-1),chapter=state.getInt("chapter",-1),offset=state.getInt("offset");
@@ -272,8 +272,8 @@ public final class CmdtActivity extends BookApprovalActivity {
         pendingSearch=()->worker.execute(()->{
             if(ticket!=queryVersion)return;
             try(SQLiteDatabase searchDb=CmdtBook.open(dir)){
-                ArrayList<String[]> titles=CmdtBook.rows(searchDb,"SELECT t.id,t.title,c.title,p.label FROM topic_search JOIN topics t ON t.id=topic_search.docid JOIN chapters c ON c.id=t.chapter JOIN pages p ON p.id=t.page WHERE topic_search.title MATCH ?"+scope+" ORDER BY (t.title=? COLLATE NOCASE) DESC,t.title COLLATE NOCASE,t.id LIMIT 36 OFFSET ?",expression,query.trim(),""+offset);
-                ArrayList<String[]> pages=CmdtBook.rows(searchDb,"SELECT p.id,p.label,c.title,snippet(page_search,'','',' … ',0,14) FROM page_search JOIN pages p ON p.id=page_search.docid JOIN chapters c ON c.id=p.chapter WHERE page_search MATCH ?"+scope+" ORDER BY p.id LIMIT 36 OFFSET ?",expression,""+offset);
+                ArrayList<String[]> titles=CmdtBook.searchTitles(searchDb,expressions,scope,query,offset);
+                ArrayList<String[]> pages=CmdtBook.searchPages(searchDb,expressions,scope,offset);
                 runOnUiThread(()->{
                     if(!canRead(version)||ticket!=queryVersion)return;
                     results.removeAllViews();

@@ -44,6 +44,12 @@ public class CmdtReaderInstrumentedTest {
             cmdt.accept(ACCOUNT,1,TOKEN);
             assertTrue(dir.mkdirs()||dir.isDirectory());
             createBook(dir);
+            try(SQLiteDatabase db=CmdtBook.open(dir)){
+                String[] words=CmdtBook.expressions("COPD");
+                assertEquals("Android topic search",1,CmdtBook.searchTitles(db,words," AND c.id=9","COPD",0).size());
+                assertEquals("Android page search",1,CmdtBook.searchPages(db,words," AND c.id=9",0).size());
+                assertEquals("Single search term",1,CmdtBook.searchPages(db,CmdtBook.expressions("pulmonary"),"",0).size());
+            }
             try(ActivityScenario<CmdtActivity> app=ActivityScenario.launch(CmdtActivity.class)){
                 tap(app,"Pulmonology");tap(app,"Pulmonary Disorders");tap(app,"Asthma");
                 await(app,"Synthetic asthma note");
@@ -116,7 +122,12 @@ public class CmdtReaderInstrumentedTest {
     private static void await(ActivityScenario<CmdtActivity> app,String text){
         for(int i=0;i<120;i++){AtomicBoolean found=new AtomicBoolean();app.onActivity(a->found.set(find(a.body,text)!=null));
             if(found.get())return;SystemClock.sleep(150);}
-        fail("Missing "+text);
+        app.onActivity(a->{StringBuilder shown=new StringBuilder(a.notice.getText());visibleText(a.body,shown);
+            fail("Missing "+text+" on synthetic test screen: "+shown);});
+    }
+    private static void visibleText(View view,StringBuilder out){
+        if(view instanceof TextView&&view.isShown())out.append(" | ").append(((TextView)view).getText());
+        if(view instanceof ViewGroup){ViewGroup group=(ViewGroup)view;for(int i=0;i<group.getChildCount();i++)visibleText(group.getChildAt(i),out);}
     }
     private static void tap(ActivityScenario<CmdtActivity> app,String text){await(app,text);app.onActivity(a->{
         View v=find(a.body,text);while(v!=null&&!v.isClickable())v=v.getParent() instanceof View?(View)v.getParent():null;
