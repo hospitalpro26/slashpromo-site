@@ -14,7 +14,8 @@ public final class StudyTransfer extends JobService {
     enum Kind {
         UPDATE(8510,"Slashview update",null), CMDT(8511,"CMDT 2026",BookEdition.CMDT),
         OXFORD(8512,"Oxford Handbook",BookEdition.OXFORD),
-        CARDIO(8513,"Cardiovascular MCQs",BookEdition.CMDT), LUNG(8514,"Pulmonology MCQs",BookEdition.CMDT);
+        CARDIO(8513,"Cardiovascular MCQs",BookEdition.CMDT), LUNG(8514,"Pulmonology MCQs",BookEdition.CMDT),
+        SHORT(8600,"ABM Short Cases",null), LONG(8700,"ABM Long Cases",null);
         final int id; final String title; final BookEdition edition;
         Kind(int id,String title,BookEdition edition){this.id=id;this.title=title;this.edition=edition;}
     }
@@ -24,51 +25,70 @@ public final class StudyTransfer extends JobService {
     private final Handler main=new Handler(Looper.getMainLooper());
 
     private static SharedPreferences prefs(Context c){return c.getSharedPreferences("user_downloads",MODE_PRIVATE);}
-    private static String key(Kind k,String account){return k.name()+"."+account;}
-    static String status(Context c,Kind k,String account){return prefs(c).getString(key(k,account),QUEUED);}
-    static boolean pending(Context c,Kind k,String account){
-        JobInfo job=c.getSystemService(JobScheduler.class).getPendingJob(k.id);
+    private static int jobId(Kind kind,String unit){
+        if(kind==Kind.SHORT)return kind.id+ShortCaseChapter.valueOf(unit).ordinal();
+        if(kind==Kind.LONG)return kind.id+LongCaseBookActivity.SystemGroup.valueOf(unit).ordinal();
+        return kind.id;
+    }
+    private static String key(Kind k,String account,String unit){return k.name()+"."+account+"."+unit;}
+    private static String key(PersistableBundle b){return key(Kind.valueOf(b.getString("kind")),b.getString("account"),b.getString("unit",""));}
+    static String status(Context c,Kind k,String account){return status(c,k,account,"");}
+    static String status(Context c,Kind k,String account,String unit){return prefs(c).getString(key(k,account,unit),QUEUED);}
+    static boolean pending(Context c,Kind k,String account){return pending(c,k,account,"");}
+    static boolean pending(Context c,Kind k,String account,String unit){
+        JobInfo job=c.getSystemService(JobScheduler.class).getPendingJob(jobId(k,unit));
         return job!=null && account.equals(job.getExtras().getString("account"));
     }
     static boolean enqueue(Context c,Kind k,String account,PersistableBundle info){
-        if(k.edition!=null&&!account.matches("[a-f0-9]{32}"))return false;
-        if(pending(c,k,account))return true;
+        if(k!=Kind.UPDATE&&!account.matches("[a-f0-9]{32}"))return false;
+        String unit=info.getString("unit","");
+        if(pending(c,k,account,unit))return true;
         info.putString("account",account);info.putString("kind",k.name());
         info.putString("request",UUID.randomUUID().toString());
-        JobInfo.Builder builder=new JobInfo.Builder(k.id,new ComponentName(c,StudyTransfer.class))
+        JobInfo.Builder builder=new JobInfo.Builder(jobId(k,unit),new ComponentName(c,StudyTransfer.class))
                 .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY).setPersisted(true).setExtras(info);
         if(Build.VERSION.SDK_INT>=34)builder.setUserInitiated(true);
         else if(Build.VERSION.SDK_INT>=28)builder.setImportantWhileForeground(true);
-        String key=key(k,account);
+        String key=key(info);
         prefs(c).edit().putString(key,QUEUED).putString(key+".request",info.getString("request")).remove(key+".failures").apply();
         return c.getSystemService(JobScheduler.class).schedule(builder.build())==JobScheduler.RESULT_SUCCESS;
     }
     static void cancel(Context c,Kind kind,String account){
-        if(!pending(c,kind,account))return;
-        prefs(c).edit().remove(key(kind,account)+".request").putString(key(kind,account),"Paused").apply();
-        c.getSystemService(JobScheduler.class).cancel(kind.id);
+        cancel(c,kind,account,"");
+    }
+    static void cancel(Context c,Kind kind,String account,String unit){
+        if(!pending(c,kind,account,unit))return;
+        prefs(c).edit().remove(key(kind,account,unit)+".request").putString(key(kind,account,unit),"Paused").apply();
+        c.getSystemService(JobScheduler.class).cancel(jobId(kind,unit));
     }
     private Notification notification(Kind k,String message){
         NotificationManager manager=getSystemService(NotificationManager.class);
         if(Build.VERSION.SDK_INT>=26)manager.createNotificationChannel(
                 new NotificationChannel(CHANNEL,"Slashview downloads",NotificationManager.IMPORTANCE_LOW));
         Notification.Builder builder=Build.VERSION.SDK_INT>=26?new Notification.Builder(this,CHANNEL):new Notification.Builder(this);
-        Class<?> target=k==Kind.UPDATE?UpdateActivity.class:k==Kind.OXFORD?OxfordClinicalActivity.class:CmdtActivity.class;
+        Class<?> target;
+        switch(k){
+            case UPDATE:target=UpdateActivity.class;break;
+            case OXFORD:target=OxfordClinicalActivity.class;break;
+            case SHORT:target=ShortCaseBookActivity.class;break;
+            case LONG:target=LongCaseBookActivity.class;break;
+            default:target=CmdtActivity.class;
+        }
         PendingIntent open=PendingIntent.getActivity(this,k.id,new Intent(this,target),PendingIntent.FLAG_IMMUTABLE);
         return builder.setSmallIcon(android.R.drawable.stat_sys_download).setContentTitle(k.title)
                 .setContentText(message).setContentIntent(open).setOnlyAlertOnce(true).setOngoing(true).build();
     }
     private boolean valid(PersistableBundle info){
-        String key=key(Kind.valueOf(info.getString("kind")),info.getString("account"));
+        String key=key(info);
         return info.getString("request").equals(prefs(this).getString(key+".request",""));
     }
     private void update(JobParameters job,String message){
         PersistableBundle info=job.getExtras();
         if(!valid(info))return;
         Kind k=Kind.valueOf(info.getString("kind"));
-        prefs(this).edit().putString(key(k,info.getString("account")),message).apply();
+        prefs(this).edit().putString(key(info),message).apply();
         if(Build.VERSION.SDK_INT>=34 && job.isUserInitiatedJob()){
-            setNotification(job,k.id,notification(k,message),JOB_END_NOTIFICATION_POLICY_REMOVE);
+            setNotification(job,job.getJobId(),notification(k,message),JOB_END_NOTIFICATION_POLICY_REMOVE);
         }
     }
     @Override public boolean onStartJob(JobParameters job){
@@ -80,7 +100,7 @@ public final class StudyTransfer extends JobService {
     }
     private void runTransfer(JobParameters job){
         PersistableBundle info=job.getExtras();Kind k=Kind.valueOf(info.getString("kind"));
-        String account=info.getString("account"),key=key(k,account);
+        String account=info.getString("account"),key=key(info);
         Thread self=Thread.currentThread();
         boolean retry=false; String result="Complete";
         try {
@@ -89,6 +109,8 @@ public final class StudyTransfer extends JobService {
                 if(!UpdateActivity.manualDownload(this,version,digest,n->{
                     if(!self.isInterrupted())update(job,n<0?"Verifying the update…":"Downloading · "+n+"%");
                 }))throw new IOException("Another update is being verified.");
+            } else if(k==Kind.SHORT||k==Kind.LONG){
+                downloadCases(job,k,account);
             } else {
                 AccountClient client=new AccountClient(this);String token=client.session();
                 approve(client,k.edition,account,token);
@@ -141,22 +163,53 @@ public final class StudyTransfer extends JobService {
             jobFinished(job,again);
         });
     }
+    private void downloadCases(JobParameters job,Kind kind,String account)throws Exception{
+        AccountClient client=new AccountClient(this);String token=client.session(),unit=job.getExtras().getString("unit");
+        String path=kind==Kind.SHORT?ShortCaseService.ACCESS:LongCaseService.ACCESS;
+        AccountClient.Result access=approval(client,path,account,token);
+        if(kind==Kind.LONG){
+            LongCaseBookActivity.SystemGroup group=LongCaseBookActivity.SystemGroup.valueOf(unit);
+            AccountClient.Result r=client.request(group.path,null,token);checkResponse(r);
+            LongCaseBookActivity.validateStudy(r.body,group);
+            approval(client,path,account,token);
+            if(Thread.currentThread().isInterrupted())throw new InterruptedIOException();
+            new LongCaseOffline(this,client).saveStudy(account,token,r.body);
+            return;
+        }
+        ShortCaseChapter chapter=ShortCaseChapter.valueOf(unit);
+        ShortCaseOffline cache=new ShortCaseOffline(this,client);
+        ShortCaseOffline.Grant grant=cache.accept(account,access.body.getInt("revision"),token);
+        try(ShortCaseService.ChapterStream stream=ShortCaseService.openChapter(client,token,chapter)){
+            int[] last={-1};
+            cache.save(grant,token,chapter,stream,stream.expected,stream.digest,(n,total)->{
+                int percent=(int)(n*100/total);
+                if(percent/5!=last[0]){last[0]=percent/5;update(job,chapter.title+" · "+percent+"%");}
+            });
+        }catch(ShortCaseService.ChapterError e){
+            if(e.status==401||e.status==403)throw new PrivateBookDownload.AccessChanged();
+            throw e;
+        }
+    }
     private static void checkResponse(AccountClient.Result r)throws IOException{
         if(r.status==401||r.status==403)throw new PrivateBookDownload.AccessChanged();
         if(!r.ok())throw new IOException("Download unavailable.");
     }
     private static void approve(AccountClient client,BookEdition edition,String account,String token)throws Exception{
+        approval(client,edition.access,account,token);
+    }
+    private static AccountClient.Result approval(AccountClient client,String path,String account,String token)throws Exception{
         if(token.isEmpty()||!token.equals(client.session()))throw new PrivateBookDownload.AccessChanged();
-        AccountClient.Result r=client.request(edition.access,null,token);checkResponse(r);
+        AccountClient.Result r=client.request(path,null,token);checkResponse(r);
         if(!"approved".equals(r.body.optString("status"))||!account.equals(r.body.optString("accountId"))||
                 !token.equals(client.session()))throw new PrivateBookDownload.AccessChanged();
+        return r;
     }
     @Override public boolean onStopJob(JobParameters job){
         Thread worker=running.remove(job.getJobId());if(worker!=null)worker.interrupt();
         boolean retry=valid(job.getExtras())&&(Build.VERSION.SDK_INT<31||job.getStopReason()!=JobParameters.STOP_REASON_USER);
         if(valid(job.getExtras())){
             PersistableBundle info=job.getExtras();Kind k=Kind.valueOf(info.getString("kind"));
-            prefs(this).edit().putString(key(k,info.getString("account")),retry?"Waiting to resume":"Paused").apply();
+            prefs(this).edit().putString(key(info),retry?"Waiting to resume":"Paused").apply();
         }
         return retry;
     }

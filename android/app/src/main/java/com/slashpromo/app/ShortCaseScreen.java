@@ -103,6 +103,21 @@ abstract class ShortCaseScreen extends Activity {
         return foreground && !isFinishing() && !isDestroyed() && version == generation;
     }
 
+    void downloadCase(StudyTransfer.Kind kind,String unit,String account,Runnable ready){
+        android.os.PersistableBundle data=new android.os.PersistableBundle();
+        data.putString("unit",unit);String token=client.session();
+        if(token.isEmpty()||!StudyTransfer.enqueue(this,kind,account,data)){message("Could not queue the download.");return;}
+        int view=generation;
+        android.os.Handler handler=new android.os.Handler(android.os.Looper.getMainLooper());
+        handler.post(new Runnable(){public void run(){
+            if(!current(view)||!token.equals(client.session()))return;
+            String status=StudyTransfer.status(ShortCaseScreen.this,kind,account,unit);
+            if(StudyTransfer.pending(ShortCaseScreen.this,kind,account,unit)){
+                message(status+" · You can leave Slashview.");handler.postDelayed(this,1000);
+            }else if("Complete".equals(status)){ready.run();}else message(status);
+        }});
+    }
+
     void signIn() {
         screen("Book access");
         message("Sign in to your Slashview account to continue.");

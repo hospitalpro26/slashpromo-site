@@ -136,7 +136,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
     private static final int[] START={59,72,77,84,89,94,99,109,114,123,132,139,143,147,154,162,175,181,183,189,196,199,208,217,224,231,235,240,244,248,252,257,263,271,274,279,283,293,296,305,311,320,338,343,348,353,356,361,367,374,379,384,396,401,404,409,421,434,441,448,455,460,469,479,487,495,507,511,518,524,527,533,542,546,554,558,565,573,583,591,597,601,608,619,623,627,633,638,642,651,655,660,668,672,677,687,695,707,715,721,733,740,748,753,759,763,767,771,777,785,790,793};
     private static final int[] END={71,76,83,88,93,98,108,113,122,131,138,142,146,153,157,174,180,182,188,195,198,207,216,223,230,234,239,243,247,251,256,260,270,273,278,282,292,295,302,310,319,337,342,347,352,355,360,364,373,378,383,395,400,403,406,420,433,440,447,454,459,466,478,486,494,506,510,517,523,526,532,541,545,553,557,562,572,582,590,596,600,607,618,622,626,630,637,641,650,654,659,667,671,676,683,694,706,714,720,732,739,747,752,758,762,766,770,774,784,789,792,805};
     private static final int CARDIO_START=15;
-    private enum SystemGroup {
+    enum SystemGroup {
         RESPIRATORY("respiratory","Respiratory",0,CARDIO_START,R.drawable.sc_lung,LongCaseService.RESPIRATORY),
         CARDIOVASCULAR("cardiovascular","Cardiovascular",CARDIO_START,32,R.drawable.sc_heart,LongCaseService.CARDIOVASCULAR),
         GASTROENTEROLOGY("gastroenterology","Gastroenterology",32,39,R.drawable.sc_gut,LongCaseService.studyPath("gastroenterology")),
@@ -569,7 +569,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
             OwnerUi.text(body,"Historical 2013 textbook: check current clinical guidance before patient care.",13,OwnerUi.MUTED,false);
         }else OwnerUi.button(body,"Import personal original PDF (optional)",false,this::pickSource);
     }
-    private static JSONArray validateStudy(JSONObject pack,SystemGroup group)throws Exception{
+    static JSONArray validateStudy(JSONObject pack,SystemGroup group)throws Exception{
         if(pack.optInt("schema")!=1||pack.optInt("revision")<1||!group.id.equals(pack.optString("system"))||!"original-practice".equals(pack.optString("kind")))
             throw new Exception("Unsupported study collection");
         JSONArray cases=pack.getJSONArray("cases");
@@ -595,7 +595,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         }catch(Exception missing){return null;}
     }
     private interface StudyAction {void ready(JSONObject pack)throws Exception;}
-    private void loadStudy(SystemGroup group,boolean download,StudyAction action){
+    private void loadStudy(SystemGroup group,StudyAction action){
         if(approvedSession.isEmpty()||!approvedSession.equals(client.session())){refresh();return;}
         if(disconnected()){
             JSONObject local=cachedStudy(group);
@@ -604,18 +604,17 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
             return;
         }
         final String account=approvedAccount,token=approvedSession;
-        message((download?"Downloading protected ":"Opening protected ")+group.label+" collection…");
+        message("Opening protected "+group.label+" collection…");
         call(group.path,null,result->{
             if(!account.equals(approvedAccount)||!token.equals(client.session())){refresh();return;}
             if(result!=null&&result.status==403){forgetAccess();showCode("locked");return;}
             try{
                 JSONObject pack=result!=null&&result.ok()?result.body:null;
-                if(pack==null&&!download&&(result==null||result.status>=500))pack=cachedStudy(group);
+                if(pack==null&&(result==null||result.status>=500))pack=cachedStudy(group);
                 if(pack==null){message("Study collection unavailable. Reconnect and retry.");return;}
                 validateStudy(pack,group);
-                if(download)offline.saveStudy(account,token,pack);
                 message("");action.ready(pack);
-            }catch(Exception failure){message(download?"Download could not be saved. Check approval and reconnect.":"Study collection could not be opened.");}
+            }catch(Exception failure){message("Study collection could not be opened.");}
         });
     }
     private void downloads(){
@@ -626,7 +625,9 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
             boolean saved=cachedStudy(group)!=null;
             OwnerUi.text(card,group.display()+" · "+(saved?"Downloaded":"Available to download"),18,OwnerUi.INK,true);
             OwnerUi.text(card,group.count()+" cases · "+(group.count()*6)+" original practice questions · separate from your app update.",14,OwnerUi.MUTED,false);
-            OwnerUi.button(card,saved?"Refresh "+group.label+" collection":"Download "+group.label+" collection",true,()->loadStudy(group,true,pack->downloads()));
+            boolean queued=StudyTransfer.pending(this,StudyTransfer.Kind.LONG,approvedAccount,group.name());
+            OwnerUi.button(card,queued?"View "+group.label+" download":saved?"Refresh "+group.label+" collection":"Download "+group.label+" collection",true,
+                    ()->downloadCase(StudyTransfer.Kind.LONG,group.name(),approvedAccount,this::downloads));
             if(saved)OwnerUi.button(card,"Open downloaded "+group.label,false,()->{system=group;showCases();});
         }
         OwnerUi.text(body,"Offline access requires a valid device-bound approval. Reconnect within 30 days to renew.",14,OwnerUi.MUTED,false);
@@ -638,7 +639,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         styledScreen(CASES[index],"Case");
         rememberStudyCase(index);
         OwnerUi.button(body,large?"Standard text":"Enlarge text",false,()->preparedCase(index,!large,studyQuestion));
-        loadStudy(group,false,pack->{
+        loadStudy(group,pack->{
             JSONObject item=validateStudy(pack,group).getJSONObject(index-group.first);
             OwnerUi.text(body,"Original Slashview practice · not a textbook reproduction",13,OwnerUi.MUTED,true);
             ShortCaseLibraryUi.title(body,"Clinical presentation",21);
@@ -679,7 +680,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         location=Location.STUDY_SEARCH;activeCase=-1;
         final SystemGroup group=system;
         styledScreen("Search "+group.label,"Long Cases");
-        loadStudy(group,false,pack->{
+        loadStudy(group,pack->{
             JSONArray entries=validateStudy(pack,group);
             LinearLayout results=OwnerUi.column(this);
             java.util.function.Consumer<String> render=q->{

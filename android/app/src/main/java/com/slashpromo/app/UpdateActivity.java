@@ -149,37 +149,17 @@ public final class UpdateActivity extends Activity {
                 connection=null;
             }
             if(connection!=null){
-            boolean append=connection.getResponseCode()==206;
-            if(append){
-                String range=connection.getHeaderField("Content-Range");
-                if(range==null||!range.matches("bytes "+offset+"-[0-9]+/[0-9]+")){
-                    connection.disconnect();part.delete();throw new IOException("Invalid update range");
-                }
-            }
-            if(!append)offset=0;
-            try (InputStream input = connection.getInputStream(); OutputStream output = new FileOutputStream(part,append)) {
-                byte[] buffer = new byte[65536];
-                long count = offset;
-                long length=connection.getContentLengthLong();
-                long total=length>0?offset+length:-1;
-                int last = -1;
-                int read;
-                while ((read = input.read(buffer)) != -1) {
-                    if (Thread.currentThread().isInterrupted()) throw new InterruptedIOException();
-                    if (automatic && (Thread.currentThread().isInterrupted()
-                            || !AutomaticUpdateService.enabled(context) || !AutomaticUpdateService.onWifi(context)))
-                        throw new java.io.InterruptedIOException("Automatic download paused");
-                    count += read;
-                    if (count > 150L * 1024 * 1024) {part.delete();throw new InvalidUpdate("APK too large");}
-                    output.write(buffer, 0, read);
-                    int percent = total > 0 ? (int) Math.min(100, count * 100 / total) : -1;
-                    if (progress != null && percent >= 0 && percent != last) progress.accept(percent);
-                    last = percent;
-                }
-                if(total>0&&count!=total)throw new EOFException();
-            } finally {
-                connection.disconnect();
-            }
+                try {
+                    boolean resume=connection.getResponseCode()==206;
+                    if(resume && !validRange(connection.getHeaderField("Content-Range"),offset)){
+                        part.delete();throw new IOException("Invalid update range");
+                    }
+                    long length=connection.getContentLengthLong();
+                    try(InputStream input=connection.getInputStream()){
+                        copyApk(input,part,resume,length,()->!Thread.currentThread().isInterrupted()
+                                && (!automatic||AutomaticUpdateService.enabled(context)&&AutomaticUpdateService.onWifi(context)),progress);
+                    }
+                }finally{connection.disconnect();}
             }
             if (progress != null) progress.accept(-1);
             try{verify(context, part, digest, version);}
@@ -194,6 +174,33 @@ public final class UpdateActivity extends Activity {
         } finally {
             downloading.set(false);
         }
+    }
+
+    static boolean validRange(String value,long offset){
+        if(value==null)return false;
+        java.util.regex.Matcher m=java.util.regex.Pattern.compile("bytes ([0-9]+)-([0-9]+)/([0-9]+)").matcher(value);
+        if(!m.matches())return false;
+        try{
+            long end=Long.parseLong(m.group(2)),size=Long.parseLong(m.group(3));
+            return offset==Long.parseLong(m.group(1)) && end>=offset && end==size-1 && size<=150L*1024*1024;
+        }catch(NumberFormatException invalid){return false;}
+    }
+    static void copyApk(InputStream input,File part,boolean append,long length,
+                        java.util.function.BooleanSupplier active,java.util.function.IntConsumer progress)throws IOException{
+        long count=append?part.length():0,total=length>=0?count+length:-1;
+        try(OutputStream output=new FileOutputStream(part,append)){
+            byte[] buffer=new byte[65536];int last=-1;
+            for(int n;(n=input.read(buffer))!=-1;){
+                if(!active.getAsBoolean())throw new InterruptedIOException();
+                count+=n;
+                if(count>150L*1024*1024)throw new InvalidUpdate("APK too large");
+                output.write(buffer,0,n);
+                int percent=total>0?(int)Math.min(100,count*100/total):-1;
+                if(progress!=null&&percent>=0&&percent!=last)progress.accept(percent);
+                last=percent;
+            }
+            if(total>=0&&count!=total)throw new EOFException();
+        }catch(InvalidUpdate invalid){part.delete();throw invalid;}
     }
 
     static boolean downloadAutomatically(Context context) throws Exception {
