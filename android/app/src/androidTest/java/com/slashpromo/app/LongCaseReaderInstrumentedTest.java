@@ -160,7 +160,7 @@ public class LongCaseReaderInstrumentedTest {
             names.setAccessible(true);
             String[] titles=(String[])names.get(null);
             org.json.JSONArray cases=new org.json.JSONArray();
-            for(int i=0;i<titles.length;i++)cases.put(new org.json.JSONObject()
+            for(int i=0;i<15;i++)cases.put(new org.json.JSONObject()
                     .put("id",i+1).put("title",titles[i]).put("scenario","Synthetic practice presentation")
                     .put("reference","Synthetic reference")
                     .put("questions",new org.json.JSONArray().put(new org.json.JSONObject()
