@@ -81,8 +81,8 @@ async function shortCases(req, env, account, isOwner, helpers) {
   if (query.length > 150 || (after && !idPattern.test(after)) || !['','locked','issued','pending','approved','revoked'].includes(status))
    return json({error:'Invalid member filter'},400);
   const rows = await db.prepare(`SELECT a.id,a.name,a.email,COALESCE(b.status,'locked') AS status,COALESCE(b.revision,0) AS revision
-   FROM accounts a LEFT JOIN short_case_access b ON b.account_id=a.id
-   WHERE a.status='approved' AND a.email_verified_at IS NOT NULL AND a.id>?
+   FROM membership_accounts a LEFT JOIN short_case_access b ON b.account_id=a.id
+   WHERE a.status='approved' AND a.eligible_for_approval=1 AND a.id>?
     AND (?='' OR instr(lower(a.name),lower(?))>0 OR instr(lower(a.email),lower(?))>0)
     AND (?='' OR COALESCE(b.status,'locked')=?)
    ORDER BY a.id LIMIT 51`).bind(after,query,query,query,status,status).all();
@@ -98,7 +98,7 @@ async function shortCases(req, env, account, isOwner, helpers) {
  const target = body.accountId;
  const revision = body.expectedRevision;
  const timestamp = new Date().toISOString();
- const eligible = "EXISTS(SELECT 1 FROM accounts WHERE id=? AND status='approved' AND email_verified_at IS NOT NULL)";
+ const eligible = "EXISTS(SELECT 1 FROM membership_accounts WHERE id=? AND status='approved' AND eligible_for_approval=1)";
  if (action === 'issue') {
   const secret = random(16);
   const codeHash = await digest(secret);
@@ -4012,8 +4012,8 @@ async function longCases(req, env, account, isOwner, helpers) {
   if (query.length > 150 || (after && !idPattern.test(after)) || !['','locked','issued','pending','approved','revoked'].includes(status))
    return json({error:'Invalid member filter'},400);
   const rows = await db.prepare(`SELECT a.id,a.name,a.email,COALESCE(b.status,'locked') AS status,COALESCE(b.revision,0) AS revision
-   FROM accounts a LEFT JOIN long_case_access b ON b.account_id=a.id
-   WHERE a.status='approved' AND a.email_verified_at IS NOT NULL AND a.id>?
+   FROM membership_accounts a LEFT JOIN long_case_access b ON b.account_id=a.id
+   WHERE a.status='approved' AND a.eligible_for_approval=1 AND a.id>?
     AND (?='' OR instr(lower(a.name),lower(?))>0 OR instr(lower(a.email),lower(?))>0)
     AND (?='' OR COALESCE(b.status,'locked')=?)
    ORDER BY a.id LIMIT 51`).bind(after,query,query,query,status,status).all();
@@ -4029,7 +4029,7 @@ async function longCases(req, env, account, isOwner, helpers) {
  const target = body.accountId;
  const revision = body.expectedRevision;
  const timestamp = new Date().toISOString();
- const eligible = "EXISTS(SELECT 1 FROM accounts WHERE id=? AND status='approved' AND email_verified_at IS NOT NULL)";
+ const eligible = "EXISTS(SELECT 1 FROM membership_accounts WHERE id=? AND status='approved' AND eligible_for_approval=1)";
  if (action === 'issue') {
   const secret = random(16);
   const codeHash = await digest(secret);
@@ -4122,8 +4122,8 @@ async function oxfordClinical(req, env, account, isOwner, helpers, cmdt = false)
   if (query.length > 150 || (after && !idPattern.test(after)) || !['','locked','issued','pending','approved','revoked'].includes(status))
    return json({error:'Invalid member filter'},400);
   const rows = await db.prepare(`SELECT a.id,a.name,a.email,COALESCE(b.status,'locked') AS status,COALESCE(b.revision,0) AS revision
-   FROM accounts a LEFT JOIN ${table} b ON b.account_id=a.id
-   WHERE a.status='approved' AND a.email_verified_at IS NOT NULL AND a.id>?
+   FROM membership_accounts a LEFT JOIN ${table} b ON b.account_id=a.id
+   WHERE a.status='approved' AND a.eligible_for_approval=1 AND a.id>?
     AND (?='' OR instr(lower(a.name),lower(?))>0 OR instr(lower(a.email),lower(?))>0)
     AND (?='' OR COALESCE(b.status,'locked')=?)
    ORDER BY a.id LIMIT 51`).bind(after,query,query,query,status,status).all();
@@ -4139,7 +4139,7 @@ async function oxfordClinical(req, env, account, isOwner, helpers, cmdt = false)
  const target = body.accountId;
  const revision = body.expectedRevision;
  const timestamp = new Date().toISOString();
- const eligible = "EXISTS(SELECT 1 FROM accounts WHERE id=? AND status='approved' AND email_verified_at IS NOT NULL)";
+ const eligible = "EXISTS(SELECT 1 FROM membership_accounts WHERE id=? AND status='approved' AND eligible_for_approval=1)";
  if (action === 'issue') {
   const secret = random(16);
   const codeHash = await digest(secret);
@@ -4252,13 +4252,24 @@ async function verifyGoogle(token,audience){
 
 return verifyGoogle;
 })();
+import {scrypt} from "node:crypto";
 const encoder = new TextEncoder();
 const hex = bytes => Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2,"0")).join("");
 const random = n => hex(crypto.getRandomValues(new Uint8Array(n)));
 const digest = async s => hex(await crypto.subtle.digest("SHA-256", encoder.encode(s)));
 async function passwordHash(password,salt) {
+ const derived=await new Promise((resolve,reject)=>scrypt(password,salt,32,{N:32768,r:8,p:3,maxmem:64*1024*1024},(error,key)=>error?reject(error):resolve(key)));
+ return "scrypt-v1$"+hex(derived);
+}
+async function matchesPassword(password,account) {
+ if(!account || account.password_hash.startsWith("scrypt-v1$") || account.google_identity){
+  const hash=await passwordHash(password,account?.salt||"0".repeat(64));
+  if(!account || !account.password_hash.startsWith("scrypt-v1$"))return false;
+  return equal(hash,account.password_hash);
+ }
+ const salt=account.salt;
  const key=await crypto.subtle.importKey("raw",encoder.encode(password),"PBKDF2",false,["deriveBits"]);
- return hex(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:encoder.encode(salt),iterations:600000},key,256));
+ return equal(hex(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:encoder.encode(salt),iterations:600000},key,256)),account.password_hash);
 }
 function equal(a,b) { if(a.length!==b.length)return false;let d=0;for(let i=0;i<a.length;i++)d|=a.charCodeAt(i)^b.charCodeAt(i);return d===0; }
 const json=(body,status=200)=>Response.json(body,{status,headers:{"Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
@@ -4286,7 +4297,7 @@ async function createSession(env,account,deviceId,installation){
  const results=await env.DB.batch([
   env.DB.prepare("INSERT INTO devices(account_id,device_hash,created_at) SELECT ?,?,? WHERE EXISTS(SELECT 1 FROM accounts WHERE id=? AND status='approved') AND ((SELECT COUNT(*) FROM devices WHERE account_id=?)<2 OR EXISTS(SELECT 1 FROM devices WHERE account_id=? AND device_hash=?)) ON CONFLICT(account_id,device_hash) DO NOTHING").bind(account.id,device,new Date().toISOString(),account.id,account.id,account.id,device),
   env.DB.prepare("DELETE FROM sessions WHERE account_id=? AND device_hash=?").bind(account.id,device),
-  env.DB.prepare("INSERT INTO sessions(token_hash,account_id,expires_at,device_hash,persistent) SELECT ?,?,?,?,? WHERE EXISTS(SELECT 1 FROM devices WHERE account_id=? AND device_hash=?) AND EXISTS(SELECT 1 FROM accounts WHERE id=? AND status='approved' AND email_verified_at IS NOT NULL)").bind(hash,account.id,expires,device,persistent,account.id,device,account.id)
+  env.DB.prepare("INSERT INTO sessions(token_hash,account_id,expires_at,device_hash,persistent) SELECT ?,?,?,?,? WHERE EXISTS(SELECT 1 FROM devices WHERE account_id=? AND device_hash=?) AND EXISTS(SELECT 1 FROM membership_accounts WHERE id=? AND status='approved' AND eligible_for_approval=1)").bind(hash,account.id,expires,device,persistent,account.id,device,account.id)
  ]);
  if(results[2].meta.changes!==1)return json({error:"Device limit reached or account unavailable"},403);
  return json({token,expires_at:persistent?null:expires});
@@ -4297,6 +4308,15 @@ async function readJson(req,max=4096){
  let size=0, chunks=[];try{while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>max){await reader.cancel();return null}chunks.push(value)}}finally{reader.releaseLock()}
  const bytes=new Uint8Array(size);let offset=0;for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.length}
  try{return JSON.parse(new TextDecoder().decode(bytes))}catch{return null}
+}
+const registrationPreference="COALESCE((SELECT email_enabled FROM registration_policy WHERE id=1),?)";
+async function registrationPolicy(env){
+ const row=await env.DB.prepare("SELECT "+registrationPreference+" AS enabled").bind(env.REGISTRATION_ENABLED==="true"?1:0).first();
+ return {emailEnabled:row.enabled===1,
+  googleEnabled:env.GOOGLE_ENABLED==="true" && env.GOOGLE_REGISTRATION_ENABLED==="true" && Boolean(env.GOOGLE_CLIENT_ID)};
+}
+function registrationClosed(policy){
+ return json({code:"email_registration_unavailable",error:policy.googleEnabled?"Email registration is unavailable. Continue with Google.":"Email registration is unavailable."},403);
 }
 async function sendCode(env,email,code,purpose){
  // Optional service binding to a separately provisioned transactional mail Worker.
@@ -4340,7 +4360,7 @@ async function messageCentre(req, env, account, owner, route) {
    db.prepare("INSERT INTO message_broadcasts(id,owner_id,subject,body,notification_title) VALUES (?,?,?,?,?) ON CONFLICT(id) DO NOTHING").bind(input.id,account.id,input.subject,body,title),
    db.prepare(`INSERT INTO message_broadcast_targets(broadcast_id,account_id,thread_id)
     SELECT b.id,a.id,lower(hex(randomblob(4))||'-'||hex(randomblob(2))||'-'||hex(randomblob(2))||'-'||hex(randomblob(2))||'-'||hex(randomblob(6)))
-    FROM accounts a CROSS JOIN (${open}) b WHERE a.id<>? AND a.status='approved' AND a.email_verified_at IS NOT NULL`).bind(input.id,account.id,account.id),
+    FROM membership_accounts a CROSS JOIN (${open}) b WHERE a.id<>? AND a.status='approved' AND a.eligible_for_approval=1`).bind(input.id,account.id,account.id),
    db.prepare(`INSERT INTO message_threads(id,account_id,subject,created_at,notification_title) SELECT thread_id,account_id,?,?,? FROM (${recipients})`).bind(input.subject,now,title,input.id,account.id),
    db.prepare(`INSERT INTO messages(id,thread_id,author,body,created_at) SELECT thread_id,thread_id,'admin',?,? FROM (${recipients})`).bind(body,now,input.id,account.id),
    db.prepare("UPDATE message_broadcasts SET recipient_count=(SELECT count(*) FROM message_broadcast_targets WHERE broadcast_id=?) WHERE id=? AND owner_id=? AND recipient_count IS NULL").bind(input.id,input.id,account.id)
@@ -4352,7 +4372,7 @@ async function messageCentre(req, env, account, owner, route) {
   if (!owner) return json({error:"Forbidden"},403);
   const q = (new URL(req.url).searchParams.get("q") || "").trim();
   if (q.length < 2 || q.length > 100) return json({error:"Enter 2–100 characters to find a member"},400);
-  const {results} = await db.prepare("SELECT id,name,email FROM accounts WHERE status='approved' AND email_verified_at IS NOT NULL AND id<>? AND (instr(lower(name),lower(?))>0 OR instr(lower(email),lower(?))>0) ORDER BY name,id LIMIT 20").bind(account.id,q,q).all();
+  const {results} = await db.prepare("SELECT id,name,email FROM membership_accounts WHERE status='approved' AND eligible_for_approval=1 AND id<>? AND (instr(lower(name),lower(?))>0 OR instr(lower(email),lower(?))>0) ORDER BY name,id LIMIT 20").bind(account.id,q,q).all();
   return json({members:results});
  }
  if (route === "" && req.method === "GET") {
@@ -4364,7 +4384,7 @@ async function messageCentre(req, env, account, owner, route) {
   const {results} = await db.prepare(`SELECT t.id,t.subject,t.notification_title,${owner ? "a.name AS member_name," : ""}
     max(m.sequence) AS latest,max(m.created_at) AS updated_at,
     sum(CASE WHEN m.author=? AND m.read_at IS NULL THEN 1 ELSE 0 END) AS unread
-    FROM message_threads t JOIN accounts a ON a.id=t.account_id JOIN messages m ON m.thread_id=t.id
+    FROM message_threads t JOIN membership_accounts a ON a.id=t.account_id JOIN messages m ON m.thread_id=t.id
     WHERE (?=1 OR t.account_id=?) AND (?=0 OR t.notification_title IS NOT NULL) GROUP BY t.id HAVING max(m.sequence)<? AND (?=0 OR sum(m.author=?)>0) ORDER BY latest DESC LIMIT 31`)
     .bind(incoming,owner?1:0,account.id,notifications?1:0,before,sent?1:0,author).all();
   return json({threads:results.slice(0,30),next:results.length>30?results[29].latest:null,owner,notificationsSupported:true});
@@ -4399,7 +4419,7 @@ async function messageCentre(req, env, account, owner, route) {
   const recipient = owner ? input.recipient : account.id;
   if (typeof recipient !== "string" || !/^[0-9a-f]{32}$/.test(recipient) || (owner && recipient === account.id)) return json({error:"Choose a member"},400);
   await db.batch([
-   db.prepare("INSERT INTO message_threads (id,account_id,subject,created_at,notification_title) SELECT ?,id,?,?,? FROM accounts WHERE id=? AND status='approved' AND email_verified_at IS NOT NULL ON CONFLICT(id) DO NOTHING").bind(input.id,input.subject,now,title,recipient),
+   db.prepare("INSERT INTO message_threads (id,account_id,subject,created_at,notification_title) SELECT ?,id,?,?,? FROM membership_accounts WHERE id=? AND status='approved' AND eligible_for_approval=1 ON CONFLICT(id) DO NOTHING").bind(input.id,input.subject,now,title,recipient),
    db.prepare("INSERT INTO messages (id,thread_id,author,body,created_at) SELECT ?,id,?,?,? FROM message_threads WHERE id=? AND account_id=? AND subject=? AND notification_title IS ? AND NOT EXISTS(SELECT 1 FROM messages WHERE thread_id=?) ON CONFLICT(id) DO NOTHING").bind(input.id,author,body,now,input.id,recipient,input.subject,title,input.id)
   ]);
   const saved = await db.prepare("SELECT m.id FROM messages m JOIN message_threads t ON t.id=m.thread_id WHERE m.id=? AND m.thread_id=? AND m.author=? AND m.body=? AND t.account_id=? AND t.subject=? AND t.notification_title IS ?").bind(input.id,input.id,author,body,recipient,input.subject,title).first();
@@ -4460,10 +4480,10 @@ async function mlcOwner(req,env,account,path) {
   const q=(new URL(req.url).searchParams.get("q")||"").trim();
   if(q.length>100)return json({error:"Search must be 100 characters or fewer"},400);
   const hospitals=await db.prepare("SELECT * FROM mlc_hospitals ORDER BY name,id LIMIT 201").all();
-  const accounts=await db.prepare("SELECT id,name,email,status,email_verified_at IS NOT NULL AS verified FROM accounts WHERE status='approved' AND email_verified_at IS NOT NULL AND (?='' OR instr(lower(name),lower(?))>0 OR instr(lower(email),lower(?))>0) ORDER BY created_at DESC,id LIMIT 101").bind(q,q,q).all();
+  const accounts=await db.prepare("SELECT id,name,email,status,email_verified_at IS NOT NULL AS verified FROM membership_accounts WHERE status='approved' AND eligible_for_approval=1 AND (?='' OR instr(lower(name),lower(?))>0 OR instr(lower(email),lower(?))>0) ORDER BY created_at DESC,id LIMIT 101").bind(q,q,q).all();
   // Match profiles to the exact account page; an omitted older row must never look unassigned.
-  const rows=await db.prepare("SELECT p.account_id,p.enabled,p.revision,json_remove(p.profile_json,'$.doctor.signaturePng') AS profile_json,(COALESCE(json_extract(p.profile_json,'$.doctor.signaturePng'),'')<>'') AS signature_configured,p.updated_at,a.name,a.email FROM mlc_profiles p JOIN accounts a ON a.id=p.account_id WHERE a.id IN (SELECT id FROM accounts WHERE status='approved' AND email_verified_at IS NOT NULL AND (?='' OR instr(lower(name),lower(?))>0 OR instr(lower(email),lower(?))>0) ORDER BY created_at DESC,id LIMIT 100) ORDER BY p.updated_at DESC,p.account_id").bind(q,q,q).all();
-  const profileCount=await db.prepare("SELECT COUNT(*) AS count FROM mlc_profiles p JOIN accounts a ON a.id=p.account_id WHERE a.status='approved' AND a.email_verified_at IS NOT NULL AND (?='' OR instr(lower(a.name),lower(?))>0 OR instr(lower(a.email),lower(?))>0)").bind(q,q,q).first();
+  const rows=await db.prepare("SELECT p.account_id,p.enabled,p.revision,json_remove(p.profile_json,'$.doctor.signaturePng') AS profile_json,(COALESCE(json_extract(p.profile_json,'$.doctor.signaturePng'),'')<>'') AS signature_configured,p.updated_at,a.name,a.email FROM mlc_profiles p JOIN membership_accounts a ON a.id=p.account_id WHERE a.id IN (SELECT id FROM membership_accounts WHERE status='approved' AND eligible_for_approval=1 AND (?='' OR instr(lower(name),lower(?))>0 OR instr(lower(email),lower(?))>0) ORDER BY created_at DESC,id LIMIT 100) ORDER BY p.updated_at DESC,p.account_id").bind(q,q,q).all();
+  const profileCount=await db.prepare("SELECT COUNT(*) AS count FROM mlc_profiles p JOIN membership_accounts a ON a.id=p.account_id WHERE a.status='approved' AND a.eligible_for_approval=1 AND (?='' OR instr(lower(a.name),lower(?))>0 OR instr(lower(a.email),lower(?))>0)").bind(q,q,q).first();
   const profiles=rows.results.slice(0,100).map(row=>{
    const profile=JSON.parse(row.profile_json);const doctor=profile.doctor;
    return {accountId:row.account_id,name:row.name,email:row.email,enabled:row.enabled===1,revision:row.revision,doctor,hospital:profile.hospital,signatureConfigured:row.signature_configured===1,updatedAt:row.updated_at};
@@ -4500,7 +4520,7 @@ async function mlcOwner(req,env,account,path) {
   ]);
   return result[0].meta.changes===1?json({enabled:false,revision,message:"MLC access suspended. Offline authorizations expire within seven days."}):json({error:"MLC profile changed. Refresh before saving.",code:"revision_conflict"},409);
  }
- const target=await db.prepare("SELECT id,name FROM accounts WHERE id=? AND status='approved' AND email_verified_at IS NOT NULL").bind(input.accountId).first();
+ const target=await db.prepare("SELECT id,name FROM membership_accounts WHERE id=? AND status='approved' AND eligible_for_approval=1").bind(input.accountId).first();
  if(!target)return json({error:"Choose an approved, verified account"},409);
  const doctorName=mlcText(input.doctorName,160),designation=mlcText(input.designation,160),pmdc=mlcText(input.pmdc,80),stampText=mlcText(input.stampText,500,{multiline:true});
  if([doctorName,designation,pmdc,stampText].includes(null)||!mlcHospitalId.test(input.hospitalId||""))return json({error:"Enter the doctor's name, designation, registration and authorized stamp"},400);
@@ -4512,7 +4532,7 @@ async function mlcOwner(req,env,account,path) {
  if(signaturePng===null)return json({error:"Signature must be a PNG image no larger than 256 KB and 2048 × 1024 pixels"},400);
  const profile={accountId:input.accountId,revision,doctor:{name:doctorName,designation,pmdc,stampText,signaturePng},hospital:mlcHospital(hospitalRow)};
  const profileJson=JSON.stringify(profile);
- const mutation=previous?db.prepare("UPDATE mlc_profiles SET enabled=1,revision=?,profile_json=?,updated_by=?,updated_at=?,change_id=? WHERE account_id=? AND revision=? AND EXISTS(SELECT 1 FROM accounts WHERE id=? AND status='approved' AND email_verified_at IS NOT NULL)").bind(revision,profileJson,account.id,now,changeId,input.accountId,input.expectedRevision,input.accountId):db.prepare("INSERT INTO mlc_profiles(account_id,enabled,revision,profile_json,updated_by,updated_at,change_id) SELECT ?,1,?,?,?,?,? WHERE EXISTS(SELECT 1 FROM accounts WHERE id=? AND status='approved' AND email_verified_at IS NOT NULL) ON CONFLICT(account_id) DO NOTHING").bind(input.accountId,revision,profileJson,account.id,now,changeId,input.accountId);
+ const mutation=previous?db.prepare("UPDATE mlc_profiles SET enabled=1,revision=?,profile_json=?,updated_by=?,updated_at=?,change_id=? WHERE account_id=? AND revision=? AND EXISTS(SELECT 1 FROM membership_accounts WHERE id=? AND status='approved' AND eligible_for_approval=1)").bind(revision,profileJson,account.id,now,changeId,input.accountId,input.expectedRevision,input.accountId):db.prepare("INSERT INTO mlc_profiles(account_id,enabled,revision,profile_json,updated_by,updated_at,change_id) SELECT ?,1,?,?,?,?,? WHERE EXISTS(SELECT 1 FROM membership_accounts WHERE id=? AND status='approved' AND eligible_for_approval=1) ON CONFLICT(account_id) DO NOTHING").bind(input.accountId,revision,profileJson,account.id,now,changeId,input.accountId);
  const result=await db.batch([
   mutation,
   db.prepare("INSERT INTO mlc_audit(id,account_id,owner_id,action,revision,created_at) SELECT ?,account_id,?,'assign',revision,? FROM mlc_profiles WHERE account_id=? AND change_id=?").bind(changeId,account.id,now,input.accountId,changeId)
@@ -4524,7 +4544,7 @@ async function approveAccount(req,env) {
  const input=await readJson(req,1024);
  if(typeof input?.id!=="string"||!/^[a-f0-9]{32}$/.test(input.id))return json({error:"Invalid account"},400);
  const now=new Date(), end=new Date(now);const day=end.getUTCDate();end.setUTCDate(1);end.setUTCMonth(end.getUTCMonth()+3);const last=new Date(Date.UTC(end.getUTCFullYear(),end.getUTCMonth()+1,0)).getUTCDate();end.setUTCDate(Math.min(day,last));
- const result=await env.DB.prepare("UPDATE accounts SET status='approved',approved_at=?,trial_until=? WHERE id=? AND status='pending' AND email_verified_at IS NOT NULL").bind(now.toISOString(),end.toISOString(),input.id).run();
+ const result=await env.DB.prepare("UPDATE accounts SET status='approved',approved_at=?,trial_until=? WHERE id=? AND status='pending' AND id IN (SELECT id FROM membership_accounts WHERE eligible_for_approval=1)").bind(now.toISOString(),end.toISOString(),input.id).run();
  return result.meta.changes===1?json({message:"Approved",trial_until:end.toISOString()}):json({error:"Account not pending or email not verified"},409);
 }
 
@@ -4558,6 +4578,10 @@ export default {
    const policy=await env.DB.prepare("SELECT allow_screenshots FROM screenshot_policy WHERE id=1").first();
    return json({allowScreenshots:policy?.allow_screenshots===1});
   }
+  if(path==="/v1/registration-policy" && req.method==="GET"){
+   const {emailEnabled,googleEnabled}=await registrationPolicy(env);
+   return json({emailEnabled,googleEnabled});
+  }
   const ip=req.headers.get("CF-Connecting-IP")||"unknown";
   if(req.method==="POST"&&["/v1/google/nonce","/v1/google/login"].includes(path)){
    if(env.GOOGLE_ENABLED!=="true"||!env.GOOGLE_CLIENT_ID)return json({error:"Google sign-in unavailable"},503);
@@ -4571,12 +4595,19 @@ export default {
    const input=await readJson(req,12000);if(!input)return json({error:"Invalid request"},400);
    if(typeof input.deviceId!=="string"||!/^[a-f0-9]{64}$/.test(input.deviceId))return json({error:"Installation identifier required"},400);
    let claims;try{claims=await verifyGoogle(input.idToken,env.GOOGLE_CLIENT_ID)}catch(e){const reason=["Google keys unavailable","Invalid keys","Unknown signing key","Google audience mismatch","Google authorized party mismatch","Invalid claims","Invalid signature"].includes(e.message)?e.message:"Invalid token";console.log(JSON.stringify({evt:"google_verification_failed",reason}));return json({error:"Google sign-in: "+reason},reason==="Google keys unavailable"?503:401)}
-   const consumed=await env.DB.prepare("DELETE FROM google_nonces WHERE nonce_hash=? AND expires_at>?").bind(await digest(claims.nonce),now).run();
-   if(consumed.meta.changes!==1)return json({error:"Invalid or expired challenge"},401);
+   const nonceHash=await digest(claims.nonce);
    let account=await env.DB.prepare("SELECT a.* FROM accounts a JOIN google_identities g ON g.account_id=a.id WHERE g.subject=?").bind(claims.sub).first();
    if(!account){
     if(env.GOOGLE_REGISTRATION_ENABLED!=="true")return json({error:"Google registration not enabled"},503);
-    if(input.termsAccepted!==true||input.privacyAcknowledged!==true||input.pricingAccepted!==true||input.policyVersion!=="review-1")return json({error:"Consent required"},400);
+    if(input.termsAccepted!==true||input.privacyAcknowledged!==true||input.pricingAccepted!==true||input.policyVersion!=="review-1"){
+     const active=await env.DB.prepare("SELECT 1 AS active FROM google_nonces WHERE nonce_hash=? AND expires_at>?").bind(nonceHash,now).first();
+     if(!active)return json({error:"Invalid or expired challenge"},401);
+     return json({code:"google_profile_required",error:"Enter your city and accept the membership terms."},400);
+    }
+   }
+   const consumed=await env.DB.prepare("DELETE FROM google_nonces WHERE nonce_hash=? AND expires_at>?").bind(nonceHash,now).run();
+   if(consumed.meta.changes!==1)return json({error:"Invalid or expired challenge"},401);
+   if(!account){
     const email=typeof claims.email==="string"?claims.email.trim().toLowerCase():"";
     if(claims.email_verified!==true||email.length>254||!/^\S+@\S+\.\S+$/.test(email)||!(email.endsWith("@gmail.com")||(typeof claims.hd==="string"&&claims.hd)))return json({error:"Additional email verification required"},403);
     const existing=await env.DB.prepare("SELECT id FROM accounts WHERE email=?").bind(email).first();
@@ -4630,17 +4661,17 @@ export default {
   if(path.startsWith("/v1/admin/")){
    if(env.REVIEW_ADMIN_ENABLED!=="true")return json({error:"Admin access unavailable"},503);
    if(!await accessOwner(req,env,ctx))return json({error:"Administrator identity required"},401);
-   if(path==="/v1/admin/dashboard"&&req.method==="GET"){const nonce=crypto.randomUUID();return new Response("<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Slashview Admin</title><style nonce=\"NONCE\">*{box-sizing:border-box}body{font:16px system-ui;max-width:1080px;margin:24px auto;padding:20px;color:#183654;background:#eef3fc}h1{color:#fff;background:linear-gradient(120deg,#173a91,#6337b9);padding:28px;border-radius:20px;box-shadow:0 8px 24px #173a9122}button,input{font:inherit;padding:12px;margin:5px;border-radius:10px;border:1px solid #c8d4e8}button{cursor:pointer;background:#2455b7;color:white;border:0;font-weight:600}button:hover{background:#173a91}#lock{background:#475569}article{background:white;border:1px solid #dbe5f3;border-left:6px solid #6366f1;border-radius:16px;padding:18px;margin:12px 0;box-shadow:0 4px 16px #1836540d;overflow-wrap:anywhere}article button:last-child{background:#a33148}label{display:block}#status{white-space:pre-wrap;background:#e0e7ff;padding:14px;border-radius:12px;font-weight:600}#summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:16px 0}#summary div{background:#fff;border-radius:14px;padding:18px;border-top:5px solid #2563eb;font-weight:700}#summary div:nth-child(2){border-color:#16a34a}#summary div:nth-child(3){border-color:#d97706}#summary div:nth-child(4){border-color:#9333ea}</style><h1>Slash<span style=\"color:#ed001c\">view</span> Admin Centre</h1><p>Private administrator dashboard. No credentials are persisted.</p><label>Administrator token <input id=\"token\" type=\"password\" autocomplete=\"off\"></label><button id=\"load\">Load accounts</button><button id=\"lock\">Lock dashboard</button><p id=\"status\" role=\"status\"></p><section id=\"accounts\"></section><script nonce=\"NONCE\">\nconst token=document.querySelector('#token'), status=document.querySelector('#status'), accounts=document.querySelector('#accounts');\nasync function api(path,body){if(location.protocol!=='https:')throw Error('HTTPS required');const t=token.value;if(t.length<32)throw Error('Administrator token required');const r=await fetch(path,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+t,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,cache:'no-store',redirect:'error'});const data=await r.json();if(!r.ok)throw Error(data.error||'Request failed');return data;}\nasync function load(){accounts.replaceChildren();try{const data=await api('/v1/admin/accounts');status.textContent='Recent accounts: '+data.accounts.length+' | Approved: '+data.accounts.filter(a=>a.status==='approved').length+' | Pending: '+data.accounts.filter(a=>a.status==='pending').length+' | Active trials: '+data.accounts.filter(a=>a.status==='approved'&&Date.parse(a.trial_until)>Date.now()).length;for(const a of data.accounts){const card=document.createElement('article');const line=document.createElement('p');line.textContent=a.name+' | '+a.email+' | '+a.status+' | '+(a.email_verified_at?'Verified':'Unverified')+' | Trial ends: '+(a.trial_until||'Not started');card.append(line);const profile=document.createElement('p');profile.textContent='City: '+(a.city||'Not provided')+' | Address: '+(a.address||'Not provided')+' | WhatsApp: '+(a.whatsapp||'Not provided');card.append(profile);if(a.status==='pending'&&a.email_verified_at){const b=document.createElement('button');b.textContent='Approve and start trial';b.onclick=async()=>{if(!confirm('Approve this account and begin its trial?'))return;b.disabled=true;try{await api('/v1/admin/approve',{id:a.id});await load()}catch(e){status.textContent=e.message;b.disabled=false}};card.append(b)}if(a.status==='approved'&&a.email_verified_at){const b=document.createElement('button');b.textContent='Record $1 payment';b.onclick=async()=>{const reference=prompt('Enter the unique reference of an independently verified $1 payment.');if(!reference||!confirm('Confirm payment received and extend membership by one month?'))return;b.disabled=true;try{await api('/v1/admin/renew',{id:a.id,reference});await load()}catch(e){status.textContent=e.message;b.disabled=false}};card.append(b)}if(['pending','approved'].includes(a.status)){const b=document.createElement('button');b.textContent=a.status==='pending'?'Reject':'Suspend';b.onclick=async()=>{if(!confirm('Revoke account access? Local study files will not be deleted.'))return;b.disabled=true;try{await api('/v1/admin/status',{id:a.id,status:a.status==='pending'?'rejected':'suspended'});await load()}catch(e){status.textContent=e.message;b.disabled=false}};card.append(b)}accounts.append(card)}}catch(e){status.textContent=e.message}}\ndocument.querySelector('#load').onclick=load;document.querySelector('#lock').onclick=()=>{token.value='';accounts.replaceChildren();status.textContent='Locked'};\n</script></html>".replaceAll("NONCE",nonce),{headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff","Referrer-Policy":"no-referrer","Content-Security-Policy":"default-src 'none'; script-src 'nonce-"+nonce+"'; style-src 'nonce-"+nonce+"'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"}});}
+   if(path==="/v1/admin/dashboard"&&req.method==="GET"){const nonce=crypto.randomUUID();return new Response("<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Slashview Admin</title><style nonce=\"NONCE\">*{box-sizing:border-box}body{font:16px system-ui;max-width:1080px;margin:24px auto;padding:20px;color:#183654;background:#eef3fc}h1{color:#fff;background:linear-gradient(120deg,#173a91,#6337b9);padding:28px;border-radius:20px;box-shadow:0 8px 24px #173a9122}button,input{font:inherit;padding:12px;margin:5px;border-radius:10px;border:1px solid #c8d4e8}button{cursor:pointer;background:#2455b7;color:white;border:0;font-weight:600}button:hover{background:#173a91}#lock{background:#475569}article{background:white;border:1px solid #dbe5f3;border-left:6px solid #6366f1;border-radius:16px;padding:18px;margin:12px 0;box-shadow:0 4px 16px #1836540d;overflow-wrap:anywhere}article button:last-child{background:#a33148}label{display:block}#status{white-space:pre-wrap;background:#e0e7ff;padding:14px;border-radius:12px;font-weight:600}#summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:16px 0}#summary div{background:#fff;border-radius:14px;padding:18px;border-top:5px solid #2563eb;font-weight:700}#summary div:nth-child(2){border-color:#16a34a}#summary div:nth-child(3){border-color:#d97706}#summary div:nth-child(4){border-color:#9333ea}</style><h1>Slash<span style=\"color:#ed001c\">view</span> Admin Centre</h1><p>Private administrator dashboard. No credentials are persisted.</p><label>Administrator token <input id=\"token\" type=\"password\" autocomplete=\"off\"></label><button id=\"load\">Load accounts</button><button id=\"lock\">Lock dashboard</button><p id=\"status\" role=\"status\"></p><section id=\"accounts\"></section><script nonce=\"NONCE\">\nconst token=document.querySelector('#token'), status=document.querySelector('#status'), accounts=document.querySelector('#accounts');\nasync function api(path,body){if(location.protocol!=='https:')throw Error('HTTPS required');const t=token.value;if(t.length<32)throw Error('Administrator token required');const r=await fetch(path,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+t,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,cache:'no-store',redirect:'error'});const data=await r.json();if(!r.ok)throw Error(data.error||'Request failed');return data;}\nasync function load(){accounts.replaceChildren();try{const data=await api('/v1/admin/accounts');status.textContent='Recent accounts: '+data.accounts.length+' | Approved: '+data.accounts.filter(a=>a.status==='approved').length+' | Pending: '+data.accounts.filter(a=>a.status==='pending').length+' | Active trials: '+data.accounts.filter(a=>a.status==='approved'&&Date.parse(a.trial_until)>Date.now()).length;for(const a of data.accounts){const card=document.createElement('article');const line=document.createElement('p');line.textContent=a.name+' | '+a.email+' | '+a.status+' | '+(a.email_verified_at?'Verified':'Unverified')+' | Trial ends: '+(a.trial_until||'Not started');card.append(line);const profile=document.createElement('p');profile.textContent='City: '+(a.city||'Not provided')+' | Address: '+(a.address||'Not provided')+' | WhatsApp: '+(a.whatsapp||'Not provided');card.append(profile);if(a.status==='pending'&&(a.email_verified_at||a.manual_request)){const b=document.createElement('button');b.textContent='Approve and start trial';b.onclick=async()=>{if(!confirm('Approve this account and begin its trial?'))return;b.disabled=true;try{await api('/v1/admin/approve',{id:a.id});await load()}catch(e){status.textContent=e.message;b.disabled=false}};card.append(b)}if(a.status==='approved'&&(a.email_verified_at||a.manual_request)){const b=document.createElement('button');b.textContent='Record $1 payment';b.onclick=async()=>{const reference=prompt('Enter the unique reference of an independently verified $1 payment.');if(!reference||!confirm('Confirm payment received and extend membership by one month?'))return;b.disabled=true;try{await api('/v1/admin/renew',{id:a.id,reference});await load()}catch(e){status.textContent=e.message;b.disabled=false}};card.append(b)}if(['pending','approved'].includes(a.status)){const b=document.createElement('button');b.textContent=a.status==='pending'?'Reject':'Suspend';b.onclick=async()=>{if(!confirm('Revoke account access? Local study files will not be deleted.'))return;b.disabled=true;try{await api('/v1/admin/status',{id:a.id,status:a.status==='pending'?'rejected':'suspended'});await load()}catch(e){status.textContent=e.message;b.disabled=false}};card.append(b)}accounts.append(card)}}catch(e){status.textContent=e.message}}\ndocument.querySelector('#load').onclick=load;document.querySelector('#lock').onclick=()=>{token.value='';accounts.replaceChildren();status.textContent='Locked'};\n</script></html>".replaceAll("NONCE",nonce),{headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff","Referrer-Policy":"no-referrer","Content-Security-Policy":"default-src 'none'; script-src 'nonce-"+nonce+"'; style-src 'nonce-"+nonce+"'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"}});}
    if(!env.ADMIN_TOKEN||env.ADMIN_TOKEN.length<32||!equal(req.headers.get("Authorization")||"","Bearer "+env.ADMIN_TOKEN))return json({error:"Unauthorized"},401);
    if(path.endsWith("/accounts")&&req.method==="GET"){
-    const rows=await env.DB.prepare("SELECT a.id,a.name,a.email,a.status,a.email_verified_at,a.approved_at,a.trial_until,a.paid_until,p.city,p.address,p.whatsapp FROM accounts a LEFT JOIN account_profiles p ON p.account_id=a.id ORDER BY a.created_at DESC LIMIT 100").all();
+    const rows=await env.DB.prepare("SELECT a.id,a.name,a.email,a.status,a.manual_request,a.email_verified_at,a.approved_at,a.trial_until,a.paid_until,p.city,p.address,p.whatsapp FROM membership_accounts a LEFT JOIN account_profiles p ON p.account_id=a.id ORDER BY a.created_at DESC LIMIT 100").all();
     return json({accounts:rows.results});
    }
    if(path==="/v1/admin/approve"&&req.method==="POST")return await approveAccount(req,env);
    if(path==="/v1/admin/renew"&&req.method==="POST"){
     const input=await readJson(req,1024);
     if(!input||typeof input.id!=="string"||!/^[a-f0-9]{32}$/.test(input.id)||typeof input.reference!=="string"||!/^[A-Za-z0-9_-]{8,100}$/.test(input.reference))return json({error:"Invalid payment reference or account"},400);
-    const account=await env.DB.prepare("SELECT id,paid_until,trial_until FROM accounts WHERE id=? AND status='approved' AND email_verified_at IS NOT NULL").bind(input.id).first();
+    const account=await env.DB.prepare("SELECT id,paid_until,trial_until FROM membership_accounts WHERE id=? AND status='approved' AND eligible_for_approval=1").bind(input.id).first();
     if(!account)return json({error:"Account not eligible"},409);
     const now=new Date(), end=new Date(Math.max(now.getTime(),Date.parse(account.paid_until)||0,Date.parse(account.trial_until)||0));
     const day=end.getUTCDate();end.setUTCDate(1);end.setUTCMonth(end.getUTCMonth()+1);end.setUTCDate(Math.min(day,new Date(Date.UTC(end.getUTCFullYear(),end.getUTCMonth()+1,0)).getUTCDate()));
@@ -4665,6 +4696,10 @@ export default {
    return json({error:"Not found"},404);
   }
   if(req.method==="POST" && ["/v1/register","/v1/login"].includes(path)){
+   if(path==="/v1/register"){
+    const policy=await registrationPolicy(env);
+    if(!policy.emailEnabled)return registrationClosed(policy);
+   }
    if(await limited(env.DB,"ip:"+ip,20,900))return json({error:"Try again later"},429);
    if(!req.headers.get("Content-Type")?.startsWith("application/json"))return json({error:"JSON required"},415);
    const input=await readJson(req);if(!input||typeof input!=="object"||Array.isArray(input))return json({error:"Invalid request"},400);
@@ -4673,26 +4708,36 @@ export default {
    if(email.length>254||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||typeof pass!=="string"||pass.length<12||pass.length>128)return json({error:"Valid email and password of 12–128 characters required"},400);
    if(await limited(env.DB,"email:"+email,8,900))return json({error:"Try again later"},429);
    if(path==="/v1/register"){
-    if(env.REGISTRATION_ENABLED!=="true")return json({error:"Registration not enabled"},503);
-    if(!env.MAILER)return json({error:"Email service unavailable"},503);
     if(input.termsAccepted!==true||input.privacyAcknowledged!==true||input.pricingAccepted!==true||input.policyVersion!=="review-1")return json({error:"Current terms, privacy and pricing acceptance required"},400);
     const name=typeof input.name==="string"?input.name.trim():"";
     if(!name||name.length>100)return json({error:"Valid name required"},400);
     const profile=registrationProfile(input);if(!profile)return json({error:"City and valid profile details required"},400);
+    if(email===String(env.ACCESS_OWNER_EMAIL||"").trim().toLowerCase())return json({error:"Use Continue with Google for the owner account."},403);
     const salt=random(32), hash=await passwordHash(pass,salt), id=random(16);
-    await env.DB.batch([env.DB.prepare("INSERT INTO accounts(id,email,name,password_hash,salt,terms_version,privacy_version,pricing_version,consent_at) VALUES (?,?,?,?,?,?,?,?,?) ON CONFLICT(email) DO NOTHING").bind(id,email,name,hash,salt,"review-1","review-1","review-1",new Date().toISOString()),env.DB.prepare("INSERT INTO account_profiles(account_id,city,address,whatsapp) SELECT id,?,?,? FROM accounts WHERE id=?").bind(...profile,id)]);
-    return json({message:"Registration request received. Open Verify email to request your code; administrator approval is also required."},202);
+    const loginKey="manual:"+await digest(email);
+    const created=await env.DB.batch([
+     env.DB.prepare("INSERT INTO accounts(id,email,name,password_hash,salt,terms_version,privacy_version,pricing_version,consent_at) SELECT ?,?,?,?,?,?,?,?,? WHERE "+registrationPreference+"=1 AND NOT EXISTS(SELECT 1 FROM accounts WHERE email=?) ON CONFLICT(email) DO NOTHING")
+      .bind(id,loginKey,name,hash,salt,"review-1","review-1","review-1",new Date().toISOString(),env.REGISTRATION_ENABLED==="true"?1:0,email),
+     env.DB.prepare("INSERT INTO manual_registrations(account_id,email) SELECT id,? FROM accounts WHERE id=?").bind(email,id),
+     env.DB.prepare("INSERT INTO account_profiles(account_id,city,address,whatsapp) SELECT id,?,?,? FROM accounts WHERE id=?").bind(...profile,id)
+    ]);
+    if(!created[0].meta.changes){
+     const policy=await registrationPolicy(env);
+     if(!policy.emailEnabled)return registrationClosed(policy);
+    }
+    return json({message:"New manual registrations go to the owner for approval. Once approved, sign in with your password. If you joined with Google, use Continue with Google."},202);
    }
-   const account=await env.DB.prepare("SELECT * FROM accounts WHERE email=?").bind(email).first();
-   const hash=await passwordHash(pass,account?.salt||"0".repeat(64));
-   if(account&&String(account.email||"").toLowerCase()===String(env.ACCESS_OWNER_EMAIL||"").trim().toLowerCase())return json({error:"Use Google sign-in for the owner account"},403);
-   if(!account||!equal(hash,account.password_hash))return json({error:"Invalid credentials"},401);
-   if(account.status!=="approved"||!account.email_verified_at)return json({status:account.status,error:"Account approval and email verification required"},403);
+   const manualKey="manual:"+await digest(email);
+   const account=await env.DB.prepare("SELECT a.*,m.account_id IS NOT NULL AS manual_request,EXISTS(SELECT 1 FROM google_identities g WHERE g.account_id=a.id) AS google_identity FROM accounts a LEFT JOIN manual_registrations m ON m.account_id=a.id WHERE a.email IN (?,?) ORDER BY manual_request DESC LIMIT 1").bind(manualKey,email).first();
+   const matched=await matchesPassword(pass,account);
+   if(account&&email===String(env.ACCESS_OWNER_EMAIL||"").trim().toLowerCase())return json({error:"Use Google sign-in for the owner account"},403);
+   if(!matched)return json({error:"Invalid credentials"},401);
+   if(account.status!=="approved"||(!account.manual_request&&!account.email_verified_at))return json({status:account.status,error:account.manual_request?"Owner approval is required to sign in.":"Account approval and email verification required"},403);
    if(entitlement(await ownerMembership(env,account))==="expired")return json({error:"Membership expired",membership:"expired"},403);
    return createSession(env,account,input.deviceId,req.headers.get("X-Slashview-Installation"));
   }
   const messageRoute = path === "/v1/messages" || path.startsWith("/v1/messages/");
-  const ownerAction=["/v1/owner/approve","/v1/owner/devices/reset"].includes(path);
+  const ownerAction=["/v1/owner/approve","/v1/owner/devices/reset","/v1/owner/registration-policy"].includes(path);
   const mlcRoute=path==="/v1/mlc/profile"||path==="/v1/owner/mlc"||path.startsWith("/v1/owner/mlc/");
   const shortCaseRoute=path.startsWith("/v1/short-cases/")||path==="/v1/owner/short-cases"||path.startsWith("/v1/owner/short-cases/");
   const longCaseRoute=path.startsWith("/v1/long-cases/")||path==="/v1/owner/long-cases"||path.startsWith("/v1/owner/long-cases/");
@@ -4710,8 +4755,8 @@ export default {
    }
    if(!messageRoute && !ownerAction && !mlcRoute && !shortCaseRoute && !longCaseRoute && !oxfordClinicalRoute && path!=="/v1/owner/screenshot-policy" && (!["/v1/me","/v1/owner/summary"].includes(path)||req.method!=="GET"))return json({error:"Not found"},404);
    const now=Math.floor(Date.now()/1000);
-   const account=await env.DB.prepare("SELECT a.id,a.name,a.email,a.status,a.email_verified_at,a.trial_until,a.paid_until,s.device_hash,s.persistent FROM accounts a JOIN sessions s ON s.account_id=a.id WHERE s.token_hash=? AND ((s.persistent=0 AND s.expires_at>?) OR (s.persistent=1 AND s.device_hash=?)) AND EXISTS(SELECT 1 FROM devices d WHERE d.account_id=a.id AND d.device_hash=s.device_hash)").bind(hash,now,deviceHash).first();
-   if(!account||account.status!=="approved"||!account.email_verified_at)return json({error:"Unauthorized"},401);
+   const account=await env.DB.prepare("SELECT a.id,a.name,a.email,a.status,a.email_verified_at,a.manual_request,a.trial_until,a.paid_until,s.device_hash,s.persistent FROM membership_accounts a JOIN sessions s ON s.account_id=a.id WHERE s.token_hash=? AND ((s.persistent=0 AND s.expires_at>?) OR (s.persistent=1 AND s.device_hash=?)) AND EXISTS(SELECT 1 FROM devices d WHERE d.account_id=a.id AND d.device_hash=s.device_hash)").bind(hash,now,deviceHash).first();
+   if(!account||account.status!=="approved"||(!account.manual_request&&!account.email_verified_at))return json({error:"Unauthorized"},401);
    const verifiedDevice=deviceHash===account.device_hash;
    if(verifiedDevice&&account.persistent===0){
     await env.DB.prepare("UPDATE sessions SET persistent=1 WHERE token_hash=? AND persistent=0 AND expires_at>?")
@@ -4722,6 +4767,16 @@ export default {
    const membership=entitlement(await ownerMembership(env,account));
    if(ownerAction){
     if(membership!=="owner"||env.REVIEW_ADMIN_ENABLED!=="true"||!verifiedDevice)return json({error:"Forbidden"},403);
+    if(path==="/v1/owner/registration-policy"){
+     const policy=await registrationPolicy(env);
+     if(req.method==="GET")return json(policy);
+     if(req.method!=="POST")return json({error:"Method not allowed"},405);
+     const input=await readJson(req,512);
+     if(typeof input?.emailEnabled!=="boolean")return json({error:"Choose on or off"},400);
+     if(!input.emailEnabled && !policy.googleEnabled)return json({error:"Enable Google registration before switching to Google only."},409);
+     await env.DB.prepare("INSERT INTO registration_policy(id,email_enabled,updated_by,updated_at) VALUES(1,?,?,?) ON CONFLICT(id) DO UPDATE SET email_enabled=excluded.email_enabled,updated_by=excluded.updated_by,updated_at=excluded.updated_at").bind(input.emailEnabled?1:0,account.id,new Date().toISOString()).run();
+     return json(await registrationPolicy(env));
+    }
     if(req.method!=="POST")return json({error:"Method not allowed"},405);
     if(path==="/v1/owner/approve")return await approveAccount(req,env);
     return await resetDevices(req,env,account.id);
@@ -4758,7 +4813,7 @@ export default {
     if(membership!=="owner"||env.REVIEW_ADMIN_ENABLED!=="true")return json({error:"Forbidden"},403);
     const stamp=new Date().toISOString();
     const counts=await env.DB.prepare("SELECT COUNT(*) AS total, SUM(CASE WHEN status='pending' THEN 1 ELSE 0 END) AS pending, SUM(CASE WHEN status='approved' AND paid_until>? THEN 1 ELSE 0 END) AS paid, SUM(CASE WHEN status='approved' AND trial_until>? AND (paid_until IS NULL OR paid_until<=?) THEN 1 ELSE 0 END) AS trial FROM accounts").bind(stamp,stamp,stamp).first();
-    const recent=await env.DB.prepare("SELECT id,name,status,email_verified_at IS NOT NULL AS verified,trial_until,paid_until FROM accounts ORDER BY created_at DESC LIMIT 50").all();
+    const recent=await env.DB.prepare("SELECT id,name,status,email_verified_at IS NOT NULL AS verified,manual_request,trial_until,paid_until FROM membership_accounts ORDER BY created_at DESC LIMIT 50").all();
     return json({counts,recent:recent.results.map(member=>({...member,self:member.id===account.id}))});
    }
    return json({account,membership});

@@ -20,15 +20,14 @@ const profile={name:'Test member',email:'member@example.test',password:'A long t
 async function call(env,path,body,headers={}){const response=await worker.fetch(new Request('https://example.test'+path,{method:body?'POST':'GET',headers:{'Content-Type':'application/json','CF-Connecting-IP':'test',...headers},body:body?JSON.stringify(body):undefined}),env);return {status:response.status,body:await response.json()};}
 async function owner(){const now=Math.floor(Date.now()/1000);return {'Cf-Access-Jwt-Assertion':await jwt({iss:'https://test.cloudflareaccess.com',aud:['admin'],email:'owner@example.test',iat:now,exp:now+600}),Authorization:'Bearer '+'a'.repeat(32)};}
 async function withKeys(fn){const previous=globalThis.fetch;globalThis.fetch=async()=>Response.json({keys:[jwk]});try{await fn()}finally{globalThis.fetch=previous}}
-test('email registration, duplicate protection, verification, approval, recovery and session revocation',()=>withKeys(async()=>{
+test('legacy email verification, approval, password recovery and session revocation',()=>withKeys(async()=>{
  const {db,env,messages}=setup();
- assert.equal((await call(env,'/v1/register',{...profile,city:''})).status,400);
- assert.equal((await call(env,'/v1/register',profile)).status,202);
- assert.equal((await call(env,'/v1/register',{...profile,city:'Karachi'})).status,202);
- assert.equal(db.prepare('SELECT COUNT(*) AS n FROM accounts').get().n,1);
- assert.equal(db.prepare('SELECT city FROM account_profiles').get().city,'Sukkur');
+ const salt='c'.repeat(64),id='1'.repeat(32);
+ const {pbkdf2Sync}=await import('node:crypto');
+ const hash=pbkdf2Sync(profile.password,salt,600000,32,'sha256').toString('hex');
+ db.prepare("INSERT INTO accounts(id,email,name,password_hash,salt,terms_version,privacy_version,pricing_version,consent_at) VALUES (?,?,?,?,?,'1','1','1','now')").run(id,profile.email,profile.name,hash,salt);
+ db.prepare("INSERT INTO account_profiles(account_id,city,address,whatsapp) VALUES (?,?,'','')").run(id,'Sukkur');
  const account=db.prepare('SELECT * FROM accounts').get();
- assert.notEqual(account.password_hash,profile.password);
  const headers=await owner();
  assert.equal((await call(env,'/v1/admin/approve',{id:account.id},headers)).status,409);
  assert.equal((await call(env,'/v1/verification/request',{email:profile.email})).status,202);
@@ -74,6 +73,9 @@ test('Google verifies signature/audience and nonce; new accounts receive automat
  const nonce=(await call(env,'/v1/google/nonce',{})).body.nonce;
  const claims={iss:'https://accounts.google.com',aud:env.GOOGLE_CLIENT_ID,iat:now,exp:now+600,sub:'google-test',email:'member@gmail.com',email_verified:true,nonce};
  const token=await jwt(claims);
+ env.REGISTRATION_ENABLED='false';
+ assert.equal((await call(env,'/v1/google/login',{idToken:token,deviceId:'c'.repeat(64)})).body.code,'google_profile_required');
+ assert.equal(db.prepare('SELECT count(*) AS n FROM accounts').get().n,0);
  assert.equal((await call(env,'/v1/google/login',{...profile,idToken:token,deviceId:'invalid'})).status,400);
  assert.equal(db.prepare('SELECT COUNT(*) AS total FROM accounts').get().total,0);
  assert.equal((await call(env,'/v1/google/login',{...profile,idToken:await jwt({...claims,aud:'wrong'}),deviceId:'c'.repeat(64)})).status,401);
@@ -95,9 +97,9 @@ test('Google verifies signature/audience and nonce; new accounts receive automat
  assert.equal((await call(env,'/v1/google/login',{...profile,idToken:await jwt({...claims,nonce:third,sub:'different-sub'}),deviceId:'c'.repeat(64)})).status,409);
  db.close();
 }));
-test('missing mailer fails closed and additive profile migration preserves existing account',async()=>{
+test('manual registration accepts requests without email delivery and legacy recovery requires a sender',async()=>{
  const {db,env}=setup();delete env.MAILER;
- assert.equal((await call(env,'/v1/register',profile)).status,503);
+ assert.equal((await call(env,'/v1/register',profile)).status,202);
  assert.equal((await call(env,'/v1/recovery/request',{email:profile.email})).status,503);
  db.exec(readFileSync(new URL('migrations/0006_account_profiles.sql',root),'utf8'));
  assert.equal(db.prepare('PRAGMA integrity_check').get().integrity_check,'ok');db.close();
@@ -121,10 +123,9 @@ test('owner summary fails closed and lifetime exemption requires configured Goog
  const ownerId=summary.body.recent[0].id;
  assert.equal((await call(env,'/v1/owner/devices/reset',{id:ownerId},appOwner)).status,400);
  assert.equal((await call(env,'/v1/register',profile)).status,202);
- const memberId=db.prepare('SELECT id FROM accounts WHERE email=?').get(profile.email).id;
- assert.equal((await call(env,'/v1/owner/approve',{id:memberId},appOwner)).status,409);
- assert.equal((await call(env,'/v1/verification/request',{email:profile.email})).status,202);
- assert.equal((await call(env,'/v1/verification/confirm',{code:messages.at(-1).code})).status,200);
+ const memberId=db.prepare('SELECT account_id AS id FROM manual_registrations WHERE email=?').get(profile.email).id;
+ assert.equal((await call(env,'/v1/login',{...profile,deviceId:'e'.repeat(64)})).status,403);
+ assert.equal(messages.length,0);
  assert.equal((await call(env,'/v1/owner/approve',{id:memberId},auth)).status,401);
  assert.equal((await call(env,'/v1/owner/approve',{id:memberId},appOwner)).status,200);
  const memberLogin=await call(env,'/v1/login',{...profile,deviceId:'e'.repeat(64)});
@@ -238,3 +239,42 @@ test('Message Centre isolates member conversations and authorizes the verified o
  assert.equal((await call(env,api,null,first.auth)).status,401);
  db.close();
 });
+
+test('owner switch controls only new manual registration, including stale clients',()=>withKeys(async()=>{
+ const {db,env,messages}=setup();delete env.MAILER;
+ env.REGISTRATION_ENABLED='false';env.ACCESS_OWNER_EMAIL='owner@gmail.com';env.OWNER_GOOGLE_SUBJECT='owner-test';
+ const route='/v1/owner/registration-policy';
+ assert.deepEqual((await call(env,'/v1/registration-policy')).body,{emailEnabled:false,googleEnabled:true});
+ assert.equal((await call(env,'/v1/register',profile)).status,403);
+ const now=Math.floor(Date.now()/1000), deviceId='9'.repeat(64);
+ const claims={iss:'https://accounts.google.com',aud:env.GOOGLE_CLIENT_ID,iat:now,exp:now+600,sub:'owner-test',email:env.ACCESS_OWNER_EMAIL,email_verified:true,nonce:(await call(env,'/v1/google/nonce',{})).body.nonce};
+ const login=await call(env,'/v1/google/login',{...profile,idToken:await jwt(claims),deviceId},{'X-Slashview-Installation':deviceId});
+ const auth={Authorization:'Bearer '+login.body.token,'X-Slashview-Installation':deviceId};
+ assert.equal((await call(env,route,{emailEnabled:true})).status,401);
+ assert.equal((await call(env,route,{emailEnabled:true},{...auth,'X-Slashview-Installation':'8'.repeat(64)})).status,401);
+ assert.equal((await call(env,route,{emailEnabled:'on'},auth)).status,400);
+ assert.equal((await call(env,route,{emailEnabled:true},auth)).body.emailEnabled,true);
+ assert.equal((await call(env,route,null,auth)).body.emailEnabled,true);
+ const form={...profile,email:'manual.member@gmail.com'};
+ assert.equal((await call(env,'/v1/register',{...form,city:''})).status,400);
+ assert.equal((await call(env,'/v1/register',form)).status,202);
+ assert.equal((await call(env,'/v1/register',{...form,city:'Other'})).status,202);
+ const manual=db.prepare('SELECT * FROM manual_registrations').get();
+ assert.equal(db.prepare('SELECT city FROM account_profiles WHERE account_id=?').get(manual.account_id).city,form.city);
+ assert.equal((await call(env,route,{emailEnabled:false},auth)).body.emailEnabled,false);
+ assert.equal((await call(env,'/v1/register',{...profile,email:'new@example.test'})).status,403);
+ assert.equal((await call(env,'/v1/owner/approve',{id:manual.account_id},auth)).status,200);
+ const userDevice='2'.repeat(64),signed=await call(env,'/v1/login',{...form,deviceId:userDevice},{'X-Slashview-Installation':userDevice});
+ assert.equal(signed.status,200);
+ const member={Authorization:'Bearer '+signed.body.token,'X-Slashview-Installation':userDevice};
+ const me=(await call(env,'/v1/me',null,member)).body;
+ assert.equal(me.account.email,form.email);assert.equal(me.account.email_verified_at,null);assert.equal(me.membership,'trial');
+ assert.equal((await call(env,route,{emailEnabled:true},member)).status,403);
+ const googleToken=await jwt({...claims,email:form.email,sub:'separate-google-user',nonce:(await call(env,'/v1/google/nonce',{})).body.nonce});
+ const g=await call(env,'/v1/google/login',{...profile,idToken:googleToken,deviceId:userDevice},{'X-Slashview-Installation':userDevice});
+ assert.equal(g.status,200);
+ assert.notEqual((await call(env,'/v1/me',null,{...member,Authorization:'Bearer '+g.body.token})).body.account.id,manual.account_id);
+ assert.equal((await call(env,'/v1/google/login',{idToken:googleToken,deviceId:userDevice})).status,401);
+ assert.equal(messages.length,0);
+ db.close();
+}));
