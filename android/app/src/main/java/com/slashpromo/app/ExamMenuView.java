@@ -140,14 +140,13 @@ final class ExamMenuView extends LinearLayout {
     }
 
     void sections(Runnable toacs, Runnable book, Runnable criteria, Runnable tuberculosis,
-                  Runnable hepatology, Runnable clinical) {
+                  Runnable hepatology) {
         section(R.drawable.exam_toacs, "FCPS II TOACS", "Station practice", toacs);
         section(R.drawable.exam_book, "Short Cases in Clinical Medicine", "ABM Abdullah · Sixth Edition",
                 book);
         section(R.drawable.exam_criteria, "Diagnostic Criteria", "Criteria by specialty", criteria);
         section(R.drawable.exam_tb, "Tuberculosis", "Topics, MCQs and radiology", tuberculosis);
         section(R.drawable.exam_liver, "Hepatology", "Viral hepatitis, liver disease and procedures", hepatology);
-        section(R.drawable.exam_clinical, "FCPS-II Clinical", "Long cases and clinical examination", clinical);
     }
 
     private void section(int art, String title, String description, Runnable open) {
