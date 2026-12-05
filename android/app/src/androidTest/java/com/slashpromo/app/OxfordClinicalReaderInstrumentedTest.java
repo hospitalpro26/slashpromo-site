@@ -19,6 +19,14 @@ import com.tom_roush.pdfbox.pdmodel.PDPage;
 import com.tom_roush.pdfbox.pdmodel.PDPageContentStream;
 import com.tom_roush.pdfbox.pdmodel.font.PDType1Font;
 import java.io.File;
+import java.io.FileOutputStream;
+import java.util.List;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipOutputStream;
+import java.nio.charset.StandardCharsets;
+import org.json.JSONArray;
+import android.graphics.Bitmap;
+import com.tom_roush.pdfbox.pdmodel.common.PDRectangle;
 import java.io.IOException;
 import java.util.concurrent.atomic.AtomicBoolean;
 import org.junit.Test;
@@ -38,6 +46,7 @@ public class OxfordClinicalReaderInstrumentedTest {
         File directory=new File(context.getNoBackupFilesDir(),"oxford-clinical-private-v1");
         assertTrue(directory.isDirectory()||directory.mkdirs());
         File file=new File(directory,ACCOUNT+"-eleventh-edition.pdf");
+        File deck=new File(directory,ACCOUNT+"-topic-study.zip");
         int airplane=Settings.Global.getInt(context.getContentResolver(),Settings.Global.AIRPLANE_MODE_ON,0);
         OxfordClinicalOffline offline=new OxfordClinicalOffline(context,client);
         try{
@@ -47,6 +56,24 @@ public class OxfordClinicalReaderInstrumentedTest {
             new LongCaseOffline(context,client).accept(ACCOUNT,3,TOKEN);
             try{offline.current(TOKEN);fail("Long Cases approval must not unlock Oxford");}catch(Exception expected){}
             offline.accept(ACCOUNT,3,TOKEN);
+            createDeck(context,deck);
+            if (file.exists()) assertTrue(file.delete());
+            try(ActivityScenario<OxfordClinicalActivity> onlyDeck=ActivityScenario.launch(OxfordClinicalActivity.class)){
+                tap(onlyDeck,"Chest medicine");tap(onlyDeck,"Asthma");
+                tap(onlyDeck,"Study questions");
+                onlyDeck.onActivity(a->assertNull(find(a.body,"Synthetic section 0")));
+                tap(onlyDeck,"Reveal answer");
+                await(onlyDeck,"Synthetic section 0");
+                tap(onlyDeck,"Hide answer");
+                onlyDeck.onActivity(a->assertFalse(find(a.body,"Synthetic section 0").isShown()));
+                tap(onlyDeck,"Next →");
+                await(onlyDeck,"Question 2 of");
+                onlyDeck.onActivity(a->{assertNull(find(a.body,"Hide answer"));assertNotNull(find(a.body,"Reveal answer"));});
+                tap(onlyDeck,"Reveal answer");
+                await(onlyDeck,"Synthetic section 1");
+                tap(onlyDeck,"Mark topic revised");
+                await(onlyDeck,"Mark for revision again");
+            }
             createBook(file);
             OxfordClinicalPdf.verify(file);
             assertTrue(OxfordClinicalPdf.readPage(file,160).contains(MARKER));
@@ -64,16 +91,11 @@ public class OxfordClinicalReaderInstrumentedTest {
                 });
                 tap(reader,"Text");
                 await(reader,MARKER);
-                tap(reader,"Recall");
-                await(reader,"Reveal source text");
-                reader.onActivity(a->{
-                    TextView answer=find(a.body,MARKER);
-                    assertNotNull(answer);assertEquals(View.GONE,answer.getVisibility());
-                    click(a.body,"Reveal source text");
-                    assertEquals(View.VISIBLE,answer.getVisibility());
-                    click(a.body,"Hide source text");assertEquals(View.GONE,answer.getVisibility());
-                    a.onBackPressed();a.onBackPressed();a.onBackPressed();
-                });
+                tap(reader,"Study questions");
+                await(reader,"Reveal answer");
+                tap(reader,"Reveal answer");
+                await(reader,"Hide answer");
+                reader.onActivity(a->{a.onBackPressed();a.onBackPressed();});
                 tap(reader,"Search topics or the entire book");
                 reader.onActivity(a->{EditText field=findField(a.body);assertNotNull(field);field.setText("Coeliac disease");});
                 tap(reader,"Coeliac disease");
@@ -83,8 +105,49 @@ public class OxfordClinicalReaderInstrumentedTest {
             offline.revoke();
             try{offline.current(TOKEN);fail("Revoked book approval must not open");}catch(Exception expected){}
         }finally{
-            client.clearSession();if(file.exists())assertTrue(file.delete());
+            client.clearSession();if(deck.exists())assertTrue(deck.delete());if(file.exists())assertTrue(file.delete());
             if(airplane==0)ShortCaseOfflineInstrumentedTest.shell("cmd connectivity airplane-mode disable");
+        }
+    }
+    @Test public void sharedPageAnswersEndBeforeTheNextHeading() throws Exception {
+        Context context=InstrumentationRegistry.getInstrumentation().getTargetContext();
+        PDFBoxResourceLoader.init(context);
+        File tmp=File.createTempFile("oxford-region",".pdf",context.getCacheDir());
+        try {
+            try (PDDocument pdf=new PDDocument()) {
+                for(int i=0;i<=OxfordClinicalIndex.physicalIndex(262);i++)pdf.addPage(new PDPage(new PDRectangle(331,558)));
+                try(PDPageContentStream out=new PDPageContentStream(pdf,pdf.getPage(OxfordClinicalIndex.physicalIndex(262)))){
+                    line(out,60,558-90,"First condition");
+                    line(out,60,558-200,"Second condition");
+                    line(out,60,558-400,"Third condition");
+                }
+                pdf.save(tmp);
+            }
+            OxfordTopicStudy.Section middle=new OxfordTopicStudy.Section(new JSONArray("[262,177,374,\"Overview\",0]"));
+            String value=OxfordTopicStudy.readRegion(tmp,middle).text;
+            assertTrue(value.contains("Second condition"));
+            assertFalse(value.contains("First condition"));assertFalse(value.contains("Third condition"));
+        } finally { assertTrue(tmp.delete()); }
+    }
+    private static void line(PDPageContentStream out,int x,int y,String value)throws IOException{
+        out.beginText();out.setFont(PDType1Font.HELVETICA,10);out.newLineAtOffset(x,y);out.showText(value);out.endText();
+    }
+    private static void createDeck(Context context, File file)throws Exception {
+        OxfordTopicStudy index=new OxfordTopicStudy();
+        try(ZipOutputStream zip=new ZipOutputStream(new FileOutputStream(file))){
+            // A trusted private test fixture. Production imports authenticate exact bytes.
+            String id="3-4";List<OxfordTopicStudy.Section> parts=index.sections(context,id);
+            JSONArray text=new JSONArray();
+            for(int i=0;i<parts.size();i++){
+                text.put("Synthetic section "+i);
+                if(parts.get(i).visual){
+                    zip.putNextEntry(new ZipEntry(id+"/"+i+".webp"));
+                    Bitmap image=Bitmap.createBitmap(16,16,Bitmap.Config.ARGB_8888);
+                    image.compress(Bitmap.CompressFormat.PNG,100,zip);image.recycle();zip.closeEntry();
+                }
+            }
+            zip.putNextEntry(new ZipEntry(id+".json"));
+            zip.write(text.toString().getBytes(StandardCharsets.UTF_8));zip.closeEntry();
         }
     }
     private static void createBook(File file)throws IOException{

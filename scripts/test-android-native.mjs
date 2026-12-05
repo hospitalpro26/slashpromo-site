@@ -164,7 +164,40 @@ assert(manifest.includes('android:name=".OxfordClinicalOwnerActivity" android:ex
 assert(library.includes("OxfordClinicalActivity.class"));
 assert(read("android/app/src/main/java/com/slashpromo/app/OwnerCentreActivity.java").includes("OxfordClinicalOwnerActivity.class"));
 assert(read("android/app/src/main/java/com/slashpromo/app/AccountClient.java").includes("new OxfordClinicalOffline(context,this).revoke()"));
-for(const marker of ["ACTION_OPEN_DOCUMENT","getNoBackupFilesDir()","OxfordClinicalPdf.verify(stage)","Os.rename(pending.getPath(), target.getPath())","Reveal source text","Search entire PDF text","canRead(version)","cachedAccount(token)"])assert(oxford.includes(marker),marker);
+for(const marker of ["ACTION_OPEN_DOCUMENT","getNoBackupFilesDir()","OxfordClinicalPdf.verify(stage)","Os.rename(pending.getPath(), target.getPath())","Reveal answer","showStudyCards","Search entire PDF text","canRead(version)","cachedAccount(token)"])assert(oxford.includes(marker),marker);
 assert(!oxford.includes("https://")&&!oxfordPdf.includes("https://"));
 assert(oxfordIndex.includes("TOPIC_COUNT=585")&&oxfordIndex.includes("PDF_PAGES=888"));
 console.log("PASS Oxford independent approval, local-only book reader, and full-edition index structural checks");
+
+const oxfordRegions = JSON.parse(read("android/app/src/main/res/raw/oxford_study_index.json"));
+const chapterRows = [...oxfordIndex.matchAll(/new Chapter\("[^"]+",(\d+),(\d+),R\.drawable\.\w+,"([^"]+)"\)/g)];
+assert.equal(chapterRows.length, 23);
+const navigationOnly = new Set(["Medicine and...", "Special populations", "Alphabetical index"]);
+const ownersByPage = new Map();
+let studyTopics = 0;
+for (const [c, [, start, end, entries]] of chapterRows.entries()) {
+    for (const [t, item] of entries.split("|").entries()) {
+        const name = item.slice(item.indexOf(":") + 1);
+        const key = c + "-" + t;
+        if (navigationOnly.has(name)) {
+            assert.equal(oxfordRegions[key], undefined);
+            continue;
+        }
+        const regions = oxfordRegions[key];
+        assert(regions?.length > 0, name);
+        for (const [page, top, bottom, label, visual] of regions) {
+            assert(page >= Number(start) && page <= Number(end) && top >= 33 && top < bottom && bottom <= 516, name);
+            assert(label.length && (visual === 0 || visual === 1), name);
+            const earlier = ownersByPage.get(page) ?? [];
+            assert(!earlier.some(([a, b]) => a < bottom && top < b), "Overlapping study sections on p. " + page);
+            earlier.push([top, bottom]);
+            ownersByPage.set(page, earlier);
+        }
+        studyTopics++;
+    }
+}
+assert.equal(studyTopics, Object.keys(oxfordRegions).length);
+assert.equal(studyTopics, 582);
+assert(oxfordRegions["5-15"].every(([p, y, bottom]) => p === 262 && y >= 177 && bottom <= 375));
+assert(oxfordRegions["14-8"].every(([p, , bottom]) => p === 687 && bottom <= 292));
+console.log("PASS Oxford topic study coverage and non-overlapping shared-page answers");
