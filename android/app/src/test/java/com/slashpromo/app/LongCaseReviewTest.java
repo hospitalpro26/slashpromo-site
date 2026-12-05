@@ -8,7 +8,7 @@ import static org.junit.Assert.*;
 
 /** Metadata and endpoint guardrails for the first protected Long Cases review system. */
 public final class LongCaseReviewTest {
-    @Test public void respiratoryContainsExactlyTheFifteenVerifiedBookCases() throws Exception {
+    @Test public void allElevenSystemsPreserveVerifiedBookOrderAndPageBoundaries() throws Exception {
         Field titles=LongCaseBookActivity.class.getDeclaredField("CASES");
         Field starts=LongCaseBookActivity.class.getDeclaredField("START");
         Field ends=LongCaseBookActivity.class.getDeclaredField("END");
@@ -35,7 +35,16 @@ public final class LongCaseReviewTest {
         assertEquals("Chronic Duodenal Ulcer",names[32]);
         assertEquals("Pyrexia of Unknown Origin (HIV/AIDS)",names[111]);
         assertEquals(263,first[32]);assertEquals(805,last[111]);
-        assertArrayEquals(new int[]{0,15,32,39,48,55,62,76,86,95,108,112},new int[]{0,15,32,39,48,55,62,76,86,95,108,112});
+        Class<?> groupClass=Class.forName("com.slashpromo.app.LongCaseBookActivity$SystemGroup");
+        Object[] systems=groupClass.getEnumConstants();
+        assertEquals(11,systems.length);
+        Field groupFirst=groupClass.getDeclaredField("first"),groupEnd=groupClass.getDeclaredField("end");
+        groupFirst.setAccessible(true);groupEnd.setAccessible(true);
+        int[] boundaries={0,15,32,39,48,55,62,76,86,95,108,112};
+        for(int i=0;i<systems.length;i++){
+            assertEquals(boundaries[i],groupFirst.getInt(systems[i]));
+            assertEquals(boundaries[i+1],groupEnd.getInt(systems[i]));
+        }
     }
     @Test public void questionsKeepTheirOriginalPageAndDoNotAbsorbTheNextSection() {
         List<LongCaseQuestions.Entry> entries = LongCaseQuestions.parse(Arrays.asList(

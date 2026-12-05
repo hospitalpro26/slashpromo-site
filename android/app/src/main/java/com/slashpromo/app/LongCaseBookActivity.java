@@ -413,6 +413,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         location=Location.COLLECTION_SEARCH;activeCase=-1;
         styledScreen("Search Long Cases","Long Cases");
         LinearLayout results=ShortCaseLibraryUi.rows(body);
+        OwnerUi.text(results,"Enter a case name or system. Search within each system for question and answer text.",14,OwnerUi.MUTED,false);
         ShortCaseLibraryUi.filter(body,"Search all 112 case titles","",query->{
             results.removeAllViews();
             String term=searchText(query);
