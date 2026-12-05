@@ -447,7 +447,8 @@ export default {
   const mlcRoute=path==="/v1/mlc/profile"||path==="/v1/owner/mlc"||path.startsWith("/v1/owner/mlc/");
   const shortCaseRoute=path.startsWith("/v1/short-cases/")||path==="/v1/owner/short-cases"||path.startsWith("/v1/owner/short-cases/");
   const longCaseRoute=path.startsWith("/v1/long-cases/")||path==="/v1/owner/long-cases"||path.startsWith("/v1/owner/long-cases/");
-  const oxfordClinicalRoute=path.startsWith("/v1/oxford-clinical/")||path==="/v1/owner/oxford-clinical"||path.startsWith("/v1/owner/oxford-clinical/");
+  const cmdtRoute=path.startsWith("/v1/cmdt-2026/")||path==="/v1/owner/cmdt-2026"||path.startsWith("/v1/owner/cmdt-2026/");
+  const oxfordClinicalRoute=cmdtRoute||path.startsWith("/v1/oxford-clinical/")||path==="/v1/owner/oxford-clinical"||path.startsWith("/v1/owner/oxford-clinical/");
   if(messageRoute || ownerAction || mlcRoute || shortCaseRoute || longCaseRoute || oxfordClinicalRoute || ["/v1/me","/v1/logout","/v1/owner/summary","/v1/owner/screenshot-policy"].includes(path)){
    const auth=req.headers.get("Authorization")||"";
    if(!/^Bearer [a-f0-9]{64}$/.test(auth))return json({error:"Unauthorized"},401);
@@ -484,7 +485,7 @@ export default {
    }
    if(oxfordClinicalRoute){
      if(!verifiedDevice)return json({error:"Verified installation required"},403);
-     return await oxfordClinical(req,env,account,membership==="owner"&&env.REVIEW_ADMIN_ENABLED==="true",{json,readJson,limited,random,digest});
+     return await oxfordClinical(req,env,account,membership==="owner"&&env.REVIEW_ADMIN_ENABLED==="true",{json,readJson,limited,random,digest},cmdtRoute);
     }
    if(longCaseRoute){
      if(!verifiedDevice)return json({error:"Verified installation required"},403);

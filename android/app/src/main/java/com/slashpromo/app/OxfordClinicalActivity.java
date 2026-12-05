@@ -22,8 +22,7 @@ import org.json.*;
 import com.tom_roush.pdfbox.android.PDFBoxResourceLoader;
 
 /** Protected, local-only Oxford Clinical Medicine reader. Original PDF is never bundled or sent to a server. */
-public final class OxfordClinicalActivity extends ShortCaseScreen {
-    private static final String BOOK="Oxford Handbook of Clinical Medicine";
+public final class OxfordClinicalActivity extends BookApprovalActivity {
     private static final int PICK_PDF=304, PICK_STUDY=305;
     private static final OxfordClinicalIndex.Chapter[] CHAPTERS=OxfordClinicalIndex.CHAPTERS;
     private enum Location { HOME, CHAPTER, TOPIC, ORIGINAL, ENLARGED, RECALL, SEARCH, BOOKMARKS }
@@ -36,54 +35,13 @@ public final class OxfordClinicalActivity extends ShortCaseScreen {
     private final OxfordTopicStudy study = new OxfordTopicStudy();
     private volatile int localJob;
     private String navigationAccount = "";
-    private String approvedAccount = "";
-    private String approvedSession = "";
     private String pickerAccount = "";
     private Uri pendingSource;
-    private OxfordClinicalOffline offline;
-    private final Handler accessTimer = new Handler(Looper.getMainLooper());
-    private final Runnable verifyOpenReader = new Runnable() {
-        @Override public void run() {
-            if (!foreground || approvedSession.isEmpty()) return;
-            accessTimer.postDelayed(this, 60_000L);
-            String token = approvedSession;
-            if (!token.equals(client.session())) { refresh(); return; }
-            if (disconnected()) {
-                if (!approvedAccount.equals(cachedAccount(token))) refresh();
-                return;
-            }
-            call(OxfordClinicalService.ACCESS, null, result -> {
-                if (result == null || result.status >= 500) {
-                    if (!approvedAccount.equals(cachedAccount(token))) refresh();
-                    return;
-                }
-                if (result.ok() && "approved".equals(result.body.optString("status"))
-                        && approvedAccount.equals(result.body.optString("accountId"))) {
-                    try { offline.accept(approvedAccount, result.body.optInt("revision"), token); }
-                    catch (Exception unavailable) { /* The online approval is still valid. */ }
-                    return;
-                }
-                forgetAccess();
-                showCode(result.ok() ? result.body.optString("status", "locked") : "locked");
-            });
-        }
-    };
-
-    private String cachedAccount(String token) {
-        try { return offline.current(token); }
-        catch (Exception expired) { return ""; }
-    }
-
-    private boolean disconnected() {
-        ConnectivityManager network = (ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
-        return network != null && network.getActiveNetwork() == null;
-    }
-
-
+    @Override BookEdition book(){return BookEdition.OXFORD;}
+    @Override boolean showOfflineNotice(){return location==Location.HOME && pendingSource==null;}
     @Override protected void onCreate(Bundle saved){
         super.onCreate(saved);
         PDFBoxResourceLoader.init(getApplicationContext());
-        offline=new OxfordClinicalOffline(this,client);
         if(saved!=null){
             pickerAccount=saved.getString("pickerAccount","");
             pickingStudy=saved.getBoolean("pickingStudy");
@@ -104,55 +62,11 @@ public final class OxfordClinicalActivity extends ShortCaseScreen {
         state.putInt("chapter",chapter);state.putInt("topic",topic);state.putInt("printedPage",printedPage);
     }
     @Override void screen(String title){localJob++;super.screen(title);}
-    @Override void refresh() {
-        accessTimer.removeCallbacks(verifyOpenReader);
-        screen(BOOK);
-        approvedAccount = "";
-        approvedSession = "";
-        String token = client.session();
-        if (token.isEmpty()) { forgetAccess(); signIn(); return; }
-        if (disconnected() && useCachedApproval(token)) return;
-        message("Checking your Oxford Clinical Medicine approval…");
-        call(OxfordClinicalService.ACCESS, null, result -> {
-            if (result == null || !result.ok()) {
-                if ((result == null || result.status >= 500) && useCachedApproval(token)) return;
-                if (result != null && result.status == 403) forgetAccess();
-                message(result != null && result.status == 403 ? "Owner approval is required." :
-                        "Could not verify your approval. Reconnect and try again.");
-                OwnerUi.button(body, "Retry access check", true, this::refresh);
-                return;
-            }
-            String status = result.body.optString("status", "locked");
-            String account = result.body.optString("accountId");
-            if ("approved".equals(status) && account.matches("[a-f0-9]{32}")) {
-                try { offline.accept(account, result.body.optInt("revision"), token); }
-                catch (Exception unavailable) { /* The current online approval is still valid. */ }
-                accessGranted(account, token);
-            } else {
-                forgetAccess();
-                showCode(status);
-            }
-        });
-    }
-
-    private boolean useCachedApproval(String token) {
-        String account = cachedAccount(token);
-        if (account.isEmpty()) return false;
-        accessGranted(account, token);
-        if (location == Location.HOME && pendingSource == null && notice.getText().length() == 0)
-            message("Offline access · reconnect within 30 days to renew approval");
-        return true;
-    }
-
-
-    private void forgetAccess(){
-        accessTimer.removeCallbacks(verifyOpenReader);offline.revoke();
-        approvedAccount=approvedSession=pickerAccount=navigationAccount="";
+    @Override void clearBook(){
+        pickerAccount=navigationAccount="";
         pendingSource=null;location=Location.HOME;chapter=0;topic=-1;printedPage=0;
     }
-    private void accessGranted(String account,String token){
-        approvedAccount=account;approvedSession=token;
-        accessTimer.removeCallbacks(verifyOpenReader);accessTimer.postDelayed(verifyOpenReader,60_000L);
+    @Override void approved(String account,String token){
         if(!account.equals(navigationAccount)){
             navigationAccount=account;location=Location.HOME;chapter=0;topic=-1;printedPage=0;
         }
@@ -173,35 +87,6 @@ public final class OxfordClinicalActivity extends ShortCaseScreen {
         }
         showCollections();
     }
-    private void showCode(String status){
-        screen("Oxford Clinical Medicine · Access");
-        LinearLayout card=OwnerUi.card(body);
-        OwnerUi.text(card,"Oxford Handbook · 11th Edition (2024)",20,OwnerUi.INK,true);
-        OwnerUi.text(card,"Separate owner approval required. Short Cases and Long Cases approvals do not unlock this book.",14,OwnerUi.MUTED,false);
-        if("pending".equals(status)){
-            OwnerUi.text(body,"Awaiting owner approval",20,OwnerUi.INK,true);
-            OwnerUi.text(body,"Your one-time code was accepted and cannot be used again. The owner must approve your account.",15,OwnerUi.MUTED,false);
-            OwnerUi.button(body,"Check approval",true,this::refresh);return;
-        }
-        OwnerUi.text(body,"Enter your personal one-time code",18,OwnerUi.INK,true);
-        EditText code=new EditText(this);code.setSingleLine(true);
-        code.setSaveEnabled(false);
-        if (Build.VERSION.SDK_INT >= 26) code.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);
-        code.setHint("XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX");
-        code.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_VARIATION_PASSWORD);
-        code.setFilters(new InputFilter[]{new InputFilter.LengthFilter(39)});
-        OwnerUi.styleField(code);body.addView(code);
-        OwnerUi.button(body,"Request owner approval",true,()->{
-            String candidate=code.getText().toString().replaceAll("[ -]","").trim();
-            if(!candidate.matches("(?i)[a-f0-9]{32}")){code.setError("Enter the unique code issued to your account.");return;}
-            call(OxfordClinicalService.REQUEST,OxfordClinicalService.changes("code",candidate),response->{
-                if(response!=null&&response.ok())showCode(response.body.optString("status","pending"));
-                else message(failure(response));
-            });
-        });
-        if("revoked".equals(status))message("Your previous approval was revoked. Request a new code from the owner.");
-    }
-
     private File document(){
         if(!approvedAccount.matches("[a-f0-9]{32}"))throw new IllegalStateException("Approval required");
         File dir=new File(getNoBackupFilesDir(),"oxford-clinical-private-v1");
@@ -298,7 +183,6 @@ public final class OxfordClinicalActivity extends ShortCaseScreen {
 
     private boolean validChapter(int c){return c>=0&&c<CHAPTERS.length;}
     private boolean validTopic(int c,int t){return validChapter(c)&&t>=0&&t<CHAPTERS[c].topics.size();}
-    private boolean canRead(int version){return current(version)&&!approvedSession.isEmpty()&&approvedSession.equals(client.session());}
     private android.content.SharedPreferences prefs(){return getPreferences(MODE_PRIVATE);}
     private String key(String field){return "oxford."+approvedAccount+"."+field;}
     private String topicKey(int c,int t){return key("reviewed."+c+"."+t);}
@@ -673,6 +557,6 @@ public final class OxfordClinicalActivity extends ShortCaseScreen {
         }
     }
     @Override protected void onStop(){
-        localJob++;accessTimer.removeCallbacks(verifyOpenReader);approvedAccount=approvedSession="";super.onStop();
+        localJob++;super.onStop();
     }
 }

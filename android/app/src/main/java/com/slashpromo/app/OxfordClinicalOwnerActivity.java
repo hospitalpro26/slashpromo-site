@@ -13,7 +13,8 @@ import java.util.Locale;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-public final class OxfordClinicalOwnerActivity extends ShortCaseScreen {
+public class OxfordClinicalOwnerActivity extends ShortCaseScreen {
+    BookEdition book() { return BookEdition.OXFORD; }
     private boolean pendingOnly = true;
     private String query = "";
 
@@ -25,9 +26,9 @@ public final class OxfordClinicalOwnerActivity extends ShortCaseScreen {
     @Override void refresh() { list(""); }
 
     private void list(String after) {
-        screen("Oxford Clinical Medicine access");
+        screen(book().title+" access");
         message("Checking owner access…");
-        call(OxfordClinicalService.listPath(pendingOnly, query, after), null, result -> {
+        call(book().list(pendingOnly, query, after), null, result -> {
             JSONArray accounts = result == null ? null : result.body.optJSONArray("accounts");
             if (result == null || !result.ok() || accounts == null) {
                 message(failure(result));
@@ -41,8 +42,8 @@ public final class OxfordClinicalOwnerActivity extends ShortCaseScreen {
 
     private void buildList(JSONArray accounts, String next, boolean laterPage) {
         LinearLayout filters = OwnerUi.card(body);
-        OwnerUi.text(filters, "Oxford Handbook of Clinical Medicine", 20, OwnerUi.INK, true);
-        OwnerUi.text(filters, "11th Edition · 2024", 14, OwnerUi.MUTED, false);
+        OwnerUi.text(filters, book().title, 20, OwnerUi.INK, true);
+        OwnerUi.text(filters, book().subtitle, 14, OwnerUi.MUTED, false);
         OwnerUi.button(filters, pendingOnly ? "Find a member and issue a code" : "Review pending requests", true, () -> {
             pendingOnly = !pendingOnly; query = ""; refresh();
         });
@@ -110,9 +111,9 @@ public final class OxfordClinicalOwnerActivity extends ShortCaseScreen {
         String expected = action.equals("issue") ? "issued" : action.equals("approve") ? "approved" : "revoked";
         String target = account.optString("id");
         int revision = account.optInt("revision", -1);
-        screen("Oxford Clinical Medicine access");
+        screen(book().title+" access");
         message("Saving…");
-        call(OxfordClinicalService.OWNER + "/" + action, OxfordClinicalService.changes("accountId", target, "expectedRevision", revision),
+        call(book().owner + "/" + action, OxfordClinicalService.changes("accountId", target, "expectedRevision", revision),
                 result -> {
             if (result == null || !result.ok() || !expected.equals(result.body.optString("status"))
                     || result.body.optInt("revision", -1) != revision + 1) {

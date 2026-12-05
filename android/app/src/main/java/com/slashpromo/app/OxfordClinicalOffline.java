@@ -17,22 +17,26 @@ import org.json.JSONObject;
 /** Independent 30-day offline ticket. No book bytes or passwords are stored here. */
 final class OxfordClinicalOffline {
     static final long VALIDITY=30L*24*60*60*1000;
-    private static final String ALIAS="slashview.oxford.clinical.approval.v1";
+    private final String alias;
     private final Context context;
     private final AccountClient client;
     private final AtomicFile ticket;
 
     OxfordClinicalOffline(Context context,AccountClient client){
+        this(context,client,BookEdition.OXFORD);
+    }
+    OxfordClinicalOffline(Context context,AccountClient client,BookEdition book){
+        alias=book.alias;
         this.context=context.getApplicationContext();this.client=client;
-        File folder=new File(context.getNoBackupFilesDir(),"oxford-clinical-private-v1");
+        File folder=new File(context.getNoBackupFilesDir(),book.folder);
         if(!folder.isDirectory())folder.mkdirs();
         ticket=new AtomicFile(new File(folder,"approval"));
     }
     private SecretKey deviceKey() throws Exception {
         KeyStore store=KeyStore.getInstance("AndroidKeyStore");store.load(null);
-        if(store.containsAlias(ALIAS))return (SecretKey)store.getKey(ALIAS,null);
+        if(store.containsAlias(alias))return (SecretKey)store.getKey(alias,null);
         KeyGenerator gen=KeyGenerator.getInstance("AES","AndroidKeyStore");
-        gen.init(new KeyGenParameterSpec.Builder(ALIAS,
+        gen.init(new KeyGenParameterSpec.Builder(alias,
                 KeyProperties.PURPOSE_ENCRYPT|KeyProperties.PURPOSE_DECRYPT)
                 .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
                 .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
@@ -42,7 +46,7 @@ final class OxfordClinicalOffline {
     private String binding(String token) throws Exception {
         if(token.isEmpty()||!token.equals(client.session()))throw new Exception("Session changed");
         byte[] b=MessageDigest.getInstance("SHA-256").digest(token.getBytes(StandardCharsets.US_ASCII));
-        return ALIAS+":"+client.deviceId()+":"+MlcCrypto.hex(b);
+        return alias+":"+client.deviceId()+":"+MlcCrypto.hex(b);
     }
     private int boot(){
         return Settings.Global.getInt(context.getContentResolver(),Settings.Global.BOOT_COUNT,-1);
