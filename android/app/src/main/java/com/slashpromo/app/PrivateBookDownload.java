@@ -35,7 +35,8 @@ final class PrivateBookDownload {
         try {
             int status = c.getResponseCode();
             if (status == 401 || status == 403) throw new AccessChanged();
-            if (status != 200 || c.getContentLength() != length)
+            int declared = c.getContentLength();
+            if (status != 200 || (declared >= 0 && declared != length))
                 throw new IOException("This download is unavailable. Try again to resume.");
             return new java.io.FilterInputStream(c.getInputStream()) {
                 @Override public void close() throws IOException { try {super.close();} finally {c.disconnect();} }

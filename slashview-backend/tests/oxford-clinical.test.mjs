@@ -52,7 +52,7 @@ for(const [slug,table,other,size] of [
   let reads=0;const last=Math.floor((size-1)/4194304),lastSize=size-last*4194304;
   env.BOOK_FILES={fetch(req){
    reads++;assert.equal(new URL(req.url).origin,'https://books.internal');assert.equal(req.headers.has('Authorization'),false);
-   return new Response(new Uint8Array(lastSize),{headers:{'Content-Length':String(lastSize)}});
+   return new Response(new Uint8Array(lastSize));
   }};
   const path='study/'+last;
   assert.equal((await get(slug,path,{})).status,401);

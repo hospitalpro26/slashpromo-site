@@ -33,11 +33,14 @@ export async function oxfordClinical(req, env, account, isOwner, helpers, cmdt =
   if (!env.BOOK_FILES) return unavailableFile();
   const piece = await env.BOOK_FILES.fetch(new Request('https://books.internal/'+file[0]+'/'+index+'.bin'));
   const size = Math.min(pieceSize,file[1]-index*pieceSize);
-  if (piece.status !== 200 || Number(piece.headers.get('Content-Length')) !== size) {
+  if (piece.status !== 200) {
    if (piece.body) await piece.body.cancel();
    return unavailableFile();
   }
-  return new Response(piece.body,{headers:{
+  // The private binding can stream without Content-Length. Bound memory to one catalog piece.
+  const bytes = await piece.arrayBuffer();
+  if (bytes.byteLength !== size) return unavailableFile();
+  return new Response(bytes,{headers:{
    'Content-Type':'application/octet-stream','Content-Length':String(size),
    'Cache-Control':'no-store','Vary':'Authorization, X-Slashview-Installation','X-Content-Type-Options':'nosniff'
   }});
