@@ -49,6 +49,18 @@ public class HomeDashboardTest {
         controller.pause().stop().destroy();
     }
 
+    @Test public void universalSearchIsAccessibleWithoutImportingOrDeletingBooks() {
+        unlock();
+        ViewGroup root = screen();
+        assertTrue(action(label(descendants(root), "Universal smart search")).performClick());
+        List<View> searchViews = descendants(screen());
+        label(searchViews, "Universal smart search");
+        label(searchViews, "Search everything");
+        assertTrue(action(label(searchViews, "Search everything")).performClick());
+        label(descendants(screen()), "Universal smart search");
+        assertEquals(0, activity.getPreferences(Activity.MODE_PRIVATE).getInt("study.legacy.lastPage", 0));
+    }
+
     @Test public void emptyLibraryOffersImportAndKeepsSharingLastAboveFixedTabs() {
         unlock();
         ViewGroup screen = screen();

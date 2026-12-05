@@ -110,7 +110,7 @@ assert(dashboard.includes("setFillViewport(true)"));
 
 assert(!library.includes("ocrPages<100"),"OCR must cover all image-only pages");
 
-assert(library.includes("readerSearch(number)"),"Reader toolbar search");
+assert(library.includes("readerSearchChoices(number)") && library.includes("This book") && library.includes("All downloaded books & saved notes"),"Reader toolbar offers book and universal search");
 assert(library.includes("Return to PDF page"),"Return to reading position");
 
 assert(library.includes("onlineAccount.promptSeen")&&library.includes("Register with Google")&&/setNegativeButton\("Later",\s*null\)/.test(library),"Optional Google onboarding");
