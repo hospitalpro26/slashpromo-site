@@ -20,6 +20,8 @@ public final class CmdtActivity extends BookApprovalActivity {
     private String owner="", picker="";
     private Uri pending;
     private SQLiteDatabase db;
+    private CmdtMcqBank mcqs;
+    private boolean mcqsChecked;
     private final Handler handler=new Handler(Looper.getMainLooper());
     private Runnable pendingSearch;
     private volatile int queryVersion;
@@ -48,14 +50,14 @@ public final class CmdtActivity extends BookApprovalActivity {
     }
     private void closeDb(){if(db!=null){db.close();db=null;}}
     @Override void clearBook(){
-        closeDb();owner=picker="";pending=null;history.clear();state=route("home",0);
+        closeDb();mcqs=null;mcqsChecked=false;owner=picker="";pending=null;history.clear();state=route("home",0);
     }
     @Override protected void onStop(){queryVersion++;if(pendingSearch!=null)handler.removeCallbacks(pendingSearch);super.onStop();}
     @Override protected void onDestroy(){closeDb();super.onDestroy();}
     private File directory(){return CmdtBook.directory(this,approvedAccount);}
     @Override void approved(String account,String token){
         if(!account.equals(owner)){
-            closeDb();history.clear();state=route("home",0);owner=account;
+            closeDb();mcqs=null;mcqsChecked=false;history.clear();state=route("home",0);owner=account;
         }
         if(!picker.equals(account)){pending=null;picker="";}
         if(pending!=null){importBook(pending);return;}
@@ -129,12 +131,22 @@ public final class CmdtActivity extends BookApprovalActivity {
     }
     private void render(){
         if(approvedSession.isEmpty()||!approvedSession.equals(client.session())){refresh();return;}
+        String view=state.getString("view","home");
+        if("mcqs".equals(view)||"mcq".equals(view)){
+            if(!mcqsChecked){
+                mcqs=CmdtMcqBank.load(this,approvedAccount);
+                mcqsChecked=true;
+            }
+            if(mcqs==null||"mcqs".equals(view))quizMenu();else quizQuestion();
+            return;
+        }
         if(db==null){
             heading("CMDT 2026","Exam");
             LinearLayout card=OwnerUi.card(body);
             OwnerUi.text(card,"Current Medical Diagnosis & Treatment",21,OwnerUi.INK,true);
             OwnerUi.text(card,"65th edition · 48 chapters, five electronic supplements and the printed index.",15,OwnerUi.MUTED,false);
             OwnerUi.text(card,"Download the full edition to read the original pages and search all topics offline.",16,OwnerUi.INK,false);
+            quizEntry(card);
             OwnerUi.button(card,"Download CMDT 2026 · 118 MB",true,this::downloadEdition);
             OwnerUi.button(card,"Import CMDT study file",false,this::choose);return;
         }
@@ -157,6 +169,7 @@ public final class CmdtActivity extends BookApprovalActivity {
         ShortCaseLibraryUi.searchAction(body,"Search all CMDT topics and pages",()->openSearch(-1,-1));
         OwnerUi.button(body,"A–Z topic index",false,()->go(route("index",0)));
         OwnerUi.button(body,"Printed alphabetical index",false,()->go(route("chapter",54)));
+        quizEntry(body);
         ShortCaseLibraryUi.title(body,"Browse by system",21);
         LinearLayout list=ShortCaseLibraryUi.rows(body);
         for(String[] r:rows("SELECT s.id,s.title,count(c.id) FROM systems s JOIN chapters c ON c.system=s.id GROUP BY s.id ORDER BY s.id")){
@@ -166,11 +179,99 @@ public final class CmdtActivity extends BookApprovalActivity {
     private void system(){
         heading(val("SELECT title FROM systems WHERE id=?",id()),"CMDT");
         int system=state.getInt("id");
+        if(system==3)quizEntry(body);
         ShortCaseLibraryUi.searchAction(body,"Search this system",()->openSearch(system,-1));
         LinearLayout list=ShortCaseLibraryUi.rows(body);
         for(String[] r:rows("SELECT c.id,c.title,count(t.id),p.label FROM chapters c JOIN topics t ON t.chapter=c.id JOIN pages p ON p.id=c.first WHERE c.system=? GROUP BY c.id ORDER BY c.id",id())){
             link(list,r[1],r[2]+" topics · p. "+r[3],()->go(route("chapter",num(r[0]))));
         }
+    }
+    private void quizEntry(LinearLayout parent){
+        OwnerUi.button(parent,"Cardiovascular MCQs · 300",false,()->go(route("mcqs",0)));
+    }
+    private String quizKey(String suffix){return key("mcq.cardio.v1."+suffix);}
+    private int picked(int id){return getPreferences(0).getInt(quizKey("answer."+id),-1);}
+    private void quizMenu(){
+        heading("Cardiovascular MCQs","CMDT");
+        if(mcqs==null){
+            OwnerUi.text(body,"300 treatment questions in 12 sets. Download once to practise offline.",16,OwnerUi.INK,false);
+            Button get=OwnerUi.button(body,"Download 300 MCQs",true,()->{});
+            get.setOnClickListener(v->{
+                if(busy)return;
+                get.setEnabled(false);message("Downloading questions…");
+                call(CmdtMcqBank.PATH,null,r->{
+                    get.setEnabled(true);
+                    if(r!=null && r.status==403){refresh();return;}
+                    if(r==null||!r.ok()){message(failure(r));return;}
+                    try{mcqs=CmdtMcqBank.install(this,approvedAccount,r.body);render();}
+                    catch(Exception invalid){message("Could not save the complete question bank. Please retry.");}
+                });
+            });
+            return;
+        }
+        int last=getPreferences(0).getInt(quizKey("last"),-1);
+        if(last>=0 && last<300)OwnerUi.button(body,"Resume · Question "+(last+1),true,()->go(route("mcq",last)));
+        LinearLayout list=ShortCaseLibraryUi.rows(body);
+        for(int set=0;set<12;set++){
+            int done=0,correct=0,first=-1;
+            for(int j=0;j<25;j++){
+                int at=set*25+j, choice=picked(at);
+                if(choice<0){if(first<0)first=at;}
+                else {done++;if(choice==mcqs.question(at).optInt("answer"))correct++;}
+            }
+            int start=first<0?set*25:first;
+            link(list,mcqs.set(set).optString("title"),done+" of 25 answered · "+correct+" correct",()->go(route("mcq",start)));
+        }
+    }
+    private void quizQuestion(){
+        int at=state.getInt("id");
+        if(at<0||at>=300){state=route("mcqs",0);render();return;}
+        int group=at/25, choice=picked(at);
+        org.json.JSONObject set=mcqs.set(group), q=mcqs.question(at);
+        getPreferences(0).edit().putInt(quizKey("last"),at).apply();
+        heading(set.optString("title"),"MCQ sets");
+        OwnerUi.text(body,"Question "+(at%25+1)+" of 25 · Bank "+(at+1)+" of 300",14,OwnerUi.TEAL,true);
+        LinearLayout card=OwnerUi.card(body);
+        OwnerUi.text(card,q.optString("stem"),19,0xff982b39,true);
+        org.json.JSONArray options=q.optJSONArray("options");
+        for(int n=0;n<4;n++){
+            final int selected=n;
+            String label=(char)('A'+n)+". "+options.optString(n);
+            if(choice<0)OwnerUi.button(card,label,false,()->{
+                if(!approvedSession.equals(client.session())){refresh();return;}
+                getPreferences(0).edit().putInt(quizKey("answer."+at),selected).apply();render();
+            });
+            else OwnerUi.text(card,(n==choice?"Your choice · ":"")+label,16,n==q.optInt("answer")?OwnerUi.TEAL:OwnerUi.INK,n==q.optInt("answer")||n==choice);
+        }
+        if(choice>=0){
+            int correct=q.optInt("answer");
+            OwnerUi.gap(card,10);
+            OwnerUi.text(card,(choice==correct?"Correct · ":"Correct answer · ")+(char)('A'+correct)+". "+options.optString(correct),17,0xff174f8f,true);
+            OwnerUi.text(card,q.optString("why"),16,0xff174f8f,false);
+            int page=q.optInt("page");
+            OwnerUi.text(card,"Related reading · CMDT 2026, p. "+page,14,OwnerUi.MUTED,false);
+            if(db!=null)OwnerUi.button(card,"Read CMDT p. "+page,false,()->{
+                String number=val("SELECT id FROM pages WHERE label=? LIMIT 1",String.valueOf(page));
+                if(!number.isEmpty())openPage(num(number));
+            });
+            org.json.JSONArray source=set.optJSONObject("sources").optJSONArray(q.optString("source"));
+            if(source!=null)OwnerUi.button(card,source.optString(0),false,()->{
+                try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(source.optString(1))));}
+                catch(android.content.ActivityNotFoundException unavailable){message("No browser is available to open this reference.");}
+            });
+        }
+        if(at%25<24)OwnerUi.button(body,"Next question",true,()->{state=route("mcq",at+1);render();});
+        else {
+            OwnerUi.button(body,"Back to MCQ sets",true,this::onBackPressed);
+            OwnerUi.button(body,"Practise this set again",false,()->showDialog(new AlertDialog.Builder(this)
+                    .setTitle("Restart this set?").setMessage("This clears your answers to these 25 questions.")
+                    .setNegativeButton("Cancel",null).setPositiveButton("Restart",(d,w)->{
+                        android.content.SharedPreferences.Editor edit=getPreferences(0).edit();
+                        for(int n=group*25;n<group*25+25;n++)edit.remove(quizKey("answer."+n));
+                        edit.apply();state=route("mcq",group*25);render();
+                    })));
+        }
+        if(at%25>0)OwnerUi.button(body,"Previous question",false,()->{state=route("mcq",at-1);render();});
     }
     private void chapter(){
         String[] ch=rows("SELECT title,first,last FROM chapters WHERE id=?",id()).get(0);
