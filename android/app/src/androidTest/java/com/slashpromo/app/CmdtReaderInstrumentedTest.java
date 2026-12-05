@@ -50,8 +50,9 @@ public class CmdtReaderInstrumentedTest {
                 assertEquals("Android page search",1,CmdtBook.searchPages(db,words," AND c.id=9",0).size());
                 assertEquals("Single search term",1,CmdtBook.searchPages(db,CmdtBook.expressions("pulmonary"),"",0).size());
             }
-            CmdtMcqBank.install(context,ACCOUNT,quizFixture(false));
-            CmdtMcqBank.install(context,ACCOUNT,CmdtMcqBank.Subject.LUNG,quizFixture(true));
+            CmdtMcqBank.install(context,ACCOUNT,quizFixture(CmdtMcqBank.Subject.CARDIO));
+            CmdtMcqBank.install(context,ACCOUNT,CmdtMcqBank.Subject.LUNG,quizFixture(CmdtMcqBank.Subject.LUNG));
+            CmdtMcqBank.install(context,ACCOUNT,CmdtMcqBank.Subject.HEME,quizFixture(CmdtMcqBank.Subject.HEME));
             assertNull(CmdtMcqBank.load(context,"f123456789abcdef0123456789abcdef"));
             try(ActivityScenario<CmdtActivity> app=ActivityScenario.launch(CmdtActivity.class)){
                 app.onActivity(a->a.getPreferences(0).edit().remove("cmdt."+ACCOUNT+".mcq.cardio.v1.answer.0").apply());
@@ -64,6 +65,10 @@ public class CmdtReaderInstrumentedTest {
                 tap(app,"Pulmonology MCQs");tap(app,"Synthetic set 1");await(app,"Respiratory item 1");
                 app.onActivity(a->assertNull(find(a.body,"Synthetic explanation")));
                 app.recreate();await(app,"Respiratory item 1");
+                app.onActivity(CmdtActivity::onBackPressed);app.onActivity(CmdtActivity::onBackPressed);
+                tap(app,"Hematology MCQs");tap(app,"Synthetic set 1");await(app,"Hematology item 1");
+                app.onActivity(a->assertNull(find(a.body,"Synthetic explanation")));
+                tap(app,"B. Two");await(app,"Correct · B. Two");app.recreate();await(app,"Correct · B. Two");
                 app.onActivity(CmdtActivity::onBackPressed);app.onActivity(CmdtActivity::onBackPressed);
                 tap(app,"Pulmonology collection");tap(app,"Pulmonary Disorders");tap(app,"Asthma");
                 await(app,"Synthetic asthma note");
@@ -149,19 +154,19 @@ public class CmdtReaderInstrumentedTest {
         if(v instanceof ImageView&&((ImageView)v).getDrawable() instanceof android.graphics.drawable.BitmapDrawable)return true;
         if(v instanceof ViewGroup){ViewGroup g=(ViewGroup)v;for(int i=0;i<g.getChildCount();i++)if(hasPage(g.getChildAt(i)))return true;}return false;
     }
-    private static org.json.JSONObject quizFixture(boolean lung) throws org.json.JSONException {
+    private static org.json.JSONObject quizFixture(CmdtMcqBank.Subject subject) throws org.json.JSONException {
         org.json.JSONArray sets=new org.json.JSONArray();
         for(int s=0;s<12;s++){
             org.json.JSONArray items=new org.json.JSONArray();
             for(int n=0;n<25;n++){
                 int id=s*25+n+1;
-                items.put(new org.json.JSONObject().put("id",id).put("stem",(lung?"Respiratory item ":"Synthetic item ")+id)
+                items.put(new org.json.JSONObject().put("id",id).put("stem",(subject==CmdtMcqBank.Subject.CARDIO?"Synthetic item ":subject==CmdtMcqBank.Subject.LUNG?"Respiratory item ":"Hematology item ")+id)
                         .put("options",new org.json.JSONArray().put("One").put("Two").put("Three").put("Four"))
-                        .put("answer",1).put("why","Synthetic explanation").put("page",lung?241:348).put("source",""));
+                        .put("answer",1).put("why","Synthetic explanation").put("page",subject.first).put("source",""));
             }
             sets.put(new org.json.JSONObject().put("title","Synthetic set "+(s+1)).put("items",items).put("sources",new org.json.JSONObject()));
         }
-        return new org.json.JSONObject().put("system",lung?"Pulmonology":"Cardiovascular medicine").put("version",1).put("sets",sets);
+        return new org.json.JSONObject().put("system",subject.title).put("version",1).put("sets",sets);
     }
     private static void await(ActivityScenario<CmdtActivity> app,String text){
         for(int i=0;i<120;i++){AtomicBoolean found=new AtomicBoolean();app.onActivity(a->found.set(find(a.body,text)!=null));

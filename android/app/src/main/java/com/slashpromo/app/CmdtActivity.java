@@ -189,7 +189,7 @@ public final class CmdtActivity extends BookApprovalActivity {
         });
     }
     private CmdtMcqBank.Subject subject(){
-        return "pulmonology".equals(state.getString("bank"))?CmdtMcqBank.Subject.LUNG:CmdtMcqBank.Subject.CARDIO;
+        return CmdtMcqBank.Subject.fromRoute(state.getString("bank"));
     }
     private Bundle quizRoute(String screen,int id){
         Bundle next=route(screen,id);next.putString("bank",subject().slug);return next;
@@ -201,7 +201,7 @@ public final class CmdtActivity extends BookApprovalActivity {
         if(mcqs==null){
             OwnerUi.text(body,"300 treatment questions in 12 sets. Download once to practise offline.",16,OwnerUi.INK,false);
             OwnerUi.button(body,"Download 300 MCQs",true,()->startTransfer(
-                    subject()==CmdtMcqBank.Subject.LUNG?StudyTransfer.Kind.LUNG:StudyTransfer.Kind.CARDIO));
+                    StudyTransfer.Kind.forBank(subject())));
             return;
         }
         int last=getPreferences(0).getInt(quizKey("last"),-1);

@@ -1,4 +1,9 @@
 // Independent, owner-issued book access. Only these two server-defined tables are used.
+const questionBanks = new Map([
+ ['/v1/cmdt-2026/mcqs/cardiovascular/v1',['cardiovascular','Cardiovascular medicine']],
+ ['/v1/cmdt-2026/mcqs/pulmonology/v1',['pulmonology','Pulmonology']],
+ ['/v1/cmdt-2026/mcqs/hematology/v1',['hematology','Hematology']]
+]);
 export async function oxfordClinical(req, env, account, isOwner, helpers, cmdt = false) {
  const {json, readJson, limited, random, digest} = helpers;
  const db = env.DB;
@@ -19,15 +24,15 @@ export async function oxfordClinical(req, env, account, isOwner, helpers, cmdt =
   const state = await current();
   return json(state.status === 'approved' ? {...state, accountId:account.id} : state);
  }
- const bank = cmdt && /^\/v1\/cmdt-2026\/mcqs\/(cardiovascular|pulmonology)\/v1$/.exec(path);
+ const bank = cmdt && questionBanks.get(path);
  if (bank) {
   if (req.method !== 'GET') return wrongMethod();
   if ((await current()).status !== 'approved') return json({error:'CMDT approval required.'},403);
-  const {results}=await db.prepare("SELECT position,payload FROM cmdt_mcq_sets WHERE system=? AND version=1 ORDER BY position").bind(bank[1]).all();
+  const {results}=await db.prepare("SELECT position,payload FROM cmdt_mcq_sets WHERE system=? AND version=1 ORDER BY position").bind(bank[0]).all();
   if (results.length !== 12 || results.some((row,i)=>row.position!==i+1)) {
    return json({error:'The question bank is temporarily unavailable.'},503);
   }
-  return json({version:1,system:bank[1]==='pulmonology'?'Pulmonology':'Cardiovascular medicine',sets:results.map(row=>JSON.parse(row.payload))});
+  return json({version:1,system:bank[1],sets:results.map(row=>JSON.parse(row.payload))});
  }
  if (path.startsWith(memberPath + '/download/')) {
   if (req.method !== 'GET') return wrongMethod();
