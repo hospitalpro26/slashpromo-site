@@ -25,6 +25,14 @@ final class AccountClient {
  static URL shortCaseChapterUrl(ShortCaseChapter chapter) throws java.net.MalformedURLException {
   return new URL(BASE + "/v1/short-cases/content/" + chapter.id + ".html");
  }
+ HttpsURLConnection bookConnection(PrivateBookDownload.Part part,int piece,String token) throws Exception {
+  if (piece < 0 || (long)piece * PrivateBookDownload.PIECE >= part.bytes) throw new IllegalArgumentException("Unknown book segment");
+  String path=part.edition.access.substring(0,part.edition.access.lastIndexOf('/'))+"/download/"+part.type+"/"+piece;
+  HttpsURLConnection c=(HttpsURLConnection)new URL(BASE+path).openConnection();
+  c.setInstanceFollowRedirects(false);c.setUseCaches(false);c.setConnectTimeout(15000);c.setReadTimeout(45000);
+  c.setRequestProperty("Accept-Encoding","identity");c.setRequestProperty("Authorization","Bearer "+token);
+  c.setRequestProperty("X-Slashview-Installation",deviceId());return c;
+ }
  private static final String ALIAS = "slashview.account.session.v1";
  private final SharedPreferences prefs;
  private final Context context;

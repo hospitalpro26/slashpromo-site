@@ -27,15 +27,18 @@ final class CmdtBook {
         return new File(new File(context.getNoBackupFilesDir(),BookEdition.CMDT.folder),account+"-65th");
     }
     static File extract(Context context,Uri uri,File dest) throws Exception {
+        try(InputStream raw=context.getContentResolver().openInputStream(uri)){
+            if(raw==null)throw new IOException("Cannot open the study file.");
+            return extract(raw,dest);
+        }
+    }
+    static File extract(InputStream raw,File dest) throws Exception {
         File parent=dest.getParentFile();
         if(!parent.isDirectory()&&!parent.mkdirs())throw new IOException("Private storage unavailable.");
         File stage=new File(parent,"import-"+UUID.randomUUID());
         if(!stage.mkdir())throw new IOException("Cannot stage the book.");
         try {
-            try(InputStream raw=context.getContentResolver().openInputStream(uri)){
-                if(raw==null)throw new IOException("Cannot open the study file.");
-                readArchive(raw,stage,PDF_HASH,DB_HASH);
-            }
+            readArchive(raw,stage,PDF_HASH,DB_HASH);
             return stage;
         }catch(Exception failure){discard(stage);throw failure;}
     }

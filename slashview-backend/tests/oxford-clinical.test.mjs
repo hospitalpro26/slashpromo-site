@@ -39,3 +39,34 @@ test(slug+' uses a separate account-bound one-time code and owner approval',asyn
  assert.equal((await call(env,ownerApi,undefined,owner.auth)).status,403);
 });
 }
+
+for(const [slug,table,other,size] of [
+ ['cmdt-2026','cmdt_2026_access','oxford-clinical',118112758],
+ ['oxford-clinical','oxford_clinical_access','cmdt-2026',45009358]
+]){
+ test(slug+' checks approval and device for every private file segment',async t=>{
+  const {db,env,member}=setup();t.after(()=>db.close());
+  const r=await member('reader@example.test');
+  const {worker}=await import('./account-fixture.mjs');
+  const get=(book,path,headers)=>worker.fetch(new Request('https://example.test/v1/'+book+'/download/'+path,{headers}),env);
+  let reads=0;const last=Math.floor((size-1)/4194304),lastSize=size-last*4194304;
+  env.BOOK_FILES={fetch(req){
+   reads++;assert.equal(new URL(req.url).origin,'https://books.internal');assert.equal(req.headers.has('Authorization'),false);
+   return new Response(new Uint8Array(lastSize));
+  }};
+  const path='study/'+last;
+  assert.equal((await get(slug,path,{})).status,401);
+  assert.equal((await get(slug,path,r.auth)).status,403);
+  db.prepare('INSERT INTO '+table+"(account_id,status,revision,updated_at,updated_by) VALUES (?,'approved',1,'now',?)").run(r.id,r.id);
+  assert.equal((await get(slug,path,{Authorization:r.auth.Authorization})).status,401);
+  assert.equal((await get(other,'study/0',r.auth)).status,403);
+  assert.equal((await get(slug,'study/'+(last+1),r.auth)).status,404);
+  assert.equal((await get(slug,'other/0',r.auth)).status,404);
+  assert.equal(reads,0);
+  const result=await get(slug,path,r.auth);assert.equal(result.status,200);
+  assert.equal(result.headers.get('Cache-Control'),'no-store');assert.equal((await result.arrayBuffer()).byteLength,lastSize);
+  assert.equal((await get(slug,'study/0',r.auth)).status,503);
+  db.prepare("UPDATE "+table+" SET status='revoked' WHERE account_id=?").run(r.id);
+  assert.equal((await get(slug,path,r.auth)).status,403);assert.equal(reads,2);
+ });
+}

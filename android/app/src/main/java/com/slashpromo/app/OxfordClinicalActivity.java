@@ -21,7 +21,7 @@ import java.util.*;
 import org.json.*;
 import com.tom_roush.pdfbox.android.PDFBoxResourceLoader;
 
-/** Protected, local-only Oxford Clinical Medicine reader. Original PDF is never bundled or sent to a server. */
+/** Account-approved Oxford reader with private downloads and optional local import. */
 public final class OxfordClinicalActivity extends BookApprovalActivity {
     private static final int PICK_PDF=304, PICK_STUDY=305;
     private static final OxfordClinicalIndex.Chapter[] CHAPTERS=OxfordClinicalIndex.CHAPTERS;
@@ -101,6 +101,16 @@ public final class OxfordClinicalActivity extends BookApprovalActivity {
     }
     private File studyFile() {
         return new File(document().getParentFile(), approvedAccount + "-topic-study.zip");
+    }
+    private void downloadEdition(){
+        File print=document(), deck=studyFile();
+        ArrayList<PrivateBookDownload.Part> missing=new ArrayList<>();
+        if(!print.isFile())missing.add(PrivateBookDownload.Part.OXFORD_PRINT);
+        if(!deck.isFile())missing.add(PrivateBookDownload.Part.OXFORD_STUDY);
+        download(missing.toArray(new PrivateBookDownload.Part[0]),(part,file)->{
+            File target=part==PrivateBookDownload.Part.OXFORD_PRINT?print:deck;
+            if(!target.isFile())Os.rename(file.getPath(),target.getPath());
+        });
     }
     private void pickSource(){pickFile(false);}
     private void pickFile(boolean isStudy){
@@ -208,9 +218,13 @@ public final class OxfordClinicalActivity extends BookApprovalActivity {
         } else {
             LinearLayout card = OwnerUi.card(body);
             OwnerUi.text(card,"Set up offline study",20,OwnerUi.INK,true);
-            OwnerUi.text(card,"Choose the Oxford topic study ZIP for notes and question cards, or import your matching 11th-edition PDF for study and Original print.",14,OwnerUi.MUTED,false);
+            OwnerUi.text(card,"Download the original pages, topic notes and question cards for offline reading.",14,OwnerUi.MUTED,false);
         }
-        if (!deck) OwnerUi.button(body,"Import topic study file",!pdf,()->pickFile(true));
+        if (!pdf || !deck) {
+            String label=!pdf&&!deck?"Download Oxford Handbook · 102 MB":!pdf?"Download original pages · 57 MB":"Download topic notes · 45 MB";
+            OwnerUi.button(body,label,true,this::downloadEdition);
+        }
+        if (!deck) OwnerUi.button(body,"Import topic study file",false,()->pickFile(true));
         if (!pdf) OwnerUi.button(body,"Import Oxford Clinical Medicine PDF",false,this::pickSource);
         ShortCaseLibraryUi.searchAction(body,"Search topics or the entire book",this::search);
         OwnerUi.gap(body,8);
@@ -283,14 +297,14 @@ public final class OxfordClinicalActivity extends BookApprovalActivity {
         } else if (studyFile().isFile() || document().isFile()) {
             showStudyCards(c,t,index,questions);
         } else {
-            OwnerUi.text(body,"Choose the topic study ZIP or your matching Oxford PDF to open the notes and questions offline.",15,OwnerUi.INK,false);
-            OwnerUi.button(body,"Import topic study file",true,()->pickFile(true));
+            OwnerUi.text(body,"Download this edition to open the topic notes and questions offline.",15,OwnerUi.INK,false);
+            OwnerUi.button(body,"Download Oxford Handbook",true,this::downloadEdition);
         }
         if (document().isFile()) {
             LinearLayout rows=ShortCaseLibraryUi.rows(body);
             ShortCaseLibraryUi.row(rows,"Original print","Open printed page "+item.page,R.drawable.exam_book,0xffe4f4ed,"",()->readPage(item.page,Location.ORIGINAL));
             ShortCaseLibraryUi.row(rows,"Enlarged print","Read the full page as text",R.drawable.sc_collections,0xffe6f2fa,"",()->readPage(item.page,Location.ENLARGED));
-        } else OwnerUi.button(body,"Import PDF for Original print",false,this::pickSource);
+        } else if(studyFile().isFile()) OwnerUi.button(body,"Download original pages",true,this::downloadEdition);
         boolean revised=prefs().getBoolean(topicKey(c,t),false);
         OwnerUi.button(body,revised?"Mark for revision again":"Mark topic revised",false,()->{
             prefs().edit().putBoolean(topicKey(c,t),!revised).apply();showStudy(c,t,studyCard,studyQuestions);
@@ -376,6 +390,7 @@ public final class OxfordClinicalActivity extends BookApprovalActivity {
                 runOnUiThread(()->{if(canRead(version)){
                     answer.removeAllViews();
                     OwnerUi.text(answer,"This section needs the matching Oxford study file or PDF.",14,OwnerUi.MUTED,false);
+                    if(!studyFile().isFile()) OwnerUi.button(answer,"Download topic study file",true,this::downloadEdition);
                     OwnerUi.button(answer,"Import topic study file",false,()->pickFile(true));
                 }});
             }
@@ -398,7 +413,7 @@ public final class OxfordClinicalActivity extends BookApprovalActivity {
         if(mode==Location.RECALL && validTopic(chapter,topic)){showStudy(chapter,topic,0,true);return;}
         if(mode==Location.RECALL){readPage(page,Location.ENLARGED);return;}
         if(page< -9||page>OxfordClinicalIndex.LAST){showCollections();return;}
-        if(!document().isFile()){showCollections();message("Import your own matching PDF to open this page.");return;}
+        if(!document().isFile()){showCollections();message("Download the original pages to open this page.");return;}
         int next=OxfordClinicalIndex.chapterAt(page);
         if(next!=chapter||!validTopic(chapter,topic)||page<CHAPTERS[chapter].topics.get(topic).page||page>CHAPTERS[chapter].topicEnd(topic))topic=-1;
         chapter=next;printedPage=page;location=mode;
@@ -516,7 +531,7 @@ public final class OxfordClinicalActivity extends BookApprovalActivity {
     private void fullText(int scope,String query){
         String term=OxfordClinicalIndex.normal(query);
         if(term.length()<2){message("Enter at least two characters.");return;}
-        if(!document().isFile()){message("Import your personal PDF first.");return;}
+        if(!document().isFile()){message("Download the original pages to search the full text.");OwnerUi.button(body,"Download original pages",true,this::downloadEdition);return;}
         location=Location.SEARCH;styledScreen("Search results","Search");
         OwnerUi.text(body,query,20,OwnerUi.INK,true);
         OwnerUi.button(body,"Back to search",false,()->searchChapter(scope));
