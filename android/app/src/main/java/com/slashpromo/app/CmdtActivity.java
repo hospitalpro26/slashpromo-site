@@ -64,6 +64,15 @@ public final class CmdtActivity extends BookApprovalActivity {
         }
         render();
     }
+    private void downloadEdition(){
+        File destination=directory();
+        download(new PrivateBookDownload.Part[]{PrivateBookDownload.Part.CMDT},(part,file)->{
+            try(java.io.InputStream source=new java.io.FileInputStream(file)){
+                File stage=CmdtBook.extract(source,destination);
+                try{CmdtBook.install(stage,destination);}finally{CmdtBook.discard(stage);}
+            }
+        });
+    }
     private void choose(){
         if(approvedSession.isEmpty()||!approvedSession.equals(client.session())){refresh();return;}
         picker=approvedAccount;
@@ -125,8 +134,9 @@ public final class CmdtActivity extends BookApprovalActivity {
             LinearLayout card=OwnerUi.card(body);
             OwnerUi.text(card,"Current Medical Diagnosis & Treatment",21,OwnerUi.INK,true);
             OwnerUi.text(card,"65th edition · 48 chapters, five electronic supplements and the printed index.",15,OwnerUi.MUTED,false);
-            OwnerUi.text(card,"Import your CMDT 2026 Slashview ZIP once to read and search the entire book offline.",16,OwnerUi.INK,false);
-            OwnerUi.button(card,"Import CMDT study file",true,this::choose);return;
+            OwnerUi.text(card,"Download the full edition to read the original pages and search all topics offline.",16,OwnerUi.INK,false);
+            OwnerUi.button(card,"Download CMDT 2026 · 118 MB",true,this::downloadEdition);
+            OwnerUi.button(card,"Import CMDT study file",false,this::choose);return;
         }
         switch(state.getString("view","home")){
             case "system":system();break;case "chapter":chapter();break;case "topic":topic();break;

@@ -19,6 +19,29 @@ export async function oxfordClinical(req, env, account, isOwner, helpers, cmdt =
   const state = await current();
   return json(state.status === 'approved' ? {...state, accountId:account.id} : state);
  }
+ if (path.startsWith(memberPath + '/download/')) {
+  if (req.method !== 'GET') return wrongMethod();
+  if ((await current()).status !== 'approved') return json({error:'Owner approval is required for this book.'},403);
+  const match = /^(study|print)\/(0|[1-9]\d?)$/.exec(path.slice((memberPath + '/download/').length));
+  const files = cmdt ? {study:['cmdt-65-study',118112758]} :
+   {study:['oxford-11-study',45009358], print:['oxford-11-print',57355156]};
+  const file = match && files[match[1]];
+  const index = match ? Number(match[2]) : -1;
+  const pieceSize = 4 * 1024 * 1024;
+  if (!file || index * pieceSize >= file[1] || url.search) return json({error:'Unknown book file'},404);
+  const unavailableFile = () => json({error:'This edition is temporarily unavailable for download.'},503);
+  if (!env.BOOK_FILES) return unavailableFile();
+  const piece = await env.BOOK_FILES.fetch(new Request('https://books.internal/'+file[0]+'/'+index+'.bin'));
+  const size = Math.min(pieceSize,file[1]-index*pieceSize);
+  if (piece.status !== 200 || Number(piece.headers.get('Content-Length')) !== size) {
+   if (piece.body) await piece.body.cancel();
+   return unavailableFile();
+  }
+  return new Response(piece.body,{headers:{
+   'Content-Type':'application/octet-stream','Content-Length':String(size),
+   'Cache-Control':'no-store','Vary':'Authorization, X-Slashview-Installation','X-Content-Type-Options':'nosniff'
+  }});
+ }
  if (path === memberPath + '/request') {
   if (req.method !== 'POST') return wrongMethod();
   const state = await current();

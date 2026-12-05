@@ -19,3 +19,8 @@ ACCESS_TEAM_DOMAIN = ""
 ACCESS_AUD = ""
 ACCESS_OWNER_EMAIL = ""
 # ADMIN_TOKEN must be provisioned as a Worker secret, not a variable.
+
+[[services]]
+binding = "BOOK_FILES"
+service = "slashview-book-files"
+entrypoint = "PrivateBookFiles"
