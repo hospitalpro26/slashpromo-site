@@ -21,7 +21,8 @@ final class CmdtMcqBank {
         GI("gastroenterology","Gastroenterology & hepatology","Gastroenterology & Hepatology","gastroenterology",5,562,715),
         OBGYN("breast-gynecology-obstetrics","Breast, gynecology & obstetrics","Breast, Gynecology & Obstetrics","breast-gynecology-obstetrics",6,716,803),
         RHEUM("rheumatology","Rheumatology, immunology & allergy","Rheumatology, Immunology & Allergy","rheumatology",7,804,860),
-        RENAL("nephrology-urology","Nephrology & urology","Nephrology & Urology","renal",8,861,953);
+        RENAL("nephrology-urology","Nephrology & urology","Nephrology & Urology","renal",8,861,953),
+        NEURO("neurology-psychiatry","Neurology & psychiatry","Neurology & Psychiatry","neuro",9,954,1074);
         static Subject fromRoute(String slug){
             for(Subject subject:values())if(subject.slug.equals(slug))return subject;
             return CARDIO;
