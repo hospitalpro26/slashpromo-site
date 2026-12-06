@@ -71,7 +71,7 @@ for(const [slug,table,other,size] of [
  });
 }
 
-for(const [slug,title] of [['cardiovascular','Cardiovascular medicine'],['pulmonology','Pulmonology'],['hematology','Hematology'],['gastroenterology','Gastroenterology & hepatology'],['breast-gynecology-obstetrics','Breast, gynecology & obstetrics'],['rheumatology','Rheumatology, immunology & allergy']])test(slug+' MCQ bank requires current CMDT approval and returns only a complete bank',async t=>{
+for(const [slug,title] of [['cardiovascular','Cardiovascular medicine'],['pulmonology','Pulmonology'],['hematology','Hematology'],['gastroenterology','Gastroenterology & hepatology'],['breast-gynecology-obstetrics','Breast, gynecology & obstetrics'],['rheumatology','Rheumatology, immunology & allergy'],['nephrology-urology','Nephrology & urology']])test(slug+' MCQ bank requires current CMDT approval and returns only a complete bank',async t=>{
  const {db,env,member}=setup();t.after(()=>db.close());
  const r=await member('quiz@example.test'), path='/v1/cmdt-2026/mcqs/'+slug+'/v1';
  assert.equal((await call(env,path)).status,401);

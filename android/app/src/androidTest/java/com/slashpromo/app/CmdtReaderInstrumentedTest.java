@@ -56,6 +56,7 @@ public class CmdtReaderInstrumentedTest {
             CmdtMcqBank.install(context,ACCOUNT,CmdtMcqBank.Subject.GI,quizFixture(CmdtMcqBank.Subject.GI));
             CmdtMcqBank.install(context,ACCOUNT,CmdtMcqBank.Subject.OBGYN,quizFixture(CmdtMcqBank.Subject.OBGYN));
             CmdtMcqBank.install(context,ACCOUNT,CmdtMcqBank.Subject.RHEUM,quizFixture(CmdtMcqBank.Subject.RHEUM));
+            CmdtMcqBank.install(context,ACCOUNT,CmdtMcqBank.Subject.RENAL,quizFixture(CmdtMcqBank.Subject.RENAL));
             assertNull(CmdtMcqBank.load(context,"f123456789abcdef0123456789abcdef"));
             try(ActivityScenario<CmdtActivity> app=ActivityScenario.launch(CmdtActivity.class)){
                 app.onActivity(a->a.getPreferences(0).edit().remove("cmdt."+ACCOUNT+".mcq.cardio.v1.answer.0").apply());
@@ -82,6 +83,10 @@ public class CmdtReaderInstrumentedTest {
                 tap(app,"B. Two");app.recreate();await(app,"Correct · B. Two");
                 app.onActivity(CmdtActivity::onBackPressed);app.onActivity(CmdtActivity::onBackPressed);
                 tap(app,"Rheumatology, Immunology & Allergy MCQs");tap(app,"Synthetic set 1");await(app,"Rheumatology, Immunology & Allergy item 1");
+                app.onActivity(a->assertNull(find(a.body,"Synthetic explanation")));
+                tap(app,"B. Two");app.recreate();await(app,"Correct · B. Two");
+                app.onActivity(CmdtActivity::onBackPressed);app.onActivity(CmdtActivity::onBackPressed);
+                tap(app,"Nephrology & Urology MCQs");tap(app,"Synthetic set 1");await(app,"Nephrology & Urology item 1");
                 app.onActivity(a->assertNull(find(a.body,"Synthetic explanation")));
                 tap(app,"B. Two");app.recreate();await(app,"Correct · B. Two");
                 app.onActivity(CmdtActivity::onBackPressed);app.onActivity(CmdtActivity::onBackPressed);

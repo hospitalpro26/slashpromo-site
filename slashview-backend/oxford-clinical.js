@@ -5,7 +5,8 @@ const questionBanks = new Map([
  ['/v1/cmdt-2026/mcqs/hematology/v1',['hematology','Hematology']],
  ['/v1/cmdt-2026/mcqs/gastroenterology/v1',['gastroenterology','Gastroenterology & hepatology']],
  ['/v1/cmdt-2026/mcqs/breast-gynecology-obstetrics/v1',['breast-gynecology-obstetrics','Breast, gynecology & obstetrics']],
- ['/v1/cmdt-2026/mcqs/rheumatology/v1',['rheumatology','Rheumatology, immunology & allergy']]
+ ['/v1/cmdt-2026/mcqs/rheumatology/v1',['rheumatology','Rheumatology, immunology & allergy']],
+ ['/v1/cmdt-2026/mcqs/nephrology-urology/v1',['nephrology-urology','Nephrology & urology']]
 ]);
 export async function oxfordClinical(req, env, account, isOwner, helpers, cmdt = false) {
  const {json, readJson, limited, random, digest} = helpers;
