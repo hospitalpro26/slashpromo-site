@@ -25,7 +25,12 @@ final class CmdtMcqBank {
         NEURO("neurology-psychiatry","Neurology & psychiatry","Neurology & Psychiatry","neuro",9,954,1074),
         ENDO("endocrinology-metabolism-nutrition","Endocrinology, metabolism & nutrition","Endocrinology, Metabolism & Nutrition","endo",10,1075,1229),
         ID("infectious-diseases","Infectious diseases","Infectious Diseases","infectious",11,1230,1507),
-        EMERGENCY("emergencies-toxicology","Emergencies & toxicology","Emergencies & Toxicology","emergency",12,1508,1546);
+        EMERGENCY("emergencies-toxicology","Emergencies & toxicology","Emergencies & Toxicology","emergency",12,1508,1546),
+        ONC("oncology-genetics","Oncology & genetics","Oncology & Genetics","oncology",13,1547,1618),
+        ORTHO("orthopedics-sports","Orthopedics & sports medicine","Orthopedics & Sports Medicine","orthopedics",14,1619,1654),
+        SEX("sexual-health-addiction","Sexual health & addiction medicine","Sexual Health & Addiction Medicine","sexual-health",15,1655,1704),
+        GENERAL("general-medicine-prevention","General medicine & prevention","General Medicine & Prevention","general",0,1,99),
+        SENSE("skin-eyes-ent","Skin, eyes, ear, nose & throat","Skin, Eyes, Ear, Nose & Throat","skin-eyes-ent",1,100,239);
         static Subject fromRoute(String slug){
             for(Subject subject:values())if(subject.slug.equals(slug))return subject;
             return CARDIO;
