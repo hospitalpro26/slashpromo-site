@@ -10,7 +10,12 @@ const questionBanks = new Map([
  ['/v1/cmdt-2026/mcqs/neurology-psychiatry/v1',['neurology-psychiatry','Neurology & psychiatry']],
  ['/v1/cmdt-2026/mcqs/endocrinology-metabolism-nutrition/v1',['endocrinology-metabolism-nutrition','Endocrinology, metabolism & nutrition']],
  ['/v1/cmdt-2026/mcqs/infectious-diseases/v1',['infectious-diseases','Infectious diseases']],
- ['/v1/cmdt-2026/mcqs/emergencies-toxicology/v1',['emergencies-toxicology','Emergencies & toxicology']]
+ ['/v1/cmdt-2026/mcqs/emergencies-toxicology/v1',['emergencies-toxicology','Emergencies & toxicology']],
+ ['/v1/cmdt-2026/mcqs/oncology-genetics/v1',['oncology-genetics','Oncology & genetics']],
+ ['/v1/cmdt-2026/mcqs/orthopedics-sports/v1',['orthopedics-sports','Orthopedics & sports medicine']],
+ ['/v1/cmdt-2026/mcqs/sexual-health-addiction/v1',['sexual-health-addiction','Sexual health & addiction medicine']],
+ ['/v1/cmdt-2026/mcqs/general-medicine-prevention/v1',['general-medicine-prevention','General medicine & prevention']],
+ ['/v1/cmdt-2026/mcqs/skin-eyes-ent/v1',['skin-eyes-ent','Skin, eyes, ear, nose & throat']]
 ]);
 export async function oxfordClinical(req, env, account, isOwner, helpers, cmdt = false) {
  const {json, readJson, limited, random, digest} = helpers;

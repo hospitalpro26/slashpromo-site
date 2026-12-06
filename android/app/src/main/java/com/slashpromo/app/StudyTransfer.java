@@ -19,6 +19,11 @@ public final class StudyTransfer extends JobService {
         OBGYN(8517,CmdtMcqBank.Subject.OBGYN), RHEUM(8518,CmdtMcqBank.Subject.RHEUM),
         RENAL(8519,CmdtMcqBank.Subject.RENAL), NEURO(8520,CmdtMcqBank.Subject.NEURO),
         ENDO(8521,CmdtMcqBank.Subject.ENDO), ID(8522,CmdtMcqBank.Subject.ID), EMERGENCY(8523,CmdtMcqBank.Subject.EMERGENCY),
+        ONC(8524,CmdtMcqBank.Subject.ONC),
+        ORTHO(8525,CmdtMcqBank.Subject.ORTHO),
+        SEX(8526,CmdtMcqBank.Subject.SEX),
+        GENERAL(8527,CmdtMcqBank.Subject.GENERAL),
+        SENSE(8528,CmdtMcqBank.Subject.SENSE),
         SHORT(8600,"ABM Short Cases",null), LONG(8700,"ABM Long Cases",null);
         final int id; final String title; final BookEdition edition;
         final CmdtMcqBank.Subject subject;
