@@ -1,4 +1,9 @@
-// Independent, owner-issued book access. Only these two server-defined tables are used.
+// Each edition has its own owner-issued grants and an explicit list of private downloads.
+const editions = new Map([
+ ['oxford-clinical',{table:'oxford_clinical_access',binding:'BOOK_FILES',files:{study:['oxford-11-study',45009358],print:['oxford-11-print',57355156]}}],
+ ['cmdt-2026',{table:'cmdt_2026_access',binding:'BOOK_FILES',files:{study:['cmdt-65-study',118112758]}}],
+ ['davidson-24',{table:'davidson_24_access',binding:'DAVIDSON_FILES',files:{study:['davidson-24-study',65039055]}}]
+]);
 const questionBanks = new Map([
  ['/v1/cmdt-2026/mcqs/cardiovascular/v1',['cardiovascular','Cardiovascular medicine']],
  ['/v1/cmdt-2026/mcqs/pulmonology/v1',['pulmonology','Pulmonology']],
@@ -17,13 +22,12 @@ const questionBanks = new Map([
  ['/v1/cmdt-2026/mcqs/general-medicine-prevention/v1',['general-medicine-prevention','General medicine & prevention']],
  ['/v1/cmdt-2026/mcqs/skin-eyes-ent/v1',['skin-eyes-ent','Skin, eyes, ear, nose & throat']]
 ]);
-export async function oxfordClinical(req, env, account, isOwner, helpers, cmdt = false) {
+export async function oxfordClinical(req, env, account, isOwner, helpers, slug) {
  const {json, readJson, limited, random, digest} = helpers;
  const db = env.DB;
  const url = new URL(req.url);
  const path = url.pathname;
- const slug = cmdt ? 'cmdt-2026' : 'oxford-clinical';
- const table = cmdt ? 'cmdt_2026_access' : 'oxford_clinical_access';
+ const {table, binding, files} = editions.get(slug);
  const ownerPath = '/v1/owner/' + slug;
  const memberPath = '/v1/' + slug;
  const idPattern = /^[a-f0-9]{32}$/;
@@ -37,7 +41,7 @@ export async function oxfordClinical(req, env, account, isOwner, helpers, cmdt =
   const state = await current();
   return json(state.status === 'approved' ? {...state, accountId:account.id} : state);
  }
- const bank = cmdt && questionBanks.get(path);
+ const bank = questionBanks.get(path);
  if (bank) {
   if (req.method !== 'GET') return wrongMethod();
   if ((await current()).status !== 'approved') return json({error:'CMDT approval required.'},403);
@@ -50,15 +54,13 @@ export async function oxfordClinical(req, env, account, isOwner, helpers, cmdt =
  if (path.startsWith(memberPath + '/download/')) {
   if (req.method !== 'GET') return wrongMethod();
   if ((await current()).status !== 'approved') return json({error:'Owner approval is required for this book.'},403);
-  const match = /^(study|print|davidson)\/(0|[1-9]\d?)$/.exec(path.slice((memberPath + '/download/').length));
-  const files = cmdt ? {study:['cmdt-65-study',118112758], davidson:['davidson-24-study',65039055]} :
-   {study:['oxford-11-study',45009358], print:['oxford-11-print',57355156]};
+  const match = /^(study|print)\/(0|[1-9]\d?)$/.exec(path.slice((memberPath + '/download/').length));
   const file = match && files[match[1]];
   const index = match ? Number(match[2]) : -1;
   const pieceSize = 4 * 1024 * 1024;
   if (!file || index * pieceSize >= file[1] || url.search) return json({error:'Unknown book file'},404);
   const unavailableFile = () => json({error:'This edition is temporarily unavailable for download.'},503);
-  const storage = match[1] === 'davidson' ? env.DAVIDSON_FILES : env.BOOK_FILES;
+  const storage = env[binding];
   if (!storage) return unavailableFile();
   const piece = await storage.fetch(new Request('https://books.internal/'+file[0]+'/'+index+'.bin'));
   const size = Math.min(pieceSize,file[1]-index*pieceSize);

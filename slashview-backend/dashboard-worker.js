@@ -4050,7 +4050,12 @@ async function longCases(req, env, account, isOwner, helpers) {
 return longCases;
 })();
 const oxfordClinical = (() => {
-// Independent, owner-issued book access. Only these two server-defined tables are used.
+// Each edition has its own owner-issued grants and an explicit list of private downloads.
+const editions = new Map([
+ ['oxford-clinical',{table:'oxford_clinical_access',binding:'BOOK_FILES',files:{study:['oxford-11-study',45009358],print:['oxford-11-print',57355156]}}],
+ ['cmdt-2026',{table:'cmdt_2026_access',binding:'BOOK_FILES',files:{study:['cmdt-65-study',118112758]}}],
+ ['davidson-24',{table:'davidson_24_access',binding:'DAVIDSON_FILES',files:{study:['davidson-24-study',65039055]}}]
+]);
 const questionBanks = new Map([
  ['/v1/cmdt-2026/mcqs/cardiovascular/v1',['cardiovascular','Cardiovascular medicine']],
  ['/v1/cmdt-2026/mcqs/pulmonology/v1',['pulmonology','Pulmonology']],
@@ -4069,13 +4074,12 @@ const questionBanks = new Map([
  ['/v1/cmdt-2026/mcqs/general-medicine-prevention/v1',['general-medicine-prevention','General medicine & prevention']],
  ['/v1/cmdt-2026/mcqs/skin-eyes-ent/v1',['skin-eyes-ent','Skin, eyes, ear, nose & throat']]
 ]);
-async function oxfordClinical(req, env, account, isOwner, helpers, cmdt = false) {
+async function oxfordClinical(req, env, account, isOwner, helpers, slug) {
  const {json, readJson, limited, random, digest} = helpers;
  const db = env.DB;
  const url = new URL(req.url);
  const path = url.pathname;
- const slug = cmdt ? 'cmdt-2026' : 'oxford-clinical';
- const table = cmdt ? 'cmdt_2026_access' : 'oxford_clinical_access';
+ const {table, binding, files} = editions.get(slug);
  const ownerPath = '/v1/owner/' + slug;
  const memberPath = '/v1/' + slug;
  const idPattern = /^[a-f0-9]{32}$/;
@@ -4089,7 +4093,7 @@ async function oxfordClinical(req, env, account, isOwner, helpers, cmdt = false)
   const state = await current();
   return json(state.status === 'approved' ? {...state, accountId:account.id} : state);
  }
- const bank = cmdt && questionBanks.get(path);
+ const bank = questionBanks.get(path);
  if (bank) {
   if (req.method !== 'GET') return wrongMethod();
   if ((await current()).status !== 'approved') return json({error:'CMDT approval required.'},403);
@@ -4102,15 +4106,13 @@ async function oxfordClinical(req, env, account, isOwner, helpers, cmdt = false)
  if (path.startsWith(memberPath + '/download/')) {
   if (req.method !== 'GET') return wrongMethod();
   if ((await current()).status !== 'approved') return json({error:'Owner approval is required for this book.'},403);
-  const match = /^(study|print|davidson)\/(0|[1-9]\d?)$/.exec(path.slice((memberPath + '/download/').length));
-  const files = cmdt ? {study:['cmdt-65-study',118112758], davidson:['davidson-24-study',65039055]} :
-   {study:['oxford-11-study',45009358], print:['oxford-11-print',57355156]};
+  const match = /^(study|print)\/(0|[1-9]\d?)$/.exec(path.slice((memberPath + '/download/').length));
   const file = match && files[match[1]];
   const index = match ? Number(match[2]) : -1;
   const pieceSize = 4 * 1024 * 1024;
   if (!file || index * pieceSize >= file[1] || url.search) return json({error:'Unknown book file'},404);
   const unavailableFile = () => json({error:'This edition is temporarily unavailable for download.'},503);
-  const storage = match[1] === 'davidson' ? env.DAVIDSON_FILES : env.BOOK_FILES;
+  const storage = env[binding];
   if (!storage) return unavailableFile();
   const piece = await storage.fetch(new Request('https://books.internal/'+file[0]+'/'+index+'.bin'));
   const size = Math.min(pieceSize,file[1]-index*pieceSize);
@@ -4770,9 +4772,8 @@ export default {
   const mlcRoute=path==="/v1/mlc/profile"||path==="/v1/owner/mlc"||path.startsWith("/v1/owner/mlc/");
   const shortCaseRoute=path.startsWith("/v1/short-cases/")||path==="/v1/owner/short-cases"||path.startsWith("/v1/owner/short-cases/");
   const longCaseRoute=path.startsWith("/v1/long-cases/")||path==="/v1/owner/long-cases"||path.startsWith("/v1/owner/long-cases/");
-  const cmdtRoute=path.startsWith("/v1/cmdt-2026/")||path==="/v1/owner/cmdt-2026"||path.startsWith("/v1/owner/cmdt-2026/");
-  const oxfordClinicalRoute=cmdtRoute||path.startsWith("/v1/oxford-clinical/")||path==="/v1/owner/oxford-clinical"||path.startsWith("/v1/owner/oxford-clinical/");
-  if(messageRoute || ownerAction || mlcRoute || shortCaseRoute || longCaseRoute || oxfordClinicalRoute || ["/v1/me","/v1/logout","/v1/owner/summary","/v1/owner/screenshot-policy"].includes(path)){
+  const bookRoute=/^\/v1\/(?:owner\/)?(oxford-clinical|cmdt-2026|davidson-24)(?:\/|$)/.exec(path);
+  if(messageRoute || ownerAction || mlcRoute || shortCaseRoute || longCaseRoute || bookRoute || ["/v1/me","/v1/logout","/v1/owner/summary","/v1/owner/screenshot-policy"].includes(path)){
    const auth=req.headers.get("Authorization")||"";
    if(!/^Bearer [a-f0-9]{64}$/.test(auth))return json({error:"Unauthorized"},401);
    const hash=await digest(auth.slice(7));
@@ -4782,7 +4783,7 @@ export default {
     const result=await env.DB.prepare("DELETE FROM sessions WHERE token_hash=? AND (persistent=0 OR device_hash=?)").bind(hash,deviceHash).run();
     return result.meta.changes===1?json({message:"Signed out"}):json({error:"Unauthorized"},401);
    }
-   if(!messageRoute && !ownerAction && !mlcRoute && !shortCaseRoute && !longCaseRoute && !oxfordClinicalRoute && path!=="/v1/owner/screenshot-policy" && (!["/v1/me","/v1/owner/summary"].includes(path)||req.method!=="GET"))return json({error:"Not found"},404);
+   if(!messageRoute && !ownerAction && !mlcRoute && !shortCaseRoute && !longCaseRoute && !bookRoute && path!=="/v1/owner/screenshot-policy" && (!["/v1/me","/v1/owner/summary"].includes(path)||req.method!=="GET"))return json({error:"Not found"},404);
    const now=Math.floor(Date.now()/1000);
    const account=await env.DB.prepare("SELECT a.id,a.name,a.email,a.status,a.email_verified_at,a.manual_request,a.trial_until,a.paid_until,s.device_hash,s.persistent FROM membership_accounts a JOIN sessions s ON s.account_id=a.id WHERE s.token_hash=? AND ((s.persistent=0 AND s.expires_at>?) OR (s.persistent=1 AND s.device_hash=?)) AND EXISTS(SELECT 1 FROM devices d WHERE d.account_id=a.id AND d.device_hash=s.device_hash)").bind(hash,now,deviceHash).first();
    if(!account||account.status!=="approved"||(!account.manual_request&&!account.email_verified_at))return json({error:"Unauthorized"},401);
@@ -4816,9 +4817,9 @@ export default {
     if(!verifiedDevice)return json({error:"Verified installation required"},403);
     return await shortCases(req,env,account,membership==="owner"&&env.REVIEW_ADMIN_ENABLED==="true",{json,readJson,limited,random,digest});
    }
-   if(oxfordClinicalRoute){
+   if(bookRoute){
      if(!verifiedDevice)return json({error:"Verified installation required"},403);
-     return await oxfordClinical(req,env,account,membership==="owner"&&env.REVIEW_ADMIN_ENABLED==="true",{json,readJson,limited,random,digest},cmdtRoute);
+     return await oxfordClinical(req,env,account,membership==="owner"&&env.REVIEW_ADMIN_ENABLED==="true",{json,readJson,limited,random,digest},bookRoute[1]);
     }
    if(longCaseRoute){
      if(!verifiedDevice)return json({error:"Verified installation required"},403);

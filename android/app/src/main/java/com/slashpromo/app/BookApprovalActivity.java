@@ -39,7 +39,7 @@ abstract class BookApprovalActivity extends ShortCaseScreen {
     abstract boolean showOfflineNotice();
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
-        offline=new OxfordClinicalOffline(this,client,book()==BookEdition.DAVIDSON?BookEdition.CMDT:book());
+        offline=new OxfordClinicalOffline(this,client,book());
     }
     private final Handler accessTimer = new Handler(Looper.getMainLooper());
     private final Runnable verifyOpenReader = new Runnable() {
@@ -87,7 +87,15 @@ abstract class BookApprovalActivity extends ShortCaseScreen {
         approvedSession = "";
         String token = client.session();
         if (token.isEmpty()) { forgetAccess(); signIn(); return; }
-        if (disconnected() && useCachedApproval(token)) return;
+        if (disconnected()) {
+            if (useCachedApproval(token)) return;
+            if (book()==BookEdition.DAVIDSON) {
+                forgetAccess();
+                showCode("locked");
+                message("Connect to check Davidson’s approval or submit your personal code.");
+                return;
+            }
+        }
         message("Checking "+book().title+" approval…");
         call(book().access, null, result -> {
             if (result == null || !result.ok()) {
@@ -125,7 +133,7 @@ abstract class BookApprovalActivity extends ShortCaseScreen {
         screen(book().title+" · Access");
         LinearLayout card=OwnerUi.card(body);
         OwnerUi.text(card,book().title+" · "+book().subtitle,20,OwnerUi.INK,true);
-        OwnerUi.text(card,book()==BookEdition.DAVIDSON?"Davidson’s uses your CMDT book code and owner approval.":"Use the personal code issued for this book in Owner Centre.",14,OwnerUi.MUTED,false);
+        OwnerUi.text(card,"Use the personal code issued for this book in Owner Centre.",14,OwnerUi.MUTED,false);
         if("pending".equals(status)){
             OwnerUi.text(body,"Awaiting owner approval",20,OwnerUi.INK,true);
             OwnerUi.text(body,"Your one-time code was accepted and cannot be used again. The owner must approve your account.",15,OwnerUi.MUTED,false);
@@ -143,7 +151,10 @@ abstract class BookApprovalActivity extends ShortCaseScreen {
             String candidate=code.getText().toString().replaceAll("[ -]","").trim();
             if(!candidate.matches("(?i)[a-f0-9]{32}")){code.setError("Enter the unique code issued to your account.");return;}
             call(book().request,OxfordClinicalService.changes("code",candidate),response->{
-                if(response!=null&&response.ok())showCode(response.body.optString("status","pending"));
+                if(response!=null&&response.ok()){
+                    if("approved".equals(response.body.optString("status")))refresh();
+                    else showCode(response.body.optString("status","pending"));
+                }
                 else message(failure(response));
             });
         });

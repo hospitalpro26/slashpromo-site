@@ -142,7 +142,7 @@ public class CmdtReaderInstrumentedTest {
             if(airplane==0)ShortCaseOfflineInstrumentedTest.shell("cmd connectivity airplane-mode disable");
         }
     }
-    @Test public void davidsonSharesCmdtApprovalAndOpensSearchResultsInColumnView()throws Exception{
+    @Test public void davidsonRequiresItsOwnApprovalBeforeOpeningInstalledPages()throws Exception{
         Context context=InstrumentationRegistry.getInstrumentation().getTargetContext();
         AccountClient client=new AccountClient(context);
         File dir=DavidsonBook.directory(context,ACCOUNT);
@@ -160,6 +160,14 @@ public class CmdtReaderInstrumentedTest {
             }
             android.content.Intent intent=new android.content.Intent(context,DavidsonActivity.class).putExtra("query","COPD")
                     .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+            OxfordClinicalOffline grant=new OxfordClinicalOffline(context,client,BookEdition.DAVIDSON);
+            grant.revoke();
+            try(ActivityScenario<DavidsonActivity> locked=ActivityScenario.launch(intent)){
+                await(locked,"Enter your personal one-time code");
+                locked.onActivity(a->{assertNotNull(field(a.body));assertNull(find(a.body,"Search the whole book"));});
+            }
+            assertEquals(ACCOUNT,new OxfordClinicalOffline(context,client,BookEdition.CMDT).current(TOKEN));
+            grant.accept(ACCOUNT,1,TOKEN);
             try(ActivityScenario<DavidsonActivity> app=ActivityScenario.launch(intent)){
                 tap(app,"Chronic obstructive pulmonary disease");
                 await(app,"Right column");tap(app,"Left column");
@@ -171,6 +179,10 @@ public class CmdtReaderInstrumentedTest {
                 app.onActivity(DavidsonActivity::onBackPressed);
                 tap(app,"Page text");await(app,"Pulmonary Disorders");
                 app.recreate();await(app,"Pulmonary Disorders");
+            }
+            grant.revoke();
+            try(ActivityScenario<DavidsonActivity> lockedAgain=ActivityScenario.launch(intent)){
+                await(lockedAgain,"Enter your personal one-time code");
             }
         }finally{
             client.clearSession();CmdtBook.discard(dir);
