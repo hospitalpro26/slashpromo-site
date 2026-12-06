@@ -28,7 +28,7 @@ public class ExamMenuInstrumentedTest {
         try (ActivityScenario<SupportActivity> host = ActivityScenario.launch(SupportActivity.class)) {
             host.onActivity(activity -> {
                 AtomicInteger opened = new AtomicInteger(-1);
-                ExamMenuView menu = new ExamMenuView(activity, () -> opened.set(8));
+                ExamMenuView menu = new ExamMenuView(activity, () -> opened.set(10));
                 activity.setContentView(menu);
                 menu.sections(() -> opened.set(0), () -> opened.set(1), () -> opened.set(2),
                         () -> opened.set(3), () -> opened.set(4), () -> opened.set(5), () -> opened.set(6), () -> opened.set(7), () -> opened.set(8));
@@ -40,7 +40,7 @@ public class ExamMenuInstrumentedTest {
                     assertEquals(i, opened.get());
                 }
                 assertTrue(control(menu, "Library menu").performClick());
-                assertEquals(8, opened.get());
+                assertEquals(10, opened.get());
                 menu.resume("Gastroenterology · Question 5", () -> opened.set(9));
                 View resume = control(menu, "Resume station");
                 assertEquals("Resume station, Gastroenterology · Question 5", resume.getContentDescription());

@@ -142,6 +142,41 @@ public class CmdtReaderInstrumentedTest {
             if(airplane==0)ShortCaseOfflineInstrumentedTest.shell("cmd connectivity airplane-mode disable");
         }
     }
+    @Test public void davidsonSharesCmdtApprovalAndOpensSearchResultsInColumnView()throws Exception{
+        Context context=InstrumentationRegistry.getInstrumentation().getTargetContext();
+        AccountClient client=new AccountClient(context);
+        File dir=DavidsonBook.directory(context,ACCOUNT);
+        int airplane=Settings.Global.getInt(context.getContentResolver(),Settings.Global.AIRPLANE_MODE_ON,0);
+        try{
+            ShortCaseOfflineInstrumentedTest.shell("cmd connectivity airplane-mode enable");
+            ShortCaseOfflineInstrumentedTest.awaitAirplaneNetworkShutdown((ConnectivityManager)context.getSystemService(Context.CONNECTIVITY_SERVICE));
+            client.saveSession(TOKEN);
+            new OxfordClinicalOffline(context,client,BookEdition.CMDT).accept(ACCOUNT,1,TOKEN);
+            assertTrue(dir.mkdirs()||dir.isDirectory());createBook(dir);
+            try(SQLiteDatabase db=SQLiteDatabase.openDatabase(new File(dir,"study.db").getPath(),null,SQLiteDatabase.OPEN_READWRITE)){
+                db.execSQL("ALTER TABLE topics ADD COLUMN context TEXT DEFAULT ''");
+                db.execSQL("ALTER TABLE topics ADD COLUMN col INTEGER DEFAULT 2");
+                db.execSQL("ALTER TABLE topics ADD COLUMN y REAL DEFAULT 0.3");
+            }
+            android.content.Intent intent=new android.content.Intent(context,DavidsonActivity.class).putExtra("query","COPD")
+                    .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+            try(ActivityScenario<DavidsonActivity> app=ActivityScenario.launch(intent)){
+                tap(app,"Chronic obstructive pulmonary disease");
+                await(app,"Right column");tap(app,"Left column");
+                AtomicBoolean rendered=new AtomicBoolean();
+                for(int i=0;i<100&&!rendered.get();i++){
+                    app.onActivity(a->rendered.set(hasPage(a.body)));if(!rendered.get())SystemClock.sleep(100);
+                }
+                assertTrue("Column view rendered the synthetic original PDF",rendered.get());
+                app.onActivity(DavidsonActivity::onBackPressed);
+                tap(app,"Page text");await(app,"Pulmonary Disorders");
+                app.recreate();await(app,"Pulmonary Disorders");
+            }
+        }finally{
+            client.clearSession();CmdtBook.discard(dir);
+            if(airplane==0)ShortCaseOfflineInstrumentedTest.shell("cmd connectivity airplane-mode disable");
+        }
+    }
     @Test public void archiveRejectsAMismatchedSource()throws Exception{
         Context context=InstrumentationRegistry.getInstrumentation().getTargetContext();
         File stage=new File(context.getCacheDir(),"cmdt-fixture");assertTrue(stage.mkdir()||stage.isDirectory());
@@ -203,7 +238,7 @@ public class CmdtReaderInstrumentedTest {
         }
         return new org.json.JSONObject().put("system",subject.title).put("version",1).put("sets",sets);
     }
-    private static void await(ActivityScenario<CmdtActivity> app,String text){
+    private static <T extends BookApprovalActivity> void await(ActivityScenario<T> app,String text){
         for(int i=0;i<120;i++){AtomicBoolean found=new AtomicBoolean();app.onActivity(a->found.set(find(a.body,text)!=null));
             if(found.get())return;SystemClock.sleep(150);}
         app.onActivity(a->{StringBuilder shown=new StringBuilder(a.notice.getText());visibleText(a.body,shown);
@@ -213,7 +248,7 @@ public class CmdtReaderInstrumentedTest {
         if(view instanceof TextView&&view.isShown())out.append(" | ").append(((TextView)view).getText());
         if(view instanceof ViewGroup){ViewGroup group=(ViewGroup)view;for(int i=0;i<group.getChildCount();i++)visibleText(group.getChildAt(i),out);}
     }
-    private static void tap(ActivityScenario<CmdtActivity> app,String text){await(app,text);app.onActivity(a->{
+    private static <T extends BookApprovalActivity> void tap(ActivityScenario<T> app,String text){await(app,text);app.onActivity(a->{
         View v=find(a.body,text);while(v!=null&&!v.isClickable())v=v.getParent() instanceof View?(View)v.getParent():null;
         assertNotNull(v);assertTrue(v.performClick());
     });}
