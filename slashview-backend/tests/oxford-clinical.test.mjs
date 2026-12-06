@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {setup,call} from './account-fixture.mjs';
-for (const [slug,table,otherBook] of [['oxford-clinical','oxford_clinical_access','cmdt-2026'],['cmdt-2026','cmdt_2026_access','oxford-clinical']]) {
+for (const [slug,table,otherBook] of [['oxford-clinical','oxford_clinical_access','cmdt-2026'],['cmdt-2026','cmdt_2026_access','oxford-clinical'],['davidson-24','davidson_24_access','cmdt-2026']]) {
 const root='/v1/'+slug,ownerApi='/v1/owner/'+slug;
 test(slug+' uses a separate account-bound one-time code and owner approval',async t=>{
  const {db,env,member}=setup();t.after(()=>db.close());
@@ -90,12 +90,12 @@ for(const [slug,title] of [['cardiovascular','Cardiovascular medicine'],['pulmon
  assert.equal((await call(env,path,undefined,r.auth)).status,403);
 });
 
-test('Davidson requires the CMDT grant and uses only its private file service',async t=>{
+test('Davidson requires its own grant even for a CMDT-approved member and protects every segment',async t=>{
  const {db,env,member}=setup();t.after(()=>db.close());
  const {worker}=await import('./account-fixture.mjs');
  const user=await member('davidson@example.test');
  const get=(path,headers)=>worker.fetch(new Request('https://example.test/v1/'+path,{headers}),env);
- const endpoint='cmdt-2026/download/davidson/';
+ const endpoint='davidson-24/download/study/';
  let pieces=0;
  env.DAVIDSON_FILES={fetch(req){
   assert.equal(req.url,'https://books.internal/davidson-24-study/15.bin');
@@ -105,13 +105,25 @@ test('Davidson requires the CMDT grant and uses only its private file service',a
  assert.equal((await get(endpoint+'15',{})).status,401);
  assert.equal((await get(endpoint+'15',user.auth)).status,403);
  db.prepare("INSERT INTO cmdt_2026_access(account_id,status,revision,updated_at,updated_by) VALUES (?,'approved',1,'now',?)").run(user.id,user.id);
+ assert.equal((await get(endpoint+'15',user.auth)).status,403);
+ assert.equal((await get('cmdt-2026/download/davidson/15',user.auth)).status,404);
+ assert.equal((await call(env,'/v1/davidson-24/access',undefined,user.auth)).body.status,'locked');
+ const owner=await member('owner@example.test');
+ const ownerPath='/v1/owner/davidson-24/';
+ const action=(op,expectedRevision)=>call(env,ownerPath+op,{accountId:user.id,expectedRevision},owner.auth);
+ const code=(await action('issue',0)).body.code;
+ assert.equal((await get(endpoint+'15',user.auth)).status,403);
+ assert.equal((await call(env,'/v1/davidson-24/request',{code},user.auth)).body.status,'pending');
+ assert.equal((await get(endpoint+'15',user.auth)).status,403);
+ assert.equal((await action('approve',2)).body.status,'approved');
  assert.equal((await get(endpoint+'15',{Authorization:user.auth.Authorization})).status,401);
  assert.equal((await get(endpoint+'16',user.auth)).status,404);
  const res=await get(endpoint+'15',user.auth);
  assert.equal(res.status,200);assert.equal(res.headers.get('Cache-Control'),'no-store');
  assert.equal((await res.arrayBuffer()).byteLength,65039055-15*4194304);
  assert.equal((await get('oxford-clinical/download/davidson/15',user.auth)).status,403);
- db.prepare("UPDATE cmdt_2026_access SET status='revoked' WHERE account_id=?").run(user.id);
+ assert.equal((await action('revoke',3)).body.status,'revoked');
+ assert.equal((await call(env,'/v1/cmdt-2026/access',undefined,user.auth)).body.status,'approved');
  assert.equal((await get(endpoint+'15',user.auth)).status,403);
  assert.equal(pieces,1);
 });
