@@ -22,7 +22,10 @@ final class CmdtMcqBank {
         OBGYN("breast-gynecology-obstetrics","Breast, gynecology & obstetrics","Breast, Gynecology & Obstetrics","breast-gynecology-obstetrics",6,716,803),
         RHEUM("rheumatology","Rheumatology, immunology & allergy","Rheumatology, Immunology & Allergy","rheumatology",7,804,860),
         RENAL("nephrology-urology","Nephrology & urology","Nephrology & Urology","renal",8,861,953),
-        NEURO("neurology-psychiatry","Neurology & psychiatry","Neurology & Psychiatry","neuro",9,954,1074);
+        NEURO("neurology-psychiatry","Neurology & psychiatry","Neurology & Psychiatry","neuro",9,954,1074),
+        ENDO("endocrinology-metabolism-nutrition","Endocrinology, metabolism & nutrition","Endocrinology, Metabolism & Nutrition","endo",10,1075,1229),
+        ID("infectious-diseases","Infectious diseases","Infectious Diseases","infectious",11,1230,1507),
+        EMERGENCY("emergencies-toxicology","Emergencies & toxicology","Emergencies & Toxicology","emergency",12,1508,1546);
         static Subject fromRoute(String slug){
             for(Subject subject:values())if(subject.slug.equals(slug))return subject;
             return CARDIO;

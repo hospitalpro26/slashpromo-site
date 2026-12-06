@@ -4059,7 +4059,10 @@ const questionBanks = new Map([
  ['/v1/cmdt-2026/mcqs/breast-gynecology-obstetrics/v1',['breast-gynecology-obstetrics','Breast, gynecology & obstetrics']],
  ['/v1/cmdt-2026/mcqs/rheumatology/v1',['rheumatology','Rheumatology, immunology & allergy']],
  ['/v1/cmdt-2026/mcqs/nephrology-urology/v1',['nephrology-urology','Nephrology & urology']],
- ['/v1/cmdt-2026/mcqs/neurology-psychiatry/v1',['neurology-psychiatry','Neurology & psychiatry']]
+ ['/v1/cmdt-2026/mcqs/neurology-psychiatry/v1',['neurology-psychiatry','Neurology & psychiatry']],
+ ['/v1/cmdt-2026/mcqs/endocrinology-metabolism-nutrition/v1',['endocrinology-metabolism-nutrition','Endocrinology, metabolism & nutrition']],
+ ['/v1/cmdt-2026/mcqs/infectious-diseases/v1',['infectious-diseases','Infectious diseases']],
+ ['/v1/cmdt-2026/mcqs/emergencies-toxicology/v1',['emergencies-toxicology','Emergencies & toxicology']]
 ]);
 async function oxfordClinical(req, env, account, isOwner, helpers, cmdt = false) {
  const {json, readJson, limited, random, digest} = helpers;

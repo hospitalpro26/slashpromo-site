@@ -58,6 +58,9 @@ public class CmdtReaderInstrumentedTest {
             CmdtMcqBank.install(context,ACCOUNT,CmdtMcqBank.Subject.RHEUM,quizFixture(CmdtMcqBank.Subject.RHEUM));
             CmdtMcqBank.install(context,ACCOUNT,CmdtMcqBank.Subject.RENAL,quizFixture(CmdtMcqBank.Subject.RENAL));
             CmdtMcqBank.install(context,ACCOUNT,CmdtMcqBank.Subject.NEURO,quizFixture(CmdtMcqBank.Subject.NEURO));
+            CmdtMcqBank.Subject[] added={CmdtMcqBank.Subject.ENDO,CmdtMcqBank.Subject.ID,CmdtMcqBank.Subject.EMERGENCY};
+            for(CmdtMcqBank.Subject subject:added)
+                CmdtMcqBank.install(context,ACCOUNT,subject,quizFixture(subject));
             assertNull(CmdtMcqBank.load(context,"f123456789abcdef0123456789abcdef"));
             try(ActivityScenario<CmdtActivity> app=ActivityScenario.launch(CmdtActivity.class)){
                 app.onActivity(a->a.getPreferences(0).edit().remove("cmdt."+ACCOUNT+".mcq.cardio.v1.answer.0").apply());
@@ -95,6 +98,12 @@ public class CmdtReaderInstrumentedTest {
                 app.onActivity(a->assertNull(find(a.body,"Synthetic explanation")));
                 tap(app,"B. Two");app.recreate();await(app,"Correct · B. Two");
                 app.onActivity(CmdtActivity::onBackPressed);app.onActivity(CmdtActivity::onBackPressed);
+                for(CmdtMcqBank.Subject subject:added){
+                    tap(app,subject.label+" MCQs");tap(app,"Synthetic set 1");await(app,subject.label+" item 1");
+                    app.onActivity(a->assertNull(find(a.body,"Synthetic explanation")));
+                    tap(app,"B. Two");app.recreate();await(app,"Correct · B. Two");
+                    app.onActivity(CmdtActivity::onBackPressed);app.onActivity(CmdtActivity::onBackPressed);
+                }
                 tap(app,"Pulmonology collection");tap(app,"Pulmonary Disorders");tap(app,"Asthma");
                 await(app,"Synthetic asthma note");
                 tap(app,"Practice recall");app.onActivity(a->assertFalse(find(a.body,"Synthetic asthma note").isShown()));
