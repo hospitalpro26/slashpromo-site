@@ -20,9 +20,9 @@ import static org.junit.Assert.*;
 /** Real Android typography, drawable decoding and section controls, using a synthetic resume entry. */
 @RunWith(AndroidJUnit4.class)
 public class ExamMenuInstrumentedTest {
-    // Keep the assertions in the same order as the eight callbacks in ExamMenuView.sections.
+    // Keep the assertions in the same order as the callbacks in ExamMenuView.sections.
     private static final String[] DESTINATIONS = {"FCPS II TOACS", "Short Cases in Clinical Medicine",
-            "Long Cases in Clinical Medicine", "Diagnostic Criteria", "Tuberculosis", "Hepatology", "Oxford Handbook of Clinical Medicine", "CMDT 2026"};
+            "Long Cases in Clinical Medicine", "Diagnostic Criteria", "Tuberculosis", "Hepatology", "Oxford Handbook of Clinical Medicine", "CMDT 2026", "Davidson’s Medicine"};
 
     @Test public void illustratedMenuRendersAndRoutesAtRegularAndCompactWidths() {
         try (ActivityScenario<SupportActivity> host = ActivityScenario.launch(SupportActivity.class)) {
@@ -31,7 +31,7 @@ public class ExamMenuInstrumentedTest {
                 ExamMenuView menu = new ExamMenuView(activity, () -> opened.set(8));
                 activity.setContentView(menu);
                 menu.sections(() -> opened.set(0), () -> opened.set(1), () -> opened.set(2),
-                        () -> opened.set(3), () -> opened.set(4), () -> opened.set(5), () -> opened.set(6), () -> opened.set(7));
+                        () -> opened.set(3), () -> opened.set(4), () -> opened.set(5), () -> opened.set(6), () -> opened.set(7), () -> opened.set(8));
                 assertNull(control(menu, "Resume station"));
                 for (int i = 0; i < DESTINATIONS.length; i++) {
                     View destination = control(menu, DESTINATIONS[i]);

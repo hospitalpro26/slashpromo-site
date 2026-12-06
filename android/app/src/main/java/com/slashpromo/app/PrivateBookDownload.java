@@ -12,6 +12,7 @@ final class PrivateBookDownload {
     static final int PIECE = 4 * 1024 * 1024;
 
     enum Part {
+        DAVIDSON(BookEdition.DAVIDSON, "davidson", 65039055L, "732af5986f771b7f248439e2367204ad51ab11aff964c81766ecefb2abc565a8"),
         CMDT(BookEdition.CMDT, "study", 118112758L, "25a1b15d53a85b132d593339cf263142634c8945812583a4340fcfa08aeb20c0"),
         OXFORD_PRINT(BookEdition.OXFORD, "print", 57355156L, OxfordTopicStudy.PDF_HASH),
         OXFORD_STUDY(BookEdition.OXFORD, "study", 45009358L, OxfordTopicStudy.PACK_HASH);

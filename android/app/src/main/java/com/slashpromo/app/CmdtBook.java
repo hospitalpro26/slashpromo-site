@@ -33,16 +33,22 @@ final class CmdtBook {
         }
     }
     static File extract(InputStream raw,File dest) throws Exception {
+        return extract(raw,dest,PDF_HASH,DB_HASH,"CMDT 2026");
+    }
+    static File extract(InputStream raw,File dest,String pdfHash,String dbHash,String edition) throws Exception {
         File parent=dest.getParentFile();
         if(!parent.isDirectory()&&!parent.mkdirs())throw new IOException("Private storage unavailable.");
         File stage=new File(parent,"import-"+UUID.randomUUID());
         if(!stage.mkdir())throw new IOException("Cannot stage the book.");
         try {
-            readArchive(raw,stage,PDF_HASH,DB_HASH);
+            readArchive(raw,stage,pdfHash,dbHash,edition);
             return stage;
         }catch(Exception failure){discard(stage);throw failure;}
     }
     static void readArchive(InputStream raw,File stage,String pdfHash,String dbHash)throws Exception{
+        readArchive(raw,stage,pdfHash,dbHash,"CMDT 2026");
+    }
+    private static void readArchive(InputStream raw,File stage,String pdfHash,String dbHash,String edition)throws Exception{
         HashSet<String> seen=new HashSet<>();
         try(ZipInputStream zip=new ZipInputStream(new BufferedInputStream(raw))){
             ZipEntry entry;
@@ -51,7 +57,7 @@ final class CmdtBook {
                 String name=entry.getName();
                 boolean pdf="original.pdf".equals(name);
                 if((!pdf&&!"study.db".equals(name))||entry.isDirectory()||!seen.add(name))
-                    throw new IOException("Choose the CMDT 2026 Slashview ZIP.");
+                    throw new IOException("Choose the "+edition+" Slashview ZIP.");
                 long limit=pdf?110_000_000L:65_000_000L;
                 MessageDigest hash=MessageDigest.getInstance("SHA-256");
                 long total=0;
@@ -64,7 +70,7 @@ final class CmdtBook {
                     output.getFD().sync();
                 }
                 String actual=MlcCrypto.hex(hash.digest());
-                if(!(pdf?pdfHash:dbHash).equals(actual))throw new IOException("This study file does not match the reviewed 2026 edition.");
+                if(!(pdf?pdfHash:dbHash).equals(actual))throw new IOException("This study file does not match "+edition+".");
             }
             if(seen.size()!=2)throw new IOException("The study file is incomplete.");
         }
@@ -118,7 +124,7 @@ final class CmdtBook {
         ArrayList<String> args=new ArrayList<>(java.util.Arrays.asList(terms));args.add(String.valueOf(offset));
         return rows(db,sql,args.toArray(new String[0]));
     }
-    private static String terms(String text){
+    static String terms(String text){
         Matcher matcher=WORD.matcher(text);ArrayList<String> terms=new ArrayList<>();
         while(matcher.find()&&terms.size()<10)terms.add(matcher.group()+"*");
         return android.text.TextUtils.join(" ",terms);

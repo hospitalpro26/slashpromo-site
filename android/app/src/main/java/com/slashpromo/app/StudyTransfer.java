@@ -24,6 +24,7 @@ public final class StudyTransfer extends JobService {
         SEX(8526,CmdtMcqBank.Subject.SEX),
         GENERAL(8527,CmdtMcqBank.Subject.GENERAL),
         SENSE(8528,CmdtMcqBank.Subject.SENSE),
+        DAVIDSON(8529,"Davidson’s Medicine",BookEdition.DAVIDSON),
         SHORT(8600,"ABM Short Cases",null), LONG(8700,"ABM Long Cases",null);
         final int id; final String title; final BookEdition edition;
         final CmdtMcqBank.Subject subject;
@@ -86,6 +87,7 @@ public final class StudyTransfer extends JobService {
         Class<?> target;
         switch(k){
             case UPDATE:target=UpdateActivity.class;break;
+            case DAVIDSON:target=DavidsonActivity.class;break;
             case OXFORD:target=OxfordClinicalActivity.class;break;
             case SHORT:target=ShortCaseBookActivity.class;break;
             case LONG:target=LongCaseBookActivity.class;break;
@@ -140,7 +142,7 @@ public final class StudyTransfer extends JobService {
                 }else{
                     for(PrivateBookDownload.Part part:PrivateBookDownload.Part.values()){
                         if(part.edition!=k.edition)continue;
-                        File dest=k==Kind.CMDT?CmdtBook.directory(this,account):new File(
+                        File dest=k==Kind.DAVIDSON?DavidsonBook.directory(this,account):k==Kind.CMDT?CmdtBook.directory(this,account):new File(
                                 new File(getNoBackupFilesDir(),k.edition.folder),
                                 account+(part==PrivateBookDownload.Part.OXFORD_PRINT?"-eleventh-edition.pdf":"-topic-study.zip"));
                         if(dest.exists())continue;
@@ -148,9 +150,9 @@ public final class StudyTransfer extends JobService {
                             client,account,token,part,()->!self.isInterrupted()&&valid(info),
                             n->update(job,part.type+" · "+(100*n/part.bytes)+"%"),
                             (item,file)->{
-                                if(k==Kind.CMDT){
+                                if(k==Kind.CMDT||k==Kind.DAVIDSON){
                                     try(InputStream in=new FileInputStream(file)){
-                                        File stage=CmdtBook.extract(in,dest);
+                                        File stage=k==Kind.DAVIDSON?DavidsonBook.extract(in,dest):CmdtBook.extract(in,dest);
                                         try{approve(client,k.edition,account,token);
                                             if(self.isInterrupted()||!valid(info))throw new InterruptedIOException();
                                             CmdtBook.install(stage,dest);

@@ -1,0 +1,282 @@
+package com.slashpromo.app;
+
+import android.app.AlertDialog;
+import android.content.Intent;
+import android.database.sqlite.SQLiteDatabase;
+import android.graphics.Bitmap;
+import android.graphics.Color;
+import android.graphics.Matrix;
+import android.graphics.pdf.PdfRenderer;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.ParcelFileDescriptor;
+import android.text.InputFilter;
+import android.view.View;
+import android.widget.*;
+import java.io.File;
+import java.io.InputStream;
+import java.util.ArrayList;
+
+/** Edition-specific navigation over the privately installed index and original print. */
+public final class DavidsonActivity extends BookApprovalActivity {
+    private static final int PICK=415, LIMIT=35;
+    private final Handler handler=new Handler(Looper.getMainLooper());
+    private final ArrayList<Bundle> history=new ArrayList<>();
+    private Bundle view=route("home",0);
+    private String account="", picker="", incomingQuery="";
+    private Uri pending;
+    private SQLiteDatabase db;
+    private volatile int searchVersion;
+
+    private static Bundle route(String screen,int id){
+        Bundle b=new Bundle();b.putString("screen",screen);b.putInt("id",id);return b;
+    }
+    @Override BookEdition book(){return BookEdition.DAVIDSON;}
+    @Override boolean showOfflineNotice(){return "home".equals(view.getString("screen"));}
+    @Override protected void onCreate(Bundle saved){
+        super.onCreate(saved);
+        if(saved==null)incomingQuery=getIntent().getStringExtra("query");
+        else {
+            incomingQuery=saved.getString("incomingQuery","");
+            Bundle v=saved.getBundle("view");if(v!=null)view=v;
+            ArrayList<Bundle> stack=saved.getParcelableArrayList("history");if(stack!=null)history.addAll(stack);
+            account=saved.getString("account","");picker=saved.getString("picker","");pending=saved.getParcelable("pending");
+        }
+    }
+    @Override protected void onSaveInstanceState(Bundle b){
+        super.onSaveInstanceState(b);b.putBundle("view",view);b.putParcelableArrayList("history",history);
+        b.putString("incomingQuery",incomingQuery);b.putString("account",account);b.putString("picker",picker);b.putParcelable("pending",pending);
+    }
+    @Override void screen(String title){searchVersion++;handler.removeCallbacksAndMessages(null);super.screen(title);}
+    @Override protected void onStop(){searchVersion++;handler.removeCallbacksAndMessages(null);super.onStop();}
+    @Override protected void onDestroy(){if(db!=null)db.close();super.onDestroy();}
+    @Override void clearBook(){
+        if(db!=null){db.close();db=null;}
+        account=picker="";pending=null;history.clear();view=route("home",0);
+    }
+    @Override void approved(String id,String token){
+        if(!id.equals(account)){clearBook();account=id;}
+        if(!id.equals(picker)){pending=null;picker="";}
+        if(pending!=null){installLocal(pending);return;}
+        if(db==null && directory().isDirectory()){
+            try{db=CmdtBook.open(directory());}catch(Exception e){screen(book().title);message("Could not open the search index.");return;}
+        }
+        if(db!=null && incomingQuery!=null && !incomingQuery.trim().isEmpty()){
+            String q=incomingQuery;incomingQuery="";
+            Bundle b=route("search",0);b.putString("q",q.substring(0,Math.min(120,q.length())));go(b);return;
+        }
+        render();
+    }
+    private File directory(){return DavidsonBook.directory(this,account);}
+    private void choose(){
+        picker=account;
+        Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*");
+        startActivityForResult(i,PICK);
+    }
+    @Override protected void onActivityResult(int code,int result,Intent data){
+        super.onActivityResult(code,result,data);
+        if(code!=PICK)return;
+        pending=result==RESULT_OK&&data!=null?data.getData():null;
+        if(pending==null)picker="";else if(foreground)refresh();
+    }
+    private void installLocal(Uri uri){
+        screen("Import Davidson’s");message("Checking the original pages and search index…");
+        File dest=directory();int version=generation;
+        worker.execute(()->{
+            try(InputStream in=getContentResolver().openInputStream(uri)){
+                if(in==null)throw new java.io.IOException("Cannot open the selected file.");
+                File stage=DavidsonBook.extract(in,dest);
+                runOnUiThread(()->{
+                    try{
+                        if(!canRead(version))return;
+                        pending=null;picker="";CmdtBook.install(stage,dest);db=CmdtBook.open(dest);render();
+                    }catch(Exception e){message("Import failed. Choose the Davidson’s 24th edition study ZIP.");}
+                    finally{CmdtBook.discard(stage);}
+                });
+            }catch(Exception e){runOnUiThread(()->{if(canRead(version)){pending=null;picker="";render();message("Choose the Davidson’s 24th edition Slashview ZIP.");}});}
+        });
+    }
+    private ArrayList<String[]> rows(String sql,String...args){return CmdtBook.rows(db,sql,args);}
+    private void go(Bundle next){if(history.size()>=32)history.remove(0);history.add(new Bundle(view));view=next;render();}
+    @Override public void onBackPressed(){
+        if(approvedSession.isEmpty()||history.isEmpty()){super.onBackPressed();return;}
+        view=history.remove(history.size()-1);render();
+    }
+    private void heading(String title){
+        screen(title);ShortCaseLibraryUi.toolbar(this,history.isEmpty()?"Exam":"Back","",0,null);
+        ShortCaseLibraryUi.title(body,title,24);
+    }
+    private void link(LinearLayout parent,String title,String subtitle,Runnable action){
+        ShortCaseLibraryUi.row(parent,title,subtitle,0,0,"",action);
+    }
+    private void render(){
+        if(approvedSession.isEmpty()||!approvedSession.equals(client.session())){refresh();return;}
+        if(db==null){
+            heading(book().title);LinearLayout card=OwnerUi.card(body);
+            OwnerUi.text(card,"Principles and Practice of Medicine · 24th edition",20,OwnerUi.INK,true);
+            OwnerUi.text(card,"Download once to browse 35 chapters, search topics and page text, and read offline.",16,OwnerUi.MUTED,false);
+            OwnerUi.button(card,"Download Davidson’s · "+((PrivateBookDownload.Part.DAVIDSON.bytes+500000)/1000000)+" MB",true,()->startTransfer(StudyTransfer.Kind.DAVIDSON));
+            OwnerUi.button(card,"Import Davidson’s study ZIP",false,this::choose);return;
+        }
+        switch(view.getString("screen","home")){
+            case "system":system();break;case "chapter":chapter();break;case "az":index();break;
+            case "search":search();break;case "page":page();break;default:home();
+        }
+    }
+    private void home(){
+        heading(book().title);OwnerUi.text(body,book().subtitle,15,OwnerUi.MUTED,false);
+        String key=account+".page";int page=getPreferences(0).getInt(key,0);
+        if(page>=1&&page<=DavidsonBook.PAGES){
+            String[] place=rows("SELECT c.title,p.label FROM pages p JOIN chapters c ON c.id=p.chapter WHERE p.id=?",""+page).get(0);
+            ShortCaseLibraryUi.resume(body,place[0]+" · "+place[1],()->openPage(page,getPreferences(0).getInt(account+".column",0),0,""));
+        }
+        ShortCaseLibraryUi.searchAction(body,"Search the whole book",()->openSearch(-1,-1));
+        OwnerUi.button(body,"A–Z topic index",false,()->go(route("az",0)));
+        OwnerUi.button(body,"Printed alphabetical index",false,()->openPage(DavidsonBook.INDEX,0,0,""));
+        ShortCaseLibraryUi.title(body,"Browse by system",21);LinearLayout list=ShortCaseLibraryUi.rows(body);
+        for(String[] r:rows("SELECT s.id,s.title,count(DISTINCT c.id),count(t.id) FROM systems s JOIN chapters c ON c.system=s.id JOIN topics t ON t.chapter=c.id GROUP BY s.id ORDER BY s.id"))
+            link(list,r[1],r[2]+("1".equals(r[2])?" chapter":" chapters")+" · "+r[3]+" topics",()->go(route("system",Integer.parseInt(r[0]))));
+    }
+    private void openSearch(int system,int chapter){
+        Bundle b=route("search",0);b.putInt("system",system);b.putInt("chapter",chapter);go(b);
+    }
+    private void system(){
+        int id=view.getInt("id");heading(rows("SELECT title FROM systems WHERE id=?",""+id).get(0)[0]);
+        ShortCaseLibraryUi.searchAction(body,"Search this system",()->openSearch(id,-1));
+        LinearLayout list=ShortCaseLibraryUi.rows(body);
+        for(String[] r:rows("SELECT c.id,c.title,p.label,count(t.id) FROM chapters c JOIN pages p ON p.id=c.first JOIN topics t ON t.chapter=c.id WHERE c.system=? GROUP BY c.id ORDER BY c.id",""+id))
+            link(list,r[1],r[3]+" topics · "+r[2],()->go(route("chapter",Integer.parseInt(r[0]))));
+    }
+    private void chapter(){
+        int id=view.getInt("id");String[] ch=rows("SELECT title,first FROM chapters WHERE id=?",""+id).get(0);heading(ch[0]);
+        ShortCaseLibraryUi.searchAction(body,"Search this chapter",()->openSearch(-1,id));
+        OwnerUi.button(body,"Read from the beginning",false,()->openPage(Integer.parseInt(ch[1]),0,0,""));
+        showTopics(rows("SELECT t.title,t.context,p.label,t.page,t.col,t.y FROM topics t JOIN pages p ON p.id=t.page WHERE t.chapter=? ORDER BY t.page,t.id LIMIT 36 OFFSET ?",""+id,""+view.getInt("offset")));
+    }
+    private void index(){
+        String letter=view.getString("letter","A");heading("A–Z topic index");
+        OwnerUi.button(body,"Choose letter · "+letter,false,()->{
+            String[] letters="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("(?!^)");
+            showDialog(new AlertDialog.Builder(this).setTitle("Jump to letter").setItems(letters,(dlg,n)->{
+                view.putString("letter",letters[n]);view.putInt("offset",0);render();
+            }));
+        });
+        showTopics(rows("SELECT t.title,c.title || CASE WHEN t.context='' THEN '' ELSE ' · '||t.context END,p.label,t.page,t.col,t.y FROM topics t JOIN pages p ON p.id=t.page JOIN chapters c ON c.id=t.chapter WHERE t.title LIKE ? ORDER BY t.title COLLATE NOCASE,t.page,t.id LIMIT 36 OFFSET ?",letter+"%",""+view.getInt("offset")));
+    }
+    private void showTopics(ArrayList<String[]> found){
+        LinearLayout list=ShortCaseLibraryUi.rows(body);int offset=view.getInt("offset");
+        for(String[] r:found.subList(0,Math.min(LIMIT,found.size())))topicRow(list,r);
+        if(found.isEmpty())OwnerUi.text(body,"No topics under this letter.",16,OwnerUi.MUTED,false);
+        paginate(body,offset,found.size(),this::render);
+    }
+    private void topicRow(LinearLayout list,String[] r){
+        link(list,r[0],(r[1].isEmpty()?"":r[1]+" · ")+r[2],()->openPage(Integer.parseInt(r[3]),Integer.parseInt(r[4]),Float.parseFloat(r[5]),r[0]));
+    }
+    private void paginate(LinearLayout list,int offset,int count,Runnable refresh){
+        if(offset>0)OwnerUi.button(list,"Previous results",false,()->{view.putInt("offset",Math.max(0,offset-LIMIT));refresh.run();});
+        if(count>LIMIT)OwnerUi.button(list,"More results",false,()->{view.putInt("offset",offset+LIMIT);refresh.run();});
+    }
+    private void search(){
+        int chapter=view.getInt("chapter",-1),system=view.getInt("system",-1);
+        heading(chapter>=0?"Search chapter":system>=0?"Search system":"Search the whole book");
+        LinearLayout results=OwnerUi.column(this);String initial=view.getString("q","");
+        EditText field=ShortCaseLibraryUi.filter(body,"Condition, abbreviation or phrase",initial,q->{view.putString("q",q);view.putInt("offset",0);results(results);});
+        field.setFilters(new InputFilter[]{new InputFilter.LengthFilter(120)});
+        LinearLayout modes=OwnerUi.row(this);body.addView(modes);
+        boolean pages=view.getBoolean("pages");
+        control(modes,"Topics",!pages,()->{view.putBoolean("pages",false);view.putInt("offset",0);render();});
+        control(modes,"Page text",pages,()->{view.putBoolean("pages",true);view.putInt("offset",0);render();});
+        body.addView(results);results(results);
+    }
+    private void results(LinearLayout list){
+        int ticket=++searchVersion,version=generation,offset=view.getInt("offset");
+        String q=view.getString("q","").trim();boolean pages=view.getBoolean("pages");
+        String[] terms=DavidsonBook.expressions(q);
+        handler.removeCallbacksAndMessages(null);list.removeAllViews();
+        if(q.length()<2||terms.length==0){OwnerUi.text(list,"Enter at least two characters.",15,OwnerUi.MUTED,false);return;}
+        int ch=view.getInt("chapter",-1),sys=view.getInt("system",-1);
+        String scope=ch>=0?" AND c.id="+ch:sys>=0?" AND c.system="+sys:"";
+        File dir=directory();
+        handler.postDelayed(()->worker.execute(()->{
+            if(ticket!=searchVersion)return;
+            try(SQLiteDatabase search=CmdtBook.open(dir)){
+                ArrayList<String[]> found=pages?CmdtBook.searchPages(search,terms,scope,offset):DavidsonBook.findTopics(search,terms,scope,q,offset);
+                runOnUiThread(()->{
+                    if(!canRead(version)||ticket!=searchVersion)return;
+                    if(found.isEmpty())OwnerUi.text(list,pages?"No matching page text.":"No matching heading. Try Page text to search the original pages.",15,OwnerUi.MUTED,false);
+                    for(String[] r:found.subList(0,Math.min(LIMIT,found.size()))){
+                        if(pages)link(list,r[2]+" · "+r[1],r[3],()->openPage(Integer.parseInt(r[0]),0,0,""));
+                        else topicRow(list,r);
+                    }
+                    paginate(list,offset,found.size(),()->results(list));
+                });
+            }catch(Exception e){runOnUiThread(()->{if(canRead(version)&&ticket==searchVersion)message("Could not search the book. Please try again.");});}
+        }),150);
+    }
+    private void openPage(int page,int col,float y,String title){
+        Bundle b=route("page",page);b.putInt("col",col);b.putFloat("y",y);b.putString("title",title);go(b);
+    }
+    private void changePage(int n,int col){
+        view=route("page",n);view.putInt("col",col);render();
+    }
+    private void control(LinearLayout bar,String text,boolean active,Runnable click){
+        Button b=OwnerUi.button(bar,text,active,click);b.setLayoutParams(new LinearLayout.LayoutParams(0,-2,1));
+    }
+    private String label(int page){return rows("SELECT label FROM pages WHERE id=?",""+page).get(0)[0];}
+    private void page(){
+        int n=view.getInt("id"),col=view.getInt("col");float y=view.getFloat("y");
+        String[] entry=rows("SELECT p.label,c.title FROM pages p JOIN chapters c ON c.id=p.chapter WHERE p.id=?",""+n).get(0);
+        String title=view.getString("title","");heading(title.isEmpty()?entry[1]:title);
+        OwnerUi.text(body,entry[1]+" · "+entry[0]+" · PDF "+n+" / "+DavidsonBook.PAGES,15,OwnerUi.TEAL,true);
+        getPreferences(0).edit().putInt(account+".page",n).putInt(account+".column",col).apply();
+        LinearLayout modes=OwnerUi.row(this);body.addView(modes);
+        String[] labels={"Full page","Left column","Right column"};
+        for(int i=0;i<labels.length;i++){final int side=i;control(modes,labels[i],col==i,()->{view.putInt("col",side);view.putFloat("y",0);render();});}
+        LinearLayout nav=OwnerUi.row(this);body.addView(nav);
+        if(n>1)control(nav,"Previous",false,()->changePage(n-1,col==0?0:2));
+        control(nav,"Go to page",false,this::jump);
+        if(n<DavidsonBook.PAGES)control(nav,"Next",false,()->changePage(n+1,col==0?0:1));
+        File pdf=new File(directory(),"original.pdf");int screenId=generation;
+        Runnable enlarge=()->BookPageZoom.showPdf(this,pdf,n,1,DavidsonBook.PAGES,i->i-1,i->"Page "+label(i),i->{if(i!=n)changePage(i,col);});
+        OwnerUi.button(body,"Enlarge page · Full screen",true,enlarge);
+        ImageView paper=new ImageView(this);paper.setAdjustViewBounds(true);paper.setContentDescription(labels[col]+" · open full screen");
+        paper.setOnClickListener(v->enlarge.run());body.addView(paper,-1,-2);
+        int width=Math.max(850,Math.min(1600,getResources().getDisplayMetrics().widthPixels));
+        worker.execute(()->{
+            if(screenId!=generation)return;
+            try(ParcelFileDescriptor fd=ParcelFileDescriptor.open(pdf,ParcelFileDescriptor.MODE_READ_ONLY);
+                PdfRenderer renderer=new PdfRenderer(fd);PdfRenderer.Page page=renderer.openPage(n-1)){
+                float w=page.getWidth(),left=col==2?.48f*w:col==1?.048f*w:0;
+                float viewport=col==0?w:.47f*w;
+                float scale=width/viewport;int height=Math.round(page.getHeight()*scale);
+                Bitmap bmp=Bitmap.createBitmap(width,height,Bitmap.Config.ARGB_8888);bmp.eraseColor(Color.WHITE);
+                Matrix transform=new Matrix();transform.setScale(scale,scale);transform.postTranslate(-left*scale,0);
+                page.render(bmp,null,transform,PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY);
+                runOnUiThread(()->{
+                    if(!canRead(screenId)){bmp.recycle();return;}
+                    paper.setImageBitmap(bmp);
+                    if(y>.04f)paper.addOnLayoutChangeListener(new View.OnLayoutChangeListener(){
+                        public void onLayoutChange(View v,int l,int t,int r,int b,int ol,int ot,int or,int ob){
+                            if(b<=t)return;
+                            paper.removeOnLayoutChangeListener(this);
+                            if(body.getParent() instanceof ScrollView)((ScrollView)body.getParent()).scrollTo(0,Math.max(0,t+(int)((b-t)*y)-dp(24)));
+                        }
+                    });
+                });
+            }catch(Exception e){runOnUiThread(()->{if(canRead(screenId))message("This page could not be rendered.");});}
+        });
+    }
+    private void jump(){
+        EditText field=new EditText(this);field.setSingleLine(true);field.setHint("Printed page, for example 385 or ix");
+        showDialog(new AlertDialog.Builder(this).setTitle("Go to page").setView(field)
+            .setPositiveButton("Printed page",(d,w)->{
+                ArrayList<String[]> hits=rows("SELECT id FROM pages WHERE label=? COLLATE NOCASE",field.getText().toString().trim());
+                if(hits.isEmpty())message("Printed page not found.");else changePage(Integer.parseInt(hits.get(0)[0]),0);
+            }).setNeutralButton("PDF page",(d,w)->{
+                try{int n=Integer.parseInt(field.getText().toString().trim());if(n<1||n>DavidsonBook.PAGES)throw new NumberFormatException();changePage(n,0);}
+                catch(NumberFormatException e){message("Enter a PDF page from 1 to "+DavidsonBook.PAGES+".");}
+            }).setNegativeButton("Cancel",null));
+    }
+}
