@@ -140,7 +140,7 @@ final class ExamMenuView extends LinearLayout {
     }
 
     void sections(Runnable toacs, Runnable book, Runnable longCases, Runnable criteria, Runnable tuberculosis,
-                  Runnable hepatology, Runnable oxford, Runnable cmdt) {
+                  Runnable hepatology, Runnable oxford, Runnable cmdt, Runnable davidson) {
         section(R.drawable.exam_toacs, "FCPS II TOACS", "Station practice", toacs);
         section(R.drawable.exam_book, "Short Cases in Clinical Medicine", "ABM Abdullah · Sixth Edition",
                 book);
@@ -150,6 +150,7 @@ final class ExamMenuView extends LinearLayout {
         section(R.drawable.exam_liver, "Hepatology", "Viral hepatitis, liver disease and procedures", hepatology);
         section(R.drawable.exam_book, "Oxford Handbook of Clinical Medicine", "11th edition · Smart book", oxford);
         section(R.drawable.exam_book, "CMDT 2026", "Current Medical Diagnosis & Treatment", cmdt);
+        section(R.drawable.exam_book, "Davidson’s Medicine", "24th edition · Systems, topics and original pages", davidson);
     }
 
     private void section(int art, String title, String description, Runnable open) {

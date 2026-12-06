@@ -685,7 +685,8 @@ public final class LibraryActivity extends Activity {
                 () -> startActivity(new Intent(this, LongCaseBookActivity.class)),
                 this::diagnosticCriteria, this::tuberculosisMenu, this::hepatologyMenu,
                 () -> startActivity(new Intent(this, OxfordClinicalActivity.class)),
-                () -> startActivity(new Intent(this, CmdtActivity.class)));
+                () -> startActivity(new Intent(this, CmdtActivity.class)),
+                () -> startActivity(new Intent(this, DavidsonActivity.class)));
     }
 
     private void clinicalMenu() {
@@ -2257,6 +2258,7 @@ public final class LibraryActivity extends Activity {
             studyScreen("Search results","Search again",()->searchAllBooks(term));
             final int token=generation;
             body.addView(label("“"+term+"”",20));
+            button("Search Davidson’s Medicine",()->startActivity(new Intent(this,DavidsonActivity.class).putExtra("query",term)));
             TextView progress=label("Searching local library…",14);body.addView(progress);
             final LinearLayout results=new LinearLayout(this);results.setOrientation(1);body.addView(results);
             worker.execute(()->{

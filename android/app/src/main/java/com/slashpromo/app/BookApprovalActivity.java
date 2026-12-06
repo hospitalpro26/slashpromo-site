@@ -39,7 +39,7 @@ abstract class BookApprovalActivity extends ShortCaseScreen {
     abstract boolean showOfflineNotice();
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
-        offline=new OxfordClinicalOffline(this,client,book());
+        offline=new OxfordClinicalOffline(this,client,book()==BookEdition.DAVIDSON?BookEdition.CMDT:book());
     }
     private final Handler accessTimer = new Handler(Looper.getMainLooper());
     private final Runnable verifyOpenReader = new Runnable() {
@@ -125,7 +125,7 @@ abstract class BookApprovalActivity extends ShortCaseScreen {
         screen(book().title+" · Access");
         LinearLayout card=OwnerUi.card(body);
         OwnerUi.text(card,book().title+" · "+book().subtitle,20,OwnerUi.INK,true);
-        OwnerUi.text(card,"Use the personal code issued for this book in Owner Centre.",14,OwnerUi.MUTED,false);
+        OwnerUi.text(card,book()==BookEdition.DAVIDSON?"Davidson’s uses your CMDT book code and owner approval.":"Use the personal code issued for this book in Owner Centre.",14,OwnerUi.MUTED,false);
         if("pending".equals(status)){
             OwnerUi.text(body,"Awaiting owner approval",20,OwnerUi.INK,true);
             OwnerUi.text(body,"Your one-time code was accepted and cannot be used again. The owner must approve your account.",15,OwnerUi.MUTED,false);
