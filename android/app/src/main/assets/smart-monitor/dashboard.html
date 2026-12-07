@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'"><meta name="color-scheme" content="dark light"><title>Slashview • Smart Monitor Beta</title>
+<style>
+:root{font-family:system-ui,-apple-system,sans-serif;color:#e8f4f7;background:#08131e;line-height:1.45;--panel:#122332;--line:#294152;--muted:#a6bac8;--accent:#73e1d4}*{box-sizing:border-box}body{margin:0}main{max-width:850px;margin:auto;padding:24px 16px 44px}header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.mark{display:grid;place-items:center;width:48px;height:48px;border:1px solid #32675e;border-radius:14px;background:#153a3e;color:var(--accent);font-size:27px;font-weight:bold}h1{font-size:25px;letter-spacing:-.6px;margin:0}h2{font-size:16px;margin:0 0 10px}p{margin:6px 0}.muted,small{color:var(--muted)}.beta{font-size:11px;letter-spacing:1.2px;border:1px solid var(--line);border-radius:20px;padding:5px 9px;color:var(--accent);margin-left:auto}.notice{background:#2b251a;border:1px solid #6e572f;color:#ffe0a0;border-radius:14px;padding:13px;margin:22px 0 14px;font-size:14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px;margin:12px 0}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.status{color:var(--accent);font-size:13px;font-weight:650}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.metric{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;min-width:0}.label{font-size:12px;color:var(--muted)}.number{font-variant-numeric:tabular-nums;font-size:42px;line-height:1.2;font-weight:650;letter-spacing:-1px;margin:10px 0 3px}.unit{font-size:13px;color:var(--muted);font-weight:400}.heart{color:#ff9ca1}.breath{color:#86d2ff}.motion{font-size:21px;letter-spacing:0}svg{display:block;width:100%;height:52px;margin-top:9px}button,select{font:inherit;border-radius:11px;border:1px solid var(--line);padding:11px 14px;color:#e8f4f7;background:#1e3444;min-height:45px}button{cursor:pointer;font-weight:600}button.primary{background:#73e1d4;color:#082421;border-color:#73e1d4}button:disabled{opacity:.4;cursor:not-allowed}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}label{display:block;font-size:14px;margin-bottom:8px}input[type=checkbox]{width:19px;height:19px;vertical-align:middle;accent-color:#73e1d4;margin:0 9px 0 0}select{width:100%;margin-bottom:12px}.dot{width:9px;height:9px;display:inline-block;border-radius:100%;background:#6b8594;margin-right:7px}.running .dot{background:#73e1d4}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #73e1d4;outline-offset:3px}footer{font-size:12px;color:var(--muted);margin-top:24px}.sep{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}@media(max-width:350px){.grid{grid-template-columns:1fr}.number{font-size:36px}}@media(prefers-color-scheme:light){:root{color:#142b37;background:#eef4f6;--panel:#fff;--line:#c9d9e0;--muted:#4e6574;--accent:#006a60}.mark{background:#d5f4ef;color:#006a60}.heart{color:#b52942}.breath{color:#076bad}button,select{background:#e7eff2;color:#142b37}.notice{background:#fff4d9;color:#74500c;border-color:#e8c98b}.running .dot{background:#006a60}}
+</style></head><body><main>
+<header><div class="mark" aria-hidden="true">∿</div><div><h1>Smart Monitor</h1><small>Slashview · Offline research demo</small></div><span class="beta">BETA</span></header>
+<div class="notice" role="note"><strong>Simulation only.</strong> All values are synthetic. For research and education only. Never use this demo for patient care or emergency decisions.</div>
+<section class="panel" aria-label="Session controls"><div class="row"><h2>Research demo session</h2><span id="state" class="status" role="status"><span class="dot"></span>Stopped</span></div><label for="scenario">Simulated scenario</label><select id="scenario"><option value="auto">Room activity sequence</option><option value="rest">Resting example</option><option value="motion">Movement / unreliable signal</option><option value="empty">No simulated subject</option></select><label><input id="consent" type="checkbox">I understand that this demo uses synthetic data, not measurements.</label><div class="actions"><button class="primary" id="start" disabled>Start demo</button><button id="pause" disabled>Pause</button><button id="stop" disabled>Stop &amp; clear</button></div><p class="muted" id="elapsed" style="font-size:13px">Session 00:00 · Synthetic samples stay in this session</p></section>
+<label for="window">Trend window</label><select id="window"><option value="30">Last 30 seconds</option><option value="60" selected>Last 60 seconds</option></select><section class="grid" aria-label="Simulated values"><article class="metric"><div class="label">Synthetic heart rate</div><div class="number heart"><span id="hr">—</span> <span class="unit">bpm</span></div><div class="label">Rate trend · 58–96 bpm</div><svg viewBox="0 0 240 52" role="img" aria-label="Synthetic heart rate trend"><path d="M0 13H240 M0 26H240 M0 39H240" stroke="currentColor" opacity=".12" fill="none"/><path id="hrline" d="" stroke="#e67a88" stroke-width="2.5" stroke-linejoin="round" fill="none"/></svg></article><article class="metric"><div class="label">Synthetic respiratory rate</div><div class="number breath"><span id="rr">—</span> <span class="unit">/min</span></div><div class="label">Rate trend · 12–24 breaths/min</div><svg viewBox="0 0 240 52" role="img" aria-label="Synthetic respiratory rate trend"><path d="M0 13H240 M0 26H240 M0 39H240" stroke="currentColor" opacity=".12" fill="none"/><path id="rrline" d="" stroke="#5dbbe9" stroke-width="2.5" stroke-linejoin="round" fill="none"/></svg></article><article class="metric"><div class="label">Simulated activity</div><div class="number motion" id="activity">—</div><small id="quality">No session</small></article><article class="metric"><div class="label">Simulated presence</div><div class="number motion" id="presence">—</div><small>Virtual room</small></article></section>
+<section class="panel"><h2>Hardware integration · future phase</h2><p class="muted">ESP32-S3 input is disabled. A future hardware source requires consent, authenticated and time-stamped samples, and validation against reference instruments.</p><div class="sep"><strong>Privacy by design</strong><p class="muted">The simulator runs on this phone. Stop, leave the screen or withdraw consent to erase its samples. Slashview checks member access separately.</p></div></section>
+<footer>Synthetic rates and room activity adapted from the RuView mobile simulator. <details><summary>Open-source licence</summary><pre style="white-space:pre-wrap">MIT License
+
+Copyright (c) 2024 rUv
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></details></footer>
+</main>
+<script id="simulator">
+'use strict';
+// Rate, variance and motion equations adapted from ruvnet/RuView, commit
+// ac573401e290f894bae13bf01d4b7cbda71b5995, ui/mobile/src/services/simulation.service.ts
+// and ui/mobile/src/constants/simulation.ts. See the MIT notice in the dashboard.
+const Monitor = (() => {
+  const scenarios = ['auto', 'rest', 'motion', 'empty'];
+  function simulationFrame(scenario, seconds) {
+    if (!scenarios.includes(scenario)) throw new Error('Unknown scenario');
+    const present = scenario === 'auto' ? 1.5 + Math.sin(seconds * .1) > .8 : scenario !== 'empty';
+    const moving = present && (scenario === 'auto' ?
+      .05 + Math.abs(Math.sin(seconds * .3)) * .15 > .12 : scenario === 'motion');
+    const rate = (low, high, frequency) =>
+      Math.round(low + (1 + Math.sin(seconds * frequency)) * .5 * (high - low));
+    return {
+      type: 'sensing_update',
+      source: 'simulated',
+      timestamp: seconds * 1000,
+      classification: {presence: present, motion_level: !present ? 'absent' : moving ? 'active' : 'present_still'},
+      vital_signs: {hr_proxy_bpm: rate(58, 96, .09), breathing_bpm: rate(12, 24, .07)}
+    };
+  }
+  // This adapter accepts only RuView-format synthetic frames. Phase 1 has no hardware transport.
+  function demoSample(frame) {
+    if (frame.type !== 'sensing_update' || frame.source !== 'simulated' ||
+        !Number.isFinite(frame.timestamp) || typeof frame.classification?.presence !== 'boolean') {
+      throw new Error('A synthetic RuView frame is required');
+    }
+    const present = frame.classification.presence;
+    const moving = frame.classification.motion_level === 'active';
+    const usable = present && frame.classification.motion_level === 'present_still';
+    return {
+      source: frame.source, seconds: frame.timestamp / 1000, present,
+      activity: !present ? 'Empty room' : moving ? 'Moving' : usable ? 'Still' : 'Unknown',
+      hr: usable && Number.isFinite(frame.vital_signs?.hr_proxy_bpm) ? frame.vital_signs.hr_proxy_bpm : null,
+      rr: usable && Number.isFinite(frame.vital_signs?.breathing_bpm) ? frame.vital_signs.breathing_bpm : null
+    };
+  }
+  function empty(scenario = 'auto') { return {phase:'stopped', scenario, seconds:0, history:[]}; }
+  function step(state, event, consent) {
+    if (!consent || event === 'stop') return empty(state.scenario);
+    if (event === 'start') return {...state, phase:'running'};
+    if (event === 'pause' && state.phase === 'running') return {...state, phase:'paused'};
+    if (event !== 'tick' || state.phase !== 'running') return state;
+    const frame = demoSample(simulationFrame(state.scenario, state.seconds));
+    return {...state, seconds:state.seconds + 1, history:[...state.history.slice(-59), frame]};
+  }
+  // Missing or motion-contaminated simulated samples leave gaps in both plots.
+  function trend(history, key, count, min, max) {
+    let path = '', continuous = false;
+    history.slice(-count).forEach((frame, index) => {
+      const value = frame[key];
+      if (value == null) { continuous = false; return; }
+      const x = (index * 240 / (count - 1)).toFixed(1);
+      const y = (49 - (value - min) * 46 / (max - min)).toFixed(1);
+      path += (continuous ? 'L' : 'M') + x + ' ' + y;
+      if (!continuous) path += 'l0.1 0';
+      continuous = true;
+    });
+    return path;
+  }
+  return {empty, step, trend, demoSample};
+})();
+</script>
+<script>
+'use strict';
+const field = id => document.getElementById(id);
+let session = Monitor.empty();
+let timer = null;
+function draw() {
+  const running = session.phase === 'running';
+  const paused = session.phase === 'paused';
+  const frame = session.history[session.history.length - 1];
+  field('state').textContent = running ? 'Running · simulated' : paused ? 'Paused' : 'Stopped';
+  field('hr').textContent = frame && frame.hr != null ? frame.hr : '—';
+  field('rr').textContent = frame && frame.rr != null ? frame.rr : '—';
+  field('activity').textContent = frame ? frame.activity : '—';
+  field('presence').textContent = frame ? (frame.present ? 'Present' : 'Absent') : '—';
+  field('quality').textContent = !frame ? 'No sample' : frame.hr != null ? 'Synthetic sample' :
+    frame.present ? 'Motion · rates withheld' : 'Empty room · rates withheld';
+  const count = Number(field('window').value);
+  field('hrline').setAttribute('d', Monitor.trend(session.history, 'hr', count, 58, 96));
+  field('rrline').setAttribute('d', Monitor.trend(session.history, 'rr', count, 12, 24));
+  field('start').disabled = !field('consent').checked || running;
+  field('start').textContent = paused ? 'Resume demo' : 'Start demo';
+  field('pause').disabled = !running;
+  field('stop').disabled = !running && !paused;
+  const minutes = String(Math.floor(session.seconds / 60)).padStart(2, '0');
+  const seconds = String(session.seconds % 60).padStart(2, '0');
+  field('elapsed').textContent = 'Session ' + minutes + ':' + seconds + ' · Local synthetic samples';
+}
+function dispatch(event) {
+  session = Monitor.step(session, event, field('consent').checked);
+  if (timer !== null && session.phase !== 'running') { clearInterval(timer); timer = null; }
+  draw();
+}
+function endSession() {
+  field('consent').checked = false;
+  dispatch('stop');
+}
+field('start').onclick = () => {
+  dispatch('start');
+  if (session.phase === 'running' && timer === null) {
+    dispatch('tick');
+    timer = setInterval(() => dispatch('tick'), 1000);
+  }
+};
+field('pause').onclick = () => dispatch('pause');
+field('stop').onclick = endSession;
+field('consent').onchange = () => field('consent').checked ? draw() : endSession();
+field('scenario').onchange = () => {
+  session = {...session, scenario:field('scenario').value, history:[]};
+  draw();
+};
+field('window').onchange = draw;
+document.addEventListener('visibilitychange', () => { if (document.hidden) endSession(); });
+window.addEventListener('pagehide', endSession);
+draw();
+</script></body></html>

@@ -64,7 +64,7 @@ final class AccountClient {
    String token=new String(c.doFinal(Base64.decode(parts[1],Base64.NO_WRAP)),StandardCharsets.UTF_8);if(!token.matches("[a-f0-9]{64}"))throw new Exception();return token;
   }catch(Exception e){return "";}
  }
- void clearSession(){prefs.edit().remove("session").apply();new ShortCaseOffline(context,this).revoke();new LongCaseOffline(context,this).revoke();new OxfordClinicalOffline(context,this).revoke();new OxfordClinicalOffline(context,this,BookEdition.CMDT).revoke();new OxfordClinicalOffline(context,this,BookEdition.DAVIDSON).revoke();}
+ void clearSession(){prefs.edit().remove("session").apply();new ShortCaseOffline(context,this).revoke();new LongCaseOffline(context,this).revoke();new OxfordClinicalOffline(context,this).revoke();new OxfordClinicalOffline(context,this,BookEdition.CMDT).revoke();new OxfordClinicalOffline(context,this,BookEdition.DAVIDSON).revoke();OxfordClinicalOffline.smartMonitor(context,this).revoke();}
  static final class Result {
   final int status;final JSONObject body;
   Result(int s,JSONObject b){status=s;body=b;}
@@ -75,7 +75,7 @@ final class AccountClient {
  }
  Result request(String path,JSONObject payload,String token) throws Exception {
   if(!ENABLED)throw new IllegalStateException("Account service is not enabled");
-  boolean accountPath=path.matches("/v1/(register|login|me|logout|verification/request|verification/confirm|recovery/request|recovery/confirm|google/nonce|google/login|owner/summary|owner/approve|owner/devices/reset|owner/registration-policy|registration-policy|owner/screenshot-policy|screenshot-policy)");
+  boolean accountPath=path.matches("/v1/(register|login|me|logout|verification/request|verification/confirm|recovery/request|recovery/confirm|google/nonce|google/login|smart-monitor/access|owner/smart-monitor|owner/summary|owner/approve|owner/devices/reset|owner/registration-policy|registration-policy|owner/screenshot-policy|screenshot-policy)");
   boolean messagePath=isAllowedMessagePath(path);
   boolean mlcPath=path.matches("/v1/mlc/profile|/v1/owner/mlc(?:/(?:assign|suspend|hospital)|\\?q=[A-Za-z0-9%+_.~*\\-]{1,1200})?");
   boolean shortCasePath=ShortCaseService.isJsonPath(path);

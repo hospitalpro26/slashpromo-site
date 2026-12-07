@@ -93,6 +93,21 @@ public class OwnerCentreActivityTest {
         RuntimeEnvironment.setFontScale(1f);
     }
 
+    @Test public void ownerControlsSimulatedDemoAccess() throws Exception {
+        OwnerTransport.monitorEnabled = false;
+        launchAndLoad();
+        click("owner-smart-monitor");
+        await(() -> tagged("owner-smart-monitor-switch") != null && tagged("owner-smart-monitor-switch").isEnabled());
+        android.widget.Switch toggle = (android.widget.Switch) tagged("owner-smart-monitor-switch");
+        assertFalse(toggle.isChecked());
+        toggle.performClick();
+        await(() -> OwnerTransport.monitorEnabled && toggle.isEnabled());
+        assertTrue(toggle.isChecked());
+        toggle.performClick();
+        await(() -> !OwnerTransport.monitorEnabled && toggle.isEnabled());
+        assertFalse(toggle.isChecked());
+    }
+
     @Test public void ownerCanSwitchManualRegistrationOnAndOff() throws Exception {
         OwnerTransport.manualRegistration = false;
         launchAndLoad();
@@ -404,7 +419,7 @@ public class OwnerCentreActivityTest {
         static volatile JSONObject summary;
         static volatile int summaryStatus, policySaveStatus, summaryLoads, approvals, resets, policySaves;
         static volatile String lastMember;
-        static volatile boolean allow, manualRegistration;
+        static volatile boolean allow, manualRegistration, monitorEnabled;
         static volatile CountDownLatch entered, release, policyEntered, policyRelease;
 
         @Implementation protected String session() { return session; }
@@ -420,6 +435,10 @@ public class OwnerCentreActivityTest {
                 assertTrue("Synthetic response gate not released", release.await(15, TimeUnit.SECONDS));
                 return status == 200 ? new AccountClient.Result(200, response)
                     : new AccountClient.Result(status, new JSONObject().put("error", "Owner access is required."));
+            }
+            if (path.equals("/v1/owner/smart-monitor")) {
+                if (payload != null) monitorEnabled = payload.getBoolean("enabled");
+                return new AccountClient.Result(200, new JSONObject().put("enabled", monitorEnabled));
             }
             if (path.equals("/v1/owner/registration-policy")) {
                 if (payload != null) manualRegistration = payload.getBoolean("emailEnabled");

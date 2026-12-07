@@ -18,6 +18,7 @@ import org.json.JSONObject;
 final class OxfordClinicalOffline {
     static final long VALIDITY=30L*24*60*60*1000;
     private final String alias;
+    private final long validFor;
     private final Context context;
     private final AccountClient client;
     private final AtomicFile ticket;
@@ -26,9 +27,16 @@ final class OxfordClinicalOffline {
         this(context,client,BookEdition.OXFORD);
     }
     OxfordClinicalOffline(Context context,AccountClient client,BookEdition book){
-        alias=book.alias;
+        this(context,client,book.alias,book.folder,VALIDITY);
+    }
+    static OxfordClinicalOffline smartMonitor(Context context,AccountClient client){
+        return new OxfordClinicalOffline(context,client,"slashview.smart.monitor.demo.v1","smart-monitor-demo-v1",24L*60*60*1000);
+    }
+    private OxfordClinicalOffline(Context context,AccountClient client,String alias,String directory,long validFor){
+        this.alias=alias;
+        this.validFor=validFor;
         this.context=context.getApplicationContext();this.client=client;
-        File folder=new File(context.getNoBackupFilesDir(),book.folder);
+        File folder=new File(context.getNoBackupFilesDir(),directory);
         if(!folder.isDirectory())folder.mkdirs();
         ticket=new AtomicFile(new File(folder,"approval"));
     }
@@ -66,9 +74,9 @@ final class OxfordClinicalOffline {
         finally{MlcCrypto.wipe(bytes);}
         long now=System.currentTimeMillis(),elapsed=SystemClock.elapsedRealtime();
         long start=state.getLong("wall");
-        if(now<start||now-start>=VALIDITY)throw new Exception("Reconnect to renew approval");
+        if(now<start||now-start>=validFor)throw new Exception("Reconnect to renew approval");
         if(boot()==state.getInt("boot") &&
-                (elapsed<state.getLong("elapsed") || elapsed-state.getLong("elapsed")>=VALIDITY))
+                (elapsed<state.getLong("elapsed") || elapsed-state.getLong("elapsed")>=validFor))
             throw new Exception("Offline approval expired");
         String account=state.getString("account");
         if(!account.matches("[a-f0-9]{32}")||state.getInt("revision")<1)

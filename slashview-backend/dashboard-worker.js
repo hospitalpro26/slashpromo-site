@@ -4768,12 +4768,14 @@ export default {
    return createSession(env,account,input.deviceId,req.headers.get("X-Slashview-Installation"));
   }
   const messageRoute = path === "/v1/messages" || path.startsWith("/v1/messages/");
-  const ownerAction=["/v1/owner/approve","/v1/owner/devices/reset","/v1/owner/registration-policy"].includes(path);
+  const monitorAccess=path==="/v1/smart-monitor/access";
+  const ownerMonitor=path==="/v1/owner/smart-monitor";
+  const ownerAction=ownerMonitor||["/v1/owner/approve","/v1/owner/devices/reset","/v1/owner/registration-policy"].includes(path);
   const mlcRoute=path==="/v1/mlc/profile"||path==="/v1/owner/mlc"||path.startsWith("/v1/owner/mlc/");
   const shortCaseRoute=path.startsWith("/v1/short-cases/")||path==="/v1/owner/short-cases"||path.startsWith("/v1/owner/short-cases/");
   const longCaseRoute=path.startsWith("/v1/long-cases/")||path==="/v1/owner/long-cases"||path.startsWith("/v1/owner/long-cases/");
   const bookRoute=/^\/v1\/(?:owner\/)?(oxford-clinical|cmdt-2026|davidson-24)(?:\/|$)/.exec(path);
-  if(messageRoute || ownerAction || mlcRoute || shortCaseRoute || longCaseRoute || bookRoute || ["/v1/me","/v1/logout","/v1/owner/summary","/v1/owner/screenshot-policy"].includes(path)){
+  if(monitorAccess || messageRoute || ownerAction || mlcRoute || shortCaseRoute || longCaseRoute || bookRoute || ["/v1/me","/v1/logout","/v1/owner/summary","/v1/owner/screenshot-policy"].includes(path)){
    const auth=req.headers.get("Authorization")||"";
    if(!/^Bearer [a-f0-9]{64}$/.test(auth))return json({error:"Unauthorized"},401);
    const hash=await digest(auth.slice(7));
@@ -4783,7 +4785,7 @@ export default {
     const result=await env.DB.prepare("DELETE FROM sessions WHERE token_hash=? AND (persistent=0 OR device_hash=?)").bind(hash,deviceHash).run();
     return result.meta.changes===1?json({message:"Signed out"}):json({error:"Unauthorized"},401);
    }
-   if(!messageRoute && !ownerAction && !mlcRoute && !shortCaseRoute && !longCaseRoute && !bookRoute && path!=="/v1/owner/screenshot-policy" && (!["/v1/me","/v1/owner/summary"].includes(path)||req.method!=="GET"))return json({error:"Not found"},404);
+   if(!monitorAccess && !messageRoute && !ownerAction && !mlcRoute && !shortCaseRoute && !longCaseRoute && !bookRoute && path!=="/v1/owner/screenshot-policy" && (!["/v1/me","/v1/owner/summary"].includes(path)||req.method!=="GET"))return json({error:"Not found"},404);
    const now=Math.floor(Date.now()/1000);
    const account=await env.DB.prepare("SELECT a.id,a.name,a.email,a.status,a.email_verified_at,a.manual_request,a.trial_until,a.paid_until,s.device_hash,s.persistent FROM membership_accounts a JOIN sessions s ON s.account_id=a.id WHERE s.token_hash=? AND ((s.persistent=0 AND s.expires_at>?) OR (s.persistent=1 AND s.device_hash=?)) AND EXISTS(SELECT 1 FROM devices d WHERE d.account_id=a.id AND d.device_hash=s.device_hash)").bind(hash,now,deviceHash).first();
    if(!account||account.status!=="approved"||(!account.manual_request&&!account.email_verified_at))return json({error:"Unauthorized"},401);
@@ -4797,6 +4799,17 @@ export default {
    const membership=entitlement(await ownerMembership(env,account));
    if(ownerAction){
     if(membership!=="owner"||env.REVIEW_ADMIN_ENABLED!=="true"||!verifiedDevice)return json({error:"Forbidden"},403);
+    if(ownerMonitor){
+     if(req.method==="GET"){
+      const setting=await env.DB.prepare("SELECT enabled FROM smart_monitor_policy WHERE id=1").first();
+      return json({enabled:setting?.enabled===1});
+     }
+     if(req.method!=="POST")return json({error:"Method not allowed"},405);
+     const input=await readJson(req,512);
+     if(typeof input?.enabled!=="boolean")return json({error:"Choose on or off"},400);
+     await env.DB.prepare("INSERT INTO smart_monitor_policy(id,enabled,updated_by,updated_at) VALUES(1,?,?,?) ON CONFLICT(id) DO UPDATE SET enabled=excluded.enabled,updated_by=excluded.updated_by,updated_at=excluded.updated_at").bind(input.enabled?1:0,account.id,new Date().toISOString()).run();
+     return json({enabled:input.enabled});
+    }
     if(path==="/v1/owner/registration-policy"){
      const policy=await registrationPolicy(env);
      if(req.method==="GET")return json(policy);
@@ -4813,6 +4826,12 @@ export default {
    }
    if(messageRoute) return await messageCentre(req,env,account,membership==="owner"&&env.REVIEW_ADMIN_ENABLED==="true",path.slice("/v1/messages".length));
    if(membership==="expired")return json({error:"Membership expired",membership},403);
+   if(monitorAccess){
+    if(req.method!=="GET")return json({error:"Method not allowed"},405);
+    if(!verifiedDevice)return json({error:"Verified installation required"},403);
+    const setting=await env.DB.prepare("SELECT enabled FROM smart_monitor_policy WHERE id=1").first();
+    return json({enabled:setting?.enabled===1,accountId:account.id});
+   }
    if(shortCaseRoute){
     if(!verifiedDevice)return json({error:"Verified installation required"},403);
     return await shortCases(req,env,account,membership==="owner"&&env.REVIEW_ADMIN_ENABLED==="true",{json,readJson,limited,random,digest});
