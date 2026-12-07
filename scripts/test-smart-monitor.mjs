@@ -45,3 +45,29 @@ assert.equal(model.reviewWindow(frozen, 60, 999).index, 59);
 assert.equal(state.phase, 'paused');
 assert.equal(state.seconds, 120);
 console.log('Replay selects the correct recorded second and stays inside the visible window');
+
+let interrupted = model.step(model.empty('rest'), 'start', true);
+const advance = (event) => { interrupted = model.step(interrupted, event, true); };
+advance('tick');
+advance('drop');
+for (let i = 0; i < 10; i++) advance('tick');
+advance('tick');
+const recorded = interrupted.history;
+assert.equal(recorded.length, 12);
+assert.ok(recorded[0].hr && recorded[11].rr);
+assert.ok(recorded.slice(1,11).every(f => f.signalLost && f.present === null && f.hr === null && f.rr === null));
+for (const [key, min, max] of [['hr',58,96],['rr',12,24]]) {
+  const path = model.trend(recorded, key, 30, min, max);
+  assert.equal(path.match(/M/g).length, 2);
+  assert.ok(!path.includes('L'));
+}
+assert.equal(model.reviewWindow(recorded, 30, 5).frames[5].signalLost, true);
+advance('drop'); advance('tick'); advance('pause'); advance('tick');
+assert.equal(interrupted.missingSeconds, 9);
+advance('start'); advance('restore'); advance('tick');
+assert.ok(interrupted.history.at(-1).hr);
+advance('drop'); advance('tick');
+assert.equal(model.step(interrupted, 'tick', false).missingSeconds, 0);
+advance('stop');
+assert.equal(interrupted.history.length, 0);
+console.log('Ten-second signal loss, early restoration, replay gaps, pause and consent cleanup passed');

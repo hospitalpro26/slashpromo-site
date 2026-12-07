@@ -79,8 +79,15 @@ public class SmartMonitorInstrumentedTest {
             }
             grant.accept("b9".repeat(16), 1, token);
             try (ActivityScenario<SmartMonitorActivity> app = ActivityScenario.launch(SmartMonitorActivity.class)) {
+                awaitJs(app, "document.readyState==='complete' && field('signal-lab').hidden && field('drop').disabled");
+            }
+            grant.accept("b9".repeat(16), 1, token, true);
+            try (ActivityScenario<SmartMonitorActivity> app = ActivityScenario.launch(SmartMonitorActivity.class)) {
                 awaitJs(app, "document.readyState==='complete' && field('start').disabled && !field('consent').checked");
                 awaitJs(app, "(field('consent').click(), field('start').click(), session.phase==='running' && field('hr').textContent!=='—')");
+                awaitJs(app, "!field('signal-lab').hidden && !field('drop').disabled");
+                awaitJs(app, "(field('drop').click(), field('signal-state').textContent==='Signal lost' && field('hr').textContent==='—' && field('rr').textContent==='—' && field('presence').textContent==='Unknown')");
+                awaitJs(app, "(field('restore').click(), field('signal-state').textContent==='Signal available' && session.history.some(f => f.signalLost))");
                 awaitJs(app, "session.history.length >= 2");
                 awaitJs(app, "(field('pause').click(), session.phase==='paused' && !field('replay').hidden)");
                 awaitJs(app, "(field('previous').click(), selectedSecond===session.history[session.history.length-2].seconds && field('hrcursor').getAttribute('visibility')==='visible')");
