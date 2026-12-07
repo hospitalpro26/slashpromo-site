@@ -33,7 +33,7 @@ public final class SmartMonitorActivity extends Activity {
     private TextView accessStatus;
     private WebView dashboard;
     private int generation;
-    private boolean active;
+    private boolean active, dashboardLabEnabled;
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
@@ -107,16 +107,17 @@ public final class SmartMonitorActivity extends Activity {
                 if (!token.equals(client.session())) { locked("Sign-in changed. Recheck demo access."); return; }
                 if (result == null || result.status >= 500) {
                     try {
-                        grant.current(token);
-                        showDashboard("Offline demo · using this device’s last access check");
+                        boolean labEnabled = grant.approval(token).optBoolean("labEnabled", false);
+                        showDashboard("Offline demo · using this device’s last access check", labEnabled);
                     } catch (Exception noGrant) {
                         locked("Connect to verify member access before starting the offline demo.");
                     }
                 } else if (result.ok() && Boolean.TRUE.equals(result.body.opt("enabled"))
                         && result.body.optString("accountId").matches("[a-f0-9]{32}")) {
-                    try { grant.accept(result.body.getString("accountId"), 1, token); }
-                    catch (Exception unavailable) { /* Online access is still valid. */ }
-                    showDashboard("Research demo · simulated input only");
+                    boolean labEnabled = Boolean.TRUE.equals(result.body.opt("labEnabled"));
+                    try { grant.accept(result.body.getString("accountId"), 1, token, labEnabled); }
+                    catch (Exception unavailable) { grant.revoke(); }
+                    showDashboard("Research demo · simulated input only", labEnabled);
                 } else {
                     grant.revoke();
                     locked(result.ok() ? "Demo access is off. The owner can enable it in Owner Centre."
@@ -145,9 +146,11 @@ public final class SmartMonitorActivity extends Activity {
         }
     }
 
-    private void showDashboard(String message) {
+    private void showDashboard(String message, boolean labEnabled) {
         accessStatus.setText(message);
-        if (dashboard != null) return;
+        if (dashboard != null && dashboardLabEnabled == labEnabled) return;
+        clearDashboard();
+        dashboardLabEnabled = labEnabled;
         String html;
         try (InputStream in = getResources().openRawResource(R.raw.smart_monitor_dashboard);
              ByteArrayOutputStream out = new ByteArrayOutputStream()) {
@@ -175,6 +178,7 @@ public final class SmartMonitorActivity extends Activity {
             @Override public boolean shouldOverrideUrlLoading(WebView view, String url) { return true; }
         });
         content.addView(dashboard, new LinearLayout.LayoutParams(-1, -1));
+        if (labEnabled) html = html.replace("data-signal-lab=\"off\"", "data-signal-lab=\"on\"");
         String encoded = android.util.Base64.encodeToString(html.getBytes(StandardCharsets.UTF_8), android.util.Base64.NO_WRAP);
         dashboard.loadData(encoded, "text/html; charset=utf-8", "base64");
     }

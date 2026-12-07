@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'"><meta name="color-scheme" content="dark light"><title>Slashview • Smart Monitor Beta</title>
+<html lang="en" data-signal-lab="off"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'"><meta name="color-scheme" content="dark light"><title>Slashview • Smart Monitor Beta</title>
 <style>
 :root{font-family:system-ui,-apple-system,sans-serif;color:#e8f4f7;background:#08131e;line-height:1.45;--panel:#122332;--line:#294152;--muted:#a6bac8;--accent:#73e1d4}*{box-sizing:border-box}body{margin:0}main{max-width:850px;margin:auto;padding:24px 16px 44px}header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.mark{display:grid;place-items:center;width:48px;height:48px;border:1px solid #32675e;border-radius:14px;background:#153a3e;color:var(--accent);font-size:27px;font-weight:bold}h1{font-size:25px;letter-spacing:-.6px;margin:0}h2{font-size:16px;margin:0 0 10px}p{margin:6px 0}.muted,small{color:var(--muted)}.beta{font-size:11px;letter-spacing:1.2px;border:1px solid var(--line);border-radius:20px;padding:5px 9px;color:var(--accent);margin-left:auto}.notice{background:#2b251a;border:1px solid #6e572f;color:#ffe0a0;border-radius:14px;padding:13px;margin:22px 0 14px;font-size:14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px;margin:12px 0}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.status{color:var(--accent);font-size:13px;font-weight:650}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.metric{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;min-width:0}.label{font-size:12px;color:var(--muted)}.number{font-variant-numeric:tabular-nums;font-size:42px;line-height:1.2;font-weight:650;letter-spacing:-1px;margin:10px 0 3px}.unit{font-size:13px;color:var(--muted);font-weight:400}.heart{color:#ff9ca1}.breath{color:#86d2ff}.motion{font-size:21px;letter-spacing:0}svg{display:block;width:100%;height:52px;margin-top:9px}button,select{font:inherit;border-radius:11px;border:1px solid var(--line);padding:11px 14px;color:#e8f4f7;background:#1e3444;min-height:45px}button{cursor:pointer;font-weight:600}button.primary{background:#73e1d4;color:#082421;border-color:#73e1d4}button:disabled{opacity:.4;cursor:not-allowed}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}label{display:block;font-size:14px;margin-bottom:8px}input[type=checkbox]{width:19px;height:19px;vertical-align:middle;accent-color:#73e1d4;margin:0 9px 0 0}select{width:100%;margin-bottom:12px}.dot{width:9px;height:9px;display:inline-block;border-radius:100%;background:#6b8594;margin-right:7px}.running .dot{background:#73e1d4}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #73e1d4;outline-offset:3px}footer{font-size:12px;color:var(--muted);margin-top:24px}.sep{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}@media(max-width:350px){.grid{grid-template-columns:1fr}.number{font-size:36px}}@media(prefers-color-scheme:light){:root{color:#142b37;background:#eef4f6;--panel:#fff;--line:#c9d9e0;--muted:#4e6574;--accent:#006a60}.mark{background:#d5f4ef;color:#006a60}.heart{color:#b52942}.breath{color:#076bad}button,select{background:#e7eff2;color:#142b37}.notice{background:#fff4d9;color:#74500c;border-color:#e8c98b}.running .dot{background:#006a60}}
 #review-time { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--accent); }
@@ -11,6 +11,12 @@
 <header><div class="mark" aria-hidden="true">∿</div><div><h1>Smart Monitor</h1><small>Slashview · Offline research demo</small></div><span class="beta">BETA</span></header>
 <div class="notice" role="note"><strong>Simulation only.</strong> All values are synthetic. For research and education only. Never use this demo for patient care or emergency decisions.</div>
 <section class="panel" aria-label="Session controls"><div class="row"><h2>Research demo session</h2><span id="state" class="status" role="status"><span class="dot"></span>Stopped</span></div><label for="scenario">Simulated scenario</label><select id="scenario"><option value="auto">Room activity sequence</option><option value="rest">Resting example</option><option value="motion">Movement / unreliable signal</option><option value="empty">No simulated subject</option></select><label><input id="consent" type="checkbox">I understand that this demo uses synthetic data, not measurements.</label><div class="actions"><button class="primary" id="start" disabled>Start demo</button><button id="pause" disabled>Pause</button><button id="stop" disabled>Stop &amp; clear</button></div><p class="muted" id="elapsed" style="font-size:13px">Session 00:00 · Synthetic samples stay in this session</p></section>
+<section id="signal-lab" class="panel" aria-labelledby="lab-title" hidden>
+  <div class="row"><h2 id="lab-title">Signal Quality Lab</h2><span id="signal-state" class="status" role="status">Ready</span></div>
+  <p class="muted">Interrupt the simulated signal to see how missing readings appear in both graphs.</p>
+  <div class="actions"><button id="drop" type="button" disabled>Drop signal for 10 seconds</button><button id="restore" type="button" disabled>Restore signal now</button></div>
+  <small id="recovery"></small>
+</section>
 <label for="window">Trend window</label><select id="window"><option value="30">Last 30 seconds</option><option value="60" selected>Last 60 seconds</option></select>
 <section id="replay" class="panel" aria-labelledby="replay-title" hidden>
   <div class="row"><h2 id="replay-title">Session replay</h2><output id="review-time" for="scrubber" aria-live="off"></output></div>
@@ -85,12 +91,20 @@ const Monitor = (() => {
       rr: usable && Number.isFinite(frame.vital_signs?.breathing_bpm) ? frame.vital_signs.breathing_bpm : null
     };
   }
-  function empty(scenario = 'auto') { return {phase:'stopped', scenario, seconds:0, history:[]}; }
+  function empty(scenario = 'auto') { return {phase:'stopped', scenario, seconds:0, missingSeconds:0, history:[]}; }
   function step(state, event, consent) {
     if (!consent || event === 'stop') return empty(state.scenario);
     if (event === 'start') return {...state, phase:'running'};
     if (event === 'pause' && state.phase === 'running') return {...state, phase:'paused'};
-    if (event !== 'tick' || state.phase !== 'running') return state;
+    if (state.phase !== 'running') return state;
+    if (event === 'drop' && !state.missingSeconds) return {...state, missingSeconds:10};
+    if (event === 'restore') return {...state, missingSeconds:0};
+    if (event !== 'tick') return state;
+    if (state.missingSeconds > 0) {
+      const gap = {source:'simulated', seconds:state.seconds, signalLost:true, present:null, activity:'Unknown', hr:null, rr:null};
+      return {...state, seconds:state.seconds + 1, missingSeconds:state.missingSeconds - 1,
+        history:[...state.history.slice(-59), gap]};
+    }
     const frame = demoSample(simulationFrame(state.scenario, state.seconds));
     return {...state, seconds:state.seconds + 1, history:[...state.history.slice(-59), frame]};
   }
@@ -122,6 +136,8 @@ const Monitor = (() => {
 <script>
 'use strict';
 const field = id => document.getElementById(id);
+const labEnabled = document.documentElement.dataset.signalLab === 'on';
+field('signal-lab').hidden = !labEnabled;
 let session = Monitor.empty();
 let timer = null;
 let replayTimer = null;
@@ -177,8 +193,13 @@ function draw() {
   field('hr').textContent = frame && frame.hr != null ? frame.hr : '—';
   field('rr').textContent = frame && frame.rr != null ? frame.rr : '—';
   field('activity').textContent = frame ? frame.activity : '—';
-  field('presence').textContent = frame ? (frame.present ? 'Present' : 'Absent') : '—';
-  field('quality').textContent = !frame ? 'No sample' : frame.hr != null ? 'Synthetic sample' :
+  const lost = frame?.signalLost === true;
+  field('presence').textContent = !frame ? '—' : lost ? 'Unknown' : frame.present ? 'Present' : 'Absent';
+  field('signal-state').textContent = !frame ? 'Ready' : lost ? 'Signal lost' : 'Signal available';
+  field('drop').disabled = !labEnabled || !running || lost;
+  field('restore').disabled = !labEnabled || !running || !lost;
+  field('recovery').textContent = running && lost ? 'Automatic recovery in ' + (session.missingSeconds + 1) + ' s' : '';
+  field('quality').textContent = !frame ? 'No sample' : lost ? 'Signal lost · rates withheld' : frame.hr != null ? 'Synthetic sample' :
     frame.present ? 'Motion · rates withheld' : 'Empty room · rates withheld';
   field('hrline').setAttribute('d', Monitor.trend(frames, 'hr', slots, 58, 96));
   field('rrline').setAttribute('d', Monitor.trend(frames, 'rr', slots, 12, 24));
@@ -199,11 +220,22 @@ function endSession() {
   field('consent').checked = false;
   dispatch('stop');
 }
+function sampleNow() {
+  if (timer !== null) clearInterval(timer);
+  dispatch('tick');
+  timer = setInterval(() => dispatch('tick'), 1000);
+}
+for (const event of ['drop', 'restore']) {
+  field(event).onclick = () => {
+    if (!labEnabled || session.phase !== 'running' || !field('consent').checked || field(event).disabled) return;
+    dispatch(event);
+    sampleNow();
+  };
+}
 field('start').onclick = () => {
   dispatch('start');
   if (session.phase === 'running' && timer === null) {
-    dispatch('tick');
-    timer = setInterval(() => dispatch('tick'), 1000);
+    sampleNow();
   }
 };
 field('pause').onclick = () => dispatch('pause');
@@ -212,7 +244,7 @@ field('consent').onchange = () => field('consent').checked ? draw() : endSession
 field('scenario').onchange = () => {
   stopPlayback();
   selectedSecond = null;
-  session = {...session, scenario:field('scenario').value, history:[]};
+  session = {...session, scenario:field('scenario').value, missingSeconds:0, history:[]};
   draw();
 };
 field('window').onchange = () => { stopPlayback(); draw(); };

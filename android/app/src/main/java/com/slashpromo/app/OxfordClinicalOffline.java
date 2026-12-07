@@ -60,14 +60,21 @@ final class OxfordClinicalOffline {
         return Settings.Global.getInt(context.getContentResolver(),Settings.Global.BOOT_COUNT,-1);
     }
     void accept(String account,int revision,String token) throws Exception {
+        accept(account,revision,token,false);
+    }
+    void accept(String account,int revision,String token,boolean labEnabled) throws Exception {
         if(!account.matches("[a-f0-9]{32}")||revision<1)throw new Exception("Invalid approval");
         long wall=System.currentTimeMillis(),elapsed=SystemClock.elapsedRealtime();
         JSONObject record=new JSONObject().put("account",account).put("revision",revision)
                 .put("wall",wall).put("elapsed",elapsed).put("boot",boot());
+        if (labEnabled) record.put("labEnabled", true);
         MlcAuthorization.write(ticket,MlcCrypto.encrypt(record.toString().getBytes(StandardCharsets.UTF_8),
                 deviceKey(),binding(token)));
     }
     String current(String token) throws Exception {
+        return approval(token).getString("account");
+    }
+    JSONObject approval(String token) throws Exception {
         byte[] bytes=MlcCrypto.decrypt(MlcAuthorization.readBounded(ticket,2048),deviceKey(),binding(token));
         JSONObject state;
         try{state=new JSONObject(new String(bytes,StandardCharsets.UTF_8));}
@@ -81,7 +88,7 @@ final class OxfordClinicalOffline {
         String account=state.getString("account");
         if(!account.matches("[a-f0-9]{32}")||state.getInt("revision")<1)
             throw new Exception("Approval is invalid");
-        return account;
+        return state;
     }
     void revoke(){ticket.delete();}
 }
