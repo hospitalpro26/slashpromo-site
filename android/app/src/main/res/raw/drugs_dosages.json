@@ -1,0 +1,1313 @@
+{
+  "schemaVersion": 1,
+  "audience": "Adults (18+)",
+  "reviewedAt": "2026-12-08",
+  "scope": "Selected adult reference examples from UK guidance and UK/US product information; not a complete formulary or complete disease-management protocols. Verify the local protocol, available formulation, indication, allergies, pregnancy status, organ function and interactions before prescribing. Doses below apply only to their stated indications and patient groups. Source review does not replace individual clinical assessment.",
+  "systems": [
+    {
+      "id": "cardiovascular",
+      "title": "Cardiovascular"
+    },
+    {
+      "id": "endocrine",
+      "title": "Endocrinology & metabolism"
+    },
+    {
+      "id": "respiratory",
+      "title": "Respiratory"
+    },
+    {
+      "id": "gastroenterology",
+      "title": "Gastroenterology"
+    },
+    {
+      "id": "neurology",
+      "title": "Neurology"
+    },
+    {
+      "id": "rheumatology",
+      "title": "Rheumatology & musculoskeletal"
+    },
+    {
+      "id": "allergy",
+      "title": "Allergy & ENT"
+    },
+    {
+      "id": "dermatology",
+      "title": "Dermatology"
+    },
+    {
+      "id": "nephrology",
+      "title": "Renal & urinary"
+    },
+    {
+      "id": "infectious",
+      "title": "Infectious diseases"
+    }
+  ],
+  "sources": [
+    {
+      "id": "amlodipine-label",
+      "title": "DailyMed: amlodipine prescribing information",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=61cb7f91-d1f6-40bd-98a3-c461098a20d9"
+    },
+    {
+      "id": "losartan-label",
+      "title": "DailyMed: losartan prescribing information",
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9501dfaa-c8cf-46d6-8bec-936c4fd8fe03"
+    },
+    {
+      "id": "bisoprolol-smpc",
+      "title": "Bisoprolol 1.25 mg: UK Summary of Product Characteristics",
+      "url": "https://www.medicines.org.uk/emc/product/13281/smpc"
+    },
+    {
+      "id": "atorvastatin-label",
+      "title": "DailyMed: atorvastatin prescribing information",
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e78ba844-97a6-4602-92b6-8190028b826d"
+    },
+    {
+      "id": "metformin-label",
+      "title": "DailyMed: metformin immediate-release prescribing information",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=23aa50c5-28fe-4322-b5c6-1f1c48409b16"
+    },
+    {
+      "id": "empagliflozin-label",
+      "title": "DailyMed: Jardiance prescribing information",
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=942a82a4-cbbd-4e44-9965-8d03f767912b"
+    },
+    {
+      "id": "levothyroxine-label",
+      "title": "DailyMed: levothyroxine prescribing information",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c9f4923e-5625-1d4f-e053-2a95a90aabc9"
+    },
+    {
+      "id": "omeprazole-label",
+      "title": "DailyMed: omeprazole delayed-release capsules, prescribing information",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=96104ea6-c08f-40b5-83f5-d840b317f1fd"
+    },
+    {
+      "id": "nice-cg184",
+      "title": "NICE CG184: adult reflux and dyspepsia",
+      "url": "https://www.nice.org.uk/guidance/cg184/resources/gastrooesophageal-reflux-disease-and-dyspepsia-in-adults-investigation-and-management-pdf-35109812699845"
+    },
+    {
+      "id": "peg-label",
+      "title": "DailyMed: polyethylene glycol 3350 powder, Drug Facts",
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ddc9d2b1-87d8-44fa-bac6-0a7261f33564"
+    },
+    {
+      "id": "sumatriptan-label",
+      "title": "DailyMed: sumatriptan tablets, prescribing information",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1d2cd01c-05e7-44cf-a71d-0f474e826b7e"
+    },
+    {
+      "id": "naproxen-label",
+      "title": "DailyMed: immediate-release naproxen tablets, prescribing information",
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1a2b9a82-5b79-45ee-94ed-7a6f8c8b5170"
+    },
+    {
+      "id": "nice-ng226",
+      "title": "NICE NG226: osteoarthritis management",
+      "url": "https://www.nice.org.uk/guidance/ng226/resources/osteoarthritis-in-over-16s-diagnosis-and-management-pdf-66143839026373"
+    },
+    {
+      "id": "nice-ng219",
+      "title": "NICE NG219: gout diagnosis and management",
+      "url": "https://www.nice.org.uk/guidance/ng219/resources/gout-diagnosis-and-management-pdf-66143783599045"
+    },
+    {
+      "id": "cetirizine-label",
+      "title": "DailyMed: cetirizine 10 mg tablets, Drug Facts",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5b88db38-86ff-9317-e063-6394a90aae8b"
+    },
+    {
+      "id": "clotrimazole-smpc",
+      "title": "Manufacturer SmPC: clotrimazole 1% cream",
+      "url": "https://www.medicines.org.uk/emc/product/102509/smpc"
+    },
+    {
+      "id": "hydrocortisone-smpc",
+      "title": "Manufacturer SmPC: hydrocortisone 1% cream, PL 13606/0191",
+      "url": "https://www.medicines.org.uk/emc/product/14397/smpc"
+    },
+    {
+      "id": "salbutamol-uk",
+      "title": "GSK Ventolin Evohaler 100 micrograms — UK SmPC, revised September 2026",
+      "url": "https://www.medicines.org.uk/emc/product/850/smpc"
+    },
+    {
+      "id": "albuterol-us",
+      "title": "DailyMed — Albuterol sulfate inhalation aerosol prescribing information",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=081b7bbb-6692-4512-b135-863b73bf30a5"
+    },
+    {
+      "id": "prednisolone-smpc",
+      "title": "Strides Prednisolone 5 mg tablets — UK SmPC",
+      "url": "https://www.medicines.org.uk/emc/product/14313/smpc"
+    },
+    {
+      "id": "amoxicillin-label",
+      "title": "DailyMed — Amoxicillin prescribing information",
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7f40b439-d826-4a19-b184-702e9bd5a883"
+    },
+    {
+      "id": "doxycycline-smpc",
+      "title": "Doxycycline 100 mg capsules — UK SmPC, updated March 2026",
+      "url": "https://www.medicines.org.uk/emc/medicine/103815/spc"
+    },
+    {
+      "id": "nitrofurantoin-smpc",
+      "title": "Nitrofurantoin Glenmark 100 mg prolonged-release capsules — UK SmPC, updated September 2026",
+      "url": "https://www.medicines.org.uk/emc/product/102026/smpc"
+    },
+    {
+      "id": "valaciclovir-label",
+      "title": "DailyMed — VALTREX prescribing information",
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f8e0d8f8-cb73-4206-a484-88f5c4fbd719"
+    },
+    {
+      "id": "nice-copd",
+      "title": "NICE NG115 — COPD diagnosis and management",
+      "url": "https://www.nice.org.uk/guidance/ng115/resources/chronic-obstructive-pulmonary%20disease-in-over-16s-diagnosis-and-management-pdf-66141600098245"
+    },
+    {
+      "id": "nice-copd-antibiotics",
+      "title": "NICE NG114 — COPD acute exacerbation antimicrobial prescribing",
+      "url": "https://www.nice.org.uk/guidance/ng114/resources/chronic-obstructive-pulmonary-disease-acuteexacerbation-antimicrobial-prescribing-pdf-66141598418629"
+    },
+    {
+      "id": "nice-pneumonia",
+      "title": "NICE NG250 — Pneumonia diagnosis and management",
+      "url": "https://www.nice.org.uk/guidance/ng250/resources/pneumonia-diagnosis-and-management-pdf-66144010347205"
+    },
+    {
+      "id": "nice-lower-uti",
+      "title": "NICE NG109 — Lower UTI antimicrobial prescribing",
+      "url": "https://www.nice.org.uk/guidance/ng109/resources/urinary-tract-infection-lower-antimicrobial-prescribing-pdf-66141546350533"
+    },
+    {
+      "id": "nhs-shingles",
+      "title": "NHS — Shingles: urgent assessment criteria",
+      "url": "https://www.nhs.uk/conditions/shingles/"
+    }
+  ],
+  "drugs": [
+    {
+      "id": "amlodipine",
+      "name": "Amlodipine",
+      "drugClass": "Dihydropyridine calcium-channel blocker",
+      "summary": "Blood-pressure reduction.",
+      "contraindications": "Hypersensitivity; assess symptomatic hypotension, particularly with severe aortic stenosis.",
+      "interactions": "CYP3A inhibitors may increase exposure. With amlodipine, simvastatin must not exceed 20 mg/day; monitor tacrolimus/ciclosporin levels.",
+      "renal": "Usual starting dose can be used in renal impairment.",
+      "hepatic": "Consider 2.5 mg initially; titrate slowly in severe impairment.",
+      "pregnancy": "Human data are limited; use a pregnancy-specific treatment plan.",
+      "monitoring": "Blood pressure, dizziness and peripheral oedema.",
+      "sourceIds": [
+        "amlodipine-label"
+      ]
+    },
+    {
+      "id": "losartan",
+      "name": "Losartan",
+      "drugClass": "Angiotensin receptor blocker",
+      "summary": "Blood-pressure reduction; selected patients with diabetic nephropathy.",
+      "contraindications": "Hypersensitivity; aliskiren coadministration in diabetes. Correct volume depletion before starting.",
+      "interactions": "Potassium-raising drugs, lithium, NSAIDs and dual renin-angiotensin blockade require review.",
+      "renal": "Monitor creatinine and potassium; renal artery stenosis or volume depletion increases kidney-injury risk.",
+      "hepatic": "Start 25 mg daily in mild/moderate impairment; severe impairment was not studied.",
+      "pregnancy": "Fetal toxicity: stop promptly if pregnancy occurs and arrange an alternative.",
+      "monitoring": "Blood pressure, renal function and potassium.",
+      "sourceIds": [
+        "losartan-label"
+      ]
+    },
+    {
+      "id": "bisoprolol",
+      "name": "Bisoprolol",
+      "drugClass": "Beta-1 selective blocker",
+      "summary": "Carefully titrated therapy for stable chronic systolic heart failure.",
+      "contraindications": "Acute/decompensated heart failure requiring IV inotropes, shock, significant conduction block, symptomatic bradycardia/hypotension or severe asthma.",
+      "interactions": "Review verapamil/diltiazem, antiarrhythmics and other heart-rate-lowering drugs.",
+      "renal": "For heart failure, titrate with particular caution in impairment.",
+      "hepatic": "For heart failure, titrate with particular caution in impairment.",
+      "pregnancy": "Use only if clearly necessary; specialist maternal/fetal monitoring is required.",
+      "monitoring": "Pulse, blood pressure and worsening heart-failure symptoms during titration. Do not withdraw abruptly.",
+      "sourceIds": [
+        "bisoprolol-smpc"
+      ]
+    },
+    {
+      "id": "atorvastatin",
+      "name": "Atorvastatin",
+      "drugClass": "Statin",
+      "summary": "LDL-cholesterol reduction and cardiovascular risk reduction.",
+      "contraindications": "Acute liver failure, decompensated cirrhosis or hypersensitivity.",
+      "interactions": "Strong CYP3A4 inhibitors and several antiviral regimens require avoidance or dose limits; check the full label before co-prescribing.",
+      "renal": "No renal dose adjustment; impaired renal function increases myopathy risk.",
+      "hepatic": "Contraindicated in acute liver failure or decompensated cirrhosis.",
+      "pregnancy": "Discontinue when pregnancy is recognized; exceptional ongoing treatment needs specialist assessment. Breastfeeding is not recommended.",
+      "monitoring": "Lipids; liver enzymes before treatment/as indicated; investigate muscle pain, weakness or dark urine.",
+      "sourceIds": [
+        "atorvastatin-label"
+      ]
+    },
+    {
+      "id": "metformin-ir",
+      "name": "Metformin (immediate release)",
+      "drugClass": "Biguanide",
+      "summary": "Glycaemic treatment alongside nutrition and activity measures.",
+      "contraindications": "eGFR below 30, metabolic acidosis/DKA, or hypersensitivity.",
+      "interactions": "Review alcohol, carbonic anhydrase inhibitors and drugs reducing renal clearance. Contrast procedures may require interruption.",
+      "renal": "Do not initiate at eGFR 30–45; reassess continuation below 45; stop below 30 mL/min/1.73 m².",
+      "hepatic": "Avoid with hepatic impairment because of lactic-acidosis risk.",
+      "pregnancy": "Requires an individualized pregnancy-diabetes plan; human data have not shown a clear birth-defect association.",
+      "monitoring": "Renal function, glycaemia, gastrointestinal tolerance and vitamin B12. Hold during significant hypoxia or restricted intake.",
+      "sourceIds": [
+        "metformin-label"
+      ]
+    },
+    {
+      "id": "empagliflozin",
+      "name": "Empagliflozin",
+      "drugClass": "SGLT2 inhibitor",
+      "summary": "Indication-specific doses for type 2 diabetes and heart failure.",
+      "contraindications": "Hypersensitivity. Not for glycaemic treatment of type 1 diabetes or DKA.",
+      "interactions": "Diuretics increase volume-depletion risk; insulin/sulfonylureas increase hypoglycaemia risk.",
+      "renal": "Glycaemic use is not recommended below eGFR 30; HF/CKD trials excluded eGFR below 20 mL/min/1.73 m² or dialysis. Seek specialist advice at these limits.",
+      "hepatic": "May be used in hepatic impairment under the cited label.",
+      "pregnancy": "Not recommended in second/third trimesters or breastfeeding; arrange an alternative pregnancy plan.",
+      "monitoring": "Monitor renal function, hydration, infection and ketoacidosis. Hold at least 3 days before surgery/prolonged fasting; restart when stable and eating.",
+      "sourceIds": [
+        "empagliflozin-label"
+      ]
+    },
+    {
+      "id": "levothyroxine",
+      "name": "Levothyroxine",
+      "drugClass": "Thyroid hormone replacement",
+      "summary": "Individualized replacement; dose units are micrograms, not milligrams.",
+      "contraindications": "Uncorrected adrenal insufficiency; assess coronary disease/arrhythmia risk before replacement.",
+      "interactions": "Separate iron/calcium and other absorption-interfering medicines by at least 4 hours; review anticoagulants and diabetes medicines.",
+      "renal": "Cited label supplies no fixed renal adjustment; titrate to thyroid tests and clinical response.",
+      "hepatic": "Cited label supplies no fixed hepatic adjustment; individualize replacement.",
+      "pregnancy": "Replacement should continue; requirements may rise and pregnancy-specific monitoring is needed.",
+      "monitoring": "TSH 6–8 weeks after dose changes in primary hypothyroidism; free T4 for central hypothyroidism.",
+      "sourceIds": [
+        "levothyroxine-label"
+      ]
+    },
+    {
+      "id": "omeprazole",
+      "name": "Omeprazole",
+      "drugClass": "Proton pump inhibitor",
+      "summary": "Delayed-release oral formulation; dose and duration depend on the indication.",
+      "contraindications": "PPI hypersensitivity; concomitant rilpivirine-containing products.",
+      "interactions": "Avoid clopidogrel; review warfarin, digoxin, methotrexate and medicines dependent on gastric acidity.",
+      "renal": "No clinically meaningful exposure change reported in chronic renal impairment; remain alert for acute interstitial nephritis.",
+      "hepatic": "Increased exposure. The cited label reduces maintenance of healed erosive oesophagitis to 10 mg daily in hepatic impairment; other regimens require review.",
+      "pregnancy": "Human observational data have not shown increased major-malformation risk; review indication and benefit/risk.",
+      "monitoring": "Review ongoing need; investigate persistent symptoms, diarrhoea or suspected nephritis. Consider magnesium/B12 assessment with prolonged use.",
+      "sourceIds": [
+        "omeprazole-label"
+      ]
+    },
+    {
+      "id": "polyethylene-glycol",
+      "name": "Polyethylene glycol 3350",
+      "drugClass": "Osmotic laxative",
+      "summary": "Powder without added electrolytes for occasional constipation; not bowel-preparation solution.",
+      "contraindications": "Do not self-treat abdominal pain, vomiting or rectal bleeding; assess the cause first.",
+      "interactions": "Review other prescribed medicines. Do not mix with starch-based swallowing thickeners.",
+      "renal": "Kidney disease requires clinician advice and supervision.",
+      "hepatic": "The cited OTC label provides no hepatic dose schedule; review significant liver disease before use.",
+      "pregnancy": "Pregnancy or breastfeeding requires clinician advice.",
+      "monitoring": "Stop for diarrhoea, bleeding or worsening pain; reassess if needed beyond 7 days.",
+      "sourceIds": [
+        "peg-label"
+      ]
+    },
+    {
+      "id": "sumatriptan",
+      "name": "Sumatriptan",
+      "drugClass": "Triptan (5-HT1 agonist)",
+      "summary": "Acute migraine treatment; not prevention.",
+      "contraindications": "Coronary/other vascular disease, stroke/TIA, uncontrolled hypertension, accessory-pathway arrhythmia, hemiplegic/basilar migraine, severe hepatic impairment or hypersensitivity.",
+      "interactions": "No other triptan/ergot within 24 hours or MAO-A inhibitor within 2 weeks; serotonergic medicines increase serotonin-syndrome risk.",
+      "renal": "Renal pharmacokinetics have not been studied in the cited label; individual review required.",
+      "hepatic": "Mild/moderate impairment: maximum single dose 50 mg. Severe impairment: contraindicated.",
+      "pregnancy": "Human data show no clear malformation signal, but animal toxicity exists; individual benefit/risk assessment.",
+      "monitoring": "Assess cardiovascular risk; review chest symptoms, BP, serotonin toxicity and medication-overuse headache.",
+      "sourceIds": [
+        "sumatriptan-label"
+      ]
+    },
+    {
+      "id": "naproxen",
+      "name": "Naproxen (immediate release)",
+      "drugClass": "NSAID",
+      "summary": "Anti-inflammatory analgesic; formulations are not automatically interchangeable.",
+      "contraindications": "NSAID hypersensitivity or aspirin-triggered allergic/asthmatic reaction; CABG surgery. Avoid active GI bleeding and high-risk cardiovascular disease.",
+      "interactions": "Avoid duplicate NSAIDs. Anticoagulants/antiplatelets/SSRIs increase bleeding; ACE inhibitors/ARBs/diuretics increase renal risk. Review lithium and methotrexate.",
+      "renal": "Not recommended if creatinine clearance <30 mL/min; correct dehydration and monitor renal function.",
+      "hepatic": "Use the lowest effective dose; caution with impairment and stop for hepatic injury.",
+      "pregnancy": "Avoid from about 30 weeks; from 20 weeks use only if necessary under clinician supervision because of fetal renal risk.",
+      "monitoring": "BP, oedema, GI bleeding, renal function; CBC/chemistry with prolonged therapy.",
+      "sourceIds": [
+        "naproxen-label"
+      ]
+    },
+    {
+      "id": "cetirizine",
+      "name": "Cetirizine",
+      "drugClass": "H1 antihistamine",
+      "summary": "Oral relief of allergic nasal and eye symptoms.",
+      "contraindications": "Allergy to cetirizine, ingredients or hydroxyzine-containing antihistamines.",
+      "interactions": "Alcohol, sedatives and tranquillisers can worsen drowsiness; caution driving.",
+      "renal": "Clinician must determine a suitable dose in kidney disease; this OTC label supplies no adjustment table.",
+      "hepatic": "Clinician must determine a suitable dose in liver disease.",
+      "pregnancy": "Seek clinician advice in pregnancy; the cited OTC label does not recommend use during breastfeeding.",
+      "monitoring": "Drowsiness, response and hypersensitivity; adults aged 65+ should seek dosing advice.",
+      "sourceIds": [
+        "cetirizine-label"
+      ]
+    },
+    {
+      "id": "clotrimazole-cream",
+      "name": "Clotrimazole 1% cream",
+      "drugClass": "Topical imidazole antifungal",
+      "summary": "Skin formulation for susceptible fungal infections.",
+      "contraindications": "Hypersensitivity; this cream is not a treatment for scalp or nail infection.",
+      "interactions": "May weaken latex contraceptives; use alternative precautions for at least 5 days after use when relevant.",
+      "renal": "No renal adjustment schedule is specified for topical use in the cited SmPC; systemic absorption is minimal.",
+      "hepatic": "No hepatic adjustment schedule is specified for topical use in the cited SmPC.",
+      "pregnancy": "May be used under physician/midwife supervision; the cited SmPC permits lactation use.",
+      "monitoring": "Review response and local irritation; seek urgent help for systemic hypersensitivity. Cream-contaminated fabrics increase fire risk.",
+      "sourceIds": [
+        "clotrimazole-smpc"
+      ]
+    },
+    {
+      "id": "hydrocortisone-cream",
+      "name": "Hydrocortisone 1% cream",
+      "drugClass": "Mild topical corticosteroid",
+      "summary": "Short-course treatment of local inflammatory dermatitis.",
+      "contraindications": "This product: allergy, acne, broken/infected skin, eyes, face or anogenital application.",
+      "interactions": "None known in the cited SmPC; avoid occlusion, which increases systemic absorption.",
+      "renal": "No renal adjustment schedule is specified for this topical product; avoid excessive or large-area use.",
+      "hepatic": "No hepatic adjustment schedule is specified for this topical product; systemic absorption rises with misuse.",
+      "pregnancy": "Medical advice required. During breastfeeding do not apply to the chest.",
+      "monitoring": "Review nonresponse, skin thinning, spreading infection, rebound or visual disturbance. Keep treated fabrics away from flames.",
+      "sourceIds": [
+        "hydrocortisone-smpc"
+      ]
+    },
+    {
+      "id": "salbutamol",
+      "name": "Salbutamol (albuterol)",
+      "drugClass": "Short-acting beta-2 agonist",
+      "summary": "Rescue bronchodilator; inhaler strength and device matter.",
+      "contraindications": "Product hypersensitivity. Stop and reassess paradoxical bronchospasm.",
+      "interactions": "Non-selective beta-blockers may oppose bronchodilation. Diuretics, steroids and xanthines can increase hypokalaemia risk.",
+      "renal": "Use caution with high doses in renal impairment; a fixed renal adjustment is not established in the cited inhaled label.",
+      "hepatic": "Hepatic pharmacokinetics were not evaluated in the cited label; assess individually.",
+      "pregnancy": "Use only after maternal benefit–risk assessment; do not withhold necessary management of maternal airway disease.",
+      "monitoring": "Inhaler technique, symptom response, pulse; potassium when high-dose treatment or relevant risk factors are present.",
+      "sourceIds": [
+        "salbutamol-uk",
+        "albuterol-us"
+      ]
+    },
+    {
+      "id": "prednisolone",
+      "name": "Prednisolone",
+      "drugClass": "Systemic corticosteroid",
+      "summary": "Short courses reduce inflammation during selected COPD exacerbations.",
+      "contraindications": "Hypersensitivity; untreated systemic infection; ocular herpes simplex under the cited SmPC.",
+      "interactions": "CYP3A inhibitors increase exposure; enzyme inducers reduce effect. Review NSAIDs, anticoagulants and live vaccines.",
+      "renal": "Caution in renal insufficiency; monitor blood pressure and fluid retention. Systemic sclerosis carries renal-crisis risk.",
+      "hepatic": "Effects may increase with impaired hepatic function; monitor closely.",
+      "pregnancy": "Use when benefit outweighs risk; repeated/prolonged treatment needs obstetric review.",
+      "monitoring": "Glucose, blood pressure, mood, infection and fluid retention. Withdrawal planning depends on prior steroid exposure.",
+      "sourceIds": [
+        "prednisolone-smpc"
+      ]
+    },
+    {
+      "id": "amoxicillin",
+      "name": "Amoxicillin",
+      "drugClass": "Aminopenicillin antibiotic",
+      "summary": "For susceptible bacterial infections; select by infection and local resistance.",
+      "contraindications": "Previous serious hypersensitivity to amoxicillin or other beta-lactams.",
+      "interactions": "Monitor INR with oral anticoagulants. Allopurinol increases rash risk; probenecid increases exposure.",
+      "renal": "For severe impairment: GFR 10–30 mL/min, 250–500 mg every 12 hours; below 10, every 24 hours, according to severity. Dialysis requires a separate schedule. Avoid 875-mg tablets below GFR 30.",
+      "hepatic": "The cited label gives no specific hepatic dose adjustment; assess liver disease and monitor when indicated.",
+      "pregnancy": "Prescribe when clearly needed after clinical assessment.",
+      "monitoring": "Allergy, severe rash, significant diarrhoea, renal function; INR if anticoagulated.",
+      "sourceIds": [
+        "amoxicillin-label"
+      ]
+    },
+    {
+      "id": "doxycycline",
+      "name": "Doxycycline",
+      "drugClass": "Tetracycline antibiotic",
+      "summary": "Oral antibacterial; the regimen depends on the infection.",
+      "contraindications": "Tetracycline allergy. The cited UK product contraindicates use in pregnancy and breastfeeding.",
+      "interactions": "Separate from iron, zinc, bismuth and metal-containing antacids. Review warfarin, enzyme-inducing antiepileptics and systemic retinoids.",
+      "renal": "No routine dose reduction at usual doses, including renal impairment, under the cited SmPC.",
+      "hepatic": "Use cautiously with hepatic impairment or other hepatotoxic medicines.",
+      "pregnancy": "Avoid in pregnancy for these routine respiratory indications; use a suitable alternative. UK label also contraindicates lactation.",
+      "monitoring": "Photosensitivity, swallowing pain, severe diarrhoea/rash; INR if taking warfarin. Swallow with plenty of water while upright, well before bed.",
+      "sourceIds": [
+        "doxycycline-smpc"
+      ]
+    },
+    {
+      "id": "nitrofurantoin",
+      "name": "Nitrofurantoin",
+      "drugClass": "Urinary antibacterial",
+      "summary": "Lower-UTI treatment; unsuitable for suspected pyelonephritis or systemic infection.",
+      "contraindications": "Nitrofuran allergy, G6PD deficiency, acute porphyria, pregnancy at term/labour; renal restrictions apply.",
+      "interactions": "Magnesium trisilicate reduces absorption; probenecid reduces excretion. Urine alkalinising agents may reduce activity.",
+      "renal": "Routine use requires eGFR at least 45 mL/min/1.73 m². A short course at 30–44 is exceptional, for resistant lower-UTI pathogens after benefit–risk review.",
+      "hepatic": "Use cautiously in liver disease; stop if hepatitis or unexplained hepatic toxicity develops.",
+      "pregnancy": "This condition entry is for nonpregnant women. Pregnancy requires a different assessment/course; avoid at term and during delivery.",
+      "monitoring": "Renal function, new cough/breathlessness, jaundice, neuropathy or haemolysis. Take with food or milk.",
+      "sourceIds": [
+        "nitrofurantoin-smpc",
+        "nice-lower-uti"
+      ]
+    },
+    {
+      "id": "valaciclovir",
+      "name": "Valaciclovir (valacyclovir)",
+      "drugClass": "Antiviral",
+      "summary": "Oral aciclovir prodrug.",
+      "contraindications": "Serious allergy to valaciclovir, aciclovir or formulation components.",
+      "interactions": "Review nephrotoxic co-medication; maintain hydration.",
+      "renal": "For zoster: CrCl 30–49 mL/min: 1 g every 12 hours; 10–29: 1 g every 24 hours; below 10: 500 mg every 24 hours. Give the scheduled haemodialysis-day dose after dialysis.",
+      "hepatic": "No dose modification recommended for cirrhosis in the cited label.",
+      "pregnancy": "Available data show no identified major-birth-defect signal; other pregnancy outcome data are insufficient. Assess individually.",
+      "monitoring": "Renal function, hydration, confusion or other neurological toxicity.",
+      "sourceIds": [
+        "valaciclovir-label"
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "id": "hypertension",
+      "systemId": "cardiovascular",
+      "name": "Hypertension",
+      "aliases": [
+        "high blood pressure",
+        "HTN"
+      ],
+      "overview": "Selected oral options for ongoing adult blood-pressure treatment; choose according to comorbidity and the local hypertension pathway.",
+      "approach": [
+        "Confirm the indication and individualized blood-pressure goal.",
+        "These are alternative or combined options selected by the treating clinician, not a mandatory combination."
+      ],
+      "redFlags": [
+        "This entry does not cover hypertensive emergencies."
+      ],
+      "sourceIds": [
+        "amlodipine-label",
+        "losartan-label"
+      ],
+      "regimens": [
+        {
+          "drugId": "amlodipine",
+          "role": "Oral blood-pressure lowering option",
+          "dose": "Start 5 mg; consider 2.5 mg in frail/older adults or hepatic impairment.",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "Ongoing, with review",
+          "maxDose": "10 mg/day",
+          "notes": [
+            "Usually allow 7–14 days between titration steps."
+          ],
+          "sourceIds": [
+            "amlodipine-label"
+          ]
+        },
+        {
+          "drugId": "losartan",
+          "role": "ARB option when appropriate",
+          "dose": "Start 50 mg; consider 25 mg with volume depletion or mild/moderate hepatic impairment.",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "Ongoing, with review",
+          "maxDose": "100 mg/day",
+          "notes": [
+            "Increase according to blood-pressure response; check renal function and potassium."
+          ],
+          "sourceIds": [
+            "losartan-label"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stable-hfref",
+      "systemId": "cardiovascular",
+      "name": "Stable heart failure with reduced ejection fraction",
+      "aliases": [
+        "HFrEF",
+        "systolic heart failure"
+      ],
+      "overview": "Selected doses within a broader heart-failure plan; this is not a complete disease-modifying regimen.",
+      "approach": [
+        "Start beta-blockade only when clinically stable; use specialist-led titration.",
+        "Review all other indicated heart-failure medicines and fluid status."
+      ],
+      "redFlags": [
+        "Acute decompensation, shock or symptomatic bradycardia requires reassessment; do not initiate the stable titration schedule."
+      ],
+      "sourceIds": [
+        "bisoprolol-smpc",
+        "empagliflozin-label"
+      ],
+      "regimens": [
+        {
+          "drugId": "bisoprolol",
+          "role": "Evidence-based beta-blocker option; UK product-label schedule",
+          "dose": "1.25 mg daily for 1 week → 2.5 mg for 1 week → 3.75 mg for 1 week → 5 mg for 4 weeks → 7.5 mg for 4 weeks → 10 mg maintenance, only as tolerated.",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "Long-term; supervised titration",
+          "maxDose": "10 mg/day",
+          "notes": [
+            "Reduce or delay titration if hypotension, bradycardia or worsening failure occurs."
+          ],
+          "sourceIds": [
+            "bisoprolol-smpc"
+          ]
+        },
+        {
+          "drugId": "empagliflozin",
+          "role": "Heart-failure indication",
+          "dose": "10 mg",
+          "route": "Oral",
+          "frequency": "Once daily in the morning",
+          "duration": "Ongoing, with review",
+          "maxDose": "10 mg/day for this indication",
+          "notes": [
+            "Check renal eligibility and the interruption advice in the drug entry."
+          ],
+          "sourceIds": [
+            "empagliflozin-label"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dyslipidaemia",
+      "systemId": "cardiovascular",
+      "name": "Dyslipidaemia",
+      "aliases": [
+        "hyperlipidaemia",
+        "high cholesterol"
+      ],
+      "overview": "Label-based lipid-lowering dose range; cardiovascular-risk guidelines determine the appropriate statin intensity.",
+      "approach": [
+        "Assess cardiovascular risk, secondary causes and interacting medicines."
+      ],
+      "redFlags": [
+        "New severe muscle symptoms or dark urine require prompt assessment."
+      ],
+      "sourceIds": [
+        "atorvastatin-label"
+      ],
+      "regimens": [
+        {
+          "drugId": "atorvastatin",
+          "role": "Statin option",
+          "dose": "Start 10–20 mg; 40 mg may be used when LDL reduction greater than 45% is needed.",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "Ongoing, with review",
+          "maxDose": "80 mg/day; interactions may require a lower limit",
+          "notes": [
+            "Reassess LDL as early as 4 weeks and adjust if needed."
+          ],
+          "sourceIds": [
+            "atorvastatin-label"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "type-2-diabetes",
+      "systemId": "endocrine",
+      "name": "Type 2 diabetes mellitus",
+      "aliases": [
+        "T2DM",
+        "diabetes"
+      ],
+      "overview": "Selected oral medicines; individualize by glycaemia, cardiovascular/kidney disease, tolerability and local guidance.",
+      "approach": [
+        "Assess renal function and medication risks before selecting treatment.",
+        "This entry does not cover insulin initiation or diabetic emergencies."
+      ],
+      "redFlags": [
+        "Suspected ketoacidosis or lactic acidosis needs urgent assessment."
+      ],
+      "sourceIds": [
+        "metformin-label",
+        "empagliflozin-label"
+      ],
+      "regimens": [
+        {
+          "drugId": "metformin-ir",
+          "role": "Immediate-release oral option",
+          "dose": "500 mg twice daily or 850 mg once daily with meals; increase by 500 mg weekly or 850 mg every 2 weeks as tolerated.",
+          "route": "Oral",
+          "frequency": "Divided doses with meals",
+          "duration": "Ongoing, with review",
+          "maxDose": "2550 mg/day under the cited immediate-release label",
+          "notes": [
+            "Do not apply this maximum to extended-release formulations."
+          ],
+          "sourceIds": [
+            "metformin-label"
+          ]
+        },
+        {
+          "drugId": "empagliflozin",
+          "role": "Type 2 diabetes glycaemic indication",
+          "dose": "10 mg; may increase to 25 mg if tolerated and more glycaemic control is needed.",
+          "route": "Oral",
+          "frequency": "Once daily in the morning",
+          "duration": "Ongoing, with review",
+          "maxDose": "25 mg/day for glycaemic control",
+          "notes": [
+            "Apply surgical/fasting interruption guidance in the drug entry and full label."
+          ],
+          "sourceIds": [
+            "empagliflozin-label"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "primary-hypothyroidism",
+      "systemId": "endocrine",
+      "name": "Primary hypothyroidism",
+      "aliases": [
+        "underactive thyroid"
+      ],
+      "overview": "Individualized hormone replacement after confirming the diagnosis.",
+      "approach": [
+        "Assess age, cardiac disease, adrenal insufficiency and interacting medicines before choosing a starting dose."
+      ],
+      "redFlags": [
+        "This oral regimen does not cover myxoedema coma."
+      ],
+      "sourceIds": [
+        "levothyroxine-label"
+      ],
+      "regimens": [
+        {
+          "drugId": "levothyroxine",
+          "role": "Thyroid replacement",
+          "dose": "Full replacement is approximately 1.6 micrograms/kg/day. Use a lower starting dose for older adults, cardiac disease or atrial-fibrillation risk.",
+          "route": "Oral",
+          "frequency": "Once daily, 30–60 minutes before breakfast",
+          "duration": "Usually long-term; titrate to response",
+          "maxDose": "No universal maximum; unusually high requirements need reassessment",
+          "notes": [
+            "Adjust by 12.5–25 micrograms every 4–6 weeks; slower 6–8-week titration for cardiac risk."
+          ],
+          "sourceIds": [
+            "levothyroxine-label"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reflux",
+      "systemId": "gastroenterology",
+      "name": "Symptomatic gastro-oesophageal reflux",
+      "aliases": [
+        "GERD",
+        "GORD",
+        "heartburn"
+      ],
+      "overview": "Initial adult symptom-control regimen; persistent or alarm symptoms require investigation.",
+      "approach": [
+        "Address weight, smoking, meal timing and personal triggers.",
+        "Review treatment response and use the lowest effective ongoing treatment."
+      ],
+      "redFlags": [
+        "Significant GI bleeding requires same-day specialist assessment.",
+        "Unexplained or treatment-resistant symptoms need reassessment."
+      ],
+      "sourceIds": [
+        "nice-cg184",
+        "omeprazole-label"
+      ],
+      "regimens": [
+        {
+          "drugId": "omeprazole",
+          "role": "Initial acid suppression",
+          "dose": "20 mg",
+          "route": "Oral",
+          "frequency": "Once daily before food",
+          "duration": "Up to 4 weeks for symptomatic GERD in the cited US label",
+          "maxDose": "20 mg/day in this initial regimen; review before escalation",
+          "notes": [
+            "Swallow delayed-release granules intact.",
+            "NICE allows a 4- or 8-week full-dose PPI course for confirmed GORD."
+          ],
+          "sourceIds": [
+            "omeprazole-label",
+            "nice-cg184"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "duodenal-ulcer",
+      "systemId": "gastroenterology",
+      "name": "Active duodenal ulcer",
+      "aliases": [
+        "peptic ulcer",
+        "duodenal ulcer disease"
+      ],
+      "overview": "Ulcer healing must be combined with assessment of H. pylori and NSAID exposure.",
+      "approach": [
+        "Test for H. pylori and arrange a complete eradication regimen if positive; PPI alone does not eradicate infection.",
+        "Review NSAIDs and stop where possible; NSAID-associated ulcers follow a separate treatment course."
+      ],
+      "redFlags": [
+        "Acute GI bleeding requires urgent assessment."
+      ],
+      "sourceIds": [
+        "nice-cg184",
+        "omeprazole-label"
+      ],
+      "regimens": [
+        {
+          "drugId": "omeprazole",
+          "role": "Acid suppression for healing",
+          "dose": "20 mg",
+          "route": "Oral",
+          "frequency": "Once daily before food",
+          "duration": "4 weeks; clinician may extend another 4 weeks if needed",
+          "maxDose": "20 mg/day for this ulcer-healing regimen",
+          "notes": [
+            "H. pylori antibiotic combinations are outside this starter entry."
+          ],
+          "sourceIds": [
+            "omeprazole-label"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "occasional-constipation",
+      "systemId": "gastroenterology",
+      "name": "Occasional constipation",
+      "aliases": [
+        "constipation",
+        "hard stools"
+      ],
+      "overview": "Short-term adult OTC regimen after excluding concerning symptoms.",
+      "approach": [
+        "Review causes and medicines; do not continue unexplained laxative use indefinitely.",
+        "Use the exact PEG 3350 formulation without added electrolytes."
+      ],
+      "redFlags": [
+        "Rectal bleeding, worsening abdominal pain or vomiting require assessment."
+      ],
+      "sourceIds": [
+        "peg-label"
+      ],
+      "regimens": [
+        {
+          "drugId": "polyethylene-glycol",
+          "role": "Osmotic laxative",
+          "dose": "17 g dissolved fully in 120–240 mL beverage",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "No more than 7 days without clinician review",
+          "maxDose": "17 g/day under this OTC regimen",
+          "notes": [
+            "Do not swallow clumps or combine with starch-based thickeners."
+          ],
+          "sourceIds": [
+            "peg-label"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acute-migraine",
+      "systemId": "neurology",
+      "name": "Migraine — acute attack",
+      "aliases": [
+        "migraine with aura",
+        "migraine without aura"
+      ],
+      "overview": "For an established migraine diagnosis; exclude other neurological causes when presentation is atypical.",
+      "approach": [
+        "Select treatment after cardiovascular and medication review.",
+        "Frequent attacks require review for preventive treatment."
+      ],
+      "redFlags": [
+        "New neurological symptoms or suspected stroke require emergency assessment, not repeat triptan dosing."
+      ],
+      "sourceIds": [
+        "sumatriptan-label"
+      ],
+      "regimens": [
+        {
+          "drugId": "sumatriptan",
+          "role": "Acute oral treatment",
+          "dose": "25–100 mg per dose",
+          "route": "Oral",
+          "frequency": "One dose; repeat after at least 2 hours only if some initial response",
+          "duration": "Single attack; not daily prophylaxis",
+          "maxDose": "200 mg in 24 hours; hepatic single-dose limit 50 mg",
+          "notes": [
+            "These limits apply to tablets alone; review combined injection/tablet use separately."
+          ],
+          "sourceIds": [
+            "sumatriptan-label"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "osteoarthritis",
+      "systemId": "rheumatology",
+      "name": "Osteoarthritis — pain treatment",
+      "aliases": [
+        "OA",
+        "degenerative joint disease"
+      ],
+      "overview": "Medicines support exercise and function; oral NSAIDs are not the first step for everyone.",
+      "approach": [
+        "Use therapeutic exercise and weight management where relevant.",
+        "For knee OA use a topical NSAID first; consider oral therapy if topical treatment is ineffective or unsuitable.",
+        "Assess GI, renal and cardiovascular risk and offer gastroprotection with an oral NSAID."
+      ],
+      "redFlags": [
+        "A hot swollen joint needs assessment for an alternative diagnosis; suspected septic arthritis needs urgent referral."
+      ],
+      "sourceIds": [
+        "nice-ng226",
+        "nice-ng219",
+        "naproxen-label"
+      ],
+      "regimens": [
+        {
+          "drugId": "naproxen",
+          "role": "Oral option when appropriate",
+          "dose": "250–500 mg",
+          "route": "Oral",
+          "frequency": "Twice daily",
+          "duration": "Lowest effective dose for the shortest necessary time",
+          "maxDose": "Usual regimen up to 1,000 mg/day; higher dosing requires individual review of the full label",
+          "notes": [
+            "Avoid combining with another NSAID."
+          ],
+          "sourceIds": [
+            "naproxen-label",
+            "nice-ng226"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gout-flare",
+      "systemId": "rheumatology",
+      "name": "Acute gout flare",
+      "aliases": [
+        "gout",
+        "podagra"
+      ],
+      "overview": "Choose anti-inflammatory treatment based on comorbidities; this entry is not long-term urate lowering.",
+      "approach": [
+        "NSAID, colchicine or a short oral corticosteroid course are options; select one appropriate pathway.",
+        "Consider PPI protection with an NSAID and arrange follow-up for urate-lowering therapy."
+      ],
+      "redFlags": [
+        "Suspected septic arthritis requires immediate referral; do not assume every red swollen joint is gout."
+      ],
+      "sourceIds": [
+        "nice-ng219",
+        "naproxen-label"
+      ],
+      "regimens": [
+        {
+          "drugId": "naproxen",
+          "role": "One NSAID option",
+          "dose": "750 mg initially, then 250 mg",
+          "route": "Oral",
+          "frequency": "Initial dose once, then every 8 hours",
+          "duration": "Until the flare subsides; reassess persistent symptoms",
+          "maxDose": "Follow this loading/maintenance schedule; do not add other NSAIDs",
+          "notes": [
+            "Use immediate-release naproxen, not a substituted naproxen-sodium or delayed-release schedule."
+          ],
+          "sourceIds": [
+            "naproxen-label"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "allergic-rhinitis",
+      "systemId": "allergy",
+      "name": "Allergic rhinitis — symptom relief",
+      "aliases": [
+        "hay fever",
+        "nasal allergy"
+      ],
+      "overview": "Relief of sneezing, rhinorrhoea, itching and watery eyes.",
+      "approach": [
+        "Choose treatment according to symptom burden and assess sedation risk.",
+        "Older adults and people with liver/kidney disease need individual dosing advice."
+      ],
+      "redFlags": [
+        "Stop and seek immediate help for an allergic reaction to the medicine."
+      ],
+      "sourceIds": [
+        "cetirizine-label"
+      ],
+      "regimens": [
+        {
+          "drugId": "cetirizine",
+          "role": "Oral antihistamine",
+          "dose": "10 mg (5 mg may suffice for mild symptoms)",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "During symptoms; review persistent symptoms",
+          "maxDose": "10 mg in 24 hours under this label",
+          "notes": [
+            "Avoid alcohol and assess drowsiness before driving."
+          ],
+          "sourceIds": [
+            "cetirizine-label"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tinea-skin",
+      "systemId": "dermatology",
+      "name": "Tinea corporis / pedis — localised skin infection",
+      "aliases": [
+        "ringworm",
+        "athlete's foot",
+        "tinea"
+      ],
+      "overview": "Topical treatment applies to skin; scalp and nail disease need a different assessment.",
+      "approach": [
+        "Confirm the diagnosis and keep affected skin clean and dry.",
+        "Dry carefully between toes before application."
+      ],
+      "redFlags": [
+        "Reassess persistent disease or marked irritation; systemic allergic symptoms need urgent help."
+      ],
+      "sourceIds": [
+        "clotrimazole-smpc"
+      ],
+      "regimens": [
+        {
+          "drugId": "clotrimazole-cream",
+          "role": "Topical antifungal",
+          "dose": "Thin layer of 1% cream",
+          "route": "Topical skin",
+          "frequency": "2–3 times daily",
+          "duration": "At least 1 month for dermatophyte infection per cited UK product",
+          "maxDose": "Thin application only; no numeric daily maximum specified",
+          "notes": [
+            "Not for scalp or nails. Follow the locally supplied formulation's instructions."
+          ],
+          "sourceIds": [
+            "clotrimazole-smpc"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "localised-dermatitis",
+      "systemId": "dermatology",
+      "name": "Localised mild dermatitis / eczema",
+      "aliases": [
+        "eczema",
+        "contact dermatitis",
+        "irritant dermatitis"
+      ],
+      "overview": "Short-course mild topical steroid for appropriate noninfected skin.",
+      "approach": [
+        "Confirm the rash is inflammatory and not an untreated infection.",
+        "Use sparingly and review if it fails to improve."
+      ],
+      "redFlags": [
+        "Spreading infection, marked worsening or visual disturbance needs prompt review."
+      ],
+      "sourceIds": [
+        "hydrocortisone-smpc"
+      ],
+      "regimens": [
+        {
+          "drugId": "hydrocortisone-cream",
+          "role": "Short-course anti-inflammatory",
+          "dose": "Sparing, even layer of 1% cream",
+          "route": "Topical skin",
+          "frequency": "Once or twice daily",
+          "duration": "Maximum 7 days for this product before review",
+          "maxDose": "No numeric gram maximum specified; limit area and avoid occlusion",
+          "notes": [
+            "This cited product excludes face, anogenital skin, eyes and broken/infected skin."
+          ],
+          "sourceIds": [
+            "hydrocortisone-smpc"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bronchospasm-rescue",
+      "systemId": "respiratory",
+      "name": "Reversible bronchospasm: rescue inhaler",
+      "aliases": [
+        "wheeze",
+        "salbutamol",
+        "albuterol"
+      ],
+      "overview": "Example rescue dosing for an adult using a 100-microgram-per-actuation salbutamol inhaler; not a severe-attack protocol.",
+      "approach": [
+        "Check diagnosis, inhaler technique and response.",
+        "For asthma, salbutamol must not be the only treatment: provide an appropriate inhaled-corticosteroid-containing plan."
+      ],
+      "redFlags": [
+        "Poor response, worsening breathlessness or short-lived relief needs urgent assessment."
+      ],
+      "sourceIds": [
+        "salbutamol-uk"
+      ],
+      "regimens": [
+        {
+          "drugId": "salbutamol",
+          "role": "Rescue, when prescribed in the airway-management plan",
+          "dose": "1–2 inhalations (100–200 micrograms)",
+          "route": "Oral inhalation via 100-microgram-per-actuation metered-dose inhaler",
+          "frequency": "As needed; do not exceed the product limit",
+          "duration": "As needed with review of control",
+          "maxDose": "8 inhalations in 24 hours for this product’s on-demand use",
+          "notes": [
+            "This limit is not an emergency nebulisation or severe-exacerbation regimen."
+          ],
+          "sourceIds": [
+            "salbutamol-uk"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "copd-exacerbation",
+      "systemId": "respiratory",
+      "name": "COPD exacerbation",
+      "aliases": [
+        "AECOPD",
+        "acute exacerbation of COPD"
+      ],
+      "overview": "Assess severity and exclude pneumonia, heart failure or sepsis; medication choices depend on the presentation.",
+      "approach": [
+        "Optimise short-acting bronchodilator delivery and assess oxygenation; severe illness needs hospital care.",
+        "Consider antibiotics using sputum changes, severity, previous cultures and resistance risk. The two antibiotic options below are alternatives, not a routine combination."
+      ],
+      "redFlags": [
+        "Cardiorespiratory failure, suspected sepsis, rapid deterioration or inability to take oral treatment."
+      ],
+      "sourceIds": [
+        "nice-copd",
+        "nice-copd-antibiotics"
+      ],
+      "regimens": [
+        {
+          "drugId": "prednisolone",
+          "role": "Systemic steroid when clinically indicated",
+          "dose": "30 mg",
+          "route": "Oral",
+          "frequency": "Once daily, preferably in the morning with food",
+          "duration": "5 days",
+          "maxDose": "30 mg/day in this NICE regimen; not a universal steroid ceiling",
+          "notes": [
+            "Assess previous/repeated steroid use before deciding how to stop."
+          ],
+          "sourceIds": [
+            "nice-copd",
+            "prednisolone-smpc"
+          ]
+        },
+        {
+          "drugId": "amoxicillin",
+          "role": "One NICE oral antibiotic option when antibiotics are indicated",
+          "dose": "500 mg",
+          "route": "Oral",
+          "frequency": "Three times daily",
+          "duration": "5 days",
+          "maxDose": "This regimen totals 1.5 g/day; not a universal maximum",
+          "notes": [
+            "Select using local resistance, allergy and renal function; reassess if not improving within 2–3 days."
+          ],
+          "sourceIds": [
+            "nice-copd-antibiotics"
+          ]
+        },
+        {
+          "drugId": "doxycycline",
+          "role": "Alternative NICE oral antibiotic option",
+          "dose": "200 mg on day 1, then 100 mg on days 2–5",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "5 days total",
+          "maxDose": "200 mg on day 1, then 100 mg/day in this regimen",
+          "notes": [
+            "Not for pregnancy; use local susceptibility and patient factors."
+          ],
+          "sourceIds": [
+            "nice-copd-antibiotics"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "community-pneumonia-low-severity",
+      "systemId": "respiratory",
+      "name": "Community-acquired pneumonia: low severity",
+      "aliases": [
+        "CAP",
+        "pneumonia"
+      ],
+      "overview": "Adult low-severity community-acquired pneumonia only; severity assessment determines care setting.",
+      "approach": [
+        "Use clinical judgement and a validated severity assessment; account for comorbidity and local resistance.",
+        "The antibiotics below are alternatives. Review at 5 days; extend only when clinical instability or microbiology justifies it."
+      ],
+      "redFlags": [
+        "Sepsis, hypoxaemia, hypotension, confusion, inability to drink or rapid deterioration."
+      ],
+      "sourceIds": [
+        "nice-pneumonia"
+      ],
+      "regimens": [
+        {
+          "drugId": "amoxicillin",
+          "role": "NICE first-line oral option for low-severity CAP",
+          "dose": "500 mg",
+          "route": "Oral",
+          "frequency": "Three times daily",
+          "duration": "5 days, then assess stability",
+          "maxDose": "1.5 g/day in this example; higher doses may be prescribed under guidance",
+          "notes": [
+            "Renal impairment may require adjustment."
+          ],
+          "sourceIds": [
+            "nice-pneumonia"
+          ]
+        },
+        {
+          "drugId": "doxycycline",
+          "role": "NICE alternative when penicillin allergy or amoxicillin unsuitable",
+          "dose": "200 mg on day 1, then 100 mg on days 2–5",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "5 days total",
+          "maxDose": "200 mg on day 1, then 100 mg/day in this regimen",
+          "notes": [
+            "Avoid during pregnancy; this is not a severe-pneumonia regimen."
+          ],
+          "sourceIds": [
+            "nice-pneumonia"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uncomplicated-cystitis-women",
+      "systemId": "nephrology",
+      "name": "Uncomplicated cystitis: nonpregnant adult women",
+      "aliases": [
+        "lower UTI",
+        "urinary tract infection"
+      ],
+      "overview": "Symptomatic lower UTI in nonpregnant adult women; exclude upper-tract or complicated infection.",
+      "approach": [
+        "Use prior culture, recent antibiotics and local resistance to choose treatment.",
+        "Reassess if symptoms worsen or fail to start improving within 48 hours."
+      ],
+      "redFlags": [
+        "Fever, flank pain, vomiting, sepsis features, pregnancy or suspected complicated infection need a different pathway."
+      ],
+      "sourceIds": [
+        "nice-lower-uti"
+      ],
+      "regimens": [
+        {
+          "drugId": "nitrofurantoin",
+          "role": "NICE first-choice option when renal function permits",
+          "dose": "100 mg modified-release capsule",
+          "route": "Oral",
+          "frequency": "Twice daily with food",
+          "duration": "3 days under NICE guidance for this population",
+          "maxDose": "200 mg/day for this modified-release regimen",
+          "notes": [
+            "Require eGFR at least 45 mL/min/1.73 m² for routine use.",
+            "NICE’s 3-day course differs from the cited UK product’s licensed 7-day course; follow the applicable local protocol and product label.",
+            "Do not substitute a 100-mg immediate-release capsule on this schedule."
+          ],
+          "sourceIds": [
+            "nice-lower-uti",
+            "nitrofurantoin-smpc"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "herpes-zoster",
+      "systemId": "infectious",
+      "name": "Herpes zoster: immunocompetent adult",
+      "aliases": [
+        "shingles",
+        "varicella zoster"
+      ],
+      "overview": "Uncomplicated adult shingles; assess suitability for oral treatment.",
+      "approach": [
+        "Start treatment promptly; assess renal function and maintain hydration."
+      ],
+      "redFlags": [
+        "Eye or nose rash, visual changes, pregnancy or major immunosuppression needs urgent assessment. Disseminated disease is outside this oral-treatment example."
+      ],
+      "sourceIds": [
+        "valaciclovir-label",
+        "nhs-shingles"
+      ],
+      "regimens": [
+        {
+          "drugId": "valaciclovir",
+          "role": "Oral antiviral",
+          "dose": "1 g",
+          "route": "Oral",
+          "frequency": "Every 8 hours when CrCl is at least 50 mL/min",
+          "duration": "7 days",
+          "maxDose": "3 g/day in this regimen",
+          "notes": [
+            "Adjust for renal impairment. Greatest efficacy when started within 48 hours of rash onset; treatment after 72 hours was not established in the label trials."
+          ],
+          "sourceIds": [
+            "valaciclovir-label"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -10,8 +10,8 @@ android {
         applicationId 'com.slashpromo.app'
         minSdk 24
         targetSdk 35
-        versionCode 135
-        versionName '0.35.1'
+        versionCode 136
+        versionName '0.36.0'
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
     }
 
@@ -54,6 +54,7 @@ android {
     }
 
     testOptions {
+        unitTests.includeAndroidResources = true
         unitTests.all {
             systemProperty 'robolectric.dependency.repo.url', 'https://repo.maven.apache.org/maven2'
         }

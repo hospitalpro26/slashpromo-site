@@ -2244,7 +2244,7 @@ public final class LibraryActivity extends Activity {
     private void searchAllBooks(){searchAllBooks("");}
     private void searchAllBooks(String initial){
         studyScreen("Universal smart search","Library",this::home);
-        body.addView(label("Search downloaded books, saved reading notes and chapter references. Your search stays on this device.",14));
+        body.addView(label("Search downloaded books, saved notes, chapter references and the Drugs & Dosages reference. Your search stays on this device.",14));
         EditText query=new EditText(this);
         query.setSingleLine(true);query.setHint("Search a medical topic");query.setText(initial);
         query.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(120)});
@@ -2259,6 +2259,7 @@ public final class LibraryActivity extends Activity {
             final int token=generation;
             body.addView(label("“"+term+"”",20));
             button("Search Davidson’s Medicine",()->startActivity(new Intent(this,DavidsonActivity.class).putExtra("query",term)));
+            button("Search Drugs & Dosages",()->startActivity(new Intent(this,DrugsDosagesActivity.class).putExtra("query",term)));
             TextView progress=label("Searching local library…",14);body.addView(progress);
             final LinearLayout results=new LinearLayout(this);results.setOrientation(1);body.addView(results);
             worker.execute(()->{
@@ -2531,6 +2532,11 @@ public final class LibraryActivity extends Activity {
         dashboard.exam(this::examMenu);
         addResumeStation(dashboard::resumeStation);
 
+        dashboard.section("Clinical reference");
+        dashboard.group();
+        dashboard.row("medicines", "Drugs & Dosages", "Systems, conditions and A–Z medicines",
+                () -> startActivity(new Intent(this, DrugsDosagesActivity.class)));
+
         dashboard.section("Study tools");
         dashboard.shortcuts(new String[]{"revision", "flashcards", "timer"},
                 new String[]{"Revision", "Flashcards", "Study timer"},
@@ -2546,7 +2552,7 @@ public final class LibraryActivity extends Activity {
         dashboard.row("library", "My library", bookCount + (bookCount == 1 ? " book" : " books"),
                 this::smartLibrary);
         dashboard.row("search", "Read & search", null, ready ? this::readingMenu : null);
-        dashboard.row("search", "Universal smart search", "Books and saved notes", this::searchAllBooks);
+        dashboard.row("search", "Universal smart search", "Books, notes and medicines", this::searchAllBooks);
         dashboard.shortcuts(new String[]{"import", "scan"}, new String[]{"Import PDF", "Scan book"},
                 this::pickBook, this::batchScanner);
 

@@ -390,6 +390,10 @@ final class HomeDashboard {
                     path(c, 2,11, 12,3, 22,11); path(c, 5,10, 5,21, 10,21, 10,15, 14,15, 14,21, 19,21, 19,10); break;
                 case "library":
                     path(c, 12,6, 7,4, 2,4, 2,18, 7,18, 12,20, 17,18, 22,18, 22,4, 17,4, 12,6, 12,20); break;
+                case "medicines":
+                    c.save(); c.rotate(40,12,12);
+                    c.drawRoundRect(6,2,18,22,6,6,pen); path(c, 6,12, 18,12);
+                    c.restore(); break;
                 case "study":
                     path(c, 1,9, 12,4, 23,9, 12,14, 1,9); path(c, 5,11, 5,16, 12,20, 19,16, 19,11); break;
                 case "account":
