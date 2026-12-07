@@ -122,7 +122,7 @@ public final class DavidsonActivity extends BookApprovalActivity {
         }
         switch(view.getString("screen","home")){
             case "system":system();break;case "chapter":chapter();break;case "az":index();break;
-            case "search":search();break;case "page":page();break;default:home();
+            case "study":study();break;case "search":search();break;case "page":page();break;default:home();
         }
     }
     private void home(){
@@ -153,6 +153,7 @@ public final class DavidsonActivity extends BookApprovalActivity {
         int id=view.getInt("id");String[] ch=rows("SELECT title,first FROM chapters WHERE id=?",""+id).get(0);heading(ch[0]);
         ShortCaseLibraryUi.searchAction(body,"Search this chapter",()->openSearch(-1,id));
         OwnerUi.button(body,"Read from the beginning",false,()->openPage(Integer.parseInt(ch[1]),0,0,""));
+        if(id==23 && view.getInt("offset")==0)pancreatitisLinks(body,"",false);
         showTopics(rows("SELECT t.title,t.context,p.label,t.page,t.col,t.y FROM topics t JOIN pages p ON p.id=t.page WHERE t.chapter=? ORDER BY t.page,t.id LIMIT 36 OFFSET ?",""+id,""+view.getInt("offset")));
     }
     private void index(){
@@ -163,15 +164,17 @@ public final class DavidsonActivity extends BookApprovalActivity {
                 view.putString("letter",letters[n]);view.putInt("offset",0);render();
             }));
         });
+        if(view.getInt("offset")==0)pancreatitisLinks(body,letter,true);
         showTopics(rows("SELECT t.title,c.title || CASE WHEN t.context='' THEN '' ELSE ' · '||t.context END,p.label,t.page,t.col,t.y FROM topics t JOIN pages p ON p.id=t.page JOIN chapters c ON c.id=t.chapter WHERE t.title LIKE ? ORDER BY t.title COLLATE NOCASE,t.page,t.id LIMIT 36 OFFSET ?",letter+"%",""+view.getInt("offset")));
     }
     private void showTopics(ArrayList<String[]> found){
         LinearLayout list=ShortCaseLibraryUi.rows(body);int offset=view.getInt("offset");
-        for(String[] r:found.subList(0,Math.min(LIMIT,found.size())))topicRow(list,r);
-        if(found.isEmpty())OwnerUi.text(body,"No topics under this letter.",16,OwnerUi.MUTED,false);
+        for(String[] r:found.subList(0,Math.min(LIMIT,found.size())))if(DavidsonPancreatitis.key(r[0]).isEmpty())topicRow(list,r);
+        if(found.isEmpty() && !"ACP".contains(view.getString("letter","")))OwnerUi.text(body,"No topics under this letter.",16,OwnerUi.MUTED,false);
         paginate(body,offset,found.size(),this::render);
     }
     private void topicRow(LinearLayout list,String[] r){
+        if(!DavidsonPancreatitis.key(r[0]).isEmpty()){studyLink(list,DavidsonPancreatitis.key(r[0]),false);return;}
         link(list,r[0],(r[1].isEmpty()?"":r[1]+" · ")+r[2],()->openPage(Integer.parseInt(r[3]),Integer.parseInt(r[4]),Float.parseFloat(r[5]),r[0]));
     }
     private void paginate(LinearLayout list,int offset,int count,Runnable refresh){
@@ -205,15 +208,89 @@ public final class DavidsonActivity extends BookApprovalActivity {
                 ArrayList<String[]> found=pages?CmdtBook.searchPages(search,terms,scope,offset):DavidsonBook.findTopics(search,terms,scope,q,offset);
                 runOnUiThread(()->{
                     if(!canRead(version)||ticket!=searchVersion)return;
-                    if(found.isEmpty())OwnerUi.text(list,pages?"No matching page text.":"No matching heading. Try Page text to search the original pages.",15,OwnerUi.MUTED,false);
+                    boolean extras=!pages && offset==0 && (ch<0||ch==23) && (sys<0||sys==10) && pancreatitisLinks(list,q,false);
+                    if(found.isEmpty() && !extras)OwnerUi.text(list,pages?"No matching page text.":"No matching heading. Try Page text to search the original pages.",15,OwnerUi.MUTED,false);
                     for(String[] r:found.subList(0,Math.min(LIMIT,found.size()))){
                         if(pages)link(list,r[2]+" · "+r[1],r[3],()->openPage(Integer.parseInt(r[0]),0,0,""));
-                        else topicRow(list,r);
+                        else if(DavidsonPancreatitis.key(r[0]).isEmpty())topicRow(list,r);
                     }
                     paginate(list,offset,found.size(),()->results(list));
                 });
             }catch(Exception e){runOnUiThread(()->{if(canRead(version)&&ticket==searchVersion)message("Could not search the book. Please try again.");});}
         }),150);
+    }
+    private void studyLink(LinearLayout list,String key,boolean alias){
+        String title=DavidsonPancreatitis.title(key);
+        link(list,alias?"Pancreatitis, "+key:title,"Gastroenterology · Original + text · "+DavidsonPancreatitis.first(key)+"–"+DavidsonPancreatitis.last(key),()->{
+            Bundle b=route("study",0);b.putString("topic",key);go(b);
+        });
+    }
+    private boolean pancreatitisLinks(LinearLayout list,String query,boolean letter){
+        boolean added=false;
+        for(String key:DavidsonPancreatitis.KEYS){
+            boolean hit=letter?("P".equals(query)||DavidsonPancreatitis.title(key).startsWith(query)):
+                (query.isEmpty()||DavidsonPancreatitis.matches(key,query));
+            if(hit){studyLink(list,key,letter&&"P".equals(query));added=true;}
+        }
+        return added;
+    }
+    private void study(){
+        String key=view.getString("topic","acute");heading(DavidsonPancreatitis.title(key));
+        OwnerUi.text(body,"Davidson’s · 24th edition · Original book text",15,OwnerUi.TEAL,true);
+        LinearLayout tabs=OwnerUi.row(this);body.addView(tabs);boolean original=view.getBoolean("original");
+        control(tabs,"Text form",!original,()->{view.putBoolean("original",false);render();});
+        control(tabs,"Original pages",original,()->{view.putBoolean("original",true);render();});
+        if(original){
+            for(int n=DavidsonPancreatitis.first(key);n<=DavidsonPancreatitis.last(key);n++){
+                final int printed=n;OwnerUi.button(body,"Original · Page "+n,false,()->{
+                    try{openPage(DavidsonPancreatitis.physical(db,printed),0,0,DavidsonPancreatitis.title(key));}
+                    catch(Exception e){message("Original page unavailable. Re-import the verified Davidson book.");}
+                });
+            }
+            return;
+        }
+        OwnerUi.text(body,"Choose a heading to read the wording from your downloaded book. Figures and tables retain their original layout.",15,OwnerUi.MUTED,false);
+        try{
+            org.json.JSONArray sections=DavidsonPancreatitis.sections(this,key);
+            for(int i=0;i<sections.length();i++){
+                final org.json.JSONObject section=sections.getJSONObject(i);
+                LinearLayout card=OwnerUi.card(body),answer=OwnerUi.column(this);
+                OwnerUi.button(card,section.getString("title"),false,()->{
+                    if(answer.getVisibility()==View.VISIBLE){answer.setVisibility(View.GONE);return;}
+                    answer.setVisibility(View.VISIBLE);
+                    if(answer.getChildCount()>0)return;
+                    TextView status=OwnerUi.text(answer,"Reading original text…",15,OwnerUi.MUTED,false);
+                    int ticket=generation;File dir=directory();
+                    worker.execute(()->{
+                        if(!canRead(ticket))return;
+                        try{
+                            DavidsonPancreatitis.Answer result=DavidsonPancreatitis.read(dir,section);
+                            runOnUiThread(()->{
+                                if(!canRead(ticket)){result.discard();return;}
+                                answer.removeAllViews();
+                                if(!result.text.isEmpty()){
+                                    TextView text=OwnerUi.text(answer,result.text,17,OwnerUi.INK,false);
+                                    text.setTextIsSelectable(true);text.setLineSpacing(dp(3),1.1f);
+                                }
+                                for(Bitmap bitmap:result.images){
+                                    ImageView image=new ImageView(this);image.setAdjustViewBounds(true);image.setImageBitmap(bitmap);
+                                    image.setContentDescription(section.optString("title"));answer.addView(image,-1,-2);
+                                }
+                                OwnerUi.button(answer,"View original page",false,()->{
+                                    try{int printed=section.getJSONArray("regions").getJSONArray(0).getInt(0);
+                                        openPage(DavidsonPancreatitis.physical(db,printed),0,0,DavidsonPancreatitis.title(key));}
+                                    catch(Exception e){message("Original page unavailable.");}
+                                });
+                            });
+                        }catch(Exception e){runOnUiThread(()->{if(canRead(ticket)){
+                            answer.removeAllViews();OwnerUi.text(answer,"Could not read this section. Open Original pages or retry.",15,OwnerUi.MUTED,false);
+                            OwnerUi.button(answer,"Retry",false,()->{answer.removeAllViews();answer.setVisibility(View.GONE);});
+                        }});}
+                    });
+                });
+                answer.setVisibility(View.GONE);card.addView(answer);
+            }
+        }catch(Exception e){message("Text sections could not be opened. Use Original pages.");}
     }
     private void openPage(int page,int col,float y,String title){
         Bundle b=route("page",page);b.putInt("col",col);b.putFloat("y",y);b.putString("title",title);go(b);
@@ -230,6 +307,10 @@ public final class DavidsonActivity extends BookApprovalActivity {
         String[] entry=rows("SELECT p.label,c.title FROM pages p JOIN chapters c ON c.id=p.chapter WHERE p.id=?",""+n).get(0);
         String title=view.getString("title","");heading(title.isEmpty()?entry[1]:title);
         OwnerUi.text(body,entry[1]+" · "+entry[0]+" · PDF "+n+" / "+DavidsonBook.PAGES,15,OwnerUi.TEAL,true);
+        if(entry[0].matches("85[0-4]")){
+            int printed=Integer.parseInt(entry[0]);
+            for(String key:DavidsonPancreatitis.KEYS)if(printed>=DavidsonPancreatitis.first(key)&&printed<=DavidsonPancreatitis.last(key))studyLink(body,key,false);
+        }
         getPreferences(0).edit().putInt(account+".page",n).putInt(account+".column",col).apply();
         LinearLayout modes=OwnerUi.row(this);body.addView(modes);
         String[] labels={"Full page","Left column","Right column"};
