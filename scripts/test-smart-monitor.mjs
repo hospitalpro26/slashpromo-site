@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
-const html = readFileSync(new URL('../android/app/src/main/assets/smart-monitor/dashboard.html', import.meta.url), 'utf8');
+const html = readFileSync(new URL('../android/app/src/main/res/raw/smart_monitor_dashboard.html', import.meta.url), 'utf8');
 const source = html.match(/<script id="simulator">([\s\S]*?)<\/script>/)[1];
 const model = vm.runInNewContext(source + '\nMonitor');
 for (const source of ['esp32', 'wifi', 'live', '', null]) {

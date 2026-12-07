@@ -149,7 +149,7 @@ public final class SmartMonitorActivity extends Activity {
         accessStatus.setText(message);
         if (dashboard != null) return;
         String html;
-        try (InputStream in = getAssets().open("smart-monitor/dashboard.html");
+        try (InputStream in = getResources().openRawResource(R.raw.smart_monitor_dashboard);
              ByteArrayOutputStream out = new ByteArrayOutputStream()) {
             byte[] bytes = new byte[4096];
             int count;
