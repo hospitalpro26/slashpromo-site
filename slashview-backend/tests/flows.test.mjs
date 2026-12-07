@@ -278,3 +278,35 @@ test('owner switch controls only new manual registration, including stale client
  assert.equal(messages.length,0);
  db.close();
 }));
+
+test('smart monitor demo defaults off and requires an authorized owner to change it',()=>withKeys(async()=>{
+ const {db,env}=setup();
+ env.ACCESS_OWNER_EMAIL='owner@example.test';
+ env.OWNER_GOOGLE_SUBJECT='monitor-owner';
+ async function account(email,sub,deviceId){
+  const now=Math.floor(Date.now()/1000);
+  const nonce=(await call(env,'/v1/google/nonce',{})).body.nonce;
+  const claims={iss:'https://accounts.google.com',aud:env.GOOGLE_CLIENT_ID,iat:now,exp:now+600,sub,email,hd:"example.test",email_verified:true,nonce};
+  const login=await call(env,'/v1/google/login',{...profile,idToken:await jwt(claims),deviceId},{'X-Slashview-Installation':deviceId});
+  assert.equal(login.status,200);
+  return {Authorization:'Bearer '+login.body.token,'X-Slashview-Installation':deviceId};
+ }
+ const ownerAuth=await account(env.ACCESS_OWNER_EMAIL,env.OWNER_GOOGLE_SUBJECT,'9'.repeat(64));
+ const member=await account('member@example.test','demo-member','8'.repeat(64));
+ const policy='/v1/owner/smart-monitor',access='/v1/smart-monitor/access';
+ assert.equal((await call(env,policy,{enabled:true})).status,401);
+ assert.equal((await call(env,access)).status,401);
+ assert.equal((await call(env,policy,null,ownerAuth)).body.enabled,false);
+ assert.equal((await call(env,access,null,member)).body.enabled,false);
+ assert.equal((await call(env,policy,{enabled:true},member)).status,403);
+ assert.equal((await call(env,policy,{enabled:'true'},ownerAuth)).status,400);
+ assert.equal((await call(env,access,{enabled:true},member)).status,405);
+ assert.equal((await call(env,policy,{enabled:true},ownerAuth)).body.enabled,true);
+ const granted=await call(env,access,null,member);
+ assert.equal(granted.body.enabled,true);
+ assert.match(granted.body.accountId,/^[a-f0-9]{32}$/);
+ assert.equal((await call(env,access,null,{...member,'X-Slashview-Installation':'7'.repeat(64)})).status,401);
+ assert.equal((await call(env,policy,{enabled:false},ownerAuth)).body.enabled,false);
+ assert.equal((await call(env,access,null,member)).body.enabled,false);
+ db.close();
+}));

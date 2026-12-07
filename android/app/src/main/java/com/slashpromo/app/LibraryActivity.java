@@ -2558,6 +2558,7 @@ public final class LibraryActivity extends Activity {
 
         dashboard.section("More");
         dashboard.group();
+        dashboard.row("goal", "Smart Monitor (Beta)", "Offline research demo", () -> startActivity(new Intent(this, SmartMonitorActivity.class)));
         dashboard.row("chat", "Nearby Chat", null, () -> startActivity(new Intent(this, NearbyChatActivity.class)));
         dashboard.row("account", "Online account", null, this::openOnlineAccount);
         dashboard.row("updates", "Updates", null, this::openUpdates);

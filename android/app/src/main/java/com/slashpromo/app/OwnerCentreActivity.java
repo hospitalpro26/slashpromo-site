@@ -46,7 +46,7 @@ public final class OwnerCentreActivity extends Activity {
         client = new AccountClient(this);
         if (state != null) {
             String saved = state.getString("owner.page", "overview");
-            if (saved.equals("members") || saved.equals("settings") || saved.equals("registration")) page = saved;
+            if (saved.equals("members") || saved.equals("settings") || saved.equals("registration") || saved.equals("smart-monitor")) page = saved;
         }
         refreshOwner();
     }
@@ -251,6 +251,7 @@ public final class OwnerCentreActivity extends Activity {
                 messages.open();
                 break;
             case "settings": showSettings(); break;
+            case "smart-monitor": showSmartMonitorPolicy(); break;
             case "registration": showRegistration(); break;
             default: page = "overview"; showOverview();
         }
@@ -325,6 +326,7 @@ public final class OwnerCentreActivity extends Activity {
         destination(body, "davidson-24", "Davidson’s Medicine", "Personal codes and book approvals", "book", OwnerUi.TEAL, OwnerUi.MINT, "davidson_24_book", false);
         destination(body, "cmdt-2026", "CMDT 2026", "Personal codes and book approvals", "book", OwnerUi.TEAL, OwnerUi.MINT, "cmdt_2026_book", false);
         destination(body, "oxford-clinical", "Oxford Clinical Medicine", "Personal codes and book approvals", "book", OwnerUi.TEAL, OwnerUi.MINT, "oxford_clinical_book", false);
+        destination(body, "smart-monitor", "Smart Monitor (Beta)", "Enable the offline research demo", "shield", OwnerUi.TEAL, OwnerUi.MINT, "smart_monitor_beta", false);
         destination(body, "settings", "App privacy", "Screenshot & screen-recording controls", "shield", OwnerUi.TEAL, OwnerUi.MINT, null, false);
         OwnerUi.gap(body, 8);
         OwnerUi.text(body, "Updated " + DateFormat.getTimeInstance(DateFormat.SHORT).format(new Date(lastUpdated)), 12, OwnerUi.MUTED, false);
@@ -602,6 +604,60 @@ public final class OwnerCentreActivity extends Activity {
         });
         change.setTag("owner-policy-change");
         change.setEnabled(!mutating);
+    }
+
+    private void showSmartMonitorPolicy() {
+        shell("Smart Monitor (Beta)", "Control access to the simulated research dashboard.");
+        LinearLayout card = OwnerUi.card(body);
+        android.widget.Switch toggle = new android.widget.Switch(this);
+        toggle.setText("Enable the demo for active members");
+        toggle.setTag("owner-smart-monitor-switch");
+        toggle.setMinHeight(dp(56));
+        toggle.setEnabled(false);
+        card.addView(toggle);
+        OwnerUi.text(card, "Members verify access online first. An offline device can keep access for up to 24 hours after its last check.", 14, OwnerUi.MUTED, false);
+        loadSmartMonitorPolicy(toggle, null);
+    }
+
+    private void loadSmartMonitorPolicy(android.widget.Switch toggle, Boolean next) {
+        if (!ownerReady() || mutating || policyLoading) return;
+        final int version = generation;
+        final String token = ownerSession;
+        policyLoading = true;
+        mutating = next != null;
+        toggle.setEnabled(false);
+        refresh.setEnabled(false);
+        status.setText(next == null ? "Checking demo access…" : "Saving demo access…");
+        worker.execute(() -> {
+            AccountClient.Result response = null;
+            try {
+                if (token.equals(client.session())) response = client.request("/v1/owner/smart-monitor",
+                        next == null ? null : json("enabled", next), token);
+            } catch (Exception unavailable) { }
+            final AccountClient.Result result = response;
+            runOnUiThread(() -> {
+                if (!alive(version)) return;
+                mutating = false;
+                policyLoading = false;
+                refresh.setEnabled(true);
+                if (!token.equals(client.session()) || (result != null && (result.status == 401 || result.status == 403))) {
+                    accessUnavailable("Recheck your owner access.");
+                    return;
+                }
+                if (result == null || !result.ok() || !(result.body.opt("enabled") instanceof Boolean)) {
+                    toggle.setVisibility(View.INVISIBLE);
+                    status.setText("Could not confirm demo access. Tap Refresh to check again.");
+                    return;
+                }
+                boolean enabled = result.body.optBoolean("enabled");
+                toggle.setOnCheckedChangeListener(null);
+                toggle.setChecked(enabled);
+                toggle.setEnabled(true);
+                if (!enabled) OxfordClinicalOffline.smartMonitor(this,client).revoke();
+                status.setText(enabled ? "Demo access is on." : "Demo access is off.");
+                toggle.setOnCheckedChangeListener((view, checked) -> loadSmartMonitorPolicy(toggle, checked));
+            });
+        });
     }
 
     private void showRegistration() {

@@ -203,3 +203,5 @@ assert.equal(studyTopics, 582);
 assert(oxfordRegions["5-15"].every(([p, y, bottom]) => p === 262 && y >= 177 && bottom <= 375));
 assert(oxfordRegions["14-8"].every(([p, , bottom]) => p === 687 && bottom <= 292));
 console.log("PASS Oxford topic study coverage and non-overlapping shared-page answers");
+
+await import('./test-smart-monitor.mjs');
