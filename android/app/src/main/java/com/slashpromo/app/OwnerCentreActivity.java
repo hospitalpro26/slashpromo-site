@@ -609,30 +609,38 @@ public final class OwnerCentreActivity extends Activity {
     private void showSmartMonitorPolicy() {
         shell("Smart Monitor (Beta)", "Control access to the simulated research dashboard.");
         LinearLayout card = OwnerUi.card(body);
+        android.widget.Switch toggle = monitorSwitch(card, "Enable the demo for active members", "owner-smart-monitor-switch");
+        android.widget.Switch lab = monitorSwitch(card, "Signal Quality Lab", "owner-signal-lab-switch");
+        OwnerUi.text(card, "Lets members simulate a signal interruption and review the gap in both graphs.", 14, OwnerUi.MUTED, false);
+        OwnerUi.text(card, "Members verify access online first. An offline device can keep access for up to 24 hours after its last check.", 14, OwnerUi.MUTED, false);
+        loadSmartMonitorPolicy(toggle, lab, null);
+    }
+
+    private android.widget.Switch monitorSwitch(LinearLayout card, String label, String tag) {
         android.widget.Switch toggle = new android.widget.Switch(this);
-        toggle.setText("Enable the demo for active members");
-        toggle.setTag("owner-smart-monitor-switch");
+        toggle.setText(label);
+        toggle.setTag(tag);
         toggle.setMinHeight(dp(56));
         toggle.setEnabled(false);
         card.addView(toggle);
-        OwnerUi.text(card, "Members verify access online first. An offline device can keep access for up to 24 hours after its last check.", 14, OwnerUi.MUTED, false);
-        loadSmartMonitorPolicy(toggle, null);
+        return toggle;
     }
 
-    private void loadSmartMonitorPolicy(android.widget.Switch toggle, Boolean next) {
+    private void loadSmartMonitorPolicy(android.widget.Switch toggle, android.widget.Switch lab, JSONObject change) {
         if (!ownerReady() || mutating || policyLoading) return;
         final int version = generation;
         final String token = ownerSession;
         policyLoading = true;
-        mutating = next != null;
+        mutating = change != null;
         toggle.setEnabled(false);
+        lab.setEnabled(false);
         refresh.setEnabled(false);
-        status.setText(next == null ? "Checking demo access…" : "Saving demo access…");
+        status.setText(change == null ? "Checking demo access…" : "Saving demo access…");
         worker.execute(() -> {
             AccountClient.Result response = null;
             try {
                 if (token.equals(client.session())) response = client.request("/v1/owner/smart-monitor",
-                        next == null ? null : json("enabled", next), token);
+                        change, token);
             } catch (Exception unavailable) { }
             final AccountClient.Result result = response;
             runOnUiThread(() -> {
@@ -646,16 +654,23 @@ public final class OwnerCentreActivity extends Activity {
                 }
                 if (result == null || !result.ok() || !(result.body.opt("enabled") instanceof Boolean)) {
                     toggle.setVisibility(View.INVISIBLE);
+                    lab.setVisibility(View.INVISIBLE);
                     status.setText("Could not confirm demo access. Tap Refresh to check again.");
                     return;
                 }
                 boolean enabled = result.body.optBoolean("enabled");
+                boolean labSupported = result.body.opt("labEnabled") instanceof Boolean;
+                boolean labEnabled = Boolean.TRUE.equals(result.body.opt("labEnabled"));
                 toggle.setOnCheckedChangeListener(null);
+                lab.setOnCheckedChangeListener(null);
+                lab.setChecked(labEnabled);
+                lab.setEnabled(enabled && labSupported);
                 toggle.setChecked(enabled);
                 toggle.setEnabled(true);
-                if (!enabled) OxfordClinicalOffline.smartMonitor(this,client).revoke();
+                if (!enabled || (change != null && !labEnabled)) OxfordClinicalOffline.smartMonitor(this,client).revoke();
                 status.setText(enabled ? "Demo access is on." : "Demo access is off.");
-                toggle.setOnCheckedChangeListener((view, checked) -> loadSmartMonitorPolicy(toggle, checked));
+                toggle.setOnCheckedChangeListener((view, checked) -> loadSmartMonitorPolicy(toggle, lab, json("enabled", checked)));
+                lab.setOnCheckedChangeListener((view, checked) -> loadSmartMonitorPolicy(toggle, lab, json("labEnabled", checked)));
             });
         });
     }

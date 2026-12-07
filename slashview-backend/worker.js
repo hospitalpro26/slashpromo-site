@@ -306,6 +306,10 @@ async function resetDevices(req,env,operatorId) {
  return json({message:"Device authorizations reset"});
 }
 
+async function smartMonitorPolicy(db) {
+ const row=await db.prepare("SELECT enabled,lab_enabled FROM smart_monitor_policy WHERE id=1").first();
+ return {enabled:row?.enabled===1,labEnabled:row?.lab_enabled===1};
+}
 export default {
  async scheduled(event,env,ctx){
   const now=Math.floor(Date.now()/1000);
@@ -520,15 +524,16 @@ export default {
    if(ownerAction){
     if(membership!=="owner"||env.REVIEW_ADMIN_ENABLED!=="true"||!verifiedDevice)return json({error:"Forbidden"},403);
     if(ownerMonitor){
-     if(req.method==="GET"){
-      const setting=await env.DB.prepare("SELECT enabled FROM smart_monitor_policy WHERE id=1").first();
-      return json({enabled:setting?.enabled===1});
-     }
+     if(req.method==="GET")return json(await smartMonitorPolicy(env.DB));
      if(req.method!=="POST")return json({error:"Method not allowed"},405);
      const input=await readJson(req,512);
-     if(typeof input?.enabled!=="boolean")return json({error:"Choose on or off"},400);
-     await env.DB.prepare("INSERT INTO smart_monitor_policy(id,enabled,updated_by,updated_at) VALUES(1,?,?,?) ON CONFLICT(id) DO UPDATE SET enabled=excluded.enabled,updated_by=excluded.updated_by,updated_at=excluded.updated_at").bind(input.enabled?1:0,account.id,new Date().toISOString()).run();
-     return json({enabled:input.enabled});
+     const keys=Object.keys(input||{});
+     if(keys.length!==1 || !["enabled","labEnabled"].includes(keys[0]) || typeof input[keys[0]]!=="boolean")
+      return json({error:"Choose one switch and select on or off"},400);
+     const column=keys[0]==="enabled"?"enabled":"lab_enabled";
+     await env.DB.prepare(`INSERT INTO smart_monitor_policy(id,${column},updated_by,updated_at) VALUES(1,?,?,?) ON CONFLICT(id) DO UPDATE SET ${column}=excluded.${column},updated_by=excluded.updated_by,updated_at=excluded.updated_at`)
+      .bind(input[keys[0]]?1:0,account.id,new Date().toISOString()).run();
+     return json(await smartMonitorPolicy(env.DB));
     }
     if(path==="/v1/owner/registration-policy"){
      const policy=await registrationPolicy(env);
@@ -549,8 +554,8 @@ export default {
    if(monitorAccess){
     if(req.method!=="GET")return json({error:"Method not allowed"},405);
     if(!verifiedDevice)return json({error:"Verified installation required"},403);
-    const setting=await env.DB.prepare("SELECT enabled FROM smart_monitor_policy WHERE id=1").first();
-    return json({enabled:setting?.enabled===1,accountId:account.id});
+    const policy=await smartMonitorPolicy(env.DB);
+    return json({enabled:policy.enabled,labEnabled:policy.enabled && policy.labEnabled,accountId:account.id});
    }
    if(shortCaseRoute){
     if(!verifiedDevice)return json({error:"Verified installation required"},403);
