@@ -81,8 +81,11 @@ public class SmartMonitorInstrumentedTest {
             try (ActivityScenario<SmartMonitorActivity> app = ActivityScenario.launch(SmartMonitorActivity.class)) {
                 awaitJs(app, "document.readyState==='complete' && field('start').disabled && !field('consent').checked");
                 awaitJs(app, "(field('consent').click(), field('start').click(), session.phase==='running' && field('hr').textContent!=='—')");
-                awaitJs(app, "(field('pause').click(), session.phase==='paused' && field('start').textContent==='Resume demo')");
-                awaitJs(app, "(field('start').click(), field('consent').click(), session.phase==='stopped' && session.history.length===0)");
+                awaitJs(app, "session.history.length >= 2");
+                awaitJs(app, "(field('pause').click(), session.phase==='paused' && !field('replay').hidden)");
+                awaitJs(app, "(field('previous').click(), selectedSecond===session.history[session.history.length-2].seconds && field('hrcursor').getAttribute('visibility')==='visible')");
+                awaitJs(app, "(field('next').click(), field('next').disabled && field('start').textContent==='Resume demo')");
+                awaitJs(app, "(field('start').click(), field('consent').click(), field('replay').hidden && selectedSecond===null && session.history.length===0)");
                 awaitJs(app, "(field('consent').click(), field('start').click(), session.phase==='running')");
                 app.moveToState(Lifecycle.State.CREATED);
                 app.moveToState(Lifecycle.State.RESUMED);

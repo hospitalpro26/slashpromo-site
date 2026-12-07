@@ -29,3 +29,19 @@ for (const scenario of ['empty', 'motion', 'auto']) {
   } else assert.equal(model.trend(demo.history, 'hr', 30, 58, 96), '');
 }
 console.log('Smart Monitor simulation, controls, provenance, trend gaps and consent checks passed');
+
+const frozen = state.history;
+const latest = model.reviewWindow(frozen, 60, null);
+assert.equal(latest.frames[latest.index].seconds, 119);
+const earliest = model.reviewWindow(frozen, 60, 0);
+assert.equal(earliest.frames[earliest.index].seconds, 60);
+const shorter = model.reviewWindow(frozen, 30, 60);
+assert.equal(shorter.frames[shorter.index].seconds, 90);
+const selected = model.reviewWindow(frozen, 30, 100);
+assert.deepEqual(selected.frames[selected.index], frozen[40]);
+assert.equal(model.reviewWindow([], 30, 44).index, -1);
+assert.equal(model.reviewWindow([frozen[0]], 30, 100).index, 0);
+assert.equal(model.reviewWindow(frozen, 60, 999).index, 59);
+assert.equal(state.phase, 'paused');
+assert.equal(state.seconds, 120);
+console.log('Replay selects the correct recorded second and stays inside the visible window');
