@@ -2,11 +2,28 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'"><meta name="color-scheme" content="dark light"><title>Slashview • Smart Monitor Beta</title>
 <style>
 :root{font-family:system-ui,-apple-system,sans-serif;color:#e8f4f7;background:#08131e;line-height:1.45;--panel:#122332;--line:#294152;--muted:#a6bac8;--accent:#73e1d4}*{box-sizing:border-box}body{margin:0}main{max-width:850px;margin:auto;padding:24px 16px 44px}header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.mark{display:grid;place-items:center;width:48px;height:48px;border:1px solid #32675e;border-radius:14px;background:#153a3e;color:var(--accent);font-size:27px;font-weight:bold}h1{font-size:25px;letter-spacing:-.6px;margin:0}h2{font-size:16px;margin:0 0 10px}p{margin:6px 0}.muted,small{color:var(--muted)}.beta{font-size:11px;letter-spacing:1.2px;border:1px solid var(--line);border-radius:20px;padding:5px 9px;color:var(--accent);margin-left:auto}.notice{background:#2b251a;border:1px solid #6e572f;color:#ffe0a0;border-radius:14px;padding:13px;margin:22px 0 14px;font-size:14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px;margin:12px 0}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.status{color:var(--accent);font-size:13px;font-weight:650}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.metric{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;min-width:0}.label{font-size:12px;color:var(--muted)}.number{font-variant-numeric:tabular-nums;font-size:42px;line-height:1.2;font-weight:650;letter-spacing:-1px;margin:10px 0 3px}.unit{font-size:13px;color:var(--muted);font-weight:400}.heart{color:#ff9ca1}.breath{color:#86d2ff}.motion{font-size:21px;letter-spacing:0}svg{display:block;width:100%;height:52px;margin-top:9px}button,select{font:inherit;border-radius:11px;border:1px solid var(--line);padding:11px 14px;color:#e8f4f7;background:#1e3444;min-height:45px}button{cursor:pointer;font-weight:600}button.primary{background:#73e1d4;color:#082421;border-color:#73e1d4}button:disabled{opacity:.4;cursor:not-allowed}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}label{display:block;font-size:14px;margin-bottom:8px}input[type=checkbox]{width:19px;height:19px;vertical-align:middle;accent-color:#73e1d4;margin:0 9px 0 0}select{width:100%;margin-bottom:12px}.dot{width:9px;height:9px;display:inline-block;border-radius:100%;background:#6b8594;margin-right:7px}.running .dot{background:#73e1d4}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #73e1d4;outline-offset:3px}footer{font-size:12px;color:var(--muted);margin-top:24px}.sep{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}@media(max-width:350px){.grid{grid-template-columns:1fr}.number{font-size:36px}}@media(prefers-color-scheme:light){:root{color:#142b37;background:#eef4f6;--panel:#fff;--line:#c9d9e0;--muted:#4e6574;--accent:#006a60}.mark{background:#d5f4ef;color:#006a60}.heart{color:#b52942}.breath{color:#076bad}button,select{background:#e7eff2;color:#142b37}.notice{background:#fff4d9;color:#74500c;border-color:#e8c98b}.running .dot{background:#006a60}}
+#review-time { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--accent); }
+#scrubber { width: 100%; min-height: 42px; margin: 0; accent-color: var(--accent); }
+.time-scale { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
+.cursor { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 3 2; pointer-events: none; }
+.reviewing svg { cursor: crosshair; }
 </style></head><body><main>
 <header><div class="mark" aria-hidden="true">∿</div><div><h1>Smart Monitor</h1><small>Slashview · Offline research demo</small></div><span class="beta">BETA</span></header>
 <div class="notice" role="note"><strong>Simulation only.</strong> All values are synthetic. For research and education only. Never use this demo for patient care or emergency decisions.</div>
 <section class="panel" aria-label="Session controls"><div class="row"><h2>Research demo session</h2><span id="state" class="status" role="status"><span class="dot"></span>Stopped</span></div><label for="scenario">Simulated scenario</label><select id="scenario"><option value="auto">Room activity sequence</option><option value="rest">Resting example</option><option value="motion">Movement / unreliable signal</option><option value="empty">No simulated subject</option></select><label><input id="consent" type="checkbox">I understand that this demo uses synthetic data, not measurements.</label><div class="actions"><button class="primary" id="start" disabled>Start demo</button><button id="pause" disabled>Pause</button><button id="stop" disabled>Stop &amp; clear</button></div><p class="muted" id="elapsed" style="font-size:13px">Session 00:00 · Synthetic samples stay in this session</p></section>
-<label for="window">Trend window</label><select id="window"><option value="30">Last 30 seconds</option><option value="60" selected>Last 60 seconds</option></select><section class="grid" aria-label="Simulated values"><article class="metric"><div class="label">Synthetic heart rate</div><div class="number heart"><span id="hr">—</span> <span class="unit">bpm</span></div><div class="label">Rate trend · 58–96 bpm</div><svg viewBox="0 0 240 52" role="img" aria-label="Synthetic heart rate trend"><path d="M0 13H240 M0 26H240 M0 39H240" stroke="currentColor" opacity=".12" fill="none"/><path id="hrline" d="" stroke="#e67a88" stroke-width="2.5" stroke-linejoin="round" fill="none"/></svg></article><article class="metric"><div class="label">Synthetic respiratory rate</div><div class="number breath"><span id="rr">—</span> <span class="unit">/min</span></div><div class="label">Rate trend · 12–24 breaths/min</div><svg viewBox="0 0 240 52" role="img" aria-label="Synthetic respiratory rate trend"><path d="M0 13H240 M0 26H240 M0 39H240" stroke="currentColor" opacity=".12" fill="none"/><path id="rrline" d="" stroke="#5dbbe9" stroke-width="2.5" stroke-linejoin="round" fill="none"/></svg></article><article class="metric"><div class="label">Simulated activity</div><div class="number motion" id="activity">—</div><small id="quality">No session</small></article><article class="metric"><div class="label">Simulated presence</div><div class="number motion" id="presence">—</div><small>Virtual room</small></article></section>
+<label for="window">Trend window</label><select id="window"><option value="30">Last 30 seconds</option><option value="60" selected>Last 60 seconds</option></select>
+<section id="replay" class="panel" aria-labelledby="replay-title" hidden>
+  <div class="row"><h2 id="replay-title">Session replay</h2><output id="review-time" for="scrubber" aria-live="off"></output></div>
+  <label for="scrubber">Review a moment in the paused demo</label>
+  <input id="scrubber" type="range" min="0" max="0" step="1" value="0">
+  <div class="time-scale"><small id="first-time"></small><small id="last-time"></small></div>
+  <div class="actions">
+    <button type="button" id="previous">Previous second</button>
+    <button type="button" id="play">Play replay</button>
+    <button type="button" id="next">Next second</button>
+  </div>
+</section>
+<section id="metrics" class="grid" aria-label="Simulated values"><article class="metric"><div class="label">Synthetic heart rate</div><div class="number heart"><span id="hr">—</span> <span class="unit">bpm</span></div><div class="label">Rate trend · 58–96 bpm</div><svg id="hrplot" preserveAspectRatio="none" viewBox="0 0 240 52" role="img" aria-label="Synthetic heart rate trend"><path d="M0 13H240 M0 26H240 M0 39H240" stroke="currentColor" opacity=".12" fill="none"/><path id="hrline" d="" stroke="#e67a88" stroke-width="2.5" stroke-linejoin="round" fill="none"/><line id="hrcursor" class="cursor" x1="0" x2="0" y1="0" y2="52" visibility="hidden"/></svg></article><article class="metric"><div class="label">Synthetic respiratory rate</div><div class="number breath"><span id="rr">—</span> <span class="unit">/min</span></div><div class="label">Rate trend · 12–24 breaths/min</div><svg id="rrplot" preserveAspectRatio="none" viewBox="0 0 240 52" role="img" aria-label="Synthetic respiratory rate trend"><path d="M0 13H240 M0 26H240 M0 39H240" stroke="currentColor" opacity=".12" fill="none"/><path id="rrline" d="" stroke="#5dbbe9" stroke-width="2.5" stroke-linejoin="round" fill="none"/><line id="rrcursor" class="cursor" x1="0" x2="0" y1="0" y2="52" visibility="hidden"/></svg></article><article class="metric"><div class="label">Simulated activity</div><div class="number motion" id="activity">—</div><small id="quality">No session</small></article><article class="metric"><div class="label">Simulated presence</div><div class="number motion" id="presence">—</div><small>Virtual room</small></article></section>
 <section class="panel"><h2>Hardware integration · future phase</h2><p class="muted">ESP32-S3 input is disabled. A future hardware source requires consent, authenticated and time-stamped samples, and validation against reference instruments.</p><div class="sep"><strong>Privacy by design</strong><p class="muted">The simulator runs on this phone. Stop, leave the screen or withdraw consent to erase its samples. Slashview checks member access separately.</p></div></section>
 <footer>Synthetic rates and room activity adapted from the RuView mobile simulator. <details><summary>Open-source licence</summary><pre style="white-space:pre-wrap">MIT License
 
@@ -91,7 +108,15 @@ const Monitor = (() => {
     });
     return path;
   }
-  return {empty, step, trend, demoSample};
+  function reviewWindow(history, count, selectedSecond) {
+    const frames = history.slice(-count);
+    const last = frames.length - 1;
+    // The session clock advances once per sample. Scenario changes clear the buffer.
+    const index = last < 0 || selectedSecond == null ? last :
+      Math.max(0, Math.min(last, Math.round(selectedSecond) - frames[0].seconds));
+    return {frames, index};
+  }
+  return {empty, step, trend, demoSample, reviewWindow};
 })();
 </script>
 <script>
@@ -99,10 +124,55 @@ const Monitor = (() => {
 const field = id => document.getElementById(id);
 let session = Monitor.empty();
 let timer = null;
+let replayTimer = null;
+let selectedSecond = null;
+
+function clock(seconds) {
+  return String(Math.floor(seconds / 60)).padStart(2, '0') + ':' + String(seconds % 60).padStart(2, '0');
+}
+function stopPlayback() {
+  if (replayTimer !== null) clearInterval(replayTimer);
+  replayTimer = null;
+}
+function seek(second) {
+  if (session.phase !== 'paused' || !field('consent').checked) return;
+  stopPlayback();
+  selectedSecond = second;
+  draw();
+}
 function draw() {
   const running = session.phase === 'running';
   const paused = session.phase === 'paused';
-  const frame = session.history[session.history.length - 1];
+  const count = Number(field('window').value);
+  const {frames, index} = Monitor.reviewWindow(session.history, count, paused ? selectedSecond : null);
+  const frame = frames[index];
+  const reviewing = paused && Boolean(frame);
+  const slots = reviewing ? Math.max(frames.length, 2) : count;
+  selectedSecond = reviewing ? frame.seconds : null;
+  field('replay').hidden = !reviewing;
+  field('metrics').classList.toggle('reviewing', reviewing);
+  const first = frames[0]?.seconds ?? 0;
+  const last = frames[frames.length - 1]?.seconds ?? 0;
+  const scrubber = field('scrubber');
+  scrubber.min = String(first);
+  scrubber.max = String(last);
+  scrubber.value = String(selectedSecond ?? first);
+  scrubber.setAttribute('aria-valuetext', reviewing ? clock(frame.seconds) + ' into the demo' : '');
+  scrubber.disabled = !reviewing || first === last;
+  field('review-time').textContent = reviewing ? clock(frame.seconds) : '';
+  field('first-time').textContent = reviewing ? clock(first) : '';
+  field('last-time').textContent = reviewing ? clock(last) : '';
+  field('previous').disabled = !reviewing || selectedSecond === first;
+  field('next').disabled = !reviewing || selectedSecond === last;
+  field('play').disabled = !reviewing || first === last;
+  field('play').textContent = replayTimer === null ? 'Play replay' : 'Pause replay';
+  for (const id of ['hrcursor', 'rrcursor']) {
+    const line = field(id);
+    const x = reviewing ? String(240 * index / (slots - 1)) : '0';
+    line.setAttribute('x1', x);
+    line.setAttribute('x2', x);
+    line.setAttribute('visibility', reviewing ? 'visible' : 'hidden');
+  }
   field('state').textContent = running ? 'Running · simulated' : paused ? 'Paused' : 'Stopped';
   field('hr').textContent = frame && frame.hr != null ? frame.hr : '—';
   field('rr').textContent = frame && frame.rr != null ? frame.rr : '—';
@@ -110,18 +180,17 @@ function draw() {
   field('presence').textContent = frame ? (frame.present ? 'Present' : 'Absent') : '—';
   field('quality').textContent = !frame ? 'No sample' : frame.hr != null ? 'Synthetic sample' :
     frame.present ? 'Motion · rates withheld' : 'Empty room · rates withheld';
-  const count = Number(field('window').value);
-  field('hrline').setAttribute('d', Monitor.trend(session.history, 'hr', count, 58, 96));
-  field('rrline').setAttribute('d', Monitor.trend(session.history, 'rr', count, 12, 24));
+  field('hrline').setAttribute('d', Monitor.trend(frames, 'hr', slots, 58, 96));
+  field('rrline').setAttribute('d', Monitor.trend(frames, 'rr', slots, 12, 24));
   field('start').disabled = !field('consent').checked || running;
   field('start').textContent = paused ? 'Resume demo' : 'Start demo';
   field('pause').disabled = !running;
   field('stop').disabled = !running && !paused;
-  const minutes = String(Math.floor(session.seconds / 60)).padStart(2, '0');
-  const seconds = String(session.seconds % 60).padStart(2, '0');
-  field('elapsed').textContent = 'Session ' + minutes + ':' + seconds + ' · Local synthetic samples';
+  field('elapsed').textContent = 'Session ' + clock(session.seconds) +
+    (running ? ' · Pause to review the trends' : ' · Local synthetic samples');
 }
 function dispatch(event) {
+  if (event !== 'tick') stopPlayback();
   session = Monitor.step(session, event, field('consent').checked);
   if (timer !== null && session.phase !== 'running') { clearInterval(timer); timer = null; }
   draw();
@@ -141,10 +210,37 @@ field('pause').onclick = () => dispatch('pause');
 field('stop').onclick = endSession;
 field('consent').onchange = () => field('consent').checked ? draw() : endSession();
 field('scenario').onchange = () => {
+  stopPlayback();
+  selectedSecond = null;
   session = {...session, scenario:field('scenario').value, history:[]};
   draw();
 };
-field('window').onchange = draw;
+field('window').onchange = () => { stopPlayback(); draw(); };
+field('scrubber').oninput = () => seek(Number(field('scrubber').value));
+field('previous').onclick = () => seek(selectedSecond - 1);
+field('next').onclick = () => seek(selectedSecond + 1);
+field('play').onclick = () => {
+  if (replayTimer !== null) { stopPlayback(); draw(); return; }
+  if (session.phase !== 'paused' || !field('consent').checked || field('play').disabled) return;
+  const scrubber = field('scrubber');
+  if (selectedSecond === Number(scrubber.max)) selectedSecond = Number(scrubber.min);
+  replayTimer = setInterval(() => {
+    selectedSecond++;
+    if (selectedSecond >= Number(scrubber.max)) stopPlayback();
+    draw();
+  }, 1000);
+  draw();
+};
+for (const id of ['hrplot', 'rrplot']) {
+  field(id).addEventListener('click', event => {
+    if (session.phase !== 'paused' || field('replay').hidden) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    if (!rect.width) return;
+    const scrubber = field('scrubber');
+    const first = Number(scrubber.min), last = Number(scrubber.max);
+    seek(first + Math.round((event.clientX - rect.left) / rect.width * (last - first)));
+  });
+}
 document.addEventListener('visibilitychange', () => { if (document.hidden) endSession(); });
 window.addEventListener('pagehide', endSession);
 draw();
