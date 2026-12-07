@@ -37,6 +37,7 @@ public final class DavidsonActivity extends BookApprovalActivity {
     @Override boolean showOfflineNotice(){return "home".equals(view.getString("screen"));}
     @Override protected void onCreate(Bundle saved){
         super.onCreate(saved);
+        com.tom_roush.pdfbox.android.PDFBoxResourceLoader.init(getApplicationContext());
         if(saved==null)incomingQuery=getIntent().getStringExtra("query");
         else {
             incomingQuery=saved.getString("incomingQuery","");
