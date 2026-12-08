@@ -152,20 +152,20 @@ public class CmdtReaderInstrumentedTest {
             ShortCaseOfflineInstrumentedTest.awaitAirplaneNetworkShutdown((ConnectivityManager)context.getSystemService(Context.CONNECTIVITY_SERVICE));
             client.saveSession(TOKEN);
             new OxfordClinicalOffline(context,client,BookEdition.CMDT).accept(ACCOUNT,1,TOKEN);
-            assertTrue(dir.mkdirs()||dir.isDirectory());createBook(dir);
-            try(SQLiteDatabase db=SQLiteDatabase.openDatabase(new File(dir,"study.db").getPath(),null,SQLiteDatabase.OPEN_READWRITE)){
-                db.execSQL("ALTER TABLE topics ADD COLUMN context TEXT DEFAULT ''");
-                db.execSQL("ALTER TABLE topics ADD COLUMN col INTEGER DEFAULT 2");
-                db.execSQL("ALTER TABLE topics ADD COLUMN y REAL DEFAULT 0.3");
+            assertTrue(dir.mkdirs()||dir.isDirectory());createDavidsonBook(dir);
+            assertTrue("Complete synthetic Davidson download passes the real readiness check",DavidsonOfflineState.isInstalled(dir));
+            try(android.os.ParcelFileDescriptor fd=android.os.ParcelFileDescriptor.open(new File(dir,"original.pdf"),android.os.ParcelFileDescriptor.MODE_READ_ONLY);
+                    android.graphics.pdf.PdfRenderer pdf=new android.graphics.pdf.PdfRenderer(fd)){
+                assertEquals("Every indexed synthetic page exists in the original PDF",DavidsonBook.PAGES,pdf.getPageCount());
             }
             android.content.Intent intent=new android.content.Intent(context,DavidsonActivity.class).putExtra("query","COPD")
                     .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
             OxfordClinicalOffline grant=new OxfordClinicalOffline(context,client,BookEdition.DAVIDSON);
             grant.revoke();
             try(ActivityScenario<DavidsonActivity> locked=ActivityScenario.launch(intent)){
-                await(locked,"Enter your personal one-time code");
-                locked.onActivity(a->{assertNotNull(field(a.body));assertNull(find(a.body,"Search the whole book"));});
+                assertDavidsonOfflineLocked(locked);
             }
+            assertTrue("Missing approval must keep the downloaded files",DavidsonOfflineState.isInstalled(dir));
             assertEquals(ACCOUNT,new OxfordClinicalOffline(context,client,BookEdition.CMDT).current(TOKEN));
             grant.accept(ACCOUNT,1,TOKEN);
             try(ActivityScenario<DavidsonActivity> app=ActivityScenario.launch(intent)){
@@ -182,8 +182,9 @@ public class CmdtReaderInstrumentedTest {
             }
             grant.revoke();
             try(ActivityScenario<DavidsonActivity> lockedAgain=ActivityScenario.launch(intent)){
-                await(lockedAgain,"Enter your personal one-time code");
+                assertDavidsonOfflineLocked(lockedAgain);
             }
+            assertTrue("Revoking the local grant must not delete the downloaded files",DavidsonOfflineState.isInstalled(dir));
         }finally{
             client.clearSession();CmdtBook.discard(dir);
             if(airplane==0)ShortCaseOfflineInstrumentedTest.shell("cmd connectivity airplane-mode disable");
@@ -223,6 +224,64 @@ public class CmdtReaderInstrumentedTest {
             paint.setColor(android.graphics.Color.BLUE);page.getCanvas().drawRect(160,220,320,440,paint);
             pdf.finishPage(page);pdf.writeTo(out);
         }finally{pdf.close();}
+    }
+    /** The Davidson readiness contract needs a full index; this separate fixture leaves CMDT unchanged. */
+    private static void createDavidsonBook(File dir)throws Exception{
+        File data=new File(dir,"study.db");if(data.exists())assertTrue(data.delete());
+        try(SQLiteDatabase db=SQLiteDatabase.openOrCreateDatabase(data,null)){
+            String[] sql={
+                "CREATE TABLE systems(id INTEGER PRIMARY KEY,title TEXT)",
+                "CREATE TABLE chapters(id INTEGER PRIMARY KEY,system INTEGER,title TEXT,first INTEGER,last INTEGER)",
+                "CREATE TABLE topics(id INTEGER PRIMARY KEY,chapter INTEGER,title TEXT,context TEXT,page INTEGER,col INTEGER,y REAL)",
+                "CREATE TABLE pages(id INTEGER PRIMARY KEY,chapter INTEGER,label TEXT)",
+                "CREATE VIRTUAL TABLE topic_search USING fts4(title,tokenize=unicode61)",
+                "CREATE VIRTUAL TABLE page_search USING fts4(body,tokenize=unicode61)",
+                "INSERT INTO systems VALUES(2,'Pulmonology collection'),(10,'Synthetic gastrointestinal system')",
+                "INSERT INTO chapters VALUES(9,2,'Pulmonary Disorders',1,904),(23,10,'Synthetic pancreatic chapter',905,909),(24,10,'Synthetic remaining chapter',910,"+DavidsonBook.PAGES+")",
+                "INSERT INTO topics VALUES(1,9,'Asthma','',1,2,0.3),(2,9,'Chronic obstructive pulmonary disease','',1,2,0.3),(3,23,'Synthetic pancreas topic','',905,0,0),(4,24,'Synthetic remaining topic','',910,0,0)",
+                "INSERT INTO topic_search(docid,title) SELECT id,title FROM topics"
+            };for(String stmt:sql)db.execSQL(stmt);
+            db.beginTransaction();
+            try{
+                for(int page=1;page<=DavidsonBook.PAGES;page++){
+                    boolean pancreas=page>=905&&page<=909;
+                    int chapter=page<905?9:pancreas?23:24;
+                    String label=page==1?"1":pancreas?String.valueOf(page-55):"fixture-"+page;
+                    String text=page==1?"Synthetic text about chronic obstructive pulmonary disease":"Synthetic source page "+page;
+                    db.execSQL("INSERT INTO pages VALUES(?,?,?)",new Object[]{page,chapter,label});
+                    db.execSQL("INSERT INTO page_search(docid,body) VALUES(?,?)",new Object[]{page,text});
+                }
+                db.setTransactionSuccessful();
+            }finally{db.endTransaction();}
+        }
+        PdfDocument pdf=new PdfDocument();
+        try(FileOutputStream out=new FileOutputStream(new File(dir,"original.pdf"))){
+            android.graphics.Paint paint=new android.graphics.Paint();
+            for(int number=1;number<=DavidsonBook.PAGES;number++){
+                PdfDocument.Page page=pdf.startPage(new PdfDocument.PageInfo.Builder(320,440,number).create());
+                if(number==1){
+                    paint.setColor(android.graphics.Color.RED);page.getCanvas().drawRect(0,0,160,440,paint);
+                    paint.setColor(android.graphics.Color.BLUE);page.getCanvas().drawRect(160,220,320,440,paint);
+                }else{
+                    paint.setColor(android.graphics.Color.BLACK);
+                    page.getCanvas().drawText("Synthetic page "+number,20,30,paint);
+                }
+                pdf.finishPage(page);
+            }
+            pdf.writeTo(out);
+        }finally{pdf.close();}
+    }
+    private static void assertDavidsonOfflineLocked(ActivityScenario<DavidsonActivity> app){
+        await(app,"Check offline access");
+        app.onActivity(a->{
+            assertTrue(a.notice.getText().toString().startsWith("Connect once to confirm or renew offline access"));
+            assertEquals("",a.approvedAccount);assertEquals("",a.approvedSession);
+            assertNull("An offline check must not ask for a replacement one-time code",field(a.body));
+            assertNull(find(a.body,"Enter your personal one-time code"));
+            assertNull(find(a.body,"Search the whole book"));
+            assertNull(find(a.body,"Chronic obstructive pulmonary disease"));
+            assertFalse("A separate book's grant must not expose original pages",hasPage(a.body));
+        });
     }
     private static TextView find(View v,String text){
         if(v instanceof TextView && !(v instanceof EditText)&&((TextView)v).getText().toString().startsWith(text))return (TextView)v;
