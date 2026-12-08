@@ -159,6 +159,69 @@ public class DavidsonTextLoadingTest {
         } finally { DavidsonOfflineStateTest.deleteFixture(directory); }
     }
 
+    @Test public void discardingBookRemovesReaderCacheAndAtomicWriteFiles() throws Exception {
+        File directory=fixture();
+        try {
+            read(catalog(110),directory,(s,d,t)->{});
+            File cache=new File(directory,"endocrine-text-v1");
+            File[] entries=cache.listFiles();assertNotNull(entries);assertEquals(1,entries.length);
+            byte[] saved=Files.readAllBytes(entries[0].toPath());
+            Files.write(new File(cache,entries[0].getName()+".bak").toPath(),saved);
+            Files.write(new File(cache,entries[0].getName()+".new").toPath(),saved);
+            // Exercise every known SQLite sidecar, regardless of the platform's journal mode.
+            for(String suffix:new String[]{"-journal","-wal","-shm"})
+                Files.write(new File(directory,"study.db"+suffix).toPath(),new byte[]{1});
+            CmdtBook.discard(directory);
+            assertFalse("Discarding a downloaded book must also remove its extracted text",cache.exists());
+            assertFalse("The book directory can be reused after removal or repair; remaining: "
+                    +java.util.Arrays.toString(directory.list()),directory.exists());
+            assertTrue(directory.mkdirs());
+        } finally { DavidsonOfflineStateTest.deleteFixture(directory); }
+    }
+
+    @Test public void cacheCleanupKeepsBookFilesAndUnrelatedFilesAndDirectories() throws Exception {
+        File directory=fixture();
+        try {
+            read(catalog(110),directory,(s,d,t)->{});
+            File cache=new File(directory,"endocrine-text-v1");
+            File generated=cache.listFiles()[0];
+            File sibling=new File(directory,"notes.txt"),unknown=new File(cache,"notes.txt");
+            File nested=new File(cache,DavidsonTextCache.digest("unknown-directory")+".json");
+            assertTrue(nested.mkdir());
+            File nestedNote=new File(nested,"note.txt");
+            for(File item:new File[]{sibling,unknown,nestedNote})Files.write(item.toPath(),new byte[]{42});
+            DavidsonTextCache.discard(directory);
+            assertFalse(generated.exists());
+            assertTrue(new File(directory,"original.pdf").isFile());
+            assertTrue(new File(directory,"study.db").isFile());
+            for(File item:new File[]{sibling,unknown,nestedNote})assertArrayEquals(new byte[]{42},Files.readAllBytes(item.toPath()));
+            CmdtBook.discard(directory);
+            assertFalse(new File(directory,"original.pdf").exists());assertFalse(new File(directory,"study.db").exists());
+            assertTrue(directory.isDirectory());assertTrue(nested.isDirectory());
+            for(File item:new File[]{sibling,unknown,nestedNote})assertArrayEquals(new byte[]{42},Files.readAllBytes(item.toPath()));
+        } finally { DavidsonOfflineStateTest.deleteFixture(directory); }
+    }
+
+    @Test public void cacheCleanupUnlinksSubstitutedCacheFolderWithoutFollowingIt() throws Exception {
+        File directory=fixture(),outside=Files.createTempDirectory("davidson-cache-outside").toFile();
+        File cache=new File(directory,"endocrine-text-v1");
+        try {
+            read(catalog(110),directory,(s,d,t)->{});
+            String generatedName=cache.listFiles()[0].getName();
+            DavidsonTextCache.discard(directory);
+            assertFalse(cache.exists());
+            File external=new File(outside,generatedName);Files.write(external.toPath(),new byte[]{11,22});
+            Files.createSymbolicLink(cache.toPath(),outside.toPath());
+            CmdtBook.discard(directory);
+            assertFalse(Files.isSymbolicLink(cache.toPath()));
+            assertFalse("Remaining after linked cache removal: "+java.util.Arrays.toString(directory.list()),directory.exists());
+            assertArrayEquals(new byte[]{11,22},Files.readAllBytes(external.toPath()));
+        } finally {
+            if(Files.isSymbolicLink(cache.toPath()))Files.delete(cache.toPath());
+            DavidsonOfflineStateTest.deleteFixture(directory);DavidsonOfflineStateTest.deleteFixture(outside);
+        }
+    }
+
     private static String read(DavidsonEndocrinology.Catalog catalog,File directory,DavidsonEndocrinology.ReadProgress progress) throws Exception {
         DavidsonEndocrinology.Answer answer=catalog.read(directory,catalog.topic("condition").sections.get(0),progress);
         try { StringBuilder text=new StringBuilder();for(DavidsonEndocrinology.Block b:answer.blocks)text.append(b.text);return text.toString(); }
