@@ -18,6 +18,10 @@ import android.widget.*;
 import java.io.File;
 import java.io.InputStream;
 import java.util.ArrayList;
+import java.util.concurrent.Future;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 
 /** Edition-specific navigation over the privately installed index and original print. */
 public final class DavidsonActivity extends BookApprovalActivity {
@@ -31,6 +35,10 @@ public final class DavidsonActivity extends BookApprovalActivity {
     private volatile int searchVersion;
     private DavidsonEndocrinology.Catalog endocrine;
     private final ArrayList<DavidsonEndocrinology.Answer> endocrineAnswers=new ArrayList<>();
+    // Text preparation must not hold up searches, approval checks or original-page navigation.
+    final ThreadPoolExecutor endocrineWorker=new ThreadPoolExecutor(1,1,0L,TimeUnit.MILLISECONDS,new LinkedBlockingQueue<>());
+    private Future<?> endocrineLoad;
+    private Runnable textTimeout;
 
     private static Bundle route(String screen,int id){
         Bundle b=new Bundle();b.putString("screen",screen);b.putInt("id",id);return b;
@@ -57,12 +65,18 @@ public final class DavidsonActivity extends BookApprovalActivity {
     }
     @Override void screen(String title){searchVersion++;handler.removeCallbacksAndMessages(null);super.screen(title);}
     @Override void clearContent(){
+        cancelEndocrineLoad();
         super.clearContent();
         for(DavidsonEndocrinology.Answer answer:endocrineAnswers)answer.discard();
         endocrineAnswers.clear();
     }
     @Override protected void onStop(){searchVersion++;handler.removeCallbacksAndMessages(null);super.onStop();}
-    @Override protected void onDestroy(){if(db!=null)db.close();super.onDestroy();}
+    @Override protected void onDestroy(){endocrineWorker.shutdownNow();if(db!=null)db.close();super.onDestroy();}
+    private void cancelEndocrineLoad(){
+        if(textTimeout!=null){handler.removeCallbacks(textTimeout);textTimeout=null;}
+        if(endocrineLoad!=null){endocrineLoad.cancel(true);endocrineLoad=null;}
+        endocrineWorker.purge();
+    }
     @Override void clearBook(){
         if(db!=null){db.close();db=null;}
         account=picker="";pending=null;history.clear();view=route("home",0);
@@ -171,16 +185,51 @@ public final class DavidsonActivity extends BookApprovalActivity {
         boolean installed=DavidsonOfflineState.isInstalled(directory());
         long until=offlineValidUntil();
         boolean ready=installed && account.equals(offlineAccount()) && until>System.currentTimeMillis();
-        OwnerUi.text(parent,ready?"Downloaded · Original pages and text available offline":
+        OwnerUi.text(parent,ready?"Downloaded · 100% · Book saved on this device":
                 installed?"Downloaded · Offline access needs renewal":"Download required for offline reading",
                 16,ready?OwnerUi.TEAL:OwnerUi.INK,true);
         if(ready){
+            ProgressBar complete=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);
+            complete.setMax(100);complete.setProgress(100);complete.setContentDescription("Book download complete, 100 percent");
+            parent.addView(complete,-1,dp(12));
+            OwnerUi.text(parent,"Original pages and search are available offline. Topic text is prepared on this device when opened.",14,OwnerUi.MUTED,false);
             String date=java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM).format(new java.util.Date(until));
             OwnerUi.text(parent,"Offline approval valid until "+date+". Stay signed in on this device.",14,OwnerUi.MUTED,false);
         }else if(installed){
             OwnerUi.text(parent,"Your book is stored on this device. Connect and renew offline access before reading without internet.",14,OwnerUi.MUTED,false);
             OwnerUi.button(parent,"Renew offline access",true,this::renewOfflineAccess);
         }
+        liveDownloadProgress(parent,installed);
+    }
+    private void liveDownloadProgress(LinearLayout parent,boolean installed){
+        final int ticket=generation;final String owner=account;
+        LinearLayout transfer=OwnerUi.column(this);parent.addView(transfer);
+        TextView status=OwnerUi.text(transfer,"",15,OwnerUi.TEAL,true);
+        status.setTag("davidson-download-status");
+        status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        ProgressBar bar=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);
+        bar.setTag("davidson-download-progress");bar.setMax(100);transfer.addView(bar,-1,dp(12));
+        TextView detail=OwnerUi.text(transfer,"",14,OwnerUi.MUTED,false);
+        handler.post(new Runnable(){public void run(){
+            if(!canRead(ticket)||!owner.equals(account))return;
+            DownloadProgress progress=StudyTransfer.progress(DavidsonActivity.this,StudyTransfer.Kind.DAVIDSON,owner);
+            boolean pending=StudyTransfer.pending(DavidsonActivity.this,StudyTransfer.Kind.DAVIDSON,owner);
+            if(!installed && !pending && DavidsonOfflineState.isInstalled(directory())){
+                approved(account,approvedSession);return;
+            }
+            boolean visible=progress.stage!=DownloadProgress.Stage.IDLE && (!installed||pending||progress.active());
+            transfer.setVisibility(visible?View.VISIBLE:View.GONE);
+            if(visible){
+                boolean receiving=progress.stage==DownloadProgress.Stage.DOWNLOADING;
+                boolean missing=progress.stage==DownloadProgress.Stage.READY&&!installed;
+                status.setText(missing?"Downloaded files are unavailable. Please download again.":receiving?"Downloading Davidson’s Medicine":progress.stage==DownloadProgress.Stage.READY?"Download complete · 100%":progress.message);
+                detail.setVisibility(receiving?View.VISIBLE:View.GONE);detail.setText(progress.detail());
+                bar.setIndeterminate(!progress.determinate());bar.setProgress(Math.max(0,progress.percent()));
+                bar.setVisibility(!missing&&(progress.active()||progress.stage==DownloadProgress.Stage.READY)?View.VISIBLE:View.GONE);
+                bar.setContentDescription(progress.message);
+            }
+            if(pending||progress.active())handler.postDelayed(this,800);
+        }});
     }
     private void downloads(){
         heading("Downloads & offline");
@@ -197,7 +246,6 @@ public final class DavidsonActivity extends BookApprovalActivity {
             OwnerUi.button(card,"Import Davidson’s study ZIP",false,this::choose);
         }
         if(StudyTransfer.pending(this,StudyTransfer.Kind.DAVIDSON,account)){
-            OwnerUi.text(card,"Download: "+StudyTransfer.status(this,StudyTransfer.Kind.DAVIDSON,account),15,OwnerUi.MUTED,false);
             OwnerUi.button(card,"View download progress",false,()->showDownloads(StudyTransfer.Kind.DAVIDSON));
         }
     }
@@ -412,6 +460,7 @@ public final class DavidsonActivity extends BookApprovalActivity {
                 final DavidsonEndocrinology.Answer[] loaded={null};
                 final int[] attempt={0};
                 Runnable close=()->{
+                    cancelEndocrineLoad();
                     attempt[0]++;answer.setVisibility(View.GONE);answer.removeAllViews();
                     if(loaded[0]!=null){endocrineAnswers.remove(loaded[0]);loaded[0].discard();loaded[0]=null;}
                 };
@@ -420,14 +469,55 @@ public final class DavidsonActivity extends BookApprovalActivity {
                     if(closeCurrent[0]!=null)closeCurrent[0].run();closeCurrent[0]=close;
                     answer.setVisibility(View.VISIBLE);view.putString("section",section.id);
                     int load=++attempt[0],ticket=generation;File source=directory();
-                    OwnerUi.text(answer,"Reading original text…",15,OwnerUi.MUTED,false);
-                    worker.execute(()->{
-                        if(!canRead(ticket))return;
+                    TextView status=OwnerUi.text(answer,"Preparing text from downloaded book…",15,OwnerUi.TEAL,true);
+                    status.setTag("davidson-text-status");status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+                    ProgressBar progress=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);
+                    progress.setTag("davidson-text-progress");progress.setMax(100);progress.setIndeterminate(true);
+                    answer.addView(progress,-1,dp(12));
+                    OwnerUi.text(answer,"Book download complete · No internet needed",14,OwnerUi.MUTED,false);
+                    LinearLayout preview=OwnerUi.column(this);answer.addView(preview);
+                    OwnerUi.button(answer,"View original page",false,()->openEndocrinePage(section.first,topic.title));
+                    Runnable failed=()->{
+                        if(preview.getChildCount()>0){
+                            progress.setVisibility(View.GONE);
+                            status.setText("Text ready · Illustrations could not be prepared. Open the original page or retry.");
+                            OwnerUi.button(answer,"Retry",false,()->{close.run();view.putString("section",section.id);render();});
+                        }else endocrineReadError(answer,topic,section,
+                                "This section could not be prepared. Your book is already downloaded. Open the original page or retry.",close);
+                    };
+                    textTimeout=()->{
+                        if(!canRead(ticket)||attempt[0]!=load)return;
+                        cancelEndocrineLoad();attempt[0]++;
+                        if(preview.getChildCount()>0)failed.run();
+                        else endocrineReadError(answer,topic,section,"Text preparation took too long. Your book is already downloaded. Open the original page or retry.",close);
+                    };
+                    handler.postDelayed(textTimeout,60_000L);
+                    DavidsonEndocrinology.Catalog catalog=endocrine();
+                    endocrineLoad=endocrineWorker.submit(()->{
                         try{
-                            DavidsonEndocrinology.Answer result=endocrine().read(source,section);
+                            DavidsonEndocrinology.Answer result=catalog.read(source,section,new DavidsonEndocrinology.ReadProgress(){
+                                public void update(String stage,int completed,int total){runOnUiThread(()->{
+                                    if(!canRead(ticket)||attempt[0]!=load)return;
+                                    int percent=total>0?(int)Math.min(99,100L*completed/total):0;
+                                    status.setText(total>0?"Preparing text · "+percent+"% · "+stage:stage);
+                                    progress.setIndeterminate(total<=0);progress.setProgress(percent);
+                                    progress.setContentDescription(status.getText());
+                                });}
+                                public void textReady(java.util.List<DavidsonEndocrinology.Block> blocks){runOnUiThread(()->{
+                                    if(!canRead(ticket)||attempt[0]!=load)return;
+                                    preview.removeAllViews();
+                                    for(DavidsonEndocrinology.Block block:blocks)if(!block.text.isEmpty()){
+                                        TextView text=OwnerUi.text(preview,block.text,17,OwnerUi.INK,false);
+                                        text.setTextIsSelectable(true);text.setLineSpacing(dp(3),1.1f);
+                                    }
+                                });}
+                            });
                             runOnUiThread(()->{
                                 if(!canRead(ticket)||attempt[0]!=load){result.discard();return;}
+                                if(textTimeout!=null){handler.removeCallbacks(textTimeout);textTimeout=null;}
+                                endocrineLoad=null;
                                 loaded[0]=result;endocrineAnswers.add(result);answer.removeAllViews();
+                                OwnerUi.text(answer,"Text ready · 100% · Available offline",14,OwnerUi.TEAL,true);
                                 for(DavidsonEndocrinology.Block block:result.blocks){
                                     if(block.image!=null){
                                         ImageView image=new ImageView(this);image.setAdjustViewBounds(true);image.setImageBitmap(block.image);
@@ -442,9 +532,9 @@ public final class DavidsonActivity extends BookApprovalActivity {
                             });
                         }catch(Exception unavailable){runOnUiThread(()->{
                             if(!canRead(ticket)||attempt[0]!=load)return;
-                            answer.removeAllViews();OwnerUi.text(answer,"This section could not be read. You can open the original page or retry.",15,OwnerUi.MUTED,false);
-                            OwnerUi.button(answer,"View original page",false,()->openEndocrinePage(section.first,topic.title));
-                            OwnerUi.button(answer,"Retry",false,()->{close.run();view.putString("section",section.id);render();});
+                            if(textTimeout!=null){handler.removeCallbacks(textTimeout);textTimeout=null;}
+                            endocrineLoad=null;
+                            failed.run();
                         });}
                     });
                 });
@@ -456,6 +546,12 @@ public final class DavidsonActivity extends BookApprovalActivity {
             Bundle next=route("endo-group",20);next.putString("group",group.id);go(next);
         });
         OwnerUi.button(body,"Downloads & offline",false,()->go(route("downloads",0)));
+    }
+    private void endocrineReadError(LinearLayout answer,DavidsonEndocrinology.Topic topic,
+            DavidsonEndocrinology.Section section,String message,Runnable close){
+        answer.removeAllViews();OwnerUi.text(answer,message,15,OwnerUi.MUTED,false);
+        OwnerUi.button(answer,"View original page",false,()->openEndocrinePage(section.first,topic.title));
+        OwnerUi.button(answer,"Retry",false,()->{close.run();view.putString("section",section.id);render();});
     }
     private void studyLink(LinearLayout list,String key,boolean alias){
         String title=DavidsonPancreatitis.title(key);
