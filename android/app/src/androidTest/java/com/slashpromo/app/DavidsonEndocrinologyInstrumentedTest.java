@@ -246,11 +246,24 @@ public class DavidsonEndocrinologyInstrumentedTest {
         }
         fail("Original PDF page was not rendered");
     }
-    private static void tap(ActivityScenario<DavidsonActivity> app,String text){
-        await(app,text);app.onActivity(a->{
-            View target=find(a.body,text);
+    private static View control(View view,String text){
+        if(view instanceof TextView&&!(view instanceof EditText)&&((TextView)view).getText().toString().equals(text)){
+            View target=view;
             while(target!=null&&!target.isClickable())target=target.getParent() instanceof View?(View)target.getParent():null;
-            assertNotNull(target);assertTrue(target.performClick());
-        });
+            if(target!=null)return target;
+        }
+        if(view instanceof ViewGroup)for(int i=0;i<((ViewGroup)view).getChildCount();i++){
+            View found=control(((ViewGroup)view).getChildAt(i),text);if(found!=null)return found;
+        }
+        return null;
+    }
+    private static void tap(ActivityScenario<DavidsonActivity> app,String text){
+        // Status text can start with a control label, so only activate an exact clickable match.
+        for(int i=0;i<120;i++){
+            AtomicBoolean clicked=new AtomicBoolean();
+            app.onActivity(a->{View target=control(a.body,text);if(target!=null)clicked.set(target.performClick());});
+            if(clicked.get())return;SystemClock.sleep(150);
+        }
+        fail("Missing clickable control: "+text);
     }
 }
