@@ -6,6 +6,9 @@ The reader now exposes **Downloads & offline** on its home screen and pancreatit
 
 ## Reliability changes
 
+- Version 0.37.1 (139) shows live percentage and received/total MB, followed by explicit verification and installation stages. Completion reaches 100% only after successful verification, installation and offline approval renewal. Home and Downloads & offline reflect transfer changes without reopening the screen.
+- Queued, paused, interrupted and failed transfers have distinct states. A lost Android job becomes paused, and a historical completion cannot claim that missing Davidson files are still downloaded.
+- Text preparation has its own progress indicator and does not download another copy of the book. Existing intact downloads are reused by the update.
 - A pending transfer no longer hides an intact Davidson installation.
 - A network connection without validated internet uses the existing offline grant immediately.
 - Background book downloads renew the offline grant before reporting completion. If material was saved but renewal fails, the status says to reconnect rather than claiming the content is ready offline.

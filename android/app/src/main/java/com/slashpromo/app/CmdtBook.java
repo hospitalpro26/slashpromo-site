@@ -83,7 +83,13 @@ final class CmdtBook {
         discard(stage);
     }
     static void discard(File dir){
-        new File(dir,"study.db").delete();new File(dir,"original.pdf").delete();dir.delete();
+        DavidsonTextCache.discard(dir);
+        new File(dir,"study.db").delete();
+        for(String suffix:new String[]{"-journal","-wal","-shm"}){
+            File sidecar=new File(dir,"study.db"+suffix);
+            if(!sidecar.isDirectory())sidecar.delete();
+        }
+        new File(dir,"original.pdf").delete();dir.delete();
     }
     static SQLiteDatabase open(File dir){
         return SQLiteDatabase.openDatabase(new File(dir,"study.db").getPath(),null,

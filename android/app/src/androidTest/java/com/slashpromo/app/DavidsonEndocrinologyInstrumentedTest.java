@@ -21,6 +21,7 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.util.ArrayList;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicReference;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import static org.junit.Assert.*;
@@ -66,7 +67,16 @@ public class DavidsonEndocrinologyInstrumentedTest {
                 tap(app,"Endocrinology");tap(app,"The thyroid gland");tap(app,"Thyrotoxicosis");
                 if(!thyrotoxicosis.sections.get(0).id.equals(textSection.id))tap(app,textSection.title);
                 await(app,"Synthetic endocrine region");
-                app.recreate();await(app,"Synthetic endocrine region");
+                await(app,"Text ready · 100% · Available offline");
+                AtomicReference<String> beforeRecreation=new AtomicReference<>();
+                app.onActivity(a->{
+                    beforeRecreation.set(find(a.body,"Synthetic endocrine region").getText().toString());
+                    assertNull("A ready answer must not retain its preparation spinner",a.body.findViewWithTag("davidson-text-progress"));
+                    ShortCaseLayoutChecks.capture(a,"davidson-endocrine-text-ready");
+                });
+                assertTrue("Prepared text is saved privately for reopening",hasSavedText(directory));
+                app.recreate();await(app,"Text ready · 100% · Available offline");
+                app.onActivity(a->assertEquals("Reopening preserves the exact source text",beforeRecreation.get(),find(a.body,"Synthetic endocrine region").getText().toString()));
                 tap(app,"Original pages");tap(app,"Original · Page 652");
                 await(app,"Enlarge page · Full screen");awaitImage(app);
                 app.onActivity(DavidsonActivity::onBackPressed);await(app,"Original · Page 652");
@@ -77,7 +87,11 @@ public class DavidsonEndocrinologyInstrumentedTest {
                 app.onActivity(a->{EditText input=field(a.body);assertNotNull(input);input.setText("thyrotoxicosis");});
                 tap(app,"Thyrotoxicosis");await(app,"Text form");
                 tap(app,"Downloads & offline");await(app,"Read downloaded book");
-                app.onActivity(a->assertNotNull(find(a.body,"Downloaded · Original pages and text available offline")));
+                app.onActivity(a->{
+                    assertNotNull(find(a.body,"Downloaded · 100% · Book saved on this device"));
+                    assertNull("A completed book must not be shown as downloading",find(a.body,"Downloading Davidson"));
+                    ShortCaseLayoutChecks.capture(a,"davidson-download-complete");
+                });
             }
             if(imageSection!=null){
                 DavidsonEndocrinology.Answer answer=catalog.read(directory,imageSection);
@@ -98,6 +112,53 @@ public class DavidsonEndocrinologyInstrumentedTest {
             grant.revoke();client.clearSession();CmdtBook.discard(directory);
             if(airplane==0)ShortCaseOfflineInstrumentedTest.shell("cmd connectivity airplane-mode disable");
         }
+    }
+
+    @Test public void preparedTextReopensFromPrivateCacheWithIdenticalTextAndIllustrations() throws Exception {
+        Context context=InstrumentationRegistry.getInstrumentation().getTargetContext();
+        File directory=DavidsonBook.directory(context,ACCOUNT);
+        int airplane=Settings.Global.getInt(context.getContentResolver(),Settings.Global.AIRPLANE_MODE_ON,0);
+        DavidsonEndocrinology.Answer cold=null,warm=null;
+        try{
+            ShortCaseOfflineInstrumentedTest.shell("cmd connectivity airplane-mode enable");
+            ShortCaseOfflineInstrumentedTest.awaitAirplaneNetworkShutdown((ConnectivityManager)context.getSystemService(Context.CONNECTIVITY_SERVICE));
+            DavidsonEndocrinology.Catalog catalog=DavidsonEndocrinology.load(context);
+            DavidsonEndocrinology.Topic topic=catalog.topic("thyroid-thyrotoxicosis");
+            assertNotNull(topic);
+            createFixture(directory,catalog,topic);
+            assertFalse("Fresh downloads have no prepared text yet",hasSavedText(directory));
+            ArrayList<String> coldStages=new ArrayList<>(),warmStages=new ArrayList<>();
+            DavidsonEndocrinology.Section section=topic.sections.get(0);
+            cold=catalog.read(directory,section,(stage,completed,total)->coldStages.add(stage));
+            assertTrue("The first read actually extracts the source",coldStages.stream().anyMatch(s->s.startsWith("Preparing text · page ")));
+            assertTrue("Prepared text is stored alongside this account's private source",hasSavedText(directory));
+            warm=catalog.read(directory,section,(stage,completed,total)->warmStages.add(stage));
+            assertTrue("Reopening reads the saved text",warmStages.contains("Opening saved text"));
+            assertFalse("Reopening must not repeat PDF text extraction",warmStages.stream().anyMatch(s->s.startsWith("Preparing text · page ")));
+            assertEquals("Text ready offline",warmStages.get(warmStages.size()-1));
+            assertEquals(cold.blocks.size(),warm.blocks.size());
+            boolean text=false,image=false;
+            for(int i=0;i<cold.blocks.size();i++){
+                DavidsonEndocrinology.Block first=cold.blocks.get(i),reopened=warm.blocks.get(i);
+                assertEquals(first.page,reopened.page);assertEquals(first.text,reopened.text);
+                if(first.image!=null){
+                    image=true;assertNotNull(reopened.image);
+                    assertTrue("The original illustration remains unchanged",first.image.sameAs(reopened.image));
+                }else{
+                    text=true;assertNull(reopened.image);
+                    assertTrue(first.text.contains("Synthetic endocrine region"));
+                }
+            }
+            assertTrue("The fixture covers both exact text and original illustrations",text&&image);
+        }finally{
+            if(cold!=null)cold.discard();if(warm!=null)warm.discard();CmdtBook.discard(directory);
+            if(airplane==0)ShortCaseOfflineInstrumentedTest.shell("cmd connectivity airplane-mode disable");
+        }
+    }
+
+    private static boolean hasSavedText(File directory){
+        File[] files=new File(directory,"endocrine-text-v1").listFiles((parent,name)->name.endsWith(".json"));
+        return files!=null&&files.length>0;
     }
 
     private static void createFixture(File directory,DavidsonEndocrinology.Catalog catalog,DavidsonEndocrinology.Topic selected) throws Exception {

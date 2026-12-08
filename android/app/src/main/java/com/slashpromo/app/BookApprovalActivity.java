@@ -17,18 +17,35 @@ abstract class BookApprovalActivity extends ShortCaseScreen {
         final String account=approvedAccount;
         OwnerUi.text(body,"You can leave Slashview while Android downloads this material.",16,OwnerUi.INK,false);
         TextView progress=OwnerUi.text(body,"Queued",16,OwnerUi.TEAL,true);
-        if(hasInstalledBook(account))
-            OwnerUi.button(body,"Read downloaded book",true,()->approved(account,approvedSession));
-        OwnerUi.button(body,"Pause download",false,()->{StudyTransfer.cancel(this,kind,account);refresh();});
+        ProgressBar bar=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);
+        bar.setMax(100);bar.setIndeterminate(true);
+        body.addView(bar,new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT,OwnerUi.dp(this,12)));
+        Button read=OwnerUi.button(body,"Read downloaded book",true,()->approved(account,approvedSession));
+        read.setVisibility(hasInstalledBook(account)?View.VISIBLE:View.GONE);
+        Button pause=OwnerUi.button(body,"Pause download",false,()->{StudyTransfer.cancel(this,kind,account);refresh();});
+        Button retry=OwnerUi.button(body,"Resume / retry download",true,()->startTransfer(kind));
+        retry.setVisibility(View.GONE);
+        Button approval=OwnerUi.button(body,"Check offline approval",true,this::refresh);
+        approval.setVisibility(View.GONE);
         downloads.post(new Runnable(){public void run(){
             if(!canRead(view))return;
-            if(!StudyTransfer.pending(BookApprovalActivity.this,kind,account)){
-                String result=StudyTransfer.status(BookApprovalActivity.this,kind,account);
-                if("Complete".equals(result)){refresh();return;}
-                progress.setText(result);OwnerUi.button(body,"Retry download",true,()->startTransfer(kind));return;
+            DownloadProgress value=StudyTransfer.progress(BookApprovalActivity.this,kind,account);
+            boolean pending=StudyTransfer.pending(BookApprovalActivity.this,kind,account);
+            boolean installed=hasInstalledBook(account);
+            boolean ready=value.stage==DownloadProgress.Stage.READY&&(kind!=StudyTransfer.Kind.DAVIDSON||installed);
+            progress.setText(ready?"Download complete · 100%":value.stage==DownloadProgress.Stage.READY
+                    ?"Downloaded files are unavailable. Please download again.":value.detail());
+            bar.setIndeterminate(!value.determinate());
+            if(value.determinate())bar.setProgress(value.percent());
+            bar.setVisibility(value.active()||ready?View.VISIBLE:View.GONE);
+            pause.setVisibility(pending?View.VISIBLE:View.GONE);
+            read.setVisibility(installed||ready?View.VISIBLE:View.GONE);
+            if(!pending){
+                approval.setVisibility(value.stage==DownloadProgress.Stage.SAVED?View.VISIBLE:View.GONE);
+                retry.setVisibility(ready||value.stage==DownloadProgress.Stage.SAVED?View.GONE:View.VISIBLE);
+                return;
             }
-            progress.setText(StudyTransfer.status(BookApprovalActivity.this,kind,account));
-            downloads.postDelayed(this,800);
+            downloads.postDelayed(this,500);
         }});
     }
     void startTransfer(StudyTransfer.Kind kind){

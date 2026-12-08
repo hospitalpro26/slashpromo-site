@@ -8,9 +8,7 @@ import android.graphics.Matrix;
 import android.graphics.RectF;
 import android.graphics.pdf.PdfRenderer;
 import android.os.ParcelFileDescriptor;
-import com.tom_roush.pdfbox.io.MemoryUsageSetting;
 import com.tom_roush.pdfbox.pdmodel.PDDocument;
-import com.tom_roush.pdfbox.text.PDFTextStripperByArea;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
@@ -122,12 +120,13 @@ final class DavidsonEndocrinology {
     }
 
     static final class Section {
-        final String id, title;
+        final String id, title, cacheKey;
         final int first, last;
         final List<Region> regions;
         // Optional explicit table reading order, followed by the original-layout regions.
         final List<Region> textRegions;
         Section(JSONObject source) throws Exception {
+            cacheKey = DavidsonTextCache.digest(source.toString());
             id = identifier(source.getString("id"));
             title = title(source.getString("title"));
             ArrayList<Region> list = regions(source.getJSONArray("regions"));
@@ -142,6 +141,13 @@ final class DavidsonEndocrinology {
             regions = Collections.unmodifiableList(list);
             textRegions = Collections.unmodifiableList(texts);
         }
+    }
+
+    interface ReadProgress {
+        /** total == 0 means the source is opening; other updates count completed pages/illustrations. */
+        void update(String stage, int completed, int total);
+        /** Exact text without bitmaps, delivered before any illustration rendering. */
+        default void textReady(List<Block> text) { }
     }
 
     static final class Block {
@@ -160,6 +166,7 @@ final class DavidsonEndocrinology {
     }
 
     static final class Catalog {
+        private final String metadataKey;
         private final List<Group> groups;
         private final List<Topic> topics;
         private final Map<String, Group> groupById = new LinkedHashMap<>();
@@ -167,6 +174,7 @@ final class DavidsonEndocrinology {
         private final Map<Integer, String> glyphs = new LinkedHashMap<>();
 
         Catalog(JSONObject source) throws Exception {
+            metadataKey = DavidsonTextCache.digest(source.toString());
             if (source.getInt("version") != 1 || source.getInt("chapter") != CHAPTER
                     || !PDF_HASH.equals(source.optString("pdfSha256", PDF_HASH)))
                 throw new IOException("This study index belongs to a different edition");
@@ -296,76 +304,128 @@ final class DavidsonEndocrinology {
         }
 
         Answer read(File directory, Section section) throws Exception {
+            return read(directory, section, (stage, completed, total) -> { });
+        }
+
+        Answer read(File directory, Section section, ReadProgress progress) throws Exception {
             ArrayList<Block> blocks = new ArrayList<>();
             File source = new File(directory, "original.pdf");
             ArrayList<Region> ordered = new ArrayList<>(section.textRegions);
             ordered.addAll(section.regions);
-            boolean text = false;
             int images = 0;
-            for (Region region : ordered) { text |= region.kind == 0; if (region.kind == 1) images++; }
+            for (Region region : ordered) if (region.kind == 1) images++;
             int pixels = Math.min(MAX_IMAGE_PIXELS, MAX_ANSWER_IMAGE_PIXELS / Math.max(1, images));
-            try (SQLiteDatabase db = CmdtBook.open(directory);
-                 PDDocument doc = text ? PDDocument.load(source, MemoryUsageSetting.setupTempFileOnly()) : null;
-                 ParcelFileDescriptor descriptor = images == 0 ? null : ParcelFileDescriptor.open(source, ParcelFileDescriptor.MODE_READ_ONLY);
-                 PdfRenderer renderer = descriptor == null ? null : new PdfRenderer(descriptor)) {
+            DavidsonPdfText.check();
+            progress.update("Opening downloaded book", 0, 0);
+            try (SQLiteDatabase db = CmdtBook.open(directory)) {
+                // Validate every printed-page mapping even when an exact text cache is available.
                 Map<Integer, Integer> pageIndices = new LinkedHashMap<>();
                 Map<Integer, List<Region>> textByPage = new LinkedHashMap<>();
+                ArrayList<Region> textRegions = new ArrayList<>();
                 for (Region region : ordered) {
+                    DavidsonPdfText.check();
                     if (!pageIndices.containsKey(region.page)) pageIndices.put(region.page, physical(db, region.page) - 1);
                     if (region.kind == 0) {
                         List<Region> pageRegions = textByPage.get(region.page);
                         if (pageRegions == null) { pageRegions = new ArrayList<>(); textByPage.put(region.page, pageRegions); }
                         pageRegions.add(region);
+                        textRegions.add(region);
                     }
                 }
+                int total = textByPage.size() + images + 1; // Final unit assembles and validates the answer.
+                int completed = 0;
+                DavidsonTextCache cache = new DavidsonTextCache(directory, metadataKey, section.id + "-" + section.cacheKey, pageIndices.toString());
+                List<String> cached = cache.read(textRegions.size());
                 Map<Region, String> extracted = new LinkedHashMap<>();
-                for (Map.Entry<Integer, List<Region>> entry : textByPage.entrySet()) {
-                    if (Thread.currentThread().isInterrupted()) throw new IOException("Reading was interrupted");
-                    int page = pageIndices.get(entry.getKey());
-                    if (doc == null || page >= doc.getNumberOfPages()) throw new IOException("Source page unavailable");
-                    PDFTextStripperByArea extractor = new PDFTextStripperByArea();
-                    extractor.setSortByPosition(true);
-                    List<Region> pageRegions = entry.getValue();
-                    for (int i = 0; i < pageRegions.size(); i++) extractor.addRegion("region-" + i, pageRegions.get(i).rect);
-                    extractor.extractRegions(doc.getPage(page));
-                    for (int i = 0; i < pageRegions.size(); i++) {
-                        String content = extractor.getTextForRegion("region-" + i).trim();
-                        if (content.isEmpty()) throw new IOException("This source region has no readable text");
-                        extracted.put(pageRegions.get(i), content);
+                if (cached != null) {
+                    for (int i = 0; i < textRegions.size(); i++) extracted.put(textRegions.get(i), cached.get(i));
+                    completed = textByPage.size();
+                    progress.update("Opening saved text", completed, total);
+                } else if (!textByPage.isEmpty()) {
+                    try (PDDocument doc = DavidsonPdfText.open(source, directory)) {
+                        for (Map.Entry<Integer, List<Region>> entry : textByPage.entrySet()) {
+                            DavidsonPdfText.check();
+                            int page = pageIndices.get(entry.getKey());
+                            if (page >= doc.getNumberOfPages()) throw new IOException("Source page unavailable");
+                            progress.update("Preparing text · page " + entry.getKey(), completed, total);
+                            DavidsonPdfText extractor = new DavidsonPdfText();
+                            List<Region> pageRegions = entry.getValue();
+                            for (int i = 0; i < pageRegions.size(); i++) extractor.addRegion("region-" + i, pageRegions.get(i).rect);
+                            extractor.extractRegions(doc.getPage(page));
+                            for (int i = 0; i < pageRegions.size(); i++) {
+                                DavidsonPdfText.check();
+                                String content = extractor.getTextForRegion("region-" + i).trim();
+                                if (content.isEmpty()) throw new IOException("This source region has no readable text");
+                                readable(content); // Unknown source symbols must never be cached as usable text.
+                                extracted.put(pageRegions.get(i), content);
+                            }
+                            progress.update("Prepared text · page " + entry.getKey(), ++completed, total);
+                        }
                     }
+                    ArrayList<String> raw = new ArrayList<>();
+                    for (Region region : textRegions) raw.add(extracted.get(region));
+                    DavidsonPdfText.check();
+                    cache.write(raw);
                 }
-                StringBuilder paragraphText = new StringBuilder();
-                int textPage = FIRST;
+                DavidsonPdfText.check();
+                ArrayList<Block> preview = new ArrayList<>();
+                StringBuilder previewText = new StringBuilder();
+                int previewPage = FIRST;
                 for (Region region : ordered) {
-                    if (Thread.currentThread().isInterrupted()) throw new IOException("Reading was interrupted");
-                    int page = pageIndices.get(region.page);
                     if (region.kind == 0) {
-                        if (paragraphText.length() == 0) textPage = region.page;
-                        else paragraphText.append("\n\n");
-                        paragraphText.append(extracted.get(region));
-                    } else {
-                        if (paragraphText.length() > 0) {
-                            blocks.add(new Block(readable(paragraphText.toString()), null, textPage));
-                            paragraphText.setLength(0);
-                        }
-                        if (renderer == null || page >= renderer.getPageCount()) throw new IOException("Source image unavailable");
-                        try (PdfRenderer.Page sheet = renderer.openPage(page)) {
-                            float width = region.rect.width(), height = region.rect.height();
-                            float scale = Math.min(2.5f, Math.min(1600f / width, (float)Math.sqrt(pixels / (width * height))));
-                            int w = Math.max(1, (int)Math.floor(width * scale));
-                            int h = Math.max(1, (int)Math.floor(height * scale));
-                            Bitmap bitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
-                            blocks.add(new Block("", bitmap, region.page));
-                            bitmap.eraseColor(Color.WHITE);
-                            Matrix transform = new Matrix();
-                            transform.setScale(scale, scale);
-                            transform.postTranslate(-region.rect.left * scale, -region.rect.top * scale);
-                            sheet.render(bitmap, null, transform, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY);
-                        }
+                        if (previewText.length() == 0) previewPage = region.page;
+                        else previewText.append("\n\n");
+                        previewText.append(extracted.get(region));
+                    } else if (previewText.length() > 0) {
+                        preview.add(new Block(readable(previewText.toString()), null, previewPage));
+                        previewText.setLength(0);
                     }
                 }
-                if (paragraphText.length() > 0) blocks.add(new Block(readable(paragraphText.toString()), null, textPage));
-                return new Answer(blocks);
+                if (previewText.length() > 0) preview.add(new Block(readable(previewText.toString()), null, previewPage));
+                if (!preview.isEmpty()) progress.textReady(Collections.unmodifiableList(preview));
+                DavidsonPdfText.check();
+                // Open the platform renderer only after text extraction; the two PDF engines never
+                // hold their largest working sets at the same time.
+                try (ParcelFileDescriptor descriptor = images == 0 ? null : ParcelFileDescriptor.open(source, ParcelFileDescriptor.MODE_READ_ONLY);
+                     PdfRenderer renderer = descriptor == null ? null : new PdfRenderer(descriptor)) {
+                    StringBuilder paragraphText = new StringBuilder();
+                    int textPage = FIRST;
+                    for (Region region : ordered) {
+                        DavidsonPdfText.check();
+                        int page = pageIndices.get(region.page);
+                        if (region.kind == 0) {
+                            if (paragraphText.length() == 0) textPage = region.page;
+                            else paragraphText.append("\n\n");
+                            paragraphText.append(extracted.get(region));
+                        } else {
+                            if (paragraphText.length() > 0) {
+                                blocks.add(new Block(readable(paragraphText.toString()), null, textPage));
+                                paragraphText.setLength(0);
+                            }
+                            if (renderer == null || page >= renderer.getPageCount()) throw new IOException("Source image unavailable");
+                            progress.update("Preparing illustration · page " + region.page, completed, total);
+                            try (PdfRenderer.Page sheet = renderer.openPage(page)) {
+                                float width = region.rect.width(), height = region.rect.height();
+                                float scale = Math.min(2.5f, Math.min(1600f / width, (float)Math.sqrt(pixels / (width * height))));
+                                int w = Math.max(1, (int)Math.floor(width * scale));
+                                int h = Math.max(1, (int)Math.floor(height * scale));
+                                Bitmap bitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
+                                blocks.add(new Block("", bitmap, region.page));
+                                bitmap.eraseColor(Color.WHITE);
+                                Matrix transform = new Matrix();
+                                transform.setScale(scale, scale);
+                                transform.postTranslate(-region.rect.left * scale, -region.rect.top * scale);
+                                sheet.render(bitmap, null, transform, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY);
+                            }
+                            DavidsonPdfText.check();
+                            progress.update("Prepared illustration · page " + region.page, ++completed, total);
+                        }
+                    }
+                    if (paragraphText.length() > 0) blocks.add(new Block(readable(paragraphText.toString()), null, textPage));
+                    DavidsonPdfText.check();
+                    progress.update("Text ready offline", total, total);
+                    return new Answer(blocks);
+                }
             } catch (Exception error) {
                 new Answer(blocks).discard();
                 throw error;
@@ -374,6 +434,7 @@ final class DavidsonEndocrinology {
                 throw new IOException("Open fewer source sections or use Original pages", error);
             }
         }
+
     }
 
     static int physical(SQLiteDatabase db, int printed) {

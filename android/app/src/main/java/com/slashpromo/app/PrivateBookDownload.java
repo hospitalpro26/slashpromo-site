@@ -27,7 +27,11 @@ final class PrivateBookDownload {
 
     interface Source { InputStream open(int piece, int length) throws Exception; }
     interface Running { boolean active(); }
-    interface Progress { void update(long received); }
+    interface Progress {
+        void update(long received);
+        default void verifying() { }
+        default void installing() { }
+    }
     interface Installer { void install(Part part, File verified) throws Exception; }
 
     static InputStream open(AccountClient client, String token, Part part, int piece, int length) throws Exception {
@@ -61,11 +65,16 @@ final class PrivateBookDownload {
                 int length = (int)Math.min(PIECE, size - at);
                 try (InputStream input = source.open((int)(at / PIECE), length)) {
                     int left = length;
+                    long lastProgress = System.nanoTime() / 1_000_000L - 250;
                     while (left > 0) {
                         if (!running.active()) throw new InterruptedIOException();
                         int n = input.read(buffer, 0, Math.min(left, buffer.length));
                         if (n <= 0) throw new IOException("Download interrupted. Tap download to resume.");
                         out.write(buffer, 0, n); left -= n;
+                        long now = System.nanoTime() / 1_000_000L;
+                        if (left == 0 || now - lastProgress >= 250) {
+                            progress.update(at + length - left); lastProgress = now;
+                        }
                     }
                     if (input.read() != -1) throw new IOException("Unexpected download size.");
                 } catch (Exception interrupted) {
@@ -75,6 +84,8 @@ final class PrivateBookDownload {
                 out.getFD().sync();
                 progress.update(at);
             }
+            if (!running.active()) throw new InterruptedIOException();
+            progress.verifying();
             if (!hash.equals(OxfordTopicStudy.digest(file))) {
                 out.setLength(0);
                 throw new IOException("The file did not pass its integrity check. Download it again.");
@@ -99,6 +110,7 @@ final class PrivateBookDownload {
                 throw new AccessChanged();
             if (!access.ok()) throw new IOException("Reconnect to finish verifying your download.");
             if (!running.active() || !token.equals(client.session())) throw new InterruptedIOException();
+            progress.installing();
             installer.install(part,file);
             if (file.exists()) file.delete();
         } catch (java.nio.channels.OverlappingFileLockException busy) {

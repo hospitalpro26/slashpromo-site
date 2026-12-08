@@ -52,6 +52,17 @@ public final class StudyTransfer extends JobService {
     private static String key(PersistableBundle b){return key(Kind.valueOf(b.getString("kind")),b.getString("account"),b.getString("unit",""));}
     static String status(Context c,Kind k,String account){return status(c,k,account,"");}
     static String status(Context c,Kind k,String account,String unit){return prefs(c).getString(key(k,account,unit),QUEUED);}
+    static DownloadProgress progress(Context c,Kind kind,String account){return progress(c,kind,account,"");}
+    static DownloadProgress progress(Context c,Kind kind,String account,String unit){
+        DownloadProgress result=DownloadProgress.read(prefs(c),key(kind,account,unit));
+        if(result.active()&&!pending(c,kind,account,unit))
+            return new DownloadProgress(DownloadProgress.Stage.PAUSED,result.received,result.total,
+                    "Download paused. Tap download to resume.");
+        return result;
+    }
+    static void saveProgress(Context c,Kind kind,String account,String unit,DownloadProgress progress){
+        SharedPreferences.Editor edit=prefs(c).edit();progress.save(edit,key(kind,account,unit));edit.apply();
+    }
     static boolean pending(Context c,Kind k,String account){return pending(c,k,account,"");}
     static boolean pending(Context c,Kind k,String account,String unit){
         JobInfo job=c.getSystemService(JobScheduler.class).getPendingJob(jobId(k,unit));
@@ -68,18 +79,26 @@ public final class StudyTransfer extends JobService {
         if(Build.VERSION.SDK_INT>=34)builder.setUserInitiated(true);
         else if(Build.VERSION.SDK_INT>=28)builder.setImportantWhileForeground(true);
         String key=key(info);
-        prefs(c).edit().putString(key,QUEUED).putString(key+".request",info.getString("request")).remove(key+".failures").apply();
-        return c.getSystemService(JobScheduler.class).schedule(builder.build())==JobScheduler.RESULT_SUCCESS;
+        SharedPreferences.Editor edit=prefs(c).edit().putString(key+".request",info.getString("request")).remove(key+".failures");
+        new DownloadProgress(DownloadProgress.Stage.QUEUED,0,0,QUEUED).save(edit,key);edit.apply();
+        boolean scheduled=c.getSystemService(JobScheduler.class).schedule(builder.build())==JobScheduler.RESULT_SUCCESS;
+        if(!scheduled)saveProgress(c,k,account,unit,new DownloadProgress(DownloadProgress.Stage.ERROR,0,0,
+                "Android could not queue the download. Please retry."));
+        return scheduled;
     }
     static void cancel(Context c,Kind kind,String account){
         cancel(c,kind,account,"");
     }
     static void cancel(Context c,Kind kind,String account,String unit){
         if(!pending(c,kind,account,unit))return;
-        prefs(c).edit().remove(key(kind,account,unit)+".request").putString(key(kind,account,unit),"Paused").apply();
+        String key=key(kind,account,unit);
+        DownloadProgress previous=DownloadProgress.read(prefs(c),key);
+        SharedPreferences.Editor edit=prefs(c).edit().remove(key+".request");
+        new DownloadProgress(DownloadProgress.Stage.PAUSED,previous.received,previous.total,"Paused · Tap download to resume").save(edit,key);
+        edit.apply();
         c.getSystemService(JobScheduler.class).cancel(jobId(kind,unit));
     }
-    private Notification notification(Kind k,String message){
+    private Notification notification(Kind k,DownloadProgress progress){
         NotificationManager manager=getSystemService(NotificationManager.class);
         if(Build.VERSION.SDK_INT>=26)manager.createNotificationChannel(
                 new NotificationChannel(CHANNEL,"Slashview downloads",NotificationManager.IMPORTANCE_LOW));
@@ -95,25 +114,30 @@ public final class StudyTransfer extends JobService {
         }
         PendingIntent open=PendingIntent.getActivity(this,k.id,new Intent(this,target),PendingIntent.FLAG_IMMUTABLE);
         return builder.setSmallIcon(android.R.drawable.stat_sys_download).setContentTitle(k.title)
-                .setContentText(message).setContentIntent(open).setOnlyAlertOnce(true).setOngoing(true).build();
+                .setContentText(progress.detail()).setContentIntent(open).setOnlyAlertOnce(true).setOngoing(true)
+                .setProgress(100,Math.max(0,progress.percent()),!progress.determinate()).build();
     }
     private boolean valid(PersistableBundle info){
         String key=key(info);
         return info.getString("request").equals(prefs(this).getString(key+".request",""));
     }
-    private void update(JobParameters job,String message){
+    private void update(JobParameters job,DownloadProgress progress){
         PersistableBundle info=job.getExtras();
         if(!valid(info))return;
         Kind k=Kind.valueOf(info.getString("kind"));
-        prefs(this).edit().putString(key(info),message).apply();
+        SharedPreferences.Editor edit=prefs(this).edit();progress.save(edit,key(info));edit.apply();
         if(Build.VERSION.SDK_INT>=34 && job.isUserInitiatedJob()){
-            setNotification(job,job.getJobId(),notification(k,message),JOB_END_NOTIFICATION_POLICY_REMOVE);
+            setNotification(job,job.getJobId(),notification(k,progress),JOB_END_NOTIFICATION_POLICY_REMOVE);
         }
+    }
+    private void stage(JobParameters job,DownloadProgress.Stage stage,String message){
+        DownloadProgress previous=DownloadProgress.read(prefs(this),key(job.getExtras()));
+        update(job,new DownloadProgress(stage,previous.received,previous.total,message));
     }
     @Override public boolean onStartJob(JobParameters job){
         PersistableBundle info=job.getExtras();
         if(!valid(info))return false;
-        update(job,"Connecting…");
+        stage(job,DownloadProgress.Stage.CONNECTING,"Connecting…");
         Thread thread=new Thread(()->runTransfer(job),"Slashview transfer "+job.getJobId());
         running.put(job.getJobId(),thread);thread.start();return true;
     }
@@ -122,11 +146,13 @@ public final class StudyTransfer extends JobService {
         String account=info.getString("account"),key=key(info);
         Thread self=Thread.currentThread();
         boolean retry=false; String result="Complete";
+        DownloadProgress.Stage resultStage=DownloadProgress.Stage.READY;
         try {
             if(k==Kind.UPDATE){
                 long version=info.getLong("version");String digest=info.getString("digest");
                 if(!UpdateActivity.manualDownload(this,version,digest,n->{
-                    if(!self.isInterrupted())update(job,n<0?"Verifying the update…":"Downloading · "+n+"%");
+                    if(!self.isInterrupted())stage(job,n<0?DownloadProgress.Stage.VERIFYING:DownloadProgress.Stage.DOWNLOADING,
+                            n<0?"Verifying the update…":"Downloading · "+Math.min(99,n)+"%");
                 }))throw new IOException("Another update is being verified.");
             } else if(k==Kind.SHORT||k==Kind.LONG){
                 downloadCases(job,k,account);
@@ -148,7 +174,16 @@ public final class StudyTransfer extends JobService {
                         if(k==Kind.DAVIDSON?DavidsonOfflineState.isInstalled(dest):dest.exists())continue;
                         PrivateBookDownload.install(new File(getNoBackupFilesDir(),"private-book-downloads"),
                             client,account,token,part,()->!self.isInterrupted()&&valid(info),
-                            n->update(job,part.type+" · "+(100*n/part.bytes)+"%"),
+                            new PrivateBookDownload.Progress(){
+                                public void update(long received){
+                                    DownloadProgress.Stage state=received>=part.bytes?DownloadProgress.Stage.VERIFYING:DownloadProgress.Stage.DOWNLOADING;
+                                    DownloadProgress value=new DownloadProgress(state,received,part.bytes,
+                                            state==DownloadProgress.Stage.VERIFYING?"Verifying downloaded files…":"Downloading "+part.type);
+                                    StudyTransfer.this.update(job,value);
+                                }
+                                public void verifying(){stage(job,DownloadProgress.Stage.VERIFYING,"Verifying downloaded files…");}
+                                public void installing(){stage(job,DownloadProgress.Stage.INSTALLING,"Installing original pages and search index…");}
+                            },
                             (item,file)->{
                                 if(k==Kind.CMDT||k==Kind.DAVIDSON){
                                     try(InputStream in=new FileInputStream(file)){
@@ -169,21 +204,23 @@ public final class StudyTransfer extends JobService {
                 }
                 if(self.isInterrupted()||!valid(info))throw new InterruptedIOException();
                 // Persist the fresh grant even if the reader was closed while Android downloaded.
+                stage(job,DownloadProgress.Stage.VERIFYING,"Files saved · Confirming offline approval…");
                 renewBookOfflineApproval(this,client,k.edition,account,token);
             }
-        }catch(PrivateBookDownload.AccessChanged denied){result="Download stopped. Recheck book approval.";}
-        catch(OfflineApprovalUnavailable unavailable){result="Download saved. Open the book online to enable offline reading.";}
+        }catch(PrivateBookDownload.AccessChanged denied){result="Download stopped. Recheck book approval.";resultStage=DownloadProgress.Stage.ERROR;}
+        catch(OfflineApprovalUnavailable unavailable){result="Download saved. Open the book online to enable offline reading.";resultStage=DownloadProgress.Stage.SAVED;}
         catch(Exception failure){
             int count=prefs(this).getInt(key+".failures",0)+1;
             if(!self.isInterrupted()&&valid(info))prefs(this).edit().putInt(key+".failures",count).apply();
             retry=failure instanceof IOException && !(failure instanceof UpdateActivity.InvalidUpdate) && count<=5;
             result=retry?"Interrupted · Android will retry":"Download could not finish. Tap to retry.";
+            resultStage=retry?DownloadProgress.Stage.RETRYING:DownloadProgress.Stage.ERROR;
         }
-        final boolean again=retry;final String end=result;
+        final boolean again=retry;final String end=result;final DownloadProgress.Stage finalStage=resultStage;
         main.post(()->{
             if(running.get(job.getJobId())!=self)return;
             running.remove(job.getJobId());
-            if(valid(info))prefs(this).edit().putString(key,end).apply();
+            if(valid(info))stage(job,finalStage,end);
             jobFinished(job,again);
         });
     }
@@ -207,7 +244,9 @@ public final class StudyTransfer extends JobService {
             int[] last={-1};
             cache.save(grant,token,chapter,stream,stream.expected,stream.digest,(n,total)->{
                 int percent=(int)(n*100/total);
-                if(percent/5!=last[0]){last[0]=percent/5;update(job,chapter.title+" · "+percent+"%");}
+                if(percent!=last[0]){last[0]=percent;
+                    update(job,new DownloadProgress(n>=total?DownloadProgress.Stage.VERIFYING:DownloadProgress.Stage.DOWNLOADING,n,total,
+                            n>=total?"Verifying downloaded files…":"Downloading "+chapter.title));}
             });
         }catch(ShortCaseService.ChapterError e){
             if(e.status==401||e.status==403)throw new PrivateBookDownload.AccessChanged();
@@ -241,7 +280,10 @@ public final class StudyTransfer extends JobService {
         boolean retry=valid(job.getExtras())&&(Build.VERSION.SDK_INT<31||job.getStopReason()!=JobParameters.STOP_REASON_USER);
         if(valid(job.getExtras())){
             PersistableBundle info=job.getExtras();Kind k=Kind.valueOf(info.getString("kind"));
-            prefs(this).edit().putString(key(info),retry?"Waiting to resume":"Paused").apply();
+            DownloadProgress previous=DownloadProgress.read(prefs(this),key(info));
+            saveProgress(this,k,info.getString("account"),info.getString("unit",""),
+                    new DownloadProgress(retry?DownloadProgress.Stage.RETRYING:DownloadProgress.Stage.PAUSED,
+                            previous.received,previous.total,retry?"Waiting to resume":"Paused · Tap download to resume"));
         }
         return retry;
     }
