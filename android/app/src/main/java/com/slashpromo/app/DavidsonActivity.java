@@ -34,6 +34,9 @@ public final class DavidsonActivity extends BookApprovalActivity {
         Bundle b=new Bundle();b.putString("screen",screen);b.putInt("id",id);return b;
     }
     @Override BookEdition book(){return BookEdition.DAVIDSON;}
+    @Override boolean hasInstalledBook(String id){
+        return id!=null && id.matches("[a-f0-9]{32}") && DavidsonOfflineState.isInstalled(DavidsonBook.directory(this,id));
+    }
     @Override boolean showOfflineNotice(){return "home".equals(view.getString("screen"));}
     @Override protected void onCreate(Bundle saved){
         super.onCreate(saved);
@@ -61,8 +64,10 @@ public final class DavidsonActivity extends BookApprovalActivity {
         if(!id.equals(account)){clearBook();account=id;}
         if(!id.equals(picker)){pending=null;picker="";}
         if(pending!=null){installLocal(pending);return;}
-        if(db==null && directory().isDirectory()){
-            try{db=CmdtBook.open(directory());}catch(Exception e){screen(book().title);message("Could not open the search index.");return;}
+        if(!DavidsonOfflineState.isInstalled(directory())){
+            if(db!=null){db.close();db=null;}
+        }else if(db==null){
+            try{db=CmdtBook.open(directory());}catch(Exception e){db=null;}
         }
         if(db!=null && incomingQuery!=null && !incomingQuery.trim().isEmpty()){
             String q=incomingQuery;incomingQuery="";
@@ -92,7 +97,9 @@ public final class DavidsonActivity extends BookApprovalActivity {
                 runOnUiThread(()->{
                     try{
                         if(!canRead(version))return;
-                        pending=null;picker="";CmdtBook.install(stage,dest);db=CmdtBook.open(dest);render();
+                        pending=null;picker="";
+                        if(db!=null){db.close();db=null;}
+                        DavidsonBook.install(stage,dest);db=CmdtBook.open(dest);render();
                     }catch(Exception e){message("Import failed. Choose the Davidson’s 24th edition study ZIP.");}
                     finally{CmdtBook.discard(stage);}
                 });
@@ -114,11 +121,14 @@ public final class DavidsonActivity extends BookApprovalActivity {
     }
     private void render(){
         if(approvedSession.isEmpty()||!approvedSession.equals(client.session())){refresh();return;}
+        if("downloads".equals(view.getString("screen"))){downloads();return;}
         if(db==null){
             heading(book().title);LinearLayout card=OwnerUi.card(body);
             OwnerUi.text(card,"Principles and Practice of Medicine · 24th edition",20,OwnerUi.INK,true);
             OwnerUi.text(card,"Download once to browse 35 chapters, search topics and page text, and read offline.",16,OwnerUi.MUTED,false);
-            OwnerUi.button(card,"Download Davidson’s · "+((PrivateBookDownload.Part.DAVIDSON.bytes+500000)/1000000)+" MB",true,()->startTransfer(StudyTransfer.Kind.DAVIDSON));
+            offlineStatus(card);
+            OwnerUi.button(card,"Download for offline · "+downloadMegabytes()+" MB",true,this::downloadDavidson);
+            OwnerUi.button(card,"Downloads & offline",false,()->go(route("downloads",0)));
             OwnerUi.button(card,"Import Davidson’s study ZIP",false,this::choose);return;
         }
         switch(view.getString("screen","home")){
@@ -128,6 +138,8 @@ public final class DavidsonActivity extends BookApprovalActivity {
     }
     private void home(){
         heading(book().title);OwnerUi.text(body,book().subtitle,15,OwnerUi.MUTED,false);
+        LinearLayout offlineCard=OwnerUi.card(body);offlineStatus(offlineCard);
+        OwnerUi.button(offlineCard,"Downloads & offline",false,()->go(route("downloads",0)));
         String key=account+".page";int page=getPreferences(0).getInt(key,0);
         if(page>=1&&page<=DavidsonBook.PAGES){
             String[] place=rows("SELECT c.title,p.label FROM pages p JOIN chapters c ON c.id=p.chapter WHERE p.id=?",""+page).get(0);
@@ -139,6 +151,45 @@ public final class DavidsonActivity extends BookApprovalActivity {
         ShortCaseLibraryUi.title(body,"Browse by system",21);LinearLayout list=ShortCaseLibraryUi.rows(body);
         for(String[] r:rows("SELECT s.id,s.title,count(DISTINCT c.id),count(t.id) FROM systems s JOIN chapters c ON c.system=s.id JOIN topics t ON t.chapter=c.id GROUP BY s.id ORDER BY s.id"))
             link(list,r[1],r[2]+("1".equals(r[2])?" chapter":" chapters")+" · "+r[3]+" topics",()->go(route("system",Integer.parseInt(r[0]))));
+    }
+    private long downloadMegabytes(){return (PrivateBookDownload.Part.DAVIDSON.bytes+500000)/1000000;}
+    private void downloadDavidson(){
+        if(!DavidsonOfflineState.isInstalled(directory()) && db!=null){db.close();db=null;}
+        startTransfer(StudyTransfer.Kind.DAVIDSON);
+    }
+    private void offlineStatus(LinearLayout parent){
+        boolean installed=DavidsonOfflineState.isInstalled(directory());
+        long until=offlineValidUntil();
+        boolean ready=installed && account.equals(offlineAccount()) && until>System.currentTimeMillis();
+        OwnerUi.text(parent,ready?"Downloaded · Original pages and text available offline":
+                installed?"Downloaded · Offline access needs renewal":"Download required for offline reading",
+                16,ready?OwnerUi.TEAL:OwnerUi.INK,true);
+        if(ready){
+            String date=java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM).format(new java.util.Date(until));
+            OwnerUi.text(parent,"Offline approval valid until "+date+". Stay signed in on this device.",14,OwnerUi.MUTED,false);
+        }else if(installed){
+            OwnerUi.text(parent,"Your book is stored on this device. Connect and renew offline access before reading without internet.",14,OwnerUi.MUTED,false);
+            OwnerUi.button(parent,"Renew offline access",true,this::renewOfflineAccess);
+        }
+    }
+    private void downloads(){
+        heading("Downloads & offline");
+        LinearLayout card=OwnerUi.card(body);offlineStatus(card);
+        boolean installed=DavidsonOfflineState.isInstalled(directory());
+        OwnerUi.text(card,"Download Davidson once to read its original pages and search offline. Acute and chronic pancreatitis also include offline text views.",15,OwnerUi.MUTED,false);
+        OwnerUi.text(card,"Download size: "+downloadMegabytes()+" MB. Existing downloads are reused; topics do not need separate copies.",15,OwnerUi.MUTED,false);
+        if(installed){
+            long saved=(DavidsonOfflineState.downloadedBytes(directory())+500000)/1000000;
+            OwnerUi.text(card,"Stored on this device: "+saved+" MB",15,OwnerUi.MUTED,false);
+            OwnerUi.button(card,"Read downloaded book",true,()->go(route("home",0)));
+        }else{
+            OwnerUi.button(card,"Download for offline · "+downloadMegabytes()+" MB",true,this::downloadDavidson);
+            OwnerUi.button(card,"Import Davidson’s study ZIP",false,this::choose);
+        }
+        if(StudyTransfer.pending(this,StudyTransfer.Kind.DAVIDSON,account)){
+            OwnerUi.text(card,"Download: "+StudyTransfer.status(this,StudyTransfer.Kind.DAVIDSON,account),15,OwnerUi.MUTED,false);
+            OwnerUi.button(card,"View download progress",false,()->showDownloads(StudyTransfer.Kind.DAVIDSON));
+        }
     }
     private void openSearch(int system,int chapter){
         Bundle b=route("search",0);b.putInt("system",system);b.putInt("chapter",chapter);go(b);
@@ -238,6 +289,8 @@ public final class DavidsonActivity extends BookApprovalActivity {
     private void study(){
         String key=view.getString("topic","acute");heading(DavidsonPancreatitis.title(key));
         OwnerUi.text(body,"Davidson’s · 24th edition · Original book text",15,OwnerUi.TEAL,true);
+        LinearLayout offlineCard=OwnerUi.card(body);offlineStatus(offlineCard);
+        OwnerUi.button(offlineCard,"Downloads & offline",false,()->go(route("downloads",0)));
         LinearLayout tabs=OwnerUi.row(this);body.addView(tabs);boolean original=view.getBoolean("original");
         control(tabs,"Text form",!original,()->{view.putBoolean("original",false);render();});
         control(tabs,"Original pages",original,()->{view.putBoolean("original",true);render();});

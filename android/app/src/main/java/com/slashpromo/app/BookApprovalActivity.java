@@ -1,6 +1,7 @@
 package com.slashpromo.app;
 
 import android.net.ConnectivityManager;
+import android.net.NetworkCapabilities;
 import android.os.*;
 import android.text.*;
 import android.view.View;
@@ -16,6 +17,8 @@ abstract class BookApprovalActivity extends ShortCaseScreen {
         final String account=approvedAccount;
         OwnerUi.text(body,"You can leave Slashview while Android downloads this material.",16,OwnerUi.INK,false);
         TextView progress=OwnerUi.text(body,"Queued",16,OwnerUi.TEAL,true);
+        if(hasInstalledBook(account))
+            OwnerUi.button(body,"Read downloaded book",true,()->approved(account,approvedSession));
         OwnerUi.button(body,"Pause download",false,()->{StudyTransfer.cancel(this,kind,account);refresh();});
         downloads.post(new Runnable(){public void run(){
             if(!canRead(view))return;
@@ -37,6 +40,17 @@ abstract class BookApprovalActivity extends ShortCaseScreen {
     abstract void approved(String account,String token);
     abstract void clearBook();
     abstract boolean showOfflineNotice();
+    boolean hasInstalledBook(String account){return false;}
+    void showDownloads(StudyTransfer.Kind kind){showTransfer(kind);}
+    void renewOfflineAccess(){refresh();}
+    String offlineAccount(){return cachedAccount(client.session());}
+    long offlineValidUntil(){
+        try{
+            org.json.JSONObject grant=offline.approval(client.session());
+            if(!approvedAccount.equals(grant.getString("account")))return 0;
+            return grant.getLong("wall")+OxfordClinicalOffline.VALIDITY;
+        }catch(Exception unavailable){return 0;}
+    }
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
         offline=new OxfordClinicalOffline(this,client,book());
@@ -76,7 +90,14 @@ abstract class BookApprovalActivity extends ShortCaseScreen {
 
     private boolean disconnected() {
         ConnectivityManager network = (ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
-        return network != null && network.getActiveNetwork() == null;
+        if(network==null)return true;
+        NetworkCapabilities capabilities=network.getNetworkCapabilities(network.getActiveNetwork());
+        return capabilities==null || !capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+                || !capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED);
+    }
+    private boolean noNetwork(){
+        ConnectivityManager network=(ConnectivityManager)getSystemService(CONNECTIVITY_SERVICE);
+        return network==null || network.getActiveNetwork()==null;
     }
 
 
@@ -89,10 +110,12 @@ abstract class BookApprovalActivity extends ShortCaseScreen {
         if (token.isEmpty()) { forgetAccess(); signIn(); return; }
         if (disconnected()) {
             if (useCachedApproval(token)) return;
-            if (book()==BookEdition.DAVIDSON) {
-                forgetAccess();
-                showCode("locked");
-                message("Connect to check Davidson’s approval or submit your personal code.");
+            if (book()==BookEdition.DAVIDSON && noNetwork()) {
+                // No network is not a revocation. Keep downloaded files and the existing ticket.
+                clearBook();
+                screen(book().title+" · Offline access");
+                message("Connect once to confirm or renew offline access. Your downloaded book is kept on this device.");
+                OwnerUi.button(body,"Check offline access",true,this::refresh);
                 return;
             }
         }
@@ -112,6 +135,8 @@ abstract class BookApprovalActivity extends ShortCaseScreen {
                 try { offline.accept(account, result.body.optInt("revision"), token); }
                 catch (Exception unavailable) { /* The current online approval is still valid. */ }
                 accessGranted(account, token);
+                if(!account.equals(cachedAccount(token)))
+                    message("Online reading is available, but offline access could not be saved. Reconnect and check offline access before travelling.");
             } else {
                 forgetAccess();
                 showCode(status);
@@ -170,7 +195,7 @@ abstract class BookApprovalActivity extends ShortCaseScreen {
         approvedAccount=account;approvedSession=token;
         accessTimer.removeCallbacks(verifyOpenReader);accessTimer.postDelayed(verifyOpenReader,60_000L);
         for(StudyTransfer.Kind kind:StudyTransfer.Kind.values()){
-            if(kind.edition==book()&&StudyTransfer.pending(this,kind,account)){showTransfer(kind);return;}
+            if(kind.edition==book()&&StudyTransfer.pending(this,kind,account)&&!hasInstalledBook(account)){showTransfer(kind);return;}
         }
         approved(account,token);
     }

@@ -19,6 +19,19 @@ final class DavidsonBook {
     static File extract(InputStream in, File dest)throws Exception{
         return CmdtBook.extract(in,dest,PDF_HASH,DB_HASH,"Davidson’s 24th edition");
     }
+    /** Swap only a verified staged book; retain the previous download if the swap fails. */
+    static synchronized void install(File stage,File dest)throws Exception{
+        if(DavidsonOfflineState.isInstalled(dest)){CmdtBook.discard(stage);return;}
+        File backup=new File(dest.getParentFile(),dest.getName()+"-repair-"+java.util.UUID.randomUUID());
+        boolean previous=dest.exists();
+        if(previous)android.system.Os.rename(dest.getPath(),backup.getPath());
+        try{android.system.Os.rename(stage.getPath(),dest.getPath());}
+        catch(Exception failed){
+            if(previous)android.system.Os.rename(backup.getPath(),dest.getPath());
+            throw failed;
+        }
+        if(previous)CmdtBook.discard(backup);
+    }
     static String[] expressions(String query){
         String q=query.trim().toLowerCase(Locale.ROOT);
         String alternate=q.replace("anemia","anaemia").replace("edema","oedema")
