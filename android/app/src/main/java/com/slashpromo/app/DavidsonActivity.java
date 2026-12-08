@@ -29,6 +29,8 @@ public final class DavidsonActivity extends BookApprovalActivity {
     private Uri pending;
     private SQLiteDatabase db;
     private volatile int searchVersion;
+    private DavidsonEndocrinology.Catalog endocrine;
+    private final ArrayList<DavidsonEndocrinology.Answer> endocrineAnswers=new ArrayList<>();
 
     private static Bundle route(String screen,int id){
         Bundle b=new Bundle();b.putString("screen",screen);b.putInt("id",id);return b;
@@ -54,6 +56,11 @@ public final class DavidsonActivity extends BookApprovalActivity {
         b.putString("incomingQuery",incomingQuery);b.putString("account",account);b.putString("picker",picker);b.putParcelable("pending",pending);
     }
     @Override void screen(String title){searchVersion++;handler.removeCallbacksAndMessages(null);super.screen(title);}
+    @Override void clearContent(){
+        super.clearContent();
+        for(DavidsonEndocrinology.Answer answer:endocrineAnswers)answer.discard();
+        endocrineAnswers.clear();
+    }
     @Override protected void onStop(){searchVersion++;handler.removeCallbacksAndMessages(null);super.onStop();}
     @Override protected void onDestroy(){if(db!=null)db.close();super.onDestroy();}
     @Override void clearBook(){
@@ -133,6 +140,7 @@ public final class DavidsonActivity extends BookApprovalActivity {
         }
         switch(view.getString("screen","home")){
             case "system":system();break;case "chapter":chapter();break;case "az":index();break;
+            case "endo":endocrinology();break;case "endo-group":endocrineGroup();break;case "endo-topic":endocrineTopic();break;
             case "study":study();break;case "search":search();break;case "page":page();break;default:home();
         }
     }
@@ -148,6 +156,8 @@ public final class DavidsonActivity extends BookApprovalActivity {
         ShortCaseLibraryUi.searchAction(body,"Search the whole book",()->openSearch(-1,-1));
         OwnerUi.button(body,"A–Z topic index",false,()->go(route("az",0)));
         OwnerUi.button(body,"Printed alphabetical index",false,()->openPage(DavidsonBook.INDEX,0,0,""));
+        ShortCaseLibraryUi.title(body,"Organized reading",21);
+        link(ShortCaseLibraryUi.rows(body),"Endocrinology","Main topics and subtopics · Text + Original pages · 648–701",()->go(route("endo",20)));
         ShortCaseLibraryUi.title(body,"Browse by system",21);LinearLayout list=ShortCaseLibraryUi.rows(body);
         for(String[] r:rows("SELECT s.id,s.title,count(DISTINCT c.id),count(t.id) FROM systems s JOIN chapters c ON c.system=s.id JOIN topics t ON t.chapter=c.id GROUP BY s.id ORDER BY s.id"))
             link(list,r[1],r[2]+("1".equals(r[2])?" chapter":" chapters")+" · "+r[3]+" topics",()->go(route("system",Integer.parseInt(r[0]))));
@@ -176,7 +186,7 @@ public final class DavidsonActivity extends BookApprovalActivity {
         heading("Downloads & offline");
         LinearLayout card=OwnerUi.card(body);offlineStatus(card);
         boolean installed=DavidsonOfflineState.isInstalled(directory());
-        OwnerUi.text(card,"Download Davidson once to read its original pages and search offline. Acute and chronic pancreatitis also include offline text views.",15,OwnerUi.MUTED,false);
+        OwnerUi.text(card,"Download Davidson once to read its original pages and search offline. Endocrinology, acute pancreatitis and chronic pancreatitis also include organized offline text views.",15,OwnerUi.MUTED,false);
         OwnerUi.text(card,"Download size: "+downloadMegabytes()+" MB. Existing downloads are reused; topics do not need separate copies.",15,OwnerUi.MUTED,false);
         if(installed){
             long saved=(DavidsonOfflineState.downloadedBytes(directory())+500000)/1000000;
@@ -202,7 +212,8 @@ public final class DavidsonActivity extends BookApprovalActivity {
             link(list,r[1],r[3]+" topics · "+r[2],()->go(route("chapter",Integer.parseInt(r[0]))));
     }
     private void chapter(){
-        int id=view.getInt("id");String[] ch=rows("SELECT title,first FROM chapters WHERE id=?",""+id).get(0);heading(ch[0]);
+        int id=view.getInt("id");if(id==20){endocrinology();return;}
+        String[] ch=rows("SELECT title,first FROM chapters WHERE id=?",""+id).get(0);heading(ch[0]);
         ShortCaseLibraryUi.searchAction(body,"Search this chapter",()->openSearch(-1,id));
         OwnerUi.button(body,"Read from the beginning",false,()->openPage(Integer.parseInt(ch[1]),0,0,""));
         if(id==23 && view.getInt("offset")==0)pancreatitisLinks(body,"",false);
@@ -227,6 +238,15 @@ public final class DavidsonActivity extends BookApprovalActivity {
     }
     private void topicRow(LinearLayout list,String[] r){
         if(!DavidsonPancreatitis.key(r[0]).isEmpty()){studyLink(list,DavidsonPancreatitis.key(r[0]),false);return;}
+        DavidsonEndocrinology.Topic endocrineTopic=matchEndocrine(r);
+        if(endocrineTopic!=null){
+            String section="";
+            for(DavidsonEndocrinology.Section candidate:endocrineTopic.sections)
+                if(DavidsonEndocrinology.normalize(candidate.title).equals(DavidsonEndocrinology.normalize(r[0]))
+                        && Integer.parseInt(r[2])>=candidate.first&&Integer.parseInt(r[2])<=candidate.last){section=candidate.id;break;}
+            final String target=section;
+            link(list,r[0],r[1]+" · Text + Original · "+r[2],()->openEndocrineTopic(endocrineTopic.id,target));return;
+        }
         link(list,r[0],(r[1].isEmpty()?"":r[1]+" · ")+r[2],()->openPage(Integer.parseInt(r[3]),Integer.parseInt(r[4]),Float.parseFloat(r[5]),r[0]));
     }
     private void paginate(LinearLayout list,int offset,int count,Runnable refresh){
@@ -261,15 +281,181 @@ public final class DavidsonActivity extends BookApprovalActivity {
                 runOnUiThread(()->{
                     if(!canRead(version)||ticket!=searchVersion)return;
                     boolean extras=!pages && offset==0 && (ch<0||ch==23) && (sys<0||sys==10) && pancreatitisLinks(list,q,false);
+                    java.util.HashSet<String> endocrineShown=new java.util.HashSet<>();
+                    if(!pages && offset==0 && (ch<0||ch==20) && (sys<0||sys==9)){
+                        for(DavidsonEndocrinology.Topic topic:endocrine().search(q,"")){
+                            endocrineLink(list,topic,q);endocrineShown.add(topic.id);extras=true;
+                        }
+                    }
                     if(found.isEmpty() && !extras)OwnerUi.text(list,pages?"No matching page text.":"No matching heading. Try Page text to search the original pages.",15,OwnerUi.MUTED,false);
                     for(String[] r:found.subList(0,Math.min(LIMIT,found.size()))){
                         if(pages)link(list,r[2]+" · "+r[1],r[3],()->openPage(Integer.parseInt(r[0]),0,0,""));
-                        else if(DavidsonPancreatitis.key(r[0]).isEmpty())topicRow(list,r);
+                        else if(DavidsonPancreatitis.key(r[0]).isEmpty()){
+                            DavidsonEndocrinology.Topic topic=matchEndocrine(r);
+                            if(topic==null||!endocrineShown.contains(topic.id))topicRow(list,r);
+                            if(topic!=null)endocrineShown.add(topic.id);
+                        }
                     }
                     paginate(list,offset,found.size(),()->results(list));
                 });
             }catch(Exception e){runOnUiThread(()->{if(canRead(version)&&ticket==searchVersion)message("Could not search the book. Please try again.");});}
         }),150);
+    }
+    private DavidsonEndocrinology.Catalog endocrine(){
+        if(endocrine==null){
+            try{endocrine=DavidsonEndocrinology.load(this);}
+            catch(Exception unavailable){throw new IllegalStateException("Endocrinology index unavailable",unavailable);}
+        }
+        return endocrine;
+    }
+    private DavidsonEndocrinology.Topic matchEndocrine(String[] row){
+        if(db==null||row.length<6)return null;
+        try{
+            ArrayList<String[]> page=rows("SELECT chapter FROM pages WHERE id=?",row[3]);
+            if(page.size()!=1||!"20".equals(page.get(0)[0]))return null;
+            return endocrine().match(row[0],20,row[2],row[1]);
+        }catch(Exception unavailable){return null;}
+    }
+    private void openEndocrineTopic(String id){
+        openEndocrineTopic(id,"");
+    }
+    private void openEndocrineTopic(String id,String section){
+        Bundle next=route("endo-topic",20);next.putString("topic",id);
+        if(!section.isEmpty())next.putString("section",section);go(next);
+    }
+    private void endocrineLink(LinearLayout parent,DavidsonEndocrinology.Topic topic){
+        endocrineLink(parent,topic,"");
+    }
+    private void endocrineLink(LinearLayout parent,DavidsonEndocrinology.Topic topic,String query){
+        DavidsonEndocrinology.Group group=endocrine().group(topic.group);
+        DavidsonEndocrinology.Section focus=null;String normalized=" "+DavidsonEndocrinology.normalize(query)+" ";
+        for(DavidsonEndocrinology.Section section:topic.sections){
+            String title=DavidsonEndocrinology.normalize(section.title);
+            if(title.length()>2&&normalized.contains(" "+title+" ")){
+                if(focus!=null){focus=null;break;}focus=section;
+            }
+        }
+        final String target=focus==null?"":focus.id;
+        link(parent,topic.title,"Endocrinology · "+group.title+(focus==null?"":" · "+focus.title)+" · Text + Original · "+pageRange(topic.start,topic.last),()->openEndocrineTopic(topic.id,target));
+    }
+    private static String pageRange(int first,int last){return first==last?""+first:first+"–"+last;}
+    private void endocrinology(){
+        heading("Endocrinology");
+        OwnerUi.text(body,"Davidson’s · Chapter 20 · Pages 648–701",15,OwnerUi.TEAL,true);
+        LinearLayout info=OwnerUi.card(body);
+        offlineStatus(info);
+        OwnerUi.text(info,"Choose a main topic, then a condition or subtopic. Read its text, tables and figures alongside the original pages.",16,OwnerUi.INK,false);
+        OwnerUi.button(info,"Downloads & offline",false,()->go(route("downloads",0)));
+        DavidsonEndocrinology.Topic recent=endocrine().topic(getPreferences(0).getString(account+".endocrine",""));
+        if(recent!=null)ShortCaseLibraryUi.resume(body,recent.title,()->openEndocrineTopic(recent.id));
+        ShortCaseLibraryUi.searchAction(body,"Search Endocrinology",()->openSearch(-1,20));
+        ShortCaseLibraryUi.title(body,"Main topics",21);
+        LinearLayout list=ShortCaseLibraryUi.rows(body);
+        for(DavidsonEndocrinology.Group group:endocrine().groups()){
+            int count=endocrine().groupTopics(group.id).size();
+            ShortCaseLibraryUi.row(list,group.title,count+(count==1?" topic":" topics")+" · "+pageRange(group.start,group.last),
+                    R.drawable.sc_thyroid,0xffe5f2ed,"",()->{
+                if(count==1){openEndocrineTopic(endocrine().groupTopics(group.id).get(0).id);return;}
+                Bundle next=route("endo-group",20);next.putString("group",group.id);go(next);
+            });
+        }
+        OwnerUi.button(body,"Original chapter index · Page 647",false,()->openEndocrinePage(647,"Endocrinology"));
+    }
+    private void endocrineGroup(){
+        DavidsonEndocrinology.Group group=endocrine().group(view.getString("group",""));
+        if(group==null){endocrinology();return;}
+        heading(group.title);OwnerUi.text(body,"Davidson’s · Endocrinology · "+pageRange(group.start,group.last),15,OwnerUi.TEAL,true);
+        LinearLayout results=OwnerUi.column(this);
+        String query=view.getString("filter","");
+        EditText filter=ShortCaseLibraryUi.filter(body,"Find a topic in this section",query,q->{
+            view.putString("filter",q);endocrineGroupRows(results,group,q);
+        });
+        filter.setFilters(new InputFilter[]{new InputFilter.LengthFilter(120)});
+        body.addView(results);endocrineGroupRows(results,group,query);
+    }
+    private void endocrineGroupRows(LinearLayout parent,DavidsonEndocrinology.Group group,String query){
+        parent.removeAllViews();
+        java.util.List<DavidsonEndocrinology.Topic> topics=query.trim().isEmpty()?endocrine().groupTopics(group.id):endocrine().search(query,group.id);
+        if(topics.isEmpty()){OwnerUi.text(parent,"No matching topic in this section.",16,OwnerUi.MUTED,false);return;}
+        LinearLayout list=ShortCaseLibraryUi.rows(parent);
+        for(DavidsonEndocrinology.Topic topic:topics)
+            link(list,topic.title,(topic.context.isEmpty()?"":topic.context+" · ")+pageRange(topic.start,topic.last),()->openEndocrineTopic(topic.id));
+    }
+    private void openEndocrinePage(int printed,String title){
+        try{openPage(DavidsonEndocrinology.physical(db,printed),0,0,title);}
+        catch(Exception unavailable){message("This original page is unavailable. Open Downloads & offline to check your book.");}
+    }
+    private void endocrineTopic(){
+        DavidsonEndocrinology.Topic topic=endocrine().topic(view.getString("topic",""));
+        if(topic==null){endocrinology();return;}
+        DavidsonEndocrinology.Group group=endocrine().group(topic.group);
+        heading(topic.title);OwnerUi.text(body,"Endocrinology · "+group.title,15,OwnerUi.TEAL,true);
+        OwnerUi.text(body,"Davidson’s · 24th edition · Pages "+pageRange(topic.start,topic.last),14,OwnerUi.MUTED,false);
+        getPreferences(0).edit().putString(account+".endocrine",topic.id).apply();
+        LinearLayout tabs=OwnerUi.row(this);body.addView(tabs);
+        boolean original=view.getBoolean("original");
+        control(tabs,"Text form",!original,()->{view.putBoolean("original",false);render();});
+        control(tabs,"Original pages",original,()->{view.putBoolean("original",true);render();});
+        if(original){
+            OwnerUi.text(body,"Original pages include this topic and its referenced tables and figures. Open a page to zoom or switch columns.",15,OwnerUi.MUTED,false);
+            for(int page=topic.first;page<=topic.last;page++){
+                final int printed=page;OwnerUi.button(body,"Original · Page "+page,false,()->openEndocrinePage(printed,topic.title));
+            }
+        }else{
+            OwnerUi.text(body,"Text from your downloaded Davidson. Select a heading; tables and figures keep their original layout.",15,OwnerUi.MUTED,false);
+            final Runnable[] closeCurrent={null};
+            String selected=view.getString("section","");
+            if(selected.isEmpty()&&!topic.sections.isEmpty())selected=topic.sections.get(0).id;
+            final String restore=selected;
+            for(DavidsonEndocrinology.Section section:topic.sections){
+                LinearLayout card=OwnerUi.card(body),answer=OwnerUi.column(this);
+                final DavidsonEndocrinology.Answer[] loaded={null};
+                final int[] attempt={0};
+                Runnable close=()->{
+                    attempt[0]++;answer.setVisibility(View.GONE);answer.removeAllViews();
+                    if(loaded[0]!=null){endocrineAnswers.remove(loaded[0]);loaded[0].discard();loaded[0]=null;}
+                };
+                Button toggle=OwnerUi.button(card,section.title,false,()->{
+                    if(answer.getVisibility()==View.VISIBLE){close.run();view.remove("section");return;}
+                    if(closeCurrent[0]!=null)closeCurrent[0].run();closeCurrent[0]=close;
+                    answer.setVisibility(View.VISIBLE);view.putString("section",section.id);
+                    int load=++attempt[0],ticket=generation;File source=directory();
+                    OwnerUi.text(answer,"Reading original text…",15,OwnerUi.MUTED,false);
+                    worker.execute(()->{
+                        if(!canRead(ticket))return;
+                        try{
+                            DavidsonEndocrinology.Answer result=endocrine().read(source,section);
+                            runOnUiThread(()->{
+                                if(!canRead(ticket)||attempt[0]!=load){result.discard();return;}
+                                loaded[0]=result;endocrineAnswers.add(result);answer.removeAllViews();
+                                for(DavidsonEndocrinology.Block block:result.blocks){
+                                    if(block.image!=null){
+                                        ImageView image=new ImageView(this);image.setAdjustViewBounds(true);image.setImageBitmap(block.image);
+                                        image.setContentDescription(section.title+" · Original illustration or table · Page "+block.page);
+                                        image.setOnClickListener(v->openEndocrinePage(block.page,topic.title));answer.addView(image,-1,-2);
+                                    }else if(!block.text.isEmpty()){
+                                        TextView text=OwnerUi.text(answer,block.text,17,OwnerUi.INK,false);
+                                        text.setTextIsSelectable(true);text.setLineSpacing(dp(3),1.1f);
+                                    }
+                                }
+                                OwnerUi.button(answer,"View original page",false,()->openEndocrinePage(section.first,topic.title));
+                            });
+                        }catch(Exception unavailable){runOnUiThread(()->{
+                            if(!canRead(ticket)||attempt[0]!=load)return;
+                            answer.removeAllViews();OwnerUi.text(answer,"This section could not be read. You can open the original page or retry.",15,OwnerUi.MUTED,false);
+                            OwnerUi.button(answer,"View original page",false,()->openEndocrinePage(section.first,topic.title));
+                            OwnerUi.button(answer,"Retry",false,()->{close.run();view.putString("section",section.id);render();});
+                        });}
+                    });
+                });
+                answer.setVisibility(View.GONE);card.addView(answer);
+                if(section.id.equals(restore))toggle.performClick();
+            }
+        }
+        OwnerUi.button(body,"All topics in "+group.title,false,()->{
+            Bundle next=route("endo-group",20);next.putString("group",group.id);go(next);
+        });
+        OwnerUi.button(body,"Downloads & offline",false,()->go(route("downloads",0)));
     }
     private void studyLink(LinearLayout list,String key,boolean alias){
         String title=DavidsonPancreatitis.title(key);

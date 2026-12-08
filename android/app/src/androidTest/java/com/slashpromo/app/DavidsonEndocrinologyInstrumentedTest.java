@@ -1,0 +1,195 @@
+package com.slashpromo.app;
+
+import android.content.Context;
+import android.database.sqlite.SQLiteDatabase;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.pdf.PdfDocument;
+import android.net.ConnectivityManager;
+import android.os.SystemClock;
+import android.provider.Settings;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.EditText;
+import android.widget.ImageView;
+import android.widget.TextView;
+import androidx.test.core.app.ActivityScenario;
+import androidx.test.ext.junit.runners.AndroidJUnit4;
+import androidx.test.filters.SdkSuppress;
+import androidx.test.platform.app.InstrumentationRegistry;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import static org.junit.Assert.*;
+
+/** Exercises real PDF text/rendering in airplane mode with a generated, non-clinical book. */
+@RunWith(AndroidJUnit4.class)
+@SdkSuppress(minSdkVersion=29)
+public class DavidsonEndocrinologyInstrumentedTest {
+    private static final String ACCOUNT="ec00112233445566778899aabbccddee";
+    private static final String TOKEN="0303030303030303030303030303030303030303030303030303030303030303";
+
+    @Test public void downloadedEndocrineTextOriginalPagesAndSearchWorkInAirplaneMode() throws Exception {
+        Context context=InstrumentationRegistry.getInstrumentation().getTargetContext();
+        AccountClient client=new AccountClient(context);
+        File directory=DavidsonBook.directory(context,ACCOUNT);
+        int airplane=Settings.Global.getInt(context.getContentResolver(),Settings.Global.AIRPLANE_MODE_ON,0);
+        OxfordClinicalOffline grant=new OxfordClinicalOffline(context,client,BookEdition.DAVIDSON);
+        try{
+            ShortCaseOfflineInstrumentedTest.shell("cmd connectivity airplane-mode enable");
+            ShortCaseOfflineInstrumentedTest.awaitAirplaneNetworkShutdown((ConnectivityManager)context.getSystemService(Context.CONNECTIVITY_SERVICE));
+            client.saveSession(TOKEN);grant.revoke();
+            DavidsonEndocrinology.Catalog catalog=DavidsonEndocrinology.load(context);
+            DavidsonEndocrinology.Topic thyrotoxicosis=null;
+            for(DavidsonEndocrinology.Topic topic:catalog.search("thyrotoxicosis",""))
+                if(topic.title.equals("Thyrotoxicosis"))thyrotoxicosis=topic;
+            assertNotNull(thyrotoxicosis);
+            DavidsonEndocrinology.Section textSection=null,imageSection=null;
+            for(DavidsonEndocrinology.Section section:thyrotoxicosis.sections){
+                for(DavidsonEndocrinology.Region region:section.regions){
+                    if(region.kind==0&&textSection==null)textSection=section;
+                    if(region.kind==1&&imageSection==null)imageSection=section;
+                }
+            }
+            assertNotNull("Thyrotoxicosis must have readable source text",textSection);
+            createFixture(directory,catalog,thyrotoxicosis);
+            assertTrue(DavidsonOfflineState.isInstalled(directory));
+            try(ActivityScenario<DavidsonActivity> locked=ActivityScenario.launch(DavidsonActivity.class)){
+                await(locked,"Check offline access");
+                locked.onActivity(a->{assertNull(find(a.body,"Endocrinology"));assertNull(find(a.body,"Thyrotoxicosis"));});
+            }
+            grant.accept(ACCOUNT,1,TOKEN);
+            try(ActivityScenario<DavidsonActivity> app=ActivityScenario.launch(DavidsonActivity.class)){
+                tap(app,"Endocrinology");tap(app,"The thyroid gland");tap(app,"Thyrotoxicosis");
+                if(!thyrotoxicosis.sections.get(0).id.equals(textSection.id))tap(app,textSection.title);
+                await(app,"Synthetic endocrine region");
+                app.recreate();await(app,"Synthetic endocrine region");
+                tap(app,"Original pages");tap(app,"Original · Page 652");
+                await(app,"Enlarge page · Full screen");awaitImage(app);
+                app.onActivity(DavidsonActivity::onBackPressed);await(app,"Original · Page 652");
+                app.onActivity(DavidsonActivity::onBackPressed);await(app,"Hypothyroidism");
+                app.onActivity(DavidsonActivity::onBackPressed);await(app,"The adrenal glands");
+                tap(app,"Original chapter index · Page 647");await(app,"Endocrinology · 647");awaitImage(app);
+                app.onActivity(DavidsonActivity::onBackPressed);tap(app,"Search Endocrinology");
+                app.onActivity(a->{EditText input=field(a.body);assertNotNull(input);input.setText("thyrotoxicosis");});
+                tap(app,"Thyrotoxicosis");await(app,"Text form");
+                tap(app,"Downloads & offline");await(app,"Read downloaded book");
+                app.onActivity(a->assertNotNull(find(a.body,"Downloaded · Original pages and text available offline")));
+            }
+            if(imageSection!=null){
+                DavidsonEndocrinology.Answer answer=catalog.read(directory,imageSection);
+                try{
+                    boolean image=false;
+                    for(DavidsonEndocrinology.Block block:answer.blocks)if(block.image!=null){
+                        image=true;assertTrue(block.image.getWidth()>0);assertTrue(block.image.getHeight()>0);
+                    }
+                    assertTrue("Source illustrations retain a renderable original layout",image);
+                }finally{answer.discard();}
+            }
+            grant.revoke();
+            try(ActivityScenario<DavidsonActivity> lockedAgain=ActivityScenario.launch(DavidsonActivity.class)){
+                await(lockedAgain,"Check offline access");lockedAgain.onActivity(a->assertNull(find(a.body,"Endocrinology")));
+            }
+            assertTrue("Revocation keeps the downloaded source",DavidsonOfflineState.isInstalled(directory));
+        }finally{
+            grant.revoke();client.clearSession();CmdtBook.discard(directory);
+            if(airplane==0)ShortCaseOfflineInstrumentedTest.shell("cmd connectivity airplane-mode disable");
+        }
+    }
+
+    private static void createFixture(File directory,DavidsonEndocrinology.Catalog catalog,DavidsonEndocrinology.Topic selected) throws Exception {
+        CmdtBook.discard(directory);assertTrue(directory.mkdirs());
+        try(SQLiteDatabase db=SQLiteDatabase.openOrCreateDatabase(new File(directory,"study.db"),null)){
+            db.execSQL("CREATE TABLE systems(id INTEGER PRIMARY KEY,title TEXT)");
+            db.execSQL("CREATE TABLE chapters(id INTEGER PRIMARY KEY,system INTEGER,title TEXT,first INTEGER,last INTEGER)");
+            db.execSQL("CREATE TABLE topics(id INTEGER PRIMARY KEY,chapter INTEGER,title TEXT,context TEXT,page INTEGER,col INTEGER,y REAL)");
+            db.execSQL("CREATE TABLE pages(id INTEGER PRIMARY KEY,chapter INTEGER,label TEXT)");
+            db.execSQL("CREATE VIRTUAL TABLE topic_search USING fts4(title,tokenize=unicode61)");
+            db.execSQL("CREATE VIRTUAL TABLE page_search USING fts4(body,tokenize=unicode61)");
+            db.execSQL("INSERT INTO systems VALUES(1,'Synthetic reference'),(9,'Endocrinology, metabolism and diabetes'),(10,'Synthetic gastrointestinal system')");
+            db.execSQL("INSERT INTO chapters VALUES(1,1,'Synthetic reference',1,1428),(20,9,'Endocrinology',99,153),(23,10,'Synthetic pancreas',905,909)");
+            db.beginTransaction();
+            try{
+                for(int physical=1;physical<=DavidsonBook.PAGES;physical++){
+                    boolean endocrine=physical>=99&&physical<=153,pancreas=physical>=905&&physical<=909;
+                    String label=endocrine?String.valueOf(physical+548):pancreas?String.valueOf(physical-55):"fixture-"+physical;
+                    db.execSQL("INSERT INTO pages VALUES(?,?,?)",new Object[]{physical,endocrine?20:pancreas?23:1,label});
+                    db.execSQL("INSERT INTO page_search(docid,body) VALUES(?,?)",new Object[]{physical,"Synthetic reference page "+physical});
+                }
+                int id=1;
+                for(DavidsonEndocrinology.Group group:catalog.groups())for(DavidsonEndocrinology.Topic topic:catalog.groupTopics(group.id)){
+                    db.execSQL("INSERT INTO topics VALUES(?,20,?,?,?,0,0)",new Object[]{id,topic.title,topic.context,topic.first-548});
+                    db.execSQL("INSERT INTO topic_search(docid,title) VALUES(?,?)",new Object[]{id,topic.title+" "+topic.context});id++;
+                }
+                db.setTransactionSuccessful();
+            }finally{db.endTransaction();}
+        }
+        ArrayList<DavidsonEndocrinology.Region> regions=new ArrayList<>();
+        for(DavidsonEndocrinology.Section section:selected.sections){regions.addAll(section.textRegions);regions.addAll(section.regions);}
+        PdfDocument pdf=new PdfDocument();
+        try(FileOutputStream output=new FileOutputStream(new File(directory,"original.pdf"))){
+            Paint paint=new Paint();
+            for(int physical=1;physical<=DavidsonBook.PAGES;physical++){
+                PdfDocument.Page page=pdf.startPage(new PdfDocument.PageInfo.Builder(612,782,physical).create());
+                paint.setColor(Color.BLACK);paint.setTextSize(8);page.getCanvas().drawText("Synthetic source page "+physical,20,20,paint);
+                int index=0;
+                for(DavidsonEndocrinology.Region region:regions){
+                    if(region.page-548!=physical){index++;continue;}
+                    if(region.kind==0){
+                        paint.setColor(Color.BLACK);paint.setTextSize(Math.min(6,region.rect.height()*.4f));
+                        page.getCanvas().drawText("Synthetic endocrine region "+index,region.rect.left+1,region.rect.top+paint.getTextSize()+1,paint);
+                    }else{
+                        paint.setColor(Color.rgb(40,130,150));page.getCanvas().drawRect(region.rect,paint);
+                    }
+                    index++;
+                }
+                pdf.finishPage(page);
+            }
+            pdf.writeTo(output);
+        }finally{pdf.close();}
+    }
+
+    private static TextView find(View view,String text){
+        if(view instanceof TextView&&!(view instanceof EditText)&&((TextView)view).getText().toString().startsWith(text))return (TextView)view;
+        if(view instanceof ViewGroup)for(int i=0;i<((ViewGroup)view).getChildCount();i++){
+            TextView found=find(((ViewGroup)view).getChildAt(i),text);if(found!=null)return found;
+        }
+        return null;
+    }
+    private static EditText field(View view){
+        if(view instanceof EditText)return (EditText)view;
+        if(view instanceof ViewGroup)for(int i=0;i<((ViewGroup)view).getChildCount();i++){
+            EditText found=field(((ViewGroup)view).getChildAt(i));if(found!=null)return found;
+        }
+        return null;
+    }
+    private static boolean hasImage(View view){
+        if(view instanceof ImageView&&((ImageView)view).getDrawable() instanceof android.graphics.drawable.BitmapDrawable)return true;
+        if(view instanceof ViewGroup)for(int i=0;i<((ViewGroup)view).getChildCount();i++)if(hasImage(((ViewGroup)view).getChildAt(i)))return true;
+        return false;
+    }
+    private static void await(ActivityScenario<DavidsonActivity> app,String text){
+        for(int i=0;i<120;i++){
+            AtomicBoolean found=new AtomicBoolean();app.onActivity(a->found.set(find(a.body,text)!=null));
+            if(found.get())return;SystemClock.sleep(150);
+        }
+        fail("Missing control or source text: "+text);
+    }
+    private static void awaitImage(ActivityScenario<DavidsonActivity> app){
+        for(int i=0;i<120;i++){
+            AtomicBoolean image=new AtomicBoolean();app.onActivity(a->image.set(hasImage(a.body)));
+            if(image.get())return;SystemClock.sleep(100);
+        }
+        fail("Original PDF page was not rendered");
+    }
+    private static void tap(ActivityScenario<DavidsonActivity> app,String text){
+        await(app,text);app.onActivity(a->{
+            View target=find(a.body,text);
+            while(target!=null&&!target.isClickable())target=target.getParent() instanceof View?(View)target.getParent():null;
+            assertNotNull(target);assertTrue(target.performClick());
+        });
+    }
+}
