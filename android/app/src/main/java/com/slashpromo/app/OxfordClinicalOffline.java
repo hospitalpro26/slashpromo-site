@@ -17,6 +17,8 @@ import org.json.JSONObject;
 /** Independent 30-day offline ticket. No book bytes or passwords are stored here. */
 final class OxfordClinicalOffline {
     static final long VALIDITY=30L*24*60*60*1000;
+    // Reader and background download instances may renew the same AtomicFile at once.
+    private static final Object TICKET_LOCK=new Object();
     private final String alias;
     private final long validFor;
     private final Context context;
@@ -63,6 +65,7 @@ final class OxfordClinicalOffline {
         accept(account,revision,token,false);
     }
     void accept(String account,int revision,String token,boolean labEnabled) throws Exception {
+        synchronized(TICKET_LOCK){
         if(!account.matches("[a-f0-9]{32}")||revision<1)throw new Exception("Invalid approval");
         long wall=System.currentTimeMillis(),elapsed=SystemClock.elapsedRealtime();
         JSONObject record=new JSONObject().put("account",account).put("revision",revision)
@@ -70,11 +73,13 @@ final class OxfordClinicalOffline {
         if (labEnabled) record.put("labEnabled", true);
         MlcAuthorization.write(ticket,MlcCrypto.encrypt(record.toString().getBytes(StandardCharsets.UTF_8),
                 deviceKey(),binding(token)));
+        }
     }
     String current(String token) throws Exception {
         return approval(token).getString("account");
     }
     JSONObject approval(String token) throws Exception {
+        synchronized(TICKET_LOCK){
         byte[] bytes=MlcCrypto.decrypt(MlcAuthorization.readBounded(ticket,2048),deviceKey(),binding(token));
         JSONObject state;
         try{state=new JSONObject(new String(bytes,StandardCharsets.UTF_8));}
@@ -89,6 +94,7 @@ final class OxfordClinicalOffline {
         if(!account.matches("[a-f0-9]{32}")||state.getInt("revision")<1)
             throw new Exception("Approval is invalid");
         return state;
+        }
     }
-    void revoke(){ticket.delete();}
+    void revoke(){synchronized(TICKET_LOCK){ticket.delete();}}
 }

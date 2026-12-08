@@ -145,7 +145,7 @@ public final class StudyTransfer extends JobService {
                         File dest=k==Kind.DAVIDSON?DavidsonBook.directory(this,account):k==Kind.CMDT?CmdtBook.directory(this,account):new File(
                                 new File(getNoBackupFilesDir(),k.edition.folder),
                                 account+(part==PrivateBookDownload.Part.OXFORD_PRINT?"-eleventh-edition.pdf":"-topic-study.zip"));
-                        if(dest.exists())continue;
+                        if(k==Kind.DAVIDSON?DavidsonOfflineState.isInstalled(dest):dest.exists())continue;
                         PrivateBookDownload.install(new File(getNoBackupFilesDir(),"private-book-downloads"),
                             client,account,token,part,()->!self.isInterrupted()&&valid(info),
                             n->update(job,part.type+" · "+(100*n/part.bytes)+"%"),
@@ -155,7 +155,8 @@ public final class StudyTransfer extends JobService {
                                         File stage=k==Kind.DAVIDSON?DavidsonBook.extract(in,dest):CmdtBook.extract(in,dest);
                                         try{approve(client,k.edition,account,token);
                                             if(self.isInterrupted()||!valid(info))throw new InterruptedIOException();
-                                            CmdtBook.install(stage,dest);
+                                            if(k==Kind.DAVIDSON)DavidsonBook.install(stage,dest);
+                                            else CmdtBook.install(stage,dest);
                                         }finally{CmdtBook.discard(stage);}
                                     }
                                 }else{
@@ -166,8 +167,12 @@ public final class StudyTransfer extends JobService {
                             });
                     }
                 }
+                if(self.isInterrupted()||!valid(info))throw new InterruptedIOException();
+                // Persist the fresh grant even if the reader was closed while Android downloaded.
+                renewBookOfflineApproval(this,client,k.edition,account,token);
             }
         }catch(PrivateBookDownload.AccessChanged denied){result="Download stopped. Recheck book approval.";}
+        catch(OfflineApprovalUnavailable unavailable){result="Download saved. Open the book online to enable offline reading.";}
         catch(Exception failure){
             int count=prefs(this).getInt(key+".failures",0)+1;
             if(!self.isInterrupted()&&valid(info))prefs(this).edit().putInt(key+".failures",count).apply();
@@ -216,6 +221,14 @@ public final class StudyTransfer extends JobService {
     private static void approve(AccountClient client,BookEdition edition,String account,String token)throws Exception{
         approval(client,edition.access,account,token);
     }
+    static void renewBookOfflineApproval(Context context,AccountClient client,BookEdition edition,String account,String token)throws Exception{
+        try{
+            AccountClient.Result access=approval(client,edition.access,account,token);
+            new OxfordClinicalOffline(context,client,edition).accept(account,access.body.getInt("revision"),token);
+        }catch(PrivateBookDownload.AccessChanged denied){throw denied;}
+        catch(Exception unavailable){throw new OfflineApprovalUnavailable();}
+    }
+    static final class OfflineApprovalUnavailable extends Exception{}
     private static AccountClient.Result approval(AccountClient client,String path,String account,String token)throws Exception{
         if(token.isEmpty()||!token.equals(client.session()))throw new PrivateBookDownload.AccessChanged();
         AccountClient.Result r=client.request(path,null,token);checkResponse(r);
