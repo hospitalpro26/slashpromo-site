@@ -32,31 +32,55 @@ final class DavidsonEndocrinology {
     static final String PDF_HASH = "be9776b7ad7a2758e2a86d9dae905bd1d78e35865dee3dd530bad8b8e3a864f1";
     private static final int MAX_METADATA_BYTES = 4_000_000, MAX_IMAGE_PIXELS = 2_000_000;
     private static final int MAX_ANSWER_IMAGE_PIXELS = 6_000_000;
+    private static final ChapterSpec ENDOCRINOLOGY = new ChapterSpec(CHAPTER, "Endocrinology", FIRST, LAST, 647);
+    private static final ChapterSpec CARDIOLOGY = new ChapterSpec(16, "Cardiology", 386, 478, 385);
+
+    /** Approved chapter boundaries are code-owned; downloaded metadata cannot widen them. */
+    private static final class ChapterSpec {
+        final int chapter, first, last, indexPage;
+        final String title;
+        ChapterSpec(int chapter, String title, int first, int last, int indexPage) {
+            this.chapter = chapter; this.title = title; this.first = first; this.last = last; this.indexPage = indexPage;
+        }
+        int printed(int value) throws IOException {
+            if (value < first || value > last) throw new IOException("Source page outside " + title);
+            return value;
+        }
+    }
 
     static Catalog load(Context context) throws Exception {
-        try (InputStream in = context.getResources().openRawResource(R.raw.davidson_endocrinology)) {
+        return load(context, R.raw.davidson_endocrinology, ENDOCRINOLOGY);
+    }
+
+    static Catalog loadCardiology(Context context) throws Exception {
+        return load(context, R.raw.davidson_cardiology, CARDIOLOGY);
+    }
+
+    private static Catalog load(Context context, int resource, ChapterSpec spec) throws Exception {
+        try (InputStream in = context.getResources().openRawResource(resource)) {
             ByteArrayOutputStream out = new ByteArrayOutputStream();
             byte[] buffer = new byte[8192];
             for (int n; (n = in.read(buffer)) != -1;) {
                 if (out.size() + n > MAX_METADATA_BYTES) throw new IOException("Study index is too large");
                 out.write(buffer, 0, n);
             }
-            return parse(new JSONObject(out.toString("UTF-8")));
+            return new Catalog(new JSONObject(out.toString("UTF-8")), spec);
         }
     }
 
-    static Catalog parse(JSONObject index) throws Exception { return new Catalog(index); }
+    static Catalog parse(JSONObject index) throws Exception { return new Catalog(index, ENDOCRINOLOGY); }
+    static Catalog parseCardiology(JSONObject index) throws Exception { return new Catalog(index, CARDIOLOGY); }
 
     static final class Group {
         final String id, title;
         final int first, last, start;
         final List<String> topicIds;
-        Group(JSONObject source) throws Exception {
+        Group(JSONObject source, ChapterSpec spec) throws Exception {
             id = identifier(source.getString("id"));
             title = title(source.getString("title"));
-            first = printed(source.getInt("first"));
-            last = printed(source.getInt("last"));
-            start = printed(source.optInt("start", first));
+            first = spec.printed(source.getInt("first"));
+            last = spec.printed(source.getInt("last"));
+            start = spec.printed(source.optInt("start", first));
             if (last < first || start < first || start > last) throw new IOException("Invalid main topic range");
             JSONArray ids = source.getJSONArray("topics");
             ArrayList<String> children = new ArrayList<>();
@@ -75,14 +99,14 @@ final class DavidsonEndocrinology {
         final int first, last, start;
         final List<Section> sections;
         final List<String> aliases;
-        Topic(JSONObject source) throws Exception {
+        Topic(JSONObject source, ChapterSpec spec) throws Exception {
             id = identifier(source.getString("id"));
             group = identifier(source.getString("group"));
             title = title(source.getString("title"));
             context = source.optString("context", "");
-            first = printed(source.getInt("first"));
-            last = printed(source.getInt("last"));
-            start = printed(source.optInt("start", first));
+            first = spec.printed(source.getInt("first"));
+            last = spec.printed(source.getInt("last"));
+            start = spec.printed(source.optInt("start", first));
             if (last < first || start < first || start > last) throw new IOException("Invalid subtopic range");
             ArrayList<String> alternatives = new ArrayList<>();
             JSONArray labels = source.optJSONArray("aliases");
@@ -92,7 +116,7 @@ final class DavidsonEndocrinology {
             ArrayList<Section> items = new ArrayList<>();
             Set<String> used = new LinkedHashSet<>();
             for (int i = 0; i < rows.length(); i++) {
-                Section section = new Section(rows.getJSONObject(i));
+                Section section = new Section(rows.getJSONObject(i), spec);
                 if (!used.add(section.id) || section.first < first || section.last > last)
                     throw new IOException("Section lies outside its subtopic");
                 items.add(section);
@@ -105,9 +129,9 @@ final class DavidsonEndocrinology {
     static final class Region {
         final int page, kind;
         final RectF rect;
-        Region(JSONArray source) throws Exception {
+        Region(JSONArray source, ChapterSpec spec) throws Exception {
             if (source.length() < 6) throw new IOException("Incomplete source region");
-            page = printed(source.getInt(0));
+            page = spec.printed(source.getInt(0));
             float left = (float)source.getDouble(1), top = (float)source.getDouble(2);
             float right = (float)source.getDouble(3), bottom = (float)source.getDouble(4);
             kind = source.getInt(5);
@@ -125,16 +149,16 @@ final class DavidsonEndocrinology {
         final List<Region> regions;
         // Optional explicit table reading order, followed by the original-layout regions.
         final List<Region> textRegions;
-        Section(JSONObject source) throws Exception {
+        Section(JSONObject source, ChapterSpec spec) throws Exception {
             cacheKey = DavidsonTextCache.digest(source.toString());
             id = identifier(source.getString("id"));
             title = title(source.getString("title"));
-            ArrayList<Region> list = regions(source.getJSONArray("regions"));
+            ArrayList<Region> list = regions(source.getJSONArray("regions"), spec);
             if (list.isEmpty()) throw new IOException("Section has no source regions");
             JSONArray text = source.optJSONArray("textRegions");
-            ArrayList<Region> texts = text == null ? new ArrayList<>() : regions(text);
+            ArrayList<Region> texts = text == null ? new ArrayList<>() : regions(text, spec);
             for (Region region : texts) if (region.kind != 0) throw new IOException("Invalid table text region");
-            int start = LAST, end = FIRST;
+            int start = spec.last, end = spec.first;
             for (Region region : list) { start = Math.min(start, region.page); end = Math.max(end, region.page); }
             for (Region region : texts) { start = Math.min(start, region.page); end = Math.max(end, region.page); }
             first = start; last = end;
@@ -166,46 +190,73 @@ final class DavidsonEndocrinology {
     }
 
     static final class Catalog {
+        final int chapter, first, last, indexPage;
+        final String title;
+        private final ChapterSpec spec;
         private final String metadataKey;
         private final List<Group> groups;
         private final List<Topic> topics;
         private final Map<String, Group> groupById = new LinkedHashMap<>();
         private final Map<String, Topic> topicById = new LinkedHashMap<>();
         private final Map<Integer, String> glyphs = new LinkedHashMap<>();
+        private final Map<String, Map<Integer, String>> glyphsByFont = new LinkedHashMap<>();
+        private final Set<String> excludedTextFonts = new LinkedHashSet<>();
+        private final boolean sortTextByPosition;
+        private final Set<Section> sections = new LinkedHashSet<>();
 
-        Catalog(JSONObject source) throws Exception {
+        Catalog(JSONObject source, ChapterSpec spec) throws Exception {
+            this.spec = spec;
+            chapter = spec.chapter; title = spec.title; first = spec.first; last = spec.last; indexPage = spec.indexPage;
             metadataKey = DavidsonTextCache.digest(source.toString());
-            if (source.getInt("version") != 1 || source.getInt("chapter") != CHAPTER
+            if (source.getInt("version") != 1 || source.getInt("chapter") != chapter
                     || !PDF_HASH.equals(source.optString("pdfSha256", PDF_HASH)))
                 throw new IOException("This study index belongs to a different edition");
-            if (source.has("first") && source.getInt("first") != FIRST
-                    || source.has("last") && source.getInt("last") != LAST)
-                throw new IOException("Unexpected Endocrinology chapter range");
-            JSONObject replacements = source.optJSONObject("glyphs");
-            if (replacements != null) {
-                java.util.Iterator<String> keys = replacements.keys();
-                while (keys.hasNext()) {
-                    String key = keys.next();
-                    int code;
-                    try { code = Integer.parseInt(key, 16); }
-                    catch (NumberFormatException invalid) { throw new IOException("Invalid source glyph", invalid); }
-                    String value = replacements.getString(key);
-                    if (code < 0xe000 || code > 0xf8ff || value.isEmpty() || value.length() > 12)
-                        throw new IOException("Invalid source glyph replacement");
-                    glyphs.put(code, value);
+            if (source.has("first") && source.getInt("first") != first
+                    || source.has("last") && source.getInt("last") != last
+                    || source.has("indexPage") && source.getInt("indexPage") != indexPage)
+                throw new IOException("Unexpected " + title + " chapter range");
+            String textOrder = source.optString("textOrder", "position");
+            if (!textOrder.equals("position") && !textOrder.equals("source"))
+                throw new IOException("Unverified source text order");
+            sortTextByPosition = textOrder.equals("position");
+            JSONArray excludedFonts = source.optJSONArray("excludedTextFonts");
+            if (excludedFonts != null) {
+                if (excludedFonts.length() > 100) throw new IOException("Too many excluded source fonts");
+                for (int i = 0; i < excludedFonts.length(); i++) {
+                    String font = excludedFonts.getString(i);
+                    if (font.isEmpty() || font.length() > 200 || !excludedTextFonts.add(font))
+                        throw new IOException("Invalid excluded source font");
+                }
+            }
+            glyphs.putAll(glyphMap(source.optJSONObject("glyphs")));
+            JSONObject fontReplacements = source.optJSONObject("glyphsByFont");
+            if (fontReplacements != null) {
+                if (fontReplacements.length() > 1000) throw new IOException("Too many source fonts");
+                java.util.Iterator<String> fonts = fontReplacements.keys();
+                while (fonts.hasNext()) {
+                    String font = fonts.next();
+                    if (font.isEmpty() || font.length() > 200) throw new IOException("Invalid source font");
+                    Map<Integer, String> replacements = glyphMap(fontReplacements.getJSONObject(font));
+                    for (Map.Entry<Integer, String> entry : replacements.entrySet()) {
+                        String fallback = glyphs.get(entry.getKey());
+                        if (fallback != null && !fallback.equals(entry.getValue()))
+                            throw new IOException("Ambiguous source glyph requires an exact font");
+                    }
+                    glyphsByFont.put(font, Collections.unmodifiableMap(replacements));
                 }
             }
             JSONArray gs = source.getJSONArray("groups"), ts = source.getJSONArray("topics");
             if (gs.length() > 100 || ts.length() > 1000) throw new IOException("Study catalog is too large");
             ArrayList<Group> categories = new ArrayList<>();
             for (int i = 0; i < gs.length(); i++) {
-                Group group = new Group(gs.getJSONObject(i));
+                Group group = new Group(gs.getJSONObject(i), spec);
                 if (groupById.put(group.id, group) != null) throw new IOException("Duplicate main topic ID");
                 categories.add(group);
             }
             for (int i = 0; i < ts.length(); i++) {
-                Topic topic = new Topic(ts.getJSONObject(i));
+                Topic topic = new Topic(ts.getJSONObject(i), spec);
                 if (topicById.put(topic.id, topic) != null) throw new IOException("Duplicate subtopic ID");
+                sections.addAll(topic.sections);
             }
             ArrayList<Topic> ordered = new ArrayList<>();
             Set<String> attached = new LinkedHashSet<>();
@@ -234,7 +285,8 @@ final class DavidsonEndocrinology {
             for (String child : group.topicIds) result.add(topicById.get(child));
             return Collections.unmodifiableList(result);
         }
-        boolean containsPage(int printed) { return printed >= FIRST && printed <= LAST; }
+        boolean containsPage(int printed) { return printed >= first && printed <= last; }
+        int physical(SQLiteDatabase db, int printed) { return DavidsonEndocrinology.physical(db, printed, spec); }
         String readable(String raw) throws IOException { return DavidsonEndocrinology.readable(raw, glyphs); }
 
         List<Topic> search(String query, String groupId) {
@@ -260,7 +312,7 @@ final class DavidsonEndocrinology {
 
         /** A page and chapter are mandatory; generic headings never cross into another chapter. */
         Topic match(String title, int chapter, String printedLabel, String context) {
-            if (chapter != CHAPTER) return null;
+            if (chapter != this.chapter) return null;
             int page;
             try { page = Integer.parseInt(printedLabel); }
             catch (Exception invalid) { return null; }
@@ -308,6 +360,7 @@ final class DavidsonEndocrinology {
         }
 
         Answer read(File directory, Section section, ReadProgress progress) throws Exception {
+            if (!sections.contains(section)) throw new IOException("Source section belongs to a different study catalog");
             ArrayList<Block> blocks = new ArrayList<>();
             File source = new File(directory, "original.pdf");
             ArrayList<Region> ordered = new ArrayList<>(section.textRegions);
@@ -334,7 +387,9 @@ final class DavidsonEndocrinology {
                 }
                 int total = textByPage.size() + images + 1; // Final unit assembles and validates the answer.
                 int completed = 0;
-                DavidsonTextCache cache = new DavidsonTextCache(directory, metadataKey, section.id + "-" + section.cacheKey, pageIndices.toString());
+                // Keep existing Endocrinology cache names, while isolating every additional chapter.
+                String cacheSection = (chapter == CHAPTER ? "" : "chapter-" + chapter + "-") + section.id + "-" + section.cacheKey;
+                DavidsonTextCache cache = new DavidsonTextCache(directory, metadataKey, cacheSection, pageIndices.toString());
                 List<String> cached = cache.read(textRegions.size());
                 Map<Region, String> extracted = new LinkedHashMap<>();
                 if (cached != null) {
@@ -348,7 +403,7 @@ final class DavidsonEndocrinology {
                             int page = pageIndices.get(entry.getKey());
                             if (page >= doc.getNumberOfPages()) throw new IOException("Source page unavailable");
                             progress.update("Preparing text · page " + entry.getKey(), completed, total);
-                            DavidsonPdfText extractor = new DavidsonPdfText();
+                            DavidsonPdfText extractor = new DavidsonPdfText(glyphsByFont, excludedTextFonts, sortTextByPosition);
                             List<Region> pageRegions = entry.getValue();
                             for (int i = 0; i < pageRegions.size(); i++) extractor.addRegion("region-" + i, pageRegions.get(i).rect);
                             extractor.extractRegions(doc.getPage(page));
@@ -370,7 +425,7 @@ final class DavidsonEndocrinology {
                 DavidsonPdfText.check();
                 ArrayList<Block> preview = new ArrayList<>();
                 StringBuilder previewText = new StringBuilder();
-                int previewPage = FIRST;
+                int previewPage = first;
                 for (Region region : ordered) {
                     if (region.kind == 0) {
                         if (previewText.length() == 0) previewPage = region.page;
@@ -389,7 +444,7 @@ final class DavidsonEndocrinology {
                 try (ParcelFileDescriptor descriptor = images == 0 ? null : ParcelFileDescriptor.open(source, ParcelFileDescriptor.MODE_READ_ONLY);
                      PdfRenderer renderer = descriptor == null ? null : new PdfRenderer(descriptor)) {
                     StringBuilder paragraphText = new StringBuilder();
-                    int textPage = FIRST;
+                    int textPage = first;
                     for (Region region : ordered) {
                         DavidsonPdfText.check();
                         int page = pageIndices.get(region.page);
@@ -438,20 +493,48 @@ final class DavidsonEndocrinology {
     }
 
     static int physical(SQLiteDatabase db, int printed) {
+        return physical(db, printed, ENDOCRINOLOGY);
+    }
+
+    private static int physical(SQLiteDatabase db, int printed, ChapterSpec spec) {
         // The chapter's original contents page precedes the first content page.
-        if (printed < FIRST - 1 || printed > LAST) throw new IllegalArgumentException("Outside Endocrinology");
-        ArrayList<String[]> rows = CmdtBook.rows(db, "SELECT id FROM pages WHERE chapter=20 AND label=?", String.valueOf(printed));
-        if (rows.size() != 1) throw new IllegalStateException("Davidson Endocrinology page unavailable");
+        if (printed < spec.indexPage || printed > spec.last) throw new IllegalArgumentException("Outside " + spec.title);
+        ArrayList<String[]> rows = CmdtBook.rows(db, "SELECT id FROM pages WHERE chapter=? AND label=?",
+                String.valueOf(spec.chapter), String.valueOf(printed));
+        if (rows.size() != 1) throw new IllegalStateException("Davidson " + spec.title + " page unavailable");
         int page = Integer.parseInt(rows.get(0)[0]);
         if (page < 1 || page > DavidsonBook.PAGES) throw new IllegalStateException("Invalid original page");
         return page;
     }
 
-    private static ArrayList<Region> regions(JSONArray source) throws Exception {
+    private static ArrayList<Region> regions(JSONArray source, ChapterSpec spec) throws Exception {
         if (source.length() > 1000) throw new IOException("Too many source regions");
         ArrayList<Region> regions = new ArrayList<>();
-        for (int i = 0; i < source.length(); i++) regions.add(new Region(source.getJSONArray(i)));
+        for (int i = 0; i < source.length(); i++) regions.add(new Region(source.getJSONArray(i), spec));
         return regions;
+    }
+
+    private static Map<Integer, String> glyphMap(JSONObject source) throws Exception {
+        LinkedHashMap<Integer, String> result = new LinkedHashMap<>();
+        if (source == null) return result;
+        if (source.length() > 1000) throw new IOException("Too many source glyphs");
+        java.util.Iterator<String> keys = source.keys();
+        while (keys.hasNext()) {
+            String key = keys.next();
+            int code;
+            try { code = Integer.parseInt(key, 16); }
+            catch (NumberFormatException invalid) { throw new IOException("Invalid source glyph", invalid); }
+            String value = source.getString(key);
+            if (code < 0xe000 || code > 0xf8ff || value.isEmpty() || value.length() > 12)
+                throw new IOException("Invalid source glyph replacement");
+            for (int offset = 0; offset < value.length();) {
+                int replacement = value.codePointAt(offset); offset += Character.charCount(replacement);
+                if (Character.getType(replacement) == Character.PRIVATE_USE)
+                    throw new IOException("Source glyph replacement is not verified Unicode");
+            }
+            if (result.put(code, value) != null) throw new IOException("Duplicate source glyph");
+        }
+        return result;
     }
 
     static String readable(String raw, Map<Integer, String> glyphs) throws IOException {
@@ -501,11 +584,6 @@ final class DavidsonEndocrinology {
 
     private static String title(String value) throws IOException {
         if (value.trim().isEmpty() || value.length() > 300) throw new IOException("Invalid study heading");
-        return value;
-    }
-
-    private static int printed(int value) throws IOException {
-        if (value < FIRST || value > LAST) throw new IOException("Source page outside Endocrinology");
         return value;
     }
 
