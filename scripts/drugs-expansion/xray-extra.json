@@ -1,0 +1,561 @@
+{
+  "systems": [],
+  "sources": [
+    {
+      "id": "xr-acute-hf",
+      "title": "NICE CG187: acute heart failure management",
+      "url": "https://www.nice.org.uk/guidance/cg187/chapter/recommendations"
+    },
+    {
+      "id": "xr-pleural",
+      "title": "BTS 2023 pleural disease guideline",
+      "url": "https://www.brit-thoracic.org.uk/clinical-resources/guidelines/pleural-disease-full-guideline/"
+    },
+    {
+      "id": "xr-sarcoidosis",
+      "title": "BTS clinical statement: pulmonary sarcoidosis",
+      "url": "https://www.brit-thoracic.org.uk/document-library/clinical-statements/sarcoidosis/bts-clinical-statement-on-pulmonary-sarcoidosis/"
+    },
+    {
+      "id": "xr-aspiration",
+      "title": "BTS clinical statement: aspiration pneumonia",
+      "url": "https://www.brit-thoracic.org.uk/document-library/clinical-statements/aspiration-pneumonia/bts-clinical-statement-on-aspiration-pneumonia/"
+    },
+    {
+      "id": "xr-metastatic",
+      "title": "NCI: metastatic cancer",
+      "url": "https://www.cancer.gov/types/metastatic-cancer"
+    },
+    {
+      "id": "xr-perforation",
+      "title": "WSES: perforated peptic ulcer management",
+      "url": "https://link.springer.com/article/10.1186/s13017-019-0283-9"
+    },
+    {
+      "id": "xr-sbo",
+      "title": "WSES Bologna guideline: adhesive small bowel obstruction",
+      "url": "https://link.springer.com/article/10.1186/s13017-018-0185-2"
+    },
+    {
+      "id": "xr-lbo",
+      "title": "WSES: colorectal obstruction and perforation",
+      "url": "https://link.springer.com/article/10.1186/s13017-018-0192-3"
+    },
+    {
+      "id": "xr-volvulus",
+      "title": "WSES 2023: sigmoid volvulus management",
+      "url": "https://link.springer.com/article/10.1186/s13017-023-00502-x"
+    }
+  ],
+  "drugs": [],
+  "conditions": [
+    {
+      "id": "xr-acute-heart-failure",
+      "systemId": "cardiovascular",
+      "name": "Acute heart failure with pulmonary oedema",
+      "aliases": [
+        "cardiogenic pulmonary edema",
+        "acute LVF"
+      ],
+      "overview": "Treat congestion while identifying myocardial ischaemia, arrhythmia, valve disease or another precipitant.",
+      "approach": [
+        "Assess perfusion, ECG and echocardiography; provide oxygen for hypoxaemia. Severe dyspnoea with acidaemia may require prompt NIV; exhaustion/reduced consciousness may require intubation.",
+        "Nitrates are selected for severe hypertension, myocardial ischaemia or regurgitant valve disease with close BP monitoring; they are not routine for every case."
+      ],
+      "redFlags": [
+        "Shock, ongoing ischaemia or respiratory failure needs immediate critical-care input."
+      ],
+      "sourceIds": [
+        "xr-acute-hf",
+        "nr-furosemide"
+      ],
+      "regimens": [
+        {
+          "drugId": "furosemide",
+          "role": "IV diuresis for congestion",
+          "dose": "20–40 mg IV initially in a loop-naive adult; prior diuretic use/renal dysfunction may require a different initial dose.",
+          "route": "Slow IV",
+          "frequency": "Reassess after 30–60 minutes; repeat/escalate only according to response",
+          "duration": "Acute decongestion, followed by oral regimen when stable",
+          "maxDose": "Injection rate ≤4 mg/min; ≤2.5 mg/min in advanced renal failure. Total dose is specialist/response-dependent.",
+          "sourceIds": [
+            "nr-furosemide",
+            "xr-acute-hf"
+          ],
+          "notes": [
+            "Monitor BP, urine output, renal function, sodium, potassium and magnesium. Avoid blind escalation in shock or depletion."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xr-cardiomegaly",
+      "systemId": "cardiovascular",
+      "name": "Cardiomegaly on chest imaging",
+      "aliases": [
+        "enlarged cardiac silhouette"
+      ],
+      "overview": "A large cardiac silhouette is a finding, not an indication for automatic diuresis.",
+      "approach": [
+        "Check projection and compare previous films; assess ECG, natriuretic peptides and echocardiography as clinically indicated.",
+        "Treat demonstrated ventricular/valve disease, congestion or pericardial pathology; use the acute HF or stable HFrEF entry only when that diagnosis is established."
+      ],
+      "redFlags": [
+        "Hypotension with suspected tamponade or acute respiratory distress needs emergency assessment."
+      ],
+      "sourceIds": [
+        "xr-acute-hf"
+      ],
+      "regimens": [],
+      "nonDrugManagement": "No medicine is prescribed solely from an enlarged radiographic silhouette; management follows the confirmed cause."
+    },
+    {
+      "id": "xr-pleural-effusion",
+      "systemId": "respiratory",
+      "name": "Pleural effusion",
+      "aliases": [
+        "large pleural effusion",
+        "unilateral effusion"
+      ],
+      "overview": "Determine whether fluid reflects heart failure, infection, TB, malignancy or another cause.",
+      "approach": [
+        "Use thoracic ultrasound and image-guided sampling when indicated; interpret fluid chemistry, pH, microbiology and cytology with the clinical picture.",
+        "Provide drainage for symptomatic large or complicated infected collections as appropriate; recurrent malignant effusion may need an indwelling catheter or pleurodesis."
+      ],
+      "redFlags": [
+        "Sepsis, respiratory compromise or suspected infected pleural fluid requires urgent pleural-team assessment."
+      ],
+      "sourceIds": [
+        "xr-pleural"
+      ],
+      "regimens": [],
+      "nonDrugManagement": "There is no universal effusion medicine. Treat the cause; antibiotics and drainage are required for pleural infection, whereas uncomplicated cardiac effusion follows a heart-failure plan."
+    },
+    {
+      "id": "xr-hydropneumothorax",
+      "systemId": "respiratory",
+      "name": "Hydropneumothorax",
+      "aliases": [
+        "pleural air fluid level"
+      ],
+      "overview": "Air and fluid in the pleural space require assessment for infection, trauma, procedure-related injury or fistula.",
+      "approach": [
+        "Assess breathing and circulation immediately; urgent pleural/respiratory review determines drainage and imaging.",
+        "Send fluid for appropriate microbiology/cytology and treat identified infection; persistent air leak may require thoracic surgery."
+      ],
+      "redFlags": [
+        "Tension physiology is a clinical emergency; do not delay emergency decompression for confirmatory imaging."
+      ],
+      "sourceIds": [
+        "xr-pleural"
+      ],
+      "regimens": [],
+      "nonDrugManagement": "Management is principally drainage/source treatment when indicated. Do not assign antibiotics or TB therapy solely from the radiograph."
+    },
+    {
+      "id": "xr-sarcoidosis",
+      "systemId": "respiratory",
+      "name": "Pulmonary sarcoidosis",
+      "aliases": [
+        "hilar lymphadenopathy",
+        "bilateral hilar adenopathy",
+        "Lofgren syndrome"
+      ],
+      "overview": "Confirm diagnosis and exclude mimics, particularly TB and malignancy, before immunosuppression.",
+      "approach": [
+        "Observe mild stable disease when appropriate; treatment is for threatened organ function or unacceptable symptom burden.",
+        "Assess pulmonary function, calcium and extrapulmonary involvement; review steroid risks and consider specialist steroid-sparing therapy if needed."
+      ],
+      "redFlags": [
+        "Syncope/arrhythmia, visual loss or neurological features requires urgent organ-specific assessment."
+      ],
+      "sourceIds": [
+        "xr-sarcoidosis"
+      ],
+      "regimens": [
+        {
+          "drugId": "prednisolone",
+          "role": "Selected clinically significant pulmonary disease without life-threatening extrapulmonary involvement",
+          "dose": "20–40 mg/day initially; tailor to severity.",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "Usually 4–6 weeks initially, then gradual taper toward 5–10 mg/day; review withdrawal every 6–12 months",
+          "maxDose": "40 mg/day in this initial pulmonary regimen; other organ emergencies need separate protocols",
+          "sourceIds": [
+            "xr-sarcoidosis"
+          ],
+          "notes": [
+            "Not indicated for hilar nodes alone; monitor glucose, BP, bone health, weight and infection."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xr-lung-metastases",
+      "systemId": "respiratory",
+      "name": "Pulmonary metastases",
+      "aliases": [
+        "lung metastases",
+        "cannonball metastases"
+      ],
+      "overview": "Confirm metastatic disease and its primary origin; radiographic nodules alone do not establish cancer.",
+      "approach": [
+        "Arrange staging and tissue/molecular assessment when it changes management.",
+        "Oncology selects systemic or local treatment according to primary tumour, extent, previous therapy and fitness; provide symptom support throughout."
+      ],
+      "redFlags": [
+        "Major haemoptysis, respiratory failure or another acute complication requires urgent care."
+      ],
+      "sourceIds": [
+        "xr-metastatic"
+      ],
+      "regimens": [],
+      "nonDrugManagement": "There is no single chemotherapy dose regimen for pulmonary metastases. Treatment follows the primary cancer rather than a generic lung-cancer prescription."
+    },
+    {
+      "id": "xr-aspiration-pneumonitis",
+      "systemId": "respiratory",
+      "name": "Aspiration pneumonitis",
+      "aliases": [
+        "chemical pneumonitis",
+        "witnessed gastric aspiration"
+      ],
+      "overview": "Chemical lung injury after aspiration is distinct from bacterial aspiration pneumonia.",
+      "approach": [
+        "Protect airway, clear accessible secretions and provide oxygen/ventilation as required; assess swallow safety and prevent recurrence.",
+        "Follow clinical evolution. Antibiotics are not routinely required for chemical pneumonitis unless secondary bacterial infection develops."
+      ],
+      "redFlags": [
+        "Reduced consciousness, hypoxaemia or respiratory exhaustion requires urgent airway/critical-care assessment."
+      ],
+      "sourceIds": [
+        "xr-aspiration"
+      ],
+      "regimens": [],
+      "nonDrugManagement": "Supportive respiratory care is primary. If bacterial aspiration pneumonia is diagnosed, use a locally appropriate antibiotic course rather than prophylactic antibiotics for every aspiration event."
+    },
+    {
+      "id": "xr-perforated-viscus",
+      "systemId": "gastroenterology",
+      "name": "Perforated hollow viscus",
+      "aliases": [
+        "pneumoperitoneum",
+        "perforated peptic ulcer",
+        "free subdiaphragmatic gas"
+      ],
+      "overview": "Suspected perforation with peritonitis is a time-critical surgical emergency.",
+      "approach": [
+        "Keep nil by mouth, obtain IV access, resuscitate and correct electrolyte deficits; give analgesia and obtain cultures without delaying treatment.",
+        "Start appropriate broad-spectrum IV antibiotics and arrange urgent source control; CT helps when the diagnosis/site is uncertain and the patient is stable enough."
+      ],
+      "redFlags": [
+        "Shock, rigid abdomen, rising lactate or organ dysfunction requires immediate surgery/critical-care coordination."
+      ],
+      "sourceIds": [
+        "xr-perforation",
+        "gi-src-piptazo"
+      ],
+      "regimens": [
+        {
+          "drugId": "piperacillin-tazobactam",
+          "role": "Selected empiric intra-abdominal infection coverage pending cultures/local resistance assessment",
+          "dose": "4 g/0.5 g (4.5 g total).",
+          "route": "IV infusion over 30 minutes",
+          "frequency": "Every 8 hours; severe infection may require every 6 hours under local protocol",
+          "duration": "After adequate source control, often 3–5 days; reassess persistent infection rather than automatically extending",
+          "maxDose": "18 g combined product/day with normal renal function; reduce according to CrCl",
+          "sourceIds": [
+            "gi-src-piptazo",
+            "xr-perforation"
+          ],
+          "notes": [
+            "Severe beta-lactam allergy and resistant-organism risk require an alternative. Antibiotics do not replace source control."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xr-small-bowel-obstruction",
+      "systemId": "gastroenterology",
+      "name": "Small bowel obstruction",
+      "aliases": [
+        "SBO",
+        "adhesive obstruction"
+      ],
+      "overview": "Determine cause and exclude strangulation or ischaemia before conservative treatment.",
+      "approach": [
+        "Urgent surgical review, nil by mouth, nasogastric decompression where indicated, IV fluids/electrolytes and aspiration prevention.",
+        "CT and selected water-soluble contrast assessment help guide management. Closely supervised conservative treatment is appropriate only without peritonitis, ischaemia or strangulation."
+      ],
+      "redFlags": [
+        "Peritonism, continuous worsening pain, shock or ischaemic CT features requires urgent operation."
+      ],
+      "sourceIds": [
+        "xr-sbo"
+      ],
+      "regimens": [],
+      "nonDrugManagement": "No drug relieves a mechanical obstruction reliably. Avoid laxatives/prokinetics until mechanical obstruction is excluded; surgery is required when bowel viability is threatened or conservative treatment fails."
+    },
+    {
+      "id": "xr-large-bowel-obstruction",
+      "systemId": "gastroenterology",
+      "name": "Large bowel obstruction",
+      "aliases": [
+        "LBO",
+        "malignant colonic obstruction"
+      ],
+      "overview": "Identify the transition point and cause, and assess perforation/ischaemia risk.",
+      "approach": [
+        "Urgent colorectal assessment, nil by mouth, IV resuscitation/electrolytes and CT if feasible.",
+        "Definitive decompression may be surgery or selected endoscopic stenting; site, perforation, oncologic plan and local expertise determine the choice."
+      ],
+      "redFlags": [
+        "Peritonitis, shock, threatened caecal perforation or ischaemia requires urgent surgery."
+      ],
+      "sourceIds": [
+        "xr-lbo"
+      ],
+      "regimens": [],
+      "nonDrugManagement": "Mechanical obstruction needs procedural treatment. Give antibiotics for infection/perforation or perioperative indications, rather than treating all obstruction with one fixed antimicrobial regimen."
+    },
+    {
+      "id": "xr-sigmoid-volvulus",
+      "systemId": "gastroenterology",
+      "name": "Sigmoid volvulus",
+      "aliases": [
+        "coffee bean sign"
+      ],
+      "overview": "Rapidly assess bowel viability and resuscitate before definitive decompression.",
+      "approach": [
+        "Without suspected ischaemia/perforation, urgent flexible endoscopic detorsion is the initial option; assess mucosal viability.",
+        "After successful decompression, discuss early definitive resection because recurrence is common."
+      ],
+      "redFlags": [
+        "Shock, peritonitis, ischaemia or perforation requires urgent operation rather than attempted routine endoscopic detorsion."
+      ],
+      "sourceIds": [
+        "xr-volvulus"
+      ],
+      "regimens": [],
+      "nonDrugManagement": "Detorsion or surgery is definitive; fluid/electrolyte correction and perioperative treatment support the procedure. No oral drug untwists the colon."
+    }
+  ],
+  "coverage": [
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-001",
+      "conditionIds": [
+        "xr-pleural-effusion"
+      ]
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-002",
+      "conditionIds": [
+        "cp-pneumothorax"
+      ]
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-003",
+      "conditionIds": [
+        "community-pneumonia-low-severity"
+      ],
+      "reason": "Pneumonia severity is assessed clinically; low-severity oral dosing is not adequate for severe pneumonia."
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-004",
+      "conditionIds": [
+        "tb-miliary"
+      ]
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-005",
+      "conditionIds": [
+        "cp-lung-abscess"
+      ]
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-006",
+      "conditionIds": [
+        "tb-drug-susceptible"
+      ]
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-008",
+      "conditionIds": [
+        "xr-acute-heart-failure"
+      ]
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-009",
+      "conditionIds": [
+        "xr-cardiomegaly"
+      ]
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-010",
+      "conditionIds": [
+        "cp-copd-maintenance"
+      ],
+      "reason": "Hyperinflation alone does not diagnose COPD; confirm clinically and with spirometry."
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-011",
+      "conditionIds": [
+        "cp-bronchiectasis"
+      ]
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-012",
+      "conditionIds": [
+        "xr-hydropneumothorax"
+      ]
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-013",
+      "conditionIds": [
+        "cp-atelectasis"
+      ]
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-014",
+      "conditionIds": [
+        "cp-ild"
+      ]
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-015",
+      "conditionIds": [
+        "xr-pleural-effusion"
+      ]
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-016",
+      "conditionIds": [
+        "cp-lung-cancer"
+      ],
+      "reason": "A hilar mass requires diagnostic workup; lung-cancer treatment applies only after confirmation."
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-017",
+      "conditionIds": [
+        "xr-sarcoidosis",
+        "tb-lymphadenitis"
+      ],
+      "reason": "Hilar adenopathy is a finding with differential diagnoses, not automatic sarcoidosis or TB treatment."
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-018",
+      "conditionIds": [
+        "xr-lung-metastases"
+      ]
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-019",
+      "conditionIds": [
+        "cp-atelectasis"
+      ]
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-020",
+      "conditionIds": [
+        "xr-aspiration-pneumonitis"
+      ]
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-021",
+      "conditionIds": [
+        "xr-perforated-viscus"
+      ]
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-022",
+      "conditionIds": [
+        "xr-small-bowel-obstruction"
+      ]
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-023",
+      "conditionIds": [
+        "xr-large-bowel-obstruction"
+      ]
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-024",
+      "conditionIds": [
+        "xr-sigmoid-volvulus"
+      ]
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-025",
+      "conditionIds": [
+        "gi-ulcerative-colitis"
+      ],
+      "reason": "Toxic megacolon is an emergency; the linked UC entry explicitly requires urgent surgical action for this complication. Causes also include infection."
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-026",
+      "conditionIds": [
+        "rheum-ra"
+      ]
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-027",
+      "conditionIds": [
+        "osteoarthritis"
+      ]
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-028",
+      "conditionIds": [
+        "img-ankylosing-spondylitis"
+      ]
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-029",
+      "conditionIds": [
+        "gout-flare"
+      ]
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-030",
+      "conditionIds": [
+        "hem-myeloma"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-007",
+      "reason": "Normal chest radiograph: no disease-specific medicine or dose is indicated. A normal film does not exclude clinically important disease."
+    }
+  ]
+}

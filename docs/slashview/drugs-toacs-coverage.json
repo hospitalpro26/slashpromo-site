@@ -1,0 +1,8944 @@
+{
+  "baselineCommit": "ff75c50f21d61c532aa473123a18c6a5f724f3b1",
+  "mappings": [
+    {
+      "asset": "toacs-brainct.json",
+      "stationId": "SV-TOACS-CT-001",
+      "conditionIds": [
+        "img-epidural-haematoma"
+      ]
+    },
+    {
+      "asset": "toacs-brainct.json",
+      "stationId": "SV-TOACS-CT-002",
+      "conditionIds": [
+        "img-subdural-haematoma"
+      ]
+    },
+    {
+      "asset": "toacs-brainct.json",
+      "stationId": "SV-TOACS-CT-003",
+      "conditionIds": [
+        "img-sah"
+      ]
+    },
+    {
+      "asset": "toacs-brainct.json",
+      "stationId": "SV-TOACS-CT-004",
+      "conditionIds": [
+        "img-cvt"
+      ]
+    },
+    {
+      "asset": "toacs-brainct.json",
+      "stationId": "SV-TOACS-CT-005",
+      "conditionIds": [
+        "img-meningioma"
+      ]
+    },
+    {
+      "asset": "toacs-brainct.json",
+      "stationId": "SV-TOACS-CT-006",
+      "conditionIds": [
+        "neuro-ischaemic-stroke"
+      ]
+    },
+    {
+      "asset": "toacs-brainct.json",
+      "stationId": "SV-TOACS-CT-007",
+      "conditionIds": [
+        "img-toxoplasmosis"
+      ]
+    },
+    {
+      "asset": "toacs-brainct.json",
+      "stationId": "SV-TOACS-CT-008",
+      "conditionIds": [
+        "img-cns-lymphoma"
+      ]
+    },
+    {
+      "asset": "toacs-brainct.json",
+      "stationId": "SV-TOACS-CT-009",
+      "conditionIds": [
+        "neuro-brain-abscess"
+      ]
+    },
+    {
+      "asset": "toacs-brainct.json",
+      "stationId": "SV-TOACS-CT-010",
+      "conditionIds": [
+        "img-brain-metastases"
+      ]
+    },
+    {
+      "asset": "toacs-brainct.json",
+      "stationId": "SV-TOACS-CT-011",
+      "conditionIds": [
+        "img-ich"
+      ]
+    },
+    {
+      "asset": "toacs-brainct.json",
+      "stationId": "SV-TOACS-CT-012",
+      "conditionIds": [
+        "img-normal-pressure-hydrocephalus"
+      ]
+    },
+    {
+      "asset": "toacs-brainmri.json",
+      "stationId": "SV-TOACS-BRAINMRI-001",
+      "conditionIds": [
+        "neuro-ischaemic-stroke"
+      ]
+    },
+    {
+      "asset": "toacs-brainmri.json",
+      "stationId": "SV-TOACS-BRAINMRI-002",
+      "conditionIds": [
+        "neuro-ischaemic-stroke"
+      ]
+    },
+    {
+      "asset": "toacs-brainmri.json",
+      "stationId": "SV-TOACS-BRAINMRI-003",
+      "conditionIds": [
+        "img-meningioma"
+      ]
+    },
+    {
+      "asset": "toacs-brainmri.json",
+      "stationId": "SV-TOACS-BRAINMRI-004",
+      "conditionIds": [
+        "img-glioma"
+      ]
+    },
+    {
+      "asset": "toacs-brainmri.json",
+      "stationId": "SV-TOACS-BRAINMRI-005",
+      "conditionIds": [
+        "img-brain-metastases"
+      ]
+    },
+    {
+      "asset": "toacs-brainmri.json",
+      "stationId": "SV-TOACS-BRAINMRI-006",
+      "conditionIds": [
+        "img-cns-lymphoma"
+      ]
+    },
+    {
+      "asset": "toacs-brainmri.json",
+      "stationId": "SV-TOACS-BRAINMRI-007",
+      "conditionIds": [
+        "neuro-brain-abscess"
+      ]
+    },
+    {
+      "asset": "toacs-brainmri.json",
+      "stationId": "SV-TOACS-BRAINMRI-008",
+      "conditionIds": [
+        "neuro-ms"
+      ]
+    },
+    {
+      "asset": "toacs-brainmri.json",
+      "stationId": "SV-TOACS-BRAINMRI-009",
+      "conditionIds": [
+        "img-pres"
+      ]
+    },
+    {
+      "asset": "toacs-brainmri.json",
+      "stationId": "SV-TOACS-BRAINMRI-010",
+      "conditionIds": [
+        "tb-tuberculoma"
+      ]
+    },
+    {
+      "asset": "toacs-chestct.json",
+      "stationId": "SV-TOACS-CHESTCT-001",
+      "conditionIds": [
+        "cp-lung-cancer"
+      ]
+    },
+    {
+      "asset": "toacs-chestct.json",
+      "stationId": "SV-TOACS-CHESTCT-002",
+      "conditionIds": [
+        "cp-pe"
+      ]
+    },
+    {
+      "asset": "toacs-chestct.json",
+      "stationId": "SV-TOACS-CHESTCT-003",
+      "conditionIds": [
+        "cp-copd-maintenance"
+      ]
+    },
+    {
+      "asset": "toacs-chestct.json",
+      "stationId": "SV-TOACS-CHESTCT-004",
+      "conditionIds": [
+        "cp-atelectasis"
+      ]
+    },
+    {
+      "asset": "toacs-chestct.json",
+      "stationId": "SV-TOACS-CHESTCT-005",
+      "conditionIds": [
+        "cp-bronchiectasis",
+        "sup-abpa"
+      ]
+    },
+    {
+      "asset": "toacs-chestct.json",
+      "stationId": "SV-TOACS-CHESTCT-006",
+      "conditionIds": [
+        "cp-ild"
+      ]
+    },
+    {
+      "asset": "toacs-chestct.json",
+      "stationId": "SV-TOACS-CHESTCT-007",
+      "conditionIds": [
+        "community-pneumonia-low-severity"
+      ]
+    },
+    {
+      "asset": "toacs-chestct.json",
+      "stationId": "SV-TOACS-CHESTCT-008",
+      "conditionIds": [
+        "cp-pneumothorax"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalcardio.json",
+      "stationId": "SV-LONG-CARDIO-001",
+      "conditionIds": [
+        "cp-mitral-stenosis"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalcardio.json",
+      "stationId": "SV-LONG-CARDIO-002",
+      "conditionIds": [
+        "cp-mitral-regurgitation"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalcardio.json",
+      "stationId": "SV-LONG-CARDIO-003",
+      "conditionIds": [
+        "cp-coarctation"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalcardio.json",
+      "stationId": "SV-LONG-CARDIO-004",
+      "conditionIds": [
+        "cp-aortic-stenosis"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalcardio.json",
+      "stationId": "SV-LONG-CARDIO-005",
+      "conditionIds": [
+        "cp-eisenmenger"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalcardio.json",
+      "stationId": "SV-LONG-CARDIO-006",
+      "conditionIds": [
+        "cp-aortic-regurgitation"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalcardio.json",
+      "stationId": "SV-LONG-CARDIO-007",
+      "conditionIds": [
+        "infect-endocarditis"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalcardio.json",
+      "stationId": "SV-LONG-CARDIO-008",
+      "conditionIds": [
+        "cp-asd"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalcardio.json",
+      "stationId": "SV-LONG-CARDIO-009",
+      "conditionIds": [
+        "cp-mixed-mitral"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalcardio.json",
+      "stationId": "SV-LONG-CARDIO-010",
+      "conditionIds": [
+        "hypertension"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalcardio.json",
+      "stationId": "SV-LONG-CARDIO-011",
+      "conditionIds": [
+        "cp-tetralogy"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalcardio.json",
+      "stationId": "SV-LONG-CARDIO-012",
+      "conditionIds": [
+        "stable-hfref"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalcardio.json",
+      "stationId": "SV-LONG-CARDIO-013",
+      "conditionIds": [
+        "cp-vsd"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalcardio.json",
+      "stationId": "SV-LONG-CARDIO-014",
+      "conditionIds": [
+        "infect-rheumatic-fever"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalcardio.json",
+      "stationId": "SV-LONG-CARDIO-015",
+      "conditionIds": [
+        "cp-mixed-aortic"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalcardio.json",
+      "stationId": "SV-LONG-CARDIO-016",
+      "conditionIds": [
+        "cp-pda"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalcardio.json",
+      "stationId": "SV-LONG-CARDIO-017",
+      "conditionIds": [
+        "cp-hcm"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalresp.json",
+      "stationId": "SV-LONG-RESP-001",
+      "conditionIds": [
+        "cp-bronchiectasis"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalresp.json",
+      "stationId": "SV-LONG-RESP-002",
+      "conditionIds": [
+        "cp-asthma"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalresp.json",
+      "stationId": "SV-LONG-RESP-003",
+      "conditionIds": [
+        "cp-lung-cancer"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalresp.json",
+      "stationId": "SV-LONG-RESP-004",
+      "conditionIds": [
+        "cp-copd-maintenance"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalresp.json",
+      "stationId": "SV-LONG-RESP-005",
+      "conditionIds": [
+        "tb-pleural"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalresp.json",
+      "stationId": "SV-LONG-RESP-006",
+      "conditionIds": [
+        "cp-copd-maintenance"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalresp.json",
+      "stationId": "SV-LONG-RESP-007",
+      "conditionIds": [
+        "cp-ild"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalresp.json",
+      "stationId": "SV-LONG-RESP-008",
+      "conditionIds": [
+        "cp-copd-maintenance"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalresp.json",
+      "stationId": "SV-LONG-RESP-009",
+      "conditionIds": [
+        "cp-svco"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalresp.json",
+      "stationId": "SV-LONG-RESP-010",
+      "conditionIds": [
+        "cp-lung-abscess"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalresp.json",
+      "stationId": "SV-LONG-RESP-011",
+      "conditionIds": [
+        "cp-cor-pulmonale"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalresp.json",
+      "stationId": "SV-LONG-RESP-012",
+      "conditionIds": [
+        "cp-pneumothorax"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalresp.json",
+      "stationId": "SV-LONG-RESP-013",
+      "conditionIds": [
+        "community-pneumonia-low-severity"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalresp.json",
+      "stationId": "SV-LONG-RESP-014",
+      "conditionIds": [
+        "cp-atelectasis"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalresp.json",
+      "stationId": "SV-LONG-RESP-015",
+      "conditionIds": [
+        "cp-cystic-fibrosis"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalrespsectionb.json",
+      "stationId": "SV-LONG-RESP-B-001",
+      "conditionIds": [
+        "cp-asthma"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalrespsectionb.json",
+      "stationId": "SV-LONG-RESP-B-002",
+      "conditionIds": [
+        "cp-copd-maintenance"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalrespsectionb.json",
+      "stationId": "SV-LONG-RESP-B-003",
+      "conditionIds": [
+        "cp-copd-maintenance"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalrespsectionb.json",
+      "stationId": "SV-LONG-RESP-B-004",
+      "conditionIds": [
+        "cp-copd-maintenance"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalrespsectionb.json",
+      "stationId": "SV-LONG-RESP-B-005",
+      "conditionIds": [
+        "cp-cor-pulmonale"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalrespsectionb.json",
+      "stationId": "SV-LONG-RESP-B-006",
+      "conditionIds": [
+        "cp-bronchiectasis"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalrespsectionb.json",
+      "stationId": "SV-LONG-RESP-B-007",
+      "conditionIds": [
+        "tb-pleural"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalrespsectionb.json",
+      "stationId": "SV-LONG-RESP-B-008",
+      "conditionIds": [
+        "cp-lung-abscess"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalrespsectionb.json",
+      "stationId": "SV-LONG-RESP-B-009",
+      "conditionIds": [
+        "cp-lung-cancer"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalrespsectionb.json",
+      "stationId": "SV-LONG-RESP-B-010",
+      "conditionIds": [
+        "community-pneumonia-low-severity"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalrespsectionb.json",
+      "stationId": "SV-LONG-RESP-B-011",
+      "conditionIds": [
+        "cp-pneumothorax"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalrespsectionb.json",
+      "stationId": "SV-LONG-RESP-B-012",
+      "conditionIds": [
+        "cp-atelectasis"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalrespsectionb.json",
+      "stationId": "SV-LONG-RESP-B-013",
+      "conditionIds": [
+        "cp-svco"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalrespsectionb.json",
+      "stationId": "SV-LONG-RESP-B-014",
+      "conditionIds": [
+        "cp-ild"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalrespsectionb.json",
+      "stationId": "SV-LONG-RESP-B-015",
+      "conditionIds": [
+        "cp-cystic-fibrosis"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-001",
+      "conditionIds": [
+        "ecg-wpw"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-002",
+      "conditionIds": [
+        "ecg-pericarditis"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-003",
+      "conditionIds": [
+        "renal-hyperkalaemia"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-004",
+      "conditionIds": [
+        "emergency-hypothermia"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-005",
+      "conditionIds": [
+        "cp-acs"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-006",
+      "conditionIds": [
+        "cp-pe"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-007",
+      "conditionIds": [
+        "ecg-av-block"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-008",
+      "conditionIds": [
+        "ecg-brugada"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-009",
+      "conditionIds": [
+        "cp-acs"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-010",
+      "conditionIds": [
+        "ecg-torsades"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-011",
+      "conditionIds": [
+        "ecg-flutter"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-012",
+      "conditionIds": [
+        "ecg-torsades"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-013",
+      "conditionIds": [
+        "ecg-sinus-node"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-014",
+      "conditionIds": [
+        "ecg-effusion"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-015",
+      "conditionIds": [
+        "renal-hyperkalaemia"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-016",
+      "conditionIds": [
+        "ecg-vt"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-017",
+      "conditionIds": [
+        "cp-dextrocardia"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-018",
+      "conditionIds": [
+        "ecg-av-block"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-019",
+      "conditionIds": [
+        "ecg-av-block"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-020",
+      "conditionIds": [
+        "ecg-av-block"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-021",
+      "conditionIds": [
+        "cp-pe"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-022",
+      "conditionIds": [
+        "cp-hcm"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-023",
+      "conditionIds": [
+        "tox-tricyclic"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-024",
+      "conditionIds": [
+        "cp-acs",
+        "ecg-av-block"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-025",
+      "conditionIds": [
+        "renal-hypokalaemia"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-026",
+      "conditionIds": [
+        "ecg-cerebral-t-waves"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-027",
+      "conditionIds": [
+        "ecg-rbbb"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-028",
+      "conditionIds": [
+        "ecg-wpw"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-029",
+      "conditionIds": [
+        "endo-hypercalcaemia"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-030",
+      "conditionIds": [
+        "endo-hypocalcaemia",
+        "renal-hyperkalaemia"
+      ]
+    },
+    {
+      "asset": "toacs-endocrinology.json",
+      "stationId": "SV-TOACS-ENDO-001",
+      "conditionIds": [
+        "endo-adrenal-crisis"
+      ]
+    },
+    {
+      "asset": "toacs-endocrinology.json",
+      "stationId": "SV-TOACS-ENDO-002",
+      "conditionIds": [
+        "endo-carcinoid"
+      ]
+    },
+    {
+      "asset": "toacs-endocrinology.json",
+      "stationId": "SV-TOACS-ENDO-003",
+      "conditionIds": [
+        "endo-porphyria"
+      ]
+    },
+    {
+      "asset": "toacs-endocrinology.json",
+      "stationId": "SV-TOACS-ENDO-004",
+      "conditionIds": [
+        "endo-pheochromocytoma"
+      ]
+    },
+    {
+      "asset": "toacs-endocrinology.json",
+      "stationId": "SV-TOACS-ENDO-005",
+      "conditionIds": [
+        "endo-thyroid-storm"
+      ]
+    },
+    {
+      "asset": "toacs-endocrinology.json",
+      "stationId": "SV-TOACS-ENDO-006",
+      "conditionIds": [
+        "endo-men1"
+      ]
+    },
+    {
+      "asset": "toacs-endocrinology.json",
+      "stationId": "SV-TOACS-ENDO-007",
+      "conditionIds": [
+        "endo-central-di"
+      ]
+    },
+    {
+      "asset": "toacs-endocrinology.json",
+      "stationId": "SV-TOACS-ENDO-008",
+      "conditionIds": [
+        "endo-dka"
+      ]
+    },
+    {
+      "asset": "toacs-endocrinology.json",
+      "stationId": "SV-TOACS-ENDO-009",
+      "conditionIds": [
+        "endo-hhs"
+      ]
+    },
+    {
+      "asset": "toacs-gastroenterology.json",
+      "stationId": "SV-TOACS-GI-001",
+      "conditionIds": [
+        "hep-drug-induced-injury"
+      ]
+    },
+    {
+      "asset": "toacs-gastroenterology.json",
+      "stationId": "SV-TOACS-GI-002",
+      "conditionIds": [
+        "hep-budd-chiari"
+      ]
+    },
+    {
+      "asset": "toacs-gastroenterology.json",
+      "stationId": "SV-TOACS-GI-003",
+      "conditionIds": [
+        "hep-autoimmune-hepatitis"
+      ]
+    },
+    {
+      "asset": "toacs-gastroenterology.json",
+      "stationId": "SV-TOACS-GI-004",
+      "conditionIds": [
+        "gi-mesenteric-ischaemia"
+      ]
+    },
+    {
+      "asset": "toacs-gastroenterology.json",
+      "stationId": "SV-TOACS-GI-005",
+      "conditionIds": [
+        "hep-pbc"
+      ]
+    },
+    {
+      "asset": "toacs-gastroenterology.json",
+      "stationId": "SV-TOACS-GI-006",
+      "conditionIds": [
+        "hep-hcv-cryoglobulinaemia"
+      ]
+    },
+    {
+      "asset": "toacs-gastroenterology.json",
+      "stationId": "SV-TOACS-GI-007",
+      "conditionIds": [
+        "gi-coeliac-dh"
+      ]
+    },
+    {
+      "asset": "toacs-gastroenterology.json",
+      "stationId": "SV-TOACS-GI-008",
+      "conditionIds": [
+        "hep-wilson"
+      ]
+    },
+    {
+      "asset": "toacs-gastroenterology.json",
+      "stationId": "SV-TOACS-GI-009",
+      "conditionIds": [
+        "gi-ulcerative-colitis"
+      ]
+    },
+    {
+      "asset": "toacs-gastroenterology.json",
+      "stationId": "SV-TOACS-GI-010",
+      "conditionIds": [
+        "gi-oesophageal-cancer"
+      ]
+    },
+    {
+      "asset": "toacs-gastroenterology.json",
+      "stationId": "SV-TOACS-GI-011",
+      "conditionIds": [
+        "gi-acute-pancreatitis"
+      ]
+    },
+    {
+      "asset": "toacs-gastroenterology.json",
+      "stationId": "SV-TOACS-GI-012",
+      "conditionIds": [
+        "gi-crohn-disease"
+      ]
+    },
+    {
+      "asset": "toacs-gastroenterology.json",
+      "stationId": "SV-TOACS-GI-013",
+      "conditionIds": [
+        "hep-haemochromatosis"
+      ]
+    },
+    {
+      "asset": "toacs-hands.json",
+      "stationId": "SV-TOACS-HANDS-001",
+      "conditionIds": [
+        "rheum-ra"
+      ]
+    },
+    {
+      "asset": "toacs-hands.json",
+      "stationId": "SV-TOACS-HANDS-002",
+      "conditionIds": [
+        "rheum-ra"
+      ]
+    },
+    {
+      "asset": "toacs-hands.json",
+      "stationId": "SV-TOACS-HANDS-003",
+      "conditionIds": [
+        "img-psoriatic-arthritis"
+      ]
+    },
+    {
+      "asset": "toacs-hands.json",
+      "stationId": "SV-TOACS-HANDS-004",
+      "conditionIds": [
+        "img-chronic-gout"
+      ]
+    },
+    {
+      "asset": "toacs-hands.json",
+      "stationId": "SV-TOACS-HANDS-005",
+      "conditionIds": [
+        "img-primary-hyperparathyroidism"
+      ]
+    },
+    {
+      "asset": "toacs-hands.json",
+      "stationId": "SV-TOACS-HANDS-006",
+      "conditionIds": [
+        "osteoarthritis"
+      ]
+    },
+    {
+      "asset": "toacs-hands.json",
+      "stationId": "SV-TOACS-HANDS-007",
+      "conditionIds": [
+        "img-cppd"
+      ]
+    },
+    {
+      "asset": "toacs-hands.json",
+      "stationId": "SV-TOACS-HANDS-008",
+      "conditionIds": [
+        "rheum-sle"
+      ]
+    },
+    {
+      "asset": "toacs-hands.json",
+      "stationId": "SV-TOACS-HANDS-009",
+      "conditionIds": [
+        "rheum-systemic-sclerosis"
+      ]
+    },
+    {
+      "asset": "toacs-hands.json",
+      "stationId": "SV-TOACS-HANDS-010",
+      "conditionIds": [
+        "img-acromegaly"
+      ]
+    },
+    {
+      "asset": "toacs-hematology.json",
+      "stationId": "SV-TOACS-HEM-001",
+      "conditionIds": [
+        "hem-polycythaemia-vera"
+      ]
+    },
+    {
+      "asset": "toacs-hematology.json",
+      "stationId": "SV-TOACS-HEM-002",
+      "conditionIds": [
+        "hem-aplastic-anaemia"
+      ]
+    },
+    {
+      "asset": "toacs-hematology.json",
+      "stationId": "SV-TOACS-HEM-003",
+      "conditionIds": [
+        "hem-acute-chest"
+      ]
+    },
+    {
+      "asset": "toacs-hematology.json",
+      "stationId": "SV-TOACS-HEM-004",
+      "conditionIds": [
+        "tox-lead"
+      ]
+    },
+    {
+      "asset": "toacs-hematology.json",
+      "stationId": "SV-TOACS-HEM-005",
+      "conditionIds": [
+        "hem-waldenstrom"
+      ]
+    },
+    {
+      "asset": "toacs-hematology.json",
+      "stationId": "SV-TOACS-HEM-006",
+      "conditionIds": [
+        "hem-myeloma"
+      ]
+    },
+    {
+      "asset": "toacs-hematology.json",
+      "stationId": "SV-TOACS-HEM-007",
+      "conditionIds": [
+        "hem-tumour-lysis"
+      ]
+    },
+    {
+      "asset": "toacs-hepa.json",
+      "stationId": "SV-HEPA-Q001",
+      "conditionIds": [
+        "hep-hepatitis-a"
+      ]
+    },
+    {
+      "asset": "toacs-hepa.json",
+      "stationId": "SV-HEPA-Q002",
+      "conditionIds": [
+        "hep-hepatitis-a"
+      ]
+    },
+    {
+      "asset": "toacs-hepa.json",
+      "stationId": "SV-HEPA-Q003",
+      "conditionIds": [
+        "hep-hepatitis-a"
+      ]
+    },
+    {
+      "asset": "toacs-hepa.json",
+      "stationId": "SV-HEPA-Q004",
+      "conditionIds": [
+        "hep-hepatitis-a"
+      ]
+    },
+    {
+      "asset": "toacs-hepa.json",
+      "stationId": "SV-HEPA-Q005",
+      "conditionIds": [
+        "hep-hepatitis-a"
+      ]
+    },
+    {
+      "asset": "toacs-hepa.json",
+      "stationId": "SV-HEPA-Q006",
+      "conditionIds": [
+        "hep-hepatitis-a"
+      ]
+    },
+    {
+      "asset": "toacs-hepa.json",
+      "stationId": "SV-HEPA-Q007",
+      "conditionIds": [
+        "hep-hepatitis-a"
+      ]
+    },
+    {
+      "asset": "toacs-hepa.json",
+      "stationId": "SV-HEPA-Q008",
+      "conditionIds": [
+        "hep-hepatitis-a"
+      ]
+    },
+    {
+      "asset": "toacs-hepa.json",
+      "stationId": "SV-HEPA-Q009",
+      "conditionIds": [
+        "hep-hepatitis-a"
+      ]
+    },
+    {
+      "asset": "toacs-hepa.json",
+      "stationId": "SV-HEPA-Q010",
+      "conditionIds": [
+        "hep-hepatitis-a"
+      ]
+    },
+    {
+      "asset": "toacs-hepa.json",
+      "stationId": "SV-HEPA-Q011",
+      "conditionIds": [
+        "hep-hepatitis-a"
+      ]
+    },
+    {
+      "asset": "toacs-hepa.json",
+      "stationId": "SV-HEPA-Q012",
+      "conditionIds": [
+        "hep-hepatitis-a"
+      ]
+    },
+    {
+      "asset": "toacs-hepa.json",
+      "stationId": "SV-HEPA-Q013",
+      "conditionIds": [
+        "hep-hepatitis-a"
+      ]
+    },
+    {
+      "asset": "toacs-hepa.json",
+      "stationId": "SV-HEPA-Q014",
+      "conditionIds": [
+        "hep-hepatitis-a"
+      ]
+    },
+    {
+      "asset": "toacs-hepa.json",
+      "stationId": "SV-HEPA-Q015",
+      "conditionIds": [
+        "hep-hepatitis-a"
+      ]
+    },
+    {
+      "asset": "toacs-hepa.json",
+      "stationId": "SV-HEPA-Q016",
+      "conditionIds": [
+        "hep-hepatitis-a"
+      ]
+    },
+    {
+      "asset": "toacs-hepa.json",
+      "stationId": "SV-HEPA-Q017",
+      "conditionIds": [
+        "hep-hepatitis-a"
+      ]
+    },
+    {
+      "asset": "toacs-hepa.json",
+      "stationId": "SV-HEPA-Q018",
+      "conditionIds": [
+        "hep-hepatitis-a"
+      ]
+    },
+    {
+      "asset": "toacs-hepa.json",
+      "stationId": "SV-HEPA-Q019",
+      "conditionIds": [
+        "hep-hepatitis-a"
+      ]
+    },
+    {
+      "asset": "toacs-hepa.json",
+      "stationId": "SV-HEPA-Q020",
+      "conditionIds": [
+        "hep-hepatitis-a"
+      ]
+    },
+    {
+      "asset": "toacs-hepa.json",
+      "stationId": "SV-HEPA-Q021",
+      "conditionIds": [
+        "hep-hepatitis-a"
+      ]
+    },
+    {
+      "asset": "toacs-hepa.json",
+      "stationId": "SV-HEPA-Q022",
+      "conditionIds": [
+        "hep-hepatitis-a"
+      ]
+    },
+    {
+      "asset": "toacs-hepa.json",
+      "stationId": "SV-HEPA-Q023",
+      "conditionIds": [
+        "hep-hepatitis-a"
+      ]
+    },
+    {
+      "asset": "toacs-hepa.json",
+      "stationId": "SV-HEPA-Q024",
+      "conditionIds": [
+        "hep-hepatitis-a"
+      ]
+    },
+    {
+      "asset": "toacs-hepa.json",
+      "stationId": "SV-HEPA-Q025",
+      "conditionIds": [
+        "hep-hepatitis-a"
+      ]
+    },
+    {
+      "asset": "toacs-hepa.json",
+      "stationId": "SV-HEPA-T01",
+      "conditionIds": [
+        "hep-hepatitis-a"
+      ]
+    },
+    {
+      "asset": "toacs-hepa.json",
+      "stationId": "SV-HEPA-T02",
+      "conditionIds": [
+        "hep-hepatitis-a"
+      ]
+    },
+    {
+      "asset": "toacs-hepa.json",
+      "stationId": "SV-HEPA-T03",
+      "conditionIds": [
+        "hep-hepatitis-a"
+      ]
+    },
+    {
+      "asset": "toacs-hepa.json",
+      "stationId": "SV-HEPA-T04",
+      "conditionIds": [
+        "hep-hepatitis-a"
+      ]
+    },
+    {
+      "asset": "toacs-hepa.json",
+      "stationId": "SV-HEPA-T05",
+      "conditionIds": [
+        "hep-hepatitis-a"
+      ]
+    },
+    {
+      "asset": "toacs-hepa.json",
+      "stationId": "SV-HEPA-T06",
+      "conditionIds": [
+        "hep-hepatitis-a"
+      ]
+    },
+    {
+      "asset": "toacs-hepa.json",
+      "stationId": "SV-HEPA-T07",
+      "conditionIds": [
+        "hep-hepatitis-a"
+      ]
+    },
+    {
+      "asset": "toacs-hepaih.json",
+      "stationId": "SV-HEPAIH-Q001",
+      "conditionIds": [
+        "hep-autoimmune-hepatitis"
+      ]
+    },
+    {
+      "asset": "toacs-hepaih.json",
+      "stationId": "SV-HEPAIH-Q002",
+      "conditionIds": [
+        "hep-autoimmune-hepatitis"
+      ]
+    },
+    {
+      "asset": "toacs-hepaih.json",
+      "stationId": "SV-HEPAIH-Q003",
+      "conditionIds": [
+        "hep-autoimmune-hepatitis"
+      ]
+    },
+    {
+      "asset": "toacs-hepaih.json",
+      "stationId": "SV-HEPAIH-Q004",
+      "conditionIds": [
+        "hep-autoimmune-hepatitis"
+      ]
+    },
+    {
+      "asset": "toacs-hepaih.json",
+      "stationId": "SV-HEPAIH-Q005",
+      "conditionIds": [
+        "hep-autoimmune-hepatitis"
+      ]
+    },
+    {
+      "asset": "toacs-hepaih.json",
+      "stationId": "SV-HEPAIH-Q006",
+      "conditionIds": [
+        "hep-autoimmune-hepatitis"
+      ]
+    },
+    {
+      "asset": "toacs-hepaih.json",
+      "stationId": "SV-HEPAIH-Q007",
+      "conditionIds": [
+        "hep-autoimmune-hepatitis"
+      ]
+    },
+    {
+      "asset": "toacs-hepaih.json",
+      "stationId": "SV-HEPAIH-Q008",
+      "conditionIds": [
+        "hep-autoimmune-hepatitis"
+      ]
+    },
+    {
+      "asset": "toacs-hepaih.json",
+      "stationId": "SV-HEPAIH-Q009",
+      "conditionIds": [
+        "hep-autoimmune-hepatitis"
+      ]
+    },
+    {
+      "asset": "toacs-hepaih.json",
+      "stationId": "SV-HEPAIH-Q010",
+      "conditionIds": [
+        "hep-autoimmune-hepatitis"
+      ]
+    },
+    {
+      "asset": "toacs-hepaih.json",
+      "stationId": "SV-HEPAIH-Q011",
+      "conditionIds": [
+        "hep-autoimmune-hepatitis"
+      ]
+    },
+    {
+      "asset": "toacs-hepaih.json",
+      "stationId": "SV-HEPAIH-Q012",
+      "conditionIds": [
+        "hep-autoimmune-hepatitis"
+      ]
+    },
+    {
+      "asset": "toacs-hepaih.json",
+      "stationId": "SV-HEPAIH-Q013",
+      "conditionIds": [
+        "hep-autoimmune-hepatitis"
+      ]
+    },
+    {
+      "asset": "toacs-hepaih.json",
+      "stationId": "SV-HEPAIH-Q014",
+      "conditionIds": [
+        "hep-autoimmune-hepatitis"
+      ]
+    },
+    {
+      "asset": "toacs-hepaih.json",
+      "stationId": "SV-HEPAIH-Q015",
+      "conditionIds": [
+        "hep-autoimmune-hepatitis"
+      ]
+    },
+    {
+      "asset": "toacs-hepaih.json",
+      "stationId": "SV-HEPAIH-Q016",
+      "conditionIds": [
+        "hep-autoimmune-hepatitis"
+      ]
+    },
+    {
+      "asset": "toacs-hepaih.json",
+      "stationId": "SV-HEPAIH-Q017",
+      "conditionIds": [
+        "hep-autoimmune-hepatitis"
+      ]
+    },
+    {
+      "asset": "toacs-hepaih.json",
+      "stationId": "SV-HEPAIH-Q018",
+      "conditionIds": [
+        "hep-autoimmune-hepatitis"
+      ]
+    },
+    {
+      "asset": "toacs-hepaih.json",
+      "stationId": "SV-HEPAIH-Q019",
+      "conditionIds": [
+        "hep-autoimmune-hepatitis"
+      ]
+    },
+    {
+      "asset": "toacs-hepaih.json",
+      "stationId": "SV-HEPAIH-Q020",
+      "conditionIds": [
+        "hep-autoimmune-hepatitis"
+      ]
+    },
+    {
+      "asset": "toacs-hepaih.json",
+      "stationId": "SV-HEPAIH-Q021",
+      "conditionIds": [
+        "hep-autoimmune-hepatitis"
+      ]
+    },
+    {
+      "asset": "toacs-hepaih.json",
+      "stationId": "SV-HEPAIH-Q022",
+      "conditionIds": [
+        "hep-autoimmune-hepatitis"
+      ]
+    },
+    {
+      "asset": "toacs-hepaih.json",
+      "stationId": "SV-HEPAIH-Q023",
+      "conditionIds": [
+        "hep-autoimmune-hepatitis"
+      ]
+    },
+    {
+      "asset": "toacs-hepaih.json",
+      "stationId": "SV-HEPAIH-Q024",
+      "conditionIds": [
+        "hep-autoimmune-hepatitis"
+      ]
+    },
+    {
+      "asset": "toacs-hepaih.json",
+      "stationId": "SV-HEPAIH-Q025",
+      "conditionIds": [
+        "hep-autoimmune-hepatitis"
+      ]
+    },
+    {
+      "asset": "toacs-hepaih.json",
+      "stationId": "SV-HEPAIH-T01",
+      "conditionIds": [
+        "hep-autoimmune-hepatitis"
+      ]
+    },
+    {
+      "asset": "toacs-hepaih.json",
+      "stationId": "SV-HEPAIH-T02",
+      "conditionIds": [
+        "hep-autoimmune-hepatitis"
+      ]
+    },
+    {
+      "asset": "toacs-hepaih.json",
+      "stationId": "SV-HEPAIH-T03",
+      "conditionIds": [
+        "hep-autoimmune-hepatitis"
+      ]
+    },
+    {
+      "asset": "toacs-hepaih.json",
+      "stationId": "SV-HEPAIH-T04",
+      "conditionIds": [
+        "hep-autoimmune-hepatitis"
+      ]
+    },
+    {
+      "asset": "toacs-hepaih.json",
+      "stationId": "SV-HEPAIH-T05",
+      "conditionIds": [
+        "hep-autoimmune-hepatitis"
+      ]
+    },
+    {
+      "asset": "toacs-hepaih.json",
+      "stationId": "SV-HEPAIH-T06",
+      "conditionIds": [
+        "hep-autoimmune-hepatitis"
+      ]
+    },
+    {
+      "asset": "toacs-hepaih.json",
+      "stationId": "SV-HEPAIH-T07",
+      "conditionIds": [
+        "hep-autoimmune-hepatitis"
+      ]
+    },
+    {
+      "asset": "toacs-hepald.json",
+      "stationId": "SV-HEPALD-Q001",
+      "conditionIds": [
+        "hep-alcohol-associated"
+      ]
+    },
+    {
+      "asset": "toacs-hepald.json",
+      "stationId": "SV-HEPALD-Q002",
+      "conditionIds": [
+        "hep-alcohol-associated"
+      ]
+    },
+    {
+      "asset": "toacs-hepald.json",
+      "stationId": "SV-HEPALD-Q003",
+      "conditionIds": [
+        "hep-alcohol-associated"
+      ]
+    },
+    {
+      "asset": "toacs-hepald.json",
+      "stationId": "SV-HEPALD-Q004",
+      "conditionIds": [
+        "hep-alcohol-associated"
+      ]
+    },
+    {
+      "asset": "toacs-hepald.json",
+      "stationId": "SV-HEPALD-Q005",
+      "conditionIds": [
+        "hep-alcohol-associated"
+      ]
+    },
+    {
+      "asset": "toacs-hepald.json",
+      "stationId": "SV-HEPALD-Q006",
+      "conditionIds": [
+        "hep-alcohol-associated"
+      ]
+    },
+    {
+      "asset": "toacs-hepald.json",
+      "stationId": "SV-HEPALD-Q007",
+      "conditionIds": [
+        "hep-alcohol-associated"
+      ]
+    },
+    {
+      "asset": "toacs-hepald.json",
+      "stationId": "SV-HEPALD-Q008",
+      "conditionIds": [
+        "hep-alcohol-associated"
+      ]
+    },
+    {
+      "asset": "toacs-hepald.json",
+      "stationId": "SV-HEPALD-Q009",
+      "conditionIds": [
+        "hep-alcohol-associated"
+      ]
+    },
+    {
+      "asset": "toacs-hepald.json",
+      "stationId": "SV-HEPALD-Q010",
+      "conditionIds": [
+        "hep-alcohol-associated"
+      ]
+    },
+    {
+      "asset": "toacs-hepald.json",
+      "stationId": "SV-HEPALD-Q011",
+      "conditionIds": [
+        "hep-alcohol-associated"
+      ]
+    },
+    {
+      "asset": "toacs-hepald.json",
+      "stationId": "SV-HEPALD-Q012",
+      "conditionIds": [
+        "hep-alcohol-associated"
+      ]
+    },
+    {
+      "asset": "toacs-hepald.json",
+      "stationId": "SV-HEPALD-Q013",
+      "conditionIds": [
+        "hep-alcohol-associated"
+      ]
+    },
+    {
+      "asset": "toacs-hepald.json",
+      "stationId": "SV-HEPALD-Q014",
+      "conditionIds": [
+        "hep-alcohol-associated"
+      ]
+    },
+    {
+      "asset": "toacs-hepald.json",
+      "stationId": "SV-HEPALD-Q015",
+      "conditionIds": [
+        "hep-alcohol-associated"
+      ]
+    },
+    {
+      "asset": "toacs-hepald.json",
+      "stationId": "SV-HEPALD-Q016",
+      "conditionIds": [
+        "hep-alcohol-associated"
+      ]
+    },
+    {
+      "asset": "toacs-hepald.json",
+      "stationId": "SV-HEPALD-Q017",
+      "conditionIds": [
+        "hep-alcohol-associated"
+      ]
+    },
+    {
+      "asset": "toacs-hepald.json",
+      "stationId": "SV-HEPALD-Q018",
+      "conditionIds": [
+        "hep-alcohol-associated"
+      ]
+    },
+    {
+      "asset": "toacs-hepald.json",
+      "stationId": "SV-HEPALD-Q019",
+      "conditionIds": [
+        "hep-alcohol-associated"
+      ]
+    },
+    {
+      "asset": "toacs-hepald.json",
+      "stationId": "SV-HEPALD-Q020",
+      "conditionIds": [
+        "hep-alcohol-associated"
+      ]
+    },
+    {
+      "asset": "toacs-hepald.json",
+      "stationId": "SV-HEPALD-Q021",
+      "conditionIds": [
+        "hep-alcohol-associated"
+      ]
+    },
+    {
+      "asset": "toacs-hepald.json",
+      "stationId": "SV-HEPALD-Q022",
+      "conditionIds": [
+        "hep-alcohol-associated"
+      ]
+    },
+    {
+      "asset": "toacs-hepald.json",
+      "stationId": "SV-HEPALD-Q023",
+      "conditionIds": [
+        "hep-alcohol-associated"
+      ]
+    },
+    {
+      "asset": "toacs-hepald.json",
+      "stationId": "SV-HEPALD-Q024",
+      "conditionIds": [
+        "hep-alcohol-associated"
+      ]
+    },
+    {
+      "asset": "toacs-hepald.json",
+      "stationId": "SV-HEPALD-Q025",
+      "conditionIds": [
+        "hep-alcohol-associated"
+      ]
+    },
+    {
+      "asset": "toacs-hepald.json",
+      "stationId": "SV-HEPALD-T01",
+      "conditionIds": [
+        "hep-alcohol-associated"
+      ]
+    },
+    {
+      "asset": "toacs-hepald.json",
+      "stationId": "SV-HEPALD-T02",
+      "conditionIds": [
+        "hep-alcohol-associated"
+      ]
+    },
+    {
+      "asset": "toacs-hepald.json",
+      "stationId": "SV-HEPALD-T03",
+      "conditionIds": [
+        "hep-alcohol-associated"
+      ]
+    },
+    {
+      "asset": "toacs-hepald.json",
+      "stationId": "SV-HEPALD-T04",
+      "conditionIds": [
+        "hep-alcohol-associated"
+      ]
+    },
+    {
+      "asset": "toacs-hepald.json",
+      "stationId": "SV-HEPALD-T05",
+      "conditionIds": [
+        "hep-alcohol-associated"
+      ]
+    },
+    {
+      "asset": "toacs-hepald.json",
+      "stationId": "SV-HEPALD-T06",
+      "conditionIds": [
+        "hep-alcohol-associated"
+      ]
+    },
+    {
+      "asset": "toacs-hepald.json",
+      "stationId": "SV-HEPALD-T07",
+      "conditionIds": [
+        "hep-alcohol-associated"
+      ]
+    },
+    {
+      "asset": "toacs-hepalf.json",
+      "stationId": "SV-HEPALF-Q001",
+      "conditionIds": [
+        "hep-acute-liver-failure"
+      ]
+    },
+    {
+      "asset": "toacs-hepalf.json",
+      "stationId": "SV-HEPALF-Q002",
+      "conditionIds": [
+        "hep-acute-liver-failure"
+      ]
+    },
+    {
+      "asset": "toacs-hepalf.json",
+      "stationId": "SV-HEPALF-Q003",
+      "conditionIds": [
+        "hep-acute-liver-failure"
+      ]
+    },
+    {
+      "asset": "toacs-hepalf.json",
+      "stationId": "SV-HEPALF-Q004",
+      "conditionIds": [
+        "hep-acute-liver-failure"
+      ]
+    },
+    {
+      "asset": "toacs-hepalf.json",
+      "stationId": "SV-HEPALF-Q005",
+      "conditionIds": [
+        "hep-acute-liver-failure"
+      ]
+    },
+    {
+      "asset": "toacs-hepalf.json",
+      "stationId": "SV-HEPALF-Q006",
+      "conditionIds": [
+        "hep-acute-liver-failure"
+      ]
+    },
+    {
+      "asset": "toacs-hepalf.json",
+      "stationId": "SV-HEPALF-Q007",
+      "conditionIds": [
+        "hep-acute-liver-failure"
+      ]
+    },
+    {
+      "asset": "toacs-hepalf.json",
+      "stationId": "SV-HEPALF-Q008",
+      "conditionIds": [
+        "hep-acute-liver-failure"
+      ]
+    },
+    {
+      "asset": "toacs-hepalf.json",
+      "stationId": "SV-HEPALF-Q009",
+      "conditionIds": [
+        "hep-acute-liver-failure"
+      ]
+    },
+    {
+      "asset": "toacs-hepalf.json",
+      "stationId": "SV-HEPALF-Q010",
+      "conditionIds": [
+        "hep-acute-liver-failure"
+      ]
+    },
+    {
+      "asset": "toacs-hepalf.json",
+      "stationId": "SV-HEPALF-Q011",
+      "conditionIds": [
+        "hep-acute-liver-failure"
+      ]
+    },
+    {
+      "asset": "toacs-hepalf.json",
+      "stationId": "SV-HEPALF-Q012",
+      "conditionIds": [
+        "hep-acute-liver-failure"
+      ]
+    },
+    {
+      "asset": "toacs-hepalf.json",
+      "stationId": "SV-HEPALF-Q013",
+      "conditionIds": [
+        "hep-acute-liver-failure"
+      ]
+    },
+    {
+      "asset": "toacs-hepalf.json",
+      "stationId": "SV-HEPALF-Q014",
+      "conditionIds": [
+        "hep-acute-liver-failure"
+      ]
+    },
+    {
+      "asset": "toacs-hepalf.json",
+      "stationId": "SV-HEPALF-Q015",
+      "conditionIds": [
+        "hep-acute-liver-failure"
+      ]
+    },
+    {
+      "asset": "toacs-hepalf.json",
+      "stationId": "SV-HEPALF-Q016",
+      "conditionIds": [
+        "hep-acute-liver-failure"
+      ]
+    },
+    {
+      "asset": "toacs-hepalf.json",
+      "stationId": "SV-HEPALF-Q017",
+      "conditionIds": [
+        "hep-acute-liver-failure"
+      ]
+    },
+    {
+      "asset": "toacs-hepalf.json",
+      "stationId": "SV-HEPALF-Q018",
+      "conditionIds": [
+        "hep-acute-liver-failure"
+      ]
+    },
+    {
+      "asset": "toacs-hepalf.json",
+      "stationId": "SV-HEPALF-Q019",
+      "conditionIds": [
+        "hep-acute-liver-failure"
+      ]
+    },
+    {
+      "asset": "toacs-hepalf.json",
+      "stationId": "SV-HEPALF-Q020",
+      "conditionIds": [
+        "hep-acute-liver-failure"
+      ]
+    },
+    {
+      "asset": "toacs-hepalf.json",
+      "stationId": "SV-HEPALF-Q021",
+      "conditionIds": [
+        "hep-acute-liver-failure"
+      ]
+    },
+    {
+      "asset": "toacs-hepalf.json",
+      "stationId": "SV-HEPALF-Q022",
+      "conditionIds": [
+        "hep-acute-liver-failure"
+      ]
+    },
+    {
+      "asset": "toacs-hepalf.json",
+      "stationId": "SV-HEPALF-Q023",
+      "conditionIds": [
+        "hep-acute-liver-failure"
+      ]
+    },
+    {
+      "asset": "toacs-hepalf.json",
+      "stationId": "SV-HEPALF-Q024",
+      "conditionIds": [
+        "hep-acute-liver-failure"
+      ]
+    },
+    {
+      "asset": "toacs-hepalf.json",
+      "stationId": "SV-HEPALF-Q025",
+      "conditionIds": [
+        "hep-acute-liver-failure"
+      ]
+    },
+    {
+      "asset": "toacs-hepalf.json",
+      "stationId": "SV-HEPALF-T01",
+      "conditionIds": [
+        "hep-acute-liver-failure"
+      ]
+    },
+    {
+      "asset": "toacs-hepalf.json",
+      "stationId": "SV-HEPALF-T02",
+      "conditionIds": [
+        "hep-acute-liver-failure"
+      ]
+    },
+    {
+      "asset": "toacs-hepalf.json",
+      "stationId": "SV-HEPALF-T03",
+      "conditionIds": [
+        "hep-acute-liver-failure"
+      ]
+    },
+    {
+      "asset": "toacs-hepalf.json",
+      "stationId": "SV-HEPALF-T04",
+      "conditionIds": [
+        "hep-acute-liver-failure"
+      ]
+    },
+    {
+      "asset": "toacs-hepalf.json",
+      "stationId": "SV-HEPALF-T05",
+      "conditionIds": [
+        "hep-acute-liver-failure"
+      ]
+    },
+    {
+      "asset": "toacs-hepalf.json",
+      "stationId": "SV-HEPALF-T06",
+      "conditionIds": [
+        "hep-acute-liver-failure"
+      ]
+    },
+    {
+      "asset": "toacs-hepalf.json",
+      "stationId": "SV-HEPALF-T07",
+      "conditionIds": [
+        "hep-acute-liver-failure"
+      ]
+    },
+    {
+      "asset": "toacs-hepascites.json",
+      "stationId": "SV-HEPASCITES-Q001",
+      "conditionIds": [
+        "hep-ascites"
+      ]
+    },
+    {
+      "asset": "toacs-hepascites.json",
+      "stationId": "SV-HEPASCITES-Q002",
+      "conditionIds": [
+        "hep-ascites"
+      ]
+    },
+    {
+      "asset": "toacs-hepascites.json",
+      "stationId": "SV-HEPASCITES-Q003",
+      "conditionIds": [
+        "hep-ascites"
+      ]
+    },
+    {
+      "asset": "toacs-hepascites.json",
+      "stationId": "SV-HEPASCITES-Q004",
+      "conditionIds": [
+        "hep-ascites"
+      ]
+    },
+    {
+      "asset": "toacs-hepascites.json",
+      "stationId": "SV-HEPASCITES-Q005",
+      "conditionIds": [
+        "hep-ascites"
+      ]
+    },
+    {
+      "asset": "toacs-hepascites.json",
+      "stationId": "SV-HEPASCITES-Q006",
+      "conditionIds": [
+        "hep-ascites"
+      ]
+    },
+    {
+      "asset": "toacs-hepascites.json",
+      "stationId": "SV-HEPASCITES-Q007",
+      "conditionIds": [
+        "hep-ascites"
+      ]
+    },
+    {
+      "asset": "toacs-hepascites.json",
+      "stationId": "SV-HEPASCITES-Q008",
+      "conditionIds": [
+        "hep-ascites"
+      ]
+    },
+    {
+      "asset": "toacs-hepascites.json",
+      "stationId": "SV-HEPASCITES-Q009",
+      "conditionIds": [
+        "hep-ascites"
+      ]
+    },
+    {
+      "asset": "toacs-hepascites.json",
+      "stationId": "SV-HEPASCITES-Q010",
+      "conditionIds": [
+        "hep-ascites"
+      ]
+    },
+    {
+      "asset": "toacs-hepascites.json",
+      "stationId": "SV-HEPASCITES-Q011",
+      "conditionIds": [
+        "hep-ascites"
+      ]
+    },
+    {
+      "asset": "toacs-hepascites.json",
+      "stationId": "SV-HEPASCITES-Q012",
+      "conditionIds": [
+        "hep-ascites"
+      ]
+    },
+    {
+      "asset": "toacs-hepascites.json",
+      "stationId": "SV-HEPASCITES-Q013",
+      "conditionIds": [
+        "hep-ascites"
+      ]
+    },
+    {
+      "asset": "toacs-hepascites.json",
+      "stationId": "SV-HEPASCITES-Q014",
+      "conditionIds": [
+        "hep-ascites"
+      ]
+    },
+    {
+      "asset": "toacs-hepascites.json",
+      "stationId": "SV-HEPASCITES-Q015",
+      "conditionIds": [
+        "hep-ascites"
+      ]
+    },
+    {
+      "asset": "toacs-hepascites.json",
+      "stationId": "SV-HEPASCITES-Q016",
+      "conditionIds": [
+        "hep-ascites"
+      ]
+    },
+    {
+      "asset": "toacs-hepascites.json",
+      "stationId": "SV-HEPASCITES-Q017",
+      "conditionIds": [
+        "hep-ascites"
+      ]
+    },
+    {
+      "asset": "toacs-hepascites.json",
+      "stationId": "SV-HEPASCITES-Q018",
+      "conditionIds": [
+        "hep-ascites"
+      ]
+    },
+    {
+      "asset": "toacs-hepascites.json",
+      "stationId": "SV-HEPASCITES-Q019",
+      "conditionIds": [
+        "hep-ascites"
+      ]
+    },
+    {
+      "asset": "toacs-hepascites.json",
+      "stationId": "SV-HEPASCITES-Q020",
+      "conditionIds": [
+        "hep-ascites"
+      ]
+    },
+    {
+      "asset": "toacs-hepascites.json",
+      "stationId": "SV-HEPASCITES-Q021",
+      "conditionIds": [
+        "hep-ascites"
+      ]
+    },
+    {
+      "asset": "toacs-hepascites.json",
+      "stationId": "SV-HEPASCITES-Q022",
+      "conditionIds": [
+        "hep-ascites"
+      ]
+    },
+    {
+      "asset": "toacs-hepascites.json",
+      "stationId": "SV-HEPASCITES-Q023",
+      "conditionIds": [
+        "hep-ascites"
+      ]
+    },
+    {
+      "asset": "toacs-hepascites.json",
+      "stationId": "SV-HEPASCITES-Q024",
+      "conditionIds": [
+        "hep-ascites"
+      ]
+    },
+    {
+      "asset": "toacs-hepascites.json",
+      "stationId": "SV-HEPASCITES-Q025",
+      "conditionIds": [
+        "hep-ascites"
+      ]
+    },
+    {
+      "asset": "toacs-hepascites.json",
+      "stationId": "SV-HEPASCITES-T01",
+      "conditionIds": [
+        "hep-ascites"
+      ]
+    },
+    {
+      "asset": "toacs-hepascites.json",
+      "stationId": "SV-HEPASCITES-T02",
+      "conditionIds": [
+        "hep-ascites"
+      ]
+    },
+    {
+      "asset": "toacs-hepascites.json",
+      "stationId": "SV-HEPASCITES-T03",
+      "conditionIds": [
+        "hep-ascites"
+      ]
+    },
+    {
+      "asset": "toacs-hepascites.json",
+      "stationId": "SV-HEPASCITES-T04",
+      "conditionIds": [
+        "hep-ascites"
+      ]
+    },
+    {
+      "asset": "toacs-hepascites.json",
+      "stationId": "SV-HEPASCITES-T05",
+      "conditionIds": [
+        "hep-ascites"
+      ]
+    },
+    {
+      "asset": "toacs-hepascites.json",
+      "stationId": "SV-HEPASCITES-T06",
+      "conditionIds": [
+        "hep-ascites"
+      ]
+    },
+    {
+      "asset": "toacs-hepascites.json",
+      "stationId": "SV-HEPASCITES-T07",
+      "conditionIds": [
+        "hep-ascites"
+      ]
+    },
+    {
+      "asset": "toacs-hepatobiliaryct.json",
+      "stationId": "SV-TOACS-HEPATOBILIARYCT-001",
+      "conditionIds": [
+        "hep-metastatic-colorectal"
+      ]
+    },
+    {
+      "asset": "toacs-hepatobiliaryct.json",
+      "stationId": "SV-TOACS-HEPATOBILIARYCT-002",
+      "conditionIds": [
+        "hep-polycystic-liver"
+      ]
+    },
+    {
+      "asset": "toacs-hepatobiliaryct.json",
+      "stationId": "SV-TOACS-HEPATOBILIARYCT-003",
+      "conditionIds": [
+        "hep-pyogenic-abscess"
+      ]
+    },
+    {
+      "asset": "toacs-hepatobiliaryct.json",
+      "stationId": "SV-TOACS-HEPATOBILIARYCT-004",
+      "conditionIds": [
+        "gi-chronic-pancreatitis"
+      ]
+    },
+    {
+      "asset": "toacs-hepatobiliaryct.json",
+      "stationId": "SV-TOACS-HEPATOBILIARYCT-005",
+      "conditionIds": [
+        "hep-hepatocellular-carcinoma"
+      ]
+    },
+    {
+      "asset": "toacs-hepatobiliaryct.json",
+      "stationId": "SV-TOACS-HEPATOBILIARYCT-006",
+      "conditionIds": [
+        "hep-haemangioma"
+      ]
+    },
+    {
+      "asset": "toacs-hepatobiliaryct.json",
+      "stationId": "SV-TOACS-HEPATOBILIARYCT-007",
+      "conditionIds": [
+        "hep-hydatid"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-Q001",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-Q002",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-Q003",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-Q004",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-Q005",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-Q006",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-Q007",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-Q008",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-Q009",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-Q010",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-Q011",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-Q012",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-Q013",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-Q014",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-Q015",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-Q016",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-Q017",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-Q018",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-Q019",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-Q020",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-Q021",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-Q022",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-Q023",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-Q024",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-Q025",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-Q026",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-Q027",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-Q028",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-Q029",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-Q030",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-Q031",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-Q032",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-Q033",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-Q034",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-Q035",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-Q036",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-Q037",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-Q038",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-Q039",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-Q040",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-Q041",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-Q042",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-Q043",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-Q044",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-Q045",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-Q046",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-Q047",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-Q048",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-Q049",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-Q050",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-T01",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-T02",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-T03",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-T04",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-T05",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-T06",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepb.json",
+      "stationId": "SV-HEPB-T07",
+      "conditionIds": [
+        "hep-hepatitis-b"
+      ]
+    },
+    {
+      "asset": "toacs-hepbiopsy.json",
+      "stationId": "SV-HEPBIOPSY-Q001",
+      "conditionIds": [
+        "hep-liver-biopsy"
+      ]
+    },
+    {
+      "asset": "toacs-hepbiopsy.json",
+      "stationId": "SV-HEPBIOPSY-Q002",
+      "conditionIds": [
+        "hep-liver-biopsy"
+      ]
+    },
+    {
+      "asset": "toacs-hepbiopsy.json",
+      "stationId": "SV-HEPBIOPSY-Q003",
+      "conditionIds": [
+        "hep-liver-biopsy"
+      ]
+    },
+    {
+      "asset": "toacs-hepbiopsy.json",
+      "stationId": "SV-HEPBIOPSY-Q004",
+      "conditionIds": [
+        "hep-liver-biopsy"
+      ]
+    },
+    {
+      "asset": "toacs-hepbiopsy.json",
+      "stationId": "SV-HEPBIOPSY-Q005",
+      "conditionIds": [
+        "hep-liver-biopsy"
+      ]
+    },
+    {
+      "asset": "toacs-hepbiopsy.json",
+      "stationId": "SV-HEPBIOPSY-Q006",
+      "conditionIds": [
+        "hep-liver-biopsy"
+      ]
+    },
+    {
+      "asset": "toacs-hepbiopsy.json",
+      "stationId": "SV-HEPBIOPSY-Q007",
+      "conditionIds": [
+        "hep-liver-biopsy"
+      ]
+    },
+    {
+      "asset": "toacs-hepbiopsy.json",
+      "stationId": "SV-HEPBIOPSY-Q008",
+      "conditionIds": [
+        "hep-liver-biopsy"
+      ]
+    },
+    {
+      "asset": "toacs-hepbiopsy.json",
+      "stationId": "SV-HEPBIOPSY-Q009",
+      "conditionIds": [
+        "hep-liver-biopsy"
+      ]
+    },
+    {
+      "asset": "toacs-hepbiopsy.json",
+      "stationId": "SV-HEPBIOPSY-Q010",
+      "conditionIds": [
+        "hep-liver-biopsy"
+      ]
+    },
+    {
+      "asset": "toacs-hepbiopsy.json",
+      "stationId": "SV-HEPBIOPSY-Q011",
+      "conditionIds": [
+        "hep-liver-biopsy"
+      ]
+    },
+    {
+      "asset": "toacs-hepbiopsy.json",
+      "stationId": "SV-HEPBIOPSY-Q012",
+      "conditionIds": [
+        "hep-liver-biopsy"
+      ]
+    },
+    {
+      "asset": "toacs-hepbiopsy.json",
+      "stationId": "SV-HEPBIOPSY-Q013",
+      "conditionIds": [
+        "hep-liver-biopsy"
+      ]
+    },
+    {
+      "asset": "toacs-hepbiopsy.json",
+      "stationId": "SV-HEPBIOPSY-Q014",
+      "conditionIds": [
+        "hep-liver-biopsy"
+      ]
+    },
+    {
+      "asset": "toacs-hepbiopsy.json",
+      "stationId": "SV-HEPBIOPSY-Q015",
+      "conditionIds": [
+        "hep-liver-biopsy"
+      ]
+    },
+    {
+      "asset": "toacs-hepbiopsy.json",
+      "stationId": "SV-HEPBIOPSY-Q016",
+      "conditionIds": [
+        "hep-liver-biopsy"
+      ]
+    },
+    {
+      "asset": "toacs-hepbiopsy.json",
+      "stationId": "SV-HEPBIOPSY-Q017",
+      "conditionIds": [
+        "hep-liver-biopsy"
+      ]
+    },
+    {
+      "asset": "toacs-hepbiopsy.json",
+      "stationId": "SV-HEPBIOPSY-Q018",
+      "conditionIds": [
+        "hep-liver-biopsy"
+      ]
+    },
+    {
+      "asset": "toacs-hepbiopsy.json",
+      "stationId": "SV-HEPBIOPSY-Q019",
+      "conditionIds": [
+        "hep-liver-biopsy"
+      ]
+    },
+    {
+      "asset": "toacs-hepbiopsy.json",
+      "stationId": "SV-HEPBIOPSY-Q020",
+      "conditionIds": [
+        "hep-liver-biopsy"
+      ]
+    },
+    {
+      "asset": "toacs-hepbiopsy.json",
+      "stationId": "SV-HEPBIOPSY-Q021",
+      "conditionIds": [
+        "hep-liver-biopsy"
+      ]
+    },
+    {
+      "asset": "toacs-hepbiopsy.json",
+      "stationId": "SV-HEPBIOPSY-Q022",
+      "conditionIds": [
+        "hep-liver-biopsy"
+      ]
+    },
+    {
+      "asset": "toacs-hepbiopsy.json",
+      "stationId": "SV-HEPBIOPSY-Q023",
+      "conditionIds": [
+        "hep-liver-biopsy"
+      ]
+    },
+    {
+      "asset": "toacs-hepbiopsy.json",
+      "stationId": "SV-HEPBIOPSY-Q024",
+      "conditionIds": [
+        "hep-liver-biopsy"
+      ]
+    },
+    {
+      "asset": "toacs-hepbiopsy.json",
+      "stationId": "SV-HEPBIOPSY-Q025",
+      "conditionIds": [
+        "hep-liver-biopsy"
+      ]
+    },
+    {
+      "asset": "toacs-hepbiopsy.json",
+      "stationId": "SV-HEPBIOPSY-T01",
+      "conditionIds": [
+        "hep-liver-biopsy"
+      ]
+    },
+    {
+      "asset": "toacs-hepbiopsy.json",
+      "stationId": "SV-HEPBIOPSY-T02",
+      "conditionIds": [
+        "hep-liver-biopsy"
+      ]
+    },
+    {
+      "asset": "toacs-hepbiopsy.json",
+      "stationId": "SV-HEPBIOPSY-T03",
+      "conditionIds": [
+        "hep-liver-biopsy"
+      ]
+    },
+    {
+      "asset": "toacs-hepbiopsy.json",
+      "stationId": "SV-HEPBIOPSY-T04",
+      "conditionIds": [
+        "hep-liver-biopsy"
+      ]
+    },
+    {
+      "asset": "toacs-hepbiopsy.json",
+      "stationId": "SV-HEPBIOPSY-T05",
+      "conditionIds": [
+        "hep-liver-biopsy"
+      ]
+    },
+    {
+      "asset": "toacs-hepbiopsy.json",
+      "stationId": "SV-HEPBIOPSY-T06",
+      "conditionIds": [
+        "hep-liver-biopsy"
+      ]
+    },
+    {
+      "asset": "toacs-hepbiopsy.json",
+      "stationId": "SV-HEPBIOPSY-T07",
+      "conditionIds": [
+        "hep-liver-biopsy"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-Q001",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-Q002",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-Q003",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-Q004",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-Q005",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-Q006",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-Q007",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-Q008",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-Q009",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-Q010",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-Q011",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-Q012",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-Q013",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-Q014",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-Q015",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-Q016",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-Q017",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-Q018",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-Q019",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-Q020",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-Q021",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-Q022",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-Q023",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-Q024",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-Q025",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-Q026",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-Q027",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-Q028",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-Q029",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-Q030",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-Q031",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-Q032",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-Q033",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-Q034",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-Q035",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-Q036",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-Q037",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-Q038",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-Q039",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-Q040",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-Q041",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-Q042",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-Q043",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-Q044",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-Q045",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-Q046",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-Q047",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-Q048",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-Q049",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-Q050",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-T01",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-T02",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-T03",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-T04",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-T05",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-T06",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepc.json",
+      "stationId": "SV-HEPC-T07",
+      "conditionIds": [
+        "hep-hepatitis-c"
+      ]
+    },
+    {
+      "asset": "toacs-hepcirrhosis.json",
+      "stationId": "SV-HEPCIRRHOSIS-Q001",
+      "conditionIds": [
+        "hep-cirrhosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepcirrhosis.json",
+      "stationId": "SV-HEPCIRRHOSIS-Q002",
+      "conditionIds": [
+        "hep-cirrhosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepcirrhosis.json",
+      "stationId": "SV-HEPCIRRHOSIS-Q003",
+      "conditionIds": [
+        "hep-cirrhosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepcirrhosis.json",
+      "stationId": "SV-HEPCIRRHOSIS-Q004",
+      "conditionIds": [
+        "hep-cirrhosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepcirrhosis.json",
+      "stationId": "SV-HEPCIRRHOSIS-Q005",
+      "conditionIds": [
+        "hep-cirrhosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepcirrhosis.json",
+      "stationId": "SV-HEPCIRRHOSIS-Q006",
+      "conditionIds": [
+        "hep-cirrhosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepcirrhosis.json",
+      "stationId": "SV-HEPCIRRHOSIS-Q007",
+      "conditionIds": [
+        "hep-cirrhosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepcirrhosis.json",
+      "stationId": "SV-HEPCIRRHOSIS-Q008",
+      "conditionIds": [
+        "hep-cirrhosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepcirrhosis.json",
+      "stationId": "SV-HEPCIRRHOSIS-Q009",
+      "conditionIds": [
+        "hep-cirrhosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepcirrhosis.json",
+      "stationId": "SV-HEPCIRRHOSIS-Q010",
+      "conditionIds": [
+        "hep-cirrhosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepcirrhosis.json",
+      "stationId": "SV-HEPCIRRHOSIS-Q011",
+      "conditionIds": [
+        "hep-cirrhosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepcirrhosis.json",
+      "stationId": "SV-HEPCIRRHOSIS-Q012",
+      "conditionIds": [
+        "hep-cirrhosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepcirrhosis.json",
+      "stationId": "SV-HEPCIRRHOSIS-Q013",
+      "conditionIds": [
+        "hep-cirrhosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepcirrhosis.json",
+      "stationId": "SV-HEPCIRRHOSIS-Q014",
+      "conditionIds": [
+        "hep-cirrhosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepcirrhosis.json",
+      "stationId": "SV-HEPCIRRHOSIS-Q015",
+      "conditionIds": [
+        "hep-cirrhosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepcirrhosis.json",
+      "stationId": "SV-HEPCIRRHOSIS-Q016",
+      "conditionIds": [
+        "hep-cirrhosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepcirrhosis.json",
+      "stationId": "SV-HEPCIRRHOSIS-Q017",
+      "conditionIds": [
+        "hep-cirrhosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepcirrhosis.json",
+      "stationId": "SV-HEPCIRRHOSIS-Q018",
+      "conditionIds": [
+        "hep-cirrhosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepcirrhosis.json",
+      "stationId": "SV-HEPCIRRHOSIS-Q019",
+      "conditionIds": [
+        "hep-cirrhosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepcirrhosis.json",
+      "stationId": "SV-HEPCIRRHOSIS-Q020",
+      "conditionIds": [
+        "hep-cirrhosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepcirrhosis.json",
+      "stationId": "SV-HEPCIRRHOSIS-Q021",
+      "conditionIds": [
+        "hep-cirrhosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepcirrhosis.json",
+      "stationId": "SV-HEPCIRRHOSIS-Q022",
+      "conditionIds": [
+        "hep-cirrhosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepcirrhosis.json",
+      "stationId": "SV-HEPCIRRHOSIS-Q023",
+      "conditionIds": [
+        "hep-cirrhosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepcirrhosis.json",
+      "stationId": "SV-HEPCIRRHOSIS-Q024",
+      "conditionIds": [
+        "hep-cirrhosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepcirrhosis.json",
+      "stationId": "SV-HEPCIRRHOSIS-Q025",
+      "conditionIds": [
+        "hep-cirrhosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepcirrhosis.json",
+      "stationId": "SV-HEPCIRRHOSIS-T01",
+      "conditionIds": [
+        "hep-cirrhosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepcirrhosis.json",
+      "stationId": "SV-HEPCIRRHOSIS-T02",
+      "conditionIds": [
+        "hep-cirrhosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepcirrhosis.json",
+      "stationId": "SV-HEPCIRRHOSIS-T03",
+      "conditionIds": [
+        "hep-cirrhosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepcirrhosis.json",
+      "stationId": "SV-HEPCIRRHOSIS-T04",
+      "conditionIds": [
+        "hep-cirrhosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepcirrhosis.json",
+      "stationId": "SV-HEPCIRRHOSIS-T05",
+      "conditionIds": [
+        "hep-cirrhosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepcirrhosis.json",
+      "stationId": "SV-HEPCIRRHOSIS-T06",
+      "conditionIds": [
+        "hep-cirrhosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepcirrhosis.json",
+      "stationId": "SV-HEPCIRRHOSIS-T07",
+      "conditionIds": [
+        "hep-cirrhosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-Q001",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-Q002",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-Q003",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-Q004",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-Q005",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-Q006",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-Q007",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-Q008",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-Q009",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-Q010",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-Q011",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-Q012",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-Q013",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-Q014",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-Q015",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-Q016",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-Q017",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-Q018",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-Q019",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-Q020",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-Q021",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-Q022",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-Q023",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-Q024",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-Q025",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-Q026",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-Q027",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-Q028",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-Q029",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-Q030",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-Q031",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-Q032",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-Q033",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-Q034",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-Q035",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-Q036",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-Q037",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-Q038",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-Q039",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-Q040",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-Q041",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-Q042",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-Q043",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-Q044",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-Q045",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-Q046",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-Q047",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-Q048",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-Q049",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-Q050",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-T01",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-T02",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-T03",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-T04",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-T05",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-T06",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepd.json",
+      "stationId": "SV-HEPD-T07",
+      "conditionIds": [
+        "hep-hepatitis-d"
+      ]
+    },
+    {
+      "asset": "toacs-hepdili.json",
+      "stationId": "SV-HEPDILI-Q001",
+      "conditionIds": [
+        "hep-drug-induced-injury"
+      ]
+    },
+    {
+      "asset": "toacs-hepdili.json",
+      "stationId": "SV-HEPDILI-Q002",
+      "conditionIds": [
+        "hep-drug-induced-injury"
+      ]
+    },
+    {
+      "asset": "toacs-hepdili.json",
+      "stationId": "SV-HEPDILI-Q003",
+      "conditionIds": [
+        "hep-drug-induced-injury"
+      ]
+    },
+    {
+      "asset": "toacs-hepdili.json",
+      "stationId": "SV-HEPDILI-Q004",
+      "conditionIds": [
+        "hep-drug-induced-injury"
+      ]
+    },
+    {
+      "asset": "toacs-hepdili.json",
+      "stationId": "SV-HEPDILI-Q005",
+      "conditionIds": [
+        "hep-drug-induced-injury"
+      ]
+    },
+    {
+      "asset": "toacs-hepdili.json",
+      "stationId": "SV-HEPDILI-Q006",
+      "conditionIds": [
+        "hep-drug-induced-injury"
+      ]
+    },
+    {
+      "asset": "toacs-hepdili.json",
+      "stationId": "SV-HEPDILI-Q007",
+      "conditionIds": [
+        "hep-drug-induced-injury"
+      ]
+    },
+    {
+      "asset": "toacs-hepdili.json",
+      "stationId": "SV-HEPDILI-Q008",
+      "conditionIds": [
+        "hep-drug-induced-injury"
+      ]
+    },
+    {
+      "asset": "toacs-hepdili.json",
+      "stationId": "SV-HEPDILI-Q009",
+      "conditionIds": [
+        "hep-drug-induced-injury"
+      ]
+    },
+    {
+      "asset": "toacs-hepdili.json",
+      "stationId": "SV-HEPDILI-Q010",
+      "conditionIds": [
+        "hep-drug-induced-injury"
+      ]
+    },
+    {
+      "asset": "toacs-hepdili.json",
+      "stationId": "SV-HEPDILI-Q011",
+      "conditionIds": [
+        "hep-drug-induced-injury"
+      ]
+    },
+    {
+      "asset": "toacs-hepdili.json",
+      "stationId": "SV-HEPDILI-Q012",
+      "conditionIds": [
+        "hep-drug-induced-injury"
+      ]
+    },
+    {
+      "asset": "toacs-hepdili.json",
+      "stationId": "SV-HEPDILI-Q013",
+      "conditionIds": [
+        "hep-drug-induced-injury"
+      ]
+    },
+    {
+      "asset": "toacs-hepdili.json",
+      "stationId": "SV-HEPDILI-Q014",
+      "conditionIds": [
+        "hep-drug-induced-injury"
+      ]
+    },
+    {
+      "asset": "toacs-hepdili.json",
+      "stationId": "SV-HEPDILI-Q015",
+      "conditionIds": [
+        "hep-drug-induced-injury"
+      ]
+    },
+    {
+      "asset": "toacs-hepdili.json",
+      "stationId": "SV-HEPDILI-Q016",
+      "conditionIds": [
+        "hep-drug-induced-injury"
+      ]
+    },
+    {
+      "asset": "toacs-hepdili.json",
+      "stationId": "SV-HEPDILI-Q017",
+      "conditionIds": [
+        "hep-drug-induced-injury"
+      ]
+    },
+    {
+      "asset": "toacs-hepdili.json",
+      "stationId": "SV-HEPDILI-Q018",
+      "conditionIds": [
+        "hep-drug-induced-injury"
+      ]
+    },
+    {
+      "asset": "toacs-hepdili.json",
+      "stationId": "SV-HEPDILI-Q019",
+      "conditionIds": [
+        "hep-drug-induced-injury"
+      ]
+    },
+    {
+      "asset": "toacs-hepdili.json",
+      "stationId": "SV-HEPDILI-Q020",
+      "conditionIds": [
+        "hep-drug-induced-injury"
+      ]
+    },
+    {
+      "asset": "toacs-hepdili.json",
+      "stationId": "SV-HEPDILI-Q021",
+      "conditionIds": [
+        "hep-drug-induced-injury"
+      ]
+    },
+    {
+      "asset": "toacs-hepdili.json",
+      "stationId": "SV-HEPDILI-Q022",
+      "conditionIds": [
+        "hep-drug-induced-injury"
+      ]
+    },
+    {
+      "asset": "toacs-hepdili.json",
+      "stationId": "SV-HEPDILI-Q023",
+      "conditionIds": [
+        "hep-drug-induced-injury"
+      ]
+    },
+    {
+      "asset": "toacs-hepdili.json",
+      "stationId": "SV-HEPDILI-Q024",
+      "conditionIds": [
+        "hep-drug-induced-injury"
+      ]
+    },
+    {
+      "asset": "toacs-hepdili.json",
+      "stationId": "SV-HEPDILI-Q025",
+      "conditionIds": [
+        "hep-drug-induced-injury"
+      ]
+    },
+    {
+      "asset": "toacs-hepdili.json",
+      "stationId": "SV-HEPDILI-T01",
+      "conditionIds": [
+        "hep-drug-induced-injury"
+      ]
+    },
+    {
+      "asset": "toacs-hepdili.json",
+      "stationId": "SV-HEPDILI-T02",
+      "conditionIds": [
+        "hep-drug-induced-injury"
+      ]
+    },
+    {
+      "asset": "toacs-hepdili.json",
+      "stationId": "SV-HEPDILI-T03",
+      "conditionIds": [
+        "hep-drug-induced-injury"
+      ]
+    },
+    {
+      "asset": "toacs-hepdili.json",
+      "stationId": "SV-HEPDILI-T04",
+      "conditionIds": [
+        "hep-drug-induced-injury"
+      ]
+    },
+    {
+      "asset": "toacs-hepdili.json",
+      "stationId": "SV-HEPDILI-T05",
+      "conditionIds": [
+        "hep-drug-induced-injury"
+      ]
+    },
+    {
+      "asset": "toacs-hepdili.json",
+      "stationId": "SV-HEPDILI-T06",
+      "conditionIds": [
+        "hep-drug-induced-injury"
+      ]
+    },
+    {
+      "asset": "toacs-hepdili.json",
+      "stationId": "SV-HEPDILI-T07",
+      "conditionIds": [
+        "hep-drug-induced-injury"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-Q001",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-Q002",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-Q003",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-Q004",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-Q005",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-Q006",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-Q007",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-Q008",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-Q009",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-Q010",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-Q011",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-Q012",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-Q013",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-Q014",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-Q015",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-Q016",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-Q017",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-Q018",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-Q019",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-Q020",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-Q021",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-Q022",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-Q023",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-Q024",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-Q025",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-Q026",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-Q027",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-Q028",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-Q029",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-Q030",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-Q031",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-Q032",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-Q033",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-Q034",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-Q035",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-Q036",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-Q037",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-Q038",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-Q039",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-Q040",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-Q041",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-Q042",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-Q043",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-Q044",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-Q045",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-Q046",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-Q047",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-Q048",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-Q049",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-Q050",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-T01",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-T02",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-T03",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-T04",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-T05",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-T06",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepe.json",
+      "stationId": "SV-HEPE-T07",
+      "conditionIds": [
+        "hep-hepatitis-e"
+      ]
+    },
+    {
+      "asset": "toacs-hepenceph.json",
+      "stationId": "SV-HEPENCEPH-Q001",
+      "conditionIds": [
+        "hep-encephalopathy"
+      ]
+    },
+    {
+      "asset": "toacs-hepenceph.json",
+      "stationId": "SV-HEPENCEPH-Q002",
+      "conditionIds": [
+        "hep-encephalopathy"
+      ]
+    },
+    {
+      "asset": "toacs-hepenceph.json",
+      "stationId": "SV-HEPENCEPH-Q003",
+      "conditionIds": [
+        "hep-encephalopathy"
+      ]
+    },
+    {
+      "asset": "toacs-hepenceph.json",
+      "stationId": "SV-HEPENCEPH-Q004",
+      "conditionIds": [
+        "hep-encephalopathy"
+      ]
+    },
+    {
+      "asset": "toacs-hepenceph.json",
+      "stationId": "SV-HEPENCEPH-Q005",
+      "conditionIds": [
+        "hep-encephalopathy"
+      ]
+    },
+    {
+      "asset": "toacs-hepenceph.json",
+      "stationId": "SV-HEPENCEPH-Q006",
+      "conditionIds": [
+        "hep-encephalopathy"
+      ]
+    },
+    {
+      "asset": "toacs-hepenceph.json",
+      "stationId": "SV-HEPENCEPH-Q007",
+      "conditionIds": [
+        "hep-encephalopathy"
+      ]
+    },
+    {
+      "asset": "toacs-hepenceph.json",
+      "stationId": "SV-HEPENCEPH-Q008",
+      "conditionIds": [
+        "hep-encephalopathy"
+      ]
+    },
+    {
+      "asset": "toacs-hepenceph.json",
+      "stationId": "SV-HEPENCEPH-Q009",
+      "conditionIds": [
+        "hep-encephalopathy"
+      ]
+    },
+    {
+      "asset": "toacs-hepenceph.json",
+      "stationId": "SV-HEPENCEPH-Q010",
+      "conditionIds": [
+        "hep-encephalopathy"
+      ]
+    },
+    {
+      "asset": "toacs-hepenceph.json",
+      "stationId": "SV-HEPENCEPH-Q011",
+      "conditionIds": [
+        "hep-encephalopathy"
+      ]
+    },
+    {
+      "asset": "toacs-hepenceph.json",
+      "stationId": "SV-HEPENCEPH-Q012",
+      "conditionIds": [
+        "hep-encephalopathy"
+      ]
+    },
+    {
+      "asset": "toacs-hepenceph.json",
+      "stationId": "SV-HEPENCEPH-Q013",
+      "conditionIds": [
+        "hep-encephalopathy"
+      ]
+    },
+    {
+      "asset": "toacs-hepenceph.json",
+      "stationId": "SV-HEPENCEPH-Q014",
+      "conditionIds": [
+        "hep-encephalopathy"
+      ]
+    },
+    {
+      "asset": "toacs-hepenceph.json",
+      "stationId": "SV-HEPENCEPH-Q015",
+      "conditionIds": [
+        "hep-encephalopathy"
+      ]
+    },
+    {
+      "asset": "toacs-hepenceph.json",
+      "stationId": "SV-HEPENCEPH-Q016",
+      "conditionIds": [
+        "hep-encephalopathy"
+      ]
+    },
+    {
+      "asset": "toacs-hepenceph.json",
+      "stationId": "SV-HEPENCEPH-Q017",
+      "conditionIds": [
+        "hep-encephalopathy"
+      ]
+    },
+    {
+      "asset": "toacs-hepenceph.json",
+      "stationId": "SV-HEPENCEPH-Q018",
+      "conditionIds": [
+        "hep-encephalopathy"
+      ]
+    },
+    {
+      "asset": "toacs-hepenceph.json",
+      "stationId": "SV-HEPENCEPH-Q019",
+      "conditionIds": [
+        "hep-encephalopathy"
+      ]
+    },
+    {
+      "asset": "toacs-hepenceph.json",
+      "stationId": "SV-HEPENCEPH-Q020",
+      "conditionIds": [
+        "hep-encephalopathy"
+      ]
+    },
+    {
+      "asset": "toacs-hepenceph.json",
+      "stationId": "SV-HEPENCEPH-Q021",
+      "conditionIds": [
+        "hep-encephalopathy"
+      ]
+    },
+    {
+      "asset": "toacs-hepenceph.json",
+      "stationId": "SV-HEPENCEPH-Q022",
+      "conditionIds": [
+        "hep-encephalopathy"
+      ]
+    },
+    {
+      "asset": "toacs-hepenceph.json",
+      "stationId": "SV-HEPENCEPH-Q023",
+      "conditionIds": [
+        "hep-encephalopathy"
+      ]
+    },
+    {
+      "asset": "toacs-hepenceph.json",
+      "stationId": "SV-HEPENCEPH-Q024",
+      "conditionIds": [
+        "hep-encephalopathy"
+      ]
+    },
+    {
+      "asset": "toacs-hepenceph.json",
+      "stationId": "SV-HEPENCEPH-Q025",
+      "conditionIds": [
+        "hep-encephalopathy"
+      ]
+    },
+    {
+      "asset": "toacs-hepenceph.json",
+      "stationId": "SV-HEPENCEPH-T01",
+      "conditionIds": [
+        "hep-encephalopathy"
+      ]
+    },
+    {
+      "asset": "toacs-hepenceph.json",
+      "stationId": "SV-HEPENCEPH-T02",
+      "conditionIds": [
+        "hep-encephalopathy"
+      ]
+    },
+    {
+      "asset": "toacs-hepenceph.json",
+      "stationId": "SV-HEPENCEPH-T03",
+      "conditionIds": [
+        "hep-encephalopathy"
+      ]
+    },
+    {
+      "asset": "toacs-hepenceph.json",
+      "stationId": "SV-HEPENCEPH-T04",
+      "conditionIds": [
+        "hep-encephalopathy"
+      ]
+    },
+    {
+      "asset": "toacs-hepenceph.json",
+      "stationId": "SV-HEPENCEPH-T05",
+      "conditionIds": [
+        "hep-encephalopathy"
+      ]
+    },
+    {
+      "asset": "toacs-hepenceph.json",
+      "stationId": "SV-HEPENCEPH-T06",
+      "conditionIds": [
+        "hep-encephalopathy"
+      ]
+    },
+    {
+      "asset": "toacs-hepenceph.json",
+      "stationId": "SV-HEPENCEPH-T07",
+      "conditionIds": [
+        "hep-encephalopathy"
+      ]
+    },
+    {
+      "asset": "toacs-hephcc.json",
+      "stationId": "SV-HEPHCC-Q001",
+      "conditionIds": [
+        "hep-hepatocellular-carcinoma"
+      ]
+    },
+    {
+      "asset": "toacs-hephcc.json",
+      "stationId": "SV-HEPHCC-Q002",
+      "conditionIds": [
+        "hep-hepatocellular-carcinoma"
+      ]
+    },
+    {
+      "asset": "toacs-hephcc.json",
+      "stationId": "SV-HEPHCC-Q003",
+      "conditionIds": [
+        "hep-hepatocellular-carcinoma"
+      ]
+    },
+    {
+      "asset": "toacs-hephcc.json",
+      "stationId": "SV-HEPHCC-Q004",
+      "conditionIds": [
+        "hep-hepatocellular-carcinoma"
+      ]
+    },
+    {
+      "asset": "toacs-hephcc.json",
+      "stationId": "SV-HEPHCC-Q005",
+      "conditionIds": [
+        "hep-hepatocellular-carcinoma"
+      ]
+    },
+    {
+      "asset": "toacs-hephcc.json",
+      "stationId": "SV-HEPHCC-Q006",
+      "conditionIds": [
+        "hep-hepatocellular-carcinoma"
+      ]
+    },
+    {
+      "asset": "toacs-hephcc.json",
+      "stationId": "SV-HEPHCC-Q007",
+      "conditionIds": [
+        "hep-hepatocellular-carcinoma"
+      ]
+    },
+    {
+      "asset": "toacs-hephcc.json",
+      "stationId": "SV-HEPHCC-Q008",
+      "conditionIds": [
+        "hep-hepatocellular-carcinoma"
+      ]
+    },
+    {
+      "asset": "toacs-hephcc.json",
+      "stationId": "SV-HEPHCC-Q009",
+      "conditionIds": [
+        "hep-hepatocellular-carcinoma"
+      ]
+    },
+    {
+      "asset": "toacs-hephcc.json",
+      "stationId": "SV-HEPHCC-Q010",
+      "conditionIds": [
+        "hep-hepatocellular-carcinoma"
+      ]
+    },
+    {
+      "asset": "toacs-hephcc.json",
+      "stationId": "SV-HEPHCC-Q011",
+      "conditionIds": [
+        "hep-hepatocellular-carcinoma"
+      ]
+    },
+    {
+      "asset": "toacs-hephcc.json",
+      "stationId": "SV-HEPHCC-Q012",
+      "conditionIds": [
+        "hep-hepatocellular-carcinoma"
+      ]
+    },
+    {
+      "asset": "toacs-hephcc.json",
+      "stationId": "SV-HEPHCC-Q013",
+      "conditionIds": [
+        "hep-hepatocellular-carcinoma"
+      ]
+    },
+    {
+      "asset": "toacs-hephcc.json",
+      "stationId": "SV-HEPHCC-Q014",
+      "conditionIds": [
+        "hep-hepatocellular-carcinoma"
+      ]
+    },
+    {
+      "asset": "toacs-hephcc.json",
+      "stationId": "SV-HEPHCC-Q015",
+      "conditionIds": [
+        "hep-hepatocellular-carcinoma"
+      ]
+    },
+    {
+      "asset": "toacs-hephcc.json",
+      "stationId": "SV-HEPHCC-Q016",
+      "conditionIds": [
+        "hep-hepatocellular-carcinoma"
+      ]
+    },
+    {
+      "asset": "toacs-hephcc.json",
+      "stationId": "SV-HEPHCC-Q017",
+      "conditionIds": [
+        "hep-hepatocellular-carcinoma"
+      ]
+    },
+    {
+      "asset": "toacs-hephcc.json",
+      "stationId": "SV-HEPHCC-Q018",
+      "conditionIds": [
+        "hep-hepatocellular-carcinoma"
+      ]
+    },
+    {
+      "asset": "toacs-hephcc.json",
+      "stationId": "SV-HEPHCC-Q019",
+      "conditionIds": [
+        "hep-hepatocellular-carcinoma"
+      ]
+    },
+    {
+      "asset": "toacs-hephcc.json",
+      "stationId": "SV-HEPHCC-Q020",
+      "conditionIds": [
+        "hep-hepatocellular-carcinoma"
+      ]
+    },
+    {
+      "asset": "toacs-hephcc.json",
+      "stationId": "SV-HEPHCC-Q021",
+      "conditionIds": [
+        "hep-hepatocellular-carcinoma"
+      ]
+    },
+    {
+      "asset": "toacs-hephcc.json",
+      "stationId": "SV-HEPHCC-Q022",
+      "conditionIds": [
+        "hep-hepatocellular-carcinoma"
+      ]
+    },
+    {
+      "asset": "toacs-hephcc.json",
+      "stationId": "SV-HEPHCC-Q023",
+      "conditionIds": [
+        "hep-hepatocellular-carcinoma"
+      ]
+    },
+    {
+      "asset": "toacs-hephcc.json",
+      "stationId": "SV-HEPHCC-Q024",
+      "conditionIds": [
+        "hep-hepatocellular-carcinoma"
+      ]
+    },
+    {
+      "asset": "toacs-hephcc.json",
+      "stationId": "SV-HEPHCC-Q025",
+      "conditionIds": [
+        "hep-hepatocellular-carcinoma"
+      ]
+    },
+    {
+      "asset": "toacs-hephcc.json",
+      "stationId": "SV-HEPHCC-T01",
+      "conditionIds": [
+        "hep-hepatocellular-carcinoma"
+      ]
+    },
+    {
+      "asset": "toacs-hephcc.json",
+      "stationId": "SV-HEPHCC-T02",
+      "conditionIds": [
+        "hep-hepatocellular-carcinoma"
+      ]
+    },
+    {
+      "asset": "toacs-hephcc.json",
+      "stationId": "SV-HEPHCC-T03",
+      "conditionIds": [
+        "hep-hepatocellular-carcinoma"
+      ]
+    },
+    {
+      "asset": "toacs-hephcc.json",
+      "stationId": "SV-HEPHCC-T04",
+      "conditionIds": [
+        "hep-hepatocellular-carcinoma"
+      ]
+    },
+    {
+      "asset": "toacs-hephcc.json",
+      "stationId": "SV-HEPHCC-T05",
+      "conditionIds": [
+        "hep-hepatocellular-carcinoma"
+      ]
+    },
+    {
+      "asset": "toacs-hephcc.json",
+      "stationId": "SV-HEPHCC-T06",
+      "conditionIds": [
+        "hep-hepatocellular-carcinoma"
+      ]
+    },
+    {
+      "asset": "toacs-hephcc.json",
+      "stationId": "SV-HEPHCC-T07",
+      "conditionIds": [
+        "hep-hepatocellular-carcinoma"
+      ]
+    },
+    {
+      "asset": "toacs-hephrs.json",
+      "stationId": "SV-HEPHRS-Q001",
+      "conditionIds": [
+        "hep-hrs-aki"
+      ]
+    },
+    {
+      "asset": "toacs-hephrs.json",
+      "stationId": "SV-HEPHRS-Q002",
+      "conditionIds": [
+        "hep-hrs-aki"
+      ]
+    },
+    {
+      "asset": "toacs-hephrs.json",
+      "stationId": "SV-HEPHRS-Q003",
+      "conditionIds": [
+        "hep-hrs-aki"
+      ]
+    },
+    {
+      "asset": "toacs-hephrs.json",
+      "stationId": "SV-HEPHRS-Q004",
+      "conditionIds": [
+        "hep-hrs-aki"
+      ]
+    },
+    {
+      "asset": "toacs-hephrs.json",
+      "stationId": "SV-HEPHRS-Q005",
+      "conditionIds": [
+        "hep-hrs-aki"
+      ]
+    },
+    {
+      "asset": "toacs-hephrs.json",
+      "stationId": "SV-HEPHRS-Q006",
+      "conditionIds": [
+        "hep-hrs-aki"
+      ]
+    },
+    {
+      "asset": "toacs-hephrs.json",
+      "stationId": "SV-HEPHRS-Q007",
+      "conditionIds": [
+        "hep-hrs-aki"
+      ]
+    },
+    {
+      "asset": "toacs-hephrs.json",
+      "stationId": "SV-HEPHRS-Q008",
+      "conditionIds": [
+        "hep-hrs-aki"
+      ]
+    },
+    {
+      "asset": "toacs-hephrs.json",
+      "stationId": "SV-HEPHRS-Q009",
+      "conditionIds": [
+        "hep-hrs-aki"
+      ]
+    },
+    {
+      "asset": "toacs-hephrs.json",
+      "stationId": "SV-HEPHRS-Q010",
+      "conditionIds": [
+        "hep-hrs-aki"
+      ]
+    },
+    {
+      "asset": "toacs-hephrs.json",
+      "stationId": "SV-HEPHRS-Q011",
+      "conditionIds": [
+        "hep-hrs-aki"
+      ]
+    },
+    {
+      "asset": "toacs-hephrs.json",
+      "stationId": "SV-HEPHRS-Q012",
+      "conditionIds": [
+        "hep-hrs-aki"
+      ]
+    },
+    {
+      "asset": "toacs-hephrs.json",
+      "stationId": "SV-HEPHRS-Q013",
+      "conditionIds": [
+        "hep-hrs-aki"
+      ]
+    },
+    {
+      "asset": "toacs-hephrs.json",
+      "stationId": "SV-HEPHRS-Q014",
+      "conditionIds": [
+        "hep-hrs-aki"
+      ]
+    },
+    {
+      "asset": "toacs-hephrs.json",
+      "stationId": "SV-HEPHRS-Q015",
+      "conditionIds": [
+        "hep-hrs-aki"
+      ]
+    },
+    {
+      "asset": "toacs-hephrs.json",
+      "stationId": "SV-HEPHRS-Q016",
+      "conditionIds": [
+        "hep-hrs-aki"
+      ]
+    },
+    {
+      "asset": "toacs-hephrs.json",
+      "stationId": "SV-HEPHRS-Q017",
+      "conditionIds": [
+        "hep-hrs-aki"
+      ]
+    },
+    {
+      "asset": "toacs-hephrs.json",
+      "stationId": "SV-HEPHRS-Q018",
+      "conditionIds": [
+        "hep-hrs-aki"
+      ]
+    },
+    {
+      "asset": "toacs-hephrs.json",
+      "stationId": "SV-HEPHRS-Q019",
+      "conditionIds": [
+        "hep-hrs-aki"
+      ]
+    },
+    {
+      "asset": "toacs-hephrs.json",
+      "stationId": "SV-HEPHRS-Q020",
+      "conditionIds": [
+        "hep-hrs-aki"
+      ]
+    },
+    {
+      "asset": "toacs-hephrs.json",
+      "stationId": "SV-HEPHRS-Q021",
+      "conditionIds": [
+        "hep-hrs-aki"
+      ]
+    },
+    {
+      "asset": "toacs-hephrs.json",
+      "stationId": "SV-HEPHRS-Q022",
+      "conditionIds": [
+        "hep-hrs-aki"
+      ]
+    },
+    {
+      "asset": "toacs-hephrs.json",
+      "stationId": "SV-HEPHRS-Q023",
+      "conditionIds": [
+        "hep-hrs-aki"
+      ]
+    },
+    {
+      "asset": "toacs-hephrs.json",
+      "stationId": "SV-HEPHRS-Q024",
+      "conditionIds": [
+        "hep-hrs-aki"
+      ]
+    },
+    {
+      "asset": "toacs-hephrs.json",
+      "stationId": "SV-HEPHRS-Q025",
+      "conditionIds": [
+        "hep-hrs-aki"
+      ]
+    },
+    {
+      "asset": "toacs-hephrs.json",
+      "stationId": "SV-HEPHRS-T01",
+      "conditionIds": [
+        "hep-hrs-aki"
+      ]
+    },
+    {
+      "asset": "toacs-hephrs.json",
+      "stationId": "SV-HEPHRS-T02",
+      "conditionIds": [
+        "hep-hrs-aki"
+      ]
+    },
+    {
+      "asset": "toacs-hephrs.json",
+      "stationId": "SV-HEPHRS-T03",
+      "conditionIds": [
+        "hep-hrs-aki"
+      ]
+    },
+    {
+      "asset": "toacs-hephrs.json",
+      "stationId": "SV-HEPHRS-T04",
+      "conditionIds": [
+        "hep-hrs-aki"
+      ]
+    },
+    {
+      "asset": "toacs-hephrs.json",
+      "stationId": "SV-HEPHRS-T05",
+      "conditionIds": [
+        "hep-hrs-aki"
+      ]
+    },
+    {
+      "asset": "toacs-hephrs.json",
+      "stationId": "SV-HEPHRS-T06",
+      "conditionIds": [
+        "hep-hrs-aki"
+      ]
+    },
+    {
+      "asset": "toacs-hephrs.json",
+      "stationId": "SV-HEPHRS-T07",
+      "conditionIds": [
+        "hep-hrs-aki"
+      ]
+    },
+    {
+      "asset": "toacs-hepiron.json",
+      "stationId": "SV-HEPIRON-Q001",
+      "conditionIds": [
+        "hep-haemochromatosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepiron.json",
+      "stationId": "SV-HEPIRON-Q002",
+      "conditionIds": [
+        "hep-haemochromatosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepiron.json",
+      "stationId": "SV-HEPIRON-Q003",
+      "conditionIds": [
+        "hep-haemochromatosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepiron.json",
+      "stationId": "SV-HEPIRON-Q004",
+      "conditionIds": [
+        "hep-haemochromatosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepiron.json",
+      "stationId": "SV-HEPIRON-Q005",
+      "conditionIds": [
+        "hep-haemochromatosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepiron.json",
+      "stationId": "SV-HEPIRON-Q006",
+      "conditionIds": [
+        "hep-haemochromatosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepiron.json",
+      "stationId": "SV-HEPIRON-Q007",
+      "conditionIds": [
+        "hep-haemochromatosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepiron.json",
+      "stationId": "SV-HEPIRON-Q008",
+      "conditionIds": [
+        "hep-haemochromatosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepiron.json",
+      "stationId": "SV-HEPIRON-Q009",
+      "conditionIds": [
+        "hep-haemochromatosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepiron.json",
+      "stationId": "SV-HEPIRON-Q010",
+      "conditionIds": [
+        "hep-haemochromatosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepiron.json",
+      "stationId": "SV-HEPIRON-Q011",
+      "conditionIds": [
+        "hep-haemochromatosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepiron.json",
+      "stationId": "SV-HEPIRON-Q012",
+      "conditionIds": [
+        "hep-haemochromatosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepiron.json",
+      "stationId": "SV-HEPIRON-Q013",
+      "conditionIds": [
+        "hep-haemochromatosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepiron.json",
+      "stationId": "SV-HEPIRON-Q014",
+      "conditionIds": [
+        "hep-haemochromatosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepiron.json",
+      "stationId": "SV-HEPIRON-Q015",
+      "conditionIds": [
+        "hep-haemochromatosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepiron.json",
+      "stationId": "SV-HEPIRON-Q016",
+      "conditionIds": [
+        "hep-haemochromatosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepiron.json",
+      "stationId": "SV-HEPIRON-Q017",
+      "conditionIds": [
+        "hep-haemochromatosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepiron.json",
+      "stationId": "SV-HEPIRON-Q018",
+      "conditionIds": [
+        "hep-haemochromatosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepiron.json",
+      "stationId": "SV-HEPIRON-Q019",
+      "conditionIds": [
+        "hep-haemochromatosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepiron.json",
+      "stationId": "SV-HEPIRON-Q020",
+      "conditionIds": [
+        "hep-haemochromatosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepiron.json",
+      "stationId": "SV-HEPIRON-Q021",
+      "conditionIds": [
+        "hep-haemochromatosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepiron.json",
+      "stationId": "SV-HEPIRON-Q022",
+      "conditionIds": [
+        "hep-haemochromatosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepiron.json",
+      "stationId": "SV-HEPIRON-Q023",
+      "conditionIds": [
+        "hep-haemochromatosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepiron.json",
+      "stationId": "SV-HEPIRON-Q024",
+      "conditionIds": [
+        "hep-haemochromatosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepiron.json",
+      "stationId": "SV-HEPIRON-Q025",
+      "conditionIds": [
+        "hep-haemochromatosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepiron.json",
+      "stationId": "SV-HEPIRON-T01",
+      "conditionIds": [
+        "hep-haemochromatosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepiron.json",
+      "stationId": "SV-HEPIRON-T02",
+      "conditionIds": [
+        "hep-haemochromatosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepiron.json",
+      "stationId": "SV-HEPIRON-T03",
+      "conditionIds": [
+        "hep-haemochromatosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepiron.json",
+      "stationId": "SV-HEPIRON-T04",
+      "conditionIds": [
+        "hep-haemochromatosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepiron.json",
+      "stationId": "SV-HEPIRON-T05",
+      "conditionIds": [
+        "hep-haemochromatosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepiron.json",
+      "stationId": "SV-HEPIRON-T06",
+      "conditionIds": [
+        "hep-haemochromatosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepiron.json",
+      "stationId": "SV-HEPIRON-T07",
+      "conditionIds": [
+        "hep-haemochromatosis"
+      ]
+    },
+    {
+      "asset": "toacs-hepmasld.json",
+      "stationId": "SV-HEPMASLD-Q001",
+      "conditionIds": [
+        "hep-masld"
+      ]
+    },
+    {
+      "asset": "toacs-hepmasld.json",
+      "stationId": "SV-HEPMASLD-Q002",
+      "conditionIds": [
+        "hep-masld"
+      ]
+    },
+    {
+      "asset": "toacs-hepmasld.json",
+      "stationId": "SV-HEPMASLD-Q003",
+      "conditionIds": [
+        "hep-masld"
+      ]
+    },
+    {
+      "asset": "toacs-hepmasld.json",
+      "stationId": "SV-HEPMASLD-Q004",
+      "conditionIds": [
+        "hep-masld"
+      ]
+    },
+    {
+      "asset": "toacs-hepmasld.json",
+      "stationId": "SV-HEPMASLD-Q005",
+      "conditionIds": [
+        "hep-masld"
+      ]
+    },
+    {
+      "asset": "toacs-hepmasld.json",
+      "stationId": "SV-HEPMASLD-Q006",
+      "conditionIds": [
+        "hep-masld"
+      ]
+    },
+    {
+      "asset": "toacs-hepmasld.json",
+      "stationId": "SV-HEPMASLD-Q007",
+      "conditionIds": [
+        "hep-masld"
+      ]
+    },
+    {
+      "asset": "toacs-hepmasld.json",
+      "stationId": "SV-HEPMASLD-Q008",
+      "conditionIds": [
+        "hep-masld"
+      ]
+    },
+    {
+      "asset": "toacs-hepmasld.json",
+      "stationId": "SV-HEPMASLD-Q009",
+      "conditionIds": [
+        "hep-masld"
+      ]
+    },
+    {
+      "asset": "toacs-hepmasld.json",
+      "stationId": "SV-HEPMASLD-Q010",
+      "conditionIds": [
+        "hep-masld"
+      ]
+    },
+    {
+      "asset": "toacs-hepmasld.json",
+      "stationId": "SV-HEPMASLD-Q011",
+      "conditionIds": [
+        "hep-masld"
+      ]
+    },
+    {
+      "asset": "toacs-hepmasld.json",
+      "stationId": "SV-HEPMASLD-Q012",
+      "conditionIds": [
+        "hep-masld"
+      ]
+    },
+    {
+      "asset": "toacs-hepmasld.json",
+      "stationId": "SV-HEPMASLD-Q013",
+      "conditionIds": [
+        "hep-masld"
+      ]
+    },
+    {
+      "asset": "toacs-hepmasld.json",
+      "stationId": "SV-HEPMASLD-Q014",
+      "conditionIds": [
+        "hep-masld"
+      ]
+    },
+    {
+      "asset": "toacs-hepmasld.json",
+      "stationId": "SV-HEPMASLD-Q015",
+      "conditionIds": [
+        "hep-masld"
+      ]
+    },
+    {
+      "asset": "toacs-hepmasld.json",
+      "stationId": "SV-HEPMASLD-Q016",
+      "conditionIds": [
+        "hep-masld"
+      ]
+    },
+    {
+      "asset": "toacs-hepmasld.json",
+      "stationId": "SV-HEPMASLD-Q017",
+      "conditionIds": [
+        "hep-masld"
+      ]
+    },
+    {
+      "asset": "toacs-hepmasld.json",
+      "stationId": "SV-HEPMASLD-Q018",
+      "conditionIds": [
+        "hep-masld"
+      ]
+    },
+    {
+      "asset": "toacs-hepmasld.json",
+      "stationId": "SV-HEPMASLD-Q019",
+      "conditionIds": [
+        "hep-masld"
+      ]
+    },
+    {
+      "asset": "toacs-hepmasld.json",
+      "stationId": "SV-HEPMASLD-Q020",
+      "conditionIds": [
+        "hep-masld"
+      ]
+    },
+    {
+      "asset": "toacs-hepmasld.json",
+      "stationId": "SV-HEPMASLD-Q021",
+      "conditionIds": [
+        "hep-masld"
+      ]
+    },
+    {
+      "asset": "toacs-hepmasld.json",
+      "stationId": "SV-HEPMASLD-Q022",
+      "conditionIds": [
+        "hep-masld"
+      ]
+    },
+    {
+      "asset": "toacs-hepmasld.json",
+      "stationId": "SV-HEPMASLD-Q023",
+      "conditionIds": [
+        "hep-masld"
+      ]
+    },
+    {
+      "asset": "toacs-hepmasld.json",
+      "stationId": "SV-HEPMASLD-Q024",
+      "conditionIds": [
+        "hep-masld"
+      ]
+    },
+    {
+      "asset": "toacs-hepmasld.json",
+      "stationId": "SV-HEPMASLD-Q025",
+      "conditionIds": [
+        "hep-masld"
+      ]
+    },
+    {
+      "asset": "toacs-hepmasld.json",
+      "stationId": "SV-HEPMASLD-T01",
+      "conditionIds": [
+        "hep-masld"
+      ]
+    },
+    {
+      "asset": "toacs-hepmasld.json",
+      "stationId": "SV-HEPMASLD-T02",
+      "conditionIds": [
+        "hep-masld"
+      ]
+    },
+    {
+      "asset": "toacs-hepmasld.json",
+      "stationId": "SV-HEPMASLD-T03",
+      "conditionIds": [
+        "hep-masld"
+      ]
+    },
+    {
+      "asset": "toacs-hepmasld.json",
+      "stationId": "SV-HEPMASLD-T04",
+      "conditionIds": [
+        "hep-masld"
+      ]
+    },
+    {
+      "asset": "toacs-hepmasld.json",
+      "stationId": "SV-HEPMASLD-T05",
+      "conditionIds": [
+        "hep-masld"
+      ]
+    },
+    {
+      "asset": "toacs-hepmasld.json",
+      "stationId": "SV-HEPMASLD-T06",
+      "conditionIds": [
+        "hep-masld"
+      ]
+    },
+    {
+      "asset": "toacs-hepmasld.json",
+      "stationId": "SV-HEPMASLD-T07",
+      "conditionIds": [
+        "hep-masld"
+      ]
+    },
+    {
+      "asset": "toacs-heppbc.json",
+      "stationId": "SV-HEPPBC-Q001",
+      "conditionIds": [
+        "hep-pbc"
+      ]
+    },
+    {
+      "asset": "toacs-heppbc.json",
+      "stationId": "SV-HEPPBC-Q002",
+      "conditionIds": [
+        "hep-pbc"
+      ]
+    },
+    {
+      "asset": "toacs-heppbc.json",
+      "stationId": "SV-HEPPBC-Q003",
+      "conditionIds": [
+        "hep-pbc"
+      ]
+    },
+    {
+      "asset": "toacs-heppbc.json",
+      "stationId": "SV-HEPPBC-Q004",
+      "conditionIds": [
+        "hep-pbc"
+      ]
+    },
+    {
+      "asset": "toacs-heppbc.json",
+      "stationId": "SV-HEPPBC-Q005",
+      "conditionIds": [
+        "hep-pbc"
+      ]
+    },
+    {
+      "asset": "toacs-heppbc.json",
+      "stationId": "SV-HEPPBC-Q006",
+      "conditionIds": [
+        "hep-pbc"
+      ]
+    },
+    {
+      "asset": "toacs-heppbc.json",
+      "stationId": "SV-HEPPBC-Q007",
+      "conditionIds": [
+        "hep-pbc"
+      ]
+    },
+    {
+      "asset": "toacs-heppbc.json",
+      "stationId": "SV-HEPPBC-Q008",
+      "conditionIds": [
+        "hep-pbc"
+      ]
+    },
+    {
+      "asset": "toacs-heppbc.json",
+      "stationId": "SV-HEPPBC-Q009",
+      "conditionIds": [
+        "hep-pbc"
+      ]
+    },
+    {
+      "asset": "toacs-heppbc.json",
+      "stationId": "SV-HEPPBC-Q010",
+      "conditionIds": [
+        "hep-pbc"
+      ]
+    },
+    {
+      "asset": "toacs-heppbc.json",
+      "stationId": "SV-HEPPBC-Q011",
+      "conditionIds": [
+        "hep-pbc"
+      ]
+    },
+    {
+      "asset": "toacs-heppbc.json",
+      "stationId": "SV-HEPPBC-Q012",
+      "conditionIds": [
+        "hep-pbc"
+      ]
+    },
+    {
+      "asset": "toacs-heppbc.json",
+      "stationId": "SV-HEPPBC-Q013",
+      "conditionIds": [
+        "hep-pbc"
+      ]
+    },
+    {
+      "asset": "toacs-heppbc.json",
+      "stationId": "SV-HEPPBC-Q014",
+      "conditionIds": [
+        "hep-pbc"
+      ]
+    },
+    {
+      "asset": "toacs-heppbc.json",
+      "stationId": "SV-HEPPBC-Q015",
+      "conditionIds": [
+        "hep-pbc"
+      ]
+    },
+    {
+      "asset": "toacs-heppbc.json",
+      "stationId": "SV-HEPPBC-Q016",
+      "conditionIds": [
+        "hep-pbc"
+      ]
+    },
+    {
+      "asset": "toacs-heppbc.json",
+      "stationId": "SV-HEPPBC-Q017",
+      "conditionIds": [
+        "hep-pbc"
+      ]
+    },
+    {
+      "asset": "toacs-heppbc.json",
+      "stationId": "SV-HEPPBC-Q018",
+      "conditionIds": [
+        "hep-pbc"
+      ]
+    },
+    {
+      "asset": "toacs-heppbc.json",
+      "stationId": "SV-HEPPBC-Q019",
+      "conditionIds": [
+        "hep-pbc"
+      ]
+    },
+    {
+      "asset": "toacs-heppbc.json",
+      "stationId": "SV-HEPPBC-Q020",
+      "conditionIds": [
+        "hep-pbc"
+      ]
+    },
+    {
+      "asset": "toacs-heppbc.json",
+      "stationId": "SV-HEPPBC-Q021",
+      "conditionIds": [
+        "hep-pbc"
+      ]
+    },
+    {
+      "asset": "toacs-heppbc.json",
+      "stationId": "SV-HEPPBC-Q022",
+      "conditionIds": [
+        "hep-pbc"
+      ]
+    },
+    {
+      "asset": "toacs-heppbc.json",
+      "stationId": "SV-HEPPBC-Q023",
+      "conditionIds": [
+        "hep-pbc"
+      ]
+    },
+    {
+      "asset": "toacs-heppbc.json",
+      "stationId": "SV-HEPPBC-Q024",
+      "conditionIds": [
+        "hep-pbc"
+      ]
+    },
+    {
+      "asset": "toacs-heppbc.json",
+      "stationId": "SV-HEPPBC-Q025",
+      "conditionIds": [
+        "hep-pbc"
+      ]
+    },
+    {
+      "asset": "toacs-heppbc.json",
+      "stationId": "SV-HEPPBC-T01",
+      "conditionIds": [
+        "hep-pbc"
+      ]
+    },
+    {
+      "asset": "toacs-heppbc.json",
+      "stationId": "SV-HEPPBC-T02",
+      "conditionIds": [
+        "hep-pbc"
+      ]
+    },
+    {
+      "asset": "toacs-heppbc.json",
+      "stationId": "SV-HEPPBC-T03",
+      "conditionIds": [
+        "hep-pbc"
+      ]
+    },
+    {
+      "asset": "toacs-heppbc.json",
+      "stationId": "SV-HEPPBC-T04",
+      "conditionIds": [
+        "hep-pbc"
+      ]
+    },
+    {
+      "asset": "toacs-heppbc.json",
+      "stationId": "SV-HEPPBC-T05",
+      "conditionIds": [
+        "hep-pbc"
+      ]
+    },
+    {
+      "asset": "toacs-heppbc.json",
+      "stationId": "SV-HEPPBC-T06",
+      "conditionIds": [
+        "hep-pbc"
+      ]
+    },
+    {
+      "asset": "toacs-heppbc.json",
+      "stationId": "SV-HEPPBC-T07",
+      "conditionIds": [
+        "hep-pbc"
+      ]
+    },
+    {
+      "asset": "toacs-heppsc.json",
+      "stationId": "SV-HEPPSC-Q001",
+      "conditionIds": [
+        "hep-psc"
+      ]
+    },
+    {
+      "asset": "toacs-heppsc.json",
+      "stationId": "SV-HEPPSC-Q002",
+      "conditionIds": [
+        "hep-psc"
+      ]
+    },
+    {
+      "asset": "toacs-heppsc.json",
+      "stationId": "SV-HEPPSC-Q003",
+      "conditionIds": [
+        "hep-psc"
+      ]
+    },
+    {
+      "asset": "toacs-heppsc.json",
+      "stationId": "SV-HEPPSC-Q004",
+      "conditionIds": [
+        "hep-psc"
+      ]
+    },
+    {
+      "asset": "toacs-heppsc.json",
+      "stationId": "SV-HEPPSC-Q005",
+      "conditionIds": [
+        "hep-psc"
+      ]
+    },
+    {
+      "asset": "toacs-heppsc.json",
+      "stationId": "SV-HEPPSC-Q006",
+      "conditionIds": [
+        "hep-psc"
+      ]
+    },
+    {
+      "asset": "toacs-heppsc.json",
+      "stationId": "SV-HEPPSC-Q007",
+      "conditionIds": [
+        "hep-psc"
+      ]
+    },
+    {
+      "asset": "toacs-heppsc.json",
+      "stationId": "SV-HEPPSC-Q008",
+      "conditionIds": [
+        "hep-psc"
+      ]
+    },
+    {
+      "asset": "toacs-heppsc.json",
+      "stationId": "SV-HEPPSC-Q009",
+      "conditionIds": [
+        "hep-psc"
+      ]
+    },
+    {
+      "asset": "toacs-heppsc.json",
+      "stationId": "SV-HEPPSC-Q010",
+      "conditionIds": [
+        "hep-psc"
+      ]
+    },
+    {
+      "asset": "toacs-heppsc.json",
+      "stationId": "SV-HEPPSC-Q011",
+      "conditionIds": [
+        "hep-psc"
+      ]
+    },
+    {
+      "asset": "toacs-heppsc.json",
+      "stationId": "SV-HEPPSC-Q012",
+      "conditionIds": [
+        "hep-psc"
+      ]
+    },
+    {
+      "asset": "toacs-heppsc.json",
+      "stationId": "SV-HEPPSC-Q013",
+      "conditionIds": [
+        "hep-psc"
+      ]
+    },
+    {
+      "asset": "toacs-heppsc.json",
+      "stationId": "SV-HEPPSC-Q014",
+      "conditionIds": [
+        "hep-psc"
+      ]
+    },
+    {
+      "asset": "toacs-heppsc.json",
+      "stationId": "SV-HEPPSC-Q015",
+      "conditionIds": [
+        "hep-psc"
+      ]
+    },
+    {
+      "asset": "toacs-heppsc.json",
+      "stationId": "SV-HEPPSC-Q016",
+      "conditionIds": [
+        "hep-psc"
+      ]
+    },
+    {
+      "asset": "toacs-heppsc.json",
+      "stationId": "SV-HEPPSC-Q017",
+      "conditionIds": [
+        "hep-psc"
+      ]
+    },
+    {
+      "asset": "toacs-heppsc.json",
+      "stationId": "SV-HEPPSC-Q018",
+      "conditionIds": [
+        "hep-psc"
+      ]
+    },
+    {
+      "asset": "toacs-heppsc.json",
+      "stationId": "SV-HEPPSC-Q019",
+      "conditionIds": [
+        "hep-psc"
+      ]
+    },
+    {
+      "asset": "toacs-heppsc.json",
+      "stationId": "SV-HEPPSC-Q020",
+      "conditionIds": [
+        "hep-psc"
+      ]
+    },
+    {
+      "asset": "toacs-heppsc.json",
+      "stationId": "SV-HEPPSC-Q021",
+      "conditionIds": [
+        "hep-psc"
+      ]
+    },
+    {
+      "asset": "toacs-heppsc.json",
+      "stationId": "SV-HEPPSC-Q022",
+      "conditionIds": [
+        "hep-psc"
+      ]
+    },
+    {
+      "asset": "toacs-heppsc.json",
+      "stationId": "SV-HEPPSC-Q023",
+      "conditionIds": [
+        "hep-psc"
+      ]
+    },
+    {
+      "asset": "toacs-heppsc.json",
+      "stationId": "SV-HEPPSC-Q024",
+      "conditionIds": [
+        "hep-psc"
+      ]
+    },
+    {
+      "asset": "toacs-heppsc.json",
+      "stationId": "SV-HEPPSC-Q025",
+      "conditionIds": [
+        "hep-psc"
+      ]
+    },
+    {
+      "asset": "toacs-heppsc.json",
+      "stationId": "SV-HEPPSC-T01",
+      "conditionIds": [
+        "hep-psc"
+      ]
+    },
+    {
+      "asset": "toacs-heppsc.json",
+      "stationId": "SV-HEPPSC-T02",
+      "conditionIds": [
+        "hep-psc"
+      ]
+    },
+    {
+      "asset": "toacs-heppsc.json",
+      "stationId": "SV-HEPPSC-T03",
+      "conditionIds": [
+        "hep-psc"
+      ]
+    },
+    {
+      "asset": "toacs-heppsc.json",
+      "stationId": "SV-HEPPSC-T04",
+      "conditionIds": [
+        "hep-psc"
+      ]
+    },
+    {
+      "asset": "toacs-heppsc.json",
+      "stationId": "SV-HEPPSC-T05",
+      "conditionIds": [
+        "hep-psc"
+      ]
+    },
+    {
+      "asset": "toacs-heppsc.json",
+      "stationId": "SV-HEPPSC-T06",
+      "conditionIds": [
+        "hep-psc"
+      ]
+    },
+    {
+      "asset": "toacs-heppsc.json",
+      "stationId": "SV-HEPPSC-T07",
+      "conditionIds": [
+        "hep-psc"
+      ]
+    },
+    {
+      "asset": "toacs-hepsbp.json",
+      "stationId": "SV-HEPSBP-Q001",
+      "conditionIds": [
+        "hep-sbp"
+      ]
+    },
+    {
+      "asset": "toacs-hepsbp.json",
+      "stationId": "SV-HEPSBP-Q002",
+      "conditionIds": [
+        "hep-sbp"
+      ]
+    },
+    {
+      "asset": "toacs-hepsbp.json",
+      "stationId": "SV-HEPSBP-Q003",
+      "conditionIds": [
+        "hep-sbp"
+      ]
+    },
+    {
+      "asset": "toacs-hepsbp.json",
+      "stationId": "SV-HEPSBP-Q004",
+      "conditionIds": [
+        "hep-sbp"
+      ]
+    },
+    {
+      "asset": "toacs-hepsbp.json",
+      "stationId": "SV-HEPSBP-Q005",
+      "conditionIds": [
+        "hep-sbp"
+      ]
+    },
+    {
+      "asset": "toacs-hepsbp.json",
+      "stationId": "SV-HEPSBP-Q006",
+      "conditionIds": [
+        "hep-sbp"
+      ]
+    },
+    {
+      "asset": "toacs-hepsbp.json",
+      "stationId": "SV-HEPSBP-Q007",
+      "conditionIds": [
+        "hep-sbp"
+      ]
+    },
+    {
+      "asset": "toacs-hepsbp.json",
+      "stationId": "SV-HEPSBP-Q008",
+      "conditionIds": [
+        "hep-sbp"
+      ]
+    },
+    {
+      "asset": "toacs-hepsbp.json",
+      "stationId": "SV-HEPSBP-Q009",
+      "conditionIds": [
+        "hep-sbp"
+      ]
+    },
+    {
+      "asset": "toacs-hepsbp.json",
+      "stationId": "SV-HEPSBP-Q010",
+      "conditionIds": [
+        "hep-sbp"
+      ]
+    },
+    {
+      "asset": "toacs-hepsbp.json",
+      "stationId": "SV-HEPSBP-Q011",
+      "conditionIds": [
+        "hep-sbp"
+      ]
+    },
+    {
+      "asset": "toacs-hepsbp.json",
+      "stationId": "SV-HEPSBP-Q012",
+      "conditionIds": [
+        "hep-sbp"
+      ]
+    },
+    {
+      "asset": "toacs-hepsbp.json",
+      "stationId": "SV-HEPSBP-Q013",
+      "conditionIds": [
+        "hep-sbp"
+      ]
+    },
+    {
+      "asset": "toacs-hepsbp.json",
+      "stationId": "SV-HEPSBP-Q014",
+      "conditionIds": [
+        "hep-sbp"
+      ]
+    },
+    {
+      "asset": "toacs-hepsbp.json",
+      "stationId": "SV-HEPSBP-Q015",
+      "conditionIds": [
+        "hep-sbp"
+      ]
+    },
+    {
+      "asset": "toacs-hepsbp.json",
+      "stationId": "SV-HEPSBP-Q016",
+      "conditionIds": [
+        "hep-sbp"
+      ]
+    },
+    {
+      "asset": "toacs-hepsbp.json",
+      "stationId": "SV-HEPSBP-Q017",
+      "conditionIds": [
+        "hep-sbp"
+      ]
+    },
+    {
+      "asset": "toacs-hepsbp.json",
+      "stationId": "SV-HEPSBP-Q018",
+      "conditionIds": [
+        "hep-sbp"
+      ]
+    },
+    {
+      "asset": "toacs-hepsbp.json",
+      "stationId": "SV-HEPSBP-Q019",
+      "conditionIds": [
+        "hep-sbp"
+      ]
+    },
+    {
+      "asset": "toacs-hepsbp.json",
+      "stationId": "SV-HEPSBP-Q020",
+      "conditionIds": [
+        "hep-sbp"
+      ]
+    },
+    {
+      "asset": "toacs-hepsbp.json",
+      "stationId": "SV-HEPSBP-Q021",
+      "conditionIds": [
+        "hep-sbp"
+      ]
+    },
+    {
+      "asset": "toacs-hepsbp.json",
+      "stationId": "SV-HEPSBP-Q022",
+      "conditionIds": [
+        "hep-sbp"
+      ]
+    },
+    {
+      "asset": "toacs-hepsbp.json",
+      "stationId": "SV-HEPSBP-Q023",
+      "conditionIds": [
+        "hep-sbp"
+      ]
+    },
+    {
+      "asset": "toacs-hepsbp.json",
+      "stationId": "SV-HEPSBP-Q024",
+      "conditionIds": [
+        "hep-sbp"
+      ]
+    },
+    {
+      "asset": "toacs-hepsbp.json",
+      "stationId": "SV-HEPSBP-Q025",
+      "conditionIds": [
+        "hep-sbp"
+      ]
+    },
+    {
+      "asset": "toacs-hepsbp.json",
+      "stationId": "SV-HEPSBP-T01",
+      "conditionIds": [
+        "hep-sbp"
+      ]
+    },
+    {
+      "asset": "toacs-hepsbp.json",
+      "stationId": "SV-HEPSBP-T02",
+      "conditionIds": [
+        "hep-sbp"
+      ]
+    },
+    {
+      "asset": "toacs-hepsbp.json",
+      "stationId": "SV-HEPSBP-T03",
+      "conditionIds": [
+        "hep-sbp"
+      ]
+    },
+    {
+      "asset": "toacs-hepsbp.json",
+      "stationId": "SV-HEPSBP-T04",
+      "conditionIds": [
+        "hep-sbp"
+      ]
+    },
+    {
+      "asset": "toacs-hepsbp.json",
+      "stationId": "SV-HEPSBP-T05",
+      "conditionIds": [
+        "hep-sbp"
+      ]
+    },
+    {
+      "asset": "toacs-hepsbp.json",
+      "stationId": "SV-HEPSBP-T06",
+      "conditionIds": [
+        "hep-sbp"
+      ]
+    },
+    {
+      "asset": "toacs-hepsbp.json",
+      "stationId": "SV-HEPSBP-T07",
+      "conditionIds": [
+        "hep-sbp"
+      ]
+    },
+    {
+      "asset": "toacs-heptips.json",
+      "stationId": "SV-HEPTIPS-Q001",
+      "conditionIds": [
+        "hep-tips"
+      ]
+    },
+    {
+      "asset": "toacs-heptips.json",
+      "stationId": "SV-HEPTIPS-Q002",
+      "conditionIds": [
+        "hep-tips"
+      ]
+    },
+    {
+      "asset": "toacs-heptips.json",
+      "stationId": "SV-HEPTIPS-Q003",
+      "conditionIds": [
+        "hep-tips"
+      ]
+    },
+    {
+      "asset": "toacs-heptips.json",
+      "stationId": "SV-HEPTIPS-Q004",
+      "conditionIds": [
+        "hep-tips"
+      ]
+    },
+    {
+      "asset": "toacs-heptips.json",
+      "stationId": "SV-HEPTIPS-Q005",
+      "conditionIds": [
+        "hep-tips"
+      ]
+    },
+    {
+      "asset": "toacs-heptips.json",
+      "stationId": "SV-HEPTIPS-Q006",
+      "conditionIds": [
+        "hep-tips"
+      ]
+    },
+    {
+      "asset": "toacs-heptips.json",
+      "stationId": "SV-HEPTIPS-Q007",
+      "conditionIds": [
+        "hep-tips"
+      ]
+    },
+    {
+      "asset": "toacs-heptips.json",
+      "stationId": "SV-HEPTIPS-Q008",
+      "conditionIds": [
+        "hep-tips"
+      ]
+    },
+    {
+      "asset": "toacs-heptips.json",
+      "stationId": "SV-HEPTIPS-Q009",
+      "conditionIds": [
+        "hep-tips"
+      ]
+    },
+    {
+      "asset": "toacs-heptips.json",
+      "stationId": "SV-HEPTIPS-Q010",
+      "conditionIds": [
+        "hep-tips"
+      ]
+    },
+    {
+      "asset": "toacs-heptips.json",
+      "stationId": "SV-HEPTIPS-Q011",
+      "conditionIds": [
+        "hep-tips"
+      ]
+    },
+    {
+      "asset": "toacs-heptips.json",
+      "stationId": "SV-HEPTIPS-Q012",
+      "conditionIds": [
+        "hep-tips"
+      ]
+    },
+    {
+      "asset": "toacs-heptips.json",
+      "stationId": "SV-HEPTIPS-Q013",
+      "conditionIds": [
+        "hep-tips"
+      ]
+    },
+    {
+      "asset": "toacs-heptips.json",
+      "stationId": "SV-HEPTIPS-Q014",
+      "conditionIds": [
+        "hep-tips"
+      ]
+    },
+    {
+      "asset": "toacs-heptips.json",
+      "stationId": "SV-HEPTIPS-Q015",
+      "conditionIds": [
+        "hep-tips"
+      ]
+    },
+    {
+      "asset": "toacs-heptips.json",
+      "stationId": "SV-HEPTIPS-Q016",
+      "conditionIds": [
+        "hep-tips"
+      ]
+    },
+    {
+      "asset": "toacs-heptips.json",
+      "stationId": "SV-HEPTIPS-Q017",
+      "conditionIds": [
+        "hep-tips"
+      ]
+    },
+    {
+      "asset": "toacs-heptips.json",
+      "stationId": "SV-HEPTIPS-Q018",
+      "conditionIds": [
+        "hep-tips"
+      ]
+    },
+    {
+      "asset": "toacs-heptips.json",
+      "stationId": "SV-HEPTIPS-Q019",
+      "conditionIds": [
+        "hep-tips"
+      ]
+    },
+    {
+      "asset": "toacs-heptips.json",
+      "stationId": "SV-HEPTIPS-Q020",
+      "conditionIds": [
+        "hep-tips"
+      ]
+    },
+    {
+      "asset": "toacs-heptips.json",
+      "stationId": "SV-HEPTIPS-Q021",
+      "conditionIds": [
+        "hep-tips"
+      ]
+    },
+    {
+      "asset": "toacs-heptips.json",
+      "stationId": "SV-HEPTIPS-Q022",
+      "conditionIds": [
+        "hep-tips"
+      ]
+    },
+    {
+      "asset": "toacs-heptips.json",
+      "stationId": "SV-HEPTIPS-Q023",
+      "conditionIds": [
+        "hep-tips"
+      ]
+    },
+    {
+      "asset": "toacs-heptips.json",
+      "stationId": "SV-HEPTIPS-Q024",
+      "conditionIds": [
+        "hep-tips"
+      ]
+    },
+    {
+      "asset": "toacs-heptips.json",
+      "stationId": "SV-HEPTIPS-Q025",
+      "conditionIds": [
+        "hep-tips"
+      ]
+    },
+    {
+      "asset": "toacs-heptips.json",
+      "stationId": "SV-HEPTIPS-T01",
+      "conditionIds": [
+        "hep-tips"
+      ]
+    },
+    {
+      "asset": "toacs-heptips.json",
+      "stationId": "SV-HEPTIPS-T02",
+      "conditionIds": [
+        "hep-tips"
+      ]
+    },
+    {
+      "asset": "toacs-heptips.json",
+      "stationId": "SV-HEPTIPS-T03",
+      "conditionIds": [
+        "hep-tips"
+      ]
+    },
+    {
+      "asset": "toacs-heptips.json",
+      "stationId": "SV-HEPTIPS-T04",
+      "conditionIds": [
+        "hep-tips"
+      ]
+    },
+    {
+      "asset": "toacs-heptips.json",
+      "stationId": "SV-HEPTIPS-T05",
+      "conditionIds": [
+        "hep-tips"
+      ]
+    },
+    {
+      "asset": "toacs-heptips.json",
+      "stationId": "SV-HEPTIPS-T06",
+      "conditionIds": [
+        "hep-tips"
+      ]
+    },
+    {
+      "asset": "toacs-heptips.json",
+      "stationId": "SV-HEPTIPS-T07",
+      "conditionIds": [
+        "hep-tips"
+      ]
+    },
+    {
+      "asset": "toacs-heptransplant.json",
+      "stationId": "SV-HEPTRANSPLANT-Q001",
+      "conditionIds": [
+        "hep-liver-transplant"
+      ]
+    },
+    {
+      "asset": "toacs-heptransplant.json",
+      "stationId": "SV-HEPTRANSPLANT-Q002",
+      "conditionIds": [
+        "hep-liver-transplant"
+      ]
+    },
+    {
+      "asset": "toacs-heptransplant.json",
+      "stationId": "SV-HEPTRANSPLANT-Q003",
+      "conditionIds": [
+        "hep-liver-transplant"
+      ]
+    },
+    {
+      "asset": "toacs-heptransplant.json",
+      "stationId": "SV-HEPTRANSPLANT-Q004",
+      "conditionIds": [
+        "hep-liver-transplant"
+      ]
+    },
+    {
+      "asset": "toacs-heptransplant.json",
+      "stationId": "SV-HEPTRANSPLANT-Q005",
+      "conditionIds": [
+        "hep-liver-transplant"
+      ]
+    },
+    {
+      "asset": "toacs-heptransplant.json",
+      "stationId": "SV-HEPTRANSPLANT-Q006",
+      "conditionIds": [
+        "hep-liver-transplant"
+      ]
+    },
+    {
+      "asset": "toacs-heptransplant.json",
+      "stationId": "SV-HEPTRANSPLANT-Q007",
+      "conditionIds": [
+        "hep-liver-transplant"
+      ]
+    },
+    {
+      "asset": "toacs-heptransplant.json",
+      "stationId": "SV-HEPTRANSPLANT-Q008",
+      "conditionIds": [
+        "hep-liver-transplant"
+      ]
+    },
+    {
+      "asset": "toacs-heptransplant.json",
+      "stationId": "SV-HEPTRANSPLANT-Q009",
+      "conditionIds": [
+        "hep-liver-transplant"
+      ]
+    },
+    {
+      "asset": "toacs-heptransplant.json",
+      "stationId": "SV-HEPTRANSPLANT-Q010",
+      "conditionIds": [
+        "hep-liver-transplant"
+      ]
+    },
+    {
+      "asset": "toacs-heptransplant.json",
+      "stationId": "SV-HEPTRANSPLANT-Q011",
+      "conditionIds": [
+        "hep-liver-transplant"
+      ]
+    },
+    {
+      "asset": "toacs-heptransplant.json",
+      "stationId": "SV-HEPTRANSPLANT-Q012",
+      "conditionIds": [
+        "hep-liver-transplant"
+      ]
+    },
+    {
+      "asset": "toacs-heptransplant.json",
+      "stationId": "SV-HEPTRANSPLANT-Q013",
+      "conditionIds": [
+        "hep-liver-transplant"
+      ]
+    },
+    {
+      "asset": "toacs-heptransplant.json",
+      "stationId": "SV-HEPTRANSPLANT-Q014",
+      "conditionIds": [
+        "hep-liver-transplant"
+      ]
+    },
+    {
+      "asset": "toacs-heptransplant.json",
+      "stationId": "SV-HEPTRANSPLANT-Q015",
+      "conditionIds": [
+        "hep-liver-transplant"
+      ]
+    },
+    {
+      "asset": "toacs-heptransplant.json",
+      "stationId": "SV-HEPTRANSPLANT-Q016",
+      "conditionIds": [
+        "hep-liver-transplant"
+      ]
+    },
+    {
+      "asset": "toacs-heptransplant.json",
+      "stationId": "SV-HEPTRANSPLANT-Q017",
+      "conditionIds": [
+        "hep-liver-transplant"
+      ]
+    },
+    {
+      "asset": "toacs-heptransplant.json",
+      "stationId": "SV-HEPTRANSPLANT-Q018",
+      "conditionIds": [
+        "hep-liver-transplant"
+      ]
+    },
+    {
+      "asset": "toacs-heptransplant.json",
+      "stationId": "SV-HEPTRANSPLANT-Q019",
+      "conditionIds": [
+        "hep-liver-transplant"
+      ]
+    },
+    {
+      "asset": "toacs-heptransplant.json",
+      "stationId": "SV-HEPTRANSPLANT-Q020",
+      "conditionIds": [
+        "hep-liver-transplant"
+      ]
+    },
+    {
+      "asset": "toacs-heptransplant.json",
+      "stationId": "SV-HEPTRANSPLANT-Q021",
+      "conditionIds": [
+        "hep-liver-transplant"
+      ]
+    },
+    {
+      "asset": "toacs-heptransplant.json",
+      "stationId": "SV-HEPTRANSPLANT-Q022",
+      "conditionIds": [
+        "hep-liver-transplant"
+      ]
+    },
+    {
+      "asset": "toacs-heptransplant.json",
+      "stationId": "SV-HEPTRANSPLANT-Q023",
+      "conditionIds": [
+        "hep-liver-transplant"
+      ]
+    },
+    {
+      "asset": "toacs-heptransplant.json",
+      "stationId": "SV-HEPTRANSPLANT-Q024",
+      "conditionIds": [
+        "hep-liver-transplant"
+      ]
+    },
+    {
+      "asset": "toacs-heptransplant.json",
+      "stationId": "SV-HEPTRANSPLANT-Q025",
+      "conditionIds": [
+        "hep-liver-transplant"
+      ]
+    },
+    {
+      "asset": "toacs-heptransplant.json",
+      "stationId": "SV-HEPTRANSPLANT-T01",
+      "conditionIds": [
+        "hep-liver-transplant"
+      ]
+    },
+    {
+      "asset": "toacs-heptransplant.json",
+      "stationId": "SV-HEPTRANSPLANT-T02",
+      "conditionIds": [
+        "hep-liver-transplant"
+      ]
+    },
+    {
+      "asset": "toacs-heptransplant.json",
+      "stationId": "SV-HEPTRANSPLANT-T03",
+      "conditionIds": [
+        "hep-liver-transplant"
+      ]
+    },
+    {
+      "asset": "toacs-heptransplant.json",
+      "stationId": "SV-HEPTRANSPLANT-T04",
+      "conditionIds": [
+        "hep-liver-transplant"
+      ]
+    },
+    {
+      "asset": "toacs-heptransplant.json",
+      "stationId": "SV-HEPTRANSPLANT-T05",
+      "conditionIds": [
+        "hep-liver-transplant"
+      ]
+    },
+    {
+      "asset": "toacs-heptransplant.json",
+      "stationId": "SV-HEPTRANSPLANT-T06",
+      "conditionIds": [
+        "hep-liver-transplant"
+      ]
+    },
+    {
+      "asset": "toacs-heptransplant.json",
+      "stationId": "SV-HEPTRANSPLANT-T07",
+      "conditionIds": [
+        "hep-liver-transplant"
+      ]
+    },
+    {
+      "asset": "toacs-hepvarices.json",
+      "stationId": "SV-HEPVARICES-Q001",
+      "conditionIds": [
+        "hep-variceal-bleeding"
+      ]
+    },
+    {
+      "asset": "toacs-hepvarices.json",
+      "stationId": "SV-HEPVARICES-Q002",
+      "conditionIds": [
+        "hep-variceal-bleeding"
+      ]
+    },
+    {
+      "asset": "toacs-hepvarices.json",
+      "stationId": "SV-HEPVARICES-Q003",
+      "conditionIds": [
+        "hep-variceal-bleeding"
+      ]
+    },
+    {
+      "asset": "toacs-hepvarices.json",
+      "stationId": "SV-HEPVARICES-Q004",
+      "conditionIds": [
+        "hep-variceal-bleeding"
+      ]
+    },
+    {
+      "asset": "toacs-hepvarices.json",
+      "stationId": "SV-HEPVARICES-Q005",
+      "conditionIds": [
+        "hep-variceal-bleeding"
+      ]
+    },
+    {
+      "asset": "toacs-hepvarices.json",
+      "stationId": "SV-HEPVARICES-Q006",
+      "conditionIds": [
+        "hep-variceal-bleeding"
+      ]
+    },
+    {
+      "asset": "toacs-hepvarices.json",
+      "stationId": "SV-HEPVARICES-Q007",
+      "conditionIds": [
+        "hep-variceal-bleeding"
+      ]
+    },
+    {
+      "asset": "toacs-hepvarices.json",
+      "stationId": "SV-HEPVARICES-Q008",
+      "conditionIds": [
+        "hep-variceal-bleeding"
+      ]
+    },
+    {
+      "asset": "toacs-hepvarices.json",
+      "stationId": "SV-HEPVARICES-Q009",
+      "conditionIds": [
+        "hep-variceal-bleeding"
+      ]
+    },
+    {
+      "asset": "toacs-hepvarices.json",
+      "stationId": "SV-HEPVARICES-Q010",
+      "conditionIds": [
+        "hep-variceal-bleeding"
+      ]
+    },
+    {
+      "asset": "toacs-hepvarices.json",
+      "stationId": "SV-HEPVARICES-Q011",
+      "conditionIds": [
+        "hep-variceal-bleeding"
+      ]
+    },
+    {
+      "asset": "toacs-hepvarices.json",
+      "stationId": "SV-HEPVARICES-Q012",
+      "conditionIds": [
+        "hep-variceal-bleeding"
+      ]
+    },
+    {
+      "asset": "toacs-hepvarices.json",
+      "stationId": "SV-HEPVARICES-Q013",
+      "conditionIds": [
+        "hep-variceal-bleeding"
+      ]
+    },
+    {
+      "asset": "toacs-hepvarices.json",
+      "stationId": "SV-HEPVARICES-Q014",
+      "conditionIds": [
+        "hep-variceal-bleeding"
+      ]
+    },
+    {
+      "asset": "toacs-hepvarices.json",
+      "stationId": "SV-HEPVARICES-Q015",
+      "conditionIds": [
+        "hep-variceal-bleeding"
+      ]
+    },
+    {
+      "asset": "toacs-hepvarices.json",
+      "stationId": "SV-HEPVARICES-Q016",
+      "conditionIds": [
+        "hep-variceal-bleeding"
+      ]
+    },
+    {
+      "asset": "toacs-hepvarices.json",
+      "stationId": "SV-HEPVARICES-Q017",
+      "conditionIds": [
+        "hep-variceal-bleeding"
+      ]
+    },
+    {
+      "asset": "toacs-hepvarices.json",
+      "stationId": "SV-HEPVARICES-Q018",
+      "conditionIds": [
+        "hep-variceal-bleeding"
+      ]
+    },
+    {
+      "asset": "toacs-hepvarices.json",
+      "stationId": "SV-HEPVARICES-Q019",
+      "conditionIds": [
+        "hep-variceal-bleeding"
+      ]
+    },
+    {
+      "asset": "toacs-hepvarices.json",
+      "stationId": "SV-HEPVARICES-Q020",
+      "conditionIds": [
+        "hep-variceal-bleeding"
+      ]
+    },
+    {
+      "asset": "toacs-hepvarices.json",
+      "stationId": "SV-HEPVARICES-Q021",
+      "conditionIds": [
+        "hep-variceal-bleeding"
+      ]
+    },
+    {
+      "asset": "toacs-hepvarices.json",
+      "stationId": "SV-HEPVARICES-Q022",
+      "conditionIds": [
+        "hep-variceal-bleeding"
+      ]
+    },
+    {
+      "asset": "toacs-hepvarices.json",
+      "stationId": "SV-HEPVARICES-Q023",
+      "conditionIds": [
+        "hep-variceal-bleeding"
+      ]
+    },
+    {
+      "asset": "toacs-hepvarices.json",
+      "stationId": "SV-HEPVARICES-Q024",
+      "conditionIds": [
+        "hep-variceal-bleeding"
+      ]
+    },
+    {
+      "asset": "toacs-hepvarices.json",
+      "stationId": "SV-HEPVARICES-Q025",
+      "conditionIds": [
+        "hep-variceal-bleeding"
+      ]
+    },
+    {
+      "asset": "toacs-hepvarices.json",
+      "stationId": "SV-HEPVARICES-T01",
+      "conditionIds": [
+        "hep-variceal-bleeding"
+      ]
+    },
+    {
+      "asset": "toacs-hepvarices.json",
+      "stationId": "SV-HEPVARICES-T02",
+      "conditionIds": [
+        "hep-variceal-bleeding"
+      ]
+    },
+    {
+      "asset": "toacs-hepvarices.json",
+      "stationId": "SV-HEPVARICES-T03",
+      "conditionIds": [
+        "hep-variceal-bleeding"
+      ]
+    },
+    {
+      "asset": "toacs-hepvarices.json",
+      "stationId": "SV-HEPVARICES-T04",
+      "conditionIds": [
+        "hep-variceal-bleeding"
+      ]
+    },
+    {
+      "asset": "toacs-hepvarices.json",
+      "stationId": "SV-HEPVARICES-T05",
+      "conditionIds": [
+        "hep-variceal-bleeding"
+      ]
+    },
+    {
+      "asset": "toacs-hepvarices.json",
+      "stationId": "SV-HEPVARICES-T06",
+      "conditionIds": [
+        "hep-variceal-bleeding"
+      ]
+    },
+    {
+      "asset": "toacs-hepvarices.json",
+      "stationId": "SV-HEPVARICES-T07",
+      "conditionIds": [
+        "hep-variceal-bleeding"
+      ]
+    },
+    {
+      "asset": "toacs-hepvascular.json",
+      "stationId": "SV-HEPVASCULAR-Q001",
+      "conditionIds": [
+        "hep-budd-chiari"
+      ]
+    },
+    {
+      "asset": "toacs-hepvascular.json",
+      "stationId": "SV-HEPVASCULAR-Q002",
+      "conditionIds": [
+        "hep-budd-chiari"
+      ]
+    },
+    {
+      "asset": "toacs-hepvascular.json",
+      "stationId": "SV-HEPVASCULAR-Q003",
+      "conditionIds": [
+        "hep-budd-chiari"
+      ]
+    },
+    {
+      "asset": "toacs-hepvascular.json",
+      "stationId": "SV-HEPVASCULAR-Q004",
+      "conditionIds": [
+        "hep-budd-chiari"
+      ]
+    },
+    {
+      "asset": "toacs-hepvascular.json",
+      "stationId": "SV-HEPVASCULAR-Q005",
+      "conditionIds": [
+        "hep-budd-chiari"
+      ]
+    },
+    {
+      "asset": "toacs-hepvascular.json",
+      "stationId": "SV-HEPVASCULAR-Q006",
+      "conditionIds": [
+        "hep-budd-chiari"
+      ]
+    },
+    {
+      "asset": "toacs-hepvascular.json",
+      "stationId": "SV-HEPVASCULAR-Q007",
+      "conditionIds": [
+        "hep-budd-chiari"
+      ]
+    },
+    {
+      "asset": "toacs-hepvascular.json",
+      "stationId": "SV-HEPVASCULAR-Q008",
+      "conditionIds": [
+        "hep-budd-chiari"
+      ]
+    },
+    {
+      "asset": "toacs-hepvascular.json",
+      "stationId": "SV-HEPVASCULAR-Q009",
+      "conditionIds": [
+        "hep-budd-chiari"
+      ]
+    },
+    {
+      "asset": "toacs-hepvascular.json",
+      "stationId": "SV-HEPVASCULAR-Q010",
+      "conditionIds": [
+        "hep-budd-chiari"
+      ]
+    },
+    {
+      "asset": "toacs-hepvascular.json",
+      "stationId": "SV-HEPVASCULAR-Q011",
+      "conditionIds": [
+        "hep-budd-chiari"
+      ]
+    },
+    {
+      "asset": "toacs-hepvascular.json",
+      "stationId": "SV-HEPVASCULAR-Q012",
+      "conditionIds": [
+        "hep-budd-chiari"
+      ]
+    },
+    {
+      "asset": "toacs-hepvascular.json",
+      "stationId": "SV-HEPVASCULAR-Q013",
+      "conditionIds": [
+        "hep-budd-chiari"
+      ]
+    },
+    {
+      "asset": "toacs-hepvascular.json",
+      "stationId": "SV-HEPVASCULAR-Q014",
+      "conditionIds": [
+        "hep-budd-chiari"
+      ]
+    },
+    {
+      "asset": "toacs-hepvascular.json",
+      "stationId": "SV-HEPVASCULAR-Q015",
+      "conditionIds": [
+        "hep-budd-chiari"
+      ]
+    },
+    {
+      "asset": "toacs-hepvascular.json",
+      "stationId": "SV-HEPVASCULAR-Q016",
+      "conditionIds": [
+        "hep-budd-chiari"
+      ]
+    },
+    {
+      "asset": "toacs-hepvascular.json",
+      "stationId": "SV-HEPVASCULAR-Q017",
+      "conditionIds": [
+        "hep-budd-chiari"
+      ]
+    },
+    {
+      "asset": "toacs-hepvascular.json",
+      "stationId": "SV-HEPVASCULAR-Q018",
+      "conditionIds": [
+        "hep-budd-chiari"
+      ]
+    },
+    {
+      "asset": "toacs-hepvascular.json",
+      "stationId": "SV-HEPVASCULAR-Q019",
+      "conditionIds": [
+        "hep-budd-chiari"
+      ]
+    },
+    {
+      "asset": "toacs-hepvascular.json",
+      "stationId": "SV-HEPVASCULAR-Q020",
+      "conditionIds": [
+        "hep-budd-chiari"
+      ]
+    },
+    {
+      "asset": "toacs-hepvascular.json",
+      "stationId": "SV-HEPVASCULAR-Q021",
+      "conditionIds": [
+        "hep-budd-chiari"
+      ]
+    },
+    {
+      "asset": "toacs-hepvascular.json",
+      "stationId": "SV-HEPVASCULAR-Q022",
+      "conditionIds": [
+        "hep-budd-chiari"
+      ]
+    },
+    {
+      "asset": "toacs-hepvascular.json",
+      "stationId": "SV-HEPVASCULAR-Q023",
+      "conditionIds": [
+        "hep-budd-chiari"
+      ]
+    },
+    {
+      "asset": "toacs-hepvascular.json",
+      "stationId": "SV-HEPVASCULAR-Q024",
+      "conditionIds": [
+        "hep-budd-chiari"
+      ]
+    },
+    {
+      "asset": "toacs-hepvascular.json",
+      "stationId": "SV-HEPVASCULAR-Q025",
+      "conditionIds": [
+        "hep-budd-chiari"
+      ]
+    },
+    {
+      "asset": "toacs-hepvascular.json",
+      "stationId": "SV-HEPVASCULAR-T01",
+      "conditionIds": [
+        "hep-budd-chiari"
+      ]
+    },
+    {
+      "asset": "toacs-hepvascular.json",
+      "stationId": "SV-HEPVASCULAR-T02",
+      "conditionIds": [
+        "hep-budd-chiari"
+      ]
+    },
+    {
+      "asset": "toacs-hepvascular.json",
+      "stationId": "SV-HEPVASCULAR-T03",
+      "conditionIds": [
+        "hep-budd-chiari"
+      ]
+    },
+    {
+      "asset": "toacs-hepvascular.json",
+      "stationId": "SV-HEPVASCULAR-T04",
+      "conditionIds": [
+        "hep-budd-chiari"
+      ]
+    },
+    {
+      "asset": "toacs-hepvascular.json",
+      "stationId": "SV-HEPVASCULAR-T05",
+      "conditionIds": [
+        "hep-budd-chiari"
+      ]
+    },
+    {
+      "asset": "toacs-hepvascular.json",
+      "stationId": "SV-HEPVASCULAR-T06",
+      "conditionIds": [
+        "hep-budd-chiari"
+      ]
+    },
+    {
+      "asset": "toacs-hepvascular.json",
+      "stationId": "SV-HEPVASCULAR-T07",
+      "conditionIds": [
+        "hep-budd-chiari"
+      ]
+    },
+    {
+      "asset": "toacs-hepwilson.json",
+      "stationId": "SV-HEPWILSON-Q001",
+      "conditionIds": [
+        "hep-wilson"
+      ]
+    },
+    {
+      "asset": "toacs-hepwilson.json",
+      "stationId": "SV-HEPWILSON-Q002",
+      "conditionIds": [
+        "hep-wilson"
+      ]
+    },
+    {
+      "asset": "toacs-hepwilson.json",
+      "stationId": "SV-HEPWILSON-Q003",
+      "conditionIds": [
+        "hep-wilson"
+      ]
+    },
+    {
+      "asset": "toacs-hepwilson.json",
+      "stationId": "SV-HEPWILSON-Q004",
+      "conditionIds": [
+        "hep-wilson"
+      ]
+    },
+    {
+      "asset": "toacs-hepwilson.json",
+      "stationId": "SV-HEPWILSON-Q005",
+      "conditionIds": [
+        "hep-wilson"
+      ]
+    },
+    {
+      "asset": "toacs-hepwilson.json",
+      "stationId": "SV-HEPWILSON-Q006",
+      "conditionIds": [
+        "hep-wilson"
+      ]
+    },
+    {
+      "asset": "toacs-hepwilson.json",
+      "stationId": "SV-HEPWILSON-Q007",
+      "conditionIds": [
+        "hep-wilson"
+      ]
+    },
+    {
+      "asset": "toacs-hepwilson.json",
+      "stationId": "SV-HEPWILSON-Q008",
+      "conditionIds": [
+        "hep-wilson"
+      ]
+    },
+    {
+      "asset": "toacs-hepwilson.json",
+      "stationId": "SV-HEPWILSON-Q009",
+      "conditionIds": [
+        "hep-wilson"
+      ]
+    },
+    {
+      "asset": "toacs-hepwilson.json",
+      "stationId": "SV-HEPWILSON-Q010",
+      "conditionIds": [
+        "hep-wilson"
+      ]
+    },
+    {
+      "asset": "toacs-hepwilson.json",
+      "stationId": "SV-HEPWILSON-Q011",
+      "conditionIds": [
+        "hep-wilson"
+      ]
+    },
+    {
+      "asset": "toacs-hepwilson.json",
+      "stationId": "SV-HEPWILSON-Q012",
+      "conditionIds": [
+        "hep-wilson"
+      ]
+    },
+    {
+      "asset": "toacs-hepwilson.json",
+      "stationId": "SV-HEPWILSON-Q013",
+      "conditionIds": [
+        "hep-wilson"
+      ]
+    },
+    {
+      "asset": "toacs-hepwilson.json",
+      "stationId": "SV-HEPWILSON-Q014",
+      "conditionIds": [
+        "hep-wilson"
+      ]
+    },
+    {
+      "asset": "toacs-hepwilson.json",
+      "stationId": "SV-HEPWILSON-Q015",
+      "conditionIds": [
+        "hep-wilson"
+      ]
+    },
+    {
+      "asset": "toacs-hepwilson.json",
+      "stationId": "SV-HEPWILSON-Q016",
+      "conditionIds": [
+        "hep-wilson"
+      ]
+    },
+    {
+      "asset": "toacs-hepwilson.json",
+      "stationId": "SV-HEPWILSON-Q017",
+      "conditionIds": [
+        "hep-wilson"
+      ]
+    },
+    {
+      "asset": "toacs-hepwilson.json",
+      "stationId": "SV-HEPWILSON-Q018",
+      "conditionIds": [
+        "hep-wilson"
+      ]
+    },
+    {
+      "asset": "toacs-hepwilson.json",
+      "stationId": "SV-HEPWILSON-Q019",
+      "conditionIds": [
+        "hep-wilson"
+      ]
+    },
+    {
+      "asset": "toacs-hepwilson.json",
+      "stationId": "SV-HEPWILSON-Q020",
+      "conditionIds": [
+        "hep-wilson"
+      ]
+    },
+    {
+      "asset": "toacs-hepwilson.json",
+      "stationId": "SV-HEPWILSON-Q021",
+      "conditionIds": [
+        "hep-wilson"
+      ]
+    },
+    {
+      "asset": "toacs-hepwilson.json",
+      "stationId": "SV-HEPWILSON-Q022",
+      "conditionIds": [
+        "hep-wilson"
+      ]
+    },
+    {
+      "asset": "toacs-hepwilson.json",
+      "stationId": "SV-HEPWILSON-Q023",
+      "conditionIds": [
+        "hep-wilson"
+      ]
+    },
+    {
+      "asset": "toacs-hepwilson.json",
+      "stationId": "SV-HEPWILSON-Q024",
+      "conditionIds": [
+        "hep-wilson"
+      ]
+    },
+    {
+      "asset": "toacs-hepwilson.json",
+      "stationId": "SV-HEPWILSON-Q025",
+      "conditionIds": [
+        "hep-wilson"
+      ]
+    },
+    {
+      "asset": "toacs-hepwilson.json",
+      "stationId": "SV-HEPWILSON-T01",
+      "conditionIds": [
+        "hep-wilson"
+      ]
+    },
+    {
+      "asset": "toacs-hepwilson.json",
+      "stationId": "SV-HEPWILSON-T02",
+      "conditionIds": [
+        "hep-wilson"
+      ]
+    },
+    {
+      "asset": "toacs-hepwilson.json",
+      "stationId": "SV-HEPWILSON-T03",
+      "conditionIds": [
+        "hep-wilson"
+      ]
+    },
+    {
+      "asset": "toacs-hepwilson.json",
+      "stationId": "SV-HEPWILSON-T04",
+      "conditionIds": [
+        "hep-wilson"
+      ]
+    },
+    {
+      "asset": "toacs-hepwilson.json",
+      "stationId": "SV-HEPWILSON-T05",
+      "conditionIds": [
+        "hep-wilson"
+      ]
+    },
+    {
+      "asset": "toacs-hepwilson.json",
+      "stationId": "SV-HEPWILSON-T06",
+      "conditionIds": [
+        "hep-wilson"
+      ]
+    },
+    {
+      "asset": "toacs-hepwilson.json",
+      "stationId": "SV-HEPWILSON-T07",
+      "conditionIds": [
+        "hep-wilson"
+      ]
+    },
+    {
+      "asset": "toacs-infectious.json",
+      "stationId": "SV-TOACS-INF-001",
+      "conditionIds": [
+        "infect-enteric"
+      ]
+    },
+    {
+      "asset": "toacs-infectious.json",
+      "stationId": "SV-TOACS-INF-002",
+      "conditionIds": [
+        "infect-dengue"
+      ]
+    },
+    {
+      "asset": "toacs-infectious.json",
+      "stationId": "SV-TOACS-INF-003",
+      "conditionIds": [
+        "infect-mucormycosis"
+      ]
+    },
+    {
+      "asset": "toacs-infectious.json",
+      "stationId": "SV-TOACS-INF-004",
+      "conditionIds": [
+        "infect-malaria",
+        "infect-malaria-severe"
+      ]
+    },
+    {
+      "asset": "toacs-infectious.json",
+      "stationId": "SV-TOACS-INF-005",
+      "conditionIds": [
+        "infect-endocarditis"
+      ]
+    },
+    {
+      "asset": "toacs-infectious.json",
+      "stationId": "SV-TOACS-INF-006",
+      "conditionIds": [
+        "infect-rheumatic-fever"
+      ]
+    },
+    {
+      "asset": "toacs-miscellaneous.json",
+      "stationId": "SV-TOACS-MISC-001",
+      "conditionIds": [
+        "endo-adrenal-crisis"
+      ]
+    },
+    {
+      "asset": "toacs-miscellaneous.json",
+      "stationId": "SV-TOACS-MISC-002",
+      "conditionIds": [
+        "emergency-dermatomyositis"
+      ]
+    },
+    {
+      "asset": "toacs-miscellaneous.json",
+      "stationId": "SV-TOACS-MISC-003",
+      "conditionIds": [
+        "emergency-diabetic-autonomic"
+      ]
+    },
+    {
+      "asset": "toacs-miscellaneous.json",
+      "stationId": "SV-TOACS-MISC-004",
+      "conditionIds": [
+        "emergency-psp"
+      ]
+    },
+    {
+      "asset": "toacs-miscellaneous.json",
+      "stationId": "SV-TOACS-MISC-005",
+      "conditionIds": [
+        "emergency-snakebite"
+      ]
+    },
+    {
+      "asset": "toacs-nephrology.json",
+      "stationId": "SV-TOACS-NEPH-001",
+      "conditionIds": [
+        "renal-renovascular"
+      ]
+    },
+    {
+      "asset": "toacs-nephrology.json",
+      "stationId": "SV-TOACS-NEPH-002",
+      "conditionIds": [
+        "renal-adpkd"
+      ]
+    },
+    {
+      "asset": "toacs-nephrology.json",
+      "stationId": "SV-TOACS-NEPH-003",
+      "conditionIds": [
+        "renal-aki"
+      ]
+    },
+    {
+      "asset": "toacs-nephrology.json",
+      "stationId": "SV-TOACS-NEPH-004",
+      "conditionIds": [
+        "renal-siadh"
+      ]
+    },
+    {
+      "asset": "toacs-nephrology.json",
+      "stationId": "SV-TOACS-NEPH-005",
+      "conditionIds": [
+        "renal-hivan"
+      ]
+    },
+    {
+      "asset": "toacs-nephrology.json",
+      "stationId": "SV-TOACS-NEPH-006",
+      "conditionIds": [
+        "renal-ckd"
+      ]
+    },
+    {
+      "asset": "toacs-neurology.json",
+      "stationId": "SV-TOACS-NEU-001",
+      "conditionIds": [
+        "neuro-iih"
+      ]
+    },
+    {
+      "asset": "toacs-neurology.json",
+      "stationId": "SV-TOACS-NEU-002",
+      "conditionIds": [
+        "neuro-gbs",
+        "neuro-miller-fisher"
+      ]
+    },
+    {
+      "asset": "toacs-neurology.json",
+      "stationId": "SV-TOACS-NEU-003",
+      "conditionIds": [
+        "neuro-ms"
+      ]
+    },
+    {
+      "asset": "toacs-neurology.json",
+      "stationId": "SV-TOACS-NEU-004",
+      "conditionIds": [
+        "neuro-gbs",
+        "neuro-hypokalaemic-paralysis"
+      ]
+    },
+    {
+      "asset": "toacs-neurology.json",
+      "stationId": "SV-TOACS-NEU-005",
+      "conditionIds": [
+        "neuro-ischaemic-stroke"
+      ]
+    },
+    {
+      "asset": "toacs-neurology.json",
+      "stationId": "SV-TOACS-NEU-006",
+      "conditionIds": [
+        "neuro-myasthenia"
+      ]
+    },
+    {
+      "asset": "toacs-neurology.json",
+      "stationId": "SV-TOACS-NEU-007",
+      "conditionIds": [
+        "neuro-compressive-myelopathy",
+        "neuro-inflammatory-myelitis"
+      ]
+    },
+    {
+      "asset": "toacs-neurology.json",
+      "stationId": "SV-TOACS-NEU-008",
+      "conditionIds": [
+        "neuro-b12-myelopathy"
+      ]
+    },
+    {
+      "asset": "toacs-neurology.json",
+      "stationId": "SV-TOACS-NEU-009",
+      "conditionIds": [
+        "neuro-brain-abscess",
+        "neuro-meningitis"
+      ]
+    },
+    {
+      "asset": "toacs-renalct.json",
+      "stationId": "SV-TOACS-RENALCT-001",
+      "conditionIds": [
+        "img-renal-cell-carcinoma"
+      ]
+    },
+    {
+      "asset": "toacs-renalct.json",
+      "stationId": "SV-TOACS-RENALCT-002",
+      "conditionIds": [
+        "img-ureteric-stone"
+      ]
+    },
+    {
+      "asset": "toacs-renalct.json",
+      "stationId": "SV-TOACS-RENALCT-003",
+      "conditionIds": [
+        "img-pyelonephritis"
+      ]
+    },
+    {
+      "asset": "toacs-renalct.json",
+      "stationId": "SV-TOACS-RENALCT-004",
+      "conditionIds": [
+        "img-simple-renal-cyst"
+      ]
+    },
+    {
+      "asset": "toacs-renalct.json",
+      "stationId": "SV-TOACS-RENALCT-005",
+      "conditionIds": [
+        "img-angiomyolipoma"
+      ]
+    },
+    {
+      "asset": "toacs-renalct.json",
+      "stationId": "SV-TOACS-RENALCT-006",
+      "conditionIds": [
+        "img-xgp"
+      ]
+    },
+    {
+      "asset": "toacs-rheumatology.json",
+      "stationId": "SV-TOACS-RHEUM-001",
+      "conditionIds": [
+        "rheum-still"
+      ]
+    },
+    {
+      "asset": "toacs-rheumatology.json",
+      "stationId": "SV-TOACS-RHEUM-002",
+      "conditionIds": [
+        "rheum-gpa"
+      ]
+    },
+    {
+      "asset": "toacs-rheumatology.json",
+      "stationId": "SV-TOACS-RHEUM-003",
+      "conditionIds": [
+        "rheum-sle"
+      ]
+    },
+    {
+      "asset": "toacs-rheumatology.json",
+      "stationId": "SV-TOACS-RHEUM-004",
+      "conditionIds": [
+        "rheum-ra"
+      ]
+    },
+    {
+      "asset": "toacs-rheumatology.json",
+      "stationId": "SV-TOACS-RHEUM-005",
+      "conditionIds": [
+        "hem-g6pd-haemolysis"
+      ]
+    },
+    {
+      "asset": "toacs-rheumatology.json",
+      "stationId": "SV-TOACS-RHEUM-006",
+      "conditionIds": [
+        "rheum-osteonecrosis"
+      ]
+    },
+    {
+      "asset": "toacs-rheumatology.json",
+      "stationId": "SV-TOACS-RHEUM-007",
+      "conditionIds": [
+        "rheum-fibromyalgia"
+      ]
+    },
+    {
+      "asset": "toacs-rheumatology.json",
+      "stationId": "SV-TOACS-RHEUM-008",
+      "conditionIds": [
+        "rheum-aps"
+      ]
+    },
+    {
+      "asset": "toacs-rheumatology.json",
+      "stationId": "SV-TOACS-RHEUM-009",
+      "conditionIds": [
+        "rheum-cryoglobulinemia"
+      ]
+    },
+    {
+      "asset": "toacs-rheumatology.json",
+      "stationId": "SV-TOACS-RHEUM-010",
+      "conditionIds": [
+        "rheum-systemic-sclerosis"
+      ]
+    },
+    {
+      "asset": "toacs-skull.json",
+      "stationId": "SV-TOACS-SK-001",
+      "conditionIds": [
+        "img-paget"
+      ]
+    },
+    {
+      "asset": "toacs-skull.json",
+      "stationId": "SV-TOACS-SK-002",
+      "conditionIds": [
+        "hem-myeloma"
+      ]
+    },
+    {
+      "asset": "toacs-skull.json",
+      "stationId": "SV-TOACS-SK-003",
+      "conditionIds": [
+        "img-primary-hyperparathyroidism"
+      ]
+    },
+    {
+      "asset": "toacs-skull.json",
+      "stationId": "SV-TOACS-SK-004",
+      "conditionIds": [
+        "img-beta-thalassaemia"
+      ]
+    },
+    {
+      "asset": "toacs-skull.json",
+      "stationId": "SV-TOACS-SK-005",
+      "conditionIds": [
+        "img-acromegaly"
+      ]
+    },
+    {
+      "asset": "toacs-skull.json",
+      "stationId": "SV-TOACS-SK-006",
+      "conditionIds": [
+        "img-osteopetrosis"
+      ]
+    },
+    {
+      "asset": "toacs-skull.json",
+      "stationId": "SV-TOACS-SK-007",
+      "conditionIds": [
+        "img-cleidocranial-dysplasia"
+      ]
+    },
+    {
+      "asset": "toacs-skull.json",
+      "stationId": "SV-TOACS-SK-008",
+      "conditionIds": [
+        "img-langerhans-bone"
+      ]
+    },
+    {
+      "asset": "toacs-skull.json",
+      "stationId": "SV-TOACS-SK-009",
+      "conditionIds": [
+        "img-osteogenesis-imperfecta"
+      ]
+    },
+    {
+      "asset": "toacs-skull.json",
+      "stationId": "SV-TOACS-SK-010",
+      "conditionIds": [
+        "img-ossifying-fibroma"
+      ]
+    },
+    {
+      "asset": "toacs-spine.json",
+      "stationId": "SV-TOACS-SPINE-001",
+      "conditionIds": [
+        "img-degenerative-spine"
+      ]
+    },
+    {
+      "asset": "toacs-spine.json",
+      "stationId": "SV-TOACS-SPINE-002",
+      "conditionIds": [
+        "img-degenerative-spine"
+      ]
+    },
+    {
+      "asset": "toacs-spine.json",
+      "stationId": "SV-TOACS-SPINE-003",
+      "conditionIds": [
+        "rheum-osteonecrosis"
+      ]
+    },
+    {
+      "asset": "toacs-spine.json",
+      "stationId": "SV-TOACS-SPINE-004",
+      "conditionIds": [
+        "img-ankylosing-spondylitis"
+      ]
+    },
+    {
+      "asset": "toacs-spine.json",
+      "stationId": "SV-TOACS-SPINE-005",
+      "conditionIds": [
+        "img-osteoporosis"
+      ]
+    },
+    {
+      "asset": "toacs-spine.json",
+      "stationId": "SV-TOACS-SPINE-006",
+      "conditionIds": [
+        "img-degenerative-spine"
+      ]
+    },
+    {
+      "asset": "toacs-spine.json",
+      "stationId": "SV-TOACS-SPINE-007",
+      "conditionIds": [
+        "img-dish"
+      ]
+    },
+    {
+      "asset": "toacs-spine.json",
+      "stationId": "SV-TOACS-SPINE-008",
+      "conditionIds": [
+        "osteoarthritis"
+      ]
+    },
+    {
+      "asset": "toacs-spine.json",
+      "stationId": "SV-TOACS-SPINE-009",
+      "conditionIds": [
+        "img-degenerative-spine"
+      ]
+    },
+    {
+      "asset": "toacs-spine.json",
+      "stationId": "SV-TOACS-SPINE-010",
+      "conditionIds": [
+        "img-spinal-fracture"
+      ]
+    },
+    {
+      "asset": "toacs-spinemri.json",
+      "stationId": "SV-TOACS-SPINEMRI-001",
+      "conditionIds": [
+        "tb-spinal"
+      ]
+    },
+    {
+      "asset": "toacs-spinemri.json",
+      "stationId": "SV-TOACS-SPINEMRI-002",
+      "conditionIds": [
+        "img-vertebral-infection"
+      ]
+    },
+    {
+      "asset": "toacs-spinemri.json",
+      "stationId": "SV-TOACS-SPINEMRI-003",
+      "conditionIds": [
+        "img-vertebral-infection"
+      ]
+    },
+    {
+      "asset": "toacs-spinemri.json",
+      "stationId": "SV-TOACS-SPINEMRI-004",
+      "conditionIds": [
+        "img-cervical-myelopathy"
+      ]
+    },
+    {
+      "asset": "toacs-spinemri.json",
+      "stationId": "SV-TOACS-SPINEMRI-005",
+      "conditionIds": [
+        "img-degenerative-spine"
+      ]
+    },
+    {
+      "asset": "toacs-spinemri.json",
+      "stationId": "SV-TOACS-SPINEMRI-006",
+      "conditionIds": [
+        "img-degenerative-spine"
+      ]
+    },
+    {
+      "asset": "toacs-spinemri.json",
+      "stationId": "SV-TOACS-SPINEMRI-007",
+      "conditionIds": [
+        "img-cauda-equina"
+      ]
+    },
+    {
+      "asset": "toacs-spinemri.json",
+      "stationId": "SV-TOACS-SPINEMRI-008",
+      "conditionIds": [
+        "neuro-compressive-myelopathy"
+      ]
+    },
+    {
+      "asset": "toacs-spinemri.json",
+      "stationId": "SV-TOACS-SPINEMRI-009",
+      "conditionIds": [
+        "img-spinal-fracture"
+      ]
+    },
+    {
+      "asset": "toacs-spinemri.json",
+      "stationId": "SV-TOACS-SPINEMRI-010",
+      "conditionIds": [
+        "img-ependymoma"
+      ]
+    },
+    {
+      "asset": "toacs-tbextra.json",
+      "stationId": "SV-TB-EXTRA-008",
+      "conditionIds": [
+        "tb-miliary"
+      ]
+    },
+    {
+      "asset": "toacs-tbextra.json",
+      "stationId": "SV-TB-EXTRA-009",
+      "conditionIds": [
+        "tb-pleural"
+      ]
+    },
+    {
+      "asset": "toacs-tbextra.json",
+      "stationId": "SV-TB-EXTRA-010",
+      "conditionIds": [
+        "tb-empyema"
+      ]
+    },
+    {
+      "asset": "toacs-tbextra.json",
+      "stationId": "SV-TB-EXTRA-011",
+      "conditionIds": [
+        "tb-lymphadenitis"
+      ]
+    },
+    {
+      "asset": "toacs-tbextra.json",
+      "stationId": "SV-TB-EXTRA-012",
+      "conditionIds": [
+        "tb-meningitis"
+      ]
+    },
+    {
+      "asset": "toacs-tbextra.json",
+      "stationId": "SV-TB-EXTRA-013",
+      "conditionIds": [
+        "tb-tuberculoma"
+      ]
+    },
+    {
+      "asset": "toacs-tbextra.json",
+      "stationId": "SV-TB-EXTRA-014",
+      "conditionIds": [
+        "tb-spinal"
+      ]
+    },
+    {
+      "asset": "toacs-tbextra.json",
+      "stationId": "SV-TB-EXTRA-015",
+      "conditionIds": [
+        "tb-osteoarticular"
+      ]
+    },
+    {
+      "asset": "toacs-tbextra.json",
+      "stationId": "SV-TB-EXTRA-016",
+      "conditionIds": [
+        "tb-pericarditis"
+      ]
+    },
+    {
+      "asset": "toacs-tbextra.json",
+      "stationId": "SV-TB-EXTRA-017",
+      "conditionIds": [
+        "tb-abdominal"
+      ]
+    },
+    {
+      "asset": "toacs-tbextra.json",
+      "stationId": "SV-TB-EXTRA-018",
+      "conditionIds": [
+        "tb-intestinal"
+      ]
+    },
+    {
+      "asset": "toacs-tbextra.json",
+      "stationId": "SV-TB-EXTRA-019",
+      "conditionIds": [
+        "tb-genitourinary"
+      ]
+    },
+    {
+      "asset": "toacs-tbextra.json",
+      "stationId": "SV-TB-EXTRA-020",
+      "conditionIds": [
+        "tb-adrenal"
+      ]
+    },
+    {
+      "asset": "toacs-tbextra.json",
+      "stationId": "SV-TB-EXTRA-021",
+      "conditionIds": [
+        "tb-ocular"
+      ]
+    },
+    {
+      "asset": "toacs-tbextra.json",
+      "stationId": "SV-TB-EXTRA-022",
+      "conditionIds": [
+        "tb-cutaneous"
+      ]
+    },
+    {
+      "asset": "toacs-tbextra.json",
+      "stationId": "SV-TB-EXTRA-023",
+      "conditionIds": [
+        "tb-laryngeal"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-001",
+      "conditionIds": [
+        "tb-drug-susceptible"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-002",
+      "conditionIds": [
+        "tb-drug-susceptible"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-003",
+      "conditionIds": [
+        "tb-drug-susceptible"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-004",
+      "conditionIds": [
+        "tb-drug-susceptible"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-005",
+      "conditionIds": [
+        "tb-drug-susceptible"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-006",
+      "conditionIds": [
+        "tb-drug-susceptible"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-007",
+      "conditionIds": [
+        "tb-drug-susceptible"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-008",
+      "conditionIds": [
+        "tb-miliary"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-009",
+      "conditionIds": [
+        "tb-pleural"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-010",
+      "conditionIds": [
+        "tb-empyema"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-011",
+      "conditionIds": [
+        "tb-lymphadenitis"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-012",
+      "conditionIds": [
+        "tb-meningitis"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-013",
+      "conditionIds": [
+        "tb-tuberculoma"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-014",
+      "conditionIds": [
+        "tb-spinal"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-015",
+      "conditionIds": [
+        "tb-osteoarticular"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-016",
+      "conditionIds": [
+        "tb-pericarditis"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-017",
+      "conditionIds": [
+        "tb-abdominal"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-018",
+      "conditionIds": [
+        "tb-intestinal"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-019",
+      "conditionIds": [
+        "tb-genitourinary"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-020",
+      "conditionIds": [
+        "tb-adrenal"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-021",
+      "conditionIds": [
+        "tb-ocular"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-022",
+      "conditionIds": [
+        "tb-cutaneous"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-023",
+      "conditionIds": [
+        "tb-laryngeal"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-024",
+      "conditionIds": [
+        "tb-drug-susceptible"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-025",
+      "conditionIds": [
+        "tb-iris"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-026",
+      "conditionIds": [
+        "tb-drug-susceptible"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-028",
+      "conditionIds": [
+        "tb-drug-susceptible"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-029",
+      "conditionIds": [
+        "tb-drug-susceptible"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-030",
+      "conditionIds": [
+        "tb-drug-susceptible"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-031",
+      "conditionIds": [
+        "tb-latent"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-032",
+      "conditionIds": [
+        "tb-drug-susceptible"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-033",
+      "conditionIds": [
+        "tb-drug-susceptible"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-034",
+      "conditionIds": [
+        "tb-drug-susceptible"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-035",
+      "conditionIds": [
+        "tb-drug-susceptible"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-036",
+      "conditionIds": [
+        "tb-drug-susceptible"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-037",
+      "conditionIds": [
+        "tb-drug-susceptible"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-038",
+      "conditionIds": [
+        "tb-drug-susceptible"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-039",
+      "conditionIds": [
+        "tb-drug-susceptible"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-040",
+      "conditionIds": [
+        "tb-drug-susceptible"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-041",
+      "conditionIds": [
+        "tb-drug-susceptible"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-042",
+      "conditionIds": [
+        "tb-drug-resistant"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-043",
+      "conditionIds": [
+        "tb-drug-resistant"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-044",
+      "conditionIds": [
+        "tb-drug-resistant"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-045",
+      "conditionIds": [
+        "tb-drug-resistant"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-046",
+      "conditionIds": [
+        "tb-drug-resistant"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-047",
+      "conditionIds": [
+        "tb-drug-susceptible"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-048",
+      "conditionIds": [
+        "tb-drug-susceptible"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-049",
+      "conditionIds": [
+        "tb-drug-susceptible"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-050",
+      "conditionIds": [
+        "tb-drug-susceptible"
+      ]
+    },
+    {
+      "asset": "toacs-tipsemergencies.json",
+      "stationId": "tips-emergencies-01",
+      "conditionIds": [
+        "tox-serotonin"
+      ]
+    },
+    {
+      "asset": "toacs-tipsemergencies.json",
+      "stationId": "tips-emergencies-02",
+      "conditionIds": [
+        "tox-ethylene-glycol"
+      ]
+    },
+    {
+      "asset": "toacs-tipsemergencies.json",
+      "stationId": "tips-emergencies-03",
+      "conditionIds": [
+        "tox-lithium"
+      ]
+    },
+    {
+      "asset": "toacs-tipsemergencies.json",
+      "stationId": "tips-emergencies-04",
+      "conditionIds": [
+        "tox-methanol"
+      ]
+    },
+    {
+      "asset": "toacs-tipsemergencies.json",
+      "stationId": "tips-emergencies-05",
+      "conditionIds": [
+        "tox-lead"
+      ]
+    },
+    {
+      "asset": "toacs-tipsemergencies.json",
+      "stationId": "tips-emergencies-06",
+      "conditionIds": [
+        "tox-organophosphate"
+      ]
+    },
+    {
+      "asset": "toacs-tipsemergencies.json",
+      "stationId": "tips-emergencies-07",
+      "conditionIds": [
+        "tox-paracetamol"
+      ]
+    },
+    {
+      "asset": "toacs-tipsemergencies.json",
+      "stationId": "tips-emergencies-08",
+      "conditionIds": [
+        "tox-arsenic"
+      ]
+    },
+    {
+      "asset": "toacs-tipsemergencies.json",
+      "stationId": "tips-emergencies-09",
+      "conditionIds": [
+        "tox-cyanide"
+      ]
+    },
+    {
+      "asset": "toacs-tipsemergencies.json",
+      "stationId": "tips-emergencies-10",
+      "conditionIds": [
+        "tox-carbon-monoxide"
+      ]
+    },
+    {
+      "asset": "toacs-tipsemergencies.json",
+      "stationId": "tips-emergencies-11",
+      "conditionIds": [
+        "tox-benzodiazepine"
+      ]
+    },
+    {
+      "asset": "toacs-tipsemergencies.json",
+      "stationId": "tips-emergencies-12",
+      "conditionIds": [
+        "tox-nms"
+      ]
+    },
+    {
+      "asset": "toacs-tipsinfectious.json",
+      "stationId": "tips-infectious-01",
+      "conditionIds": [
+        "infect-enteric"
+      ]
+    },
+    {
+      "asset": "toacs-tipsinfectious.json",
+      "stationId": "tips-infectious-02",
+      "conditionIds": [
+        "infect-dengue"
+      ]
+    },
+    {
+      "asset": "toacs-tipsinfectious.json",
+      "stationId": "tips-infectious-03",
+      "conditionIds": [
+        "infect-mucormycosis"
+      ]
+    },
+    {
+      "asset": "toacs-tipsinfectious.json",
+      "stationId": "tips-infectious-04",
+      "conditionIds": [
+        "infect-malaria",
+        "infect-malaria-severe"
+      ]
+    },
+    {
+      "asset": "toacs-tipsinfectious.json",
+      "stationId": "tips-infectious-05",
+      "conditionIds": [
+        "infect-endocarditis"
+      ]
+    },
+    {
+      "asset": "toacs-tipsinfectious.json",
+      "stationId": "tips-infectious-06",
+      "conditionIds": [
+        "infect-rheumatic-fever"
+      ]
+    },
+    {
+      "asset": "toacs-tipsnephrology.json",
+      "stationId": "tips-nephrology-01",
+      "conditionIds": [
+        "renal-renovascular"
+      ]
+    },
+    {
+      "asset": "toacs-tipsnephrology.json",
+      "stationId": "tips-nephrology-02",
+      "conditionIds": [
+        "renal-adpkd"
+      ]
+    },
+    {
+      "asset": "toacs-tipsnephrology.json",
+      "stationId": "tips-nephrology-03",
+      "conditionIds": [
+        "renal-aki"
+      ]
+    },
+    {
+      "asset": "toacs-tipsnephrology.json",
+      "stationId": "tips-nephrology-04",
+      "conditionIds": [
+        "renal-siadh"
+      ]
+    },
+    {
+      "asset": "toacs-tipsnephrology.json",
+      "stationId": "tips-nephrology-05",
+      "conditionIds": [
+        "renal-hivan"
+      ]
+    },
+    {
+      "asset": "toacs-tipsnephrology.json",
+      "stationId": "tips-nephrology-06",
+      "conditionIds": [
+        "renal-ckd"
+      ]
+    },
+    {
+      "asset": "toacs-tipsneurology.json",
+      "stationId": "tips-neurology-01",
+      "conditionIds": [
+        "neuro-iih"
+      ]
+    },
+    {
+      "asset": "toacs-tipsneurology.json",
+      "stationId": "tips-neurology-02",
+      "conditionIds": [
+        "neuro-gbs",
+        "neuro-miller-fisher"
+      ]
+    },
+    {
+      "asset": "toacs-tipsneurology.json",
+      "stationId": "tips-neurology-03",
+      "conditionIds": [
+        "neuro-ms"
+      ]
+    },
+    {
+      "asset": "toacs-tipsneurology.json",
+      "stationId": "tips-neurology-04",
+      "conditionIds": [
+        "neuro-gbs",
+        "neuro-hypokalaemic-paralysis"
+      ]
+    },
+    {
+      "asset": "toacs-tipsneurology.json",
+      "stationId": "tips-neurology-05",
+      "conditionIds": [
+        "neuro-ischaemic-stroke"
+      ]
+    },
+    {
+      "asset": "toacs-tipsneurology.json",
+      "stationId": "tips-neurology-06",
+      "conditionIds": [
+        "neuro-myasthenia"
+      ]
+    },
+    {
+      "asset": "toacs-tipsneurology.json",
+      "stationId": "tips-neurology-07",
+      "conditionIds": [
+        "neuro-compressive-myelopathy",
+        "neuro-inflammatory-myelitis"
+      ]
+    },
+    {
+      "asset": "toacs-tipsneurology.json",
+      "stationId": "tips-neurology-08",
+      "conditionIds": [
+        "neuro-b12-myelopathy"
+      ]
+    },
+    {
+      "asset": "toacs-tipsneurology.json",
+      "stationId": "tips-neurology-09",
+      "conditionIds": [
+        "neuro-brain-abscess",
+        "neuro-meningitis"
+      ]
+    },
+    {
+      "asset": "toacs-toxicology.json",
+      "stationId": "SV-TOACS-TOX-001",
+      "conditionIds": [
+        "tox-serotonin"
+      ]
+    },
+    {
+      "asset": "toacs-toxicology.json",
+      "stationId": "SV-TOACS-TOX-002",
+      "conditionIds": [
+        "tox-ethylene-glycol"
+      ]
+    },
+    {
+      "asset": "toacs-toxicology.json",
+      "stationId": "SV-TOACS-TOX-003",
+      "conditionIds": [
+        "tox-lithium"
+      ]
+    },
+    {
+      "asset": "toacs-toxicology.json",
+      "stationId": "SV-TOACS-TOX-004",
+      "conditionIds": [
+        "tox-methanol"
+      ]
+    },
+    {
+      "asset": "toacs-toxicology.json",
+      "stationId": "SV-TOACS-TOX-005",
+      "conditionIds": [
+        "tox-lead"
+      ]
+    },
+    {
+      "asset": "toacs-toxicology.json",
+      "stationId": "SV-TOACS-TOX-006",
+      "conditionIds": [
+        "tox-organophosphate"
+      ]
+    },
+    {
+      "asset": "toacs-toxicology.json",
+      "stationId": "SV-TOACS-TOX-007",
+      "conditionIds": [
+        "tox-paracetamol"
+      ]
+    },
+    {
+      "asset": "toacs-toxicology.json",
+      "stationId": "SV-TOACS-TOX-008",
+      "conditionIds": [
+        "tox-arsenic"
+      ]
+    },
+    {
+      "asset": "toacs-toxicology.json",
+      "stationId": "SV-TOACS-TOX-009",
+      "conditionIds": [
+        "tox-cyanide"
+      ]
+    },
+    {
+      "asset": "toacs-toxicology.json",
+      "stationId": "SV-TOACS-TOX-010",
+      "conditionIds": [
+        "tox-carbon-monoxide"
+      ]
+    },
+    {
+      "asset": "toacs-toxicology.json",
+      "stationId": "SV-TOACS-TOX-011",
+      "conditionIds": [
+        "tox-benzodiazepine"
+      ]
+    },
+    {
+      "asset": "toacs-toxicology.json",
+      "stationId": "SV-TOACS-TOX-012",
+      "conditionIds": [
+        "tox-nms"
+      ]
+    },
+    {
+      "asset": "toacs-toxicology.json",
+      "stationId": "SV-TOACS-TOX-013",
+      "conditionIds": [
+        "tox-salicylate"
+      ]
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-001",
+      "conditionIds": [
+        "xr-pleural-effusion"
+      ]
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-002",
+      "conditionIds": [
+        "cp-pneumothorax"
+      ]
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-003",
+      "conditionIds": [
+        "community-pneumonia-low-severity"
+      ]
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-004",
+      "conditionIds": [
+        "tb-miliary"
+      ]
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-005",
+      "conditionIds": [
+        "cp-lung-abscess"
+      ]
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-006",
+      "conditionIds": [
+        "tb-drug-susceptible"
+      ]
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-008",
+      "conditionIds": [
+        "xr-acute-heart-failure"
+      ]
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-009",
+      "conditionIds": [
+        "xr-cardiomegaly"
+      ]
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-010",
+      "conditionIds": [
+        "cp-copd-maintenance"
+      ]
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-011",
+      "conditionIds": [
+        "cp-bronchiectasis"
+      ]
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-012",
+      "conditionIds": [
+        "xr-hydropneumothorax"
+      ]
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-013",
+      "conditionIds": [
+        "cp-atelectasis"
+      ]
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-014",
+      "conditionIds": [
+        "cp-ild"
+      ]
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-015",
+      "conditionIds": [
+        "xr-pleural-effusion"
+      ]
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-016",
+      "conditionIds": [
+        "cp-lung-cancer"
+      ]
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-017",
+      "conditionIds": [
+        "tb-lymphadenitis",
+        "xr-sarcoidosis"
+      ]
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-018",
+      "conditionIds": [
+        "xr-lung-metastases"
+      ]
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-019",
+      "conditionIds": [
+        "cp-atelectasis"
+      ]
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-020",
+      "conditionIds": [
+        "xr-aspiration-pneumonitis"
+      ]
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-021",
+      "conditionIds": [
+        "xr-perforated-viscus"
+      ]
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-022",
+      "conditionIds": [
+        "xr-small-bowel-obstruction"
+      ]
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-023",
+      "conditionIds": [
+        "xr-large-bowel-obstruction"
+      ]
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-024",
+      "conditionIds": [
+        "xr-sigmoid-volvulus"
+      ]
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-025",
+      "conditionIds": [
+        "gi-ulcerative-colitis"
+      ]
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-026",
+      "conditionIds": [
+        "rheum-ra"
+      ]
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-027",
+      "conditionIds": [
+        "osteoarthritis"
+      ]
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-028",
+      "conditionIds": [
+        "img-ankylosing-spondylitis"
+      ]
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-029",
+      "conditionIds": [
+        "gout-flare"
+      ]
+    },
+    {
+      "asset": "toacs-xray.json",
+      "stationId": "SV-TOACS-XR-030",
+      "conditionIds": [
+        "hem-myeloma"
+      ]
+    },
+    {
+      "asset": "toacs.json",
+      "stationId": "autoimmune-hepatitis",
+      "conditionIds": [
+        "hep-autoimmune-hepatitis"
+      ]
+    },
+    {
+      "asset": "toacs.json",
+      "stationId": "budd-chiari",
+      "conditionIds": [
+        "hep-budd-chiari"
+      ]
+    },
+    {
+      "asset": "toacs.json",
+      "stationId": "giant-cell-arteritis",
+      "conditionIds": [
+        "sup-giant-cell-arteritis"
+      ]
+    },
+    {
+      "asset": "toacs.json",
+      "stationId": "hyperkalaemia",
+      "conditionIds": [
+        "renal-hyperkalaemia"
+      ]
+    },
+    {
+      "asset": "toacs.json",
+      "stationId": "ketoacidosis",
+      "conditionIds": [
+        "endo-dka"
+      ]
+    },
+    {
+      "asset": "toacs.json",
+      "stationId": "mesenteric-ischaemia",
+      "conditionIds": [
+        "gi-mesenteric-ischaemia"
+      ]
+    },
+    {
+      "asset": "toacs.json",
+      "stationId": "pulmonary-embolism",
+      "conditionIds": [
+        "cp-pe"
+      ]
+    },
+    {
+      "asset": "toacs.json",
+      "stationId": "septic-shock",
+      "conditionIds": [
+        "sup-septic-shock"
+      ]
+    },
+    {
+      "asset": "toacs.json",
+      "stationId": "tamponade",
+      "conditionIds": [
+        "ecg-effusion"
+      ]
+    },
+    {
+      "asset": "toacs.json",
+      "stationId": "variceal-bleeding",
+      "conditionIds": [
+        "hep-variceal-bleeding"
+      ]
+    }
+  ]
+}

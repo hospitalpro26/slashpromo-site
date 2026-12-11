@@ -35,7 +35,11 @@ for condition in conditions.values():
     assert condition['systemId'] in systems
     used_systems.add(condition['systemId'])
     assert condition['name'].strip() and condition['overview'].strip()
-    assert condition['approach'] and condition['redFlags'] and condition['regimens']
+    assert condition['approach'] and condition['redFlags']
+    assert isinstance(condition['regimens'], list)
+    if not condition['regimens'] or 'nonDrugManagement' in condition:
+        plan = condition.get('nonDrugManagement')
+        assert isinstance(plan, str) and plan.strip(), f'Missing explicit management plan: {condition["id"]}'
     citations(condition)
     used_sources.update(condition['sourceIds'])
     for regimen in condition['regimens']:

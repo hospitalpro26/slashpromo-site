@@ -1,0 +1,64 @@
+{
+  "systems": [],
+  "sources": [],
+  "drugs": [],
+  "conditions": [],
+  "coverage": [
+    {
+      "asset": "toacs.json",
+      "stationId": "ketoacidosis",
+      "conditionIds": [
+        "endo-dka"
+      ]
+    },
+    {
+      "asset": "toacs.json",
+      "stationId": "hyperkalaemia",
+      "conditionIds": [
+        "renal-hyperkalaemia"
+      ]
+    },
+    {
+      "asset": "toacs.json",
+      "stationId": "pulmonary-embolism",
+      "conditionIds": [
+        "cp-pe"
+      ]
+    },
+    {
+      "asset": "toacs.json",
+      "stationId": "autoimmune-hepatitis",
+      "conditionIds": [
+        "hep-autoimmune-hepatitis"
+      ]
+    },
+    {
+      "asset": "toacs.json",
+      "stationId": "tamponade",
+      "conditionIds": [
+        "ecg-effusion"
+      ]
+    },
+    {
+      "asset": "toacs.json",
+      "stationId": "variceal-bleeding",
+      "conditionIds": [
+        "hep-variceal-bleeding"
+      ]
+    },
+    {
+      "asset": "toacs.json",
+      "stationId": "budd-chiari",
+      "conditionIds": [
+        "hep-budd-chiari"
+      ]
+    },
+    {
+      "asset": "toacs.json",
+      "stationId": "mesenteric-ischaemia",
+      "conditionIds": [
+        "gi-mesenteric-ischaemia"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1824 @@
+{
+  "systems": [],
+  "sources": [
+    {
+      "id": "img-tbi-surgery",
+      "title": "Brain Trauma Foundation: surgical management of traumatic brain injury",
+      "url": "https://braintrauma.org/coma/guidelines/surgical"
+    },
+    {
+      "id": "img-nice-ng99",
+      "title": "NICE NG99: brain tumours and brain metastases",
+      "url": "https://www.nice.org.uk/guidance/ng99/chapter/recommendations"
+    },
+    {
+      "id": "img-nhs-hydrocephalus",
+      "title": "NHS: hydrocephalus treatment",
+      "url": "https://www.nhs.uk/conditions/hydrocephalus/treatment/"
+    },
+    {
+      "id": "img-nci-cns-lymphoma",
+      "title": "NCI PDQ: primary CNS lymphoma treatment",
+      "url": "https://www.cancer.gov/types/lymphoma/hp/primary-cns-lymphoma-treatment-pdq"
+    },
+    {
+      "id": "img-nice-rcc",
+      "title": "NICE NG256: kidney cancer management overview",
+      "url": "https://www.nice.org.uk/guidance/ng256/resources/diagnosis-and-management-of-renal-cell-carcinoma-overview-of-the-guideline-pdf-15660839341"
+    },
+    {
+      "id": "img-eau-aml",
+      "title": "EAU: renal angiomyolipoma and cystic renal tumours",
+      "url": "https://uroweb.org/guidelines/renal-cell-carcinoma/chapter/epidemiology-aetiology-and-pathology"
+    },
+    {
+      "id": "img-niddk-cyst",
+      "title": "NIDDK: simple kidney cysts",
+      "url": "https://www.niddk.nih.gov/health-information/kidney-disease/simple-kidney-cysts"
+    },
+    {
+      "id": "img-nice-stones",
+      "title": "NICE NG118: renal and ureteric stones",
+      "url": "https://www.nice.org.uk/guidance/ng118/chapter/Recommendations"
+    },
+    {
+      "id": "img-nice-pyelonephritis",
+      "title": "NICE NG111: acute pyelonephritis antimicrobial prescribing",
+      "url": "https://www.nice.org.uk/guidance/NG111/chapter/recommendations"
+    },
+    {
+      "id": "img-xgp-review",
+      "title": "Management of xanthogranulomatous pyelonephritis: evidence review (2026)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13573023/"
+    },
+    {
+      "id": "img-cefalexin-label",
+      "title": "Cefalexin capsules: UK product information",
+      "url": "https://www.medicines.org.uk/emc/product/554/smpc"
+    },
+    {
+      "id": "img-nice-ng59",
+      "title": "NICE NG59: low back pain and sciatica",
+      "url": "https://www.nice.org.uk/guidance/ng59/chapter/Recommendations"
+    },
+    {
+      "id": "img-nice-ng127",
+      "title": "NICE NG127: neurological referral including cauda equina syndrome",
+      "url": "https://www.nice.org.uk/guidance/ng127/chapter/Recommendations-for-adults-aged-over-16"
+    },
+    {
+      "id": "img-nice-ng41",
+      "title": "NICE NG41: spinal injury initial management",
+      "url": "https://www.nice.org.uk/guidance/ng41/chapter/Recommendations"
+    },
+    {
+      "id": "img-nci-ependymoma",
+      "title": "NCI: ependymoma diagnosis and treatment",
+      "url": "https://www.cancer.gov/rare-brain-spine-tumor/tumors/ependymoma"
+    },
+    {
+      "id": "img-idsa-vertebral",
+      "title": "IDSA: adult native vertebral osteomyelitis guideline",
+      "url": "https://www.idsociety.org/practice-guideline/vertebral-osteomyelitis/"
+    },
+    {
+      "id": "img-idsa-vertebral-table",
+      "title": "IDSA: vertebral osteomyelitis organism-specific treatment table",
+      "url": "https://academic.oup.com/cid/article/61/6/e26/452579"
+    },
+    {
+      "id": "img-cefazolin-label",
+      "title": "Cefazolin 2 g: UK product information",
+      "url": "https://www.medicines.org.uk/emc/product/102464/smpc"
+    },
+    {
+      "id": "img-aclasta-label",
+      "title": "Aclasta 5 mg: UK product information",
+      "url": "https://www.medicines.org.uk/emc/product/210/smpc"
+    },
+    {
+      "id": "img-niams-oi",
+      "title": "NIAMS: osteogenesis imperfecta",
+      "url": "https://www.niams.nih.gov/health-topics/osteogenesis-imperfecta/syndicate"
+    },
+    {
+      "id": "img-niams-osteopetrosis",
+      "title": "NIAMS: osteopetrosis treatment",
+      "url": "https://www.niams.nih.gov/health-topics/osteopetrosis/diagnosis-treatment-and-steps-to-take"
+    },
+    {
+      "id": "img-genereviews-ccd",
+      "title": "GeneReviews: cleidocranial dysplasia spectrum disorder",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK1513/"
+    },
+    {
+      "id": "img-nci-lch",
+      "title": "NCI PDQ: Langerhans cell histiocytosis",
+      "url": "https://www.cancer.gov/types/langerhans/hp/langerhans-treatment-pdq"
+    },
+    {
+      "id": "img-ossifying-fibroma",
+      "title": "Frontal sinus ossifying fibroma: surgical case report (2022)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9731383/"
+    },
+    {
+      "id": "img-nice-spondyloarthritis",
+      "title": "NICE NG65: spondyloarthritis management",
+      "url": "https://www.nice.org.uk/guidance/NG65/chapter/Recommendations"
+    },
+    {
+      "id": "img-cppd-review",
+      "title": "Calcium pyrophosphate arthritis: diagnosis and treatment review (2025)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40532734/"
+    },
+    {
+      "id": "img-dish",
+      "title": "Arthritis UK: diffuse idiopathic skeletal hyperostosis",
+      "url": "https://www.arthritis-uk.org/information-and-support/understanding-arthritis/conditions/diffuse-idiopathic-skeletal-hyperostosis-dish/"
+    },
+    {
+      "id": "img-endocrine-acromegaly",
+      "title": "Endocrine Society: acromegaly clinical guideline",
+      "url": "https://academic.oup.com/jcem/article/99/11/3933/2836347"
+    },
+    {
+      "id": "img-octreotide-label",
+      "title": "Sandostatin injection: UK product information",
+      "url": "https://www.medicines.org.uk/emc/product/7822/smpc"
+    },
+    {
+      "id": "img-nhs-thalassaemia",
+      "title": "NHS: thalassaemia treatment",
+      "url": "https://www.nhs.uk/conditions/thalassaemia/treatment/"
+    },
+    {
+      "id": "img-deferasirox-label",
+      "title": "Exjade film-coated tablets: UK product information",
+      "url": "https://www.medicines.org.uk/emc/product/7774/smpc"
+    },
+    {
+      "id": "img-deferasirox-pil",
+      "title": "Exjade film-coated tablets: patient dosing information",
+      "url": "https://www.medicines.org.uk/emc/product/4329/pil"
+    },
+    {
+      "id": "img-nice-sah",
+      "title": "NICE NG228: aneurysmal subarachnoid haemorrhage",
+      "url": "https://www.nice.org.uk/guidance/ng228/chapter/Recommendations"
+    },
+    {
+      "id": "img-nimodipine-label",
+      "title": "Nimotop tablets: UK product information",
+      "url": "https://www.medicines.org.uk/emc/product/1565/smpc"
+    },
+    {
+      "id": "img-nih-toxoplasma",
+      "title": "NIH HIV opportunistic infection guideline: toxoplasma encephalitis",
+      "url": "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-opportunistic-infections/toxoplasmosis"
+    },
+    {
+      "id": "img-co-trimoxazole-label",
+      "title": "Co-trimoxazole tablets: UK product information",
+      "url": "https://www.medicines.org.uk/emc/product/6999/smpc"
+    },
+    {
+      "id": "img-canadian-cvt",
+      "title": "Canadian Stroke Best Practices: acute cerebral venous thrombosis",
+      "url": "https://www.strokebestpractices.ca/recommendations/cerebral-venous-thrombosis/2-acute-treatment-of-symptomatic-cerebral-venous-thrombosis"
+    },
+    {
+      "id": "img-canadian-ich",
+      "title": "Canadian Stroke Best Practices: intracerebral haemorrhage",
+      "url": "https://www.strokebestpractices.ca/en/recommendations/management-of-intracerebral-hemorrhage/emergency-management-of-intracerebral-hemorrhage/"
+    },
+    {
+      "id": "img-pres-review",
+      "title": "Practical Neurology: PRES diagnosis and management (2022)",
+      "url": "https://pn.bmj.com/content/22/3/183"
+    },
+    {
+      "id": "img-nice-phpt",
+      "title": "NICE NG132: primary hyperparathyroidism",
+      "url": "https://www.nice.org.uk/guidance/ng132/chapter/Recommendations"
+    },
+    {
+      "id": "img-cinacalcet-label",
+      "title": "Cinacalcet tablets: UK product information",
+      "url": "https://www.medicines.org.uk/emc/product/11483/smpc"
+    },
+    {
+      "id": "img-nice-gout",
+      "title": "NICE NG219: gout diagnosis and management",
+      "url": "https://www.nice.org.uk/guidance/ng219/chapter/Recommendations"
+    },
+    {
+      "id": "img-allopurinol-label",
+      "title": "Allopurinol tablets: UK product information",
+      "url": "https://www.medicines.org.uk/emc/product/14283/smpc"
+    }
+  ],
+  "drugs": [
+    {
+      "id": "zoledronic-acid",
+      "name": "Zoledronic acid",
+      "aliases": [],
+      "drugClass": "Bisphosphonate",
+      "summary": "Infusion regimen differs between osteoporosis/Paget disease and cancer indications.",
+      "contraindications": "Hypocalcaemia, CrCl below 35 mL/min for 5 mg product, pregnancy/breastfeeding; dental healing and jaw-osteonecrosis risk.",
+      "interactions": "Nephrotoxins and dehydration increase renal risk; avoid duplicate bisphosphonate therapy.",
+      "renal": "5 mg product contraindicated if CrCl <35 mL/min; assess before each infusion.",
+      "hepatic": "No dose adjustment required.",
+      "pregnancy": "Contraindicated during pregnancy and breastfeeding.",
+      "monitoring": "Creatinine clearance, calcium/vitamin D, hydration and dental status; review new thigh pain.",
+      "sourceIds": [
+        "img-aclasta-label"
+      ]
+    },
+    {
+      "id": "cefalexin",
+      "name": "Cefalexin",
+      "aliases": [],
+      "drugClass": "Oral first-generation cephalosporin",
+      "summary": "Treat susceptible bacterial infections; culture-guided selection.",
+      "contraindications": "Cephalosporin allergy; assess serious beta-lactam allergy. Stop for severe rash, anaphylaxis or significant antibiotic-associated diarrhoea.",
+      "interactions": "Probenecid slows elimination; monitor INR with anticoagulants and metformin exposure where relevant.",
+      "renal": "Reduce dose in marked impairment; this UK label limits dialysis patients to 500 mg/day.",
+      "hepatic": "Monitor if hepatic disease; rare hepatitis/cholestatic jaundice may occur.",
+      "pregnancy": "Can be selected in pregnancy under clinical review; small amounts enter milk.",
+      "monitoring": "Clinical response, cultures, renal function; watch neurotoxicity in renal impairment.",
+      "sourceIds": [
+        "img-cefalexin-label"
+      ]
+    },
+    {
+      "id": "cefazolin",
+      "name": "Cefazolin",
+      "aliases": [],
+      "drugClass": "Parenteral first-generation cephalosporin",
+      "summary": "Targeted treatment for susceptible organisms, including MSSA.",
+      "contraindications": "Severe cephalosporin/beta-lactam allergy; never administer intrathecally.",
+      "interactions": "Probenecid reduces clearance; nephrotoxins increase renal risk; monitor anticoagulation.",
+      "renal": "After loading: CrCl 35–54 mL/min normal dose every 8 h; 11–34 half-dose every 12 h; ≤10 half-dose every 18–24 h. Dialysis needs a dedicated protocol.",
+      "hepatic": "Monitor clotting in hepatic dysfunction or malnutrition.",
+      "pregnancy": "Use following benefit-risk assessment; crosses placenta.",
+      "monitoring": "CBC, renal function, response and adverse diarrhoea; INR when at risk.",
+      "sourceIds": [
+        "img-cefazolin-label"
+      ]
+    },
+    {
+      "id": "octreotide",
+      "name": "Octreotide",
+      "aliases": [],
+      "drugClass": "Somatostatin analogue",
+      "summary": "Short-acting injection and long-acting depot are not interchangeable.",
+      "contraindications": "Hypersensitivity; caution bradycardia, gallstones and glucose disturbances.",
+      "interactions": "May alter insulin/antidiabetic and beta-blocker needs; reduces ciclosporin absorption.",
+      "renal": "No adjustment required for subcutaneous formulation in renal impairment per cited label.",
+      "hepatic": "Cirrhosis may require lower maintenance dosing.",
+      "pregnancy": "Avoid unless clearly necessary; discuss pregnancy planning with endocrinology.",
+      "monitoring": "GH/IGF-1 in acromegaly; glucose, thyroid function, gallbladder symptoms and pulse.",
+      "sourceIds": [
+        "img-octreotide-label"
+      ]
+    },
+    {
+      "id": "deferasirox",
+      "name": "Deferasirox",
+      "aliases": [],
+      "drugClass": "Oral iron chelator",
+      "summary": "Film-coated and dispersible tablets require different mg/kg doses.",
+      "contraindications": "Renal dysfunction, GI ulcer/bleeding risk and severe hepatic disease require careful selection; do not combine chelators without specialist protocol.",
+      "interactions": "Nephrotoxins, NSAIDs/anticoagulants increase toxicity; review enzyme-inducing drugs and aluminium antacids.",
+      "renal": "Cited UK product contraindicated with CrCl <60 mL/min; stop/reduce for significant renal deterioration.",
+      "hepatic": "Child–Pugh B: at most 50% of usual treatment dose with cautious titration; avoid C.",
+      "pregnancy": "Avoid unless clearly necessary; specialist preconception plan.",
+      "monitoring": "Creatinine twice at baseline, weekly first month/after changes then monthly; LFTs every 2 weeks initially then monthly; CBC, urine protein, ferritin, hearing/vision.",
+      "sourceIds": [
+        "img-deferasirox-label"
+      ]
+    },
+    {
+      "id": "nimodipine",
+      "name": "Nimodipine",
+      "aliases": [],
+      "drugClass": "Dihydropyridine calcium-channel blocker",
+      "summary": "Enteral treatment after aneurysmal subarachnoid haemorrhage.",
+      "contraindications": "Hypotension; recent MI/unstable angina; not established for traumatic SAH. Never inject an oral formulation.",
+      "interactions": "Avoid rifampicin, carbamazepine, phenytoin and phenobarbital; review CYP3A inhibitors and other BP-lowering drugs. Avoid grapefruit.",
+      "renal": "Monitor perfusion and BP carefully; no simple renal dosing rule in cited tablet label.",
+      "hepatic": "Cirrhosis raises exposure; reduce or withhold according to BP.",
+      "pregnancy": "Only after benefit-risk assessment; specialist advice during pregnancy/breastfeeding.",
+      "monitoring": "BP, neurological state and interactions; specialist adjustment if hypotension develops.",
+      "sourceIds": [
+        "img-nimodipine-label"
+      ]
+    },
+    {
+      "id": "co-trimoxazole",
+      "name": "Co-trimoxazole (trimethoprim–sulfamethoxazole)",
+      "aliases": [],
+      "drugClass": "Antifolate antimicrobial combination",
+      "summary": "Indication-specific dosing often refers to the trimethoprim component.",
+      "contraindications": "Sulfonamide/trimethoprim hypersensitivity, severe hepatic injury and major blood disorders; caution G6PD deficiency.",
+      "interactions": "Warfarin, methotrexate and phenytoin; ACE inhibitors/ARBs or potassium-sparing drugs increase hyperkalaemia risk.",
+      "renal": "Reduce when CrCl 15–30 mL/min; below 15 generally not recommended. High-dose opportunistic-infection treatment requires specialist renal adjustment.",
+      "hepatic": "Avoid severe hepatic damage.",
+      "pregnancy": "Folate-antagonist and neonatal risks: specialist assessment, particularly first trimester and near term.",
+      "monitoring": "CBC, creatinine, potassium, LFTs and rash; stop for severe skin or blood reactions.",
+      "sourceIds": [
+        "img-co-trimoxazole-label"
+      ]
+    },
+    {
+      "id": "cinacalcet",
+      "name": "Cinacalcet",
+      "aliases": [],
+      "drugClass": "Calcimimetic",
+      "summary": "Lowers calcium; does not replace evaluation for definitive parathyroid surgery.",
+      "contraindications": "Do not start with hypocalcaemia; caution seizures and QT prolongation.",
+      "interactions": "CYP3A4 inhibitors raise exposure; CYP2D6 substrates may need adjustment; avoid other calcium-lowering combinations without specialist supervision.",
+      "renal": "Use an indication-specific endocrine/renal plan; monitor calcium closely.",
+      "hepatic": "Moderate/severe impairment increases exposure; close titration monitoring.",
+      "pregnancy": "Use only if expected benefit justifies risk; specialist pregnancy/lactation advice.",
+      "monitoring": "Calcium within one week of initiation/change, then every 2–3 months once stable for primary hyperparathyroidism; symptoms and ECG if indicated.",
+      "sourceIds": [
+        "img-cinacalcet-label"
+      ]
+    },
+    {
+      "id": "allopurinol",
+      "name": "Allopurinol",
+      "aliases": [],
+      "drugClass": "Xanthine oxidase inhibitor",
+      "summary": "Long-term urate lowering, not immediate flare analgesia.",
+      "contraindications": "Stop immediately for rash/hypersensitivity; avoid rechallenge after serious reaction. Consider HLA-B*58:01 testing in high-risk ancestry.",
+      "interactions": "Azathioprine/mercaptopurine can cause profound myelosuppression; avoid or use specialist major dose reduction. Review warfarin and thiazides.",
+      "renal": "Start below 100 mg/day or extend interval in severe impairment; titrate cautiously to response.",
+      "hepatic": "Reduce dose and monitor LFTs.",
+      "pregnancy": "Use only if clinically indicated after specialist benefit-risk assessment.",
+      "monitoring": "Serum urate, renal/liver function, CBC when indicated and rash.",
+      "sourceIds": [
+        "img-allopurinol-label"
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "id": "img-epidural-haematoma",
+      "name": "Acute epidural haematoma",
+      "systemId": "neurology",
+      "overview": "Traumatic intracranial bleeding requiring immediate neurosurgical assessment.",
+      "nonDrugManagement": "Urgent evacuation for a large lesion or deterioration; selected small stable lesions require serial CT and close observation in a neurosurgical centre.",
+      "approach": [
+        "Secure airway and maintain perfusion during emergency transfer."
+      ],
+      "redFlags": [
+        "Falling GCS, anisocoria or focal weakness: immediate escalation."
+      ],
+      "sourceIds": [
+        "img-tbi-surgery"
+      ],
+      "regimens": [],
+      "aliases": []
+    },
+    {
+      "id": "img-subdural-haematoma",
+      "name": "Acute subdural haematoma",
+      "systemId": "neurology",
+      "overview": "Traumatic bleeding with potential rapid mass effect.",
+      "nonDrugManagement": "Urgent neurosurgical evacuation when indicated by CT size/shift or neurological decline; nonoperative observation requires specialist monitoring.",
+      "approach": [
+        "Assess anticoagulant exposure and reverse under emergency protocol."
+      ],
+      "redFlags": [
+        "Coma, unequal pupils or neurological deterioration."
+      ],
+      "sourceIds": [
+        "img-tbi-surgery"
+      ],
+      "regimens": [],
+      "aliases": []
+    },
+    {
+      "id": "img-meningioma",
+      "name": "Meningioma",
+      "systemId": "neurology",
+      "overview": "A brain mass needs neuro-oncology assessment.",
+      "nonDrugManagement": "Choose surveillance, resection or radiotherapy according to symptoms, growth, location and operative risk.",
+      "approach": [
+        "Review MRI and neurological function."
+      ],
+      "redFlags": [
+        "New seizures or progressive deficit require urgent review."
+      ],
+      "sourceIds": [
+        "img-nice-ng99"
+      ],
+      "regimens": [],
+      "aliases": []
+    },
+    {
+      "id": "img-glioma",
+      "name": "Diffuse glioma",
+      "systemId": "neurology",
+      "overview": "Treatment depends on integrated tissue and molecular diagnosis.",
+      "nonDrugManagement": "Neuro-oncology team selects surgery, radiotherapy and systemic therapy after grading, molecular profiling and functional assessment.",
+      "approach": [
+        "Arrange tissue diagnosis when appropriate."
+      ],
+      "redFlags": [
+        "Worsening neurological function or raised intracranial pressure."
+      ],
+      "sourceIds": [
+        "img-nice-ng99"
+      ],
+      "regimens": [],
+      "aliases": []
+    },
+    {
+      "id": "img-brain-metastases",
+      "name": "Brain metastases",
+      "systemId": "neurology",
+      "overview": "Intracranial metastatic cancer needs coordinated oncological care.",
+      "nonDrugManagement": "Select surgery, stereotactic radiation, systemic therapy or supportive care based on burden, primary cancer and performance status.",
+      "approach": [
+        "Reassess new symptoms and treatment-related imaging changes."
+      ],
+      "redFlags": [
+        "Acute weakness, seizures or reduced consciousness."
+      ],
+      "sourceIds": [
+        "img-nice-ng99"
+      ],
+      "regimens": [],
+      "aliases": []
+    },
+    {
+      "id": "img-cns-lymphoma",
+      "name": "Primary CNS lymphoma",
+      "systemId": "neurology",
+      "overview": "An oncology emergency requiring tissue confirmation and fitness assessment.",
+      "nonDrugManagement": "Specialist induction commonly uses high-dose methotrexate-based treatment, followed by individualized consolidation. Renal clearance, rescue therapy and inpatient monitoring determine the exact protocol.",
+      "approach": [
+        "Coordinate neuro-oncology, haematology and pathology before treatment."
+      ],
+      "redFlags": [
+        "Rapid neurological deterioration or raised intracranial pressure."
+      ],
+      "sourceIds": [
+        "img-nci-cns-lymphoma"
+      ],
+      "regimens": [],
+      "aliases": []
+    },
+    {
+      "id": "img-normal-pressure-hydrocephalus",
+      "name": "Normal-pressure hydrocephalus",
+      "systemId": "neurology",
+      "overview": "Potentially treatable gait, cognitive and urinary dysfunction.",
+      "nonDrugManagement": "Assess likely benefit and risk of CSF diversion; selected patients benefit from shunting after specialist drainage/infusion testing.",
+      "approach": [
+        "Evaluate alternative causes and functional goals."
+      ],
+      "redFlags": [
+        "Rapid deterioration requires urgent assessment for another process."
+      ],
+      "sourceIds": [
+        "img-nhs-hydrocephalus"
+      ],
+      "regimens": [],
+      "aliases": [
+        "NPH"
+      ]
+    },
+    {
+      "id": "img-renal-cell-carcinoma",
+      "name": "Renal cell carcinoma",
+      "systemId": "nephrology",
+      "overview": "An enhancing renal lesion requires staging and urological assessment.",
+      "nonDrugManagement": "Localized disease options include nephron-sparing or radical surgery, ablation or surveillance in selected people. Advanced disease needs histology/risk-directed systemic oncology therapy.",
+      "approach": [
+        "Stage with appropriate cross-sectional imaging; biopsy when it changes management."
+      ],
+      "redFlags": [
+        "Haemorrhage, obstruction or rapidly worsening symptoms."
+      ],
+      "sourceIds": [
+        "img-nice-rcc"
+      ],
+      "regimens": [],
+      "aliases": [
+        "RCC",
+        "clear-cell renal cancer"
+      ]
+    },
+    {
+      "id": "img-simple-renal-cyst",
+      "name": "Simple renal cyst",
+      "systemId": "nephrology",
+      "overview": "A confirmed simple cyst is usually incidental.",
+      "nonDrugManagement": "No medicine is needed for an uncomplicated asymptomatic cyst. Symptomatic obstruction, pain or infection warrants urology review; drainage or surgery may be considered.",
+      "approach": [
+        "Confirm simple imaging features rather than a complex renal mass."
+      ],
+      "redFlags": [
+        "Fever, haematuria, obstruction or persistent pain."
+      ],
+      "sourceIds": [
+        "img-niddk-cyst"
+      ],
+      "regimens": [],
+      "aliases": [
+        "peripelvic cyst"
+      ]
+    },
+    {
+      "id": "img-angiomyolipoma",
+      "name": "Renal angiomyolipoma",
+      "systemId": "nephrology",
+      "overview": "Management balances bleeding risk and kidney preservation.",
+      "nonDrugManagement": "Most lesions can be surveilled. Persistent symptoms or bleeding may require selective embolisation or nephron-sparing surgery; selected unresectable lesions need specialist systemic therapy.",
+      "approach": [
+        "Assess lesion features and tuberous sclerosis context."
+      ],
+      "redFlags": [
+        "Acute flank pain with shock or haematuria."
+      ],
+      "sourceIds": [
+        "img-eau-aml"
+      ],
+      "regimens": [],
+      "aliases": [
+        "renal AML"
+      ]
+    },
+    {
+      "id": "img-xgp",
+      "name": "Xanthogranulomatous pyelonephritis",
+      "systemId": "nephrology",
+      "overview": "Destructive renal infection often accompanies chronic obstruction.",
+      "nonDrugManagement": "Obtain cultures, control sepsis and drain obstruction/collections. Diffuse disease often needs nephrectomy after optimization; antibiotic selection and duration are individualized with urology and microbiology.",
+      "approach": [
+        "The cited review notes limited comparative evidence."
+      ],
+      "redFlags": [
+        "Sepsis, abscess or organ dysfunction needs hospital care."
+      ],
+      "sourceIds": [
+        "img-xgp-review"
+      ],
+      "regimens": [],
+      "aliases": [
+        "XGP"
+      ]
+    },
+    {
+      "id": "img-ureteric-stone",
+      "name": "Ureteric stone and renal colic",
+      "systemId": "nephrology",
+      "overview": "Treat pain while evaluating stone size, obstruction and infection.",
+      "nonDrugManagement": "Infected obstruction needs urgent drainage and antibiotics. Consider expulsive therapy for an appropriate distal stone; persistent intolerable pain or unlikely passage needs intervention.",
+      "approach": [
+        "NSAID is usually first choice if renal, GI and cardiovascular risks permit; IV paracetamol or opioids may be needed under acute-care supervision."
+      ],
+      "redFlags": [
+        "Fever, solitary kidney, anuria or AKI requires urgent urology review."
+      ],
+      "sourceIds": [
+        "img-nice-stones"
+      ],
+      "regimens": [],
+      "aliases": [
+        "renal calculus",
+        "hydronephrosis"
+      ]
+    },
+    {
+      "id": "img-pyelonephritis",
+      "name": "Acute pyelonephritis",
+      "systemId": "nephrology",
+      "overview": "Upper urinary infection requires a urine culture and assessment for sepsis or obstruction.",
+      "nonDrugManagement": "Hospital assessment for severe illness, dehydration, pregnancy or obstruction; review antibiotic response within 48 hours.",
+      "approach": [
+        "Select antibiotics using cultures and local resistance; nitrofurantoin does not treat renal parenchymal infection."
+      ],
+      "redFlags": [
+        "Sepsis or inability to retain oral medication warrants IV treatment."
+      ],
+      "sourceIds": [
+        "img-nice-pyelonephritis"
+      ],
+      "regimens": [
+        {
+          "drugId": "cefalexin",
+          "dose": "500 mg",
+          "route": "Oral",
+          "frequency": "Every 8 hours",
+          "duration": "7–10 days",
+          "maxDose": "1.5 g/day in this regimen; UK label usual ceiling 4 g/day.",
+          "role": "Example oral option for a stable adult when local susceptibility supports it",
+          "sourceIds": [
+            "img-nice-pyelonephritis",
+            "img-cefalexin-label"
+          ],
+          "notes": [
+            "Not an empiric choice for severe sepsis or known resistant organisms. Adjust for renal impairment."
+          ]
+        }
+      ],
+      "aliases": []
+    },
+    {
+      "id": "img-degenerative-spine",
+      "name": "Degenerative spine disease and radiculopathy",
+      "systemId": "rheumatology",
+      "overview": "Includes lumbar disc disease, stenosis, spondylolisthesis and degenerative scoliosis.",
+      "nonDrugManagement": "Keep active with an individualized exercise/rehabilitation plan. Persistent disabling symptoms or neurological findings need specialist assessment; surgery is reserved for selected cases.",
+      "approach": [
+        "Use the lowest effective NSAID dose briefly when appropriate. Avoid routine gabapentinoids, benzodiazepines or oral steroids for sciatica."
+      ],
+      "redFlags": [
+        "New bladder dysfunction, saddle numbness or progressive weakness requires emergency assessment."
+      ],
+      "sourceIds": [
+        "img-nice-ng59",
+        "img-nice-ng127"
+      ],
+      "regimens": [],
+      "aliases": [
+        "cervical spondylosis",
+        "lumbar disc herniation",
+        "spondylolisthesis",
+        "lumbar stenosis",
+        "scoliosis",
+        "sciatica"
+      ]
+    },
+    {
+      "id": "img-cauda-equina",
+      "name": "Cauda equina syndrome",
+      "systemId": "neurology",
+      "overview": "New sphincter symptoms or saddle sensory change with back/radicular pain is an emergency.",
+      "nonDrugManagement": "Immediate spinal assessment and urgent imaging determine the need for decompression. Analgesia must not delay referral.",
+      "approach": [
+        "Document bladder, bowel, saddle and limb findings."
+      ],
+      "redFlags": [
+        "Urinary retention, altered perineal sensation or new sexual dysfunction."
+      ],
+      "sourceIds": [
+        "img-nice-ng127"
+      ],
+      "regimens": [],
+      "aliases": []
+    },
+    {
+      "id": "img-cervical-myelopathy",
+      "name": "Degenerative cervical cord compression",
+      "systemId": "neurology",
+      "overview": "Clumsy hands, gait change and upper motor-neurone signs suggest myelopathy.",
+      "nonDrugManagement": "Prompt spinal/neurosurgical assessment for imaging and decompression when indicated; symptom medication does not reverse structural cord compression.",
+      "approach": [
+        "Assess progressive weakness and sphincter symptoms."
+      ],
+      "redFlags": [
+        "Rapid progression or new bladder/bowel dysfunction."
+      ],
+      "sourceIds": [
+        "img-nice-ng127"
+      ],
+      "regimens": [],
+      "aliases": []
+    },
+    {
+      "id": "img-spinal-fracture",
+      "name": "Vertebral fracture in an ankylosed spine",
+      "systemId": "rheumatology",
+      "overview": "Spinal fractures can be unstable despite minor trauma.",
+      "nonDrugManagement": "Protect alignment, obtain urgent imaging and involve spinal surgery. Neurological abnormality requires MRI even if CT does not explain it.",
+      "approach": [
+        "Avoid unnecessary movement; assess for additional spinal injury."
+      ],
+      "redFlags": [
+        "Weakness, sensory loss or new sphincter dysfunction."
+      ],
+      "sourceIds": [
+        "img-nice-ng41"
+      ],
+      "regimens": [],
+      "aliases": [
+        "ankylosing spondylitis fracture",
+        "DISH fracture"
+      ]
+    },
+    {
+      "id": "img-ependymoma",
+      "name": "Spinal ependymoma",
+      "systemId": "neurology",
+      "overview": "A spinal tumour can compress the conus or cord.",
+      "nonDrugManagement": "Neurosurgery aims for maximal safe removal and histological diagnosis. Residual tumour, subtype and location determine adjuvant radiotherapy or other specialist treatment.",
+      "approach": [
+        "Arrange MRI-based staging and functional assessment."
+      ],
+      "redFlags": [
+        "New weakness or sphincter dysfunction needs urgent spinal review."
+      ],
+      "sourceIds": [
+        "img-nci-ependymoma"
+      ],
+      "regimens": [],
+      "aliases": [
+        "myxopapillary ependymoma"
+      ]
+    },
+    {
+      "id": "img-vertebral-infection",
+      "name": "Pyogenic spondylodiscitis and spinal epidural abscess",
+      "systemId": "infectious",
+      "overview": "Spinal infection requires microbiological diagnosis and source control.",
+      "nonDrugManagement": "Collect blood cultures and obtain MRI; stable cases may await biopsy before antibiotics. Sepsis or neurological compromise needs immediate antimicrobial treatment and urgent surgical review.",
+      "approach": [
+        "Tailor therapy to organism and susceptibility; assess drainage/stability."
+      ],
+      "redFlags": [
+        "Sepsis or progressive weakness requires emergency treatment."
+      ],
+      "sourceIds": [
+        "img-idsa-vertebral"
+      ],
+      "regimens": [
+        {
+          "drugId": "cefazolin",
+          "dose": "2 g",
+          "route": "IV",
+          "frequency": "Every 8 hours",
+          "duration": "Usually 6 weeks for bacterial native vertebral osteomyelitis; individualized with ID",
+          "maxDose": "6 g/day in this regimen",
+          "role": "Targeted MSSA treatment after susceptibility confirmation; not broad empiric monotherapy",
+          "sourceIds": [
+            "img-idsa-vertebral-table",
+            "img-cefazolin-label"
+          ],
+          "notes": [
+            "Adjust maintenance for renal impairment. Drainage/decompression may be required; duration depends on response and complications."
+          ]
+        }
+      ],
+      "aliases": [
+        "spinal epidural abscess",
+        "vertebral osteomyelitis",
+        "spondylodiscitis"
+      ]
+    },
+    {
+      "id": "img-paget",
+      "name": "Paget disease of bone",
+      "systemId": "rheumatology",
+      "overview": "Treat symptomatic active disease after specialist assessment.",
+      "nonDrugManagement": "Assess bone pain, hearing or neurological complications and orthopedic needs.",
+      "approach": [
+        "Ensure calcium/vitamin D adequacy and hydration before infusion."
+      ],
+      "redFlags": [
+        "New focal pain or fracture needs reassessment."
+      ],
+      "sourceIds": [
+        "img-aclasta-label"
+      ],
+      "regimens": [
+        {
+          "drugId": "zoledronic-acid",
+          "dose": "5 mg",
+          "route": "IV infusion over at least 15 minutes",
+          "frequency": "Single infusion",
+          "duration": "Reassess response; repeat only for relapse after at least one year",
+          "maxDose": "5 mg per infusion",
+          "role": "Bisphosphonate treatment",
+          "sourceIds": [
+            "img-aclasta-label"
+          ],
+          "notes": [
+            "Provide at least 500 mg elemental calcium twice daily for 10 days after treatment; correct pre-existing hypocalcaemia."
+          ]
+        }
+      ],
+      "aliases": []
+    },
+    {
+      "id": "img-osteoporosis",
+      "name": "Osteoporosis with fragility fracture",
+      "systemId": "rheumatology",
+      "overview": "Fragility fracture prompts fracture-risk assessment and secondary prevention.",
+      "nonDrugManagement": "Address falls, mobility and secondary causes alongside bone protection.",
+      "approach": [
+        "Correct calcium/vitamin D deficiency and assess renal/dental risk."
+      ],
+      "redFlags": [
+        "Acute spinal pain with neurological signs requires urgent review."
+      ],
+      "sourceIds": [
+        "img-aclasta-label"
+      ],
+      "regimens": [
+        {
+          "drugId": "zoledronic-acid",
+          "dose": "5 mg",
+          "route": "IV infusion over at least 15 minutes",
+          "frequency": "Once yearly",
+          "duration": "Reassess ongoing need periodically",
+          "maxDose": "5 mg per annual infusion",
+          "role": "Option for eligible postmenopausal women and adult men at increased fracture risk",
+          "sourceIds": [
+            "img-aclasta-label"
+          ],
+          "notes": []
+        }
+      ],
+      "aliases": [
+        "vertebral fragility fracture",
+        "osteopenia with fragility fractures"
+      ]
+    },
+    {
+      "id": "img-osteopetrosis",
+      "name": "Adult osteopetrosis",
+      "systemId": "rheumatology",
+      "overview": "Dense bone can remain fragile; complications depend on the genetic subtype.",
+      "nonDrugManagement": "Specialist bone/genetics care addresses fractures, dental infection, nerve compression and marrow dysfunction. Infantile interferon treatment should not be extrapolated to adult disease.",
+      "approach": [
+        "Monitor blood counts and mineral abnormalities."
+      ],
+      "redFlags": [
+        "New cranial nerve deficit, fracture or serious infection."
+      ],
+      "sourceIds": [
+        "img-niams-osteopetrosis"
+      ],
+      "regimens": [],
+      "aliases": []
+    },
+    {
+      "id": "img-osteogenesis-imperfecta",
+      "name": "Osteogenesis imperfecta",
+      "systemId": "rheumatology",
+      "overview": "Inherited bone fragility requires a lifelong individualized plan.",
+      "nonDrugManagement": "Prevent fractures through safe rehabilitation, orthopedic care and dental/hearing assessment. A bone specialist may consider off-label bone-directed therapy; adult selection is individualized.",
+      "approach": [
+        "Discuss genetics and activity adaptation."
+      ],
+      "redFlags": [
+        "Suspected fracture or new neurological symptoms."
+      ],
+      "sourceIds": [
+        "img-niams-oi"
+      ],
+      "regimens": [],
+      "aliases": [
+        "brittle bone disease"
+      ]
+    },
+    {
+      "id": "img-cleidocranial-dysplasia",
+      "name": "Cleidocranial dysplasia",
+      "systemId": "rheumatology",
+      "overview": "Inherited skeletal/dental condition without a routine disease-specific drug regimen.",
+      "nonDrugManagement": "Coordinate dental/orthodontic, orthopedic, hearing and genetics care. Plan airway management carefully before anaesthesia.",
+      "approach": [
+        "Assess bone density and protect significant cranial defects."
+      ],
+      "redFlags": [
+        "Airway obstruction or symptomatic fracture."
+      ],
+      "sourceIds": [
+        "img-genereviews-ccd"
+      ],
+      "regimens": [],
+      "aliases": []
+    },
+    {
+      "id": "img-langerhans-bone",
+      "name": "Langerhans cell histiocytosis of bone",
+      "systemId": "rheumatology",
+      "overview": "Confirm tissue diagnosis and determine single-site versus multisystem involvement.",
+      "nonDrugManagement": "An isolated skull/bone lesion may be curetted then observed. Multifocal or organ-threatening disease requires specialist systemic treatment; avoid mutilating radical excision.",
+      "approach": [
+        "Assess endocrine/other organ involvement and follow response."
+      ],
+      "redFlags": [
+        "Neurological compromise, orbital involvement or organ dysfunction."
+      ],
+      "sourceIds": [
+        "img-nci-lch"
+      ],
+      "regimens": [],
+      "aliases": [
+        "calvarial LCH",
+        "eosinophilic granuloma"
+      ]
+    },
+    {
+      "id": "img-ossifying-fibroma",
+      "name": "Frontal-bone ossifying fibroma",
+      "systemId": "rheumatology",
+      "overview": "A fibro-osseous lesion requires histological confirmation.",
+      "nonDrugManagement": "ENT/maxillofacial/neurosurgical teams assess safe excision and reconstruction with recurrence surveillance. Evidence for this uncommon lesion is mainly case-series experience, not a drug protocol.",
+      "approach": [
+        "Distinguish other fibro-osseous lesions on pathology."
+      ],
+      "redFlags": [
+        "Visual symptoms, rapid growth or intracranial extension."
+      ],
+      "sourceIds": [
+        "img-ossifying-fibroma"
+      ],
+      "regimens": [],
+      "aliases": []
+    },
+    {
+      "id": "img-ankylosing-spondylitis",
+      "name": "Axial spondyloarthritis / ankylosing spondylitis",
+      "systemId": "rheumatology",
+      "overview": "Inflammatory axial disease requires exercise and disease-activity assessment.",
+      "nonDrugManagement": "Structured physiotherapy and rheumatology review; persistent activity despite NSAIDs may warrant a biologic or targeted agent after screening.",
+      "approach": [
+        "Assess uveitis, psoriasis and inflammatory bowel disease."
+      ],
+      "redFlags": [
+        "New spinal trauma, neurological symptoms or painful red eye."
+      ],
+      "sourceIds": [
+        "img-nice-spondyloarthritis"
+      ],
+      "regimens": [
+        {
+          "drugId": "naproxen",
+          "dose": "250–500 mg",
+          "route": "Oral immediate-release",
+          "frequency": "Twice daily",
+          "duration": "Reassess within 2–4 weeks; lowest effective duration",
+          "maxDose": "1,000 mg/day in this regimen",
+          "role": "NSAID symptom control when cardio-renal/GI risk permits",
+          "sourceIds": [
+            "img-nice-spondyloarthritis",
+            "naproxen-label"
+          ],
+          "notes": [
+            "Use gastroprotection when indicated; do not combine NSAIDs."
+          ]
+        }
+      ],
+      "aliases": [
+        "ankylosing spondylitis"
+      ]
+    },
+    {
+      "id": "img-psoriatic-arthritis",
+      "name": "Psoriatic arthritis",
+      "systemId": "rheumatology",
+      "overview": "Treatment depends on peripheral, axial, skin and enthesitis involvement.",
+      "nonDrugManagement": "Rheumatology selects a conventional DMARD for persistent peripheral disease, with biologic/targeted escalation when appropriate. NSAIDs provide symptom relief but do not replace disease control.",
+      "approach": [
+        "Review pregnancy plans and comorbid IBD/uveitis."
+      ],
+      "redFlags": [
+        "Painful red eye, severe flare or possible joint infection."
+      ],
+      "sourceIds": [
+        "img-nice-spondyloarthritis"
+      ],
+      "regimens": [],
+      "aliases": []
+    },
+    {
+      "id": "img-cppd",
+      "name": "Calcium pyrophosphate deposition arthritis",
+      "systemId": "rheumatology",
+      "overview": "An acute crystal arthritis can mimic septic arthritis.",
+      "nonDrugManagement": "Aspirate and culture a hot swollen joint when indicated. Rest and cold packs help; local steroid after infection is excluded or selected systemic anti-inflammatory treatment may be used.",
+      "approach": [
+        "No established medicine removes CPP crystals; assess associated metabolic disease."
+      ],
+      "redFlags": [
+        "Fever with a hot joint requires urgent exclusion of infection."
+      ],
+      "sourceIds": [
+        "img-cppd-review"
+      ],
+      "regimens": [],
+      "aliases": [
+        "CPPD",
+        "pseudogout"
+      ]
+    },
+    {
+      "id": "img-dish",
+      "name": "Diffuse idiopathic skeletal hyperostosis",
+      "systemId": "rheumatology",
+      "overview": "Ligament ossification may be incidental or cause stiffness and compression symptoms.",
+      "nonDrugManagement": "Use physiotherapy and selected pain relief for symptoms. Surgical review is needed for significant neural compression; no medicine is established to reverse ligament calcification.",
+      "approach": [
+        "Distinguish inflammatory spondyloarthritis."
+      ],
+      "redFlags": [
+        "New weakness, swallowing difficulty or pain after trauma."
+      ],
+      "sourceIds": [
+        "img-dish"
+      ],
+      "regimens": [],
+      "aliases": [
+        "DISH"
+      ]
+    },
+    {
+      "id": "img-acromegaly",
+      "name": "Acromegaly",
+      "systemId": "endocrine",
+      "overview": "GH excess requires pituitary assessment and control of systemic complications.",
+      "nonDrugManagement": "Transsphenoidal surgery is usually preferred; persistent disease or unsuitable surgery may require somatostatin analogues, other medicines or radiation.",
+      "approach": [
+        "Monitor IGF-1, tumour anatomy and glucose/cardiovascular complications."
+      ],
+      "redFlags": [
+        "Visual loss or sudden severe headache requires urgent pituitary assessment."
+      ],
+      "sourceIds": [
+        "img-endocrine-acromegaly"
+      ],
+      "regimens": [
+        {
+          "drugId": "octreotide",
+          "dose": "50–100 micrograms initially",
+          "route": "Subcutaneous short-acting injection",
+          "frequency": "Every 8–12 hours",
+          "duration": "Adjust monthly to hormones/symptoms; discontinue if no relevant response within 3 months",
+          "maxDose": "1.5 mg/day",
+          "role": "Medical option when surgery/radiotherapy is inadequate or unsuitable",
+          "sourceIds": [
+            "img-octreotide-label"
+          ],
+          "notes": [
+            "Do not substitute a long-acting depot using this dose."
+          ]
+        }
+      ],
+      "aliases": []
+    },
+    {
+      "id": "img-beta-thalassaemia",
+      "name": "Beta thalassaemia with transfusional iron overload",
+      "systemId": "hematology",
+      "overview": "Transfusion need and iron burden determine management.",
+      "nonDrugManagement": "Specialist haemoglobinopathy care coordinates transfusion, chelation and endocrine/cardiac surveillance; not every thalassaemia carrier needs treatment.",
+      "approach": [
+        "Quantify iron loading and review adherence."
+      ],
+      "redFlags": [
+        "Heart failure, serious infection or severe anaemia."
+      ],
+      "sourceIds": [
+        "img-nhs-thalassaemia"
+      ],
+      "regimens": [
+        {
+          "drugId": "deferasirox",
+          "dose": "14 mg/kg initially",
+          "route": "Oral FILM-COATED tablets",
+          "frequency": "Once daily",
+          "duration": "Titrate using iron burden and toxicity; review monthly",
+          "maxDose": "28 mg/kg/day for transfusional iron overload",
+          "role": "Chelation example for an eligible transfusion-dependent adult",
+          "sourceIds": [
+            "img-deferasirox-pil",
+            "img-deferasirox-label"
+          ],
+          "notes": [
+            "Dispersible tablets are not mg-for-mg equivalent. Apply renal/hepatic contraindications and interruption rules."
+          ]
+        }
+      ],
+      "aliases": [
+        "thalassemia major"
+      ]
+    },
+    {
+      "id": "img-sah",
+      "name": "Aneurysmal subarachnoid haemorrhage",
+      "systemId": "neurology",
+      "overview": "Sudden severe headache with confirmed subarachnoid blood requires specialist care.",
+      "nonDrugManagement": "Urgent neurovascular review secures the aneurysm and manages hydrocephalus, rebleeding and delayed ischaemia.",
+      "approach": [
+        "Maintain neurological and haemodynamic monitoring."
+      ],
+      "redFlags": [
+        "Deterioration or new focal deficit requires immediate reassessment."
+      ],
+      "sourceIds": [
+        "img-nice-sah"
+      ],
+      "regimens": [
+        {
+          "drugId": "nimodipine",
+          "dose": "60 mg",
+          "route": "Oral / enteral tablets",
+          "frequency": "Every 4 hours",
+          "duration": "Start early after confirmation; 21 days total",
+          "maxDose": "360 mg/day",
+          "role": "Reduce delayed neurological injury after aneurysmal SAH",
+          "sourceIds": [
+            "img-nimodipine-label",
+            "img-nice-sah"
+          ],
+          "notes": [
+            "BP may require dose modification by the neurovascular team. This is not a regimen for traumatic SAH."
+          ]
+        }
+      ],
+      "aliases": [
+        "SAH"
+      ]
+    },
+    {
+      "id": "img-cvt",
+      "name": "Cerebral venous sinus thrombosis",
+      "systemId": "neurology",
+      "overview": "Confirmed symptomatic cerebral venous thrombosis requires stroke-unit treatment.",
+      "nonDrugManagement": "Manage seizures, intracranial pressure and underlying prothrombotic causes. Anticoagulation is usually appropriate even with venous haemorrhagic infarction; expanding bleeding or emergency surgery requires individual review.",
+      "approach": [
+        "Choose LMWH or monitored UFH according to renal function, bleeding and procedural needs."
+      ],
+      "redFlags": [
+        "Reduced consciousness, vision loss or worsening deficit."
+      ],
+      "sourceIds": [
+        "img-canadian-cvt"
+      ],
+      "regimens": [
+        {
+          "drugId": "enoxaparin",
+          "dose": "1 mg/kg",
+          "route": "Subcutaneous",
+          "frequency": "Every 12 hours",
+          "duration": "Acute phase; transition/duration decided by stroke and thrombosis teams",
+          "maxDose": "2 mg/kg/day in this regimen",
+          "role": "Therapeutic LMWH example; guideline-supported CVT use outside the cited VTE product indication",
+          "sourceIds": [
+            "img-canadian-cvt",
+            "rheum-enoxaparin"
+          ],
+          "notes": [
+            "CrCl 15–30 mL/min: 1 mg/kg once daily; severe failure or likely urgent surgery may favor UFH. Avoid in HIT."
+          ]
+        }
+      ],
+      "aliases": [
+        "CVST",
+        "CVT"
+      ]
+    },
+    {
+      "id": "img-ich",
+      "name": "Spontaneous intracerebral haemorrhage",
+      "systemId": "neurology",
+      "overview": "Acute brain haemorrhage needs stroke/neurosurgical monitoring.",
+      "nonDrugManagement": "Stop anticoagulants and arrange immediate agent-specific reversal. Titrate IV BP treatment to the stroke protocol, preserve perfusion, and assess hydrocephalus or surgical indications.",
+      "approach": [
+        "Determine recent anticoagulant dose and renal function without delaying reversal."
+      ],
+      "redFlags": [
+        "Falling consciousness, new deficit or mass effect."
+      ],
+      "sourceIds": [
+        "img-canadian-ich"
+      ],
+      "regimens": [],
+      "aliases": [
+        "ICH",
+        "deep intracerebral hemorrhage"
+      ]
+    },
+    {
+      "id": "img-pres",
+      "name": "Posterior reversible encephalopathy syndrome",
+      "systemId": "neurology",
+      "overview": "MRI-supported syndrome requiring treatment of the precipitating cause.",
+      "nonDrugManagement": "Remove/reverse triggers, control seizures, correct electrolytes and manage hypertension gradually in a monitored setting. Pregnancy-related cases need an eclampsia pathway.",
+      "approach": [
+        "ICU support may be needed; avoid abrupt excessive BP reduction."
+      ],
+      "redFlags": [
+        "Seizures, encephalopathy, visual loss or respiratory compromise."
+      ],
+      "sourceIds": [
+        "img-pres-review"
+      ],
+      "regimens": [],
+      "aliases": [
+        "PRES"
+      ]
+    },
+    {
+      "id": "img-toxoplasmosis",
+      "name": "Cerebral toxoplasmosis in HIV",
+      "systemId": "infectious",
+      "overview": "An opportunistic CNS infection needing HIV/ID and neurological review.",
+      "nonDrugManagement": "Reassess a poor response for alternative diagnoses, including lymphoma; plan maintenance therapy and ART.",
+      "approach": [
+        "Steroids only for clinically significant mass effect; treat seizures when present."
+      ],
+      "redFlags": [
+        "Focal deficits, seizures or deteriorating consciousness."
+      ],
+      "sourceIds": [
+        "img-nih-toxoplasma"
+      ],
+      "regimens": [
+        {
+          "drugId": "co-trimoxazole",
+          "dose": "Trimethoprim 5 mg/kg PLUS sulfamethoxazole 25 mg/kg per dose",
+          "route": "Oral or IV",
+          "frequency": "Every 12 hours",
+          "duration": "At least 6 weeks; then maintenance until immune-reconstitution criteria are met",
+          "maxDose": "Weight-based; no universal fixed adult maximum specified in this guideline",
+          "role": "NIH acute treatment option",
+          "sourceIds": [
+            "img-nih-toxoplasma"
+          ],
+          "notes": [
+            "Adjust for renal function. This is treatment dosing, not routine prophylaxis."
+          ]
+        },
+        {
+          "drugId": "co-trimoxazole",
+          "role": "Secondary prophylaxis after successful acute treatment",
+          "dose": "Trimethoprim 160 mg plus sulfamethoxazole 800 mg (one double-strength tablet)",
+          "route": "Oral",
+          "frequency": "Twice daily",
+          "duration": "Until asymptomatic after acute treatment and CD4 >200 cells/mm³ for >6 months on ART; HIV team confirms stopping",
+          "maxDose": "Two double-strength tablets/day in this maintenance regimen",
+          "notes": [
+            "Restart maintenance if CD4 falls below 200 cells/mm³. Renal adjustment may be required."
+          ],
+          "sourceIds": [
+            "img-nih-toxoplasma"
+          ]
+        }
+      ],
+      "aliases": [
+        "toxoplasma encephalitis"
+      ]
+    },
+    {
+      "id": "img-primary-hyperparathyroidism",
+      "name": "Primary hyperparathyroidism",
+      "systemId": "endocrine",
+      "overview": "Hypercalcaemia with inappropriate PTH requires assessment of bone and kidney involvement.",
+      "nonDrugManagement": "Refer for parathyroid surgery when symptomatic or with organ disease; cinacalcet is an option when surgery is unsuccessful, unsuitable or declined and calcium meets treatment criteria.",
+      "approach": [
+        "Review vitamin D, renal function and fracture/stone risk."
+      ],
+      "redFlags": [
+        "Severe symptomatic hypercalcaemia or acute organ dysfunction."
+      ],
+      "sourceIds": [
+        "img-nice-phpt"
+      ],
+      "regimens": [
+        {
+          "drugId": "cinacalcet",
+          "dose": "30 mg initially",
+          "route": "Oral with food",
+          "frequency": "Twice daily",
+          "duration": "Titrate every 2–4 weeks to calcium response",
+          "maxDose": "90 mg four times daily was the maximum studied; specialist titration only",
+          "role": "Control hypercalcaemia when definitive surgery cannot be used",
+          "sourceIds": [
+            "img-cinacalcet-label"
+          ],
+          "notes": [
+            "Check calcium within a week after each change; do not initiate with low calcium."
+          ]
+        }
+      ],
+      "aliases": [
+        "hyperparathyroid bone disease"
+      ]
+    },
+    {
+      "id": "img-chronic-gout",
+      "name": "Chronic tophaceous gout",
+      "systemId": "rheumatology",
+      "overview": "Tophi or chronic gouty arthritis usually warrant long-term urate lowering.",
+      "nonDrugManagement": "Use a treat-to-target plan and discuss flare prophylaxis when starting/titrating therapy. Address lifestyle and contributing drugs.",
+      "approach": [
+        "Aim below 360 micromol/L; consider below 300 with tophi or persistent frequent flares."
+      ],
+      "redFlags": [
+        "Any hot febrile joint still needs exclusion of infection."
+      ],
+      "sourceIds": [
+        "img-nice-gout"
+      ],
+      "regimens": [
+        {
+          "drugId": "allopurinol",
+          "dose": "100 mg initially; lower in severe renal impairment",
+          "route": "Oral after food",
+          "frequency": "Once daily initially; split doses above 300 mg/day",
+          "duration": "Titrate using monthly urate; usually lifelong",
+          "maxDose": "900 mg/day in cited UK label; renal/hepatic limitations apply",
+          "role": "Urate lowering, especially appropriate with major cardiovascular disease",
+          "sourceIds": [
+            "img-allopurinol-label",
+            "img-nice-gout"
+          ],
+          "notes": [
+            "Stop for rash and assess urgently. Prevent early flares according to the individual prophylaxis plan."
+          ]
+        }
+      ],
+      "aliases": [
+        "tophaceous gout"
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "asset": "toacs-brainct.json",
+      "stationId": "SV-TOACS-CT-001",
+      "conditionIds": [
+        "img-epidural-haematoma"
+      ]
+    },
+    {
+      "asset": "toacs-brainct.json",
+      "stationId": "SV-TOACS-CT-002",
+      "conditionIds": [
+        "img-subdural-haematoma"
+      ]
+    },
+    {
+      "asset": "toacs-brainct.json",
+      "stationId": "SV-TOACS-CT-005",
+      "conditionIds": [
+        "img-meningioma"
+      ]
+    },
+    {
+      "asset": "toacs-brainct.json",
+      "stationId": "SV-TOACS-CT-008",
+      "conditionIds": [
+        "img-cns-lymphoma"
+      ]
+    },
+    {
+      "asset": "toacs-brainct.json",
+      "stationId": "SV-TOACS-CT-010",
+      "conditionIds": [
+        "img-brain-metastases"
+      ]
+    },
+    {
+      "asset": "toacs-brainct.json",
+      "stationId": "SV-TOACS-CT-012",
+      "conditionIds": [
+        "img-normal-pressure-hydrocephalus"
+      ]
+    },
+    {
+      "asset": "toacs-brainmri.json",
+      "stationId": "SV-TOACS-BRAINMRI-003",
+      "conditionIds": [
+        "img-meningioma"
+      ]
+    },
+    {
+      "asset": "toacs-brainmri.json",
+      "stationId": "SV-TOACS-BRAINMRI-004",
+      "conditionIds": [
+        "img-glioma"
+      ]
+    },
+    {
+      "asset": "toacs-brainmri.json",
+      "stationId": "SV-TOACS-BRAINMRI-005",
+      "conditionIds": [
+        "img-brain-metastases"
+      ]
+    },
+    {
+      "asset": "toacs-brainmri.json",
+      "stationId": "SV-TOACS-BRAINMRI-006",
+      "conditionIds": [
+        "img-cns-lymphoma"
+      ]
+    },
+    {
+      "asset": "toacs-renalct.json",
+      "stationId": "SV-TOACS-RENALCT-001",
+      "conditionIds": [
+        "img-renal-cell-carcinoma"
+      ]
+    },
+    {
+      "asset": "toacs-renalct.json",
+      "stationId": "SV-TOACS-RENALCT-002",
+      "conditionIds": [
+        "img-ureteric-stone"
+      ]
+    },
+    {
+      "asset": "toacs-renalct.json",
+      "stationId": "SV-TOACS-RENALCT-003",
+      "conditionIds": [
+        "img-pyelonephritis"
+      ]
+    },
+    {
+      "asset": "toacs-renalct.json",
+      "stationId": "SV-TOACS-RENALCT-004",
+      "conditionIds": [
+        "img-simple-renal-cyst"
+      ]
+    },
+    {
+      "asset": "toacs-renalct.json",
+      "stationId": "SV-TOACS-RENALCT-005",
+      "conditionIds": [
+        "img-angiomyolipoma"
+      ]
+    },
+    {
+      "asset": "toacs-renalct.json",
+      "stationId": "SV-TOACS-RENALCT-006",
+      "conditionIds": [
+        "img-xgp"
+      ]
+    },
+    {
+      "asset": "toacs-spinemri.json",
+      "stationId": "SV-TOACS-SPINEMRI-002",
+      "conditionIds": [
+        "img-vertebral-infection"
+      ]
+    },
+    {
+      "asset": "toacs-spinemri.json",
+      "stationId": "SV-TOACS-SPINEMRI-003",
+      "conditionIds": [
+        "img-vertebral-infection"
+      ]
+    },
+    {
+      "asset": "toacs-spinemri.json",
+      "stationId": "SV-TOACS-SPINEMRI-004",
+      "conditionIds": [
+        "img-cervical-myelopathy"
+      ]
+    },
+    {
+      "asset": "toacs-spinemri.json",
+      "stationId": "SV-TOACS-SPINEMRI-005",
+      "conditionIds": [
+        "img-degenerative-spine"
+      ]
+    },
+    {
+      "asset": "toacs-spinemri.json",
+      "stationId": "SV-TOACS-SPINEMRI-006",
+      "conditionIds": [
+        "img-degenerative-spine"
+      ]
+    },
+    {
+      "asset": "toacs-spinemri.json",
+      "stationId": "SV-TOACS-SPINEMRI-007",
+      "conditionIds": [
+        "img-cauda-equina"
+      ]
+    },
+    {
+      "asset": "toacs-spinemri.json",
+      "stationId": "SV-TOACS-SPINEMRI-008",
+      "conditionIds": [
+        "neuro-compressive-myelopathy"
+      ]
+    },
+    {
+      "asset": "toacs-spinemri.json",
+      "stationId": "SV-TOACS-SPINEMRI-009",
+      "conditionIds": [
+        "img-spinal-fracture"
+      ]
+    },
+    {
+      "asset": "toacs-spinemri.json",
+      "stationId": "SV-TOACS-SPINEMRI-010",
+      "conditionIds": [
+        "img-ependymoma"
+      ]
+    },
+    {
+      "asset": "toacs-skull.json",
+      "stationId": "SV-TOACS-SK-001",
+      "conditionIds": [
+        "img-paget"
+      ]
+    },
+    {
+      "asset": "toacs-skull.json",
+      "stationId": "SV-TOACS-SK-004",
+      "conditionIds": [
+        "img-beta-thalassaemia"
+      ]
+    },
+    {
+      "asset": "toacs-skull.json",
+      "stationId": "SV-TOACS-SK-005",
+      "conditionIds": [
+        "img-acromegaly"
+      ]
+    },
+    {
+      "asset": "toacs-skull.json",
+      "stationId": "SV-TOACS-SK-006",
+      "conditionIds": [
+        "img-osteopetrosis"
+      ]
+    },
+    {
+      "asset": "toacs-skull.json",
+      "stationId": "SV-TOACS-SK-007",
+      "conditionIds": [
+        "img-cleidocranial-dysplasia"
+      ]
+    },
+    {
+      "asset": "toacs-skull.json",
+      "stationId": "SV-TOACS-SK-008",
+      "conditionIds": [
+        "img-langerhans-bone"
+      ]
+    },
+    {
+      "asset": "toacs-skull.json",
+      "stationId": "SV-TOACS-SK-009",
+      "conditionIds": [
+        "img-osteogenesis-imperfecta"
+      ]
+    },
+    {
+      "asset": "toacs-skull.json",
+      "stationId": "SV-TOACS-SK-010",
+      "conditionIds": [
+        "img-ossifying-fibroma"
+      ]
+    },
+    {
+      "asset": "toacs-spine.json",
+      "stationId": "SV-TOACS-SPINE-001",
+      "conditionIds": [
+        "img-degenerative-spine"
+      ]
+    },
+    {
+      "asset": "toacs-spine.json",
+      "stationId": "SV-TOACS-SPINE-002",
+      "conditionIds": [
+        "img-degenerative-spine"
+      ]
+    },
+    {
+      "asset": "toacs-spine.json",
+      "stationId": "SV-TOACS-SPINE-004",
+      "conditionIds": [
+        "img-ankylosing-spondylitis"
+      ]
+    },
+    {
+      "asset": "toacs-spine.json",
+      "stationId": "SV-TOACS-SPINE-005",
+      "conditionIds": [
+        "img-osteoporosis"
+      ]
+    },
+    {
+      "asset": "toacs-spine.json",
+      "stationId": "SV-TOACS-SPINE-006",
+      "conditionIds": [
+        "img-degenerative-spine"
+      ]
+    },
+    {
+      "asset": "toacs-spine.json",
+      "stationId": "SV-TOACS-SPINE-007",
+      "conditionIds": [
+        "img-dish"
+      ]
+    },
+    {
+      "asset": "toacs-spine.json",
+      "stationId": "SV-TOACS-SPINE-009",
+      "conditionIds": [
+        "img-degenerative-spine"
+      ]
+    },
+    {
+      "asset": "toacs-spine.json",
+      "stationId": "SV-TOACS-SPINE-010",
+      "conditionIds": [
+        "img-spinal-fracture"
+      ]
+    },
+    {
+      "asset": "toacs-hands.json",
+      "stationId": "SV-TOACS-HANDS-003",
+      "conditionIds": [
+        "img-psoriatic-arthritis"
+      ]
+    },
+    {
+      "asset": "toacs-hands.json",
+      "stationId": "SV-TOACS-HANDS-007",
+      "conditionIds": [
+        "img-cppd"
+      ]
+    },
+    {
+      "asset": "toacs-hands.json",
+      "stationId": "SV-TOACS-HANDS-010",
+      "conditionIds": [
+        "img-acromegaly"
+      ]
+    },
+    {
+      "asset": "toacs-brainct.json",
+      "stationId": "SV-TOACS-CT-003",
+      "conditionIds": [
+        "img-sah"
+      ]
+    },
+    {
+      "asset": "toacs-brainct.json",
+      "stationId": "SV-TOACS-CT-004",
+      "conditionIds": [
+        "img-cvt"
+      ]
+    },
+    {
+      "asset": "toacs-brainct.json",
+      "stationId": "SV-TOACS-CT-006",
+      "conditionIds": [
+        "neuro-ischaemic-stroke"
+      ]
+    },
+    {
+      "asset": "toacs-brainct.json",
+      "stationId": "SV-TOACS-CT-007",
+      "conditionIds": [
+        "img-toxoplasmosis"
+      ]
+    },
+    {
+      "asset": "toacs-brainct.json",
+      "stationId": "SV-TOACS-CT-009",
+      "conditionIds": [
+        "neuro-brain-abscess"
+      ]
+    },
+    {
+      "asset": "toacs-brainct.json",
+      "stationId": "SV-TOACS-CT-011",
+      "conditionIds": [
+        "img-ich"
+      ]
+    },
+    {
+      "asset": "toacs-brainmri.json",
+      "stationId": "SV-TOACS-BRAINMRI-001",
+      "conditionIds": [
+        "neuro-ischaemic-stroke"
+      ]
+    },
+    {
+      "asset": "toacs-brainmri.json",
+      "stationId": "SV-TOACS-BRAINMRI-002",
+      "conditionIds": [
+        "neuro-ischaemic-stroke"
+      ]
+    },
+    {
+      "asset": "toacs-brainmri.json",
+      "stationId": "SV-TOACS-BRAINMRI-007",
+      "conditionIds": [
+        "neuro-brain-abscess"
+      ]
+    },
+    {
+      "asset": "toacs-brainmri.json",
+      "stationId": "SV-TOACS-BRAINMRI-008",
+      "conditionIds": [
+        "neuro-ms"
+      ]
+    },
+    {
+      "asset": "toacs-brainmri.json",
+      "stationId": "SV-TOACS-BRAINMRI-009",
+      "conditionIds": [
+        "img-pres"
+      ]
+    },
+    {
+      "asset": "toacs-brainmri.json",
+      "stationId": "SV-TOACS-BRAINMRI-010",
+      "conditionIds": [
+        "tb-tuberculoma"
+      ]
+    },
+    {
+      "asset": "toacs-spinemri.json",
+      "stationId": "SV-TOACS-SPINEMRI-001",
+      "conditionIds": [
+        "tb-spinal"
+      ]
+    },
+    {
+      "asset": "toacs-skull.json",
+      "stationId": "SV-TOACS-SK-002",
+      "conditionIds": [
+        "hem-myeloma"
+      ]
+    },
+    {
+      "asset": "toacs-skull.json",
+      "stationId": "SV-TOACS-SK-003",
+      "conditionIds": [
+        "img-primary-hyperparathyroidism"
+      ]
+    },
+    {
+      "asset": "toacs-spine.json",
+      "stationId": "SV-TOACS-SPINE-003",
+      "conditionIds": [
+        "rheum-osteonecrosis"
+      ]
+    },
+    {
+      "asset": "toacs-spine.json",
+      "stationId": "SV-TOACS-SPINE-008",
+      "conditionIds": [
+        "osteoarthritis"
+      ]
+    },
+    {
+      "asset": "toacs-hands.json",
+      "stationId": "SV-TOACS-HANDS-001",
+      "conditionIds": [
+        "rheum-ra"
+      ]
+    },
+    {
+      "asset": "toacs-hands.json",
+      "stationId": "SV-TOACS-HANDS-002",
+      "conditionIds": [
+        "rheum-ra"
+      ]
+    },
+    {
+      "asset": "toacs-hands.json",
+      "stationId": "SV-TOACS-HANDS-004",
+      "conditionIds": [
+        "img-chronic-gout"
+      ]
+    },
+    {
+      "asset": "toacs-hands.json",
+      "stationId": "SV-TOACS-HANDS-005",
+      "conditionIds": [
+        "img-primary-hyperparathyroidism"
+      ]
+    },
+    {
+      "asset": "toacs-hands.json",
+      "stationId": "SV-TOACS-HANDS-006",
+      "conditionIds": [
+        "osteoarthritis"
+      ]
+    },
+    {
+      "asset": "toacs-hands.json",
+      "stationId": "SV-TOACS-HANDS-008",
+      "conditionIds": [
+        "rheum-sle"
+      ]
+    },
+    {
+      "asset": "toacs-hands.json",
+      "stationId": "SV-TOACS-HANDS-009",
+      "conditionIds": [
+        "rheum-systemic-sclerosis"
+      ]
+    }
+  ]
+}

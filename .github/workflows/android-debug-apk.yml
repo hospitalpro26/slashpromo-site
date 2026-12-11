@@ -56,6 +56,10 @@ jobs:
             https://github.com/hospitalpro26/slashpromo-site/releases/download/android-42/slashpromo-release.apk \
             --output "$RUNNER_TEMP/approved-xray-source.apk"
           python scripts/extract-released-xray-pack.py "$RUNNER_TEMP/approved-xray-source.apk"
+      - name: Verify adult drug reference and TOACS coverage
+        run: |
+          python scripts/test-drugs-reference.py
+          python scripts/test-drugs-toacs-coverage.py
       - name: Build separate ZIP downloads and signed-APK catalog
         id: study-packs
         run: |

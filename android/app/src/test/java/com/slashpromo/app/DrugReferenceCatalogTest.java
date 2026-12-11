@@ -92,6 +92,25 @@ public class DrugReferenceCatalogTest {
         }
     }
 
+    @Test public void procedureLedConditionNeedsAnExplicitPlanAndRemainsSearchable() throws Exception {
+        JSONObject data = sourceData();
+        JSONObject condition = data.getJSONArray("conditions").getJSONObject(0);
+        String id = condition.getString("id");
+        condition.put("regimens", new JSONArray());
+        condition.remove("nonDrugManagement");
+        rejects(data, "Missing nonDrugManagement");
+        condition.put("nonDrugManagement", 123);
+        rejects(data, "Missing nonDrugManagement");
+        condition.put("nonDrugManagement", " ");
+        rejects(data, "Missing nonDrugManagement");
+        condition.put("nonDrugManagement", "Urgent specialist assessment for definitive procedural treatment; stabilize and monitor while arranging transfer.");
+        DrugReferenceCatalog catalog = new DrugReferenceCatalog(data);
+        assertContains(catalog.search(condition.getString("name"), "conditions"), id);
+        assertContains(catalog.conditionsForSystem(condition.getString("systemId")), id);
+        assertEquals(0, catalog.condition(id).getJSONArray("regimens").length());
+        assertTrue(catalog.condition(id).getString("nonDrugManagement").contains("procedural treatment"));
+    }
+
     private static void rejects(JSONObject data, String reason) {
         try { new DrugReferenceCatalog(data); fail("Invalid reference must be rejected: " + reason); }
         catch (JSONException expected) { assertEquals(reason, expected.getMessage()); }

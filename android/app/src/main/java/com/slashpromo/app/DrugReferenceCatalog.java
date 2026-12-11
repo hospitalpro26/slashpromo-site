@@ -57,7 +57,13 @@ final class DrugReferenceCatalog {
             if (!systemIds.contains(condition.getString("systemId"))) throw new JSONException("Unknown system");
             checkSources(condition, sourceIds);
             JSONArray regimens = condition.getJSONArray("regimens");
-            if (regimens.length() == 0) throw new JSONException("Condition without treatment");
+            // Some diagnoses require a procedure, supportive care or a specialist-selected
+            // protocol. Do not invent a medication merely to make a condition navigable.
+            if (regimens.length() == 0 || condition.has("nonDrugManagement")) {
+                Object management = condition.opt("nonDrugManagement");
+                if (!(management instanceof String) || ((String) management).trim().isEmpty())
+                    throw new JSONException("Missing nonDrugManagement");
+            }
             for (int j = 0; j < regimens.length(); j++) {
                 JSONObject regimen = regimens.getJSONObject(j);
                 if (!drugIds.contains(regimen.getString("drugId"))) throw new JSONException("Unknown medication");

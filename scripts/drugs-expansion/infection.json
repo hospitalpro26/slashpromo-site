@@ -1,0 +1,3181 @@
+{
+  "systems": [],
+  "sources": [
+    {
+      "id": "inf-msf-enteric",
+      "title": "MSF: enteric fever treatment",
+      "url": "https://medicalguidelines.msf.org/en/viewport/CG/english/enteric-typhoid-and-paratyphoid-fevers-16689926.html"
+    },
+    {
+      "id": "inf-msf-azithro",
+      "title": "MSF: azithromycin",
+      "url": "https://medicalguidelines.msf.org/en/viewport/EssDr/english/azithromycin-oral-16685286.html"
+    },
+    {
+      "id": "inf-msf-ceftriaxone",
+      "title": "MSF: ceftriaxone injection",
+      "url": "https://medicalguidelines.msf.org/en/viewport/EssDr/english/ceftriaxone-injectable-16682532.html"
+    },
+    {
+      "id": "inf-msf-dengue",
+      "title": "MSF: dengue clinical management",
+      "url": "https://medicalguidelines.msf.org/en/viewport/CG/english/dengue-16690007.html"
+    },
+    {
+      "id": "inf-cdc-dengue",
+      "title": "CDC: clinical care of dengue",
+      "url": "https://www.cdc.gov/dengue/hcp/clinical-care/index.html"
+    },
+    {
+      "id": "inf-msf-paracetamol",
+      "title": "MSF: oral paracetamol",
+      "url": "https://medicalguidelines.msf.org/en/viewport/EssDr/english/paracetamol-acetaminophen-oral-16684400.html"
+    },
+    {
+      "id": "inf-ecmm-mucor",
+      "title": "ECMM/MSG global mucormycosis guideline",
+      "url": "https://www.ecmm.info/wp-content/uploads/Cornely-TLID-2019-Global-guideline-for-the-diagnosis-and-management-of-mucormycosis-an-initiative-of-the-ECMM-in-cooperation-with-theMSG-ERC_OC.pdf"
+    },
+    {
+      "id": "inf-ampho-smpc",
+      "title": "Liposomal amphotericin B: UK product information",
+      "url": "https://www.medicines.org.uk/emc/product/1022/smpc"
+    },
+    {
+      "id": "inf-isavu-smpc",
+      "title": "Isavuconazole: UK product information",
+      "url": "https://www.medicines.org.uk/emc/product/5069/smpc"
+    },
+    {
+      "id": "inf-msf-al",
+      "title": "MSF: artemether/lumefantrine, June 2026 revision",
+      "url": "https://medicalguidelines.msf.org/en/viewport/EssDr/english/artemether-lumefantrine-al-oral-16685143.html"
+    },
+    {
+      "id": "inf-cdc-malaria",
+      "title": "CDC: malaria treatment tables (US guidance)",
+      "url": "https://www.cdc.gov/malaria/hcp/clinical-guidance/malaria-treatment-tables.html"
+    },
+    {
+      "id": "inf-cdc-artesunate",
+      "title": "CDC: severe malaria treatment",
+      "url": "https://www.cdc.gov/malaria/hcp/clinical-guidance/iv-artesunate-us.html"
+    },
+    {
+      "id": "inf-msf-artesunate",
+      "title": "MSF: injectable artesunate",
+      "url": "https://medicalguidelines.msf.org/en/viewport/EssDr/english/artesunate-injectable-16682465.html"
+    },
+    {
+      "id": "inf-drap-artesunate",
+      "title": "Pakistan DRAP: artesunate product information",
+      "url": "https://eapp.dra.gov.pk/smpcView.php?application_trackingNumber=W59-PNJ-852V"
+    },
+    {
+      "id": "inf-esc-ie",
+      "title": "ESC 2023: infective endocarditis guideline",
+      "url": "https://academic.oup.com/eurheartj/article/44/39/3948/7243107"
+    },
+    {
+      "id": "inf-cdc-arf",
+      "title": "CDC: acute rheumatic fever",
+      "url": "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/acute-rheumatic-fever.html"
+    },
+    {
+      "id": "inf-msf-bpg",
+      "title": "MSF: benzathine benzylpenicillin injection",
+      "url": "https://medicalguidelines.msf.org/en/viewport/EssDr/english/benzathine-benzylpenicillin-injectable-16682488.html"
+    },
+    {
+      "id": "tb-who-doses",
+      "title": "WHO: first-line adult TB doses, Table 3.1",
+      "url": "https://iris.who.int/bitstream/handle/10665/44165/9789241547833_eng.pdf"
+    },
+    {
+      "id": "tb-canada-treatment",
+      "title": "Public Health Agency of Canada: TB treatment and adult doses",
+      "url": "https://www.canada.ca/en/public-health/services/diseases/tuberculosis/health-professionals/canadian-tuberculosis-standards/treatment-tuberculosis-disease.html"
+    },
+    {
+      "id": "tb-who-eptb",
+      "title": "WHO: treatment of extrapulmonary tuberculosis",
+      "url": "https://tbksp.who.int/en/node/3024"
+    },
+    {
+      "id": "tb-msf-regimens",
+      "title": "MSF: conventional drug-susceptible TB regimens",
+      "url": "https://medicalguidelines.msf.org/en/viewport/TUB/english/9-2-special-situations-20321998.html"
+    },
+    {
+      "id": "tb-msf-isoniazid",
+      "title": "MSF: isoniazid standard dose",
+      "url": "https://medicalguidelines.msf.org/en/viewport/EssDr/english/isoniazid-h-oral-16683911.html"
+    },
+    {
+      "id": "tb-msf-rifampicin",
+      "title": "MSF: rifampicin",
+      "url": "https://medicalguidelines.msf.org/en/viewport/EssDr/english/rifampicin-r-oral-16684593.html"
+    },
+    {
+      "id": "tb-msf-pyrazinamide",
+      "title": "MSF: pyrazinamide",
+      "url": "https://medicalguidelines.msf.org/en/viewport/EssDr/english/pyrazinamide-z-oral-16684524.html"
+    },
+    {
+      "id": "tb-msf-ethambutol",
+      "title": "MSF: ethambutol",
+      "url": "https://medicalguidelines.msf.org/en/viewport/EssDr/english/ethambutol-e-oral-16683637.html"
+    },
+    {
+      "id": "tb-msf-adjuncts",
+      "title": "MSF: adjunctive therapy in tuberculosis",
+      "url": "https://medicalguidelines.msf.org/en/viewport/TUB/english/9-5-management-of-adverse-effects-in-patients-on-first-line-regimens-20322390.html"
+    },
+    {
+      "id": "tb-msf-special",
+      "title": "MSF: TB in pregnancy, renal disease and other special situations",
+      "url": "https://medicalguidelines.msf.org/en/viewport/TUB/english/9-4-follow-up-for-patients-treated-with-first-line-regimens-20322013.html"
+    },
+    {
+      "id": "tb-cdc-ltbi",
+      "title": "CDC: latent TB infection treatment",
+      "url": "https://www.cdc.gov/tb/hcp/treatment/latent-tuberculosis-infection.html"
+    },
+    {
+      "id": "tb-who-dr-2026",
+      "title": "WHO: September 2026 drug-resistant TB treatment update",
+      "url": "https://www.who.int/news/item/30-09-2026-who-updates-guidelines-on-drug-resistant-tuberculosis-and-palliative-care"
+    },
+    {
+      "id": "tb-msf-iris",
+      "title": "MSF: TB-associated immune reconstitution inflammatory syndrome",
+      "url": "https://medicalguidelines.msf.org/en/viewport/TUB/english/12-5-drug-interactions-20322648.html"
+    },
+    {
+      "id": "inf-dexamethasone-label",
+      "title": "DailyMed: dexamethasone sodium phosphate",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d21f3055-8a8a-4797-93e2-c8f582cbdae1"
+    },
+    {
+      "id": "inf-ie-consensus",
+      "title": "WikiGuidelines 2023: adult infective endocarditis consensus",
+      "url": "https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2807791"
+    },
+    {
+      "id": "inf-nnuh-ie",
+      "title": "Norfolk and Norwich NHS: adult endocarditis antibiotic guideline",
+      "url": "https://www.nnuh.nhs.uk/publication/download/joint-trust-guideline-for-the-antibiotic-treatment-of-infective-endocarditis-ie-in-adults-jcg0006-v4-1/"
+    },
+    {
+      "id": "inf-cefazolin-smpc",
+      "title": "Cefazolin: UK product information",
+      "url": "https://www.medicines.org.uk/emc/product/102464/smpc"
+    },
+    {
+      "id": "inf-ampicillin-smpc",
+      "title": "Ampicillin injection: UK product information",
+      "url": "https://www.medicines.org.uk/emc/product/12892/smpc"
+    },
+    {
+      "id": "inf-primaquine-label",
+      "title": "Sanofi: primaquine phosphate prescribing information",
+      "url": "https://products.sanofi.us/primaquine/primaquine.pdf"
+    },
+    {
+      "id": "inf-cdc-radical-cure",
+      "title": "CDC: uncomplicated malaria and anti-relapse treatment",
+      "url": "https://www.cdc.gov/malaria/hcp/clinical-guidance/treatment-of-uncomplicated-malaria.html"
+    }
+  ],
+  "drugs": [
+    {
+      "id": "azithromycin",
+      "name": "Azithromycin",
+      "drugClass": "Macrolide antibiotic",
+      "summary": "Susceptibility-guided enteric fever option.",
+      "contraindications": "Macrolide allergy; severe hepatic impairment.",
+      "interactions": "QT-prolonging medicines; digoxin; separate aluminium/magnesium antacids by 2 hours.",
+      "renal": "Assess QT/electrolyte risk in renal disease.",
+      "hepatic": "Avoid severe impairment; stop and evaluate jaundice.",
+      "pregnancy": "Can be used when indicated in pregnancy/breastfeeding.",
+      "monitoring": "Clinical response, liver injury, QT risk, diarrhoea.",
+      "sourceIds": [
+        "inf-msf-azithro"
+      ]
+    },
+    {
+      "id": "ceftriaxone",
+      "name": "Ceftriaxone",
+      "drugClass": "Third-generation cephalosporin",
+      "summary": "Selected susceptible invasive infections.",
+      "contraindications": "Serious cephalosporin/beta-lactam allergy.",
+      "interactions": "Do not mix with calcium-containing IV solutions; review anticoagulation.",
+      "renal": "Review severe renal impairment, particularly with hepatic dysfunction; dose may need restriction.",
+      "hepatic": "Monitor with substantial liver disease.",
+      "pregnancy": "May be used when indicated.",
+      "monitoring": "Cultures, renal/liver function, CBC, biliary symptoms and diarrhoea.",
+      "sourceIds": [
+        "inf-msf-ceftriaxone"
+      ]
+    },
+    {
+      "id": "paracetamol",
+      "name": "Paracetamol (acetaminophen)",
+      "drugClass": "Analgesic / antipyretic",
+      "summary": "Fever and pain; dengue uses a lower dose ceiling.",
+      "contraindications": "Severe active liver disease; accidental duplication of combination products.",
+      "interactions": "Alcohol and other hepatotoxic medicines; prolonged regular use can affect warfarin.",
+      "renal": "Consider longer intervals in severe impairment; confirm local label.",
+      "hepatic": "Reduce or avoid according to hepatic function; avoid in dengue with markedly raised transaminases.",
+      "pregnancy": "Usual antipyretic option when needed; use the minimum effective exposure.",
+      "monitoring": "Total daily intake, liver function when indicated and persistent fever.",
+      "sourceIds": [
+        "inf-msf-paracetamol",
+        "inf-msf-dengue"
+      ]
+    },
+    {
+      "id": "liposomal-amphotericin-b",
+      "name": "Liposomal amphotericin B",
+      "drugClass": "Polyene antifungal",
+      "summary": "Invasive mucormycosis; formulation-specific dosing.",
+      "contraindications": "Hypersensitivity to formulation; other amphotericin preparations are not dose-equivalent.",
+      "interactions": "Other nephrotoxins; diuretics and steroids worsen potassium loss; digoxin toxicity risk.",
+      "renal": "Frequent creatinine/electrolyte review; reassess toxicity and alternative treatment.",
+      "hepatic": "Monitor liver chemistry.",
+      "pregnancy": "Use for severe infection after benefit-risk assessment.",
+      "monitoring": "Creatinine, potassium, magnesium, CBC, LFTs and infusion reactions.",
+      "sourceIds": [
+        "inf-ampho-smpc"
+      ]
+    },
+    {
+      "id": "isavuconazole",
+      "name": "Isavuconazole",
+      "drugClass": "Triazole antifungal",
+      "summary": "Specialist alternative or continuation treatment for mucormycosis.",
+      "contraindications": "Familial short-QT syndrome; major interacting CYP3A4 inhibitors/inducers.",
+      "interactions": "Rifampicin and strong CYP3A4 inducers; check immunosuppressant levels.",
+      "renal": "No adult renal adjustment, including end-stage disease.",
+      "hepatic": "No adjustment in Child-Pugh A/B; severe impairment requires explicit benefit-risk review.",
+      "pregnancy": "Avoid except life-threatening infection when benefit outweighs fetal risk; discontinue breastfeeding.",
+      "monitoring": "Liver chemistry, interactions and infusion reactions.",
+      "sourceIds": [
+        "inf-isavu-smpc"
+      ]
+    },
+    {
+      "id": "artemether-lumefantrine",
+      "name": "Artemether / lumefantrine",
+      "drugClass": "Artemisinin combination antimalarial",
+      "summary": "Oral uncomplicated malaria treatment; duration depends on guideline and species.",
+      "contraindications": "Not a substitute for parenteral treatment of severe malaria.",
+      "interactions": "QT-prolonging drugs and major enzyme inducers; review all interacting medicines.",
+      "renal": "Caution with renal disease and electrolyte disturbance.",
+      "hepatic": "Caution in hepatic impairment.",
+      "pregnancy": "Can be used in pregnancy and breastfeeding when indicated.",
+      "monitoring": "Parasite clearance, oral tolerance, recurrence and QT risk.",
+      "sourceIds": [
+        "inf-msf-al",
+        "inf-cdc-malaria"
+      ]
+    },
+    {
+      "id": "artesunate",
+      "name": "Artesunate (parenteral)",
+      "drugClass": "Artemisinin antimalarial",
+      "summary": "Emergency treatment of severe malaria.",
+      "contraindications": "Known artemisinin allergy; preparation differs between formulations.",
+      "interactions": "Review other antimalarials and use a complete follow-on combination regimen.",
+      "renal": "No routine dose adjustment; monitor malaria-related AKI.",
+      "hepatic": "No routine adjustment; monitor disease-related organ dysfunction.",
+      "pregnancy": "Treat severe malaria promptly in pregnancy; appropriate in breastfeeding.",
+      "monitoring": "Parasitaemia, glucose, organ function, CBC and delayed haemolysis after recovery.",
+      "sourceIds": [
+        "inf-drap-artesunate",
+        "inf-msf-artesunate",
+        "inf-cdc-artesunate"
+      ]
+    },
+    {
+      "id": "benzathine-benzylpenicillin",
+      "name": "Benzathine benzylpenicillin (penicillin G)",
+      "drugClass": "Long-acting penicillin",
+      "summary": "Streptococcal eradication and rheumatic-fever prophylaxis.",
+      "contraindications": "Penicillin allergy; NEVER give intravenously.",
+      "interactions": "Review beta-lactam hypersensitivity and other medicines before injection.",
+      "renal": "Review dose in substantial renal impairment.",
+      "hepatic": "No specific routine adjustment; assess combined organ disease.",
+      "pregnancy": "Usable when indicated.",
+      "monitoring": "Anaphylaxis preparedness, injection site, adherence to prophylaxis.",
+      "sourceIds": [
+        "inf-msf-bpg"
+      ]
+    },
+    {
+      "id": "isoniazid",
+      "name": "Isoniazid",
+      "drugClass": "First-line antituberculosis agent",
+      "summary": "Part of combination active-TB treatment; selected preventive regimens.",
+      "contraindications": "Severe hepatic impairment; previous severe isoniazid reaction.",
+      "interactions": "Phenytoin/carbamazepine and warfarin toxicity; alcohol increases liver risk.",
+      "renal": "Usually no routine adjustment; neuropathy risk increases.",
+      "hepatic": "Avoid severe disease; promptly investigate hepatitis symptoms.",
+      "pregnancy": "Usable with pyridoxine supplementation.",
+      "monitoring": "Hepatitis symptoms/LFTs when indicated, neuropathy and adherence.",
+      "sourceIds": [
+        "tb-msf-isoniazid",
+        "tb-msf-special"
+      ]
+    },
+    {
+      "id": "rifampicin",
+      "name": "Rifampicin (rifampin)",
+      "drugClass": "Rifamycin antibiotic",
+      "summary": "Core combination drug for susceptible TB.",
+      "contraindications": "Severe hypersensitivity; major contraindicated interacting drugs.",
+      "interactions": "Potent enzyme inducer: oral contraceptives, anticoagulants, antiretrovirals, azoles, steroids and transplant drugs.",
+      "renal": "Usual dose often retained; review renal injury or hypersensitivity.",
+      "hepatic": "Assess hepatitis; monitor liver disease.",
+      "pregnancy": "Can be used; assess maternal/neonatal vitamin K needs near delivery.",
+      "monitoring": "Liver chemistry, CBC when indicated, interactions; orange secretions are expected.",
+      "sourceIds": [
+        "tb-msf-rifampicin"
+      ]
+    },
+    {
+      "id": "pyrazinamide",
+      "name": "Pyrazinamide",
+      "drugClass": "First-line antituberculosis agent",
+      "summary": "Intensive-phase component of susceptible TB treatment.",
+      "contraindications": "Severe hepatic impairment, severe gout or hypersensitivity.",
+      "interactions": "Additive hepatotoxicity; review urate-lowering therapy.",
+      "renal": "CrCl below 30 mL/min/dialysis requires specialist interval adjustment.",
+      "hepatic": "High hepatotoxicity risk; avoid severe disease.",
+      "pregnancy": "Used in standard WHO/MSF regimens when indicated.",
+      "monitoring": "LFTs, arthralgia/gout and adherence.",
+      "sourceIds": [
+        "tb-msf-pyrazinamide",
+        "tb-msf-special"
+      ]
+    },
+    {
+      "id": "ethambutol",
+      "name": "Ethambutol",
+      "drugClass": "First-line antituberculosis agent",
+      "summary": "Initial protection against unrecognized resistance.",
+      "contraindications": "Pre-existing optic neuritis; assess ability to report visual symptoms.",
+      "interactions": "Review antacids and concurrent neurotoxic/ocular-toxic medicines.",
+      "renal": "Renally cleared; CrCl below 30/dialysis requires interval adjustment and closer vision monitoring.",
+      "hepatic": "Usually less hepatotoxic; assess whole regimen.",
+      "pregnancy": "Usable in conventional TB regimens.",
+      "monitoring": "Baseline and serial visual acuity/colour vision, renal function; stop and assess new visual symptoms.",
+      "sourceIds": [
+        "tb-msf-ethambutol",
+        "tb-msf-special"
+      ]
+    },
+    {
+      "id": "pyridoxine",
+      "name": "Pyridoxine (vitamin B6)",
+      "drugClass": "Vitamin",
+      "summary": "Prevention of isoniazid-associated neuropathy in at-risk adults.",
+      "contraindications": "Hypersensitivity; excessive prolonged doses may themselves cause neuropathy.",
+      "interactions": "Review levodopa without a decarboxylase inhibitor.",
+      "renal": "Supplementation particularly relevant in renal disease.",
+      "hepatic": "Supplementation relevant in chronic liver disease; avoid excessive doses.",
+      "pregnancy": "Indicated with isoniazid in pregnancy/breastfeeding.",
+      "monitoring": "Neuropathic symptoms; total supplement intake.",
+      "sourceIds": [
+        "tb-msf-isoniazid"
+      ]
+    },
+    {
+      "id": "dexamethasone",
+      "name": "Dexamethasone",
+      "drugClass": "Glucocorticoid",
+      "summary": "Adjunct in TB meningitis alongside effective antimicrobial therapy.",
+      "contraindications": "Untreated systemic infection unless specifically treated; avoid live vaccines at immunosuppressive doses.",
+      "interactions": "Rifampicin reduces steroid exposure; NSAIDs increase GI risk; review glucose medicines.",
+      "renal": "Monitor fluid balance and electrolytes.",
+      "hepatic": "Individualize in advanced disease.",
+      "pregnancy": "Use only after indication-specific benefit-risk assessment.",
+      "monitoring": "Glucose, infection, BP, mental state, GI symptoms and adrenal suppression; taper prolonged courses.",
+      "sourceIds": [
+        "inf-dexamethasone-label"
+      ]
+    },
+    {
+      "id": "cefazolin",
+      "name": "Cefazolin",
+      "drugClass": "First-generation cephalosporin",
+      "summary": "Targeted susceptible staphylococcal infection.",
+      "contraindications": "Serious cephalosporin allergy; review severe beta-lactam reactions.",
+      "interactions": "Probenecid; anticoagulants; concurrent nephrotoxins.",
+      "renal": "Reduce maintenance exposure according to CrCl; monitor for neurotoxicity.",
+      "hepatic": "Assess severe combined organ dysfunction.",
+      "pregnancy": "Use when benefits justify treatment; assess infant GI effects with breastfeeding.",
+      "monitoring": "Renal function, CBC, liver tests, coagulation with prolonged therapy.",
+      "sourceIds": [
+        "inf-cefazolin-smpc"
+      ]
+    },
+    {
+      "id": "ampicillin",
+      "name": "Ampicillin (injection)",
+      "drugClass": "Aminopenicillin",
+      "summary": "Susceptibility-guided combination treatment for enterococcal endocarditis.",
+      "contraindications": "Penicillin hypersensitivity; avoid in infectious mononucleosis.",
+      "interactions": "Probenecid, allopurinol and anticoagulants; check IV compatibility.",
+      "renal": "Reduce dose or extend interval in renal impairment.",
+      "hepatic": "Monitor during prolonged treatment.",
+      "pregnancy": "May be used when indicated after benefit-risk assessment.",
+      "monitoring": "Renal function, CBC/LFTs, hypersensitivity and diarrhoea.",
+      "sourceIds": [
+        "inf-ampicillin-smpc"
+      ]
+    },
+    {
+      "id": "primaquine",
+      "name": "Primaquine",
+      "drugClass": "8-aminoquinoline antimalarial",
+      "summary": "Radical cure of vivax/ovale hypnozoites; dose expressed as BASE.",
+      "contraindications": "Pregnancy; G6PD deficiency or unknown status for standard daily regimen; breastfeeding unless infant eligibility/G6PD status confirmed.",
+      "interactions": "Other haemolytic/methemoglobin-forming agents; QT-prolonging drugs and CYP2D6 inhibitors.",
+      "renal": "Limited repeated-dose data in severe impairment; specialist review.",
+      "hepatic": "Repeated-dose data limited; specialist review in significant impairment.",
+      "pregnancy": "Contraindicated in pregnancy; confirm breastfeeding infant G6PD status and local policy.",
+      "monitoring": "Quantitative G6PD before treatment; baseline/follow-up CBC; stop for dark urine, jaundice or dyspnoea.",
+      "sourceIds": [
+        "inf-primaquine-label",
+        "inf-cdc-radical-cure"
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "id": "infect-enteric",
+      "name": "Enteric fever (typhoid / paratyphoid)",
+      "systemId": "infectious",
+      "aliases": [
+        "typhoid",
+        "paratyphoid",
+        "Salmonella Typhi",
+        "XDR typhoid"
+      ],
+      "overview": "Treat according to cultures, severity and local resistance; ceftriaxone resistance is especially relevant in Pakistan.",
+      "approach": [
+        "Obtain blood cultures and susceptibility before antibiotics when feasible without delaying resuscitation.",
+        "Uncomplicated susceptible infection: oral azithromycin. Severe disease: inpatient IV treatment.",
+        "Suspected ceftriaxone-resistant/XDR severe disease needs infectious-disease-directed meropenem dosing and subsequent susceptibility-guided oral step-down."
+      ],
+      "redFlags": [
+        "Shock, altered consciousness, GI bleeding or peritonitis requires urgent admission."
+      ],
+      "sourceIds": [
+        "inf-msf-enteric"
+      ],
+      "regimens": [
+        {
+          "drugId": "azithromycin",
+          "role": "Uncomplicated infection; susceptibility-guided",
+          "dose": "1 g on day 1, then 500 mg daily on days 2–7",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "7 days",
+          "maxDose": "1 g/day in this regimen",
+          "notes": [
+            "Assess QT risk and response; persistent fever requires reassessment."
+          ],
+          "sourceIds": [
+            "inf-msf-azithro"
+          ]
+        },
+        {
+          "drugId": "ceftriaxone",
+          "role": "Severe disease only if likely susceptible",
+          "dose": "2 g per dose; severe cases may need twice-daily dosing under inpatient protocol",
+          "route": "IV infusion",
+          "frequency": "Every 24 hours; selected severe cases every 12 hours",
+          "duration": "Switch when improving and tolerating oral treatment; total course at least 7 days, individualized",
+          "maxDose": "4 g/day; renal/hepatic restrictions may apply",
+          "notes": [
+            "Avoid relying on this drug for suspected ceftriaxone-resistant/XDR disease."
+          ],
+          "sourceIds": [
+            "inf-msf-enteric",
+            "inf-msf-ceftriaxone"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "infect-dengue",
+      "name": "Dengue with warning signs",
+      "systemId": "infectious",
+      "aliases": [
+        "dengue fever",
+        "severe dengue",
+        "dengue shock"
+      ],
+      "overview": "Supportive care and repeated perfusion/fluid assessment are central; no routine antiviral treatment.",
+      "approach": [
+        "Warning signs warrant inpatient assessment; track urine output, haematocrit, bleeding and perfusion.",
+        "Oral fluids when tolerated; IV isotonic fluid is titrated to clinical state, not platelet count.",
+        "Avoid aspirin/NSAIDs, routine corticosteroids and prophylactic platelet transfusions."
+      ],
+      "redFlags": [
+        "Shock, respiratory distress, major bleeding or organ dysfunction is an emergency."
+      ],
+      "sourceIds": [
+        "inf-cdc-dengue",
+        "inf-msf-dengue"
+      ],
+      "regimens": [
+        {
+          "drugId": "paracetamol",
+          "role": "Cautious fever/pain relief in adults with warning signs",
+          "dose": "500 mg",
+          "route": "Oral",
+          "frequency": "Every 6–8 hours if needed",
+          "duration": "Brief symptomatic use with daily review",
+          "maxDose": "2 g/day in this dengue regimen",
+          "notes": [
+            "Withhold if transaminases are at least 10 times normal; check all combination products."
+          ],
+          "sourceIds": [
+            "inf-msf-dengue"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "infect-mucormycosis",
+      "name": "Rhino-orbital-cerebral mucormycosis",
+      "systemId": "infectious",
+      "aliases": [
+        "mucormycosis",
+        "black fungus",
+        "rhino orbital mucor"
+      ],
+      "overview": "Urgent surgical and infectious-disease management; antifungal therapy alone is insufficient.",
+      "approach": [
+        "Urgent debridement, tissue diagnosis and reversal of hyperglycaemia/acidosis or immunosuppression.",
+        "Begin liposomal amphotericin B promptly; specialist alternative/step-down azole according to response."
+      ],
+      "redFlags": [
+        "Visual loss, ophthalmoplegia, cranial neuropathy or intracranial extension requires emergency care."
+      ],
+      "sourceIds": [
+        "inf-ecmm-mucor"
+      ],
+      "regimens": [
+        {
+          "drugId": "liposomal-amphotericin-b",
+          "role": "Initial treatment",
+          "dose": "5–10 mg/kg/day; CNS disease generally 10 mg/kg/day",
+          "route": "IV infusion",
+          "frequency": "Once daily",
+          "duration": "Often weeks to months; clinical/imaging response and immune recovery determine course",
+          "maxDose": "10 mg/kg/day in cited pathway",
+          "notes": [
+            "Use full selected dose from day 1. Monitor renal function, potassium and magnesium."
+          ],
+          "sourceIds": [
+            "inf-ecmm-mucor"
+          ]
+        },
+        {
+          "drugId": "isavuconazole",
+          "role": "Specialist alternative / continuation when appropriate",
+          "dose": "200 mg isavuconazole every 8 hours for 6 doses, then 200 mg daily",
+          "route": "IV infusion; oral switch when appropriate",
+          "frequency": "Loading every 8 hours; maintenance daily starting 12–24 hours after final loading dose",
+          "duration": "Individualized to response",
+          "maxDose": "600 mg/day during loading; 200 mg/day maintenance",
+          "notes": [
+            "Dose states active isavuconazole, not prodrug salt mass. IV infusion at least 1 hour."
+          ],
+          "sourceIds": [
+            "inf-isavu-smpc"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "infect-malaria",
+      "name": "Malaria — uncomplicated adult infection",
+      "systemId": "infectious",
+      "aliases": [
+        "malaria with haemolysis",
+        "falciparum",
+        "vivax",
+        "ovale"
+      ],
+      "overview": "Confirm species, parasitaemia and severity; haemolysis does not by itself define severe malaria.",
+      "approach": [
+        "Severe disease or inability to take oral therapy needs parenteral artesunate.",
+        "For vivax/ovale, plan radical cure after quantitative G6PD testing and pregnancy review; blood-stage ACT does not eradicate hypnozoites.",
+        "Regional difference: MSF uses 3-day AL; CDC US guidance since August 2026 extends falciparum AL to 5 days. Follow the treating programme and avoid mixing schedules."
+      ],
+      "redFlags": [
+        "Altered consciousness, shock, hypoglycaemia, AKI or respiratory distress requires emergency treatment."
+      ],
+      "sourceIds": [
+        "inf-msf-al",
+        "inf-cdc-malaria"
+      ],
+      "regimens": [
+        {
+          "drugId": "artemether-lumefantrine",
+          "role": "Uncomplicated malaria in adults weighing at least 35 kg — MSF schedule",
+          "dose": "4 tablets of 20 mg/120 mg per dose",
+          "route": "Oral with food or milk",
+          "frequency": "First dose then 8–12 hours later; twice daily on days 2 and 3",
+          "duration": "3 days, 6 doses (MSF); US falciparum protocol differs",
+          "maxDose": "4 tablets per dose; 24 tablets total in this schedule",
+          "notes": [
+            "Use the correct strength. If vomiting prevents absorption, escalate to parenteral treatment."
+          ],
+          "sourceIds": [
+            "inf-msf-al"
+          ]
+        },
+        {
+          "drugId": "primaquine",
+          "role": "Anti-relapse treatment ONLY for confirmed vivax/ovale with suitable G6PD status — CDC regimen",
+          "dose": "30 mg BASE (usually two 15 mg-base tablets)",
+          "route": "Oral with food",
+          "frequency": "Once daily",
+          "duration": "14 days; at 70 kg or above, total dose 6 mg/kg divided into 30 mg/day doses",
+          "maxDose": "30 mg BASE/day in this regimen",
+          "notes": [
+            "Not for pregnancy or untested G6PD status. Product licence and national regimens may differ; use programme-specific radical cure policy."
+          ],
+          "sourceIds": [
+            "inf-cdc-radical-cure",
+            "inf-primaquine-label"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "infect-malaria-severe",
+      "name": "Severe malaria",
+      "systemId": "infectious",
+      "aliases": [
+        "cerebral malaria",
+        "complicated malaria",
+        "blackwater fever"
+      ],
+      "overview": "Parenteral treatment and monitored supportive care; complete an oral combination course afterward.",
+      "approach": [
+        "Treat promptly while confirming parasitaemia; assess glucose, anaemia, renal function and fluid balance.",
+        "Complete oral ACT after initial parenteral treatment and clinical improvement; check current local species-specific regimen."
+      ],
+      "redFlags": [
+        "Cerebral disease, acidosis, shock, pulmonary oedema or other organ failure requires high-acuity care."
+      ],
+      "sourceIds": [
+        "inf-cdc-artesunate",
+        "inf-drap-artesunate"
+      ],
+      "regimens": [
+        {
+          "drugId": "artesunate",
+          "role": "Initial emergency treatment",
+          "dose": "2.4 mg/kg per dose",
+          "route": "IV injection using product-specific reconstitution and rate",
+          "frequency": "At 0, 12 and 24 hours; then once daily if still needed",
+          "duration": "At least 24 hours; switch to full oral ACT when appropriate; maximum 7 days parenteral in cited pathways",
+          "maxDose": "Weight-based 2.4 mg/kg per dose",
+          "notes": [
+            "Arrange follow-up for delayed haemolysis. Different formulations have different preparation steps."
+          ],
+          "sourceIds": [
+            "inf-msf-artesunate",
+            "inf-drap-artesunate"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "infect-endocarditis",
+      "name": "Infective endocarditis",
+      "systemId": "infectious",
+      "aliases": [
+        "IE",
+        "HACEK",
+        "bacterial endocarditis"
+      ],
+      "overview": "Antibiotics depend on organism, susceptibility, valve type and complications; obtain an Endocarditis Team plan.",
+      "approach": [
+        "Collect multiple blood cultures and perform echocardiography.",
+        "Start local empiric IV therapy promptly when unstable; narrow after organism identification.",
+        "Regimens below are organism-specific choices, not a combined prescription. MRSA, culture-negative disease and prosthetic infection require individualized monitored regimens and surgery assessment."
+      ],
+      "redFlags": [
+        "Heart failure, embolic neurological findings, conduction block or persistent sepsis requires urgent specialist care."
+      ],
+      "sourceIds": [
+        "inf-esc-ie",
+        "inf-ie-consensus",
+        "inf-nnuh-ie"
+      ],
+      "regimens": [
+        {
+          "drugId": "ceftriaxone",
+          "role": "Targeted susceptible HACEK endocarditis",
+          "dose": "2 g",
+          "route": "IV infusion",
+          "frequency": "Once daily",
+          "duration": "4 weeks native valve; 6 weeks prosthetic valve",
+          "maxDose": "2 g/day for this targeted regimen",
+          "notes": [
+            "Other pathogens need different regimens; do not extrapolate to MRSA or enterococci."
+          ],
+          "sourceIds": [
+            "inf-esc-ie"
+          ]
+        },
+        {
+          "drugId": "ceftriaxone",
+          "role": "Penicillin-susceptible streptococcal endocarditis (MIC at most 0.125 mg/L)",
+          "dose": "2 g",
+          "route": "IV infusion",
+          "frequency": "Once daily",
+          "duration": "Usually 4 weeks native valve; 6 weeks prosthetic/complicated disease",
+          "maxDose": "2 g/day for this regimen",
+          "notes": [
+            "Confirm organism/MIC; do not apply to staphylococci."
+          ],
+          "sourceIds": [
+            "inf-nnuh-ie"
+          ]
+        },
+        {
+          "drugId": "cefazolin",
+          "role": "Targeted MSSA endocarditis option",
+          "dose": "2 g",
+          "route": "IV infusion",
+          "frequency": "Every 8 hours",
+          "duration": "Typically 4–6 weeks; valve type and complications determine duration",
+          "maxDose": "6 g/day before renal adjustment",
+          "notes": [
+            "Not active against MRSA; ensure beta-lactam allergy assessment."
+          ],
+          "sourceIds": [
+            "inf-ie-consensus",
+            "inf-esc-ie"
+          ]
+        },
+        {
+          "drugId": "ampicillin",
+          "role": "Susceptible E. faecalis endocarditis — combine with ceftriaxone",
+          "dose": "2 g",
+          "route": "IV",
+          "frequency": "Every 4 hours",
+          "duration": "Usually 6 weeks with the paired ceftriaxone regimen",
+          "maxDose": "12 g/day before renal adjustment",
+          "notes": [
+            "Combination choice must be confirmed by microbiology; this is not monotherapy."
+          ],
+          "sourceIds": [
+            "inf-ie-consensus",
+            "inf-esc-ie"
+          ]
+        },
+        {
+          "drugId": "ceftriaxone",
+          "role": "Synergistic partner WITH ampicillin for susceptible E. faecalis",
+          "dose": "2 g",
+          "route": "IV infusion",
+          "frequency": "Every 12 hours",
+          "duration": "Usually 6 weeks with ampicillin",
+          "maxDose": "4 g/day; review severe renal/hepatic impairment",
+          "notes": [
+            "This dose differs from streptococcal/HACEK dosing."
+          ],
+          "sourceIds": [
+            "inf-ie-consensus",
+            "inf-esc-ie"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "infect-rheumatic-fever",
+      "name": "Acute rheumatic fever",
+      "systemId": "infectious",
+      "aliases": [
+        "ARF",
+        "rheumatic carditis",
+        "secondary rheumatic fever prophylaxis"
+      ],
+      "overview": "Eradicate group A streptococci, treat manifestations and prevent recurrence.",
+      "approach": [
+        "Assess carditis with echocardiography; symptomatic anti-inflammatory treatment and heart-failure therapy require individualized review.",
+        "Continue secondary antibiotic prophylaxis for years; duration depends on age, carditis and residual valve disease."
+      ],
+      "redFlags": [
+        "Heart failure or significant carditis requires hospital/cardiology assessment."
+      ],
+      "sourceIds": [
+        "inf-cdc-arf"
+      ],
+      "regimens": [
+        {
+          "drugId": "benzathine-benzylpenicillin",
+          "role": "Streptococcal eradication in adults; subsequent recurrence prevention",
+          "dose": "1.2 million units (900 mg)",
+          "route": "Deep IM ONLY",
+          "frequency": "Single eradication dose; prophylaxis generally every 4 weeks",
+          "duration": "Eradication once; secondary prophylaxis for an individualized multi-year course",
+          "maxDose": "1.2 million units per dose in this indication",
+          "notes": [
+            "Never IV. Some high-risk programmes use 3-week intervals; specialist decision."
+          ],
+          "sourceIds": [
+            "inf-msf-bpg",
+            "inf-cdc-arf"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tb-drug-susceptible",
+      "name": "Tuberculosis — drug-susceptible pulmonary disease",
+      "systemId": "infectious",
+      "aliases": [
+        "pulmonary TB",
+        "primary tuberculosis",
+        "post-primary TB",
+        "smear-negative TB",
+        "HRZE",
+        "tuberculosis overview"
+      ],
+      "overview": "Conventional adult daily combination treatment; confirm susceptibility and use national programme weight bands.",
+      "approach": [
+        "Document molecular testing/culture and resistance risk; provide adherence support and infection control.",
+        "Baseline weight, liver/renal function, HIV testing and visual assessment; monitor symptoms and bacteriological response.",
+        "Adjust the regimen for resistance, intolerance, pregnancy, liver disease or severe renal disease rather than applying these doses automatically."
+      ],
+      "redFlags": [
+        "Respiratory failure, significant haemoptysis, CNS symptoms or severe drug reaction requires urgent review."
+      ],
+      "sourceIds": [
+        "tb-msf-regimens",
+        "tb-msf-special"
+      ],
+      "regimens": [
+        {
+          "drugId": "isoniazid",
+          "role": "H — combination regimen",
+          "dose": "5 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "6 months total: HRZE for 2 months, then HR for 4 months",
+          "maxDose": "300 mg/day",
+          "notes": [
+            "Never use alone for active disease."
+          ],
+          "sourceIds": [
+            "tb-who-doses"
+          ]
+        },
+        {
+          "drugId": "rifampicin",
+          "role": "R — combination regimen",
+          "dose": "10 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "6 months total: HRZE for 2 months, then HR for 4 months",
+          "maxDose": "600 mg/day in conventional WHO reference dosing",
+          "notes": [
+            "Use national weight bands; some specialist protocols differ."
+          ],
+          "sourceIds": [
+            "tb-who-doses"
+          ]
+        },
+        {
+          "drugId": "pyrazinamide",
+          "role": "Z — intensive phase",
+          "dose": "25 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "First 2 months unless specialist plan differs",
+          "maxDose": "2 g/day in cited MSF/Canadian reference",
+          "notes": [
+            "Adjust interval in major renal impairment; review liver disease."
+          ],
+          "sourceIds": [
+            "tb-msf-pyrazinamide",
+            "tb-canada-treatment"
+          ]
+        },
+        {
+          "drugId": "ethambutol",
+          "role": "E — initial regimen pending susceptibility",
+          "dose": "15 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "Usually first 2 months; may stop earlier only after susceptibility and specialist review",
+          "maxDose": "Weight-based; cited Canadian daily ceiling 1.6 g (national weight bands may differ)",
+          "notes": [
+            "Check acuity/colour vision and renal function."
+          ],
+          "sourceIds": [
+            "tb-canada-treatment"
+          ]
+        },
+        {
+          "drugId": "pyridoxine",
+          "role": "Neuropathy prevention when risk factors are present",
+          "dose": "10 mg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "During isoniazid treatment",
+          "maxDose": "10 mg/day for this MSF prophylaxis schedule",
+          "notes": [
+            "Other national protocols use different preventive doses; this is not treatment for established neuropathy."
+          ],
+          "sourceIds": [
+            "tb-msf-isoniazid"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tb-miliary",
+      "name": "Miliary and disseminated tuberculosis",
+      "systemId": "infectious",
+      "aliases": [
+        "Miliary and disseminated TB"
+      ],
+      "overview": "Adult drug-susceptible disease; the full regimen requires site-specific specialist supervision.",
+      "approach": [
+        "Check for CNS, marrow and other organ involvement; disseminated disease may require prolonged treatment.",
+        "Daily HRZE initially for 2 months, followed by HR; duration and adjustments below must be confirmed with the TB programme."
+      ],
+      "redFlags": [
+        "Clinical deterioration, drug-related hepatitis or new neurological/visual symptoms needs urgent reassessment."
+      ],
+      "sourceIds": [
+        "tb-who-eptb",
+        "tb-msf-regimens"
+      ],
+      "regimens": [
+        {
+          "drugId": "isoniazid",
+          "role": "H — combination regimen",
+          "dose": "5 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "6–12 months determined by extent and national programme; exclude CNS involvement",
+          "maxDose": "300 mg/day",
+          "notes": [
+            "Never use alone for active disease."
+          ],
+          "sourceIds": [
+            "tb-who-doses"
+          ]
+        },
+        {
+          "drugId": "rifampicin",
+          "role": "R — combination regimen",
+          "dose": "10 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "6–12 months determined by extent and national programme; exclude CNS involvement",
+          "maxDose": "600 mg/day in conventional WHO reference dosing",
+          "notes": [
+            "Use national weight bands; some specialist protocols differ."
+          ],
+          "sourceIds": [
+            "tb-who-doses"
+          ]
+        },
+        {
+          "drugId": "pyrazinamide",
+          "role": "Z — intensive phase",
+          "dose": "25 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "First 2 months unless specialist plan differs",
+          "maxDose": "2 g/day in cited MSF/Canadian reference",
+          "notes": [
+            "Adjust interval in major renal impairment; review liver disease."
+          ],
+          "sourceIds": [
+            "tb-msf-pyrazinamide",
+            "tb-canada-treatment"
+          ]
+        },
+        {
+          "drugId": "ethambutol",
+          "role": "E — initial regimen pending susceptibility",
+          "dose": "15 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "Usually first 2 months; may stop earlier only after susceptibility and specialist review",
+          "maxDose": "Weight-based; cited Canadian daily ceiling 1.6 g (national weight bands may differ)",
+          "notes": [
+            "Check acuity/colour vision and renal function."
+          ],
+          "sourceIds": [
+            "tb-canada-treatment"
+          ]
+        },
+        {
+          "drugId": "pyridoxine",
+          "role": "Neuropathy prevention when risk factors are present",
+          "dose": "10 mg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "During isoniazid treatment",
+          "maxDose": "10 mg/day for this MSF prophylaxis schedule",
+          "notes": [
+            "Other national protocols use different preventive doses; this is not treatment for established neuropathy."
+          ],
+          "sourceIds": [
+            "tb-msf-isoniazid"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tb-pleural",
+      "name": "Pleural tuberculosis",
+      "systemId": "infectious",
+      "aliases": [
+        "Pleural TB"
+      ],
+      "overview": "Adult drug-susceptible disease; the full regimen requires site-specific specialist supervision.",
+      "approach": [
+        "Pleural sampling and drainage for symptomatic large effusion; exclude empyema.",
+        "Daily HRZE initially for 2 months, followed by HR; duration and adjustments below must be confirmed with the TB programme."
+      ],
+      "redFlags": [
+        "Clinical deterioration, drug-related hepatitis or new neurological/visual symptoms needs urgent reassessment."
+      ],
+      "sourceIds": [
+        "tb-who-eptb",
+        "tb-msf-regimens"
+      ],
+      "regimens": [
+        {
+          "drugId": "isoniazid",
+          "role": "H — combination regimen",
+          "dose": "5 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "6 months",
+          "maxDose": "300 mg/day",
+          "notes": [
+            "Never use alone for active disease."
+          ],
+          "sourceIds": [
+            "tb-who-doses"
+          ]
+        },
+        {
+          "drugId": "rifampicin",
+          "role": "R — combination regimen",
+          "dose": "10 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "6 months",
+          "maxDose": "600 mg/day in conventional WHO reference dosing",
+          "notes": [
+            "Use national weight bands; some specialist protocols differ."
+          ],
+          "sourceIds": [
+            "tb-who-doses"
+          ]
+        },
+        {
+          "drugId": "pyrazinamide",
+          "role": "Z — intensive phase",
+          "dose": "25 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "First 2 months unless specialist plan differs",
+          "maxDose": "2 g/day in cited MSF/Canadian reference",
+          "notes": [
+            "Adjust interval in major renal impairment; review liver disease."
+          ],
+          "sourceIds": [
+            "tb-msf-pyrazinamide",
+            "tb-canada-treatment"
+          ]
+        },
+        {
+          "drugId": "ethambutol",
+          "role": "E — initial regimen pending susceptibility",
+          "dose": "15 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "Usually first 2 months; may stop earlier only after susceptibility and specialist review",
+          "maxDose": "Weight-based; cited Canadian daily ceiling 1.6 g (national weight bands may differ)",
+          "notes": [
+            "Check acuity/colour vision and renal function."
+          ],
+          "sourceIds": [
+            "tb-canada-treatment"
+          ]
+        },
+        {
+          "drugId": "pyridoxine",
+          "role": "Neuropathy prevention when risk factors are present",
+          "dose": "10 mg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "During isoniazid treatment",
+          "maxDose": "10 mg/day for this MSF prophylaxis schedule",
+          "notes": [
+            "Other national protocols use different preventive doses; this is not treatment for established neuropathy."
+          ],
+          "sourceIds": [
+            "tb-msf-isoniazid"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tb-empyema",
+      "name": "Tuberculous empyema",
+      "systemId": "infectious",
+      "aliases": [
+        "Tuberculous empyema"
+      ],
+      "overview": "Adult drug-susceptible disease; the full regimen requires site-specific specialist supervision.",
+      "approach": [
+        "Drainage/source control is essential; assess fistula or trapped lung.",
+        "Daily HRZE initially for 2 months, followed by HR; duration and adjustments below must be confirmed with the TB programme."
+      ],
+      "redFlags": [
+        "Clinical deterioration, drug-related hepatitis or new neurological/visual symptoms needs urgent reassessment."
+      ],
+      "sourceIds": [
+        "tb-who-eptb",
+        "tb-msf-regimens"
+      ],
+      "regimens": [
+        {
+          "drugId": "isoniazid",
+          "role": "H — combination regimen",
+          "dose": "5 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "Individualized prolonged course; specialist pleural review",
+          "maxDose": "300 mg/day",
+          "notes": [
+            "Never use alone for active disease."
+          ],
+          "sourceIds": [
+            "tb-who-doses"
+          ]
+        },
+        {
+          "drugId": "rifampicin",
+          "role": "R — combination regimen",
+          "dose": "10 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "Individualized prolonged course; specialist pleural review",
+          "maxDose": "600 mg/day in conventional WHO reference dosing",
+          "notes": [
+            "Use national weight bands; some specialist protocols differ."
+          ],
+          "sourceIds": [
+            "tb-who-doses"
+          ]
+        },
+        {
+          "drugId": "pyrazinamide",
+          "role": "Z — intensive phase",
+          "dose": "25 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "First 2 months unless specialist plan differs",
+          "maxDose": "2 g/day in cited MSF/Canadian reference",
+          "notes": [
+            "Adjust interval in major renal impairment; review liver disease."
+          ],
+          "sourceIds": [
+            "tb-msf-pyrazinamide",
+            "tb-canada-treatment"
+          ]
+        },
+        {
+          "drugId": "ethambutol",
+          "role": "E — initial regimen pending susceptibility",
+          "dose": "15 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "Usually first 2 months; may stop earlier only after susceptibility and specialist review",
+          "maxDose": "Weight-based; cited Canadian daily ceiling 1.6 g (national weight bands may differ)",
+          "notes": [
+            "Check acuity/colour vision and renal function."
+          ],
+          "sourceIds": [
+            "tb-canada-treatment"
+          ]
+        },
+        {
+          "drugId": "pyridoxine",
+          "role": "Neuropathy prevention when risk factors are present",
+          "dose": "10 mg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "During isoniazid treatment",
+          "maxDose": "10 mg/day for this MSF prophylaxis schedule",
+          "notes": [
+            "Other national protocols use different preventive doses; this is not treatment for established neuropathy."
+          ],
+          "sourceIds": [
+            "tb-msf-isoniazid"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tb-lymphadenitis",
+      "name": "Tuberculous lymphadenitis",
+      "systemId": "infectious",
+      "aliases": [
+        "Tuberculous lymphadenitis"
+      ],
+      "overview": "Adult drug-susceptible disease; the full regimen requires site-specific specialist supervision.",
+      "approach": [
+        "Sample nodes; new enlargement can be paradoxical but exclude resistance before assuming this.",
+        "Daily HRZE initially for 2 months, followed by HR; duration and adjustments below must be confirmed with the TB programme."
+      ],
+      "redFlags": [
+        "Clinical deterioration, drug-related hepatitis or new neurological/visual symptoms needs urgent reassessment."
+      ],
+      "sourceIds": [
+        "tb-who-eptb",
+        "tb-msf-regimens"
+      ],
+      "regimens": [
+        {
+          "drugId": "isoniazid",
+          "role": "H — combination regimen",
+          "dose": "5 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "6 months",
+          "maxDose": "300 mg/day",
+          "notes": [
+            "Never use alone for active disease."
+          ],
+          "sourceIds": [
+            "tb-who-doses"
+          ]
+        },
+        {
+          "drugId": "rifampicin",
+          "role": "R — combination regimen",
+          "dose": "10 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "6 months",
+          "maxDose": "600 mg/day in conventional WHO reference dosing",
+          "notes": [
+            "Use national weight bands; some specialist protocols differ."
+          ],
+          "sourceIds": [
+            "tb-who-doses"
+          ]
+        },
+        {
+          "drugId": "pyrazinamide",
+          "role": "Z — intensive phase",
+          "dose": "25 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "First 2 months unless specialist plan differs",
+          "maxDose": "2 g/day in cited MSF/Canadian reference",
+          "notes": [
+            "Adjust interval in major renal impairment; review liver disease."
+          ],
+          "sourceIds": [
+            "tb-msf-pyrazinamide",
+            "tb-canada-treatment"
+          ]
+        },
+        {
+          "drugId": "ethambutol",
+          "role": "E — initial regimen pending susceptibility",
+          "dose": "15 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "Usually first 2 months; may stop earlier only after susceptibility and specialist review",
+          "maxDose": "Weight-based; cited Canadian daily ceiling 1.6 g (national weight bands may differ)",
+          "notes": [
+            "Check acuity/colour vision and renal function."
+          ],
+          "sourceIds": [
+            "tb-canada-treatment"
+          ]
+        },
+        {
+          "drugId": "pyridoxine",
+          "role": "Neuropathy prevention when risk factors are present",
+          "dose": "10 mg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "During isoniazid treatment",
+          "maxDose": "10 mg/day for this MSF prophylaxis schedule",
+          "notes": [
+            "Other national protocols use different preventive doses; this is not treatment for established neuropathy."
+          ],
+          "sourceIds": [
+            "tb-msf-isoniazid"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tb-meningitis",
+      "name": "Tuberculous meningitis",
+      "systemId": "infectious",
+      "aliases": [
+        "Tuberculous meningitis"
+      ],
+      "overview": "Adult drug-susceptible disease; the full regimen requires site-specific specialist supervision.",
+      "approach": [
+        "Urgent specialist care; adjunct corticosteroids and management of hydrocephalus/infarction.",
+        "Daily HRZE initially for 2 months, followed by HR; duration and adjustments below must be confirmed with the TB programme."
+      ],
+      "redFlags": [
+        "Clinical deterioration, drug-related hepatitis or new neurological/visual symptoms needs urgent reassessment."
+      ],
+      "sourceIds": [
+        "tb-who-eptb",
+        "tb-msf-regimens"
+      ],
+      "regimens": [
+        {
+          "drugId": "isoniazid",
+          "role": "H — combination regimen",
+          "dose": "5 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "Usually 9–12 months total under CNS-TB protocol",
+          "maxDose": "300 mg/day",
+          "notes": [
+            "Never use alone for active disease."
+          ],
+          "sourceIds": [
+            "tb-who-doses"
+          ]
+        },
+        {
+          "drugId": "rifampicin",
+          "role": "R — combination regimen",
+          "dose": "10 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "Usually 9–12 months total under CNS-TB protocol",
+          "maxDose": "600 mg/day in conventional WHO reference dosing",
+          "notes": [
+            "Use national weight bands; some specialist protocols differ."
+          ],
+          "sourceIds": [
+            "tb-who-doses"
+          ]
+        },
+        {
+          "drugId": "pyrazinamide",
+          "role": "Z — intensive phase",
+          "dose": "25 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "First 2 months unless specialist plan differs",
+          "maxDose": "2 g/day in cited MSF/Canadian reference",
+          "notes": [
+            "Adjust interval in major renal impairment; review liver disease."
+          ],
+          "sourceIds": [
+            "tb-msf-pyrazinamide",
+            "tb-canada-treatment"
+          ]
+        },
+        {
+          "drugId": "ethambutol",
+          "role": "E — initial regimen pending susceptibility",
+          "dose": "15 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "Usually first 2 months; may stop earlier only after susceptibility and specialist review",
+          "maxDose": "Weight-based; cited Canadian daily ceiling 1.6 g (national weight bands may differ)",
+          "notes": [
+            "Check acuity/colour vision and renal function."
+          ],
+          "sourceIds": [
+            "tb-canada-treatment"
+          ]
+        },
+        {
+          "drugId": "pyridoxine",
+          "role": "Neuropathy prevention when risk factors are present",
+          "dose": "10 mg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "During isoniazid treatment",
+          "maxDose": "10 mg/day for this MSF prophylaxis schedule",
+          "notes": [
+            "Other national protocols use different preventive doses; this is not treatment for established neuropathy."
+          ],
+          "sourceIds": [
+            "tb-msf-isoniazid"
+          ]
+        },
+        {
+          "drugId": "dexamethasone",
+          "role": "Adjunct to effective antituberculous treatment",
+          "dose": "0.4 mg/kg/day initially",
+          "route": "IV initially; oral when suitable",
+          "frequency": "Once daily initially",
+          "duration": "First 7 days then planned taper over 6–8 weeks",
+          "maxDose": "Weight-based specialist regimen; no universal fixed ceiling stated",
+          "notes": [
+            "Use a documented CNS-TB taper; monitor glucose/infections."
+          ],
+          "sourceIds": [
+            "tb-msf-adjuncts"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tb-tuberculoma",
+      "name": "Intracranial tuberculoma",
+      "systemId": "infectious",
+      "aliases": [
+        "Intracranial tuberculoma"
+      ],
+      "overview": "Adult drug-susceptible disease; the full regimen requires site-specific specialist supervision.",
+      "approach": [
+        "Monitor imaging and seizures; neurosurgical assessment when mass effect or diagnosis is uncertain.",
+        "Daily HRZE initially for 2 months, followed by HR; duration and adjustments below must be confirmed with the TB programme."
+      ],
+      "redFlags": [
+        "Clinical deterioration, drug-related hepatitis or new neurological/visual symptoms needs urgent reassessment."
+      ],
+      "sourceIds": [
+        "tb-who-eptb",
+        "tb-msf-regimens"
+      ],
+      "regimens": [
+        {
+          "drugId": "isoniazid",
+          "role": "H — combination regimen",
+          "dose": "5 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "Usually 9–12 months total under CNS-TB protocol",
+          "maxDose": "300 mg/day",
+          "notes": [
+            "Never use alone for active disease."
+          ],
+          "sourceIds": [
+            "tb-who-doses"
+          ]
+        },
+        {
+          "drugId": "rifampicin",
+          "role": "R — combination regimen",
+          "dose": "10 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "Usually 9–12 months total under CNS-TB protocol",
+          "maxDose": "600 mg/day in conventional WHO reference dosing",
+          "notes": [
+            "Use national weight bands; some specialist protocols differ."
+          ],
+          "sourceIds": [
+            "tb-who-doses"
+          ]
+        },
+        {
+          "drugId": "pyrazinamide",
+          "role": "Z — intensive phase",
+          "dose": "25 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "First 2 months unless specialist plan differs",
+          "maxDose": "2 g/day in cited MSF/Canadian reference",
+          "notes": [
+            "Adjust interval in major renal impairment; review liver disease."
+          ],
+          "sourceIds": [
+            "tb-msf-pyrazinamide",
+            "tb-canada-treatment"
+          ]
+        },
+        {
+          "drugId": "ethambutol",
+          "role": "E — initial regimen pending susceptibility",
+          "dose": "15 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "Usually first 2 months; may stop earlier only after susceptibility and specialist review",
+          "maxDose": "Weight-based; cited Canadian daily ceiling 1.6 g (national weight bands may differ)",
+          "notes": [
+            "Check acuity/colour vision and renal function."
+          ],
+          "sourceIds": [
+            "tb-canada-treatment"
+          ]
+        },
+        {
+          "drugId": "pyridoxine",
+          "role": "Neuropathy prevention when risk factors are present",
+          "dose": "10 mg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "During isoniazid treatment",
+          "maxDose": "10 mg/day for this MSF prophylaxis schedule",
+          "notes": [
+            "Other national protocols use different preventive doses; this is not treatment for established neuropathy."
+          ],
+          "sourceIds": [
+            "tb-msf-isoniazid"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tb-spinal",
+      "name": "Spinal tuberculosis (Pott disease)",
+      "systemId": "infectious",
+      "aliases": [
+        "Spinal TB (Pott disease)"
+      ],
+      "overview": "Adult drug-susceptible disease; the full regimen requires site-specific specialist supervision.",
+      "approach": [
+        "Urgent spine assessment for neurological deficit, instability or epidural abscess.",
+        "Daily HRZE initially for 2 months, followed by HR; duration and adjustments below must be confirmed with the TB programme."
+      ],
+      "redFlags": [
+        "Clinical deterioration, drug-related hepatitis or new neurological/visual symptoms needs urgent reassessment."
+      ],
+      "sourceIds": [
+        "tb-who-eptb",
+        "tb-msf-regimens"
+      ],
+      "regimens": [
+        {
+          "drugId": "isoniazid",
+          "role": "H — combination regimen",
+          "dose": "5 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "Usually 9–12 months total according to national bone/CNS-TB protocol",
+          "maxDose": "300 mg/day",
+          "notes": [
+            "Never use alone for active disease."
+          ],
+          "sourceIds": [
+            "tb-who-doses"
+          ]
+        },
+        {
+          "drugId": "rifampicin",
+          "role": "R — combination regimen",
+          "dose": "10 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "Usually 9–12 months total according to national bone/CNS-TB protocol",
+          "maxDose": "600 mg/day in conventional WHO reference dosing",
+          "notes": [
+            "Use national weight bands; some specialist protocols differ."
+          ],
+          "sourceIds": [
+            "tb-who-doses"
+          ]
+        },
+        {
+          "drugId": "pyrazinamide",
+          "role": "Z — intensive phase",
+          "dose": "25 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "First 2 months unless specialist plan differs",
+          "maxDose": "2 g/day in cited MSF/Canadian reference",
+          "notes": [
+            "Adjust interval in major renal impairment; review liver disease."
+          ],
+          "sourceIds": [
+            "tb-msf-pyrazinamide",
+            "tb-canada-treatment"
+          ]
+        },
+        {
+          "drugId": "ethambutol",
+          "role": "E — initial regimen pending susceptibility",
+          "dose": "15 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "Usually first 2 months; may stop earlier only after susceptibility and specialist review",
+          "maxDose": "Weight-based; cited Canadian daily ceiling 1.6 g (national weight bands may differ)",
+          "notes": [
+            "Check acuity/colour vision and renal function."
+          ],
+          "sourceIds": [
+            "tb-canada-treatment"
+          ]
+        },
+        {
+          "drugId": "pyridoxine",
+          "role": "Neuropathy prevention when risk factors are present",
+          "dose": "10 mg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "During isoniazid treatment",
+          "maxDose": "10 mg/day for this MSF prophylaxis schedule",
+          "notes": [
+            "Other national protocols use different preventive doses; this is not treatment for established neuropathy."
+          ],
+          "sourceIds": [
+            "tb-msf-isoniazid"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tb-osteoarticular",
+      "name": "Osteoarticular tuberculosis",
+      "systemId": "infectious",
+      "aliases": [
+        "Osteoarticular TB"
+      ],
+      "overview": "Adult drug-susceptible disease; the full regimen requires site-specific specialist supervision.",
+      "approach": [
+        "Obtain tissue diagnosis; assess need for drainage, surgery and rehabilitation.",
+        "Daily HRZE initially for 2 months, followed by HR; duration and adjustments below must be confirmed with the TB programme."
+      ],
+      "redFlags": [
+        "Clinical deterioration, drug-related hepatitis or new neurological/visual symptoms needs urgent reassessment."
+      ],
+      "sourceIds": [
+        "tb-who-eptb",
+        "tb-msf-regimens"
+      ],
+      "regimens": [
+        {
+          "drugId": "isoniazid",
+          "role": "H — combination regimen",
+          "dose": "5 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "Often 9 months total; individualized bone/joint protocol",
+          "maxDose": "300 mg/day",
+          "notes": [
+            "Never use alone for active disease."
+          ],
+          "sourceIds": [
+            "tb-who-doses"
+          ]
+        },
+        {
+          "drugId": "rifampicin",
+          "role": "R — combination regimen",
+          "dose": "10 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "Often 9 months total; individualized bone/joint protocol",
+          "maxDose": "600 mg/day in conventional WHO reference dosing",
+          "notes": [
+            "Use national weight bands; some specialist protocols differ."
+          ],
+          "sourceIds": [
+            "tb-who-doses"
+          ]
+        },
+        {
+          "drugId": "pyrazinamide",
+          "role": "Z — intensive phase",
+          "dose": "25 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "First 2 months unless specialist plan differs",
+          "maxDose": "2 g/day in cited MSF/Canadian reference",
+          "notes": [
+            "Adjust interval in major renal impairment; review liver disease."
+          ],
+          "sourceIds": [
+            "tb-msf-pyrazinamide",
+            "tb-canada-treatment"
+          ]
+        },
+        {
+          "drugId": "ethambutol",
+          "role": "E — initial regimen pending susceptibility",
+          "dose": "15 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "Usually first 2 months; may stop earlier only after susceptibility and specialist review",
+          "maxDose": "Weight-based; cited Canadian daily ceiling 1.6 g (national weight bands may differ)",
+          "notes": [
+            "Check acuity/colour vision and renal function."
+          ],
+          "sourceIds": [
+            "tb-canada-treatment"
+          ]
+        },
+        {
+          "drugId": "pyridoxine",
+          "role": "Neuropathy prevention when risk factors are present",
+          "dose": "10 mg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "During isoniazid treatment",
+          "maxDose": "10 mg/day for this MSF prophylaxis schedule",
+          "notes": [
+            "Other national protocols use different preventive doses; this is not treatment for established neuropathy."
+          ],
+          "sourceIds": [
+            "tb-msf-isoniazid"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tb-pericarditis",
+      "name": "Tuberculous pericarditis",
+      "systemId": "infectious",
+      "aliases": [
+        "Tuberculous pericarditis"
+      ],
+      "overview": "Adult drug-susceptible disease; the full regimen requires site-specific specialist supervision.",
+      "approach": [
+        "Urgent drainage for tamponade; adjunct steroids require individualized review, particularly with HIV.",
+        "Daily HRZE initially for 2 months, followed by HR; duration and adjustments below must be confirmed with the TB programme."
+      ],
+      "redFlags": [
+        "Clinical deterioration, drug-related hepatitis or new neurological/visual symptoms needs urgent reassessment."
+      ],
+      "sourceIds": [
+        "tb-who-eptb",
+        "tb-msf-regimens"
+      ],
+      "regimens": [
+        {
+          "drugId": "isoniazid",
+          "role": "H — combination regimen",
+          "dose": "5 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "6 months unless specialist plan differs",
+          "maxDose": "300 mg/day",
+          "notes": [
+            "Never use alone for active disease."
+          ],
+          "sourceIds": [
+            "tb-who-doses"
+          ]
+        },
+        {
+          "drugId": "rifampicin",
+          "role": "R — combination regimen",
+          "dose": "10 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "6 months unless specialist plan differs",
+          "maxDose": "600 mg/day in conventional WHO reference dosing",
+          "notes": [
+            "Use national weight bands; some specialist protocols differ."
+          ],
+          "sourceIds": [
+            "tb-who-doses"
+          ]
+        },
+        {
+          "drugId": "pyrazinamide",
+          "role": "Z — intensive phase",
+          "dose": "25 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "First 2 months unless specialist plan differs",
+          "maxDose": "2 g/day in cited MSF/Canadian reference",
+          "notes": [
+            "Adjust interval in major renal impairment; review liver disease."
+          ],
+          "sourceIds": [
+            "tb-msf-pyrazinamide",
+            "tb-canada-treatment"
+          ]
+        },
+        {
+          "drugId": "ethambutol",
+          "role": "E — initial regimen pending susceptibility",
+          "dose": "15 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "Usually first 2 months; may stop earlier only after susceptibility and specialist review",
+          "maxDose": "Weight-based; cited Canadian daily ceiling 1.6 g (national weight bands may differ)",
+          "notes": [
+            "Check acuity/colour vision and renal function."
+          ],
+          "sourceIds": [
+            "tb-canada-treatment"
+          ]
+        },
+        {
+          "drugId": "pyridoxine",
+          "role": "Neuropathy prevention when risk factors are present",
+          "dose": "10 mg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "During isoniazid treatment",
+          "maxDose": "10 mg/day for this MSF prophylaxis schedule",
+          "notes": [
+            "Other national protocols use different preventive doses; this is not treatment for established neuropathy."
+          ],
+          "sourceIds": [
+            "tb-msf-isoniazid"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tb-abdominal",
+      "name": "Abdominal and peritoneal tuberculosis",
+      "systemId": "infectious",
+      "aliases": [
+        "Abdominal and peritoneal TB"
+      ],
+      "overview": "Adult drug-susceptible disease; the full regimen requires site-specific specialist supervision.",
+      "approach": [
+        "Confirm diagnosis and assess obstruction, perforation or significant ascites.",
+        "Daily HRZE initially for 2 months, followed by HR; duration and adjustments below must be confirmed with the TB programme."
+      ],
+      "redFlags": [
+        "Clinical deterioration, drug-related hepatitis or new neurological/visual symptoms needs urgent reassessment."
+      ],
+      "sourceIds": [
+        "tb-who-eptb",
+        "tb-msf-regimens"
+      ],
+      "regimens": [
+        {
+          "drugId": "isoniazid",
+          "role": "H — combination regimen",
+          "dose": "5 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "6 months",
+          "maxDose": "300 mg/day",
+          "notes": [
+            "Never use alone for active disease."
+          ],
+          "sourceIds": [
+            "tb-who-doses"
+          ]
+        },
+        {
+          "drugId": "rifampicin",
+          "role": "R — combination regimen",
+          "dose": "10 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "6 months",
+          "maxDose": "600 mg/day in conventional WHO reference dosing",
+          "notes": [
+            "Use national weight bands; some specialist protocols differ."
+          ],
+          "sourceIds": [
+            "tb-who-doses"
+          ]
+        },
+        {
+          "drugId": "pyrazinamide",
+          "role": "Z — intensive phase",
+          "dose": "25 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "First 2 months unless specialist plan differs",
+          "maxDose": "2 g/day in cited MSF/Canadian reference",
+          "notes": [
+            "Adjust interval in major renal impairment; review liver disease."
+          ],
+          "sourceIds": [
+            "tb-msf-pyrazinamide",
+            "tb-canada-treatment"
+          ]
+        },
+        {
+          "drugId": "ethambutol",
+          "role": "E — initial regimen pending susceptibility",
+          "dose": "15 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "Usually first 2 months; may stop earlier only after susceptibility and specialist review",
+          "maxDose": "Weight-based; cited Canadian daily ceiling 1.6 g (national weight bands may differ)",
+          "notes": [
+            "Check acuity/colour vision and renal function."
+          ],
+          "sourceIds": [
+            "tb-canada-treatment"
+          ]
+        },
+        {
+          "drugId": "pyridoxine",
+          "role": "Neuropathy prevention when risk factors are present",
+          "dose": "10 mg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "During isoniazid treatment",
+          "maxDose": "10 mg/day for this MSF prophylaxis schedule",
+          "notes": [
+            "Other national protocols use different preventive doses; this is not treatment for established neuropathy."
+          ],
+          "sourceIds": [
+            "tb-msf-isoniazid"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tb-intestinal",
+      "name": "Intestinal and ileocaecal tuberculosis",
+      "systemId": "infectious",
+      "aliases": [
+        "Intestinal and ileocaecal TB"
+      ],
+      "overview": "Adult drug-susceptible disease; the full regimen requires site-specific specialist supervision.",
+      "approach": [
+        "Distinguish Crohn disease before immunosuppression; surgery may be needed for obstruction/perforation.",
+        "Daily HRZE initially for 2 months, followed by HR; duration and adjustments below must be confirmed with the TB programme."
+      ],
+      "redFlags": [
+        "Clinical deterioration, drug-related hepatitis or new neurological/visual symptoms needs urgent reassessment."
+      ],
+      "sourceIds": [
+        "tb-who-eptb",
+        "tb-msf-regimens"
+      ],
+      "regimens": [
+        {
+          "drugId": "isoniazid",
+          "role": "H — combination regimen",
+          "dose": "5 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "6 months",
+          "maxDose": "300 mg/day",
+          "notes": [
+            "Never use alone for active disease."
+          ],
+          "sourceIds": [
+            "tb-who-doses"
+          ]
+        },
+        {
+          "drugId": "rifampicin",
+          "role": "R — combination regimen",
+          "dose": "10 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "6 months",
+          "maxDose": "600 mg/day in conventional WHO reference dosing",
+          "notes": [
+            "Use national weight bands; some specialist protocols differ."
+          ],
+          "sourceIds": [
+            "tb-who-doses"
+          ]
+        },
+        {
+          "drugId": "pyrazinamide",
+          "role": "Z — intensive phase",
+          "dose": "25 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "First 2 months unless specialist plan differs",
+          "maxDose": "2 g/day in cited MSF/Canadian reference",
+          "notes": [
+            "Adjust interval in major renal impairment; review liver disease."
+          ],
+          "sourceIds": [
+            "tb-msf-pyrazinamide",
+            "tb-canada-treatment"
+          ]
+        },
+        {
+          "drugId": "ethambutol",
+          "role": "E — initial regimen pending susceptibility",
+          "dose": "15 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "Usually first 2 months; may stop earlier only after susceptibility and specialist review",
+          "maxDose": "Weight-based; cited Canadian daily ceiling 1.6 g (national weight bands may differ)",
+          "notes": [
+            "Check acuity/colour vision and renal function."
+          ],
+          "sourceIds": [
+            "tb-canada-treatment"
+          ]
+        },
+        {
+          "drugId": "pyridoxine",
+          "role": "Neuropathy prevention when risk factors are present",
+          "dose": "10 mg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "During isoniazid treatment",
+          "maxDose": "10 mg/day for this MSF prophylaxis schedule",
+          "notes": [
+            "Other national protocols use different preventive doses; this is not treatment for established neuropathy."
+          ],
+          "sourceIds": [
+            "tb-msf-isoniazid"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tb-genitourinary",
+      "name": "Genitourinary tuberculosis",
+      "systemId": "infectious",
+      "aliases": [
+        "Genitourinary TB"
+      ],
+      "overview": "Adult drug-susceptible disease; the full regimen requires site-specific specialist supervision.",
+      "approach": [
+        "Assess obstruction and renal function; urological intervention may be required.",
+        "Daily HRZE initially for 2 months, followed by HR; duration and adjustments below must be confirmed with the TB programme."
+      ],
+      "redFlags": [
+        "Clinical deterioration, drug-related hepatitis or new neurological/visual symptoms needs urgent reassessment."
+      ],
+      "sourceIds": [
+        "tb-who-eptb",
+        "tb-msf-regimens"
+      ],
+      "regimens": [
+        {
+          "drugId": "isoniazid",
+          "role": "H — combination regimen",
+          "dose": "5 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "6 months",
+          "maxDose": "300 mg/day",
+          "notes": [
+            "Never use alone for active disease."
+          ],
+          "sourceIds": [
+            "tb-who-doses"
+          ]
+        },
+        {
+          "drugId": "rifampicin",
+          "role": "R — combination regimen",
+          "dose": "10 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "6 months",
+          "maxDose": "600 mg/day in conventional WHO reference dosing",
+          "notes": [
+            "Use national weight bands; some specialist protocols differ."
+          ],
+          "sourceIds": [
+            "tb-who-doses"
+          ]
+        },
+        {
+          "drugId": "pyrazinamide",
+          "role": "Z — intensive phase",
+          "dose": "25 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "First 2 months unless specialist plan differs",
+          "maxDose": "2 g/day in cited MSF/Canadian reference",
+          "notes": [
+            "Adjust interval in major renal impairment; review liver disease."
+          ],
+          "sourceIds": [
+            "tb-msf-pyrazinamide",
+            "tb-canada-treatment"
+          ]
+        },
+        {
+          "drugId": "ethambutol",
+          "role": "E — initial regimen pending susceptibility",
+          "dose": "15 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "Usually first 2 months; may stop earlier only after susceptibility and specialist review",
+          "maxDose": "Weight-based; cited Canadian daily ceiling 1.6 g (national weight bands may differ)",
+          "notes": [
+            "Check acuity/colour vision and renal function."
+          ],
+          "sourceIds": [
+            "tb-canada-treatment"
+          ]
+        },
+        {
+          "drugId": "pyridoxine",
+          "role": "Neuropathy prevention when risk factors are present",
+          "dose": "10 mg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "During isoniazid treatment",
+          "maxDose": "10 mg/day for this MSF prophylaxis schedule",
+          "notes": [
+            "Other national protocols use different preventive doses; this is not treatment for established neuropathy."
+          ],
+          "sourceIds": [
+            "tb-msf-isoniazid"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tb-adrenal",
+      "name": "Adrenal tuberculosis",
+      "systemId": "infectious",
+      "aliases": [
+        "Adrenal TB"
+      ],
+      "overview": "Adult drug-susceptible disease; the full regimen requires site-specific specialist supervision.",
+      "approach": [
+        "Assess cortisol deficiency; suspected adrenal crisis needs immediate emergency steroid/fluid management.",
+        "Daily HRZE initially for 2 months, followed by HR; duration and adjustments below must be confirmed with the TB programme."
+      ],
+      "redFlags": [
+        "Clinical deterioration, drug-related hepatitis or new neurological/visual symptoms needs urgent reassessment."
+      ],
+      "sourceIds": [
+        "tb-who-eptb",
+        "tb-msf-regimens"
+      ],
+      "regimens": [
+        {
+          "drugId": "isoniazid",
+          "role": "H — combination regimen",
+          "dose": "5 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "6 months; adrenal hormone replacement may be lifelong",
+          "maxDose": "300 mg/day",
+          "notes": [
+            "Never use alone for active disease."
+          ],
+          "sourceIds": [
+            "tb-who-doses"
+          ]
+        },
+        {
+          "drugId": "rifampicin",
+          "role": "R — combination regimen",
+          "dose": "10 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "6 months; adrenal hormone replacement may be lifelong",
+          "maxDose": "600 mg/day in conventional WHO reference dosing",
+          "notes": [
+            "Use national weight bands; some specialist protocols differ."
+          ],
+          "sourceIds": [
+            "tb-who-doses"
+          ]
+        },
+        {
+          "drugId": "pyrazinamide",
+          "role": "Z — intensive phase",
+          "dose": "25 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "First 2 months unless specialist plan differs",
+          "maxDose": "2 g/day in cited MSF/Canadian reference",
+          "notes": [
+            "Adjust interval in major renal impairment; review liver disease."
+          ],
+          "sourceIds": [
+            "tb-msf-pyrazinamide",
+            "tb-canada-treatment"
+          ]
+        },
+        {
+          "drugId": "ethambutol",
+          "role": "E — initial regimen pending susceptibility",
+          "dose": "15 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "Usually first 2 months; may stop earlier only after susceptibility and specialist review",
+          "maxDose": "Weight-based; cited Canadian daily ceiling 1.6 g (national weight bands may differ)",
+          "notes": [
+            "Check acuity/colour vision and renal function."
+          ],
+          "sourceIds": [
+            "tb-canada-treatment"
+          ]
+        },
+        {
+          "drugId": "pyridoxine",
+          "role": "Neuropathy prevention when risk factors are present",
+          "dose": "10 mg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "During isoniazid treatment",
+          "maxDose": "10 mg/day for this MSF prophylaxis schedule",
+          "notes": [
+            "Other national protocols use different preventive doses; this is not treatment for established neuropathy."
+          ],
+          "sourceIds": [
+            "tb-msf-isoniazid"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tb-ocular",
+      "name": "Ocular tuberculosis",
+      "systemId": "infectious",
+      "aliases": [
+        "Ocular TB"
+      ],
+      "overview": "Adult drug-susceptible disease; the full regimen requires site-specific specialist supervision.",
+      "approach": [
+        "Ophthalmology-led diagnosis and visual monitoring; coordinate ethambutol risk and steroid decisions.",
+        "Daily HRZE initially for 2 months, followed by HR; duration and adjustments below must be confirmed with the TB programme."
+      ],
+      "redFlags": [
+        "Clinical deterioration, drug-related hepatitis or new neurological/visual symptoms needs urgent reassessment."
+      ],
+      "sourceIds": [
+        "tb-who-eptb",
+        "tb-msf-regimens"
+      ],
+      "regimens": [
+        {
+          "drugId": "isoniazid",
+          "role": "H — combination regimen",
+          "dose": "5 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "Individualized ophthalmology/TB course",
+          "maxDose": "300 mg/day",
+          "notes": [
+            "Never use alone for active disease."
+          ],
+          "sourceIds": [
+            "tb-who-doses"
+          ]
+        },
+        {
+          "drugId": "rifampicin",
+          "role": "R — combination regimen",
+          "dose": "10 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "Individualized ophthalmology/TB course",
+          "maxDose": "600 mg/day in conventional WHO reference dosing",
+          "notes": [
+            "Use national weight bands; some specialist protocols differ."
+          ],
+          "sourceIds": [
+            "tb-who-doses"
+          ]
+        },
+        {
+          "drugId": "pyrazinamide",
+          "role": "Z — intensive phase",
+          "dose": "25 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "First 2 months unless specialist plan differs",
+          "maxDose": "2 g/day in cited MSF/Canadian reference",
+          "notes": [
+            "Adjust interval in major renal impairment; review liver disease."
+          ],
+          "sourceIds": [
+            "tb-msf-pyrazinamide",
+            "tb-canada-treatment"
+          ]
+        },
+        {
+          "drugId": "ethambutol",
+          "role": "E — initial regimen pending susceptibility",
+          "dose": "15 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "Usually first 2 months; may stop earlier only after susceptibility and specialist review",
+          "maxDose": "Weight-based; cited Canadian daily ceiling 1.6 g (national weight bands may differ)",
+          "notes": [
+            "Check acuity/colour vision and renal function."
+          ],
+          "sourceIds": [
+            "tb-canada-treatment"
+          ]
+        },
+        {
+          "drugId": "pyridoxine",
+          "role": "Neuropathy prevention when risk factors are present",
+          "dose": "10 mg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "During isoniazid treatment",
+          "maxDose": "10 mg/day for this MSF prophylaxis schedule",
+          "notes": [
+            "Other national protocols use different preventive doses; this is not treatment for established neuropathy."
+          ],
+          "sourceIds": [
+            "tb-msf-isoniazid"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tb-cutaneous",
+      "name": "Cutaneous tuberculosis",
+      "systemId": "infectious",
+      "aliases": [
+        "Cutaneous TB"
+      ],
+      "overview": "Adult drug-susceptible disease; the full regimen requires site-specific specialist supervision.",
+      "approach": [
+        "Obtain skin tissue diagnosis and assess other sites.",
+        "Daily HRZE initially for 2 months, followed by HR; duration and adjustments below must be confirmed with the TB programme."
+      ],
+      "redFlags": [
+        "Clinical deterioration, drug-related hepatitis or new neurological/visual symptoms needs urgent reassessment."
+      ],
+      "sourceIds": [
+        "tb-who-eptb",
+        "tb-msf-regimens"
+      ],
+      "regimens": [
+        {
+          "drugId": "isoniazid",
+          "role": "H — combination regimen",
+          "dose": "5 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "6 months",
+          "maxDose": "300 mg/day",
+          "notes": [
+            "Never use alone for active disease."
+          ],
+          "sourceIds": [
+            "tb-who-doses"
+          ]
+        },
+        {
+          "drugId": "rifampicin",
+          "role": "R — combination regimen",
+          "dose": "10 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "6 months",
+          "maxDose": "600 mg/day in conventional WHO reference dosing",
+          "notes": [
+            "Use national weight bands; some specialist protocols differ."
+          ],
+          "sourceIds": [
+            "tb-who-doses"
+          ]
+        },
+        {
+          "drugId": "pyrazinamide",
+          "role": "Z — intensive phase",
+          "dose": "25 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "First 2 months unless specialist plan differs",
+          "maxDose": "2 g/day in cited MSF/Canadian reference",
+          "notes": [
+            "Adjust interval in major renal impairment; review liver disease."
+          ],
+          "sourceIds": [
+            "tb-msf-pyrazinamide",
+            "tb-canada-treatment"
+          ]
+        },
+        {
+          "drugId": "ethambutol",
+          "role": "E — initial regimen pending susceptibility",
+          "dose": "15 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "Usually first 2 months; may stop earlier only after susceptibility and specialist review",
+          "maxDose": "Weight-based; cited Canadian daily ceiling 1.6 g (national weight bands may differ)",
+          "notes": [
+            "Check acuity/colour vision and renal function."
+          ],
+          "sourceIds": [
+            "tb-canada-treatment"
+          ]
+        },
+        {
+          "drugId": "pyridoxine",
+          "role": "Neuropathy prevention when risk factors are present",
+          "dose": "10 mg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "During isoniazid treatment",
+          "maxDose": "10 mg/day for this MSF prophylaxis schedule",
+          "notes": [
+            "Other national protocols use different preventive doses; this is not treatment for established neuropathy."
+          ],
+          "sourceIds": [
+            "tb-msf-isoniazid"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tb-laryngeal",
+      "name": "Laryngeal tuberculosis",
+      "systemId": "infectious",
+      "aliases": [
+        "Laryngeal TB"
+      ],
+      "overview": "Adult drug-susceptible disease; the full regimen requires site-specific specialist supervision.",
+      "approach": [
+        "Airborne precautions and airway assessment; investigate coexisting pulmonary disease.",
+        "Daily HRZE initially for 2 months, followed by HR; duration and adjustments below must be confirmed with the TB programme."
+      ],
+      "redFlags": [
+        "Clinical deterioration, drug-related hepatitis or new neurological/visual symptoms needs urgent reassessment."
+      ],
+      "sourceIds": [
+        "tb-who-eptb",
+        "tb-msf-regimens"
+      ],
+      "regimens": [
+        {
+          "drugId": "isoniazid",
+          "role": "H — combination regimen",
+          "dose": "5 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "6 months",
+          "maxDose": "300 mg/day",
+          "notes": [
+            "Never use alone for active disease."
+          ],
+          "sourceIds": [
+            "tb-who-doses"
+          ]
+        },
+        {
+          "drugId": "rifampicin",
+          "role": "R — combination regimen",
+          "dose": "10 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "6 months",
+          "maxDose": "600 mg/day in conventional WHO reference dosing",
+          "notes": [
+            "Use national weight bands; some specialist protocols differ."
+          ],
+          "sourceIds": [
+            "tb-who-doses"
+          ]
+        },
+        {
+          "drugId": "pyrazinamide",
+          "role": "Z — intensive phase",
+          "dose": "25 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "First 2 months unless specialist plan differs",
+          "maxDose": "2 g/day in cited MSF/Canadian reference",
+          "notes": [
+            "Adjust interval in major renal impairment; review liver disease."
+          ],
+          "sourceIds": [
+            "tb-msf-pyrazinamide",
+            "tb-canada-treatment"
+          ]
+        },
+        {
+          "drugId": "ethambutol",
+          "role": "E — initial regimen pending susceptibility",
+          "dose": "15 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "Usually first 2 months; may stop earlier only after susceptibility and specialist review",
+          "maxDose": "Weight-based; cited Canadian daily ceiling 1.6 g (national weight bands may differ)",
+          "notes": [
+            "Check acuity/colour vision and renal function."
+          ],
+          "sourceIds": [
+            "tb-canada-treatment"
+          ]
+        },
+        {
+          "drugId": "pyridoxine",
+          "role": "Neuropathy prevention when risk factors are present",
+          "dose": "10 mg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "During isoniazid treatment",
+          "maxDose": "10 mg/day for this MSF prophylaxis schedule",
+          "notes": [
+            "Other national protocols use different preventive doses; this is not treatment for established neuropathy."
+          ],
+          "sourceIds": [
+            "tb-msf-isoniazid"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tb-latent",
+      "name": "Latent tuberculosis infection",
+      "systemId": "infectious",
+      "aliases": [
+        "LTBI",
+        "TB preventive treatment",
+        "inactive TB"
+      ],
+      "overview": "Exclude active TB before any preventive regimen.",
+      "approach": [
+        "Select according to exposure susceptibility, HIV medicines, liver risk and pregnancy.",
+        "Four months rifampicin is one option; shorter rifapentine-containing regimens and isoniazid alternatives require eligibility review."
+      ],
+      "redFlags": [
+        "Symptoms of active TB require investigation rather than preventive monotherapy."
+      ],
+      "sourceIds": [
+        "tb-cdc-ltbi"
+      ],
+      "regimens": [
+        {
+          "drugId": "rifampicin",
+          "role": "4R preventive regimen when eligible",
+          "dose": "10 mg/kg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "4 months (120 doses)",
+          "maxDose": "600 mg/day",
+          "notes": [
+            "Review interactions and monthly adverse effects/adherence."
+          ],
+          "sourceIds": [
+            "tb-cdc-ltbi"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tb-drug-resistant",
+      "name": "Drug-resistant tuberculosis — MDR/RR, pre-XDR and XDR",
+      "systemId": "infectious",
+      "aliases": [
+        "MDR TB",
+        "RR TB",
+        "pre-XDR",
+        "XDR",
+        "BPaLM",
+        "BPaL",
+        "BPaLC",
+        "isoniazid resistant TB"
+      ],
+      "overview": "Programme-directed combination therapy selected from susceptibility, severity and prior exposure.",
+      "approach": [
+        "Send rapid and expanded susceptibility tests and refer to the national drug-resistant TB service.",
+        "Current WHO short all-oral options include BPaLM and alternatives; fluoroquinolone resistance and disease severity change selection.",
+        "Baseline ECG, CBC, renal/liver function, neuropathy/vision assessment and pregnancy assessment guide safe treatment."
+      ],
+      "redFlags": [
+        "Never add one drug to a failing regimen or use a short regimen without checking eligibility."
+      ],
+      "sourceIds": [
+        "tb-who-dr-2026"
+      ],
+      "regimens": [],
+      "nonDrugManagement": "A TB specialist must prescribe the entire regimen and dose-adjustment/monitoring plan. A universal fixed-dose schedule would be unsafe for these heterogeneous resistance patterns."
+    },
+    {
+      "id": "tb-iris",
+      "name": "TB-associated immune reconstitution inflammatory syndrome",
+      "systemId": "infectious",
+      "aliases": [
+        "TB IRIS",
+        "paradoxical TB reaction",
+        "TB HIV"
+      ],
+      "overview": "Exclude treatment failure, resistance and other opportunistic disease before diagnosing IRIS.",
+      "approach": [
+        "Continue effective TB therapy; ART usually continues, except specialist-directed interruption for life-threatening disease.",
+        "Severe disease needs hospital/specialist assessment; do not give corticosteroids for unrecognized cryptococcal meningitis or Kaposi sarcoma."
+      ],
+      "redFlags": [
+        "Neurological deterioration or respiratory compromise requires urgent review."
+      ],
+      "sourceIds": [
+        "tb-msf-iris"
+      ],
+      "regimens": [
+        {
+          "drugId": "prednisolone",
+          "role": "Severe TB-IRIS under specialist supervision",
+          "dose": "1.5 mg/kg/day for 2 weeks then 0.75 mg/kg/day for 2 weeks",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "4-week initial course; subsequent taper/review individualized",
+          "maxDose": "Weight-based specialist course; no universal fixed ceiling in cited guidance",
+          "notes": [
+            "Confirm diagnosis before steroids; monitor infection and glucose."
+          ],
+          "sourceIds": [
+            "tb-msf-iris"
+          ]
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "asset": "toacs-infectious.json",
+      "stationId": "SV-TOACS-INF-001",
+      "conditionIds": [
+        "infect-enteric"
+      ]
+    },
+    {
+      "asset": "toacs-tipsinfectious.json",
+      "stationId": "tips-infectious-01",
+      "conditionIds": [
+        "infect-enteric"
+      ]
+    },
+    {
+      "asset": "toacs-infectious.json",
+      "stationId": "SV-TOACS-INF-002",
+      "conditionIds": [
+        "infect-dengue"
+      ]
+    },
+    {
+      "asset": "toacs-tipsinfectious.json",
+      "stationId": "tips-infectious-02",
+      "conditionIds": [
+        "infect-dengue"
+      ]
+    },
+    {
+      "asset": "toacs-infectious.json",
+      "stationId": "SV-TOACS-INF-003",
+      "conditionIds": [
+        "infect-mucormycosis"
+      ]
+    },
+    {
+      "asset": "toacs-tipsinfectious.json",
+      "stationId": "tips-infectious-03",
+      "conditionIds": [
+        "infect-mucormycosis"
+      ]
+    },
+    {
+      "asset": "toacs-infectious.json",
+      "stationId": "SV-TOACS-INF-004",
+      "conditionIds": [
+        "infect-malaria",
+        "infect-malaria-severe"
+      ]
+    },
+    {
+      "asset": "toacs-tipsinfectious.json",
+      "stationId": "tips-infectious-04",
+      "conditionIds": [
+        "infect-malaria",
+        "infect-malaria-severe"
+      ]
+    },
+    {
+      "asset": "toacs-infectious.json",
+      "stationId": "SV-TOACS-INF-005",
+      "conditionIds": [
+        "infect-endocarditis"
+      ]
+    },
+    {
+      "asset": "toacs-tipsinfectious.json",
+      "stationId": "tips-infectious-05",
+      "conditionIds": [
+        "infect-endocarditis"
+      ]
+    },
+    {
+      "asset": "toacs-infectious.json",
+      "stationId": "SV-TOACS-INF-006",
+      "conditionIds": [
+        "infect-rheumatic-fever"
+      ]
+    },
+    {
+      "asset": "toacs-tipsinfectious.json",
+      "stationId": "tips-infectious-06",
+      "conditionIds": [
+        "infect-rheumatic-fever"
+      ]
+    },
+    {
+      "asset": "toacs-tbextra.json",
+      "stationId": "SV-TB-EXTRA-008",
+      "conditionIds": [
+        "tb-miliary"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-008",
+      "conditionIds": [
+        "tb-miliary"
+      ]
+    },
+    {
+      "asset": "toacs-tbextra.json",
+      "stationId": "SV-TB-EXTRA-009",
+      "conditionIds": [
+        "tb-pleural"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-009",
+      "conditionIds": [
+        "tb-pleural"
+      ]
+    },
+    {
+      "asset": "toacs-tbextra.json",
+      "stationId": "SV-TB-EXTRA-010",
+      "conditionIds": [
+        "tb-empyema"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-010",
+      "conditionIds": [
+        "tb-empyema"
+      ]
+    },
+    {
+      "asset": "toacs-tbextra.json",
+      "stationId": "SV-TB-EXTRA-011",
+      "conditionIds": [
+        "tb-lymphadenitis"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-011",
+      "conditionIds": [
+        "tb-lymphadenitis"
+      ]
+    },
+    {
+      "asset": "toacs-tbextra.json",
+      "stationId": "SV-TB-EXTRA-012",
+      "conditionIds": [
+        "tb-meningitis"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-012",
+      "conditionIds": [
+        "tb-meningitis"
+      ]
+    },
+    {
+      "asset": "toacs-tbextra.json",
+      "stationId": "SV-TB-EXTRA-013",
+      "conditionIds": [
+        "tb-tuberculoma"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-013",
+      "conditionIds": [
+        "tb-tuberculoma"
+      ]
+    },
+    {
+      "asset": "toacs-tbextra.json",
+      "stationId": "SV-TB-EXTRA-014",
+      "conditionIds": [
+        "tb-spinal"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-014",
+      "conditionIds": [
+        "tb-spinal"
+      ]
+    },
+    {
+      "asset": "toacs-tbextra.json",
+      "stationId": "SV-TB-EXTRA-015",
+      "conditionIds": [
+        "tb-osteoarticular"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-015",
+      "conditionIds": [
+        "tb-osteoarticular"
+      ]
+    },
+    {
+      "asset": "toacs-tbextra.json",
+      "stationId": "SV-TB-EXTRA-016",
+      "conditionIds": [
+        "tb-pericarditis"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-016",
+      "conditionIds": [
+        "tb-pericarditis"
+      ]
+    },
+    {
+      "asset": "toacs-tbextra.json",
+      "stationId": "SV-TB-EXTRA-017",
+      "conditionIds": [
+        "tb-abdominal"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-017",
+      "conditionIds": [
+        "tb-abdominal"
+      ]
+    },
+    {
+      "asset": "toacs-tbextra.json",
+      "stationId": "SV-TB-EXTRA-018",
+      "conditionIds": [
+        "tb-intestinal"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-018",
+      "conditionIds": [
+        "tb-intestinal"
+      ]
+    },
+    {
+      "asset": "toacs-tbextra.json",
+      "stationId": "SV-TB-EXTRA-019",
+      "conditionIds": [
+        "tb-genitourinary"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-019",
+      "conditionIds": [
+        "tb-genitourinary"
+      ]
+    },
+    {
+      "asset": "toacs-tbextra.json",
+      "stationId": "SV-TB-EXTRA-020",
+      "conditionIds": [
+        "tb-adrenal"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-020",
+      "conditionIds": [
+        "tb-adrenal"
+      ]
+    },
+    {
+      "asset": "toacs-tbextra.json",
+      "stationId": "SV-TB-EXTRA-021",
+      "conditionIds": [
+        "tb-ocular"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-021",
+      "conditionIds": [
+        "tb-ocular"
+      ]
+    },
+    {
+      "asset": "toacs-tbextra.json",
+      "stationId": "SV-TB-EXTRA-022",
+      "conditionIds": [
+        "tb-cutaneous"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-022",
+      "conditionIds": [
+        "tb-cutaneous"
+      ]
+    },
+    {
+      "asset": "toacs-tbextra.json",
+      "stationId": "SV-TB-EXTRA-023",
+      "conditionIds": [
+        "tb-laryngeal"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-023",
+      "conditionIds": [
+        "tb-laryngeal"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-001",
+      "conditionIds": [
+        "tb-drug-susceptible"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-002",
+      "conditionIds": [
+        "tb-drug-susceptible"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-003",
+      "conditionIds": [
+        "tb-drug-susceptible"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-004",
+      "conditionIds": [
+        "tb-drug-susceptible"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-005",
+      "conditionIds": [
+        "tb-drug-susceptible"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-006",
+      "conditionIds": [
+        "tb-drug-susceptible"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-007",
+      "conditionIds": [
+        "tb-drug-susceptible"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-024",
+      "conditionIds": [
+        "tb-drug-susceptible"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-026",
+      "conditionIds": [
+        "tb-drug-susceptible"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-028",
+      "conditionIds": [
+        "tb-drug-susceptible"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-029",
+      "conditionIds": [
+        "tb-drug-susceptible"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-030",
+      "conditionIds": [
+        "tb-drug-susceptible"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-032",
+      "conditionIds": [
+        "tb-drug-susceptible"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-033",
+      "conditionIds": [
+        "tb-drug-susceptible"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-034",
+      "conditionIds": [
+        "tb-drug-susceptible"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-035",
+      "conditionIds": [
+        "tb-drug-susceptible"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-036",
+      "conditionIds": [
+        "tb-drug-susceptible"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-037",
+      "conditionIds": [
+        "tb-drug-susceptible"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-038",
+      "conditionIds": [
+        "tb-drug-susceptible"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-039",
+      "conditionIds": [
+        "tb-drug-susceptible"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-040",
+      "conditionIds": [
+        "tb-drug-susceptible"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-041",
+      "conditionIds": [
+        "tb-drug-susceptible"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-047",
+      "conditionIds": [
+        "tb-drug-susceptible"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-048",
+      "conditionIds": [
+        "tb-drug-susceptible"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-049",
+      "conditionIds": [
+        "tb-drug-susceptible"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-050",
+      "conditionIds": [
+        "tb-drug-susceptible"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-025",
+      "conditionIds": [
+        "tb-iris"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-031",
+      "conditionIds": [
+        "tb-latent"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-042",
+      "conditionIds": [
+        "tb-drug-resistant"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-043",
+      "conditionIds": [
+        "tb-drug-resistant"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-044",
+      "conditionIds": [
+        "tb-drug-resistant"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-045",
+      "conditionIds": [
+        "tb-drug-resistant"
+      ]
+    },
+    {
+      "asset": "toacs-tbtopics.json",
+      "stationId": "SV-TB-TOPIC-046",
+      "conditionIds": [
+        "tb-drug-resistant"
+      ]
+    }
+  ]
+}
