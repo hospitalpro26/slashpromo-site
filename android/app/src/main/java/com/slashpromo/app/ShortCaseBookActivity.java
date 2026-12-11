@@ -38,7 +38,7 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
     private boolean fullScreen;
     private int savedSystemUi, readingTextSize=150;
     private volatile Chapter chapter;
-    private String approvedAccount = "", returningSession = "";
+    private String approvedAccount = "", approvedSession = "", returningSession = "";
     private ReadingPlace pausedPlace;
     private ShortCaseOffline offline;
     private ShortCaseOffline.Grant grant;
@@ -70,6 +70,7 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
     }
 
     @Override void refresh() {
+        if (!requireExamAccess()) return;
         screen(TITLE);
         String token = client.session();
         if (token.isEmpty()) { signIn(); return; }
@@ -101,17 +102,35 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
         return true;
     }
 
-    private void forgetAccess() {
-        offline.revoke();
+    @Override void clearExamState() {
+        if (reader != null && chapter != null) rememberPlace();
+        timer.removeCallbacksAndMessages(null);
+        approvedAccount = approvedSession = returningSession = "";
         grant = null;
         pausedPlace = null;
+        offlineMenu = pausedOffline = false;
         resetNavigation();
     }
 
+    private boolean requireReaderAccess() {
+        if (!foreground || isFinishing() || isDestroyed() || !requireExamAccess()) return false;
+        if (approvedAccount.isEmpty() || approvedSession.isEmpty() || !approvedSession.equals(client.session())) {
+            refresh(); return false;
+        }
+        return true;
+    }
+
+    private void forgetAccess() {
+        offline.revoke();
+        clearExamState();
+    }
+
     private void showAccess(String status, String accountId) {
+        if (!requireExamAccess()) return;
         screen(TITLE);
         if (!"approved".equals(status) || (!approvedAccount.isEmpty() && !approvedAccount.equals(accountId))) resetNavigation();
         approvedAccount = "approved".equals(status) && accountId.matches("[a-f0-9]{32}") ? accountId : "";
+        approvedSession = approvedAccount.isEmpty() ? "" : client.session();
         if (!"approved".equals(status) || !returningSession.equals(client.session())) pausedPlace = null;
         if (!"approved".equals(status)) {
             LinearLayout card = OwnerUi.card(body);
@@ -198,6 +217,7 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
     }
 
     private void switchMenu(Menu next) {
+        if (!requireReaderAccess()) return;
         menu = next;
         showAccess("approved", approvedAccount);
     }
@@ -357,6 +377,7 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
     }
 
     private void manage(ShortCaseChapter unit) {
+        if (!requireReaderAccess()) return;
         if (busy) return;
         saveTopicPosition();
         boolean saved = offline.saved(grant, unit);
@@ -406,6 +427,7 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
     }
 
     private void searchTopics(ShortCaseChapter scope, boolean preferLocal, boolean inline) {
+        if (!requireReaderAccess()) return;
         if (busy || approvedAccount.isEmpty()) return;
         String token = client.session();
         if (token.isEmpty()) { signIn(); return; }
@@ -527,10 +549,12 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
     }
 
     private void confirmRemoval(ShortCaseChapter system) {
+        if (!requireReaderAccess()) return;
         if (busy || grant == null) return;
         showDialog(new android.app.AlertDialog.Builder(this).setTitle("Remove offline download?")
                 .setMessage(system.title + " will still be available to read online.")
                 .setNegativeButton("Cancel", null).setPositiveButton("Remove", (unused, which) -> {
+                    if (!requireReaderAccess()) return;
                     StudyTransfer.cancel(this,StudyTransfer.Kind.SHORT,approvedAccount,system.name());
                     boolean removed = offline.remove(grant, system);
                     showAccess("approved", approvedAccount);
@@ -539,6 +563,7 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
     }
 
     private void download(ShortCaseChapter system) {
+        if (!requireReaderAccess()) return;
         if (busy || grant == null) return;
         downloadCase(StudyTransfer.Kind.SHORT,system.name(),approvedAccount,()->{
             showAccess("approved",approvedAccount);message(system.title+" is ready to read offline.");
@@ -572,6 +597,7 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
     }
 
     @Override public void onBackPressed() {
+        if (!requireExamAccess()) { super.onBackPressed(); return; }
         if(fullScreen){leaveFullScreen();return;}
         if (reader != null && reader.canGoBack()) {
             rememberPlace();
@@ -582,6 +608,7 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
     }
 
     @Override void navigateUp() {
+        if (!requireExamAccess()) { super.onBackPressed(); return; }
         if (reader != null) { rememberPlace(); refresh(); return; }
         if (approvedAccount.isEmpty() || menu == Menu.HOME) { super.onBackPressed(); return; }
         if (menu == Menu.TOPICS && selected != null) switchMenu(Menu.GROUP);
@@ -636,6 +663,7 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
     }
 
     private void openChapter(ReadingPlace place, boolean local) {
+        if (!requireReaderAccess()) return;
         if (busy) return;
         String token = client.session();
         if (token.isEmpty()) { signIn(); return; }
@@ -663,6 +691,7 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
     }
 
     private void renderChapter(ReadingPlace place, boolean local, String token) {
+        if (!requireReaderAccess()) return;
         screen(place.system.title);
         message("Opening the chapter…");
         root.removeViewAt(root.getChildCount() - 1);
@@ -702,6 +731,7 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
     }
 
     private void enterFullScreen() {
+        if (!requireReaderAccess()) return;
         if (fullScreen || reader==null) return;
         fullScreen=true;
         savedSystemUi=getWindow().getDecorView().getSystemUiVisibility();
@@ -716,11 +746,14 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
         readingAction("×","Close full screen",this::leaveFullScreen);
     }
     private void readingAction(String label,String description,Runnable action) {
-        android.widget.Button button=OwnerUi.button(readingControls,label,false,action);
+        android.widget.Button button=OwnerUi.button(readingControls,label,false,()->{
+            if(requireReaderAccess() && reader!=null)action.run();
+        });
         button.setPadding(0,0,0,0);button.setMinWidth(0);button.setContentDescription(description);
         button.setLayoutParams(new LinearLayout.LayoutParams(0,dp(48),1));
     }
     private void resizeText(int change) {
+        if (!requireReaderAccess()) return;
         readingTextSize=Math.max(75,Math.min(350,readingTextSize+change));
         reader.getSettings().setTextZoom(readingTextSize);
     }
@@ -734,6 +767,7 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
     }
 
     private void verifyOpenChapter(Chapter active) {
+        if (!requireReaderAccess()) return;
         if (active != chapter) return;
         if (!active.token.equals(client.session())) { refresh(); return; }
         if (active.offline && !active.stillAuthorized()) { refresh(); return; }
@@ -837,11 +871,13 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
         }
 
         boolean stillAuthorized() {
+            if (!ExamAccess.approved(ShortCaseBookActivity.this)) return false;
             ShortCaseOffline.Grant current = cached(token);
             return current != null && origin != null && origin.scope.equals(current.scope);
         }
 
         InputStream open() throws IOException {
+            ExamAccess.requireApproved(ShortCaseBookActivity.this);
             InputStream remote = offline ? ShortCaseBookActivity.this.offline.open(origin, token, openedAt.system)
                     : ShortCaseService.openChapter(client, token, openedAt.system);
             synchronized (this) {

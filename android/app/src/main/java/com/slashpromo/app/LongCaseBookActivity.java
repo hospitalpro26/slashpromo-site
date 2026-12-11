@@ -242,6 +242,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
     }
 
     @Override void refresh() {
+        if (!requireExamAccess()) return;
         accessTimer.removeCallbacks(verifyOpenReader);
         screen(BOOK);
         approvedAccount = "";
@@ -281,17 +282,33 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         return true;
     }
 
-    private void forgetAccess() {
+    @Override void clearExamState() {
         accessTimer.removeCallbacks(verifyOpenReader);
-        offline.revoke();
         approvedAccount = approvedSession = pickerAccount = navigationAccount = "";
-        system=SystemGroup.RESPIRATORY;
+        system = SystemGroup.RESPIRATORY;
         pendingSource = null;
         location = Location.HOME;
         activeCase = -1;
+        printedPage = START[0];
+        largeStudy = false;
+        studyQuestion = 0;
+    }
+
+    private boolean requireReaderAccess() {
+        if (!foreground || isFinishing() || isDestroyed() || !requireExamAccess()) return false;
+        if (approvedSession.isEmpty() || !approvedSession.equals(client.session()) || approvedAccount.isEmpty()) {
+            refresh(); return false;
+        }
+        return true;
+    }
+
+    private void forgetAccess() {
+        offline.revoke();
+        clearExamState();
     }
 
     private void accessGranted(String account, String token) {
+        if (!requireExamAccess()) return;
         approvedAccount = account;
         approvedSession = token;
         accessTimer.removeCallbacks(verifyOpenReader);
@@ -332,6 +349,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         else showCollections();
     }
     private void showCode(String status){
+        if (!requireExamAccess()) return;
         screen("Long Cases · Access");
         LinearLayout card=OwnerUi.card(body);
         OwnerUi.text(card,"ABM Abdullah · First Edition",20,OwnerUi.INK,true);
@@ -379,6 +397,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
                 .putInt(studyKey("case."+group.id),index).apply();
     }
     private void showCollections(){
+        if (!requireReaderAccess()) return;
         location=Location.HOME;activeCase=-1;
         styledScreen(BOOK,"Exam");
         OwnerUi.text(body,SystemGroup.values().length+" systems · "+CASES.length+" clinical long cases · "+(CASES.length*6)+" practice questions",15,OwnerUi.MUTED,false);
@@ -409,6 +428,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         OwnerUi.text(body,"The personal PDF is optional and stays on this device. All eleven clinical systems are included.",13,OwnerUi.MUTED,false);
     }
     private void searchCollectionIndex(){
+        if (!requireReaderAccess()) return;
         location=Location.COLLECTION_SEARCH;activeCase=-1;
         styledScreen("Search Long Cases","Long Cases");
         LinearLayout results=ShortCaseLibraryUi.rows(body);
@@ -440,6 +460,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         if(results.getParent()==body){body.removeView(results);body.addView(results);}
     }
     private void pickSource(){
+        if (!requireReaderAccess()) return;
         if (approvedSession.isEmpty() || !approvedSession.equals(client.session())
                 || !approvedAccount.matches("[a-f0-9]{32}")) { refresh(); return; }
         pickerAccount = approvedAccount;
@@ -460,6 +481,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
     }
 
     private void importSource(Uri uri) {
+        if (!requireReaderAccess()) return;
         File target = document();
         String token = approvedSession;
         screen("Importing your book");
@@ -516,6 +538,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         });
     }
     private void showCases(){
+        if (!requireReaderAccess()) return;
         activeCase=-1;location=Location.CASES;
         final SystemGroup group=system;
         styledScreen(group.display(),"Long Cases");
@@ -548,6 +571,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         if(document().isFile())OwnerUi.button(body,"Search original printed pages",false,()->searchPages(-1));
     }
     private void caseMenu(int index){
+        if (!requireReaderAccess()) return;
         system=SystemGroup.of(index);
         location=Location.CASE;activeCase=index;printedPage=START[index];
         rememberStudyCase(index);
@@ -589,6 +613,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         return cases;
     }
     private JSONObject cachedStudy(SystemGroup group){
+        if (!ExamAccess.approved(this)) return null;
         try{
             JSONObject pack=offline.readStudy(approvedAccount,approvedSession,group.id);
             validateStudy(pack,group);return pack;
@@ -596,6 +621,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
     }
     private interface StudyAction {void ready(JSONObject pack)throws Exception;}
     private void loadStudy(SystemGroup group,StudyAction action){
+        if (!requireReaderAccess()) return;
         if(approvedSession.isEmpty()||!approvedSession.equals(client.session())){refresh();return;}
         if(disconnected()){
             JSONObject local=cachedStudy(group);
@@ -618,6 +644,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         });
     }
     private void downloads(){
+        if (!requireReaderAccess()) return;
         location=Location.DOWNLOADS;activeCase=-1;
         styledScreen("Downloads","Long Cases");
         for(SystemGroup group:SystemGroup.values()){
@@ -633,6 +660,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         OwnerUi.text(body,"Offline access requires a valid device-bound approval. Reconnect within 30 days to renew.",14,OwnerUi.MUTED,false);
     }
     private void preparedCase(int index,boolean large,int resume){
+        if (!requireReaderAccess()) return;
         if(index<0||index>=CASES.length)return;
         final SystemGroup group=SystemGroup.of(index);system=group;
         location=Location.STUDY;activeCase=index;largeStudy=large;studyQuestion=resume;
@@ -658,7 +686,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
                 answer.setVisibility(View.GONE);answer.setTextIsSelectable(true);
                 Button reveal=OwnerUi.button(card,"Reveal answer",false,()->{});
                 reveal.setOnClickListener(v->{
-                    if(!approvedSession.equals(client.session())){refresh();return;}
+                    if(!requireReaderAccess())return;
                     boolean hidden=answer.getVisibility()==View.GONE;
                     answer.setVisibility(hidden?View.VISIBLE:View.GONE);
                     reveal.setText(hidden?"Hide answer":"Reveal answer");
@@ -677,6 +705,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         });
     }
     private void searchStudy(){
+        if (!requireReaderAccess()) return;
         location=Location.STUDY_SEARCH;activeCase=-1;
         final SystemGroup group=system;
         styledScreen("Search "+group.label,"Long Cases");
@@ -702,6 +731,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         });
     }
     private void originalPage(int index,int page){
+        if (!requireReaderAccess()) return;
         if(page<START[index]||page>END[index])return;
         system=SystemGroup.of(index);
         activeCase=index;printedPage=page;
@@ -736,6 +766,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         });
     }
     private void enlargedPage(int index,int page){
+        if (!requireReaderAccess()) return;
         if(page<START[index]||page>END[index])return;
         system=SystemGroup.of(index);
         activeCase=index;printedPage=page;
@@ -763,6 +794,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
     }
 
     private void resumeCase(int index) {
+        if (!requireReaderAccess()) return;
         String mode = getPreferences(MODE_PRIVATE).getString("longcase."+approvedAccount+".mode."+index, "");
         if (Location.ENLARGED.name().equals(mode)) enlargedPage(index, savedPage(index));
         else if (Location.ORIGINAL.name().equals(mode)) originalPage(index, savedPage(index));
@@ -791,6 +823,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         OwnerUi.button(body,"Back to case",false,()->caseMenu(index));
     }
     private void questionSeries(int index){
+        if (!requireReaderAccess()) return;
         system=SystemGroup.of(index);
         activeCase = index;
         location = Location.QUESTIONS;
@@ -829,6 +862,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
     }
 
     private void searchPages(int index){
+        if (!requireReaderAccess()) return;
         location = Location.SEARCH;
         activeCase = index;
         final SystemGroup group=index<0?system:SystemGroup.of(index);
@@ -868,6 +902,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         });
     }
     @Override public void onBackPressed() {
+        if (!requireExamAccess()) { super.onBackPressed(); return; }
         if (approvedSession.isEmpty() || !approvedSession.equals(client.session())) {
             super.onBackPressed();
             return;

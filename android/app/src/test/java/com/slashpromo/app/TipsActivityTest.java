@@ -38,6 +38,8 @@ public class TipsActivityTest {
         @org.robolectric.annotation.Implementation protected String session(){return session;}
         @org.robolectric.annotation.Implementation protected String deviceId(){return "b".repeat(64);}
         @org.robolectric.annotation.Implementation protected AccountClient.Result request(String path,JSONObject body,String token)throws Exception {
+            if(BookEdition.EXAM.access.equals(path)) return new AccountClient.Result(200,new JSONObject()
+                .put("status","approved").put("accountId",BookOfflineAccessTest.ACCOUNT).put("revision",1));
             assertEquals(BookEdition.TIPS.access,path);assertEquals(BookOfflineAccessTest.SESSION,token);requests++;
             if(fail)throw new java.io.IOException("Synthetic offline connection");
             return new AccountClient.Result(200,new JSONObject().put("status",status)
@@ -55,6 +57,7 @@ public class TipsActivityTest {
         TipsActivityTest.Transport.requests=0; TipsActivityTest.Transport.fail=false;
         BookOfflineAccessTest.DeviceKey.fail=false;
         BookOfflineAccessTest.Connection.connected=false;BookOfflineAccessTest.Connection.validated=false;
+        ExamAccessTestSupport.grant(context);
         cache=new OxfordClinicalOffline(context,new AccountClient(context),BookEdition.TIPS);cache.revoke();
         context.getSharedPreferences("LibraryActivity",0).edit().clear().putString("study.legacy.bookmarks","7,12").commit();
         new ToacsPackInstaller(new ToacsPackStore(context)).remove(ToacsCategory.TIPS_NEPHROLOGY);
@@ -119,7 +122,8 @@ public class TipsActivityTest {
         assertNull(text(root(),"Synthetic answer 1"));assertFalse(TipsAccess.approved(activity));
         assertTrue(new ToacsPackStore(activity).hasInstalledFiles(ToacsCategory.TIPS_NEPHROLOGY));
         grant();BookOfflineAccessTest.Connection.connected=false;
-        TipsActivityTest.Transport.session="c".repeat(64);activity.refresh();
+        TipsActivityTest.Transport.session="c".repeat(64);
+        ExamAccessTestSupport.grant(activity,BookOfflineAccessTest.ACCOUNT,Transport.session);activity.refresh();
         assertNull(text(root(),"Exam practice"));assertFalse(TipsAccess.approved(activity));
     }
     @Test public void infectiousDownloadsRequireApprovalAndShareStationNavigation() throws Exception {

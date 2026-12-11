@@ -12,6 +12,7 @@ abstract class BookApprovalActivity extends ShortCaseScreen {
     private OxfordClinicalOffline offline;
     private final Handler downloads=new Handler(Looper.getMainLooper());
     private void showTransfer(StudyTransfer.Kind kind){
+        if (!requireExamAccess()) return;
         screen(kind.title);
         final int view=generation;
         final String account=approvedAccount;
@@ -49,6 +50,7 @@ abstract class BookApprovalActivity extends ShortCaseScreen {
         }});
     }
     void startTransfer(StudyTransfer.Kind kind){
+        if (!requireExamAccess()) return;
         if(approvedSession.isEmpty()||!approvedSession.equals(client.session())){refresh();return;}
         if(!StudyTransfer.enqueue(this,kind,approvedAccount,new PersistableBundle())){message("Android could not queue the download. Please retry.");return;}
         showTransfer(kind);
@@ -119,6 +121,7 @@ abstract class BookApprovalActivity extends ShortCaseScreen {
 
 
     @Override void refresh() {
+        if (!requireExamAccess()) return;
         accessTimer.removeCallbacks(verifyOpenReader);
         screen(book().title);
         approvedAccount = "";
@@ -127,7 +130,7 @@ abstract class BookApprovalActivity extends ShortCaseScreen {
         if (token.isEmpty()) { forgetAccess(); signIn(); return; }
         if (disconnected()) {
             if (useCachedApproval(token)) return;
-            if ((book()==BookEdition.DAVIDSON || book()==BookEdition.TIPS) && noNetwork()) {
+            if ((book()==BookEdition.DAVIDSON || book()==BookEdition.TIPS || book()==BookEdition.EXAM) && noNetwork()) {
                 // No network is not a revocation. Keep downloaded files and the existing ticket.
                 clearBook();
                 screen(book().title+" · Offline access");
@@ -175,13 +178,13 @@ abstract class BookApprovalActivity extends ShortCaseScreen {
         screen(book().title+" · Access");
         LinearLayout card=OwnerUi.card(body);
         OwnerUi.text(card,book().title+" · "+book().subtitle,20,OwnerUi.INK,true);
-        OwnerUi.text(card,"Use the personal code issued for this book in Owner Centre.",14,OwnerUi.MUTED,false);
+        OwnerUi.text(card,book()==BookEdition.EXAM ? "Use your personal Exam Preparation password issued in Owner Centre. An account and owner approval are required." : "Use the personal code issued for this book in Owner Centre.",14,OwnerUi.MUTED,false);
         if("pending".equals(status)){
             OwnerUi.text(body,"Awaiting owner approval",20,OwnerUi.INK,true);
             OwnerUi.text(body,"Your one-time code was accepted and cannot be used again. The owner must approve your account.",15,OwnerUi.MUTED,false);
             OwnerUi.button(body,"Check approval",true,this::refresh);return;
         }
-        OwnerUi.text(body,"Enter your personal one-time code",18,OwnerUi.INK,true);
+        OwnerUi.text(body,book()==BookEdition.EXAM ? "Enter your one-time exam password" : "Enter your personal one-time code",18,OwnerUi.INK,true);
         EditText code=new EditText(this);code.setSingleLine(true);
         code.setSaveEnabled(false);
         if (Build.VERSION.SDK_INT >= 26) code.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);
@@ -204,11 +207,19 @@ abstract class BookApprovalActivity extends ShortCaseScreen {
     }
 
 
+    @Override void clearExamState(){
+        downloads.removeCallbacksAndMessages(null);
+        accessTimer.removeCallbacks(verifyOpenReader);
+        approvedAccount=approvedSession="";
+        clearBook();
+    }
+
     private void forgetAccess(){
         accessTimer.removeCallbacks(verifyOpenReader);offline.revoke();
         approvedAccount=approvedSession="";clearBook();
     }
     private void accessGranted(String account,String token){
+        if (!requireExamAccess()) return;
         approvedAccount=account;approvedSession=token;
         accessTimer.removeCallbacks(verifyOpenReader);accessTimer.postDelayed(verifyOpenReader,60_000L);
         for(StudyTransfer.Kind kind:StudyTransfer.Kind.values()){

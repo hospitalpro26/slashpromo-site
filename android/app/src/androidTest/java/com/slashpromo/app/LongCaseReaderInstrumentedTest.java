@@ -58,6 +58,7 @@ public class LongCaseReaderInstrumentedTest {
             ShortCaseOfflineInstrumentedTest.awaitAirplaneNetworkShutdown(
                     (ConnectivityManager) context.getSystemService(Context.CONNECTIVITY_SERVICE));
             client.saveSession(TOKEN);
+            new OxfordClinicalOffline(context,client,BookEdition.EXAM).accept(ACCOUNT,1,TOKEN);
             new LongCaseOffline(context, client).accept(ACCOUNT, 3, TOKEN);
             if (imported.exists()) assertTrue(imported.delete());
 
@@ -164,6 +165,7 @@ public class LongCaseReaderInstrumentedTest {
             ShortCaseOfflineInstrumentedTest.shell("cmd connectivity airplane-mode enable");
             ShortCaseOfflineInstrumentedTest.awaitAirplaneNetworkShutdown((ConnectivityManager)context.getSystemService(Context.CONNECTIVITY_SERVICE));
             client.saveSession(TOKEN);
+            new OxfordClinicalOffline(context,client,BookEdition.EXAM).accept(ACCOUNT,1,TOKEN);
             LongCaseOffline offline=new LongCaseOffline(context,client);
             offline.accept(ACCOUNT,3,TOKEN);
             java.lang.reflect.Field names=LongCaseBookActivity.class.getDeclaredField("CASES");

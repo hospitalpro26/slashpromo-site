@@ -13,13 +13,14 @@ import org.json.JSONObject;
  * and coordinate reader access, cancellation and removal with installation.
  */
 final class ToacsInstallCoordinator {
+    private final Context app;
     private final ToacsPackStore store;
     private final ToacsPackInstaller installer;
     private final ToacsDownloadController downloads;
     private final ToacsDownloadState state;
 
     ToacsInstallCoordinator(Context context) {
-        Context app = context.getApplicationContext();
+        app = context.getApplicationContext();
         // A persisted background download may finish before any reader activity opens.
         com.tom_roush.pdfbox.android.PDFBoxResourceLoader.init(app);
         store = new ToacsPackStore(app);
@@ -32,6 +33,9 @@ final class ToacsInstallCoordinator {
                           long archiveBytes, String archiveSha256,
                           JSONObject trustedManifest) throws Exception {
         synchronized (ToacsDownloadController.class) {
+            ExamAccess.requireApproved(app);
+            if (category.isTips() && !TipsAccess.approved(app))
+                throw new IOException("TOACS at Your Tips owner approval is required");
             if (expectedJobId < 0 || state.jobId(category) != expectedJobId
                     || downloads.progress(category).status != DownloadManager.STATUS_SUCCESSFUL)
                 throw new IOException("Selected download is not ready");
@@ -48,6 +52,9 @@ final class ToacsInstallCoordinator {
                         downloads.openCompleted(category))) {
                     ToacsArchiveVerifier.copyVerified(input, archive, archiveBytes, archiveSha256);
                 }
+                ExamAccess.requireApproved(app);
+                if (category.isTips() && !TipsAccess.approved(app))
+                    throw new IOException("TOACS at Your Tips owner approval is required");
                 installer.install(category, archive, trustedManifest);
             } finally {
                 // Leave the original completed transfer intact unless installation succeeded.

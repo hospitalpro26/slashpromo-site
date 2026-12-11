@@ -27,7 +27,7 @@ import static org.junit.Assert.*;
 /** Synthetic picker/approval lifecycle tests. No real textbook data or network calls. */
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 34, manifest = Config.NONE, application = Application.class,
-    instrumentedPackages = {"com.slashpromo.app"}, shadows = LongCasePickerTest.Transport.class)
+    instrumentedPackages = {"com.slashpromo.app"}, shadows = {LongCasePickerTest.Transport.class,BookOfflineAccessTest.DeviceKey.class})
 @LooperMode(LooperMode.Mode.PAUSED)
 public class LongCasePickerTest {
     private static final String FIRST = "0123456789abcdef0123456789abcdef";
@@ -41,8 +41,31 @@ public class LongCasePickerTest {
         exercisePicker(true);
     }
 
+    @Test public void examRevocationCannotRestoreSystemMenusThroughBackOrStaleControls() throws Exception {
+        Transport.account=FIRST;BookOfflineAccessTest.DeviceKey.fail=false;
+        ExamAccessTestSupport.grant(org.robolectric.RuntimeEnvironment.getApplication(),FIRST,"a".repeat(64));
+        ActivityController<LongCaseBookActivity> controller=Robolectric.buildActivity(LongCaseBookActivity.class).create().start().resume();
+        LongCaseBookActivity member=controller.get();
+        try {
+            finishRequest(member);
+            View stale=findText(member.root,"Respiratory System · 15 cases");assertNotNull(stale);
+            while(!stale.isClickable()&&stale.getParent() instanceof View)stale=(View)stale.getParent();
+            assertTrue(stale.performClick());Shadows.shadowOf(Looper.getMainLooper()).idle();
+            ExamAccessTestSupport.revoke(member);
+            Shadows.shadowOf(Looper.getMainLooper()).idleFor(5,TimeUnit.SECONDS);
+            assertNotNull(button(member.root,"Unlock Exam Preparation"));
+            stale.performClick();Shadows.shadowOf(Looper.getMainLooper()).idle();
+            assertNotNull(button(member.root,"Unlock Exam Preparation"));
+            member.onBackPressed();Shadows.shadowOf(Looper.getMainLooper()).idle();
+            assertNull(findText(member.root,"Respiratory System · 15 cases"));
+            assertNull(button(member.root,"Import original Long Cases PDF"));
+        } finally { controller.pause().stop().destroy(); }
+    }
+
     private void exercisePicker(boolean changeAccount) throws Exception {
         Transport.account = FIRST;
+        BookOfflineAccessTest.DeviceKey.fail=false;
+        ExamAccessTestSupport.grant(org.robolectric.RuntimeEnvironment.getApplication(),FIRST,"a".repeat(64));
         ActivityController<LongCaseBookActivity> controller = Robolectric.buildActivity(LongCaseBookActivity.class);
         LongCaseBookActivity member = controller.create().start().resume().get();
         try {
@@ -64,7 +87,10 @@ public class LongCasePickerTest {
             // Android can deliver the result before restarting the stopped activity.
             member.onActivityResult(request.requestCode, Activity.RESULT_OK, new Intent().setData(source));
             assertEquals(0, opened.get());
-            if (changeAccount) Transport.account = SECOND;
+            if (changeAccount) {
+                Transport.account = SECOND;
+                ExamAccessTestSupport.grant(member,SECOND,"a".repeat(64));
+            }
             controller.restart().start().resume();
             finishRequest(member);
             finishRequest(member);
@@ -111,7 +137,7 @@ public class LongCasePickerTest {
         static volatile String account;
         @Implementation protected String session() { return "a".repeat(64); }
         @Implementation protected AccountClient.Result request(String path, JSONObject payload, String token) throws Exception {
-            assertEquals(LongCaseService.ACCESS, path);
+            assertTrue(LongCaseService.ACCESS.equals(path)||BookEdition.EXAM.access.equals(path));
             return new AccountClient.Result(200, new JSONObject().put("status", "approved")
                     .put("accountId", account).put("revision", 1));
         }

@@ -43,7 +43,7 @@ public class BookOfflineAccessTest {
     private Context context;
     private OxfordClinicalOffline cache;
 
-    @Before public void setup() {
+    @Before public void setup() throws Exception {
         context=RuntimeEnvironment.getApplication();
         Transport.session=SESSION;Transport.status="approved";Transport.requests=0;Transport.fail=false;Transport.revision=3;
         DeviceKey.fail=false;Connection.connected=false;Connection.validated=false;
@@ -51,6 +51,7 @@ public class BookOfflineAccessTest {
         Settings.Global.putInt(context.getContentResolver(),Settings.Global.BOOT_COUNT,8);
         cache=new OxfordClinicalOffline(context,new AccountClient(context),BookEdition.DAVIDSON);
         cache.revoke();
+        ExamAccessTestSupport.grant(context);
         context.getSystemService(android.app.job.JobScheduler.class).cancelAll();
     }
     private void grant() throws Exception {cache.accept(ACCOUNT,3,SESSION);}
@@ -120,12 +121,14 @@ public class BookOfflineAccessTest {
     }
     @Test public void thirtyDayExpiryStillRequiresRenewal() throws Exception {
         grant();ShadowSystemClock.advanceBy(Duration.ofDays(30));
+        ExamAccessTestSupport.grant(context);
         ActivityController<Reader> controller=open();
         try{assertTrue(text(controller.get().root).contains("Connect once"));assertEquals(0,controller.get().offlineValidUntil());}
         finally{controller.pause().stop().destroy();}
     }
     @Test public void anotherSessionCannotReuseAnOfflineGrant() throws Exception {
         grant();Transport.session="c".repeat(64);
+        ExamAccessTestSupport.grant(context,ACCOUNT,Transport.session);
         ActivityController<Reader> controller=open();
         try{assertTrue(text(controller.get().root).contains("Connect once"));assertEquals("",controller.get().offlineAccount());}
         finally{controller.pause().stop().destroy();}
@@ -202,6 +205,8 @@ public class BookOfflineAccessTest {
         @Implementation protected String session(){return session;}
         @Implementation protected String deviceId(){return "b".repeat(64);}
         @Implementation protected AccountClient.Result request(String path,JSONObject body,String token)throws Exception {
+            if(BookEdition.EXAM.access.equals(path)) return new AccountClient.Result(200,new JSONObject()
+                .put("status","approved").put("accountId",ACCOUNT).put("revision",1));
             assertEquals(BookEdition.DAVIDSON.access,path);assertEquals(SESSION,token);requests++;
             if(fail)throw new java.io.IOException("Synthetic offline connection");
             return new AccountClient.Result(200,new JSONObject().put("status",status).put("accountId",ACCOUNT).put("revision",revision));
@@ -210,8 +215,10 @@ public class BookOfflineAccessTest {
     @Implements(value=OxfordClinicalOffline.class,isInAndroidSdk=false)
     public static class DeviceKey {
         static boolean fail;
+        @org.robolectric.annotation.RealObject OxfordClinicalOffline target;
         @Implementation protected SecretKey deviceKey()throws Exception {
-            if(fail)throw new Exception("Synthetic keystore failure");
+            if(fail && !BookEdition.EXAM.alias.equals(org.robolectric.util.ReflectionHelpers.getField(target,"alias")))
+                throw new Exception("Synthetic book keystore failure");
             return new SecretKeySpec(new byte[32],"AES");
         }
     }

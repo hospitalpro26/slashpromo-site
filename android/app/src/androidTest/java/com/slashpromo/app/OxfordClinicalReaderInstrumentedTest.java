@@ -53,6 +53,7 @@ public class OxfordClinicalReaderInstrumentedTest {
             ShortCaseOfflineInstrumentedTest.shell("cmd connectivity airplane-mode enable");
             ShortCaseOfflineInstrumentedTest.awaitAirplaneNetworkShutdown((ConnectivityManager)context.getSystemService(Context.CONNECTIVITY_SERVICE));
             client.saveSession(TOKEN);
+            new OxfordClinicalOffline(context,client,BookEdition.EXAM).accept(ACCOUNT,1,TOKEN);
             new LongCaseOffline(context,client).accept(ACCOUNT,3,TOKEN);
             try{offline.current(TOKEN);fail("Long Cases approval must not unlock Oxford");}catch(Exception expected){}
             offline.accept(ACCOUNT,3,TOKEN);

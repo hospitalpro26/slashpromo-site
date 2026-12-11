@@ -82,6 +82,7 @@ public final class DavidsonActivity extends BookApprovalActivity {
         account=picker="";pending=null;history.clear();view=route("home",0);
     }
     @Override void approved(String id,String token){
+        if (!requireExamAccess()) return;
         if(!id.equals(account)){clearBook();account=id;}
         if(!id.equals(picker)){pending=null;picker="";}
         if(pending!=null){installLocal(pending);return;}
@@ -98,6 +99,7 @@ public final class DavidsonActivity extends BookApprovalActivity {
     }
     private File directory(){return DavidsonBook.directory(this,account);}
     private void choose(){
+        if (!requireExamAccess()) return;
         picker=account;
         Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*");
         startActivityForResult(i,PICK);
@@ -109,6 +111,7 @@ public final class DavidsonActivity extends BookApprovalActivity {
         if(pending==null)picker="";else if(foreground)refresh();
     }
     private void installLocal(Uri uri){
+        if (!requireExamAccess()) return;
         screen("Import Davidson’s");message("Checking the original pages and search index…");
         File dest=directory();int version=generation;
         worker.execute(()->{
@@ -128,8 +131,10 @@ public final class DavidsonActivity extends BookApprovalActivity {
         });
     }
     private ArrayList<String[]> rows(String sql,String...args){return CmdtBook.rows(db,sql,args);}
-    private void go(Bundle next){if(history.size()>=32)history.remove(0);history.add(new Bundle(view));view=next;render();}
+    private void go(Bundle next){
+        if (!requireExamAccess()) return;if(history.size()>=32)history.remove(0);history.add(new Bundle(view));view=next;render();}
     @Override public void onBackPressed(){
+        if (!ExamAccess.approved(this)) { super.onBackPressed(); return; }
         if(approvedSession.isEmpty()||history.isEmpty()){super.onBackPressed();return;}
         view=history.remove(history.size()-1);render();
     }
@@ -141,6 +146,7 @@ public final class DavidsonActivity extends BookApprovalActivity {
         ShortCaseLibraryUi.row(parent,title,subtitle,0,0,"",action);
     }
     private void render(){
+        if (!requireExamAccess()) return;
         if(approvedSession.isEmpty()||!approvedSession.equals(client.session())){refresh();return;}
         if("downloads".equals(view.getString("screen"))){downloads();return;}
         String destination=view.getString("screen", "home");
@@ -188,6 +194,7 @@ public final class DavidsonActivity extends BookApprovalActivity {
     }
     private long downloadMegabytes(){return (PrivateBookDownload.Part.DAVIDSON.bytes+500000)/1000000;}
     private void downloadDavidson(){
+        if (!requireExamAccess()) return;
         if(!DavidsonOfflineState.isInstalled(directory()) && db!=null){db.close();db=null;}
         startTransfer(StudyTransfer.Kind.DAVIDSON);
     }
@@ -331,6 +338,7 @@ public final class DavidsonActivity extends BookApprovalActivity {
         body.addView(results);results(results);
     }
     private void results(LinearLayout list){
+        if (!requireExamAccess()) return;
         int ticket=++searchVersion,version=generation,offset=view.getInt("offset");
         String q=view.getString("q","").trim();boolean pages=view.getBoolean("pages");
         String[] terms=DavidsonBook.expressions(q);
@@ -506,6 +514,7 @@ public final class DavidsonActivity extends BookApprovalActivity {
             link(list,topic.title,(topic.context.isEmpty()?"":topic.context+" · ")+pageRange(topic.start,topic.last),()->openEndocrineTopic(topic.id));
     }
     private void openEndocrinePage(int printed,String title){
+        if (!requireExamAccess()) return;
         try{openPage(endocrine().physical(db,printed),0,0,title);}
         catch(Exception unavailable){message("This original page is unavailable. Open Downloads & offline to check your book.");}
     }
@@ -546,6 +555,7 @@ public final class DavidsonActivity extends BookApprovalActivity {
                     if(loaded[0]!=null){endocrineAnswers.remove(loaded[0]);loaded[0].discard();loaded[0]=null;}
                 };
                 Button toggle=OwnerUi.button(card,section.title,false,()->{
+                    if(!requireExamAccess())return;
                     if(answer.getVisibility()==View.VISIBLE){close.run();view.remove("section");return;}
                     if(closeCurrent[0]!=null)closeCurrent[0].run();closeCurrent[0]=close;
                     answer.setVisibility(View.VISIBLE);view.putString("section",section.id);
@@ -660,6 +670,7 @@ public final class DavidsonActivity extends BookApprovalActivity {
         if(original){
             for(int n=DavidsonPancreatitis.first(key);n<=DavidsonPancreatitis.last(key);n++){
                 final int printed=n;OwnerUi.button(body,"Original · Page "+n,false,()->{
+                    if(!requireExamAccess())return;
                     try{openPage(DavidsonPancreatitis.physical(db,printed),0,0,DavidsonPancreatitis.title(key));}
                     catch(Exception e){message("Original page unavailable. Re-import the verified Davidson book.");}
                 });
@@ -673,6 +684,7 @@ public final class DavidsonActivity extends BookApprovalActivity {
                 final org.json.JSONObject section=sections.getJSONObject(i);
                 LinearLayout card=OwnerUi.card(body),answer=OwnerUi.column(this);
                 OwnerUi.button(card,section.getString("title"),false,()->{
+                    if(!requireExamAccess())return;
                     if(answer.getVisibility()==View.VISIBLE){answer.setVisibility(View.GONE);return;}
                     answer.setVisibility(View.VISIBLE);
                     if(answer.getChildCount()>0)return;
@@ -694,6 +706,7 @@ public final class DavidsonActivity extends BookApprovalActivity {
                                     image.setContentDescription(section.optString("title"));answer.addView(image,-1,-2);
                                 }
                                 OwnerUi.button(answer,"View original page",false,()->{
+                                    if(!requireExamAccess())return;
                                     try{int printed=section.getJSONArray("regions").getJSONArray(0).getInt(0);
                                         openPage(DavidsonPancreatitis.physical(db,printed),0,0,DavidsonPancreatitis.title(key));}
                                     catch(Exception e){message("Original page unavailable.");}
@@ -767,6 +780,7 @@ public final class DavidsonActivity extends BookApprovalActivity {
         });
     }
     private void jump(){
+        if (!requireExamAccess()) return;
         EditText field=new EditText(this);field.setSingleLine(true);field.setHint("Printed page, for example 385 or ix");
         showDialog(new AlertDialog.Builder(this).setTitle("Go to page").setView(field)
             .setPositiveButton("Printed page",(d,w)->{

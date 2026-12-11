@@ -59,6 +59,7 @@ public final class TipsActivity extends BookApprovalActivity {
     }
 
     @Override void approved(String account, String token) {
+        if (!requireExamAccess()) return;
         if (catalog == null) catalog = new ToacsCatalog(this);
         if (category == null || "menu".equals(mode)) systems();
         else if ("download".equals(mode)) downloads();

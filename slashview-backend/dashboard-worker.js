@@ -4052,6 +4052,7 @@ return longCases;
 const oxfordClinical = (() => {
 // Each edition has its own owner-issued grants and an explicit list of private downloads.
 const editions = new Map([
+ ['exam-preparation',{table:'exam_preparation_access',binding:null,files:{}}],
  ['toacs-tips',{table:'toacs_tips_access',binding:null,files:{}}],
  ['oxford-clinical',{table:'oxford_clinical_access',binding:'BOOK_FILES',files:{study:['oxford-11-study',45009358],print:['oxford-11-print',57355156]}}],
  ['cmdt-2026',{table:'cmdt_2026_access',binding:'BOOK_FILES',files:{study:['cmdt-65-study',118112758]}}],
@@ -4091,7 +4092,7 @@ async function oxfordClinical(req, env, account, isOwner, helpers, slug) {
 
  if (path === memberPath + '/access') {
   if (req.method !== 'GET') return wrongMethod();
-  if (slug === 'toacs-tips' && isOwner) return json({status:'approved',revision:1,accountId:account.id});
+  if (['toacs-tips','exam-preparation'].includes(slug) && isOwner) return json({status:'approved',revision:1,accountId:account.id});
   const state = await current();
   return json(state.status === 'approved' ? {...state, accountId:account.id} : state);
  }
@@ -4780,7 +4781,7 @@ export default {
   const mlcRoute=path==="/v1/mlc/profile"||path==="/v1/owner/mlc"||path.startsWith("/v1/owner/mlc/");
   const shortCaseRoute=path.startsWith("/v1/short-cases/")||path==="/v1/owner/short-cases"||path.startsWith("/v1/owner/short-cases/");
   const longCaseRoute=path.startsWith("/v1/long-cases/")||path==="/v1/owner/long-cases"||path.startsWith("/v1/owner/long-cases/");
-  const bookRoute=/^\/v1\/(?:owner\/)?(oxford-clinical|cmdt-2026|davidson-24|toacs-tips)(?:\/|$)/.exec(path);
+  const bookRoute=/^\/v1\/(?:owner\/)?(oxford-clinical|cmdt-2026|davidson-24|toacs-tips|exam-preparation)(?:\/|$)/.exec(path);
   if(monitorAccess || messageRoute || ownerAction || mlcRoute || shortCaseRoute || longCaseRoute || bookRoute || ["/v1/me","/v1/logout","/v1/owner/summary","/v1/owner/screenshot-policy"].includes(path)){
    const auth=req.headers.get("Authorization")||"";
    if(!/^Bearer [a-f0-9]{64}$/.test(auth))return json({error:"Unauthorized"},401);

@@ -37,6 +37,7 @@ public class CmdtReaderInstrumentedTest {
             ShortCaseOfflineInstrumentedTest.shell("cmd connectivity airplane-mode enable");
             ShortCaseOfflineInstrumentedTest.awaitAirplaneNetworkShutdown((ConnectivityManager)context.getSystemService(Context.CONNECTIVITY_SERVICE));
             client.saveSession(TOKEN);
+            new OxfordClinicalOffline(context,client,BookEdition.EXAM).accept(ACCOUNT,1,TOKEN);
             OxfordClinicalOffline oxford=new OxfordClinicalOffline(context,client);
             OxfordClinicalOffline cmdt=new OxfordClinicalOffline(context,client,BookEdition.CMDT);
             cmdt.revoke();oxford.accept(ACCOUNT,1,TOKEN);
@@ -151,6 +152,7 @@ public class CmdtReaderInstrumentedTest {
             ShortCaseOfflineInstrumentedTest.shell("cmd connectivity airplane-mode enable");
             ShortCaseOfflineInstrumentedTest.awaitAirplaneNetworkShutdown((ConnectivityManager)context.getSystemService(Context.CONNECTIVITY_SERVICE));
             client.saveSession(TOKEN);
+            new OxfordClinicalOffline(context,client,BookEdition.EXAM).accept(ACCOUNT,1,TOKEN);
             new OxfordClinicalOffline(context,client,BookEdition.CMDT).accept(ACCOUNT,1,TOKEN);
             assertTrue(dir.mkdirs()||dir.isDirectory());createDavidsonBook(dir);
             assertTrue("Complete synthetic Davidson download passes the real readiness check",DavidsonOfflineState.isInstalled(dir));

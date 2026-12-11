@@ -42,7 +42,9 @@ public class DavidsonCardiologyInstrumentedTest {
         try{
             ShortCaseOfflineInstrumentedTest.shell("cmd connectivity airplane-mode enable");
             ShortCaseOfflineInstrumentedTest.awaitAirplaneNetworkShutdown((ConnectivityManager)context.getSystemService(Context.CONNECTIVITY_SERVICE));
-            client.saveSession(TOKEN);grant.revoke();
+            client.saveSession(TOKEN);
+            new OxfordClinicalOffline(context,client,BookEdition.EXAM).accept(ACCOUNT,1,TOKEN);
+            grant.revoke();
             DavidsonEndocrinology.Catalog catalog=DavidsonEndocrinology.loadCardiology(context);
             DavidsonEndocrinology.Topic angina=null;
             for(DavidsonEndocrinology.Topic topic:catalog.search("angina",""))

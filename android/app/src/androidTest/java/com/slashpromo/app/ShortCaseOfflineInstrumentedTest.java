@@ -40,6 +40,7 @@ public class ShortCaseOfflineInstrumentedTest {
         client = new AccountClient(context);
         client.clearSession();
         client.saveSession(TOKEN);
+        new OxfordClinicalOffline(context,client,BookEdition.EXAM).accept(ACCOUNT,1,TOKEN);
         store = new ShortCaseOffline(context, client);
         grant = store.accept(ACCOUNT, 3, TOKEN);
     }
@@ -111,6 +112,7 @@ public class ShortCaseOfflineInstrumentedTest {
         try { store.current(client.session()); fail(); } catch (Exception expected) { }
         try { read(); fail(); } catch (IOException expected) { }
         client.saveSession(TOKEN);
+        new OxfordClinicalOffline(context,client,BookEdition.EXAM).accept(ACCOUNT,1,TOKEN);
         ShortCaseOffline.Grant changed = store.accept(ACCOUNT, 6, TOKEN);
         assertFalse(store.saved(changed, SYSTEM));
         try { read(); fail(); } catch (IOException expected) { }

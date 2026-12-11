@@ -29,15 +29,20 @@ import static org.junit.Assert.*;
 
 /** Exercises complete downloaded packs, including their original PDF, without network access. */
 @RunWith(RobolectricTestRunner.class)
-@Config(manifest = Config.NONE, sdk = 28)
+@Config(manifest = Config.NONE, sdk = 28,
+    instrumentedPackages={"com.slashpromo.app"},shadows={BookOfflineAccessTest.Transport.class,
+        BookOfflineAccessTest.DeviceKey.class})
 @org.robolectric.annotation.GraphicsMode(org.robolectric.annotation.GraphicsMode.Mode.NATIVE)
 public class TipsPackTest {
     @Rule public TemporaryFolder temporary = new TemporaryFolder();
     private final ToacsCategory category = ToacsCategory.TIPS_NEUROLOGY;
     private static final String PDF_PATH = "tipsneurology/station-01.pdf";
 
-    @Before public void initializePdfLibrary() {
+    @Before public void initializePdfLibrary() throws Exception {
         PDFBoxResourceLoader.init(RuntimeEnvironment.getApplication());
+        BookOfflineAccessTest.Transport.session=BookOfflineAccessTest.SESSION;
+        BookOfflineAccessTest.DeviceKey.fail=false;
+        ExamAccessTestSupport.grant(RuntimeEnvironment.getApplication());
     }
 
     private byte[] pdf(int pages) throws Exception {
@@ -92,7 +97,7 @@ public class TipsPackTest {
     }
 
     private ToacsPackStore installed(Map<String, byte[]> files) throws Exception {
-        ToacsPackStore store = new ToacsPackStore(temporary.newFolder());
+        ToacsPackStore store = new ToacsPackStore(RuntimeEnvironment.getApplication(), temporary.newFolder());
         new ToacsPackInstaller(store).install(category, archive(files), manifest(files, 1));
         return store;
     }
@@ -110,7 +115,7 @@ public class TipsPackTest {
 
     @Test public void statusQueriesDoNotInstallOrCreateAStorageDirectory() throws Exception {
         File root = new File(temporary.getRoot(), "uninstalled");
-        ToacsPackStore store = new ToacsPackStore(root);
+        ToacsPackStore store = new ToacsPackStore(RuntimeEnvironment.getApplication(), root);
         assertTrue(category.isTips());
         assertFalse(ToacsCategory.NEURO.isTips());
         assertFalse(store.hasInstalledFiles(category));
@@ -128,6 +133,97 @@ public class TipsPackTest {
         try (PDDocument document = PDDocument.load(store.originalPdfFile(category, PDF_PATH))) {
             assertEquals(2, document.getNumberOfPages());
         }
+    }
+
+
+    @Test public void revokedExamApprovalLocksSavedContentWithoutRemovingThePack() throws Exception {
+        Map<String, byte[]> good = files(pdf(2));
+        ToacsPackStore store = installed(good);
+        ExamAccessTestSupport.revoke(RuntimeEnvironment.getApplication());
+        assertTrue(store.hasInstalledFiles(category));
+        assertEquals(1, store.installedRevision(category));
+        assertThrows(IOException.class, () -> store.openStations(category));
+        assertThrows(IOException.class, () -> store.originalPdfFile(category, PDF_PATH));
+        ExamAccessTestSupport.grant(RuntimeEnvironment.getApplication());
+        assertStillInstalled(store, good);
+    }
+
+    @Test public void logoutOrAnotherSessionCannotReadTheSavedPack() throws Exception {
+        Map<String, byte[]> good = files(pdf(2));
+        ToacsPackStore store = installed(good);
+        for (String session : new String[]{"", "c".repeat(64)}) {
+            BookOfflineAccessTest.Transport.session = session;
+            assertThrows(IOException.class, () -> store.openStations(category));
+            assertThrows(IOException.class, () -> store.originalPdfFile(category, PDF_PATH));
+            assertTrue(store.hasInstalledFiles(category));
+        }
+        BookOfflineAccessTest.Transport.session = BookOfflineAccessTest.SESSION;
+        assertStillInstalled(store, good);
+    }
+
+    @Test public void expiredExamApprovalLocksSavedContent() throws Exception {
+        ToacsPackStore store = installed(files(pdf(2)));
+        org.robolectric.shadows.ShadowSystemClock.advanceBy(java.time.Duration.ofDays(30));
+        assertTrue(store.hasInstalledFiles(category));
+        assertThrows(IOException.class, () -> store.openStations(category));
+        assertThrows(IOException.class, () -> store.originalPdfFile(category, PDF_PATH));
+    }
+
+    @Test public void deniedInstallKeepsThePreviouslyVerifiedPack() throws Exception {
+        Map<String, byte[]> good = files(pdf(2));
+        ToacsPackStore store = installed(good);
+        File replacement = archive(good);
+        JSONObject next = manifest(good, 2);
+        ExamAccessTestSupport.revoke(RuntimeEnvironment.getApplication());
+        assertThrows(IOException.class, () -> new ToacsPackInstaller(store).install(category, replacement, next));
+        assertTrue(replacement.isFile());
+        assertEquals(1, store.installedRevision(category));
+        ExamAccessTestSupport.grant(RuntimeEnvironment.getApplication());
+        assertStillInstalled(store, good);
+    }
+
+
+    @Test
+    @Config(shadows={BookOfflineAccessTest.Transport.class,BookOfflineAccessTest.DeviceKey.class,
+            LogoutDuringValidation.class})
+    public void logoutDuringVerificationCannotPromoteTheReplacement() throws Exception {
+        LogoutDuringValidation.logout = false;
+        Map<String, byte[]> good = files(pdf(2));
+        ToacsPackStore store = installed(good);
+        File replacement = archive(good);
+        JSONObject next = manifest(good, 2);
+        LogoutDuringValidation.logout = true;
+        try {
+            assertThrows(IOException.class, () -> new ToacsPackInstaller(store).install(category, replacement, next));
+            assertEquals("", BookOfflineAccessTest.Transport.session);
+            assertEquals(1, store.installedRevision(category));
+        } finally {
+            LogoutDuringValidation.logout = false;
+            BookOfflineAccessTest.Transport.session = BookOfflineAccessTest.SESSION;
+        }
+        assertStillInstalled(store, good);
+    }
+
+    @org.robolectric.annotation.Implements(value=ToacsPackValidator.class,isInAndroidSdk=false)
+    public static class LogoutDuringValidation {
+        static boolean logout;
+        @org.robolectric.annotation.Implementation
+        protected static void validate(File directory, ToacsCategory category, JSONObject manifest) {
+            org.robolectric.shadow.api.Shadow.directlyOn(ToacsPackValidator.class,"validate",
+                    org.robolectric.util.ReflectionHelpers.ClassParameter.from(File.class,directory),
+                    org.robolectric.util.ReflectionHelpers.ClassParameter.from(ToacsCategory.class,category),
+                    org.robolectric.util.ReflectionHelpers.ClassParameter.from(JSONObject.class,manifest));
+            if (logout) BookOfflineAccessTest.Transport.session = "";
+        }
+    }
+
+    @Test public void fileOnlyValidationStoreCannotOpenReaderContent() throws Exception {
+        Map<String, byte[]> good = files(pdf(2));
+        ToacsPackStore store = new ToacsPackStore(temporary.newFolder());
+        new ToacsPackInstaller(store).install(category, archive(good), manifest(good, 1));
+        assertTrue(store.hasInstalledFiles(category));
+        assertThrows(IOException.class, () -> store.openStations(category));
+        assertThrows(IOException.class, () -> store.originalPdfFile(category, PDF_PATH));
     }
 
     @Test public void scenarioImageIsVerifiedAndRequiredForOfflineReadiness() throws Exception {
@@ -216,7 +312,7 @@ public class TipsPackTest {
     }
 
     @Test public void originalPdfPathsStayInsideTheirOwnSystem() throws Exception {
-        ToacsPackStore store = new ToacsPackStore(temporary.newFolder());
+        ToacsPackStore store = new ToacsPackStore(RuntimeEnvironment.getApplication(), temporary.newFolder());
         for (String path : new String[]{"../station-01.pdf", "tipsneurology/../station-01.pdf",
                 "/tipsneurology/station-01.pdf", "neurology/station-01.pdf", "tipsneurology/sub/station-01.pdf",
                 "tipsneurology/station-01.html", "tipsneurology/station-01.pdf?download=1"}) {
@@ -239,7 +335,7 @@ public class TipsPackTest {
                 new JSONArray().put(0).put(1)}) {
             Map<String, byte[]> invalid = files(pdf(2));
             invalid.put(category.stationFileName(), station(PDF_PATH, pages));
-            ToacsPackStore store = new ToacsPackStore(temporary.newFolder());
+            ToacsPackStore store = new ToacsPackStore(RuntimeEnvironment.getApplication(), temporary.newFolder());
             JSONObject trusted = manifest(invalid, 1);
             assertThrows(IOException.class, () -> new ToacsPackInstaller(store).install(category, archive(invalid), trusted));
             assertFalse(store.hasInstalledFiles(category));
