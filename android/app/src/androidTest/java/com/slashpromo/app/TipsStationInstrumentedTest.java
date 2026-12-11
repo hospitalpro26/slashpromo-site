@@ -133,7 +133,8 @@ public class TipsStationInstrumentedTest {
     }
 
     private static void createPdf(File file) throws Exception {
-        try (PdfDocument document = new PdfDocument()) {
+        PdfDocument document = new PdfDocument();
+        try {
             Paint paint = new Paint();
             for (int index = 0; index < 2; index++) {
                 PdfDocument.Page page = document.startPage(new PdfDocument.PageInfo.Builder(600, 800, index + 1).create());
@@ -144,7 +145,7 @@ public class TipsStationInstrumentedTest {
                 document.finishPage(page);
             }
             try (FileOutputStream output = new FileOutputStream(file)) { document.writeTo(output); }
-        }
+        } finally { document.close(); }
     }
 
     private static void awaitPage(ActivityScenario<SupportActivity> app, AtomicReference<TipsOriginalReader> dialog, String label) {
