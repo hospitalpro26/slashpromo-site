@@ -57,6 +57,11 @@ android {
         unitTests.includeAndroidResources = true
         unitTests.all {
             systemProperty 'robolectric.dependency.repo.url', 'https://repo.maven.apache.org/maven2'
+            def runtimeDirectory = System.getenv('ROBOLECTRIC_DEPENDENCY_DIR')
+            if (runtimeDirectory) {
+                systemProperty 'robolectric.dependency.dir', runtimeDirectory
+            }
+            testLogging.exceptionFormat = 'full'
         }
     }
 

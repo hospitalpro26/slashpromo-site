@@ -70,10 +70,23 @@ jobs:
           set -euo pipefail
           tag="$(python scripts/package-toacs-downloads.py study-packs)"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
+      - name: Prefetch and verify Android test runtimes
+        if: inputs.publish_material_only != true
+        run: python scripts/prefetch-robolectric.py "$RUNNER_TEMP/robolectric-runtime"
       - name: Build unsigned release
         if: inputs.publish_material_only != true
         working-directory: android
+        env:
+          ROBOLECTRIC_DEPENDENCY_DIR: ${{ runner.temp }}/robolectric-runtime
         run: gradle --no-daemon :app:testDebugUnitTest :app:assembleRelease
+      - name: Keep Android unit test reports
+        if: always() && inputs.publish_material_only != true
+        uses: actions/upload-artifact@v4
+        with:
+          name: slashview-release-unit-test-reports
+          path: android/app/build/test-results/testDebugUnitTest/*.xml
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Verify that the APK contains no exam study material
         if: inputs.publish_material_only != true
         run: python scripts/check-study-free-apk.py android/app/build/outputs/apk/release/app-release-unsigned.apk
