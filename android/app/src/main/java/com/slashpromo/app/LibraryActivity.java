@@ -955,6 +955,16 @@ public final class LibraryActivity extends Activity {
         try {
             org.json.JSONArray stations = loadStudyCards(category);
             stationPacks.put(category.id, stations);
+            body.addView(label(stations.length() + (stations.length() == 1 ? " station" : " stations")
+                    + " · Answers stay hidden until revealed", 15));
+            org.json.JSONObject first = stations.optJSONObject(0);
+            if (first != null && first.has("originalIndexPdf") && first.has("originalIndexPages")) {
+                org.json.JSONObject index = new org.json.JSONObject()
+                        .put("originalPdf", first.getString("originalIndexPdf"))
+                        .put("originalPages", first.getJSONArray("originalIndexPages"))
+                        .put("originalStartPage", first.optInt("originalIndexStartPage", 0));
+                button("Original station index · includes topic names", () -> openTipsOriginal(category, index));
+            }
             for (int i = 0; i < stations.length(); i++) {
                 final int number = i;
                 org.json.JSONObject station = stations.getJSONObject(i);
@@ -964,8 +974,14 @@ public final class LibraryActivity extends Activity {
                 if (category.id.equals(prefs().getString(TOACS_RESUME + "section", ""))
                         && station.optString("id").equals(prefs().getString(TOACS_RESUME + "id", "")))
                     button("Resume exam practice", () -> resumeStation(category, station.optString("id")));
-                menuCard("Exam practice", "Scenario → Question → Reveal answer", () -> openStation(category.id, number), true);
-                menuCard("Original print", "Original PDF pages · Includes answers · Pinch to zoom", () -> openTipsOriginal(category, station), true);
+                org.json.JSONArray questions = station.optJSONArray("questions");
+                int questionCount = questions == null ? 0 : questions.length();
+                menuCard("Exam practice", questionCount + (questionCount == 1 ? " question" : " questions")
+                        + " · Scenario → Question → Reveal answer", () -> openStation(category.id, number), true);
+                org.json.JSONArray pages = station.optJSONArray("originalPages");
+                int pageCount = pages == null ? 0 : pages.length();
+                menuCard("Original print", pageCount + (pageCount == 1 ? " original page" : " original pages")
+                        + " · Includes answers · Pinch to zoom", () -> openTipsOriginal(category, station), true);
             }
         } catch (IOException | org.json.JSONException error) {
             body.addView(label("This system’s download could not be opened. Use Manage download to repair it.", 16));
@@ -994,7 +1010,7 @@ public final class LibraryActivity extends Activity {
             for (int i = 0; i < pages.length; i++) pages[i] = originals.getInt(i);
             if (pages.length == 0) throw new IOException("No original pages");
             if (tipsOriginalReader != null) tipsOriginalReader.dismiss();
-            tipsOriginalReader = new TipsOriginalReader(this, pdf, pages);
+            tipsOriginalReader = new TipsOriginalReader(this, pdf, pages, station.optInt("originalStartPage", 0));
             tipsOriginalReader.show();
         } catch (IOException | org.json.JSONException error) {
             new AlertDialog.Builder(this).setTitle("Original print unavailable")

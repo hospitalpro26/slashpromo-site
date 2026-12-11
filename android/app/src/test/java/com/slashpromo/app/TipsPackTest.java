@@ -74,7 +74,8 @@ public class TipsPackTest {
             hashes.put(file.getKey(), hash.toString());
         }
         return new JSONObject().put("schemaVersion", 1).put("category", category.id)
-                .put("version", revision).put("stationCount", 1).put("sha256", hashes);
+                .put("version", revision).put("stationCount", new JSONArray(new String(
+                        files.get(category.stationFileName()), StandardCharsets.UTF_8)).length()).put("sha256", hashes);
     }
 
     private File archive(Map<String, byte[]> files) throws Exception {
@@ -224,6 +225,62 @@ public class TipsPackTest {
             JSONObject trusted = manifest(invalid, 1);
             assertThrows(IOException.class, () -> new ToacsPackInstaller(store).install(category, archive(invalid), trusted));
             assertFalse(store.hasInstalledFiles(category));
+        }
+    }
+
+    @Test public void oneStationPackUpgradesToNineWithOriginalIndexWithoutRemovingFirstStation() throws Exception {
+        Map<String, byte[]> original = files(pdf(2));
+        ToacsPackStore store = installed(original);
+        Map<String, byte[]> expanded = new LinkedHashMap<>(original);
+        JSONArray stations = new JSONArray(new String(original.get(category.stationFileName()), StandardCharsets.UTF_8));
+        stations.getJSONObject(0).put("originalIndexPdf", "tipsneurology/index.pdf")
+                .put("originalIndexPages", new JSONArray().put(18));
+        expanded.put("tipsneurology/index.pdf", pdf(1));
+        for (int number = 2; number <= 9; number++) {
+            String path = String.format(java.util.Locale.ROOT, "tipsneurology/station-%02d.pdf", number);
+            JSONObject next = new JSONArray(new String(station(path, new JSONArray().put(number + 1)),
+                    StandardCharsets.UTF_8)).getJSONObject(0).put("id", "tips-test-" + number);
+            next.put("clinicalUpdate", "Synthetic clinical update")
+                    .put("reviewedDate", "2026-12-11")
+                    .put("references", new JSONArray().put("https://example.org/guideline"))
+                    .put("examTips", new JSONArray().put("Synthetic learning point"))
+                    .put("mnemonic", "Synthetic memory aid");
+            stations.put(next);
+            expanded.put(path, pdf(1));
+        }
+        expanded.put(category.stationFileName(), stations.toString().getBytes(StandardCharsets.UTF_8));
+        new ToacsPackInstaller(store).install(category, archive(expanded), manifest(expanded, 2));
+        assertEquals(2, store.installedRevision(category));
+        assertEquals(9, store.installedStationCount(category));
+        assertArrayEquals(original.get(PDF_PATH), Files.readAllBytes(store.originalPdfFile(category, PDF_PATH).toPath()));
+        assertTrue(store.originalPdfFile(category, "tipsneurology/index.pdf").isFile());
+        try (InputStream in = store.openStations(category)) {
+            JSONArray installed = new JSONArray(new String(in.readAllBytes(), StandardCharsets.UTF_8));
+            assertEquals("tips-test-01", installed.getJSONObject(0).getString("id"));
+        }
+        assertTrue(store.originalPdfFile(category, "tipsneurology/index.pdf").delete());
+        assertFalse("Incomplete originals must not be labelled ready offline", store.hasInstalledFiles(category));
+    }
+
+    @Test public void invalidIndexAndUnsourcedClinicalUpdateCannotReplaceInstalledPack() throws Exception {
+        Map<String, byte[]> good = files(pdf(2));
+        ToacsPackStore store = installed(good);
+        for (boolean invalidIndex : new boolean[]{true, false}) {
+            Map<String, byte[]> changed = new LinkedHashMap<>(good);
+            JSONArray stations = new JSONArray(new String(changed.get(category.stationFileName()), StandardCharsets.UTF_8));
+            JSONObject station = stations.getJSONObject(0);
+            if (invalidIndex) {
+                station.put("originalIndexPdf", "tipsneurology/index.pdf")
+                        .put("originalIndexPages", new JSONArray().put(18));
+                changed.put("tipsneurology/index.pdf", pdf(2));
+            } else {
+                station.put("clinicalUpdate", "Synthetic update without references")
+                        .put("reviewedDate", "2026-12-11").put("references", new JSONArray());
+            }
+            changed.put(category.stationFileName(), stations.toString().getBytes(StandardCharsets.UTF_8));
+            assertThrows(Exception.class, () -> new ToacsPackInstaller(store)
+                    .install(category, archive(changed), manifest(changed, 2)));
+            assertStillInstalled(store, good);
         }
     }
 }

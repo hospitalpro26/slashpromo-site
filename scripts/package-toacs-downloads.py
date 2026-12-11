@@ -84,6 +84,18 @@ for category, count in re.findall(r'\("([a-z]+)", "[^"]+", (\d+)\)', category_so
             data = (assets / path).read_bytes()
             assert data.startswith(b"%PDF-") and b"%%EOF" in data[-1024:], path
             files[path] = data
+            if "originalIndexPdf" in station:
+                index_path = station["originalIndexPdf"]
+                assert re.fullmatch(rf"{category}/[a-zA-Z0-9_-]+\.pdf", index_path), index_path
+                index_pages = station["originalIndexPages"]
+                assert index_pages and index_pages == sorted(set(index_pages))
+                assert all(isinstance(page, int) and 0 < page <= 10000 for page in index_pages)
+                index_data = (assets / index_path).read_bytes()
+                assert index_data.startswith(b"%PDF-") and b"%%EOF" in index_data[-1024:], index_path
+                files[index_path] = index_data
+            if "clinicalUpdate" in station:
+                assert station["clinicalUpdate"].strip() and re.fullmatch(r"\d{4}-\d{2}-\d{2}", station["reviewedDate"])
+                assert station["references"] and all(url.startswith("https://") for url in station["references"])
     if mri or ct or instrument or category in {"ecg", "xray", "skull", "spine", "hands", "tbradiology"}:
         for station in stations:
             path = station[image_key]

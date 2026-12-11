@@ -34,6 +34,397 @@
       1,
       2
     ],
-    "clinicalReviewDate": "2026-12-11"
+    "clinicalReviewDate": "2026-12-11",
+    "clinicalUpdate": "Protect vision as well as treating headache: document visual acuity, pupils, formal visual fields and papilloedema. A normal MRI alone does not establish IIH; exclude venous sinus thrombosis with venography and interpret lumbar-puncture opening pressure with the whole clinical picture. Weight management is disease-modifying in typical IIH with obesity. Declining visual function needs urgent specialist assessment for sight-preserving surgery; serial therapeutic lumbar punctures are not routine long-term treatment. The separately displayed management corrections remain important: corticosteroids are not recommended routinely for fulminant IIH, and the PDF's high topiramate dose must not be treated as routine dosing.",
+    "references": [
+      "https://jnnp.bmj.com/content/89/10/1088",
+      "https://jnnp.bmj.com/content/jnnp/89/10/1088.full.pdf"
+    ],
+    "examTips": [
+      "Do not judge visual risk by headache severity alone; ask about transient visual obscurations and check fields.",
+      "Raised opening pressure supports the diagnosis only after appropriate imaging and exclusion of secondary causes.",
+      "Separate the three goals in your answer: modify the disease, protect vision, and manage headache."
+    ],
+    "mnemonic": "V-P-H: Vision, Pressure/secondary causes, Headache. An original recall prompt for assessment, not diagnostic criteria.",
+    "reviewedDate": "2026-12-11",
+    "originalIndexPdf": "tipsneurology/station-09.pdf",
+    "originalIndexPages": [
+      16,
+      17,
+      18
+    ],
+    "originalIndexStartPage": 2,
+    "sourceNotes": "Illustration captions from the PDF\nPapilledema; MRI Brain (Normal); ↑ Intracranial Pressure (IIH); MRV (Venous Sinus); Mannitol 20%."
+  },
+  {
+    "id": "tips-neurology-02",
+    "title": "Neurology — Station 2",
+    "system": "Neurology",
+    "scenario": "A 40-year-old labourer admitted with gait difficulty of 4 days duration. On examination he had restricted adduction and abduction of eye balls. His ankle jerks were absent.",
+    "findings": [],
+    "sourceNote": "Scenario, answers and source notes transcribed from the supplied PDF. Clinical updates and learning aids are shown separately.",
+    "questions": [
+      {
+        "question": "What is your diagnosis?",
+        "answer": "DIAGNOSIS:\n• Miller Fisher Syndrome (A variant of GBS)."
+      },
+      {
+        "question": "How will you investigate the patient?",
+        "answer": "INVESTIGATIONS:\n• EMG–NCS – slow nerve conduction and prolongation of distal latencies.\n• Pulmonary function tests – to assess respiratory involvement.\n• CSF analysis – albumino-cytologic dissociation (↑ protein with normal cell count).\n• MRI spine – to exclude alternative diagnoses.\n• Serum anti-GQ1b antibodies – positive."
+      },
+      {
+        "question": "How will you treat the patient?",
+        "answer": "MANAGEMENT:\n• Ensure airway and breathing.\n• Ensure hemodynamic stabilization.\n• Admit in ICU.\n• Pass NG tube, Foley’s catheter and IV cannula.\n• IV hydration at 75–100 ml/hr.\n• Close monitoring of respiratory parameters to consider mechanical ventilation.\n• Consider mechanical ventilation if vital capacity <20 ml/kg, or maximum inspiratory pressure <30 cm H₂O or maximum expiratory pressure ≤40 cm H₂O.\n• Give PPIs as GI prophylaxis.\n• LMWH as DVT prophylaxis.\n• Give IVIG 0.4 g/kg/day for 5 days or plasma exchange 40–50 ml/kg/day for 5 days.\n• Once stable, start extraocular muscles, limbs physiotherapy and gait training exercises.",
+        "clinicalUpdate": "Pure Miller Fisher syndrome often improves without immunotherapy. The PDF's automatic ICU admission, tubes and IVIg/plasma-exchange plan is not required for every patient. Monitor for progression to GBS overlap: limb weakness, bulbar dysfunction, respiratory decline or autonomic instability require urgent reassessment and may justify immunotherapy or intensive care. Anti-GQ1b supports the diagnosis; normal early CSF or nerve-conduction studies do not exclude it. A demyelinating NCS pattern is not obligatory. Individualise fluids and supportive interventions rather than applying a fixed infusion rate to everyone.",
+        "references": [
+          "https://www.nature.com/articles/s41582-019-0250-9",
+          "https://onlinelibrary.wiley.com/doi/10.1111/jns.12594"
+        ]
+      }
+    ],
+    "sourceNotes": "Key Clinical Features (Miller Fisher Syndrome)\nTriad of MFS:\n• Ophthalmoplegia (restricted adduction & abduction).\n• Ataxia (gait difficulty).\n• Areflexia (absent DTRs / absent ankle jerks).\n\nKey Points for TOACS\n• Variant of GBS, classically presents with: Ophthalmoplegia + Ataxia + Areflexia.\n• Anti-GQ1b antibodies are characteristic and highly specific.\n• CSF shows albumino-cytologic dissociation.\n• NCS shows demyelinating pattern (slow conduction, prolonged latencies).\n• Treat with IVIG or plasma exchange.\n• Close respiratory monitoring is essential.\n\nComplications\n• Respiratory failure (requires mechanical ventilation).\n• Autonomic dysfunction (rare).\n\nIllustration labels\nNCS/EMG; CSF ↑ Protein (Normal cells); ICU Monitoring; IVIG 0.4 g/kg/day × 5 days.",
+    "originalPdf": "tipsneurology/station-02.pdf",
+    "originalPages": [
+      3
+    ],
+    "clinicalUpdate": "Pure Miller Fisher syndrome often improves without immunotherapy. The PDF's automatic ICU admission, tubes and IVIg/plasma-exchange plan is not required for every patient. Monitor for progression to GBS overlap: limb weakness, bulbar dysfunction, respiratory decline or autonomic instability require urgent reassessment and may justify immunotherapy or intensive care. Anti-GQ1b supports the diagnosis; normal early CSF or nerve-conduction studies do not exclude it. A demyelinating NCS pattern is not obligatory. Individualise fluids and supportive interventions rather than applying a fixed infusion rate to everyone.",
+    "references": [
+      "https://www.nature.com/articles/s41582-019-0250-9",
+      "https://onlinelibrary.wiley.com/doi/10.1111/jns.12594"
+    ],
+    "examTips": [
+      "State the triad, then screen for limb, bulbar and respiratory involvement before calling it pure Miller Fisher syndrome.",
+      "Follow the trend in respiratory function and swallowing; a single reassuring assessment does not end monitoring.",
+      "Impaired consciousness or pyramidal signs should prompt consideration of Bickerstaff brainstem encephalitis or another central cause."
+    ],
+    "mnemonic": "OAR: Ophthalmoplegia, Ataxia, Reflexes reduced. A recall aid for the classic triad, not a stand-alone diagnostic test.",
+    "reviewedDate": "2026-12-11"
+  },
+  {
+    "id": "tips-neurology-03",
+    "title": "Neurology — Station 3",
+    "system": "Neurology",
+    "scenario": "A 30-year-old woman, 17 weeks pregnant, presents with right-sided weakness for 2 days. She had loss of vision in the left eye last year. On examination, the optic disc is pale. She has right hemiparesis (power 3/5), brisk reflexes in the right upper limb and both lower limbs, and an extensor (positive) right plantar response. Her blood sugar, lipid profile, CBC, ESR, homocysteine, and anti-dsDNA are normal.",
+    "findings": [],
+    "sourceNote": "Scenario, answers and source notes transcribed from the supplied PDF. Clinical updates and learning aids are shown separately.",
+    "questions": [
+      {
+        "question": "What is your diagnosis?",
+        "answer": "Diagnosis: Multiple sclerosis (MS)."
+      },
+      {
+        "question": "How will you investigate the patient?",
+        "answer": "Investigations:\nMRI brain and whole spine:\n• T1-weighted hypointense lesions (“black holes”) suggest chronic axonal loss.\n• Gadolinium-enhanced T1 can help pick out newer (active) lesions.\n• T2-weighted images show the overall lesion burden (number and extent).\n\nNote: Gadolinium is generally avoided in pregnancy, particularly in the first trimester. However, in this scenario, the diagnostic benefit may outweigh the potential fetal risk.\n\nOther useful tests:\n• CSF: mildly raised protein, mild lymphocytosis, and IgG oligoclonal bands.\n• Evoked potentials: visual, brainstem, auditory, and somatosensory (may be abnormal).\n• Vitamin D: deficiency is associated with an increased risk of MS."
+      },
+      {
+        "question": "How will you treat the patient?",
+        "answer": "Management:\nAim: prevent relapses and reduce long-term disability.\n\nAcute relapses:\n• Corticosteroids hasten recovery from acute attacks.\n• Regimen: IV methylprednisolone 1 g daily for 3 days, followed by oral prednisolone 60–80 mg daily for 1 week, then taper over 2–3 weeks.\n• Long-term corticosteroids do not prevent future relapses.\n• Plasmapheresis can be considered for severe relapses that do not respond to corticosteroids.\n\nRelapsing–Remitting Disease (RRMS)\n• Disease-modifying therapies (DMTs) reduce relapse frequency. Options include:\n  • Glatiramer acetate\n  • Interferon beta–1a\n  • Interferon beta–1b\n  • Dimethyl fumarate\n\nPrimary Progressive Disease (PPMS)\n• Ocrelizumab is the principal effective therapy for slowing disability progression.\n\nSecondary Progressive Disease (SPMS)\n• Treatment options include:\n  • Ocrelizumab\n  • Ofatumumab\n  • Ozanimod\n  • Siponimod\n  • Cladribine\n\nSymptomatic Therapy\n• Fatigue: Modafinil 200 mg once daily.\n• Gait difficulty: Dalfampridine (improves walking speed and mobility).\n• Depression or suicidality: SSRIs (e.g., sertraline, escitalopram).\n• Spasticity: Baclofen or dantrolene.",
+        "clinicalUpdate": "Pregnancy changes this station's management. Do not use modafinil in this pregnant patient. MRI without gadolinium is preferred when sufficient; gadolinium is exceptional, requiring a significant expected benefit that outweighs fetal uncertainty and discussion with the patient and treating team. A disabling relapse needs MS-specialist and obstetric input. NICE lists a short high-dose methylprednisolone course; the PDF's several-week prednisolone taper is not automatic. A small randomised trial found no additional disability benefit from tapering after IV pulses and more weight gain/increased appetite.\n\nThe PDF's diagnostic table is an older simplification. The 2024 revised McDonald criteria, published in 2025, include the optic nerve as a fifth anatomical site and allow CSF kappa free-light chains and selected MRI biomarkers in defined situations. Apply the full criteria and exclude mimics. Disease-modifying therapy depends on phenotype, activity, pregnancy plans and local authorisation; the PDF's lists are not interchangeable prescriptions for all progressive MS.",
+        "references": [
+          "https://www.gov.uk/drug-safety-update/modafinil-provigil-increased-risk-of-congenital-malformations-if-used-during-pregnancy",
+          "https://www.acr.org/Advocacy/Position-Statements/Gadolinium-Pregnancy-Screening",
+          "https://www.nice.org.uk/guidance/ng220/chapter/Recommendations",
+          "https://pubmed.ncbi.nlm.nih.gov/33310419/",
+          "https://doi.org/10.1016/S1474-4422(25)00270-4"
+        ]
+      }
+    ],
+    "sourceNotes": "McDonald Criteria for MS\nCriteria for the diagnosis of multiple sclerosis (MS)\n\nAttacks | Lesions | Additional Criteria for Diagnosis of MS\n≥ 2 attacks | ≥ 2 lesions | No additional criteria needed — clinical evidence is sufficient.\n≥ 2 attacks | 1 lesion | Demonstrate dissemination in space (DIS) on MRI, or await a further clinical attack at a different CNS site.\n1 attack | ≥ 2 lesions | Demonstrate dissemination in time (DIT) on MRI, or await a further clinical attack.\n1 attack | 1 lesion | Demonstrate dissemination in space and time (both DIS and DIT).\nProgressive disease from onset | — | ≥ 1 year of continuous progression, plus ≥ 2 of the following:\n• Dissemination in space in the brain.\n• Dissemination in space in the spinal cord (based on ≥ 2 T2 lesions).\n• Positive CSF (e.g., oligoclonal bands).\n\nIllustration labels\nDemyelination in MS; MRI brain and whole spine (showing demyelinating lesions); Methylprednisolone (IV); MRI: MS plaques in brain and spinal cord.",
+    "originalPdf": "tipsneurology/station-03.pdf",
+    "originalPages": [
+      4,
+      5
+    ],
+    "clinicalUpdate": "Pregnancy changes this station's management. Do not use modafinil in this pregnant patient. MRI without gadolinium is preferred when sufficient; gadolinium is exceptional, requiring a significant expected benefit that outweighs fetal uncertainty and discussion with the patient and treating team. A disabling relapse needs MS-specialist and obstetric input. NICE lists a short high-dose methylprednisolone course; the PDF's several-week prednisolone taper is not automatic. A small randomised trial found no additional disability benefit from tapering after IV pulses and more weight gain/increased appetite.\n\nThe PDF's diagnostic table is an older simplification. The 2024 revised McDonald criteria, published in 2025, include the optic nerve as a fifth anatomical site and allow CSF kappa free-light chains and selected MRI biomarkers in defined situations. Apply the full criteria and exclude mimics. Disease-modifying therapy depends on phenotype, activity, pregnancy plans and local authorisation; the PDF's lists are not interchangeable prescriptions for all progressive MS.",
+    "references": [
+      "https://www.gov.uk/drug-safety-update/modafinil-provigil-increased-risk-of-congenital-malformations-if-used-during-pregnancy",
+      "https://www.acr.org/Advocacy/Position-Statements/Gadolinium-Pregnancy-Screening",
+      "https://www.nice.org.uk/guidance/ng220/chapter/Recommendations",
+      "https://pubmed.ncbi.nlm.nih.gov/33310419/",
+      "https://doi.org/10.1016/S1474-4422(25)00270-4"
+    ],
+    "examTips": [
+      "Exclude infection and other causes of symptom worsening before labelling a relapse.",
+      "Explain separately: short-term relapse treatment, long-term disease modification, and rehabilitation/symptom control.",
+      "For this scenario, explicitly mention pregnancy before choosing contrast, symptomatic drugs or disease-modifying therapy."
+    ],
+    "mnemonic": "R-D-S: Relapse, Disease modification, Symptoms/support. An original structure for the management answer, not a diagnostic rule.",
+    "reviewedDate": "2026-12-11"
+  },
+  {
+    "id": "tips-neurology-04",
+    "title": "Neurology — Station 4",
+    "system": "Neurology",
+    "scenario": "18 years old male is admitted with sudden weakness of all four limbs. He has been playing badminton on the previous night and felt weak in the morning. Weakness quickly progressed to all four limbs. There is no pain. There is a history of similar weakness 4 years ago lasting for 8 hours. On examination, grade 1/5 power in hands and feet and grade 3/5 power in upper arms. Reflexes are diminished, planters are flexors and sensations are intact.",
+    "findings": [],
+    "sourceNote": "Scenario, answers and source notes transcribed from the supplied PDF. Clinical updates and learning aids are shown separately.",
+    "questions": [
+      {
+        "question": "What is your diagnosis?",
+        "answer": "DIAGNOSIS:\n• Hypokalemic periodic paralysis\n• GBS"
+      },
+      {
+        "question": "How will you investigate the patient?",
+        "answer": "INVESTIGATIONS:\n• EMG/NCS (signs of demyelination can include nerve conduction showing prolongation of distal latencies)\n• Serum electrolytes especially potassium.\n• Thyroid profile.\n• CSF analysis (albuminocytological dissociation in GBS, i.e., elevated CSF protein and normal cell count).\n• MRI dorsolumbar spine.\n• Antibodies to GM1: Frequently found in the serum of patients with the acute motor axonal neuropathy (AMAN) or acute inflammatory demyelinating polyradiculoneuropathy (AIDP) variants of GBS.\n• Pulmonary function test (Forced vital capacity, FVC)."
+      },
+      {
+        "question": "How will you treat the patient?",
+        "answer": "MANAGEMENT:\n• Ensure airway and breathing.\n• Ensure hemodynamic stabilization.\n• Admit in ICU.\n• Pass NG tube, Foley’s catheter and IV cannula.\n• IV hydration at 75–100 ml/hr.\n• Correct hypokalemia.\n• Treat hyperthyroidism, if present.\n• Close monitoring of respiratory parameters to consider for mechanical ventilation.\n• Consider mechanical ventilation if vital capacity is <20 ml/kg, or maximum inspiratory pressure is <30 cm of H₂O or maximum expiratory pressure is <40 cm of H₂O.\n\nManagement — Continued\n• Give PPIs as GI prophylaxis.\n• LMWH as DVT prophylaxis.\n• Give IVIG 0.4 g/kg/day for 05 days or plasma exchange 40–50 ml/kg/day for 05 days.\n• Once stable start extraocular muscles, limbs physiotherapy and gait training exercises.",
+        "clinicalUpdate": "These are two different treatment pathways. Recurrent brief attacks after rest following exercise suggest periodic paralysis: check potassium and ECG promptly, assess thyroid function, and look for other causes of hypokalaemia. Replace potassium cautiously with serial levels and ECG monitoring; redistribution can reverse and cause rebound hyperkalaemia. Oral replacement is preferred when safe; severe arrhythmia, respiratory compromise or inability to swallow may require monitored IV replacement. Avoid glucose-containing replacement fluids. IVIg or plasma exchange does not treat hypokalaemic periodic paralysis.\n\nIf the assessment supports GBS, use respiratory, bulbar and autonomic monitoring. IVIg or plasma exchange is selected according to severity and timing; routine sequential combination and corticosteroids are not recommended. The PDF's anti-GM1 test is not a prerequisite for typical GBS diagnosis or treatment. Intensive care, tubes, thromboprophylaxis and fluids depend on the patient's actual needs.",
+        "references": [
+          "https://www.ncbi.nlm.nih.gov/books/NBK1338/",
+          "https://onlinelibrary.wiley.com/doi/10.1111/jns.12594",
+          "https://www.nature.com/articles/s41582-019-0250-9"
+        ]
+      }
+    ],
+    "sourceNotes": "Supportive Care (Overall)\n• GI Prophylaxis (PPI)\n• DVT Prophylaxis (LMWH)\n• Immunotherapy (IVIG / Plasma Exchange)\n• Physiotherapy (Extraocular & Limb Exercises)\n• Gait Training (Rehabilitation)\n\nIllustration labels\nPotassium (K⁺); Demyelination (↑ distal latency); EMG / NCS; MRI (Dorsolumbar); CSF ↑ Protein, Normal cell count; Anti-GM1; PFT (FVC); ICU; Mechanical Ventilation (if FVC <20 ml/kg or MIP <30 cm H₂O or MEP <40 cm H₂O).\n\nThe top of source page 8 repeats the following continuation before Case 5 begins:\n• Give PPIs as GI prophylaxis.\n• LMWH as DVT prophylaxis.\n• Give IVIG 0.4g/kg/day for 05 days or plasma exchange 40–50ml/kg/day for 05days.\n• Once stable start extraocular muscles, limbs physiotherapy and gait training exercises.",
+    "originalPdf": "tipsneurology/station-04.pdf",
+    "originalPages": [
+      6,
+      7
+    ],
+    "clinicalUpdate": "These are two different treatment pathways. Recurrent brief attacks after rest following exercise suggest periodic paralysis: check potassium and ECG promptly, assess thyroid function, and look for other causes of hypokalaemia. Replace potassium cautiously with serial levels and ECG monitoring; redistribution can reverse and cause rebound hyperkalaemia. Oral replacement is preferred when safe; severe arrhythmia, respiratory compromise or inability to swallow may require monitored IV replacement. Avoid glucose-containing replacement fluids. IVIg or plasma exchange does not treat hypokalaemic periodic paralysis.\n\nIf the assessment supports GBS, use respiratory, bulbar and autonomic monitoring. IVIg or plasma exchange is selected according to severity and timing; routine sequential combination and corticosteroids are not recommended. The PDF's anti-GM1 test is not a prerequisite for typical GBS diagnosis or treatment. Intensive care, tubes, thromboprophylaxis and fluids depend on the patient's actual needs.",
+    "references": [
+      "https://www.ncbi.nlm.nih.gov/books/NBK1338/",
+      "https://onlinelibrary.wiley.com/doi/10.1111/jns.12594",
+      "https://www.nature.com/articles/s41582-019-0250-9"
+    ],
+    "examTips": [
+      "Use time course: episodic weakness with recovery favours periodic paralysis; sustained progression over days suggests GBS or another acute neuropathy.",
+      "A normal early CSF protein or nerve-conduction study does not rule out GBS.",
+      "Respiratory numbers are escalation signals: interpret the 20/30/40 rule with trend, cough, bulbar function and clinical fatigue; do not wait for hypoxaemia."
+    ],
+    "mnemonic": "K-E-T: potassium (K), ECG, Thyroid function. An original prompt for the initial work-up of episodic flaccid weakness, not diagnostic criteria.",
+    "reviewedDate": "2026-12-11"
+  },
+  {
+    "id": "tips-neurology-05",
+    "title": "Neurology — Station 5",
+    "system": "Neurology",
+    "scenario": "36 years old female presented with history of sudden accidental fall from office stairs while running down to answer her boss. 3 days later she developed pain in the neck, right sided facial numbness, nasal regurgitation of fluids and imbalance in walking. On examination, she has mild right ptosis, deviation of palate to the left side and gait ataxia. There is comparatively reduced pin prick sensation on left side of body.",
+    "findings": [],
+    "sourceNote": "Scenario, answers and source notes transcribed from the supplied PDF. Clinical updates and learning aids are shown separately.",
+    "questions": [
+      {
+        "question": "What is your diagnosis?",
+        "answer": "DIAGNOSIS:\n• Right lateral medullary syndrome (Right PICA)"
+      },
+      {
+        "question": "How will you investigate the patient?",
+        "answer": "INVESTIGATIONS:\n• MRI brain with MRA head and neck.\n• Fasting lipid profile.\n• ECG.\n• ECHO.\n• Random blood sugars, HBA1C.\n• Troponin levels."
+      },
+      {
+        "question": "How will you treat the patient?",
+        "answer": "MANAGEMENT:\n• Ensure hemodynamic stabilization and secure airways, breathing and circulation.\n• Pass NG tube if needed, double IV cannula and Foley’s catheterization.\n• Start IV hydration at 50–75 ml/hour.\n• GI prophylaxis with PPI.\n• DVT prophylaxis.\n• In first 48 hours do not treat BP unless greater than 220/120 or any other end organ damage, and gradually reduce BP to less than 130/80 using oral antihypertensive after 48 to 72 hours.\n• Optimise blood sugars.\n• In case of dissection, anticoagulants are preferred over antiplatelet agents at least in short term.\n\nCase 5 – Management (continued)\n1. ANTICOAGULATION THERAPY\n• LMWH, 1 mg/kg followed by adequate transition to warfarin for at least 3 to 6 months until dissection is healed off radiographically, then aspirin or clopidogrel for long term treatment.\n\n2. SPEECH AND OCCUPATIONAL PHYSIOTHERAPY\n• Speech and occupational physiotherapy.\n\n3. ADEQUATE BLADDER AND BOWEL CARE\n• Adequate bladder and bowel care.",
+        "clinicalUpdate": "Treat sudden posterior-circulation symptoms as a stroke emergency. Neck pain after trauma raises concern for vertebral-artery dissection: obtain urgent brain and head/neck vascular imaging and assess reperfusion eligibility. Check swallowing before oral food, fluids or medicines. A low stroke score does not exclude a disabling posterior-circulation stroke.\n\nAntiplatelet versus anticoagulant treatment for cervical dissection is individualised; anticoagulation is not universally preferred. The AHA suggests antithrombotic treatment for 3-6 months with reassessment. The PDF's unnamed 'LMWH 1 mg/kg' omits the agent, frequency, renal adjustment and bleeding assessment, so it is not an actionable prescription. Blood-pressure targets depend on reperfusion and comorbidity: before IV thrombolysis, BP must be below 185/110 mmHg; the 220/120 threshold is not a blanket rule for every stroke.\n\nThe repeated IVIg/plasma-exchange bullets at the top of source page 8 continue the preceding neuromuscular station; they are not treatment for lateral medullary stroke.",
+        "references": [
+          "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513",
+          "https://www.ahajournals.org/doi/10.1161/STR.0000000000000457"
+        ]
+      }
+    ],
+    "sourceNotes": "Key Features of Lateral Medullary Syndrome\n• Ipsilateral facial sensory loss (CN V)\n• Dysphagia, nasal regurgitation, palatal deviation (nucleus ambiguus, CN IX, X)\n• Ipsilateral ptosis ± Horner’s syndrome (descending sympathetic)\n• Ipsilateral cerebellar signs (gait ataxia) (inferior cerebellar peduncle)\n• Contralateral loss of pain and temperature (spinothalamic tract)\n\nSUPPORTIVE CARE\n• LMWH, 1 mg/kg → transition to warfarin for 3 to 6 months until dissection is healed off radiographically, then aspirin or clopidogrel for long term treatment.\n• Speech and occupational physiotherapy.\n• Adequate bladder and bowel care.\n\nIllustration labels\nRight ptosis; Palate deviation to left; Lateral Medullary Syndrome (Wallenberg Syndrome) – Right PICA; Cerebellum; Lateral medulla (infarct); PICA (Right); Medulla; MRI Brain (DWI): Lateral medullary infarct (PICA territory); Arterial dissection (healing); LMWH (1 mg/kg) → Warfarin → Aspirin / Clopidogrel.\n\nSource layout note: The four management bullets at the very top of original page 8 are a repeated continuation of Case 4, preceding the Case 5 scenario. They are retained under Station 4 source notes, and the original page is preserved unchanged.",
+    "originalPdf": "tipsneurology/station-05.pdf",
+    "originalPages": [
+      8,
+      9
+    ],
+    "clinicalUpdate": "Treat sudden posterior-circulation symptoms as a stroke emergency. Neck pain after trauma raises concern for vertebral-artery dissection: obtain urgent brain and head/neck vascular imaging and assess reperfusion eligibility. Check swallowing before oral food, fluids or medicines. A low stroke score does not exclude a disabling posterior-circulation stroke.\n\nAntiplatelet versus anticoagulant treatment for cervical dissection is individualised; anticoagulation is not universally preferred. The AHA suggests antithrombotic treatment for 3-6 months with reassessment. The PDF's unnamed 'LMWH 1 mg/kg' omits the agent, frequency, renal adjustment and bleeding assessment, so it is not an actionable prescription. Blood-pressure targets depend on reperfusion and comorbidity: before IV thrombolysis, BP must be below 185/110 mmHg; the 220/120 threshold is not a blanket rule for every stroke.\n\nThe repeated IVIg/plasma-exchange bullets at the top of source page 8 continue the preceding neuromuscular station; they are not treatment for lateral medullary stroke.",
+    "references": [
+      "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513",
+      "https://www.ahajournals.org/doi/10.1161/STR.0000000000000457"
+    ],
+    "examTips": [
+      "Localise crossed sensory loss: ipsilateral face with contralateral body, plus ipsilateral cerebellar/bulbar signs, supports a lateral brainstem lesion.",
+      "Describe the vascular concern as vertebral artery/PICA territory; do not assume that every lateral medullary infarct is an isolated PICA occlusion.",
+      "Dysphagia and weak cough are immediate practical hazards; prioritise airway protection and swallow assessment."
+    ],
+    "mnemonic": "FACE-SWALLOW-SWAY: ipsilateral Face sensory loss, Swallow/voice disturbance, and Sway/ataxia, with crossed body pain-temperature loss. An original localisation prompt, not diagnostic criteria.",
+    "reviewedDate": "2026-12-11"
+  },
+  {
+    "id": "tips-neurology-06",
+    "title": "Neurology — Station 6",
+    "system": "Neurology",
+    "scenario": "46 years old female presents with her second episode of diplopia in two years. During the first episode, her medical record shows that she was unable to abduct her left eye and had left partial ptosis, which resolved over 4 weeks. Her past medical history includes insulin dependent diabetes, hypothyroidism and vitiligo. On examination, there is failure of vertical gaze in her right eye with partial ptosis. Pupils were equal and reactive, fundoscopy was normal.",
+    "findings": [],
+    "sourceNote": "Original text transcribed from the supplied PDF; original page images remain available. Clinical updates are shown separately.",
+    "questions": [
+      {
+        "question": "What is your diagnosis?",
+        "answer": "Diagnosis\nMyasthenia gravis.\n\nIllustration caption in the PDF\nAutoimmune block of ACh receptors (Myasthenia Gravis)."
+      },
+      {
+        "question": "How will you investigate the patient?",
+        "answer": "Investigations\n• Acetylcholine receptor antibodies.\n• Anti-MuSK antibody (present in about half of patients with negative results for anti-AChR antibody).\n• Anti-lipoprotein-related protein 4 (LRP4) antibody.\n• Anti-agrin antibody.\n• Chest X-ray / CT scan chest (may reveal thymoma).\n• In strictly ocular MG, magnetic resonance imaging of the brain and orbit is helpful to evaluate for mass lesions compressing the cranial nerves or a brainstem lesion that may masquerade as MG.\n• Electrodiagnostic studies (repetitive nerve stimulation) show a decrementing muscle response to repetitive 2- or 3-Hz stimulation of motor nerves.\n• Single-fiber electromyography (increased jitter, or variability, in the time interval between two muscle fiber action potentials from the same motor unit).\n• Thyroid function tests."
+      },
+      {
+        "question": "How will you treat the patient?",
+        "answer": "Management\n• Avoid medications that exacerbate myasthenia (aminoglycosides, ciprofloxacin, clindamycin, phenothiazines, diazepam, chloroquine, lithium, phenytoin, beta-blockers, procainamide, quinidine, calcium channel blockers, d-penicillamine, high-dose prednisone, magnesium).\n• Acetylcholinesterase inhibitors: Neostigmine 7.5–30 mg (average 15 mg) orally every 4 times daily or pyridostigmine 30–180 mg (average 60 mg) orally four times daily.\n\nThymectomy\n• Thymectomy should be considered in all patients younger than age 65 unless weakness is restricted to the extraocular muscles.\n\nCorticosteroids\n• Low dose corticosteroids is indicated for patients who have responded poorly to anticholinesterase medications.\n\nImmunosuppressive Agents\n• Immunosuppressive agents: azathioprine, mycophenolate mofetil, rituximab, cyclosporine, methotrexate, and tacrolimus.\n\nEculizumab (Complement Inhibitor)\n• Eculizumab, a complement inhibitor, is approved by the FDA for acetylcholine receptor antibody positive myasthenia in patients who have disease refractory to at least two alternate immunosuppressive therapies.\n\nManagement of Severe Myasthenia / Myasthenic Crisis\n• For patients hospitalized with severe myasthenia / myasthenic crises, treat with IVIG or plasmapheresis.\n• IVIG (Intravenous Immunoglobulin).\n• Plasmapheresis (Plasma Exchange).",
+        "clinicalUpdate": "The PDF’s blanket thymectomy advice for everyone younger than 65 is too broad. ABN 2025 recommends early thymectomy for suitable AChR-antibody-positive generalised MG below 50, with individual discussion at 50–65. Selected AChR-positive ocular MG requiring immunosuppression may also be considered, especially within the first 2–3 years; this is not an automatic indication for every ocular case. Assess thymoma for resection irrespective of antibody status. Non-thymomatous MuSK-MG is not a routine indication. A chest X-ray alone cannot exclude thymoma; use CT or MRI.\n\nCorticosteroids treat MG but can temporarily worsen weakness; introduce and titrate with monitoring, particularly in bulbar or respiratory disease. The PDF’s high pyridostigmine range is not a routine starting regimen: titrate to the lowest effective dose and seek specialist review for high requirements. Significant dysphagia, weak cough or breathlessness needs urgent hospital assessment, serial respiratory measurements and early critical-care input. Normal oxygen saturation does not exclude respiratory muscle failure. IVIg or plasma exchange provides short-term rescue; longer-term immunotherapy remains necessary.",
+        "references": [
+          "https://pn.bmj.com/content/25/5/422",
+          "https://myasthenia.org/living-with-mg/mg-emergency-preparedness/cautionary-drugs/",
+          "https://myasthenia.org/wp-content/uploads/Portals/0/Emergency%20Management%20for%20First%20Responders.pdf"
+        ]
+      }
+    ],
+    "originalPdf": "tipsneurology/station-06.pdf",
+    "originalPages": [
+      10,
+      11
+    ],
+    "clinicalUpdate": "The PDF’s blanket thymectomy advice for everyone younger than 65 is too broad. ABN 2025 recommends early thymectomy for suitable AChR-antibody-positive generalised MG below 50, with individual discussion at 50–65. Selected AChR-positive ocular MG requiring immunosuppression may also be considered, especially within the first 2–3 years; this is not an automatic indication for every ocular case. Assess thymoma for resection irrespective of antibody status. Non-thymomatous MuSK-MG is not a routine indication. A chest X-ray alone cannot exclude thymoma; use CT or MRI.\n\nCorticosteroids treat MG but can temporarily worsen weakness; introduce and titrate with monitoring, particularly in bulbar or respiratory disease. The PDF’s high pyridostigmine range is not a routine starting regimen: titrate to the lowest effective dose and seek specialist review for high requirements. Significant dysphagia, weak cough or breathlessness needs urgent hospital assessment, serial respiratory measurements and early critical-care input. Normal oxygen saturation does not exclude respiratory muscle failure. IVIg or plasma exchange provides short-term rescue; longer-term immunotherapy remains necessary.",
+    "references": [
+      "https://pn.bmj.com/content/25/5/422",
+      "https://myasthenia.org/living-with-mg/mg-emergency-preparedness/cautionary-drugs/",
+      "https://myasthenia.org/wp-content/uploads/Portals/0/Emergency%20Management%20for%20First%20Responders.pdf"
+    ],
+    "examTips": [
+      "First describe fatigable weakness and its distribution, then distinguish ocular from generalised disease. Ask specifically about swallowing, speech, cough and breathing.",
+      "AChR antibodies are first-line; test MuSK when negative. If suspicion persists, specialist antibody assays and neurophysiology help confirm the diagnosis.",
+      "Trend forced vital capacity and the clinical examination in deterioration; do not wait for desaturation before escalating care."
+    ],
+    "mnemonic": "FATIGUE: Fluctuation; AChR testing; Thymus imaging; Involve bulbar/respiratory assessment; Generalised or ocular pattern; Use medicines cautiously; Escalate deterioration. This is a recall aid, not diagnostic criteria.",
+    "reviewedDate": "2026-12-11"
+  },
+  {
+    "id": "tips-neurology-07",
+    "title": "Neurology — Station 7",
+    "system": "Neurology",
+    "scenario": "23 years old male presented with lower limb weakness for 2 days. His symptoms begin with anterior and posterior pain in abdomen followed by difficulty in passing urine and in walking. He had not passed stools and is bed ridden for 10 hours. His pulse is 72 beats/minute, BP = 110/70 mmHg, afebrile. On examination, he had a suprapubic mass. Lower limb examination reveals power of 0/5 and flaccid tone. On enquiry he had complete loss of sensation below umbilicus.",
+    "findings": [],
+    "sourceNote": "Original text transcribed from the supplied PDF; original page images remain available. Clinical updates are shown separately.",
+    "questions": [
+      {
+        "question": "What is your diagnosis?",
+        "answer": "Diagnosis\n• Dorsal myelopathy, secondary to:\n  • Compressive: primary/metastatic neoplasm, epidural abscess, vertebral spondylosis, tuberculosis.\n  • Non-compressive:\n    • Inflammatory, i.e. transverse myelitis, secondary to infectious cause or noninfectious cause, e.g. connective tissue disease, NMO / SLE related myelopathy.\n    • Vascular, i.e. anterior spinal artery occlusion, vasculitis.\n    • Paraneoplastic disease.\n\nIllustration captions in the PDF\nSpinal cord disease (Dorsal myelopathy).\nDorsal myelopathy (spinal cord involvement)."
+      },
+      {
+        "question": "How will you investigate the patient?",
+        "answer": "Investigations\n• MRI dorsal spine plain and contrast with MRA.\n• MRI brain plain and contrast, visual evoked potential, oligoclonal bands in serum and CSF.\n• CBC, UCE.\n• ESR, CRP.\n• ANA, Anti-dsDNA.\n• HIV serology, syphilis serology, viral serologies and PCR.\n• CSF analysis with G/S, D/R, fungal smear, AFB smear and culture.\n• Aquaporin-4 antibody (in suspected NMO).\n• Serum paraneoplastic antibody panel."
+      },
+      {
+        "question": "How will you treat the patient?",
+        "answer": "Management\n• Admit the patient.\n• Pass Foley’s catheter.\n• Maintain hydration status.\n• DVT prophylaxis.\n• GI prophylaxis with PPI.\n\nFor Compressive Myelopathy\n• Decompressive surgery along with dexamethasone (in case of neoplastic lesion and cord edema).\n\nFor Non-Compressive Myelopathy\n• For inflammatory disorders, immunomodulatory therapy, e.g. corticosteroids; usual regimen: injection methylprednisolone 15 to 20 mg/kg or 1000 mg once daily for 3 to 5 days, followed by slow oral steroid taper. If no response, then consider plasmapheresis or IVIG.\n• In case of anterior spinal artery occlusion, tablet aspirin 75 mg as secondary prophylaxis and risk factor modifications.\n• In case of infections, use antimicrobials as appropriate: acyclovir for viral, vancomycin for bacterial, ATT for tuberculosis, amphotericin for fungal infections.\n\nIllustration captions in the PDF\nHydration (IV fluids).\nIVIG (Intravenous Immunoglobulin).\nPlasmapheresis (Plasma Exchange).",
+        "clinicalUpdate": "Acute weakness with a sensory level and urinary retention is a spinal-cord emergency. Arrange urgent spinal MRI and specialist assessment to identify compression before labelling the illness transverse myelitis. MRI of the relevant spinal region, with contrast when indicated, is the initial investigation; MRA is not routinely required for every myelopathy. Imaging coverage and vascular studies should follow the suspected cause.\n\nTreatment is cause-specific. Do not apply a single steroid or antimicrobial regimen to all myelopathies. Compression, infection and vascular disease need their own urgent pathways. In confirmed inflammatory NMOSD myelitis, high-dose glucocorticoids and early plasma exchange/immunoadsorption are established attack treatments; severe attacks or inadequate steroid response warrant early escalation. IVIg is not an interchangeable default for plasma exchange in NMOSD.",
+        "references": [
+          "https://acsearch.acr.org/docs/69484/Narrative/",
+          "https://www.ninds.nih.gov/health-information/disorders/transverse-myelitis",
+          "https://link.springer.com/article/10.1007/s00415-023-11910-z"
+        ]
+      }
+    ],
+    "originalPdf": "tipsneurology/station-07.pdf",
+    "originalPages": [
+      12,
+      13
+    ],
+    "clinicalUpdate": "Acute weakness with a sensory level and urinary retention is a spinal-cord emergency. Arrange urgent spinal MRI and specialist assessment to identify compression before labelling the illness transverse myelitis. MRI of the relevant spinal region, with contrast when indicated, is the initial investigation; MRA is not routinely required for every myelopathy. Imaging coverage and vascular studies should follow the suspected cause.\n\nTreatment is cause-specific. Do not apply a single steroid or antimicrobial regimen to all myelopathies. Compression, infection and vascular disease need their own urgent pathways. In confirmed inflammatory NMOSD myelitis, high-dose glucocorticoids and early plasma exchange/immunoadsorption are established attack treatments; severe attacks or inadequate steroid response warrant early escalation. IVIg is not an interchangeable default for plasma exchange in NMOSD.",
+    "references": [
+      "https://acsearch.acr.org/docs/69484/Narrative/",
+      "https://www.ninds.nih.gov/health-information/disorders/transverse-myelitis",
+      "https://link.springer.com/article/10.1007/s00415-023-11910-z"
+    ],
+    "examTips": [
+      "Localise before naming the cause: document the sensory level, motor pattern, sacral sensation and bladder/bowel function.",
+      "Use onset and associated features to prioritise causes: abrupt onset suggests vascular disease; back pain, fever, cancer history or progressive deficit raises concern for compression or infection.",
+      "Include bladder care, pressure-area protection, thrombosis prevention when appropriate, and rehabilitation alongside disease-specific treatment."
+    ],
+    "mnemonic": "CORD: Check the sensory level; Obtain urgent MRI; Relieve compression or treat the identified cause; Document bladder function and disability. This is a recall aid, not a diagnostic rule.",
+    "reviewedDate": "2026-12-11"
+  },
+  {
+    "id": "tips-neurology-08",
+    "title": "Neurology — Station 8",
+    "system": "Neurology",
+    "scenario": "A 60 years old female of low socioeconomic status presented with tingling and numbness in fingers and toes for one month. She is on a fat free diet for hypercholesterolaemia. Omeprazole had been given for acid peptic disease. On examination, BP around 130/82 mmHg and pulse around 72/min. There is no positive finding on general physical examination and no visceromegaly or pelvic mass. There is glove-and-stocking type sensory loss with distal wasting. She has bilateral extensor plantars.",
+    "findings": [],
+    "sourceNote": "Original text transcribed from the supplied PDF; original page images remain available. Clinical updates are shown separately.",
+    "questions": [
+      {
+        "question": "What is your diagnosis?",
+        "answer": "Diagnosis\nSubacute combined degeneration of cord due to B12 deficiency (secondary to omeprazole use).\nVitamin B12 deficiency myeloneuropathy.\n\nKey features\n• Paresthesia (tingling & numbness).\n• Glove-and-stocking type sensory loss.\n• Distal wasting.\n• Extensor plantars (bilateral)."
+      },
+      {
+        "question": "How will you investigate the patient?",
+        "answer": "Investigation\n• CBC with peripheral film (macrocytic anemia, increased MCV, hypersegmented neutrophils).\n• Serum B12 levels.\n• Retic count (normal or decreased).\n• MRI whole spine plain and contrast.\n• Test for pernicious anemia by measuring antibodies (antiparietal cell antibodies and intrinsic factor antibodies).\n• Serum homocysteine and methylmalonic acid levels.\n• Upper and lower GI endoscopy (suspected malabsorption syndromes / IBD).\n\nIllustration labels in the PDF\nHomocysteine ↑; MMA ↑."
+      },
+      {
+        "question": "How will you treat the patient?",
+        "answer": "Management\n• Stop omeprazole.\n• For neuropathic pain, give pregabalin, gabapentin or duloxetine.\n• Physiotherapy/rehabilitation for weakness.\n• Injection vitamin B12 1000 mcg once daily for one week, once weekly for one month, then orally 1000 mcg once daily along with multivitamins.\n• Counsel regarding adequate protein and vitamin intake (e.g. egg, milk, beef, fish).",
+        "clinicalUpdate": "Omeprazole is a risk factor, not proof of the cause of this patient’s B12 deficiency. Assess diet, medicines, autoimmune gastritis, gastrointestinal surgery and malabsorption. Review the need for the PPI rather than automatically stopping necessary treatment. Anaemia or macrocytosis may be absent despite neurological B12 deficiency.\n\nTake diagnostic blood samples before replacement when feasible, but do not delay treatment in suspected subacute combined degeneration while awaiting results. The PDF’s fixed injection-to-oral schedule is not appropriate for every cause: neurological severity and local formulation guide initial replacement; autoimmune gastritis, total gastrectomy or complete terminal ileal resection require lifelong intramuscular replacement under NICE guidance. A negative intrinsic-factor antibody result does not exclude autoimmune gastritis.",
+        "references": [
+          "https://www.nice.org.uk/guidance/ng239/chapter/recommendations"
+        ]
+      }
+    ],
+    "originalPdf": "tipsneurology/station-08.pdf",
+    "originalPages": [
+      14,
+      15
+    ],
+    "clinicalUpdate": "Omeprazole is a risk factor, not proof of the cause of this patient’s B12 deficiency. Assess diet, medicines, autoimmune gastritis, gastrointestinal surgery and malabsorption. Review the need for the PPI rather than automatically stopping necessary treatment. Anaemia or macrocytosis may be absent despite neurological B12 deficiency.\n\nTake diagnostic blood samples before replacement when feasible, but do not delay treatment in suspected subacute combined degeneration while awaiting results. The PDF’s fixed injection-to-oral schedule is not appropriate for every cause: neurological severity and local formulation guide initial replacement; autoimmune gastritis, total gastrectomy or complete terminal ileal resection require lifelong intramuscular replacement under NICE guidance. A negative intrinsic-factor antibody result does not exclude autoimmune gastritis.",
+    "references": [
+      "https://www.nice.org.uk/guidance/ng239/chapter/recommendations"
+    ],
+    "examTips": [
+      "Look for a combined cord and peripheral-nerve pattern: impaired vibration/proprioception or gait, extensor plantars and distal sensory symptoms.",
+      "For an indeterminate B12 result with neurological symptoms, consider methylmalonic acid testing and start replacement when indicated while awaiting it.",
+      "Reassess neurological recovery and the cause of deficiency; a normal full blood count does not end the investigation."
+    ],
+    "mnemonic": "B12: Blood count can be normal; Investigate the cause; Treat promptly and tailor the long-term route. The numbers name the vitamin, not a scoring system.",
+    "reviewedDate": "2026-12-11"
+  },
+  {
+    "id": "tips-neurology-09",
+    "title": "Neurology — Station 9",
+    "system": "Neurology",
+    "scenario": "28 years old female, presented with history of fever for last 3 days, along with increasing headache, lethargy and irritability over last 2 days. On examination, she is febrile, irritable, with mild neck stiffness. LP was performed, and CSF shows protein = 200 mg/dl, WBC = 2500/μl, PMN = 85%, glucose = 30 mg/dl.",
+    "findings": [],
+    "sourceNote": "Original text transcribed from the supplied PDF; original page images remain available. Clinical updates are shown separately.",
+    "questions": [
+      {
+        "question": "What is your diagnosis?",
+        "answer": "Diagnosis\n• Bacterial meningitis.\n• Cerebral abscess. (Listed on original page 16.)\n\nIllustration captions in the PDF\nBacterial Meningitis – Inflammation of Meninges.\nInflamed meninges (meningitis).\nCSF in Bacterial Meningitis (Turbid, high protein, low glucose, marked pleocytosis).\n\nAnatomical labels on page 17\nDura mater; Arachnoid mater; Purulent exudate (infection); Pia mater."
+      },
+      {
+        "question": "How will you investigate the patient?",
+        "answer": "Investigations\n• Complete blood count (CBC) with differential and peripheral film.\n• Serum electrolytes.\n• Serum glucose (which is compared with the CSF glucose).\n• Blood urea nitrogen (BUN) or creatinine and liver profile.\n• CSF analysis (opening pressure, G/S, culture, protein, WBC count with differential, glucose). (Additional investigation shown on original page 17.)"
+      },
+      {
+        "question": "How will you treat the patient?",
+        "answer": "Management\n• Initial measures include the following:\n  • Shock or hypotension – Crystalloids.\n  • Altered mental status – Seizure precautions and treatment (if necessary), along with airway protection (if warranted).\n  • Stable with normal vital signs – Oxygen, IV access.\n• The patient should be treated empirically with intravenous ceftriaxone, 2 g, plus vancomycin, 15 mg/kg, plus dexamethasone, 0.15 mg/kg for 10–14 days in documented cases.\n• Treatment should be continued for (10–14 days) in documented cases.\n• In case of meningococcal meningitis, Aqueous penicillin G is the antibiotic of choice (24 mU/24 hours intravenously in divided doses every 4 hours).\n• Intrathecal administration of antibiotics can be considered in patients with nosocomial meningitis (vancomycin, gentamicin).",
+        "clinicalUpdate": "Important correction: the source’s antibiotic doses lack dosing intervals, and its “dexamethasone for 10–14 days” wording must not be used as a prescription. In adults, WHO lists ceftriaxone 2 g IV every 12 hours; add vancomycin when local pneumococcal resistance warrants it and add ampicillin/amoxicillin for Listeria risk. Follow local susceptibility, renal dosing and specialist advice.\n\nWhen adjunctive dexamethasone is indicated, WHO uses 10 mg IV every 6 hours in adults, started with the first antibiotic dose, for up to 4 days; reassess continuation when CSF/pathogen results return. This is separate from the antibiotic course. Antibiotic duration depends on organism and response, not a universal 10–14 days. Penicillin for meningococcus requires demonstrated susceptibility.\n\nObtain blood cultures promptly and give IV antibiotics within 1 hour of hospital arrival. LP should precede antibiotics only when safe and without significant delay; CT before LP is selective, not routine. If imaging or stabilisation is required, treat first. Intraventricular/intrathecal antibiotics are specialist options for selected healthcare-associated infections responding poorly to systemic therapy, not routine community-acquired meningitis treatment.",
+        "references": [
+          "https://www.who.int/publications/i/item/9789240108042",
+          "https://cdn.who.int/media/docs/default-source/crs-crr/epiwin_bacterial-meningitis-toolkit.pdf",
+          "https://www.nice.org.uk/guidance/ng240/chapter/recommendations",
+          "https://www.idsociety.org/practice-guideline/healthcare-associated-ventriculitis-and-meningitis/"
+        ]
+      }
+    ],
+    "originalPdf": "tipsneurology/station-09.pdf",
+    "originalPages": [
+      16,
+      17,
+      18
+    ],
+    "sourceNotes": "Pages 16 and 17 are alternate layouts of the same station. Page 16 includes WBC = 2500/μl, lists cerebral abscess, and specifies ceftriaxone 2 g and vancomycin 15 mg/kg. Page 17 omits those details and adds CSF analysis to investigations. The text view retains all unique details from both pages without duplicating the three questions. Page 17 separates the steroid instruction as: “Plus dexamethasone, 0.15 mg/kg, for (10–14 days in documented cases).” These are the original PDF statements, not corrections or updated treatment advice.",
+    "clinicalUpdate": "Important correction: the source’s antibiotic doses lack dosing intervals, and its “dexamethasone for 10–14 days” wording must not be used as a prescription. In adults, WHO lists ceftriaxone 2 g IV every 12 hours; add vancomycin when local pneumococcal resistance warrants it and add ampicillin/amoxicillin for Listeria risk. Follow local susceptibility, renal dosing and specialist advice.\n\nWhen adjunctive dexamethasone is indicated, WHO uses 10 mg IV every 6 hours in adults, started with the first antibiotic dose, for up to 4 days; reassess continuation when CSF/pathogen results return. This is separate from the antibiotic course. Antibiotic duration depends on organism and response, not a universal 10–14 days. Penicillin for meningococcus requires demonstrated susceptibility.\n\nObtain blood cultures promptly and give IV antibiotics within 1 hour of hospital arrival. LP should precede antibiotics only when safe and without significant delay; CT before LP is selective, not routine. If imaging or stabilisation is required, treat first. Intraventricular/intrathecal antibiotics are specialist options for selected healthcare-associated infections responding poorly to systemic therapy, not routine community-acquired meningitis treatment.",
+    "references": [
+      "https://www.who.int/publications/i/item/9789240108042",
+      "https://cdn.who.int/media/docs/default-source/crs-crr/epiwin_bacterial-meningitis-toolkit.pdf",
+      "https://www.nice.org.uk/guidance/ng240/chapter/recommendations",
+      "https://www.idsociety.org/practice-guideline/healthcare-associated-ventriculitis-and-meningitis/"
+    ],
+    "examTips": [
+      "Interpret CSF with a paired blood glucose, cell differential, protein, Gram stain, culture and pathogen PCR; prior antibiotics can alter the results.",
+      "Assess airway, shock, seizures and raised intracranial pressure immediately. A brain abscess is an imaging diagnosis and cannot be established from this CSF profile alone.",
+      "Plan hearing and neurological follow-up after recovery; assess meningococcal infection-control and close-contact prophylaxis requirements."
+    ],
+    "mnemonic": "ACT: Assess and stabilise; Cultures promptly; Treat without diagnostic delay. LP and imaging follow safety assessment. This is a recall aid, not a substitute for the meningitis protocol.",
+    "reviewedDate": "2026-12-11"
   }
 ]

@@ -47,8 +47,10 @@ public class TipsStationViewTest {
                 .put("questions", questions);
     }
 
-    private void open(int position) throws Exception {
-        view = new TipsStationView(activity, fixture(), position, saved::set, original::incrementAndGet, finished::incrementAndGet);
+    private void open(int position) throws Exception { open(fixture(), position); }
+
+    private void open(JSONObject station, int position) throws Exception {
+        view = new TipsStationView(activity, station, position, saved::set, original::incrementAndGet, finished::incrementAndGet);
         ScrollView scroll = new ScrollView(activity); scroll.addView(view); activity.setContentView(scroll);
     }
 
@@ -110,6 +112,68 @@ public class TipsStationViewTest {
         page.change(2); assertEquals(2, page.zoom(), 0.001f);
         page.fitPage(); assertEquals(1, page.zoom(), 0.001f);
         image.recycle();
+    }
+
+    @Test public void originalAndAddedTeachingAreSeparatedAndHiddenBeforeReveal() throws Exception {
+        JSONObject station = fixture().put("sourceNotes", "Original supplementary note")
+                .put("clinicalUpdate", "Current reviewed station guidance")
+                .put("reviewedDate", "2026-12-11")
+                .put("references", new JSONArray().put("https://example.org/current-guidance"))
+                .put("examTips", new JSONArray().put("Synthetic examination pearl"))
+                .put("mnemonic", "Synthetic memory aid");
+        open(station, 0);
+        assertNull(text(view, "Clinical updates & exam tips"));
+        assertNull(text(view, "Original supplementary note"));
+        assertNull(text(view, "Current reviewed station guidance"));
+        assertNull(text(view, "Synthetic memory aid"));
+        button("Reveal answer").performClick();
+        assertNotNull(text(view, "Synthetic answer 1"));
+        assertNotNull(text(view,
+                "Clinical guidance has been updated. Review Clinical updates & exam tips before applying treatment."));
+        assertNull(text(view, "Current reviewed station guidance"));
+        button("Clinical updates & exam tips").performClick();
+        assertNotNull(text(view, "Learning notes · separate from the PDF"));
+        assertNotNull(text(view, "Current reviewed station guidance"));
+        assertNotNull(text(view, "• Synthetic examination pearl"));
+        assertNotNull(text(view, "Synthetic memory aid"));
+        assertNotNull(text(view, "Reviewed 2026-12-11"));
+        assertNotNull(text(view, "https://example.org/current-guidance"));
+        assertNull(text(view, "Original supplementary note"));
+        button("More from the original PDF").performClick();
+        assertNotNull(text(view, "Additional notes from the PDF"));
+        assertNotNull(text(view, "Original supplementary note"));
+        button("Hide answer").performClick();
+        assertNull(text(view, "Current reviewed station guidance"));
+        assertNull(text(view, "Original supplementary note"));
+        button("Next question").performClick();
+        assertNull(text(view, "Clinical updates & exam tips"));
+        assertNull(text(view, "Synthetic memory aid"));
+    }
+
+    @Test public void legacyStationsDoNotShowEmptyLearningPanels() throws Exception {
+        open(0);
+        button("Reveal answer").performClick();
+        assertNotNull(text(view, "Synthetic answer 1"));
+        assertNull(text(view, "Clinical updates & exam tips"));
+        assertNull(text(view, "More from the original PDF"));
+    }
+
+    @Test public void questionScenarioOverrideFollowsPositionAndDoesNotRevealAnswers() throws Exception {
+        JSONObject station = fixture();
+        station.getJSONArray("questions").getJSONObject(1).put("scenario", "Second synthetic clinical scenario");
+        open(station, 0);
+        assertNotNull(text(view, "Synthetic case without a diagnosis in its heading."));
+        assertNull(text(view, "Second synthetic clinical scenario"));
+        button("Reveal answer").performClick();
+        button("Next question").performClick();
+        assertNotNull(text(view, "Second synthetic clinical scenario"));
+        assertNull(text(view, "Synthetic case without a diagnosis in its heading."));
+        assertNull(text(view, "Synthetic answer 2"));
+        open(station, saved.get());
+        assertNotNull(text(view, "Second synthetic clinical scenario"));
+        assertNull(text(view, "Synthetic answer 2"));
+        button("Previous question").performClick();
+        assertNotNull(text(view, "Synthetic case without a diagnosis in its heading."));
     }
 
     private Button button(String title) { TextView found = text(view, title); assertNotNull(title, found); return (Button) found; }
