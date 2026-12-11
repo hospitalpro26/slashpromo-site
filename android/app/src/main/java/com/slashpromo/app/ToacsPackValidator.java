@@ -53,6 +53,42 @@ final class ToacsPackValidator {
                 if (station.getJSONArray("questions").length() == 0) throw new IOException("Missing questions");
                 station.getJSONArray("findings");
             }
+            if (category.isTips()) {
+                if (station.getString("title").trim().isEmpty() || station.getString("system").trim().isEmpty())
+                    throw new IOException("Invalid exam station heading");
+                JSONArray questions = station.getJSONArray("questions");
+                for (int q = 0; q < questions.length(); q++) {
+                    JSONObject question = questions.getJSONObject(q);
+                    if (question.getString("question").trim().isEmpty()
+                            || question.getString("answer").trim().isEmpty())
+                        throw new IOException("Incomplete exam question");
+                    if (question.has("clinicalUpdate")) {
+                        if (question.getString("clinicalUpdate").trim().isEmpty())
+                            throw new IOException("Empty clinical update");
+                        JSONArray references = question.getJSONArray("references");
+                        if (references.length() == 0) throw new IOException("Missing clinical update references");
+                        for (int r = 0; r < references.length(); r++) {
+                            java.net.URI reference = new java.net.URI(references.getString(r));
+                            if (!"https".equals(reference.getScheme()) || reference.getHost() == null
+                                    || reference.getUserInfo() != null)
+                                throw new IOException("Invalid clinical update reference");
+                        }
+                    }
+                }
+                String original = station.getString("originalPdf");
+                if (!category.acceptsOriginalPdf(original)) throw new IOException("Invalid original PDF path");
+                JSONArray pages = station.getJSONArray("originalPages");
+                if (pages.length() < 1 || pages.length() > 1000) throw new IOException("Invalid original pages");
+                int previous = 0;
+                for (int p = 0; p < pages.length(); p++) {
+                    int page = pages.getInt(p);
+                    if (page <= previous || page > 10000) throw new IOException("Invalid original page order");
+                    previous = page;
+                }
+                File originalFile = verifiedFile(directory, original, hashes);
+                required.add(original);
+                validateOriginalPdf(originalFile, pages.length());
+            }
             if (category == ToacsCategory.CRITERIA
                     && (station.getString("system").trim().isEmpty()
                     || station.getString("basis").trim().isEmpty()
@@ -143,6 +179,25 @@ final class ToacsPackValidator {
             }
         }
         if (hashes.length() != required.size()) throw new IOException("Unexpected manifest entries");
+    }
+
+    private static void validateOriginalPdf(File file, int pageCount) throws IOException {
+        try (FileInputStream input = new FileInputStream(file)) {
+            byte[] header = new byte[5];
+            if (input.read(header) != header.length
+                    || !"%PDF-".equals(new String(header, StandardCharsets.US_ASCII)))
+                throw new IOException("Invalid original PDF header");
+        }
+        // Parse before installation, rather than reporting a corrupt file as downloaded.
+        try (com.tom_roush.pdfbox.pdmodel.PDDocument pdf = com.tom_roush.pdfbox.pdmodel.PDDocument.load(
+                file, com.tom_roush.pdfbox.io.MemoryUsageSetting.setupTempFileOnly())) {
+            if (pdf.isEncrypted() || pdf.getNumberOfPages() != pageCount)
+                throw new IOException("Original PDF page count mismatch");
+            for (com.tom_roush.pdfbox.pdmodel.PDPage page : pdf.getPages()) {
+                if (page.getMediaBox().getWidth() <= 0 || page.getMediaBox().getHeight() <= 0)
+                    throw new IOException("Invalid original PDF page dimensions");
+            }
+        }
     }
 
     private static File verifiedFile(File directory, String path, JSONObject hashes) throws Exception {

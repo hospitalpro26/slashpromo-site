@@ -19,6 +19,7 @@ enum ToacsCategory {
     RHEUM("rheumatology", "Rheumatology", 10),
     HEME("hematology", "Hematology", 7),
     NEURO("neurology", "Neurology", 9),
+    TIPS_NEUROLOGY("tipsneurology", "TOACS at Your Tips · Neurology", 1),
     NEPHRO("nephrology", "Nephrology", 6),
     TOX("toxicology", "Toxicology", 13),
     INFECTIOUS("infectious", "Infectious Diseases", 6),
@@ -77,6 +78,13 @@ enum ToacsCategory {
     boolean isHepatology() { return name().startsWith("HEP") && this != HEPATOBILIARYCT; }
 
     boolean isTuberculosis() { return id.startsWith("tb"); }
+
+    boolean isTips() { return name().startsWith("TIPS_"); }
+
+    boolean acceptsOriginalPdf(String path) {
+        return isTips() && path != null
+                && path.matches(id + "/[a-zA-Z0-9_-]+[.]pdf");
+    }
 
     boolean isLongCase() {
         return this == CLINICAL_CARDIO || this == CLINICAL_RESP || this == CLINICAL_RESP_SECTION_B;

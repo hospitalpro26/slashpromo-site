@@ -36,14 +36,14 @@ final class ToacsPackExtractor {
             while ((entry = zip.getNextEntry()) != null) {
                 String name = entry.getName();
                 if (++entries > MAX_ENTRIES || !names.add(name)) throw new IOException("Invalid archive entries");
-                boolean clinical = category.hasImages();
+                boolean clinical = category.hasImages() || category.isTips();
                 if (entry.isDirectory()) {
                     if (!clinical || !name.equals(category.id + "/")) throw new IOException("Unexpected directory");
                     zip.closeEntry();
                     continue;
                 }
                 boolean stationFile = name.equals(category.stationFileName());
-                boolean allowed = stationFile || category.acceptsImage(name);
+                boolean allowed = stationFile || category.acceptsImage(name) || category.acceptsOriginalPdf(name);
                 if (!allowed) throw new IOException("Unexpected archive filename");
                 File output = new File(root, name).getCanonicalFile();
                 if (!output.getPath().startsWith(root.getPath() + File.separator) || output.exists())
