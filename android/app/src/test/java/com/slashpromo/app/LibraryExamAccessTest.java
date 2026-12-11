@@ -55,6 +55,11 @@ public class LibraryExamAccessTest {
         var request=Shadows.shadowOf(activity).getNextStartedActivityForResult();
         assertEquals(32,request.requestCode);
         activity.onActivityResult(32,Activity.RESULT_OK,null);
+        // Robolectric also records startActivityForResult in the ordinary launch stack.
+        Intent deviceUnlock=Shadows.shadowOf(activity).getNextStartedActivity();
+        assertNotNull(deviceUnlock);
+        assertEquals("android.app.action.CONFIRM_DEVICE_CREDENTIAL",deviceUnlock.getAction());
+        assertNull(Shadows.shadowOf(activity).getNextStartedActivity());
     }
     @After public void close() {
         controller.pause().stop().destroy();approval.revoke();

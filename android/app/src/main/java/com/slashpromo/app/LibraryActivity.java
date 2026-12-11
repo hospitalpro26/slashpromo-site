@@ -793,7 +793,9 @@ public final class LibraryActivity extends Activity {
         if (!requireExam(this::examMenu)) return;
         endReading();
         generation++;
-        prepareLibraryLayout();
+        preparingExamScreen = true;
+        try { prepareLibraryLayout(); }
+        finally { preparingExamScreen = false; }
         beginExam();
         studyBack = this::home;
         ExamMenuView menu = new ExamMenuView(this, studyBack);
