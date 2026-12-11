@@ -46,6 +46,7 @@ public class TipsActivityTest {
     }
     private ActivityController<TipsActivity> controller;
     private TipsActivity activity;
+    private ToacsCategory selected = ToacsCategory.TIPS_NEPHROLOGY;
     private OxfordClinicalOffline cache;
     @Before public void prepare() throws Exception {
         Context context=RuntimeEnvironment.getApplication();
@@ -57,16 +58,18 @@ public class TipsActivityTest {
         cache=new OxfordClinicalOffline(context,new AccountClient(context),BookEdition.TIPS);cache.revoke();
         context.getSharedPreferences("LibraryActivity",0).edit().clear().putString("study.legacy.bookmarks","7,12").commit();
         new ToacsPackInstaller(new ToacsPackStore(context)).remove(ToacsCategory.TIPS_NEPHROLOGY);
+        new ToacsPackInstaller(new ToacsPackStore(RuntimeEnvironment.getApplication())).remove(ToacsCategory.TIPS_INFECTIOUS);
     }
     @After public void close() throws Exception {
         if(controller!=null)controller.pause().stop().destroy();
         new ToacsPackInstaller(new ToacsPackStore(RuntimeEnvironment.getApplication())).remove(ToacsCategory.TIPS_NEPHROLOGY);
+        new ToacsPackInstaller(new ToacsPackStore(RuntimeEnvironment.getApplication())).remove(ToacsCategory.TIPS_INFECTIOUS);
         cache.revoke();
     }
     private void grant() throws Exception {cache.accept(BookOfflineAccessTest.ACCOUNT,3,BookOfflineAccessTest.SESSION);}
     private void open(Bundle state) {
         Intent intent=new Intent(RuntimeEnvironment.getApplication(),TipsActivity.class)
-            .putExtra("tips.section","tipsnephrology").putExtra("tips.mode","system");
+            .putExtra("tips.section",selected.id).putExtra("tips.mode","system");
         controller=Robolectric.buildActivity(TipsActivity.class,intent);
         activity=controller.create(state).start().resume().get();
     }
@@ -119,14 +122,32 @@ public class TipsActivityTest {
         TipsActivityTest.Transport.session="c".repeat(64);activity.refresh();
         assertNull(text(root(),"Exam practice"));assertFalse(TipsAccess.approved(activity));
     }
+    @Test public void infectiousDownloadsRequireApprovalAndShareStationNavigation() throws Exception {
+        selected = ToacsCategory.TIPS_INFECTIOUS;
+        open(null); fixture(6); system();
+        assertNull(text(root(),"Exam practice"));
+        assertThrows(java.io.IOException.class,()->new ToacsDownloadController(activity).enqueueSelected(activity,
+            selected,new ToacsCatalog(activity).entry(selected),false));
+        grant(); activity.refresh();
+        assertNotNull(text(root(),"Exam practice"));
+        text(root(),"Exam practice").performClick();
+        text(root(),"Reveal answer").performClick();
+        text(root(),"Next station").performClick();
+        assertNotNull(text(root(),"Infectious Diseases · Station 2 of 6"));
+        assertNull(text(root(),"Synthetic answer 1"));
+        text(root(),"Previous station").performClick();
+        assertFalse(text(root(),"Previous station").isEnabled());
+        assertEquals(0,Transport.requests);
+    }
+
     private void fixture() throws Exception { fixture(1); }
 
     private void fixture(int count) throws Exception {
-        ToacsCategory category = ToacsCategory.TIPS_NEPHROLOGY;
-        String original = "tipsnephrology/station-01.pdf";
-        String indexedOriginal = String.format(java.util.Locale.ROOT, "tipsnephrology/station-%02d.pdf", count);
+        ToacsCategory category = selected;
+        String original = category.id + "/station-01.pdf";
+        String indexedOriginal = String.format(java.util.Locale.ROOT, category.id + "/station-%02d.pdf", count);
         JSONObject station = TipsStationViewTest.fixture().put("id", "tips-synthetic-01")
-                .put("title", "Nephrology - Station 1").put("system", "Nephrology").put("findings", new JSONArray())
+                .put("title", "Nephrology - Station 1").put("system", category.tipsTitle()).put("findings", new JSONArray())
                 .put("originalPdf", original).put("originalPages", new JSONArray().put(1).put(2));
         java.util.Map<String, byte[]> files = new java.util.LinkedHashMap<>();
         JSONArray stations = new JSONArray();
