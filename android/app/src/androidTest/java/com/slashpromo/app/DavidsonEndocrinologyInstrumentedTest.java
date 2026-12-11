@@ -42,7 +42,9 @@ public class DavidsonEndocrinologyInstrumentedTest {
         try{
             ShortCaseOfflineInstrumentedTest.shell("cmd connectivity airplane-mode enable");
             ShortCaseOfflineInstrumentedTest.awaitAirplaneNetworkShutdown((ConnectivityManager)context.getSystemService(Context.CONNECTIVITY_SERVICE));
-            client.saveSession(TOKEN);grant.revoke();
+            client.saveSession(TOKEN);
+            new OxfordClinicalOffline(context,client,BookEdition.EXAM).accept(ACCOUNT,1,TOKEN);
+            grant.revoke();
             DavidsonEndocrinology.Catalog catalog=DavidsonEndocrinology.load(context);
             DavidsonEndocrinology.Topic thyrotoxicosis=null;
             for(DavidsonEndocrinology.Topic topic:catalog.search("thyrotoxicosis",""))

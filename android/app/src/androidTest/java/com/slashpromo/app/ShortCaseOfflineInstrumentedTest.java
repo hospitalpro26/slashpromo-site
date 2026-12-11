@@ -40,6 +40,7 @@ public class ShortCaseOfflineInstrumentedTest {
         client = new AccountClient(context);
         client.clearSession();
         client.saveSession(TOKEN);
+        new OxfordClinicalOffline(context,client,BookEdition.EXAM).accept(ACCOUNT,1,TOKEN);
         store = new ShortCaseOffline(context, client);
         grant = store.accept(ACCOUNT, 3, TOKEN);
     }
@@ -111,6 +112,7 @@ public class ShortCaseOfflineInstrumentedTest {
         try { store.current(client.session()); fail(); } catch (Exception expected) { }
         try { read(); fail(); } catch (IOException expected) { }
         client.saveSession(TOKEN);
+        new OxfordClinicalOffline(context,client,BookEdition.EXAM).accept(ACCOUNT,1,TOKEN);
         ShortCaseOffline.Grant changed = store.accept(ACCOUNT, 6, TOKEN);
         assertFalse(store.saved(changed, SYSTEM));
         try { read(); fail(); } catch (IOException expected) { }
@@ -210,13 +212,23 @@ public class ShortCaseOfflineInstrumentedTest {
                     assertNotNull(signOut);
                     assertTrue(signOut.performClick());
                     assertTrue(client.session().isEmpty());
+                    assertFalse(ExamAccess.approved(context));
                     assertFalse(store.saved(grant, SYSTEM));
                 });
             }
             try (ActivityScenario<ShortCaseBookActivity> reader = ActivityScenario.launch(ShortCaseBookActivity.class)) {
                 reader.onActivity(activity -> {
-                    assertNotNull(find(activity.root, "Open account"));
+                    assertNotNull(find(activity.root, "Unlock Exam Preparation"));
+                    assertNull(find(activity.root, "Search the whole book"));
+                    assertNull(find(activity.root, "System collections"));
                     assertNull(find(activity.root, "Read offline"));
+                });
+            }
+            try (ActivityScenario<ExamAccessActivity> exam = ActivityScenario.launch(ExamAccessActivity.class)) {
+                exam.onActivity(activity -> {
+                    assertNotNull(find(activity.root, "Register or sign in"));
+                    assertNull(findInput(activity.body));
+                    assertFalse(activity.isFinishing());
                 });
             }
         } finally {

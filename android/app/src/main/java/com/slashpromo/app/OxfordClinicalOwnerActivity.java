@@ -65,7 +65,7 @@ public class OxfordClinicalOwnerActivity extends ShortCaseScreen {
         }
         OwnerUi.text(body, pendingOnly ? "Pending requests" : "Members", 20, OwnerUi.INK, true);
         OwnerUi.gap(body, 10);
-        if (accounts.length() == 0) OwnerUi.text(body, pendingOnly ? "No pending book requests." : "No matching members.", 15, OwnerUi.MUTED, false);
+        if (accounts.length() == 0) OwnerUi.text(body, pendingOnly ? book()==BookEdition.EXAM ? "No pending exam requests." : "No pending book requests." : "No matching members.", 15, OwnerUi.MUTED, false);
         for (int i = 0; i < accounts.length(); i++) {
             JSONObject account = accounts.optJSONObject(i);
             if (account != null && account.optString("id").matches("[0-9a-f]{32}")) member(account);
@@ -91,12 +91,12 @@ public class OxfordClinicalOwnerActivity extends ShortCaseScreen {
                 OwnerUi.button(card, "Replace code", false, () -> confirm(account, "issue",
                         "Replace the current code?", "The earlier code for " + email + " will expire.")); break;
             case "pending":
-                OwnerUi.button(card, "Approve book access", true, () -> change(account, "approve")); break;
+                OwnerUi.button(card, book()==BookEdition.EXAM ? "Approve Exam Preparation" : "Approve book access", true, () -> change(account, "approve")); break;
         }
         if (status.equals("approved") || status.equals("pending") || status.equals("issued")) {
             OwnerUi.button(card, status.equals("pending") ? "Decline request" : "Revoke access", false, () ->
-                    confirm(account, "revoke", status.equals("pending") ? "Decline this request?" : "Revoke book access?",
-                            email + " will need a newly issued code and your approval to read the book."));
+                    confirm(account, "revoke", status.equals("pending") ? "Decline this request?" : book()==BookEdition.EXAM ? "Revoke Exam Preparation access?" : "Revoke book access?",
+                            email + (book()==BookEdition.EXAM ? " will need a new exam password and your approval to open Exam Preparation." : " will need a newly issued code and your approval to read the book.")));
         }
     }
 
@@ -134,7 +134,7 @@ public class OxfordClinicalOwnerActivity extends ShortCaseScreen {
     }
 
     private void showCode(String email, String code) {
-        screen("Personal book code");
+        screen(book()==BookEdition.EXAM ? "One-time exam password" : "Personal book code");
         LinearLayout card = OwnerUi.card(body);
         OwnerUi.text(card, email, 17, OwnerUi.INK, true);
         OwnerUi.gap(card, 12);

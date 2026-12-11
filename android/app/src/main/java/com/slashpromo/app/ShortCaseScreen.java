@@ -22,6 +22,31 @@ abstract class ShortCaseScreen extends Activity {
     android.app.Dialog bookZoomWindow;
     int generation;
     boolean foreground, busy;
+    private ExamAccessMonitor examMonitor;
+
+    private boolean requiresExamAccess() {
+        return this instanceof ShortCaseBookActivity || this instanceof LongCaseBookActivity
+                || (this instanceof BookApprovalActivity && ((BookApprovalActivity) this).book() != BookEdition.EXAM);
+    }
+
+    final boolean requireExamAccess() {
+        if (!requiresExamAccess()) return true;
+        if (!ExamAccess.approved(this)) { showExamLock(); return false; }
+        if (foreground) {
+            if (examMonitor == null) examMonitor = new ExamAccessMonitor(this, this::showExamLock);
+            examMonitor.start();
+        }
+        return true;
+    }
+
+    private void showExamLock() {
+        if (examMonitor != null) examMonitor.stop();
+        clearExamState();
+        screen("Exam Preparation · Access required");
+        message("Register or sign in, enter your one-time exam password, and receive owner approval before studying.");
+        OwnerUi.button(body, "Unlock Exam Preparation", true, () -> ExamAccess.open(this));
+        OwnerUi.button(body, "Back", false, this::finish);
+    }
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -32,11 +57,13 @@ abstract class ShortCaseScreen extends Activity {
     @Override protected void onStart() {
         super.onStart();
         foreground = true;
+        if (!requireExamAccess()) return;
         refresh();
     }
 
     @Override protected void onStop() {
         foreground = false;
+        if (examMonitor != null) examMonitor.stop();
         generation++;
         busy = false;
         clearContent();
@@ -49,6 +76,18 @@ abstract class ShortCaseScreen extends Activity {
     }
 
     abstract void refresh();
+
+    /** Drop reader authorization and navigation without deleting saved book grants or files. */
+    void clearExamState() { }
+
+    @Override public void onBackPressed() {
+        if (requiresExamAccess() && !ExamAccess.approved(this)) {
+            showExamLock();
+            finish();
+            return;
+        }
+        super.onBackPressed();
+    }
 
     void clearContent() {
         if (bookZoomWindow != null) { bookZoomWindow.dismiss(); bookZoomWindow = null; }
@@ -100,10 +139,12 @@ abstract class ShortCaseScreen extends Activity {
     int dp(int value) { return OwnerUi.dp(this, value); }
 
     boolean current(int version) {
-        return foreground && !isFinishing() && !isDestroyed() && version == generation;
+        return foreground && !isFinishing() && !isDestroyed() && version == generation
+                && (!requiresExamAccess() || ExamAccess.approved(this));
     }
 
     void downloadCase(StudyTransfer.Kind kind,String unit,String account,Runnable ready){
+        if (!requireExamAccess()) return;
         android.os.PersistableBundle data=new android.os.PersistableBundle();
         data.putString("unit",unit);String token=client.session();
         if(token.isEmpty()||!StudyTransfer.enqueue(this,kind,account,data)){message("Could not queue the download.");return;}
@@ -128,7 +169,7 @@ abstract class ShortCaseScreen extends Activity {
     interface Response { void receive(AccountClient.Result result); }
 
     void call(String path, JSONObject payload, Response completed) {
-        if (busy || !foreground) return;
+        if (busy || !foreground || !requireExamAccess()) return;
         String token = client.session();
         if (token.isEmpty()) { signIn(); return; }
         busy = true;
@@ -155,6 +196,7 @@ abstract class ShortCaseScreen extends Activity {
     }
 
     void showDialog(AlertDialog.Builder builder) {
+        if (!requireExamAccess()) return;
         if (dialog != null) dialog.dismiss();
         dialog = builder.create();
         dialog.show();

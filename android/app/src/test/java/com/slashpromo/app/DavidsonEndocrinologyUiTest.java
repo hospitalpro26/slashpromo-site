@@ -53,6 +53,7 @@ public class DavidsonEndocrinologyUiTest {
         BookOfflineAccessTest.Transport.revision=3;
         BookOfflineAccessTest.DeviceKey.fail=false;
         BookOfflineAccessTest.Connection.connected=false;
+        ExamAccessTestSupport.grant(context);
         BookOfflineAccessTest.Connection.validated=false;
         Settings.Global.putInt(context.getContentResolver(),Settings.Global.BOOT_COUNT,8);
         context.getSystemService(android.app.job.JobScheduler.class).cancelAll();

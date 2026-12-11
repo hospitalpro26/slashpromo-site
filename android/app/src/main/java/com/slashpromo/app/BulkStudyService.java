@@ -18,6 +18,7 @@ public final class BulkStudyService extends JobService {
         return start(c,plan,false);
     }
     static synchronized boolean start(Context c,Map<ToacsCategory,ToacsCatalog.Entry> plan,boolean repair){
+        if(!ExamAccess.approved(c))return false;
         for(ToacsCategory category:plan.keySet())if(category.isTips()&&!TipsAccess.approved(c))return false;
         SharedPreferences.Editor edit=records(c).edit();
         for(Map.Entry<ToacsCategory,ToacsCatalog.Entry> item:plan.entrySet()){
@@ -36,6 +37,7 @@ public final class BulkStudyService extends JobService {
             records(c).edit().remove(category.id).remove(category.id+".attempt").remove(category.id+".repair").commit();
     }
     @Override public boolean onStartJob(JobParameters job){
+        if(!ExamAccess.approved(this))return false;
         thread=new Thread(()->runSelected(job),"Slashview selected study packs");
         thread.start();return true;
     }
@@ -46,7 +48,8 @@ public final class BulkStudyService extends JobService {
         ToacsInstallCoordinator installer=new ToacsInstallCoordinator(this);
         ToacsPackStore store=new ToacsPackStore(this);
         try{
-            while(!self.isInterrupted()){
+            work: while(!self.isInterrupted()){
+                if(!ExamAccess.approved(this))break;
                 Map<String,?> plan=records(this).getAll();
                 if(plan.isEmpty())break;
                 for(ToacsCategory category:ToacsCategory.values()){
@@ -54,6 +57,7 @@ public final class BulkStudyService extends JobService {
                     String selection=(String)plan.get(category.id);
                     if(selection==null)continue;
                     try{
+                        if(!ExamAccess.approved(this))break work;
                         if(category.isTips() && !TipsAccess.approved(this)) { forget(this,category,selection); continue; }
                         JSONObject data=new JSONObject(selection);
                         ToacsCatalog.Entry entry=ToacsCatalog.readEntry(category,data.getString("tag"),data.getJSONObject("pack"));
@@ -81,6 +85,7 @@ public final class BulkStudyService extends JobService {
                         }
                     }catch(Exception error){
                         if(self.isInterrupted())return;
+                        if(!ExamAccess.approved(this))break work;
                         android.util.Log.w("Slashview","Could not finish selected pack "+category.id,error);
                         forget(this,category,selection);
                     }
@@ -91,7 +96,7 @@ public final class BulkStudyService extends JobService {
         new Handler(Looper.getMainLooper()).post(()->{
             if(thread!=self)return;
             synchronized(BulkStudyService.class){
-                thread=null;jobFinished(job,!records(this).getAll().isEmpty());
+                thread=null;jobFinished(job,ExamAccess.approved(this)&&!records(this).getAll().isEmpty());
             }
         });
     }
@@ -101,6 +106,6 @@ public final class BulkStudyService extends JobService {
     }
     @Override public boolean onStopJob(JobParameters job){
         if(thread!=null)thread.interrupt();
-        thread=null;return !records(this).getAll().isEmpty();
+        thread=null;return ExamAccess.approved(this)&&!records(this).getAll().isEmpty();
     }
 }

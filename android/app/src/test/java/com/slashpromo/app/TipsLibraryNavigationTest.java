@@ -15,10 +15,17 @@ import org.robolectric.annotation.LooperMode;
 import static org.junit.Assert.*;
 
 @RunWith(RobolectricTestRunner.class)
-@Config(sdk=34, application=Application.class, shadows=HomeDashboardTest.DeviceLock.class)
+@Config(sdk=34, application=Application.class, instrumentedPackages={"com.slashpromo.app"}, shadows={HomeDashboardTest.DeviceLock.class,
+    BookOfflineAccessTest.Transport.class,BookOfflineAccessTest.DeviceKey.class,BookOfflineAccessTest.Connection.class})
 @LooperMode(LooperMode.Mode.PAUSED)
 public class TipsLibraryNavigationTest {
     @Test public void sectionAndSavedResumeAlwaysRouteThroughApprovalActivity() throws Exception {
+        BookOfflineAccessTest.Transport.session=BookOfflineAccessTest.SESSION;
+        BookOfflineAccessTest.DeviceKey.fail=false;
+        BookOfflineAccessTest.Connection.connected=BookOfflineAccessTest.Connection.validated=false;
+        var context=org.robolectric.RuntimeEnvironment.getApplication();
+        new OxfordClinicalOffline(context,new AccountClient(context),BookEdition.EXAM)
+            .accept(BookOfflineAccessTest.ACCOUNT,1,BookOfflineAccessTest.SESSION);
         var controller=Robolectric.buildActivity(LibraryActivity.class).create().start().resume();
         LibraryActivity activity=controller.get();
         try {

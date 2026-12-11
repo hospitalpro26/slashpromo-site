@@ -26,9 +26,13 @@ import static org.junit.Assert.*;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 34, manifest = Config.NONE, application = Application.class,
-        instrumentedPackages = {"com.slashpromo.app"}, shadows = ShortCaseBookTest.Transport.class)
+        instrumentedPackages = {"com.slashpromo.app"}, shadows = {ShortCaseBookTest.Transport.class,BookOfflineAccessTest.DeviceKey.class})
 @LooperMode(LooperMode.Mode.PAUSED)
 public class ShortCaseBookTest {
+    @org.junit.Before public void approveExamPreparation() throws Exception {
+        BookOfflineAccessTest.DeviceKey.fail=false;
+        ExamAccessTestSupport.grant(org.robolectric.RuntimeEnvironment.getApplication(),Transport.ACCOUNT,"a".repeat(64));
+    }
     @Test public void offlineGrantExpiresAtThirtyDaysAndRejectsClockRollback() {
         long start = 1_800_000_000_000L;
         assertTrue(ShortCaseOffline.validTime(start, start + 100, 10, 110, true));
@@ -139,6 +143,24 @@ public class ShortCaseBookTest {
             tap(member.root, ShortCaseChapter.BEDSIDE_INSTRUMENTS.title);
             finishRequest(member);
             assertTrue(contains(member.body, ShortCaseChapter.BEDSIDE_INSTRUMENTS.title));
+        } finally { controller.pause().stop().destroy(); }
+    }
+
+    @Test public void examRevocationCannotRestoreReaderContentThroughBackNavigation() throws Exception {
+        Transport.status="approved";
+        ActivityController<ShortCaseBookActivity> controller=Robolectric.buildActivity(ShortCaseBookActivity.class).create().start().resume();
+        ShortCaseBookActivity member=controller.get();
+        try {
+            finishRequest(member);tap(member.root,"System collections");tap(member.root,"Pleural disease");finishRequest(member);
+            ListView topics=findView(member.root,ListView.class);assertNotNull(topics);
+            int row=topics.getHeaderViewsCount();topics.performItemClick(null,row,row);finishRequest(member);
+            assertNotNull(findView(member.root,WebView.class));
+            ExamAccessTestSupport.revoke(member);
+            Shadows.shadowOf(Looper.getMainLooper()).idleFor(5,TimeUnit.SECONDS);
+            assertTrue(contains(member.root,"Unlock Exam Preparation"));assertNull(findView(member.root,WebView.class));
+            member.onBackPressed();Shadows.shadowOf(Looper.getMainLooper()).idle();
+            assertNull(findView(member.root,WebView.class));assertFalse(contains(member.root,"Clinical chapters"));
+            assertFalse(contains(member.root,"System collections"));
         } finally { controller.pause().stop().destroy(); }
     }
 
@@ -255,6 +277,8 @@ public class ShortCaseBookTest {
         @Implementation protected String session() { return "a".repeat(64); }
 
         @Implementation protected AccountClient.Result request(String path, JSONObject payload, String token) throws Exception {
+            if (BookEdition.EXAM.access.equals(path)) return new AccountClient.Result(200,new JSONObject()
+                    .put("status","approved").put("accountId",ACCOUNT).put("revision",1));
             if (ShortCaseService.TOPICS.equals(path)) {
                 if (!"approved".equals(status)) return new AccountClient.Result(403, new JSONObject());
                 return new AccountClient.Result(200, new JSONObject("{\"chapters\":[{\"id\":\"system-pleural\",\"topics\":["

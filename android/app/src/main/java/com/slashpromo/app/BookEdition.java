@@ -1,6 +1,7 @@
 package com.slashpromo.app;
 
 enum BookEdition {
+    EXAM("exam-preparation","Exam Preparation","Registration + personal one-time password + owner approval","slashview.exam.preparation.approval.v1"),
     TIPS("toacs-tips","TOACS at Your Tips","Personal one-time code + owner approval · all systems","slashview.toacs.tips.approval.v1"),
     DAVIDSON("davidson-24","Davidson’s Medicine","Principles and Practice of Medicine · 24th edition","slashview.davidson.24.approval.v1"),
     OXFORD("oxford-clinical","Oxford Clinical Medicine","11th edition · 2024","slashview.oxford.clinical.approval.v1"),

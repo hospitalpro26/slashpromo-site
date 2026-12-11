@@ -56,6 +56,7 @@ public final class CmdtActivity extends BookApprovalActivity {
     @Override protected void onDestroy(){closeDb();super.onDestroy();}
     private File directory(){return CmdtBook.directory(this,approvedAccount);}
     @Override void approved(String account,String token){
+        if (!requireExamAccess()) return;
         if(!account.equals(owner)){
             closeDb();mcqs=null;loadedSubject=null;history.clear();state=route("home",0);owner=account;
         }
@@ -70,6 +71,7 @@ public final class CmdtActivity extends BookApprovalActivity {
         startTransfer(StudyTransfer.Kind.CMDT);
     }
     private void choose(){
+        if (!requireExamAccess()) return;
         if(approvedSession.isEmpty()||!approvedSession.equals(client.session())){refresh();return;}
         picker=approvedAccount;
         Intent intent=new Intent(Intent.ACTION_OPEN_DOCUMENT);intent.addCategory(Intent.CATEGORY_OPENABLE);
@@ -83,6 +85,7 @@ public final class CmdtActivity extends BookApprovalActivity {
         if(foreground)refresh();
     }
     private void importBook(Uri src){
+        if (!requireExamAccess()) return;
         screen("Import CMDT 2026");message("Verifying the book and offline search index…");
         int version=generation;File dest=directory();
         worker.execute(()->{
@@ -103,10 +106,12 @@ public final class CmdtActivity extends BookApprovalActivity {
         OwnerUi.button(body,"Choose study file",true,this::choose);
     }
     private void go(Bundle next){
+        if (!requireExamAccess()) return;
         if(history.size()==24)history.remove(0);
         history.add(new Bundle(state));state=next;render();
     }
     @Override public void onBackPressed(){
+        if (!ExamAccess.approved(this)) { super.onBackPressed(); return; }
         if(approvedSession.isEmpty()||history.isEmpty()){super.onBackPressed();return;}
         state=history.remove(history.size()-1);render();
     }
@@ -124,6 +129,7 @@ public final class CmdtActivity extends BookApprovalActivity {
         ShortCaseLibraryUi.row(list,title,sub,0,0,"",onClick);
     }
     private void render(){
+        if (!requireExamAccess()) return;
         if(approvedSession.isEmpty()||!approvedSession.equals(client.session())){refresh();return;}
         String view=state.getString("view","home");
         if("mcqs".equals(view)||"mcq".equals(view)){
@@ -233,6 +239,7 @@ public final class CmdtActivity extends BookApprovalActivity {
             final int selected=n;
             String label=(char)('A'+n)+". "+options.optString(n);
             if(choice<0)OwnerUi.button(card,label,false,()->{
+                if(!requireExamAccess())return;
                 if(!approvedSession.equals(client.session())){refresh();return;}
                 getPreferences(0).edit().putInt(quizKey("answer."+at),selected).apply();render();
             });
@@ -246,6 +253,7 @@ public final class CmdtActivity extends BookApprovalActivity {
             int page=q.optInt("page");
             OwnerUi.text(card,"Related reading · CMDT 2026, p. "+page,14,OwnerUi.MUTED,false);
             if(db!=null)OwnerUi.button(card,"Read CMDT p. "+page,false,()->{
+                if(!requireExamAccess())return;
                 String number=val("SELECT id FROM pages WHERE label=? LIMIT 1",String.valueOf(page));
                 if(!number.isEmpty())openPage(num(number));
             });
@@ -324,7 +332,7 @@ public final class CmdtActivity extends BookApprovalActivity {
                 if(recall){
                     answer.setVisibility(View.GONE);
                     Button reveal=OwnerUi.button(card,"Reveal answer",true,()->{});
-                    reveal.setOnClickListener(v->{boolean show=answer.getVisibility()==View.GONE;
+                    reveal.setOnClickListener(v->{if(!requireExamAccess())return;boolean show=answer.getVisibility()==View.GONE;
                         answer.setVisibility(show?View.VISIBLE:View.GONE);reveal.setText(show?"Hide answer":"Reveal answer");});
                     card.removeView(answer);card.addView(answer);
                 }
@@ -364,6 +372,7 @@ public final class CmdtActivity extends BookApprovalActivity {
         scheduleResults(results,initial);
     }
     private void scheduleResults(LinearLayout results,String query){
+        if (!requireExamAccess()) return;
         int ticket=++queryVersion,version=generation;
         if(pendingSearch!=null)handler.removeCallbacks(pendingSearch);
         results.removeAllViews();
@@ -431,9 +440,11 @@ public final class CmdtActivity extends BookApprovalActivity {
         Button b=OwnerUi.button(nav,label,false,action);b.setLayoutParams(new LinearLayout.LayoutParams(0,-2,1));
     }
     private void jump(){
+        if (!requireExamAccess()) return;
         EditText field=new EditText(this);field.setSingleLine(true);field.setHint("Printed page, e.g. 804 or e2-3");
         showDialog(new AlertDialog.Builder(this).setTitle("Go to page").setView(field)
             .setPositiveButton("Printed page",(d,w)->{
+                if(!requireExamAccess())return;
                 String value=val("SELECT id FROM pages WHERE label=? COLLATE NOCASE LIMIT 1",field.getText().toString().trim());
                 if(value.isEmpty())message("Printed page not found.");else{state.putInt("id",num(value));render();}
             }).setNeutralButton("PDF page",(d,w)->{

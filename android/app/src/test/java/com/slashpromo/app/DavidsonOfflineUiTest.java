@@ -44,6 +44,7 @@ public class DavidsonOfflineUiTest {
         BookOfflineAccessTest.Transport.revision=3;
         BookOfflineAccessTest.DeviceKey.fail=false;
         BookOfflineAccessTest.Connection.connected=false;
+        ExamAccessTestSupport.grant(context);
         BookOfflineAccessTest.Connection.validated=false;
         Settings.Global.putInt(context.getContentResolver(),Settings.Global.BOOT_COUNT,8);
         context.getSystemService(android.app.job.JobScheduler.class).cancelAll();
@@ -83,6 +84,26 @@ public class DavidsonOfflineUiTest {
         tap(activity,"Text form");
         assertNotNull(find(activity.root,"Overview"));
         assertEquals("Offline navigation must not require the approval endpoint",0,BookOfflineAccessTest.Transport.requests);
+    }
+
+    @Test public void examRevocationCannotBeUndoneByBackOrAStaleTopicControl() throws Exception {
+        controller=Robolectric.buildActivity(DavidsonActivity.class).create().start().resume();
+        DavidsonActivity activity=controller.get();
+        tap(activity,"A–Z topic index");tap(activity,"Acute pancreatitis");
+        assertNotNull(find(activity.root,"Overview"));
+        View stale=find(activity.root,"Original pages");assertNotNull(stale);
+        while(!stale.isClickable()&&stale.getParent() instanceof View)stale=(View)stale.getParent();
+        long savedBytes=DavidsonOfflineState.downloadedBytes(directory);
+        ExamAccessTestSupport.revoke(activity);
+        Shadows.shadowOf(Looper.getMainLooper()).idleFor(5,TimeUnit.SECONDS);
+        assertNotNull(find(activity.root,"Unlock Exam Preparation"));
+        stale.performClick();Shadows.shadowOf(Looper.getMainLooper()).idle();
+        assertNotNull(find(activity.root,"Unlock Exam Preparation"));
+        assertNull(find(activity.root,"Original · Page 850"));
+        activity.onBackPressed();Shadows.shadowOf(Looper.getMainLooper()).idle();
+        assertNull(find(activity.root,"A–Z topic index"));assertNull(find(activity.root,"Overview"));
+        assertEquals(BookOfflineAccessTest.ACCOUNT,cache.current(BookOfflineAccessTest.SESSION));
+        assertEquals(savedBytes,DavidsonOfflineState.downloadedBytes(directory));
     }
 
     @Test public void downloadScreenUpdatesBytesAndPercentageThenWaitsForVerifiedInstallation() throws Exception {

@@ -49,6 +49,7 @@ public class DavidsonCardiologyUiTest {
         BookOfflineAccessTest.Transport.revision=3;
         BookOfflineAccessTest.DeviceKey.fail=false;
         BookOfflineAccessTest.Connection.connected=false;
+        ExamAccessTestSupport.grant(context);
         BookOfflineAccessTest.Connection.validated=false;
         Settings.Global.putInt(context.getContentResolver(),Settings.Global.BOOT_COUNT,8);
         context.getSystemService(JobScheduler.class).cancelAll();

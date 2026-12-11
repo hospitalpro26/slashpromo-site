@@ -12,13 +12,27 @@ import java.io.InputStream;
  */
 final class ToacsPackStore {
     private final File root;
+    private final Context context;
 
     ToacsPackStore(Context context) {
-        this(new File(context.getFilesDir(), "toacs-packs"));
+        this(context, new File(context.getFilesDir(), "toacs-packs"));
     }
 
-    ToacsPackStore(File root) {
+    // File-only stores support archive validation, not authenticated content reads.
+    ToacsPackStore(File root) { this(null, root); }
+
+    ToacsPackStore(Context context, File root) {
+        this.context = context == null ? null : context.getApplicationContext();
         this.root = root;
+    }
+
+    private void requireReadAccess() throws IOException {
+        if (context == null) throw new IOException("Exam Preparation account approval is required");
+        ExamAccess.requireApproved(context);
+    }
+
+    void requireInstallAccess() throws IOException {
+        if (context != null) ExamAccess.requireApproved(context);
     }
 
     org.json.JSONObject readInstalledManifest(ToacsCategory category) {
@@ -91,7 +105,7 @@ final class ToacsPackStore {
             }
             if (category.acceptsOriginalPdf(path)) {
                 try {
-                    if (originalPdfFile(category, path).length() == 0) return false;
+                    if (installedFile(category, path).length() == 0) return false;
                     original = true;
                 } catch (IOException error) { return false; }
             }
@@ -141,11 +155,13 @@ final class ToacsPackStore {
     }
 
     File originalPdfFile(ToacsCategory category, String relativePath) throws IOException {
+        requireReadAccess();
         if (!category.acceptsOriginalPdf(relativePath)) throw new IOException("Invalid original PDF path");
         return installedFile(category, relativePath);
     }
 
     private InputStream openInstalledFile(ToacsCategory category, String relativePath) throws IOException {
+        requireReadAccess();
         return new FileInputStream(installedFile(category, relativePath));
     }
 

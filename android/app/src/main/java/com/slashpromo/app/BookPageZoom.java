@@ -41,9 +41,11 @@ final class BookPageZoom extends View {
 
     static void showPdf(ShortCaseScreen host, File pdf, int page, int first, int last,
                         IntUnaryOperator index, IntFunction<String> label, IntConsumer onClose) {
+        if (!host.foreground || !host.requireExamAccess()) return;
         new BookPageZoom(host,pdf,null,page,first,last,index,label,onClose);
     }
     static void showImage(ShortCaseScreen host, Bitmap image, String label) {
+        if (!host.foreground || !host.requireExamAccess()) return;
         new BookPageZoom(host,null,image,0,0,0,i->0,i->label,i->{});
     }
     static void immersive(Window window) {
@@ -112,18 +114,18 @@ final class BookPageZoom extends View {
         else setOverview(excerpt,excerpt.getWidth(),excerpt.getHeight());
     }
     private Button control(LinearLayout bar,String text,String description,Runnable action){
-        Button button=OwnerUi.button(bar,text,false,action);
+        Button button=OwnerUi.button(bar,text,false,()->{if(host.requireExamAccess())action.run();});
         button.setTextSize(17);button.setPadding(0,0,0,0);button.setMinWidth(0);button.setMinimumWidth(0);
         button.setContentDescription(description);
         button.setLayoutParams(new LinearLayout.LayoutParams(0,host.dp(48),1));return button;
     }
     private void returnAfterClose(){
-        if(page!=initial && host.foreground && host.bookZoomWindow==window) returnTo.accept(page);
+        if(page!=initial && host.current(host.generation) && host.bookZoomWindow==window) returnTo.accept(page);
     }
     private void closeToPage(){returnAfterClose();window.dismiss();}
-    private boolean live(int ticket){return !closed&&revision==ticket&&host.bookZoomWindow==window&&window.isShowing();}
+    private boolean live(int ticket){return !closed&&revision==ticket&&host.current(host.generation)&&host.bookZoomWindow==window&&window.isShowing();}
     private void load(int number){
-        if(number<first||number>last)return;
+        if(!host.requireExamAccess()||closed||number<first||number>last)return;
         page=number;int ticket=++revision,physical=index.applyAsInt(page);
         removeCallbacks(renderDetail);renderer.getQueue().clear();
         overview=null;detail=null;pageWidth=pageHeight=0;
@@ -168,6 +170,7 @@ final class BookPageZoom extends View {
     }
     @Override protected void onSizeChanged(int w,int h,int oldW,int oldH){super.onSizeChanged(w,h,oldW,oldH);changed();}
     @Override public boolean onTouchEvent(MotionEvent e){
+        if(!host.requireExamAccess())return true;
         pinch.onTouchEvent(e);gestures.onTouchEvent(e);return true;
     }
     @Override public boolean performClick(){super.performClick();return true;}
@@ -183,7 +186,7 @@ final class BookPageZoom extends View {
     }
     // Rasterize only the visible rectangle from the PDF at the current screen resolution.
     private void queueDetail(){
-        if(closed||overview==null)return;
+        if(closed||overview==null||!host.requireExamAccess())return;
         int ticket=revision,frame=position,physical=index.applyAsInt(page);
         float factor=Math.min(1f,Math.min(2160f/Math.max(getWidth(),getHeight()),
                 (float)Math.sqrt(2500000d/((double)getWidth()*getHeight()))));

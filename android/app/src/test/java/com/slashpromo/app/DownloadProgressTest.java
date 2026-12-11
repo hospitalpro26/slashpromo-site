@@ -13,14 +13,19 @@ import org.robolectric.annotation.Config;
 import static org.junit.Assert.*;
 
 @RunWith(RobolectricTestRunner.class)
-@Config(sdk=28,manifest=Config.NONE,application=Application.class)
+@Config(sdk=28,manifest=Config.NONE,application=Application.class,
+    instrumentedPackages={"com.slashpromo.app"},shadows={BookOfflineAccessTest.Transport.class,
+        BookOfflineAccessTest.DeviceKey.class})
 public class DownloadProgressTest {
     private static final String ACCOUNT="1".repeat(32), OTHER="2".repeat(32);
     private Context context;
     private static final StudyTransfer.Kind BOOK=StudyTransfer.Kind.DAVIDSON;
 
-    @Before public void setup(){
+    @Before public void setup() throws Exception{
         context=RuntimeEnvironment.getApplication();
+        BookOfflineAccessTest.Transport.session=BookOfflineAccessTest.SESSION;
+        BookOfflineAccessTest.DeviceKey.fail=false;
+        ExamAccessTestSupport.grant(context);
         context.getSystemService(JobScheduler.class).cancelAll();
         context.getSharedPreferences("user_downloads",Context.MODE_PRIVATE).edit().clear().commit();
     }

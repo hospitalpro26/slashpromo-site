@@ -66,6 +66,7 @@ public final class OxfordClinicalActivity extends BookApprovalActivity {
         pendingSource=null;location=Location.HOME;chapter=0;topic=-1;printedPage=0;
     }
     @Override void approved(String account,String token){
+        if (!requireExamAccess()) return;
         if(!account.equals(navigationAccount)){
             navigationAccount=account;location=Location.HOME;chapter=0;topic=-1;printedPage=0;
         }
@@ -106,6 +107,7 @@ public final class OxfordClinicalActivity extends BookApprovalActivity {
     }
     private void pickSource(){pickFile(false);}
     private void pickFile(boolean isStudy){
+        if (!requireExamAccess()) return;
         if (approvedSession.isEmpty() || !approvedSession.equals(client.session())
                 || !approvedAccount.matches("[a-f0-9]{32}")) { refresh(); return; }
         pickerAccount = approvedAccount;
@@ -128,6 +130,7 @@ public final class OxfordClinicalActivity extends BookApprovalActivity {
     }
 
     private void importSource(Uri uri) {
+        if (!requireExamAccess()) return;
         boolean isStudy = pickingStudy;
         File target = isStudy ? studyFile() : document();
         String token = approvedSession;
@@ -192,6 +195,7 @@ public final class OxfordClinicalActivity extends BookApprovalActivity {
     private String chapterName(int c){return validChapter(c)?CHAPTERS[c].title:"Front matter";}
     private String activeTitle(){return validTopic(chapter,topic)?CHAPTERS[chapter].topics.get(topic).title:chapterName(chapter);}
     private void showCollections(){
+        if (!requireExamAccess()) return;
         location=Location.HOME;topic=-1;
         styledScreen("Oxford Clinical Medicine","Exam");
         OwnerUi.text(body,"11th edition · 2024 · 888 PDF pages",15,OwnerUi.MUTED,false);
@@ -235,6 +239,7 @@ public final class OxfordClinicalActivity extends BookApprovalActivity {
         OwnerUi.text(body,"Study material follows the 2024 edition. Check current guidance before using it in patient care.",13,OwnerUi.MUTED,false);
     }
     private void showChapter(int c){
+        if (!requireExamAccess()) return;
         if(!validChapter(c)){showCollections();return;}
         chapter=c;topic=-1;location=Location.CHAPTER;
         OxfordClinicalIndex.Chapter group=CHAPTERS[c];
@@ -250,6 +255,7 @@ public final class OxfordClinicalActivity extends BookApprovalActivity {
         OwnerUi.gap(body,10);rows[0]=ShortCaseLibraryUi.rows(body);fillTopics(rows[0],c,"");
     }
     private void fillTopics(LinearLayout rows,int c,String query){
+        if (!requireExamAccess()) return;
         rows.removeAllViews();OxfordClinicalIndex.Chapter group=CHAPTERS[c];String term=OxfordClinicalIndex.normal(query);
         int matches=0;
         for(int i=0;i<group.topics.size();i++){
@@ -266,6 +272,7 @@ public final class OxfordClinicalActivity extends BookApprovalActivity {
     }
 
     private void showStudy(int c, int t, int index, boolean questions) {
+        if (!requireExamAccess()) return;
         if (!validTopic(c,t)) { showChapter(c); return; }
         chapter = c; topic = t; location = Location.TOPIC;
         studyQuestions = questions; studyCard = index;
@@ -306,6 +313,7 @@ public final class OxfordClinicalActivity extends BookApprovalActivity {
     }
 
     private void showStudyCards(int c,int t,int requested,boolean questions) {
+        if (!requireExamAccess()) return;
         String id=c+"-"+t, title=CHAPTERS[c].topics.get(t).title;
         List<OxfordTopicStudy.Section> sections;
         try { sections = study.sections(this,id); }
@@ -327,6 +335,7 @@ public final class OxfordClinicalActivity extends BookApprovalActivity {
             answer.setVisibility(View.GONE);
             Button toggle=OwnerUi.button(card,"Reveal answer",true,()->{});
             toggle.setOnClickListener(v->{
+                if(!requireExamAccess())return;
                 boolean open=answer.getVisibility()!=View.VISIBLE;
                 answer.setVisibility(open?View.VISIBLE:View.GONE);
                 toggle.setText(open?"Hide answer":"Reveal answer");
@@ -349,6 +358,7 @@ public final class OxfordClinicalActivity extends BookApprovalActivity {
 
     private void loadAnswer(LinearLayout answer,String id,int at,OxfordTopicStudy.Section section,
                             File pack,File pdf,boolean questions) {
+        if(!requireExamAccess())return;
         final int version=generation, job=localJob;
         OwnerUi.text(answer,"Opening section…",14,OwnerUi.MUTED,false);
         worker.execute(()->{
@@ -384,6 +394,7 @@ public final class OxfordClinicalActivity extends BookApprovalActivity {
     }
 
     private void resume(int page){
+        if (!requireExamAccess()) return;
         chapter=OxfordClinicalIndex.chapterAt(page);topic=prefs().getInt(key("topic"),-1);
         if(!validTopic(chapter,topic)||CHAPTERS[chapter].topics.get(topic).page>page||CHAPTERS[chapter].topicEnd(topic)<page)topic=-1;
         String saved=prefs().getString(key("mode"),"ORIGINAL");
@@ -396,6 +407,7 @@ public final class OxfordClinicalActivity extends BookApprovalActivity {
     }
     private void openResult(int page){chapter=OxfordClinicalIndex.chapterAt(page);topic=-1;readPage(page,Location.ORIGINAL);}
     private void readPage(int page,Location mode){
+        if (!requireExamAccess()) return;
         if(mode==Location.RECALL && validTopic(chapter,topic)){showStudy(chapter,topic,0,true);return;}
         if(mode==Location.RECALL){readPage(page,Location.ENLARGED);return;}
         if(page< -9||page>OxfordClinicalIndex.LAST){showCollections();return;}
@@ -477,6 +489,7 @@ public final class OxfordClinicalActivity extends BookApprovalActivity {
         OwnerUi.button(body,"All chapters",false,this::showCollections);
     }
     private void goToPage(){
+        if (!requireExamAccess()) return;
         EditText field=new EditText(this);field.setInputType(InputType.TYPE_CLASS_NUMBER);field.setHint("Printed page 0–878");
         showDialog(new AlertDialog.Builder(this).setTitle("Go to printed page").setView(field)
             .setNegativeButton("Cancel",null).setPositiveButton("Open",(d,w)->{
@@ -486,6 +499,7 @@ public final class OxfordClinicalActivity extends BookApprovalActivity {
     }
     private void search(){searchChapter(-1);}
     private void searchChapter(int scope){
+        if (!requireExamAccess()) return;
         location=Location.SEARCH;topic=-1;
         styledScreen(scope<0?"Search Oxford":"Search "+chapterName(scope),"Oxford");
         OwnerUi.text(body,"Find a topic instantly, or search the text of your imported book offline.",14,OwnerUi.MUTED,false);
@@ -497,6 +511,7 @@ public final class OxfordClinicalActivity extends BookApprovalActivity {
         OwnerUi.text(results[0],"Enter a topic, condition, abbreviation or keyword.",14,OwnerUi.MUTED,false);
     }
     private void titleResults(LinearLayout rows,int scope,String query){
+        if (!requireExamAccess()) return;
         rows.removeAllViews();String term=OxfordClinicalIndex.normal(query);
         if(term.isEmpty()){OwnerUi.text(rows,"Enter a topic name.",14,OwnerUi.MUTED,false);return;}
         int matches=0;
@@ -514,6 +529,7 @@ public final class OxfordClinicalActivity extends BookApprovalActivity {
         else if(matches>120)OwnerUi.text(rows,"Showing first 120 results. Refine your search.",14,OwnerUi.MUTED,false);
     }
     private void fullText(int scope,String query){
+        if (!requireExamAccess()) return;
         String term=OxfordClinicalIndex.normal(query);
         if(term.length()<2){message("Enter at least two characters.");return;}
         if(!document().isFile()){message("Download the original pages to search the full text.");OwnerUi.button(body,"Download original pages",true,this::downloadEdition);return;}
@@ -536,6 +552,7 @@ public final class OxfordClinicalActivity extends BookApprovalActivity {
         });
     }
     private void bookmarks(){
+        if (!requireExamAccess()) return;
         location=Location.BOOKMARKS;styledScreen("Saved pages and revision","Oxford");
         int count=0;
         for(int c=0;c<CHAPTERS.length;c++)for(int t=0;t<CHAPTERS[c].topics.size();t++)if(prefs().getBoolean(topicKey(c,t),false))count++;
@@ -547,6 +564,7 @@ public final class OxfordClinicalActivity extends BookApprovalActivity {
         if(saved==0)OwnerUi.text(rows,"No bookmarked pages yet.",15,OwnerUi.MUTED,false);
     }
     @Override public void onBackPressed(){
+        if (!ExamAccess.approved(this)) { super.onBackPressed(); return; }
         if(approvedSession.isEmpty()||!approvedSession.equals(client.session())){super.onBackPressed();return;}
         switch(location){
             case ORIGINAL:case ENLARGED:case RECALL:
