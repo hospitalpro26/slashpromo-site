@@ -1,7 +1,7 @@
 package com.slashpromo.app;
 
 enum BookEdition {
-    TIPS("toacs-tips","TOACS at Your Tips","All systems · exam practice and original print","slashview.toacs.tips.approval.v1"),
+    TIPS("toacs-tips","TOACS at Your Tips","Personal one-time code + owner approval · all systems","slashview.toacs.tips.approval.v1"),
     DAVIDSON("davidson-24","Davidson’s Medicine","Principles and Practice of Medicine · 24th edition","slashview.davidson.24.approval.v1"),
     OXFORD("oxford-clinical","Oxford Clinical Medicine","11th edition · 2024","slashview.oxford.clinical.approval.v1"),
     CMDT("cmdt-2026","CMDT 2026","Current Medical Diagnosis & Treatment · 65th edition","slashview.cmdt.2026.approval.v1");

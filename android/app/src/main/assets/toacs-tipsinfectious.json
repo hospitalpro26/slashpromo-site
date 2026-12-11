@@ -1,0 +1,220 @@
+[
+  {
+    "id": "tips-infectious-01",
+    "title": "Station 1",
+    "system": "Infectious Diseases",
+    "scenario": "A 24-year-old man presents to the outpatient clinic with high-grade fever for 20 days. His\ntemperature rises in the evening. He has also had loose, watery stools for one week.\nHis BP is 90/60 mmHg, pulse 92 beats/min and temperature 103°F. Abdominal examination\nreveals mild hepatosplenomegaly.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is your diagnosis?",
+        "answer": "Suspected enteric fever\nClinical note — BP 90/60 mmHg warrants urgent\nassessment for dehydration, sepsis and shock."
+      },
+      {
+        "question": "How will you investigate?",
+        "answer": "CBC may show anemia, relative leukopenia and occasional\nthrombocytopenia. ESR may be mildly raised.\nLiver enzymes and bilirubin may rise to about twice the upper\nlimit of normal.\nCheck for mild hyponatremia and hypokalemia.\nExclude dengue with antigen testing or serology as appropriate,\nand malaria with a rapid test or blood film.\n\nCultures and imaging\nCollect blood cultures before antibiotics without delaying\nurgent treatment. Request susceptibility testing.\nFor an adult, collect at least 20 mL per set. Place 10 mL in\neach bottle, one aerobic and one anaerobic.\nBone marrow culture can be positive despite negative\nblood cultures. Stool culture is less sensitive.\nAbdominal ultrasound may show hepatosplenomegaly."
+      },
+      {
+        "question": "How will you manage the patient?",
+        "answer": "A. Supportive treatment\nGive antipyretics as needed. Encourage rest, restore\nhydration and correct electrolyte imbalances.\nOffer a soft, easily digested diet unless abdominal\ndistension or ileus is present.\nIn severe illness, monitor BP, glucose, electrolytes,\nhemoglobin, platelet count and liver function.\n\nB. Antibiotics in Pakistan\nWith XDR risk, reserve oral cefixime or IV ceftriaxone\nfor susceptible isolates. Adjust treatment to culture\nresults.\nReassess if fever persists after 5 days. Escalate\nimmediately if the patient deteriorates or complications\ndevelop.\nStable, uncomplicated illness\nOral azithromycin in adults for 7–10 days\nUnder 60 kg — 1 g initially, then 500 mg every 24 hours.\nOver 60 kg — 1 g every 24 hours.\nAt exactly 60 kg, check the local dosing protocol.\nSevere illness or inability to take oral treatment\nAdmit or refer urgently. Choose one IV carbapenem for\n10–14 days.\nImipenem/cilastatin 500 mg every 6 hours\nMeropenem 1 g every 8 hours\nErtapenem 1 g every 24 hours\nOnce improving and tolerating oral therapy, consider switching\nto azithromycin if susceptible to complete 14 days in total.\nC. Vaccination\nVi polysaccharide vaccine from age 2 years. Repeat every\n3 years if risk continues.\nTyphoid conjugate vaccine from 6 months of age. A single\ndose protects for at least 3 years. Pakistan’s routine dose is\nat 9 months."
+      }
+    ],
+    "originalPdf": "tipsinfectious/station-01.pdf",
+    "originalPages": [
+      1,
+      2
+    ],
+    "sourceTitle": "TOACS at Your Tips · Infectious Diseases",
+    "sourcePdfSha256": "441539f49ff64be9c3a017e267d2c21a3f0094122b28b82b32d482828754ffe5",
+    "originalIndexPdf": "tipsinfectious/station-06.pdf",
+    "originalIndexPages": [
+      13,
+      14,
+      15
+    ],
+    "originalIndexStartPage": 2,
+    "sourceNotes": "DRUG RESISTANCE\nMDR — Resistance to ampicillin, chloramphenicol and\nco-trimoxazole.\nXDR — MDR plus resistance to fluoroquinolones and\nthird-generation cephalosporins.\n\nCOMPLICATIONS\nIntestinal bleeding or perforation, urinary retention,\npneumonia, thrombophlebitis and myocarditis.\nNeurologic complications, meningitis, cholecystitis,\nnephritis and osteomyelitis.\n\nCHRONIC CARRIERS\nFor confirmed susceptible strains, the book lists oral\nciprofloxacin 750 mg twice daily for 4 weeks.\nPersistent gallbladder carriage despite prolonged antibiotics\nmay warrant specialist review for cholecystectomy."
+  },
+  {
+    "id": "tips-infectious-02",
+    "title": "Station 2",
+    "system": "Infectious Diseases",
+    "scenario": "A 32-year-old woman presents to the emergency department\nwith high-grade fever, backache and vomiting for 5 days. She\nreports that her current menstrual bleeding is heavier than usual.\n\nHer temperature is 102°F. Oral examination reveals multiple\npetechiae on the palate.\n\nBlood tests show Hb 16, WBC 2.3 and a platelet count of 54,000.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is your diagnosis?",
+        "answer": "Suspected dengue with warning signs\nHeavier menstrual bleeding is a warning sign. The low\nwhite cell and platelet counts support the diagnosis.\n\nClinical note — Track hematocrit (HCT) against baseline.\nHb 16 alone cannot confirm hemoconcentration.\n\nProbable dengue\nIn an endemic area or after recent travel, look for fever\nand at least two of the following.\nNausea or vomiting, rash, aches and pains, a positive\ntourniquet test, leukopenia or any warning sign.\n\nWarning signs\nSevere abdominal pain, persistent vomiting, mucosal\nbleeding or fluid accumulation.\nLethargy, restlessness or liver enlargement over 2 cm.\nRising HCT, especially with rapidly falling platelets.\nCold, clammy limbs, narrow pulse pressure or little urine\nfor 4–6 hours suggest poor perfusion. Assess for shock\nurgently.\n\nSevere dengue\nPlasma leakage causing shock or respiratory distress.\nSevere bleeding or severe organ involvement, such as\nAST or ALT ≥1,000 IU/L, impaired consciousness or\nmyocarditis."
+      },
+      {
+        "question": "How will you investigate?",
+        "answer": "Blood and imaging\nSerial CBC and HCT to track leukopenia, relative\nlymphocytosis, thrombocytopenia and plasma leakage.\nCheck liver enzymes, BUN and creatinine. Obtain a\nblood gas if shock or acidosis is suspected.\nChest X-ray for pleural effusion and ultrasound for\nascites. Consider ECG, cardiac enzymes or amylase\nif indicated.\n\nDengue testing\nDays 0–7 — Order IgM with either RT-PCR or\nNS1 antigen.\nAfter day 7 — IgM is the main test. A single positive\nIgG result cannot confirm acute dengue."
+      },
+      {
+        "question": "How will you manage the patient?",
+        "answer": "Assessment\nSuspect dengue after exposure in an endemic area if fever occurs with at least two\nfeatures such as nausea or vomiting, rash, aches, leukopenia, a positive tourniquet test or\na warning sign.\n\nCheck for warning signs\nSevere abdominal pain or tenderness, persistent vomiting, mucosal bleeding, lethargy\nor restlessness.\nLiver enlargement over 2 cm, fluid accumulation or rising hematocrit with rapidly\nfalling platelets.\n\nGroup A — Outpatient care\nNo warning signs. Stable, drinking well, passing urine and able to return for daily review.\n\nGroup B — Hospital assessment\nAdmit for warning signs. Assess pregnancy, infancy, older age, diabetes, renal failure and poor access to care.\n\nGroup C — Emergency care\nUrgent intensive care for shock, respiratory distress from plasma leakage, severe bleeding or severe organ injury.\n\nThis patient — Group B. Heavier menstrual bleeding warrants admission and\nclose observation. Escalate for severe bleeding or instability.\n\nSupportive care\nEncourage oral fluids as tolerated. Use paracetamol for\nfever and pain. Avoid aspirin and other NSAIDs.\nMonitor closely as the fever settles.\n\nBleeding and transfusion\nMinor bleeding alone usually requires observation.\nTransfuse packed red cells or whole blood for significant\nbleeding.\nAvoid routine preventive platelet or plasma transfusions.\nA low platelet count alone is insufficient.\n\nWarning signs without shock\nA WHO regimen starts isotonic IV fluid such as 0.9% saline\nat 5–7 mL/kg/hour for 1–2 hours. Reassess promptly.\nAdjust fluids to perfusion, pulse pressure, urine output\nand serial hematocrit. Reduce the rate as the patient\nimproves.\n\nDengue shock in adults\nArrange urgent critical care. Use isotonic IV crystalloid\nand reassess after each dose. Follow the local protocol.\nInitial fluids • WHO regimen\nCompensated shock — 5–10 mL/kg over 1 hour.\nHypotensive shock — 20 mL/kg over 15 minutes.\nMonitor blood pressure, pulse pressure, capillary refill,\nmental status, serial hematocrit and urine output.\nAim for urine output of at least 0.5 mL/kg/hour.\nReduce fluids as perfusion improves to prevent overload.\n\nPERSISTENT SHOCK\nOccult bleeding\nFalling hematocrit with ongoing shock despite fluids\nsuggests hidden blood loss. For major bleeding, give\npacked red cells 5–10 mL/kg or whole blood 10–20 mL/kg\nand reassess.\n\nMetabolic causes\nHypocalcemia — Check ionized calcium. Treat significant\nsymptomatic deficiency with IV calcium gluconate under\nECG monitoring.\nAcidosis — Restore perfusion. Check blood gases and\nlactate. Reserve bicarbonate for selected cases under\nspecialist supervision.\nHypoglycemia — Check bedside glucose and give IV\ndextrose if low.\n\nOther causes of shock\nSepsis — Obtain cultures and start prompt IV antibiotics\nif bacterial sepsis is suspected. Adjust to the results.\nCardiogenic shock — Assess for myocarditis with ECG\nand echocardiography. Consider inotropic support.\nPersistent hypotension after adequate fluids may require\na vasopressor such as norepinephrine in intensive care.\n\nVACCINATION\nDengvaxia (CYD-TDV) — Discontinued. The former US\nschedule was 0, 6 and 12 months for children aged 9–16 years\nwith confirmed prior dengue living in endemic areas.\nTAK-003 — WHO recommends two doses 3 months apart\nfor children aged 6–16 years in high-transmission settings.\nFollow national policy."
+      }
+    ],
+    "originalPdf": "tipsinfectious/station-02.pdf",
+    "originalPages": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "sourceTitle": "TOACS at Your Tips · Infectious Diseases",
+    "sourcePdfSha256": "441539f49ff64be9c3a017e267d2c21a3f0094122b28b82b32d482828754ffe5",
+    "originalIndexPdf": "tipsinfectious/station-06.pdf",
+    "originalIndexPages": [
+      13,
+      14,
+      15
+    ],
+    "originalIndexStartPage": 2
+  },
+  {
+    "id": "tips-infectious-03",
+    "title": "Station 3",
+    "system": "Infectious Diseases",
+    "scenario": "A 45-year-old man with a 10-year history of type 2 diabetes presents with headache and blurred\nvision for 3 days. His left eye is deviated down and out, and the left pupil is dilated. Sensation is\nreduced over the upper half of the left side of his face. Oral examination reveals a black eschar\non the hard palate. His HbA1c is 9.8%.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is your diagnosis?",
+        "answer": "Rhino-orbital mucormycosis with suspected\ncavernous sinus thrombosis\nThe palatal eschar suggests invasive fungal disease. Left third\nnerve palsy and facial sensory loss raise concern for cavernous\nsinus involvement."
+      },
+      {
+        "question": "How will you investigate?",
+        "answer": "Urgent imaging\nObtain contrast MRI of the brain, orbits and sinuses. Add MR or\nCT venography to assess for thrombosis.\nCT of the sinuses helps define ethmoid and sphenoid disease and\nguides surgery.\n\nTissue diagnosis\nArrange urgent nasal endoscopy and biopsy. Send tissue for\nmicroscopy, histology and fungal culture.\nLook for broad, branching hyphae with few or no septa invading\ntissue. Cultures may be negative. Tissue or blood PCR can help.\n\nBlood tests\nCheck CBC with differential for neutropenia. Check glucose,\nketones, renal function and electrolytes including bicarbonate.\nOrder iron studies if iron overload is suspected.\n\nAdditional tests if indicated\nChest CT may show a reverse halo in pulmonary disease.\nIf lumbar puncture is safe and indicated, CSF may show raised\nprotein and mild mononuclear pleocytosis. Fungal stains and\ncultures are often negative."
+      },
+      {
+        "question": "How will you manage the patient?",
+        "answer": "Start antifungals and arrange urgent surgical debridement. Do not wait for cultures.\n\nUrgent treatment\nInvolve ENT, ophthalmology and infectious diseases immediately.\nStart antifungals while arranging surgery.\nRemove necrotic tissue by endoscopic sinus surgery. Repeat\ndebridement as needed.\nControl blood glucose, correct ketoacidosis if present and reverse\nother predisposing factors where possible.\n\nFirst-line antifungal therapy in adults\nGive IV liposomal amphotericin B at 5–10 mg/kg/day from day 1.\nUse 10 mg/kg/day for CNS involvement.\nMonitor renal function, potassium and magnesium.\nInitial IV therapy often lasts 4–6 weeks. Assess the clinical and\nimaging response before switching to oral therapy.\n\nOral step-down or salvage therapy\nOnce stable, switch to one of the following agents. A specialist may also use either drug if\namphotericin B fails or causes unacceptable toxicity.\n\nIsavuconazole: Give 200 mg every 8 hours for 6 doses, then 200 mg once daily.\n\nPosaconazole delayed-release tablets: Give 300 mg twice on day 1, then 300 mg once daily from day 2.\n\nTotal duration usually spans weeks to months. Continue until symptoms resolve, imaging shows\nsubstantial improvement and risk factors are controlled.\nFor confirmed cavernous sinus thrombosis, discuss anticoagulation with neurology and the surgical\nteam. Evidence for a fixed 3–6 month course of warfarin (INR 2.0–3.0) in mucormycosis is limited.\nWeigh bleeding risk and planned surgery before deciding."
+      }
+    ],
+    "originalPdf": "tipsinfectious/station-03.pdf",
+    "originalPages": [
+      7,
+      8
+    ],
+    "sourceTitle": "TOACS at Your Tips · Infectious Diseases",
+    "sourcePdfSha256": "441539f49ff64be9c3a017e267d2c21a3f0094122b28b82b32d482828754ffe5",
+    "originalIndexPdf": "tipsinfectious/station-06.pdf",
+    "originalIndexPages": [
+      13,
+      14,
+      15
+    ],
+    "originalIndexStartPage": 2,
+    "sourceNotes": "LOCALISING THE LESION\nAll three can affect the oculomotor (III), trochlear (IV), abducens (VI) and ophthalmic (V1) nerves. Test vision and cheek sensation to distinguish them.\n\nCavernous sinus — III, IV, V1, V2, VI. Cheek numbness suggests V2 involvement. Sympathetic injury may cause Horner syndrome.\n\nOrbital apex — II, III, IV, V1, VI. Optic neuropathy can reduce visual acuity and colour vision.\n\nSuperior orbital fissure — III, IV, V1, VI. Eye movements and corneal sensation may be impaired. The optic nerve and V2 are spared.\n\nThe down-and-out left eye with a dilated pupil suggests left CN III palsy. Check visual acuity, colour vision and cheek sensation to help localise the lesion."
+  },
+  {
+    "id": "tips-infectious-04",
+    "title": "Station 4",
+    "system": "Infectious Diseases",
+    "scenario": "A 27-year-old man with hepatitis B presents to the outpatient clinic with yellowing of his eyes\nfor 3 days. He has had an intermittent high fever for 5 days that improves with paracetamol.\nExamination reveals bilateral scleral icterus and pallor.\nHis haemoglobin is 8.5 g/dL. Total bilirubin is 6, indirect bilirubin is 5 and the reticulocyte count\nis about 5%.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is your diagnosis?",
+        "answer": "Suspected malaria with haemolytic anaemia\nAnaemia, a raised reticulocyte count and predominantly indirect\nbilirubin suggest haemolysis. The intermittent fever raises\nsuspicion of malaria.\nThe book lists complicated malaria. Hb 8.5 g/dL alone does not\nestablish severity. The WHO jaundice criterion for falciparum\nmalaria requires bilirubin >3 mg/dL and a parasite count\n>100,000/µL."
+      },
+      {
+        "question": "How will you investigate?",
+        "answer": "Confirm the infection\nRequest urgent Giemsa-stained thick and thin blood films.\nThe thick film helps detect parasites. The thin film identifies\nthe species and estimates parasitaemia.\nIf microscopy is delayed, perform a rapid diagnostic test while\narranging the films.\nIf the initial films are negative and suspicion remains high,\nrepeat every 12–24 hours for a total of three sets.\n\nAssess haemolysis and organ function\nCheck the full blood count for anaemia and thrombocytopenia.\nCheck reticulocytes, LDH, haptoglobin and fractionated\nbilirubin.\nMeasure blood glucose, urea, creatinine and electrolytes.\nRequest liver function tests.\n\nIf severe malaria is suspected, collect blood promptly and start\ntreatment without waiting for laboratory confirmation.\n\nCheck arterial blood gases and lactate. A bicarbonate level <15 mmol/L or venous lactate ≥5\nmmol/L meets the WHO acidosis criterion.\nCheck for hepatosplenomegaly on ultrasound. Quantify HBV DNA by PCR to assess hepatitis B."
+      },
+      {
+        "question": "How will you manage the patient?",
+        "answer": "Severe malaria in adults, any species\nAdmit urgently. Give IV or IM artesunate 2.4 mg/kg at 0, 12 and 24\nhours, then daily until oral treatment is tolerated (up to 7 days).\nAfter ≥24 hours, once oral therapy is tolerated, give a full 3-day course\nof artemisinin-based combination therapy (ACT).\nArtesunate is first-line in all trimesters of pregnancy.\n\nIf injectable artesunate is unavailable\nUse IM artemether 3.2 mg/kg initially, then 1.6 mg/kg once daily.\nIf neither is available, use IV quinine per local protocol. Load with 20 mg salt/kg over 4 hours, then\n10 mg salt/kg every 8 hours by slow infusion. Omit loading after recent quinine or quinidine (24\nhours) or mefloquine (3 days). Monitor ECG and glucose.\n\nSupportive care and monitoring\nMonitor vital signs, consciousness, urine output, fluid balance,\nelectrolytes and glucose. Quinine can cause hypoglycaemia. Treat renal\nand hepatic complications.\nTransfuse for severe anaemia as indicated. Avoid routine exchange\ntransfusion, even with high parasitaemia.\nIf coma persists, check glucose and assess for meningitis or\nencephalitis. Perform lumbar puncture only if safe.\n\nUNCOMPLICATED MALARIA • ADULTS\nP. falciparum or mixed infection\nFor adults ≥35 kg, give artemether–lumefantrine (20 mg/120 mg per tablet) with food. Give 4\ntablets at 0, 8, 24, 36, 48 and 60 hours.\nFor falciparum alone, Pakistan’s protocol adds one dose of primaquine base on day 1 for eligible\npatients (0.25 mg/kg, maximum 15 mg).\n\nP. vivax, P. ovale or P. malariae\nFor sensitive strains, give chloroquine base 10 mg/kg on days 1 and 2 (max 600 mg/day), then 5\nmg/kg on day 3 (max 300 mg). Use an ACT for resistant strains.\nOffer radical cure for P. vivax or P. ovale to prevent relapse. Pakistan’s vivax regimen uses\nprimaquine base 0.25 mg/kg/day (max 15 mg/day) for 14 days in eligible patients. P. malariae\nneeds no radical cure.\nCheck G6PD activity before radical cure. Acute haemolysis can mask deficiency. Repeat the test after\nrecovery if needed. Avoid primaquine during pregnancy."
+      }
+    ],
+    "originalPdf": "tipsinfectious/station-04.pdf",
+    "originalPages": [
+      9,
+      10
+    ],
+    "sourceTitle": "TOACS at Your Tips · Infectious Diseases",
+    "sourcePdfSha256": "441539f49ff64be9c3a017e267d2c21a3f0094122b28b82b32d482828754ffe5",
+    "originalIndexPdf": "tipsinfectious/station-06.pdf",
+    "originalIndexPages": [
+      13,
+      14,
+      15
+    ],
+    "originalIndexStartPage": 2
+  },
+  {
+    "id": "tips-infectious-05",
+    "title": "Station 5",
+    "system": "Infectious Diseases",
+    "scenario": "A 25-year-old female presents to the outpatient clinic with high-grade fever and weight loss for\n30 days. She denies cough or sputum production. There is a family history of tuberculosis.\nShe is febrile but otherwise stable. Examination reveals a painless erythematous rash on both\npalms and mild splenomegaly. Urinalysis shows haematuria and proteinuria. Her ESR is raised.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is your diagnosis?",
+        "answer": "Suspected infective endocarditis (IE)\nThe painless palmar rash suggests Janeway lesions.\nProlonged fever and splenomegaly support the diagnosis.\nHaematuria and proteinuria may reflect glomerulonephritis."
+      },
+      {
+        "question": "How will you investigate?",
+        "answer": "Blood cultures\nBefore antibiotics, collect three sets from separate peripheral sites,\n30 minutes apart if stable.\nUse one aerobic and one anaerobic bottle per set. Aim for 10 mL\nper adult bottle.\nRequest fungal studies when indicated.\n\nBlood and urine tests\nCheck the CBC for anaemia and leucocytosis. Measure ESR, CRP, urea, creatinine and electrolytes.\nRepeat urinalysis.\n\nCardiac assessment\nTransthoracic echo assesses vegetations, valve damage and\ncongenital defects. Add transoesophageal echo for persistent\nsuspicion, a prosthetic valve or suspected complications.\nChest X-ray may show cardiomegaly or pulmonary oedema.\nECG may show PR prolongation or AV block with an aortic root\nabscess.\n\nMODIFIED DUKE CRITERIA\nMajor Qualifying blood cultures or endocardial involvement (vegetation or new regurgitation).\nMinor Predisposition, fever >38°C, vascular events (e.g. Janeway lesions), immunological findings (e.g.\nglomerulonephritis) or microbiological evidence below the major threshold.\n\nDefinite IE: 2 major, or 1 major + 3 minor, or 5 minor.\nPossible IE: 1 major + 1 minor, or 3 minor."
+      },
+      {
+        "question": "How will you manage the patient?",
+        "answer": "Immediate care\nAdmit and involve cardiology and infectious diseases. Obtain cultures\nfirst, then start empirical IV antibiotics promptly. Avoid treatment\ndelays in unstable patients.\nConsider the valve type, recent healthcare exposure, allergies, renal\nfunction and local resistance. Narrow therapy once culture and\nsusceptibility results are available.\n\nEmpirical treatment in adults\nFor community-acquired native valve IE or late prosthetic valve IE (≥12 months), an ESC option with\nnormal renal function is ampicillin 2 g IV every 4 hours plus ceftriaxone 2 g IV every 12 hours.\nSeek specialist advice for early prosthetic valve IE, healthcare-associated IE, MRSA risk or severe\nallergy. Avoid routine gentamicin in staphylococcal native valve IE.\n\nTargeted therapy in adults\n\nTargeted therapy — selected treatment options\nSusceptible viridans streptococci or HACEK: Ceftriaxone 2 g IV once daily for 4 weeks with a native valve or 6 weeks with a prosthetic valve.\n\nStaphylococcus aureus on a native valve: Use IV flucloxacillin or cefazolin for MSSA. For MRSA, use IV vancomycin with drug level monitoring or specialist-guided daptomycin.\n\nCoxiella burnetii (Q fever): Oral doxycycline 100 mg every 12 hours plus hydroxychloroquine 200 mg every 8 hours for at least 18 months (native valve) or 24 months (prosthetic valve). Monitor with a specialist.\n\nTreat the source of infection, including any dental abscess. Seek early surgical review for heart failure,\nuncontrolled infection, an abscess or high embolic risk.\n\nDENTAL PROPHYLAXIS • AHA\nReserve prophylaxis for high-risk patients undergoing dental procedures involving the gums, the area\naround tooth roots or perforation of oral mucosa.\nHigh-risk conditions include previous IE, prosthetic valves or valve repair material, selected congenital\nheart defects and heart transplant with regurgitation from a structurally abnormal valve.\n\nOne dose 30–60 minutes before the procedure\n\nDental prophylaxis doses — adult; child (maximum)\nStandard: Amoxicillin orally — 2 g; 50 mg/kg (2 g).\nCannot take oral drugs: Ampicillin IM or IV — 2 g; 50 mg/kg (2 g).\nPenicillin allergy: Azithromycin or clarithromycin orally — 500 mg; 15 mg/kg (500 mg).\nPenicillin allergy, no oral route: Cefazolin or ceftriaxone IM or IV* — 1 g; 50 mg/kg (1 g).\n\n*Avoid cephalosporins after anaphylaxis, angioedema or urticaria with penicillin or ampicillin. The AHA\nno longer recommends clindamycin for dental prophylaxis."
+      }
+    ],
+    "originalPdf": "tipsinfectious/station-05.pdf",
+    "originalPages": [
+      11,
+      12
+    ],
+    "sourceTitle": "TOACS at Your Tips · Infectious Diseases",
+    "sourcePdfSha256": "441539f49ff64be9c3a017e267d2c21a3f0094122b28b82b32d482828754ffe5",
+    "originalIndexPdf": "tipsinfectious/station-06.pdf",
+    "originalIndexPages": [
+      13,
+      14,
+      15
+    ],
+    "originalIndexStartPage": 2
+  },
+  {
+    "id": "tips-infectious-06",
+    "title": "Station 6",
+    "system": "Infectious Diseases",
+    "scenario": "A 17-year-old male presents to the outpatient clinic with pain in\nhis right wrist, elbow and left knee. Two weeks ago, he had a high\nfever followed by a skin rash.\nAll three joints are tender. A pansystolic murmur is audible over\nthe mitral area. While taking the history, the clinician notices a\nrash on the patient’s left arm.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is your diagnosis?",
+        "answer": "Acute rheumatic fever with suspected carditis\nThe rash suggests erythema marginatum. The murmur\nsuggests mitral regurgitation. The history describes\npolyarthralgia. The earlier fever and rash may have been\ndue to scarlet fever."
+      },
+      {
+        "question": "How will you investigate?",
+        "answer": "Recent group A streptococcal infection\nCheck antistreptolysin O (ASO) and anti-DNase B titres. Look\nfor a rise or a value above the local age-specific reference limit.\nSend a throat swab for group A streptococcal culture or rapid\nantigen testing. A negative swab weeks later does not exclude\na previous infection.\n\nInflammatory markers\nRequest a CBC, ESR and CRP. The white cell count may be high. ESR and CRP help assess\ninflammation and monitor recovery.\n\nCardiac assessment\nPerform Doppler echocardiography in all suspected cases. Look\nfor mitral or aortic regurgitation and assess ventricular function.\nCheck the ECG for a prolonged PR interval.\nA chest X-ray may show cardiomegaly or pulmonary oedema.\n\nOther tests\nConsider rheumatoid factor or antinuclear antibodies (ANA) if the findings suggest rheumatoid\narthritis or systemic lupus erythematosus."
+      },
+      {
+        "question": "How will you manage the patient?",
+        "answer": "Initial care and symptom relief\nAdmit for assessment of suspected carditis. Involve cardiology, allow rest\nand increase activity as symptoms improve.\nUse paracetamol during assessment. Once the diagnosis is clear, naproxen or\nsupervised aspirin can relieve joint pain and fever.\nTreat any heart failure. Seek specialist advice on steroids for severe carditis.\n\nEradicate group A streptococci\nGive antibiotics even if the throat swab is negative. Per AHA guidance, give benzathine penicillin G IM\nonce. Give 1.2 million units above 27 kg or 600,000 units at 27 kg or less.\n\nSECONDARY PROPHYLAXIS\nTo prevent recurrence, repeat the weight-based dose of benzathine penicillin G IM every 4 weeks. If\ninjections are impractical, use oral penicillin V 250 mg twice daily.\nFor penicillin allergy, options include oral sulfadiazine (1 g daily above 27 kg or 500 mg daily at 27 kg\nor less) or a suitable macrolide such as erythromycin 250 mg orally twice daily.\n\nSecondary prophylaxis duration — after last attack; minimum age (AHA guidance)\nNo carditis: 5 years; 21 years.\nCarditis without residual valve disease: 10 years; 21 years.\nCarditis with residual valve disease: 10 years; 40 years.\n\nContinue until both targets are met. Persistent valve disease may warrant lifelong prophylaxis."
+      }
+    ],
+    "originalPdf": "tipsinfectious/station-06.pdf",
+    "originalPages": [
+      13,
+      14,
+      15
+    ],
+    "sourceTitle": "TOACS at Your Tips · Infectious Diseases",
+    "sourcePdfSha256": "441539f49ff64be9c3a017e267d2c21a3f0094122b28b82b32d482828754ffe5",
+    "originalIndexPdf": "tipsinfectious/station-06.pdf",
+    "originalIndexPages": [
+      13,
+      14,
+      15
+    ],
+    "originalIndexStartPage": 2,
+    "sourceNotes": "REVISED JONES CRITERIA • AHA 2015\nFor a first episode, look for evidence of recent group A streptococcal infection plus 2 major criteria or 1 major and 2 minor criteria.\n\nMajor criteria • JONES\nJ Joint involvement (see population risk below)\nO Overt or subclinical carditis\nN Nodules (subcutaneous)\nE Erythema marginatum\nS Sydenham chorea\n\nMinor criteria • CAFE P\nC CRP ≥3 mg/dL (30 mg/L)\nA Arthralgia\nF Fever\nE Elevated ESR\nP Prolonged PR for age, without carditis\n\nPopulation risk — low; moderate or high\nMajor joint finding: Polyarthritis; monoarthritis, polyarthritis or polyarthralgia after excluding other causes.\nMinor joint finding: Polyarthralgia; monoarthralgia.\nFever: ≥38.5°C; ≥38°C.\nESR: ≥60 mm/h; ≥30 mm/h.\n\nCount joint findings only once. Raised ESR and CRP together count as one minor criterion. Prior rheumatic fever and leucocytosis do not count as minor criteria.",
+    "scenarioImage": "tipsinfectious/station-06-rash.png",
+    "scenarioImageCaption": "Left-arm rash shown in the original station"
+  }
+]

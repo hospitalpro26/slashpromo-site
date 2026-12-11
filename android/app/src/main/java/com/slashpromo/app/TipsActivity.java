@@ -85,7 +85,7 @@ public final class TipsActivity extends BookApprovalActivity {
         if (!allowed()) return;
         mode = "menu"; category = null; stationId = "";
         screen(book().title);
-        OwnerUi.text(body, "Your approval covers all systems. Download each system once for exam practice and original pages offline.", 16, OwnerUi.INK, false);
+        OwnerUi.text(body, "Members need a personal one-time code and owner approval. Approved access covers all systems and is remembered on this device. Download each system for exam practice and original pages offline.", 16, OwnerUi.INK, false);
         ToacsPackStore store = new ToacsPackStore(this);
         for (ToacsCategory item : ToacsCategory.values()) {
             if (!item.isTips()) continue;
