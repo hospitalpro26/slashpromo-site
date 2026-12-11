@@ -1,0 +1,39 @@
+[
+  {
+    "id": "tips-neurology-01",
+    "title": "Neurology — Station 1",
+    "system": "Neurology",
+    "scenario": "30 years old obese woman came to emergency department with severe pulsatile headache for 2 weeks. She also states that her vision goes out for a few seconds and then returns whenever she bends forward for the last 5 days. On examination she is awake and oriented, visual acuity is 20/30 in both eyes. Fundoscopy shows bilateral papilledema. Rest of the neurological examination is unremarkable. Investigations including CBC, LFTs and UCE are all normal. MRI brain is unremarkable.",
+    "findings": [],
+    "sourceNote": "Answers transcribed from the supplied PDF. Clinical updates are shown separately.",
+    "questions": [
+      {
+        "question": "What is your diagnosis?",
+        "answer": "Diagnosis\n• Idiopathic intracranial hypertension"
+      },
+      {
+        "question": "How will you investigate the patient?",
+        "answer": "Investigations\n• MRI brain\n• In addition to MRI brain, MRV is now becoming the standard of practice to rule out dural venous sinus thrombosis.\n• Lumber puncture (opening pressure >25cm of H2O)",
+        "clinicalUpdate": "Assess visual fields formally. Obtain MRI with venography before lumbar puncture; measure opening pressure in the lateral decubitus position and check CSF composition.",
+        "references": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC6166610/"
+        ]
+      },
+      {
+        "question": "How will you treat the patient?",
+        "answer": "Management\n• Weight loss is the mainstay treatment of BIH.\n• Avoid any causative drug such as tetracycline, minocycline, trimethoprim-sulfamethoxazole, nalidixic acid, chronic steroids use or withdrawal, lithium, amiodrone, cyclosporine and cimetidine.\n\nPharmacological treatment\n• Tab Acetazolamide 250mg BD (usual dose is 1-2gm/day, maximum can be given up-to 4gm/day).\n• If Acetazolamide is ineffective or intolerable consider topiramate 100-400mg/day or furosemide 20-80mg twice daily.\n\nSevere or emergency cases\n• In severe or emergency cases (i.e. with sudden or profound visual loss); Hypertonic IV solutions (20%mannitol) or corticosteroids (60-100mg/day) or repeated lumber drain to lower ICP may be used in acute situations when there is rapidly failing vision and surgical intervention is awaited.\n\nSurgical treatment\n• Ventro-peritoneal or Ventro-atrial shunt is performed in drug resistant cases.\n• Optic nerve sheath fenestration is done if diversion procedure is contraindicated or restricted.",
+        "clinicalUpdate": "Rapidly declining vision needs urgent specialist assessment and sight-preserving surgery. Temporary lumbar drainage may bridge to surgery. The 2018 consensus does not recommend corticosteroids for fulminant IIH; the PDF’s unnamed “60–100 mg/day” is not an actionable prescription.\n\nTopiramate should start low and be titrated: the 2018 consensus suggests 25 mg initially, increasing toward 50 mg twice daily, with counselling on pregnancy risks and contraceptive interactions. The 2025 AN4IH pathway uses stage-dependent doses up to 200 mg/day; do not interpret the PDF’s 400 mg/day as routine IIH dosing.\n\nEvidence for furosemide is weaker, and its dose depends on severity and tolerability. Review suspected drug associations individually because association does not establish causation.",
+        "references": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC6166610/",
+          "https://journals.sagepub.com/doi/full/10.1177/03331024251391374"
+        ]
+      }
+    ],
+    "originalPdf": "tipsneurology/station-01.pdf",
+    "originalPages": [
+      1,
+      2
+    ],
+    "clinicalReviewDate": "2026-12-11"
+  }
+]

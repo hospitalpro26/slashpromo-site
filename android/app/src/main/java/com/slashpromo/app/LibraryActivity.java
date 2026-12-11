@@ -471,6 +471,7 @@ public final class LibraryActivity extends Activity {
     private boolean scannerOpening=false;
     @Override public void onCreate(Bundle b){
         super.onCreate(b);
+        if (b != null) { restoreTipsSection = b.getString("tips.section"); restoreTipsStation = b.getString("tips.station"); }
         ScreenshotPolicy.apply(this,getWindow());
         android.app.KeyguardManager kg=(android.app.KeyguardManager)getSystemService(KEYGUARD_SERVICE);
         if(!kg.isDeviceSecure()){new AlertDialog.Builder(this).setMessage("Set a secure screen lock in Android settings before using the private library.").setPositiveButton("Close",(d,w)->finish()).setOnCancelListener(d->finish()).show();return;}
@@ -549,6 +550,18 @@ public final class LibraryActivity extends Activity {
         File dir=new File(getNoBackupFilesDir(),"medical-library");dir.mkdirs();
         libraryRoot=dir;String selected=prefs().getString("selectedBook","legacy");if(!selected.equals("legacy")&&(!selected.matches("volume-[a-f0-9-]+")||!new File(new File(dir,selected),"book.pdf").isFile()))selected="legacy";java.util.ArrayList<String> ids=availableBooks();if(!ids.contains(selected)&&!ids.isEmpty())selected=ids.get(0);selectBook(selected);night=prefs().getBoolean("study.night",false);
         home();
+        if (restoreTipsSection != null && restoreTipsStation != null) {
+            String section = restoreTipsSection, station = restoreTipsStation;
+            restoreTipsSection = restoreTipsStation = null;
+            try { ToacsCategory category = ToacsCategory.fromId(section); if (category.isTips()) resumeStation(category, station); }
+            catch (IllegalArgumentException ignored) { }
+        }
+    }
+    @Override protected void onSaveInstanceState(Bundle state) {
+        super.onSaveInstanceState(state);
+        if (activeTipsSection != null && activeTipsStation != null) {
+            state.putString("tips.section", activeTipsSection); state.putString("tips.station", activeTipsStation);
+        }
     }
     private int dp(int n){return Math.round(n*getResources().getDisplayMetrics().density);}
     private TextView label(String s,int size){TextView t=new TextView(this);t.setText(s);t.setTextSize(size);t.setTextColor(0xff183654);t.setPadding(0,dp(8),0,dp(8));return t;}
@@ -609,6 +622,8 @@ public final class LibraryActivity extends Activity {
     private ToacsCatalog toacsCatalog;
     private long studyCatalogCheckedAt;
     private Runnable studyBack;
+    private TipsOriginalReader tipsOriginalReader;
+    private String activeTipsSection, activeTipsStation, restoreTipsSection, restoreTipsStation;
     private static final String STUDY_UPDATE_RESUME = "offlineStudy.resumeAfterUpdate";
 
     private static final String STUDY_UPDATE_CLINICAL = "offlineStudy.resumeClinical";
@@ -643,7 +658,8 @@ public final class LibraryActivity extends Activity {
     }
 
     private void backToPackSection(ToacsCategory category) {
-        if (category.isHepatology()) hepatologyCategory(category);
+        if (category.isTips()) tipsMenu();
+        else if (category.isHepatology()) hepatologyCategory(category);
         else if (category.isTuberculosis()) tuberculosisMenu();
         else if (category == ToacsCategory.CRITERIA) diagnosticCriteria();
         else if (category == ToacsCategory.CLINICAL_RESP_SECTION_B) respiratorySectionBMenu();
@@ -655,6 +671,7 @@ public final class LibraryActivity extends Activity {
     }
 
     private String packSectionLabel(ToacsCategory category) {
+        if (category.isTips()) return "Back to TOACS at Your Tips";
         if (category.isHepatology()) return "Back to " + category.title;
         if (category.isTuberculosis()) return "Back to Tuberculosis";
         if (category == ToacsCategory.CRITERIA) return "Back to Diagnostic Criteria";
@@ -891,12 +908,14 @@ public final class LibraryActivity extends Activity {
         addResumeStation();
         studyDownloadAction("Download latest Part II material", true, false);
         studyDownloadAction("Download all FCPS-II TOACS material", false, false);
+        menuCard("TOACS at Your Tips", "Exam practice and original print · Download each system separately",
+                this::tipsMenu, true);
         TextView categories = label("Categories", 20);
         categories.setTypeface(null, android.graphics.Typeface.BOLD);
         body.addView(categories);
         ToacsPackStore store = new ToacsPackStore(this);
         for (ToacsCategory category : ToacsCategory.values()) {
-            if (category.isHepatology() || category.isTuberculosis() || category == ToacsCategory.CRITERIA || category.isLongCase() || (category.isRadiograph() && category != ToacsCategory.XRAY)) continue;
+            if (category.isTips() || category.isHepatology() || category.isTuberculosis() || category == ToacsCategory.CRITERIA || category.isLongCase() || (category.isRadiograph() && category != ToacsCategory.XRAY)) continue;
             if (category == ToacsCategory.XRAY) {
                 menuCard("X-rays", "General, skull, spine, hip and hand packs", this::xrayMenu, true);
                 continue;
@@ -906,6 +925,82 @@ public final class LibraryActivity extends Activity {
             if (category == ToacsCategory.SPINEMRI)
                 menuCard("MRI", "Spine and brain study packs", this::mriMenu, true);
             if (!category.isCt() && !category.isMri()) addToacsCard(store, category);
+        }
+    }
+
+    private void tipsMenu() {
+        studyScreen("TOACS at Your Tips", "Back to FCPS II TOACS", this::toacsMenu);
+        body.addView(label("Practise one question at a time, then review the original pages. Download each system once for both views offline.", 16));
+        ToacsPackStore store = new ToacsPackStore(this);
+        for (ToacsCategory category : ToacsCategory.values()) {
+            if (!category.isTips()) continue;
+            boolean installed = store.hasInstalledFiles(category);
+            ToacsCatalog.Entry entry = toacsEntry(category);
+            String status = installed ? "Downloaded · Exam practice and original print available offline"
+                    : "Not downloaded · Download this system separately";
+            if (!installed && entry != null) status += " · " + android.text.format.Formatter.formatShortFileSize(this, entry.bytes);
+            int count = installed ? store.installedStationCount(category) : entry == null ? 0 : entry.manifest.optInt("stationCount");
+            menuCard(category == ToacsCategory.TIPS_NEUROLOGY ? "Neurology" : category.title,
+                    count + (count == 1 ? " station · " : " stations · ") + status,
+                    () -> { if (installed) tipsSystem(category); else toacsCategory(category); }, true);
+        }
+    }
+
+    private void tipsSystem(ToacsCategory category) {
+        if (!new ToacsPackStore(this).hasInstalledFiles(category)) { toacsCategory(category); return; }
+        studyScreen(category == ToacsCategory.TIPS_NEUROLOGY ? "Neurology · TOACS at Your Tips" : category.title,
+                "Back to TOACS at Your Tips", this::tipsMenu);
+        body.addView(label("Downloaded · Available offline", 15));
+        button("Manage this system’s download", () -> toacsCategory(category));
+        try {
+            org.json.JSONArray stations = loadStudyCards(category);
+            stationPacks.put(category.id, stations);
+            for (int i = 0; i < stations.length(); i++) {
+                final int number = i;
+                org.json.JSONObject station = stations.getJSONObject(i);
+                TextView title = label("Station " + (i + 1), 22);
+                title.setTypeface(null, android.graphics.Typeface.BOLD);
+                body.addView(title);
+                if (category.id.equals(prefs().getString(TOACS_RESUME + "section", ""))
+                        && station.optString("id").equals(prefs().getString(TOACS_RESUME + "id", "")))
+                    button("Resume exam practice", () -> resumeStation(category, station.optString("id")));
+                menuCard("Exam practice", "Scenario → Question → Reveal answer", () -> openStation(category.id, number), true);
+                menuCard("Original print", "Original PDF pages · Includes answers · Pinch to zoom", () -> openTipsOriginal(category, station), true);
+            }
+        } catch (IOException | org.json.JSONException error) {
+            body.addView(label("This system’s download could not be opened. Use Manage download to repair it.", 16));
+        }
+    }
+
+    private void openTipsStation(ToacsCategory category, int number, org.json.JSONObject station, int stage) {
+        studyScreen(station.optString("system", category.title) + " · Station " + (number + 1), "Back to stations", () -> tipsSystem(category));
+        activeTipsSection = category.id; activeTipsStation = station.optString("id");
+        org.json.JSONArray questions = station.optJSONArray("questions");
+        body.addView(new TipsStationView(this, station, stage, position -> {
+            org.json.JSONObject question = questions == null ? null : questions.optJSONObject(position);
+            prefs().edit().putString(TOACS_RESUME + "section", category.id)
+                    .putString(TOACS_RESUME + "id", station.optString("id"))
+                    .putInt(TOACS_RESUME + "question", position)
+                    .putString(TOACS_RESUME + "prompt", question == null ? "" : question.optString("question")).apply();
+        }, () -> openTipsOriginal(category, station), () -> tipsSystem(category)),
+                new LinearLayout.LayoutParams(-1, -2));
+    }
+
+    private void openTipsOriginal(ToacsCategory category, org.json.JSONObject station) {
+        try {
+            File pdf = new ToacsPackStore(this).originalPdfFile(category, station.getString("originalPdf"));
+            org.json.JSONArray originals = station.getJSONArray("originalPages");
+            int[] pages = new int[originals.length()];
+            for (int i = 0; i < pages.length; i++) pages[i] = originals.getInt(i);
+            if (pages.length == 0) throw new IOException("No original pages");
+            if (tipsOriginalReader != null) tipsOriginalReader.dismiss();
+            tipsOriginalReader = new TipsOriginalReader(this, pdf, pages);
+            tipsOriginalReader.show();
+        } catch (IOException | org.json.JSONException error) {
+            new AlertDialog.Builder(this).setTitle("Original print unavailable")
+                    .setMessage("Repair this system’s download to restore its original pages.")
+                    .setPositiveButton("Manage download", (dialog, which) -> toacsCategory(category))
+                    .setNegativeButton("Close", null).show();
         }
     }
 
@@ -1071,7 +1166,7 @@ public final class LibraryActivity extends Activity {
                     if (id < 0) return;
                     break;
                 }
-                status.setText(id < 0 ? android.text.format.Formatter.formatShortFileSize(this, entry.bytes)
+                status.setText(id < 0 ? (category.isTips() ? "Not downloaded · " : "") + android.text.format.Formatter.formatShortFileSize(this, entry.bytes)
                         : "Download incomplete");
                 addCategoryAction(actions, installed ? "Download material update" : id < 0 ? "Download" : "Retry download",
                         () -> runCategoryAction(category, screen, actions, status, "Starting download…",
@@ -1763,6 +1858,7 @@ public final class LibraryActivity extends Activity {
 
     private void examPractice(String section) {
         ToacsCategory category = ToacsCategory.fromId(section);
+        if (category.isTips()) { tipsSystem(category); return; }
         studyScreen(category.title, packSectionLabel(category), () -> backToPackSection(category));
         button("Manage " + category.title + " download", () -> toacsCategory(category));
         org.json.JSONArray stations;
@@ -1798,6 +1894,7 @@ public final class LibraryActivity extends Activity {
         org.json.JSONArray stations = stationPacks.get(section);
         org.json.JSONObject station = stations.optJSONObject(number);
         ToacsCategory category = ToacsCategory.fromId(section);
+        if (category.isTips()) { openTipsStation(category, number, station, stage); return; }
         studyScreen((category.isLongCase() ? "Case " : "Station ") + (number + 1) + " of " + stations.length(),
                 packSectionLabel(category), () -> backToPackSection(category));
         if (!category.isLongCase()) {
@@ -2447,6 +2544,8 @@ public final class LibraryActivity extends Activity {
         root.requestApplyInsets();
     }
     private void prepareLibraryLayout() {
+        activeTipsSection = activeTipsStation = null;
+        if (tipsOriginalReader != null) { tipsOriginalReader.dismiss(); tipsOriginalReader = null; }
         homeDashboard = null;
         studyBack = null;
         applyReaderBrightness(false);
@@ -2951,5 +3050,5 @@ public final class LibraryActivity extends Activity {
         }catch(Exception e){runOnUiThread(()->{if(!isDestroyed()&&generation==token)body.addView(label("Unable to open page",16));});}});
     }
     @Override public void onBackPressed(){if(fullscreen){setFullscreen(false);page(currentPage);return;}if(studyBack!=null){studyBack.run();return;}if(!busy&&book!=null)home();else super.onBackPressed();}
-    @Override protected void onDestroy(){toacsHandler.removeCallbacksAndMessages(null);endReading();generation++;releaseBitmap();worker.shutdown();super.onDestroy();}
+    @Override protected void onDestroy(){if(tipsOriginalReader!=null)tipsOriginalReader.dismiss();toacsHandler.removeCallbacksAndMessages(null);endReading();generation++;releaseBitmap();worker.shutdown();super.onDestroy();}
 }

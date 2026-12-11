@@ -20,6 +20,8 @@ final class ToacsInstallCoordinator {
 
     ToacsInstallCoordinator(Context context) {
         Context app = context.getApplicationContext();
+        // A persisted background download may finish before any reader activity opens.
+        com.tom_roush.pdfbox.android.PDFBoxResourceLoader.init(app);
         store = new ToacsPackStore(app);
         installer = new ToacsPackInstaller(store);
         downloads = new ToacsDownloadController(app);

@@ -23,6 +23,10 @@ final class ToacsPackStore {
 
     org.json.JSONObject readInstalledManifest(ToacsCategory category) {
         if (!hasInstalledFiles(category)) return null;
+        return readManifestFile(category);
+    }
+
+    private org.json.JSONObject readManifestFile(ToacsCategory category) {
         try (InputStream in = new FileInputStream(installedManifest(category));
              java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream()) {
             byte[] buffer = new byte[4096];
@@ -71,8 +75,24 @@ final class ToacsPackStore {
 
     // Presence alone is not proof of integrity. Installer owns verification.
     boolean hasInstalledFiles(ToacsCategory category) {
-        return installedManifest(category).isFile()
-                && new File(installedDirectory(category), category.stationFileName()).isFile();
+        if (!installedManifest(category).isFile()
+                || !new File(installedDirectory(category), category.stationFileName()).isFile()) return false;
+        if (!category.isTips()) return true;
+        org.json.JSONObject manifest = readManifestFile(category);
+        org.json.JSONObject hashes = manifest == null ? null : manifest.optJSONObject("sha256");
+        if (hashes == null) return false;
+        boolean original = false;
+        java.util.Iterator<String> paths = hashes.keys();
+        while (paths.hasNext()) {
+            String path = paths.next();
+            if (category.acceptsOriginalPdf(path)) {
+                try {
+                    if (originalPdfFile(category, path).length() == 0) return false;
+                    original = true;
+                } catch (IOException error) { return false; }
+            }
+        }
+        return original;
     }
 
     boolean matchesInstalled(ToacsCategory category, ToacsCatalog.Entry entry) {
@@ -111,12 +131,21 @@ final class ToacsPackStore {
         return openInstalledFile(category, relativePath);
     }
 
+    File originalPdfFile(ToacsCategory category, String relativePath) throws IOException {
+        if (!category.acceptsOriginalPdf(relativePath)) throw new IOException("Invalid original PDF path");
+        return installedFile(category, relativePath);
+    }
+
     private InputStream openInstalledFile(ToacsCategory category, String relativePath) throws IOException {
+        return new FileInputStream(installedFile(category, relativePath));
+    }
+
+    private File installedFile(ToacsCategory category, String relativePath) throws IOException {
         File directory = installedDirectory(category).getCanonicalFile();
         File file = new File(directory, relativePath).getCanonicalFile();
         if (!file.getPath().startsWith(directory.getPath() + File.separator) || !file.isFile()) {
             throw new IOException("Pack file unavailable");
         }
-        return new FileInputStream(file);
+        return file;
     }
 }

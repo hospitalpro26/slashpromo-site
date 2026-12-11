@@ -68,6 +68,22 @@ for category, count in re.findall(r'\("([a-z]+)", "[^"]+", (\d+)\)', category_so
             assert len(questions) == (4 if mri or ct or instrument or category == "tbradiology" else 3) and all(q["question"] and q["answer"] for q in questions)
             assert sum(q["marks"] for q in questions) == station["totalMarks"] == 10
     files = {station_path: stations_data}
+    if category.startswith("tips"):
+        assert len({station["id"] for station in stations}) == len(stations)
+        for station in stations:
+            assert station["title"].strip() and station["system"].strip() and station["scenario"].strip()
+            assert station["questions"] and all(
+                question["question"].strip() and question["answer"].strip()
+                for question in station["questions"]
+            ), station["id"]
+            pages = station["originalPages"]
+            assert pages and all(isinstance(page, int) and 0 < page <= 10000 for page in pages)
+            assert pages == sorted(set(pages)), station["id"]
+            path = station["originalPdf"]
+            assert re.fullmatch(rf"{category}/[a-zA-Z0-9_-]+\.pdf", path), path
+            data = (assets / path).read_bytes()
+            assert data.startswith(b"%PDF-") and b"%%EOF" in data[-1024:], path
+            files[path] = data
     if mri or ct or instrument or category in {"ecg", "xray", "skull", "spine", "hands", "tbradiology"}:
         for station in stations:
             path = station[image_key]
@@ -93,7 +109,7 @@ for category, count in re.findall(r'\("([a-z]+)", "[^"]+", (\d+)\)', category_so
             "sha256": {name: sha256(data) for name, data in sorted(files.items())},
         },
     }
-assert len(catalog) == 57
+assert len(catalog) == 58
 catalog_json = json.dumps(catalog, sort_keys=True, separators=(",", ":"))
 tag = "study-packs-" + sha256(catalog_json.encode())[:24]
 catalog_path.parent.mkdir(parents=True, exist_ok=True)
