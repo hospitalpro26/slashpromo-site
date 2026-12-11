@@ -1,0 +1,428 @@
+[
+  {
+    "id": "tips-emergencies-01",
+    "title": "Station 1",
+    "system": "Clinical Emergencies & Poisoning",
+    "scenario": "A 25-year-old man takes fluoxetine 20 mg once daily and uses diclofenac sodium intermittently for headaches. Two days ago, he injured his knee and was given naproxen, followed by a tramadol injection for pain. Today he presents to the emergency department with high fever and generalised stiffness. Knee and ankle reflexes are exaggerated bilaterally.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is your diagnosis?",
+        "answer": "Suspected serotonin syndrome\n\nFever, stiffness and hyperreflexia after tramadol in a patient taking fluoxetine suggest serotonin toxicity. Look for clonus, tremor, agitation and sweating to assess the Hunter criteria."
+      },
+      {
+        "question": "How will you investigate the patient?",
+        "answer": "Diagnosis is clinical. No laboratory test confirms it.\nMonitor vital signs, core temperature and ECG.\nA full blood count may show leucocytosis. Creatine kinase may rise with muscle injury, and serum bicarbonate may fall.\nCheck electrolytes, blood gases, renal function and urine output for evidence of complications."
+      },
+      {
+        "question": "How will you treat the patient?",
+        "answer": "Immediate care\n• Stop fluoxetine and tramadol. Assess airway, breathing and circulation. Give IV fluids as needed.\n• Titrate benzodiazepines for agitation and muscle activity. Begin external cooling for hyperthermia.\n\nPersistent moderate symptoms\n• Discuss cyproheptadine with a toxicologist. Evidence of benefit is limited. In adults, give 12 mg orally or via a nasogastric tube, then 2 mg every 2 hours until response. Maximum 32 mg in 24 hours.\n\nSevere hyperthermia or rigidity\n• Arrange intensive care, rapid cooling and deep sedation. If needed, intubate early, ventilate and use a non-depolarising neuromuscular blocker."
+      }
+    ],
+    "originalPdf": "tipsemergencies/station-01.pdf",
+    "originalPages": [
+      1
+    ],
+    "sourceTitle": "TOACS at Your Tips · Clinical Emergencies & Poisoning",
+    "sourcePdfSha256": "c7262002a3088c13fd66e7113f6571f210ce6e0d0612a671f3fb3f8e3c91021b",
+    "sourceNote": "Scenario, answers and source notes transcribed from the supplied PDF. Added clinical learning notes are shown separately.",
+    "sourceNotes": "Adult dosing follows the Austin Clinical Toxicology Service guideline on serotonin toxicity.",
+    "examTips": [
+      "Look specifically for clonus and hyperreflexia after exposure to serotonergic medicines.",
+      "State immediate supportive measures before discussing cyproheptadine."
+    ],
+    "reviewedDate": "2026-12-11",
+    "references": [
+      "https://www.austin.org.au/Assets/Files/Serotonin%20Toxicity%20Guidelines.March2024.pdf"
+    ]
+  },
+  {
+    "id": "tips-emergencies-02",
+    "title": "Station 2",
+    "system": "Clinical Emergencies & Poisoning",
+    "scenario": "A refrigeration worker is brought to the emergency department with altered consciousness. He is tachypnoeic and has absent deep tendon reflexes. Laboratory tests show a high anion gap metabolic acidosis.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is your diagnosis?",
+        "answer": "Suspected ethylene glycol poisoning\n\nAsk about antifreeze or coolant ingestion and its timing. Consider methanol poisoning, ketoacidosis and lactic acidosis."
+      },
+      {
+        "question": "How will you investigate the patient?",
+        "answer": "• Check arterial blood gases, bicarbonate, electrolytes, glucose, urea, creatinine, calcium and CBC. Look for hypocalcaemia and leucocytosis.\n• Request serum ethylene glycol, ethanol and measured osmolality. Calculate the anion gap and ethanol-adjusted osmol gap.\n• Check urine for calcium oxalate crystals and haematuria. Absent crystals or a normal osmol gap do not exclude poisoning.\n• Consider brain MRI for persistent neurological deficits. It may show bilateral thalamic changes."
+      },
+      {
+        "question": "How will you treat the patient?",
+        "answer": "Immediate care\n• Stabilise airway, breathing and circulation. Call toxicology and nephrology urgently. Give IV sodium bicarbonate for significant acidaemia.\n\nAntidote and adjuncts\n• Start IV fomepizole on strong suspicion without waiting for results. It inhibits alcohol dehydrogenase.\n• Give 15 mg/kg once, then 10 mg/kg every 12 hours for four doses, then 15 mg/kg every 12 hours. Infuse each dose over 30 minutes. During haemodialysis, dose every 4 hours per protocol.\n• If fomepizole is unavailable, use ethanol with specialist monitoring. Consider thiamine and pyridoxine as adjuncts.\n\nHaemodialysis · Selected EXTRIP criteria\n• With evidence of exposure, dialyse for coma, seizures, KDIGO stage 2–3 acute kidney injury or an anion gap above 27 mmol/L. Consider dialysis at 23–27 mmol/L. Include potassium in the gap.\n• With fomepizole, consider dialysis if ethylene glycol >310 mg/dL or adjusted osmol gap >50."
+      }
+    ],
+    "originalPdf": "tipsemergencies/station-02.pdf",
+    "originalPages": [
+      2
+    ],
+    "sourceTitle": "TOACS at Your Tips · Clinical Emergencies & Poisoning",
+    "sourcePdfSha256": "c7262002a3088c13fd66e7113f6571f210ce6e0d0612a671f3fb3f8e3c91021b",
+    "sourceNote": "Scenario, answers and source notes transcribed from the supplied PDF. Added clinical learning notes are shown separately.",
+    "sourceNotes": "Sources include the EXTRIP ethylene glycol recommendations and the DailyMed fomepizole label.",
+    "examTips": [
+      "For the cited ethylene-glycol thresholds, calculate anion gap as Na + K − Cl − HCO₃.",
+      "Coma, seizures or substantial acute kidney injury can justify dialysis without waiting for a toxin concentration."
+    ],
+    "reviewedDate": "2026-12-11",
+    "references": [
+      "https://www.extrip-workgroup.org/ethylene-glycol"
+    ]
+  },
+  {
+    "id": "tips-emergencies-03",
+    "title": "Station 3",
+    "system": "Clinical Emergencies & Poisoning",
+    "scenario": "A 45-year-old mechanical engineer presents to the emergency department with reduced consciousness, slurred speech and myoclonic jerks. His history suggests a psychiatric disorder. His family reports that he recently started taking ibuprofen three times a day for right knee pain.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is your diagnosis?",
+        "answer": "Suspected lithium toxicity\n\nConfirm lithium use and the last dose. Ibuprofen and other NSAIDs can reduce renal lithium clearance. Dehydration, sodium depletion and thiazide diuretics also increase risk."
+      },
+      {
+        "question": "How will you investigate the patient?",
+        "answer": "• Measure serum lithium now and every 2–4 hours initially. The target of 0.8–1.2 mEq/L applies to acute mania. Assess symptoms at any level.\n• Check glucose, urea, creatinine and electrolytes, especially sodium. Volume depletion may raise the BUN/creatinine ratio.\n• Check the CBC for leucocytosis and assess thyroid function.\n• An ECG may show bradycardia, T-wave flattening or inversion."
+      },
+      {
+        "question": "How will you treat the patient?",
+        "answer": "Immediate care\n• Stop lithium and ibuprofen. Protect the airway. Monitor consciousness, cardiac rhythm and urine output.\n• Give IV 0.9% saline for volume depletion. Contact toxicology and nephrology urgently.\n\nDecontamination\n• Activated charcoal does not bind lithium. Avoid routine gastric lavage.\n• Reserve whole-bowel irrigation for selected large acute ingestions, especially modified-release forms. Protect the airway and consult toxicology first.\n\nHaemodialysis · EXTRIP criteria\n• Recommended for reduced consciousness, seizures or life-threatening arrhythmias at any lithium level, or for impaired kidney function with lithium >4.0 mEq/L.\n• Consider for significant confusion, lithium >5.0 mEq/L or if levels will take more than 36 hours to fall below 1.0 mEq/L despite optimal care.\n• Check serial lithium levels for 12 hours after dialysis to detect rebound."
+      }
+    ],
+    "originalPdf": "tipsemergencies/station-03.pdf",
+    "originalPages": [
+      3
+    ],
+    "sourceTitle": "TOACS at Your Tips · Clinical Emergencies & Poisoning",
+    "sourcePdfSha256": "c7262002a3088c13fd66e7113f6571f210ce6e0d0612a671f3fb3f8e3c91021b",
+    "sourceNote": "Scenario, answers and source notes transcribed from the supplied PDF. Added clinical learning notes are shown separately.",
+    "sourceNotes": "Sources include EXTRIP lithium recommendations, DailyMed and StatPearls on lithium toxicity.",
+    "examTips": [
+      "Use the neurological examination as well as the serum level when assessing toxicity.",
+      "Mention rebound monitoring after dialysis in the management answer."
+    ],
+    "reviewedDate": "2026-12-11",
+    "references": [
+      "https://www.extrip-workgroup.org/lithium"
+    ]
+  },
+  {
+    "id": "tips-emergencies-04",
+    "title": "Station 4",
+    "system": "Clinical Emergencies & Poisoning",
+    "scenario": "A 42-year-old man experiencing homelessness was last seen well 4 hours ago. On arrival in the emergency department, his GCS is 4. He is afebrile. His pulse is 80 beats/min, blood pressure is 60/30 mmHg and respiratory rate is 24 breaths/min. His pupils are dilated and unreactive. Fundoscopy shows blurred optic disc margins. His breath smells sweet. Arterial blood gases show a high anion gap metabolic acidosis.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is your diagnosis?",
+        "answer": "Suspected severe methanol poisoning\n\nComa, fixed dilated pupils, blurred optic disc margins and high anion gap acidosis suggest methanol poisoning. Its metabolite, formate, can injure the optic nerve."
+      },
+      {
+        "question": "How will you investigate?",
+        "answer": "• Check glucose, arterial blood gases, lactate, urea, creatinine and electrolytes. Lactate may rise in shock.\n• Measure serum methanol, ethanol and osmolality urgently. Calculate the anion gap and ethanol-adjusted osmol gap.\n• Check lipase or amylase if pancreatitis is suspected.\n• Visual evoked potentials may show reduced amplitude.\n• Brain CT/MRI may show bilateral putaminal necrosis ± haemorrhage."
+      },
+      {
+        "question": "How will you treat?",
+        "answer": "Immediate care\n• Secure the airway and maintain compensatory ventilation. Treat shock with IV fluids and vasopressors as needed. Correct severe acidaemia with IV sodium bicarbonate.\n• Avoid routine gastric lavage and activated charcoal.\n\nAntidote and adjuncts\n• Start IV fomepizole now to block alcohol dehydrogenase. If unavailable, use ethanol under specialist supervision. Add folinic or folic acid.\n\nUrgent haemodialysis · EXTRIP criteria\n• Coma alone warrants urgent dialysis here. Call toxicology and nephrology now. Do not wait for a methanol result. Continue the antidote and folate during dialysis.\n• Other indications include seizures, new visual deficits, impaired kidney function, pH ≤7.15, persistent acidosis despite treatment or an anion gap >24 mmol/L (excluding potassium).\n• Serum methanol thresholds are >70 mg/dL with fomepizole, >60 mg/dL with ethanol and >50 mg/dL without an alcohol dehydrogenase inhibitor."
+      }
+    ],
+    "originalPdf": "tipsemergencies/station-04.pdf",
+    "originalPages": [
+      4,
+      5
+    ],
+    "sourceTitle": "TOACS at Your Tips · Clinical Emergencies & Poisoning",
+    "sourcePdfSha256": "c7262002a3088c13fd66e7113f6571f210ce6e0d0612a671f3fb3f8e3c91021b",
+    "sourceNote": "Scenario, answers and source notes transcribed from the supplied PDF. Added clinical learning notes are shown separately.",
+    "sourceNotes": "KEY FACTS · Methanol and ethylene glycol\n\nMethanol\n• Visual disturbance: Vision may blur. Some patients develop a central blind spot or lose vision.\n• Optic nerve injury: Formate can damage the optic nerve and retina.\n• Eye examination: Pupils may react poorly to light. The optic discs may appear swollen.\n\nEthylene glycol\n• Acute kidney injury: Urine output may fall as serum creatinine rises.\n• Calcium oxalate crystals: Check the urine sediment. A lack of crystals does not exclude poisoning.\n• Blood tests: Oxalate binds calcium, so serum calcium may fall.\n\nWHAT BOTH CAN CAUSE\n• The osmol gap may rise early. As toxic acids accumulate, this gap can narrow and a high anion gap metabolic acidosis can develop.\n• A normal osmol gap does not exclude poisoning, especially after a delay.\n\nWHY METHANOL FITS CASE 4\nFixed pupils and blurred optic disc margins alongside high anion gap acidosis point to methanol. Sweet-smelling breath alone cannot distinguish the two poisons.\n\nEmergency care follows the Ontario Poison Centre protocol and EXTRIP recommendations for methanol. Clinical comparison is based on Ontario Poison Centre and ATSDR toxic alcohol guidance.",
+    "examTips": [
+      "For the cited methanol threshold, calculate anion gap without potassium: Na − Cl − HCO₃.",
+      "In this scenario, coma is already a dialysis indication; do not wait for a methanol concentration."
+    ],
+    "reviewedDate": "2026-12-11",
+    "references": [
+      "https://www.extrip-workgroup.org/methanol"
+    ]
+  },
+  {
+    "id": "tips-emergencies-05",
+    "title": "Station 5",
+    "system": "Clinical Emergencies & Poisoning",
+    "scenario": "A 30-year-old man presents with central abdominal pain and vomiting. His abdomen is tender and bowel sounds are audible. He has reduced power in his limbs and absent knee and ankle reflexes. His sister had a similar illness. His haemoglobin is 10 g/dL and his MCV is below 70 fL.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is your diagnosis?",
+        "answer": "Suspected lead poisoning\n\nAbdominal pain, motor neuropathy and microcytic anaemia suggest lead toxicity. His sister’s similar illness raises the possibility of a shared exposure."
+      },
+      {
+        "question": "How will you investigate?",
+        "answer": "• Measure the venous whole-blood lead level urgently.\n• Check the CBC and blood film for microcytic anaemia and coarse basophilic stippling.\n• Free erythrocyte protoporphyrin may be raised. Check iron status and renal function.\n• Order an abdominal X-ray if a lead object may have been swallowed.\n\nBlood lead levels in the textbook\n1–25 µg/dL: Subtle effects on neurodevelopment in children.\n25–60 µg/dL: Headache, irritability or subclinical neuropathy.\n60–80 µg/dL: Moderate toxicity.\n80–100 µg/dL: Severe poisoning.\n\nSymptoms vary. These textbook ranges alone cannot determine who needs chelation."
+      },
+      {
+        "question": "What is your management plan?",
+        "answer": "Supportive care\n• Stop exposure. Assess airway, breathing and circulation. Protect the airway in coma and treat seizures promptly.\n• Seek urgent toxicology advice. Ask about shared sources and arrange blood lead testing for his sister and others at risk.\n\nIf a lead object was swallowed\n• Arrange urgent removal of an object retained in the stomach, usually by endoscopy. Surgery may be needed.\n• If the object has passed beyond the stomach, consider whole-bowel irrigation with specialist advice.\n\nSpecific treatment · Chelation for lead poisoning in adults\n\nMild to moderate toxicity\n• When to consider chelation: For a man with mild to moderate symptoms and a blood lead level of 45–70 µg/dL, WHO suggests chelation.\n• Oral succimer (DMSA): If oral therapy is appropriate, give 10 mg/kg every 8 hours for 5 days, then 10 mg/kg every 12 hours for 14 days.\n• If he has no symptoms: At 45–70 µg/dL, stop exposure and reassess in 2–4 weeks. An asymptomatic adult man in this range generally does not need chelation.\n\nSevere toxicity\n• Neurological emergency: Lead encephalopathy requires urgent hospital care and parenteral chelation. One specialist regimen uses both drugs below.\n• Dimercaprol (BAL): Give 4 mg/kg IM every 4 hours initially. Give the first dose at least 4 hours before starting calcium disodium EDTA.\n• Calcium disodium EDTA: Give 1,000–1,500 mg/m² per day by IV infusion. A typical course lasts 5 days. Check kidney function and urine output before and during therapy.\n\nSpecialist care and safety\n• Chelation requires specialist supervision.\n• If blood lead exceeds 70 µg/dL, monitor closely for deterioration and seek urgent toxicology advice about chelation. Significant neurological features require urgent parenteral treatment.\n• Use calcium disodium EDTA. Substitution with disodium EDTA can cause fatal hypocalcaemia.\n\nFollow-up\nRecheck the venous blood lead level 2–4 weeks after chelation. Use the shorter interval for higher initial levels. Review symptoms and check for rebound or renewed exposure."
+      }
+    ],
+    "originalPdf": "tipsemergencies/station-05.pdf",
+    "originalPages": [
+      6,
+      7
+    ],
+    "sourceTitle": "TOACS at Your Tips · Clinical Emergencies & Poisoning",
+    "sourcePdfSha256": "c7262002a3088c13fd66e7113f6571f210ce6e0d0612a671f3fb3f8e3c91021b",
+    "sourceNote": "Scenario, answers and source notes transcribed from the supplied PDF. Added clinical learning notes are shown separately.",
+    "sourceNotes": "Clinical guidance from WHO and ATSDR. The blood lead ranges are reproduced for exam revision. The specific-treatment page cites the WHO guideline for clinical management of exposure to lead, Merck Manual Professional and CDC.",
+    "examTips": [
+      "Distinguish the symptomatic adult man in the scenario from an asymptomatic patient at the same blood lead level.",
+      "Specify calcium disodium EDTA and its mg/m²/day units; do not substitute disodium EDTA."
+    ],
+    "reviewedDate": "2026-12-11",
+    "references": [
+      "https://www.ncbi.nlm.nih.gov/sites/books/NBK575281/"
+    ]
+  },
+  {
+    "id": "tips-emergencies-06",
+    "title": "Station 6",
+    "system": "Clinical Emergencies & Poisoning",
+    "scenario": "30 years old housewife is brought to the emergency department from a nearby village, in semiconscious state. There is evidence of domestic abuse. On examination, her pupils are constricted, BP 80/50 mmHg, pulse 52 beats/min, SpO₂ 85% at room air. There are bilateral wheezes on chest examination. Labs show increased TLC and raised amylase levels.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is your diagnosis?",
+        "answer": "Organophosphate (OP) poisoning."
+      },
+      {
+        "question": "How will you investigate?",
+        "answer": "• Serum/RBC cholinesterase activity (usually <50% of baseline).\n• CBC (leukocytosis, hemoconcentration).\n• ABG (metabolic/respiratory acidosis).\n• Blood glucose (often hyperglycemia).\n• Serum electrolytes (hypokalemia, hypomagnesemia).\n• Serum amylase (often raised).\n• LFTs (may be deranged).\n• ECG (sinus bradycardia, prolonged PR, ST-T changes)."
+      },
+      {
+        "question": "What is your management plan?",
+        "answer": "A. Initial / Supportive Measures\n• ABCs: airway protection and oxygen; intubate/ventilate if needed.\n• Decontamination: remove from exposure; remove and bag contaminated clothes; wash skin/hair with soap and water.\n• Protect the airway first. Gastric lavage and activated charcoal are not routine. Seek toxicology advice before considering either.\n\nB. Specific Antidotes\n• Give atropine 2 mg IV. If the response is inadequate, double the dose every 5 minutes until bronchial secretions clear, ventilation improves and circulation stabilises.\n• Pralidoxime (2-PAM): 1–2 g IV (≈20–40 mg/kg) over 15–30 min, then 0.5–1 g/hour infusion (or 1–2 g IV every 6–8 h) for 24–48 h.\n• Others: treat seizures with benzodiazepines (e.g., diazepam 5–10 mg IV), correct fluids and electrolytes (K⁺, Mg²⁺)."
+      }
+    ],
+    "originalPdf": "tipsemergencies/station-06.pdf",
+    "originalPages": [
+      8
+    ],
+    "sourceTitle": "TOACS at Your Tips · Clinical Emergencies & Poisoning",
+    "sourcePdfSha256": "c7262002a3088c13fd66e7113f6571f210ce6e0d0612a671f3fb3f8e3c91021b",
+    "sourceNote": "Scenario, answers and source notes transcribed from the supplied PDF. Added clinical learning notes are shown separately.",
+    "sourceNotes": "KEY FACTS\n• Mechanism: Irreversible inhibition of acetylcholinesterase → excess acetylcholine at muscarinic, nicotinic and CNS synapses.\n• Common features: Salivation, lacrimation, bronchorrhea, bronchospasm, bradycardia, miosis, GI cramps, vomiting, diarrhea, sweating, fasciculations, weakness, seizures.\n• Atropine: Reverses muscarinic effects (↑ secretions, bronchospasm, bradycardia).\n• Pralidoxime (2-PAM): Reactivates acetylcholinesterase (best if given early, ideally within 12–24 h).\n• Raised amylase: Common in OP poisoning (due to pancreatic stimulation).\n• Prognosis: Depends on severity, time to atropine/2-PAM, and need for ventilation.\n\nDRUG DOSAGES (ADULT)\nAtropine: 2 mg IV, repeat every 5 min with doubling (4, 8, 16 mg …) until atropinisation.\nPralidoxime (2-PAM): 1–2 g IV over 15–30 min, then 0.5–1 g/hour infusion (or 1–2 g IV every 6–8 h) for 24–48 h.\nDiazepam (if seizures): 5–10 mg IV, repeat as needed.\n\nSummary: Cholinergic Toxidrome (SLUDGE/DUMBELS)\nOrganophosphate poisoning → inhibition of acetylcholinesterase → ↑ acetylcholine.\n\nSLUDGE\nS — Salivation\nL — Lacrimation\nU — Urination\nD — Defecation / Diarrhea\nG — Gastrointestinal cramps\nE — Emesis\n\nDUMBELS\nD — Defecation\nU — Urination\nM — Miosis\nB — Bronchorrhea / Bronchospasm\nE — Emesis\nL — Lacrimation\nS — Salivation",
+    "clinicalUpdate": "The PDF describes atropine loading. After effective atropinisation, continue a titrated IV atropine infusion under close monitoring. One adult hospital guideline starts at 10–20% of the total loading dose per hour, adjusting to recurrent bronchial secretions and signs of excess atropine. Airway secretions, ventilation and circulation guide treatment; pupil size alone is insufficient.\n\nIf intubation is needed, avoid succinylcholine and mivacurium because cholinesterase inhibition can markedly prolong their paralysis. Use an appropriate alternative under the airway protocol. Oxime response varies with the compound and timing; involve toxicology early.",
+    "examTips": [
+      "Prioritise oxygenation and airway management in this hypoxic patient while atropine is given.",
+      "State the clinical endpoints of atropine treatment rather than a fixed total dose."
+    ],
+    "reviewedDate": "2026-12-11",
+    "references": [
+      "https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-and-pediatric-special-circumstances-of-resuscitation",
+      "https://www.health.gov.za/wp-content/uploads/2024/06/Adult-Hospital-Ch19_Poisoning-with-supporting-NEMLC-report_2020-4_Version1.0_12-June-2024.pdf"
+    ]
+  },
+  {
+    "id": "tips-emergencies-07",
+    "title": "Station 7",
+    "system": "Clinical Emergencies & Poisoning",
+    "scenario": "A 20-year-old female presents with vomiting three days after an overdose of an unknown medication. Her blood pressure is 100/60 mmHg and her pulse is 85 beats/min. She has marked right upper abdominal tenderness. Her CBC is normal, serum creatinine is 1.2 mg/dL and INR is 4. Arterial blood gases show metabolic acidosis.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is your diagnosis?",
+        "answer": "Paracetamol (acetaminophen) poisoning."
+      },
+      {
+        "question": "How will you investigate?",
+        "answer": "• Measure serum paracetamol, AST, ALT and INR urgently. A low drug level at 72 hours cannot exclude liver injury.\n• For a single acute ingestion at a known time, plot the level from 4 to 24 hours on the Rumack–Matthew chart.\n• In this case, start acetylcysteine (NAC) immediately while awaiting results. Monitor for acute liver failure.\n\nOther useful tests\n• Liver function tests (ALT, AST, bilirubin, ALP).\n• Prothrombin time (PT) with INR.\n• Serum glucose.\n• Kidney function tests (electrolytes, BUN, creatinine).\n• Serum lipase and amylase (if abdominal pain).\n• Salicylate level (in co-ingestion).\n• Arterial blood gas and ammonia (if clinically compromised).\n• Urinalysis (to check for hematuria and proteinuria)."
+      },
+      {
+        "question": "What is your management plan?",
+        "answer": "A. Emergency & Supportive Measures\n• Airway, breathing and circulation (ABCs).\n• Charcoal is useful only in selected early presentations with a protected airway. It has no role here at 72 hours.\n• Treat vomiting and maintain fluids, electrolytes and glucose.\n\nB. Specific Therapy — N-Acetylcysteine (NAC)\nOral regimen (72 hours): Loading dose 140 mg/kg, then 70 mg/kg every 4 hours for 17 doses (total 72 hours).\nIntravenous regimen (21 hours): Loading dose 150 mg/kg over 60 minutes, then 50 mg/kg over 4 hours, then 100 mg/kg over 16 hours.",
+        "clinicalUpdate": "The 21-hour IV regimen is not an automatic stopping point, especially in this late presentation with INR 4 and acidosis. ACMT 2026 recommends stopping IV NAC only when acetaminophen is below 10 µg/mL, AST/ALT are at baseline or have fallen by 25–50% from peak, INR is below 2, and prognostic markers such as creatinine, lactate, pH and phosphate are improving. Continue treatment and seek toxicology/liver-team advice when these conditions are not met. Decisions about adjunctive fomepizole, dialysis or altered NAC regimens require specialist assessment.",
+        "references": [
+          "https://www.acmt.net/wp-content/uploads/2026/01/ACMT-Duration-of-IV-NAC-STATEMENT-1_21_26.pdf"
+        ]
+      }
+    ],
+    "originalPdf": "tipsemergencies/station-07.pdf",
+    "originalPages": [
+      9
+    ],
+    "sourceTitle": "TOACS at Your Tips · Clinical Emergencies & Poisoning",
+    "sourcePdfSha256": "c7262002a3088c13fd66e7113f6571f210ce6e0d0612a671f3fb3f8e3c91021b",
+    "sourceNote": "Scenario, answers and source notes transcribed from the supplied PDF. Clinical clarifications are shown separately.",
+    "sourceNotes": "KEY FACTS\n• Paracetamol is a common cause of drug overdose and can cause severe hepatic injury and acute liver failure.\n• Toxicity results from accumulation of a toxic metabolite (N-acetyl-p-benzoquinone imine, NAPQI) when normal conjugation pathways are saturated.\n• N-Acetylcysteine (NAC) replenishes hepatic glutathione and detoxifies NAPQI, preventing or limiting liver injury.\n• Most effective when started within 8–10 hours of ingestion, but may still be beneficial later (up to 24 hours or beyond) in established hepatic injury.\n• Fomepizole (a cytochrome 2E1 inhibitor) has been proposed as an adjunctive therapy.\n• Hemodialysis is rarely indicated, but may be considered in massive overdose or severe metabolic acidosis.\n\nACETAMINOPHEN (PARACETAMOL) NOMOGRAM\nRumack–Matthew nomogram: US–Canada treatment line for one acute ingestion at a known time. The graph plots paracetamol concentration (µg/mL) against hours since ingestion. Start NAC at or above the line: 150 µg/mL at 4 hours. Use only from 4–24 hours after one ingestion with a known time. At 72 hours, the nomogram does not apply. Start NAC now. The original graph is preserved in Original Print.\n\nDRUG DOSAGES (AT A GLANCE)\nN-Acetylcysteine (IV — 21 h): 150 mg/kg over 60 min (loading), then 50 mg/kg over 4 h, then 100 mg/kg over 16 h.\nN-Acetylcysteine (Oral — 72 h): 140 mg/kg (loading), then 70 mg/kg every 4 h × 17 doses.\nActivated charcoal: 1 g/kg (usual adult dose 50 g). Give within 1–2 h of ingestion.\n\nIMPORTANT CAUTIONS\n• Start NAC early (ideally within 8–10 h), but give even if presenting later.\n• Use the chart only at 4–24 h after one ingestion with a known time.\n• Consider and treat co-ingestants (e.g., salicylate).\n• Monitor LFTs, INR, renal function and clinical status closely.\n• Discuss dialysis urgently with toxicology in severe, massive overdoses.",
+    "reviewedDate": "2026-12-11"
+  },
+  {
+    "id": "tips-emergencies-08",
+    "title": "Station 8",
+    "system": "Clinical Emergencies & Poisoning",
+    "scenario": "40 years old male, farmer by occupation, presented with complaint of weight loss, nausea and constipation for last 3 months. He also complain of numbness in both feet since last 2 months. He was very busy in eradicating mice from his grain storage soils for a couple of months. On examination, the patient was alert, there were some transverse lines, evident on his nails. There was mild wasting in the small muscles of his feet, tendon reflexes were absent and planters were flexor. There was diminished sensation to pinprick in distal part of all four limbs.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is your diagnosis?",
+        "answer": "Arsenic poisoning."
+      },
+      {
+        "question": "How will you investigate?",
+        "answer": "• Complete blood count: Microcytic hypochromic anemia.\n• Serum electrolyte levels, including calcium and magnesium.\n• Blood arsenic concentrations fall rapidly after exposure. A low result does not exclude poisoning. For recent exposure, a 24-hour urine arsenic test with speciation is the most useful investigation.\n• Urinalysis: Urine spot test for arsenic and 24-hour urine collection for total arsenic excretion; patient must not have consumed seafood for at least 3 days prior to urine collection; laboratory must “speciate” the arsenic into organic and inorganic moieties, because the inorganic form is responsible for symptoms and signs of arsenic toxicity.\n• Abdominal x-ray (radio-opaque densities).\n• Nerve conduction studies (peripheral neuropathy).\n• Electrocardiography (cardiac arrhythmias/failure)."
+      },
+      {
+        "question": "What is your management plan?",
+        "answer": "A. Emergency care\n• Identify and stop exposure to arsenic.\n• Correct fluid and electrolyte losses.\n• Seek toxicology advice. Avoid routine gastric lavage.\n\nB. Specific therapy\n• Severe acute poisoning may require urgent chelation. Consult a medical toxicologist about the choice of agent.\n• Options include dimercaprol or DMPS (2,3-dimercapto-1-propanesulfonic acid), depending on availability.\n• Oral succimer (DMSA) may be used if appropriate once the patient can tolerate oral treatment.\n• In chronic poisoning, assess each case individually."
+      }
+    ],
+    "originalPdf": "tipsemergencies/station-08.pdf",
+    "originalPages": [
+      10
+    ],
+    "sourceTitle": "TOACS at Your Tips · Clinical Emergencies & Poisoning",
+    "sourcePdfSha256": "c7262002a3088c13fd66e7113f6571f210ce6e0d0612a671f3fb3f8e3c91021b",
+    "sourceNote": "Scenario, answers and source notes transcribed from the supplied PDF. Clinical clarifications are shown separately.",
+    "sourceNotes": "KEY FACTS\n• Arsenic exposure may cause GI symptoms (nausea, constipation), peripheral neuropathy (numbness, areflexia), Mees’ lines (transverse white lines on nails), and wasting of small muscles.\n• In acute poisoning, treatment may need to begin before laboratory confirmation is available.\n• Urine spot test and 24-hour urine collection (with speciation) help confirm inorganic arsenic exposure.\n• In chronic exposure, identify and remove the source. Monitor symptoms and arrange follow-up. A medical toxicologist can assess whether the potential benefits of chelation outweigh the risks."
+  },
+  {
+    "id": "tips-emergencies-09",
+    "title": "Station 9",
+    "system": "Clinical Emergencies & Poisoning",
+    "scenario": "45 years old male, known hypertensive, non compliant to medications, presented in emergency department with headache and BP=230/100 mmHg. He was treated with IV antihypertensive; hours later, patient started complaining of multiple vomitings, and later on developed generalized tonic clonic seizures, and ultimately respiratory arrest.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is your diagnosis?",
+        "answer": "Cyanide poisoning secondary to IV sodium nitroprusside."
+      },
+      {
+        "question": "How will you investigate?",
+        "answer": "• ABGs (normal arterial oxygen saturation, high venous oxygen saturation, high anion gap metabolic acidosis).\n• Serum lactate levels (elevated).\n• Carboxyhemoglobin (HbCO) level.\n• Methemoglobin levels.\n• ECG (sinus bradycardia or tachycardia, atrioventricular block, supraventricular or ventricular arrhythmias).\n• RBC cyanide concentration.\n• Mild toxicity is observed at concentrations of 0.5–1.0 µg/mL.\n• Concentrations of 2.5 µg/mL and higher are associated with coma, seizures, and death."
+      },
+      {
+        "question": "What is your management plan?",
+        "answer": "A. Emergency and Supportive Measures\n• Stop the sodium nitroprusside infusion immediately.\n• Give 100% oxygen. Support ventilation and circulation and treat seizures. Start antidotal therapy promptly.\n• Activated charcoal has no role in an IV exposure.\n\nB. Specific measures\n• Hydroxycobalamin, which binds and detoxifies free cyanide. The adult dose is 5 g IV.\n• Sodium nitrite (to induce methemoglobinemia, which binds free cyanide).\n• Sodium thiosulfate.",
+        "clinicalUpdate": "The antidote’s correct name is hydroxocobalamin; the original PDF spells it “hydroxycobalamin.” The labelled adult initial dose is 5 g IV infused over 15 minutes. Treat strong clinical suspicion promptly without awaiting cyanide results. AHA guidance prefers hydroxocobalamin; sodium nitrite plus sodium thiosulfate is an alternative regimen. These are not a routine instruction to give all three together. Hydroxocobalamin must not run simultaneously through the same IV line as nitrite or thiosulfate.",
+        "references": [
+          "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d56fcc8d-bd64-46ab-b0c0-2124bd745a6b",
+          "https://www.ahajournals.org/doi/10.1161/CIR.0000000000001161"
+        ]
+      }
+    ],
+    "originalPdf": "tipsemergencies/station-09.pdf",
+    "originalPages": [
+      11
+    ],
+    "sourceTitle": "TOACS at Your Tips · Clinical Emergencies & Poisoning",
+    "sourcePdfSha256": "c7262002a3088c13fd66e7113f6571f210ce6e0d0612a671f3fb3f8e3c91021b",
+    "sourceNote": "Scenario, answers and source notes transcribed from the supplied PDF. Clinical clarifications are shown separately.",
+    "sourceNotes": "KEY FACTS\n• Sodium nitroprusside can release cyanide, especially with high doses or prolonged infusion, leading to cyanide poisoning.\n• Cyanide toxicity presents with headache, vomiting, seizures, metabolic acidosis (high anion gap), and cardiovascular collapse.\n• ABGs typically show normal arterial O₂ saturation with high venous O₂ saturation (impaired tissue O₂ utilization).\n• Serum lactate is elevated due to anaerobic metabolism.\n• RBC cyanide concentration: 0.5–1.0 µg/mL = mild toxicity; ≥2.5 µg/mL = severe toxicity (coma, seizures, death).\n• Treatment includes:\n  Hydroxycobalamin (5 g IV) — binds free cyanide.\n  Sodium nitrite — induces methemoglobinemia to bind cyanide.\n  Sodium thiosulfate — facilitates conversion of cyanide to thiocyanate for renal excretion.",
+    "reviewedDate": "2026-12-11"
+  },
+  {
+    "id": "tips-emergencies-10",
+    "title": "Station 10",
+    "system": "Clinical Emergencies & Poisoning",
+    "scenario": "A 45-year-old male with no known comorbidities presents with altered consciousness. He lost his job six weeks ago and has been resting at home with gas heaters on because of the cold weather. His GCS is 6/15, BP is 80/50 mmHg and arterial PaO₂ is 12 kPa. In the emergency department he develops generalised tonic-clonic seizures.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is your diagnosis?",
+        "answer": "Carbon monoxide (CO) poisoning."
+      },
+      {
+        "question": "How will you investigate?",
+        "answer": "• Measure whole-blood COHb by co-oximetry.\n• ABGs: normal PaO₂ with metabolic acidosis.\n• ECG and troponin: may be abnormal in severe CO poisoning (e.g., ischemia/arrhythmias).\n• Complete blood count: mild leukocytosis may be present.\n• Electrolytes and glucose: hypokalemia and hyperglycemia may occur in severe intoxication.\n• Blood lactate: elevated (marker of severity).\n• BUN and creatinine: assess for acute kidney injury (± myoglobinuria in severe cases).\n• Liver function tests: mild elevation in fulminant hepatic failure.\n• Urinalysis: may show albumin and glucose in severe poisoning.\n• Meth-emoglobin level: include in differential of cyanosis with low O₂ saturation but normal PaO₂.\n• Toxicology screen (if available).\n• Chest X-ray.\n• Brain CT/MRI: low-density changes of the basal ganglia, cerebral edema (delayed hypoxic injury).",
+        "clinicalUpdate": "A normal conventional pulse-oximeter reading does not exclude CO poisoning. Use blood co-oximetry and interpret COHb with the exposure history, symptoms and time since oxygen treatment. CDC recommends follow-up with a repeat medical and neurological examination in 2 weeks after discharge and advice about delayed neurological symptoms.",
+        "references": [
+          "https://www.cdc.gov/carbon-monoxide/hcp/clinical-guidance/"
+        ]
+      },
+      {
+        "question": "What is your management plan?",
+        "answer": "A. Emergency and Supportive Measures\n• Maintain airway and assist ventilation (intubate if GCS ≤8).\n• Remove the patient from the source of exposure.\n• Treat seizures (e.g., IV benzodiazepine such as lorazepam).\n• Administer 100% oxygen by a tight-fitting non-rebreather mask or endotracheal tube.\n\nB. Specific Therapy\n• Hyperbaric oxygen therapy (HBOT).\n\nWhen to consider HBOT\n• Transient or prolonged loss of consciousness.\n• Seizures or other neurological impairment.\n• Cardiac ischaemia or other cardiac involvement.\n• Severe metabolic acidosis.\n• COHb above 25–30%. Severe symptoms can justify HBOT at lower concentrations.\n• Seek urgent hyperbaric advice in pregnancy, even if symptoms are mild."
+      }
+    ],
+    "originalPdf": "tipsemergencies/station-10.pdf",
+    "originalPages": [
+      12
+    ],
+    "sourceTitle": "TOACS at Your Tips · Clinical Emergencies & Poisoning",
+    "sourcePdfSha256": "c7262002a3088c13fd66e7113f6571f210ce6e0d0612a671f3fb3f8e3c91021b",
+    "sourceNote": "Scenario, answers and source notes transcribed from the supplied PDF. Clinical clarifications are shown separately.",
+    "sourceNotes": "KEY FACTS\n• CO binds to hemoglobin with ~200–250 times the affinity of oxygen, forming carboxyhemoglobin, which decreases oxygen carrying capacity and impairs tissue oxygen delivery; it also inhibits mitochondrial oxidative phosphorylation (histotoxic hypoxia).\n• Clinical features: headache, dizziness, nausea, confusion, loss of consciousness, seizures, and cardiovascular ischemia.\n• ABGs typically show normal or high PaO₂ (the problem is impaired O₂ carriage/utilization) with metabolic acidosis (↑ lactate).\n• COHb levels correlate poorly with severity. Assess exposure history, symptoms and clinical findings.\n• COHb falls after removal from exposure and oxygen treatment. A delayed sample may underestimate exposure.\n• Cyanosis is usually absent (skin may appear cherry red in some cases).\n• Delayed neurologic sequelae (e.g., memory and cognitive impairment, parkinsonism) can occur days to weeks after exposure.",
+    "reviewedDate": "2026-12-11"
+  },
+  {
+    "id": "tips-emergencies-11",
+    "title": "Station 11",
+    "system": "Clinical Emergencies & Poisoning",
+    "scenario": "A 25 years old female is brought in the emergency department with drowsiness and decrease responsiveness since morning. Her mother witnesses that she had separated from her very close friend couple of days ago. Her sister is an anxiety patient and uses some medicines to relieve her anxiety. On examination her BP is 95/60 mmHg. Heart rate is 54 bpm and her body is cool on touching.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is your diagnosis?",
+        "answer": "Benzodiazepine overdose."
+      },
+      {
+        "question": "How will you investigate?",
+        "answer": "• Serum electrolytes.\n• Liver function tests.\n• Blood glucose.\n• Ethanol levels."
+      },
+      {
+        "question": "What is your management plan?",
+        "answer": "A. Emergency and Supportive Measures\n• Admit patients with hemodynamic instability, coma, or respiratory depression to the ICU.\n• Respiratory depression may be treated with assisted ventilation.\n• Treatment is mostly supportive care and monitoring (cardiac monitoring, supplemental oxygen and airway support, IV access, rapid glucose determination and administration of 50% dextrose solution if necessary).\n• Assess airway, breathing and circulation.\n\nB. Specific measures\n• Reserve flumazenil for selected cases such as isolated, unintended oversedation. Avoid routine use in intentional or mixed overdose because of the risk of seizures.\n• Observe until fully recovered and clinically stable. Base discharge on symptoms, co-ingestants and a mental health assessment if self-harm is suspected.",
+        "clinicalUpdate": "Use flumazenil only when pure benzodiazepine toxicity is established and seizure/dysrhythmia risks can be excluded. Severe respiratory depression or circulatory instability should raise concern for co-ingestants. If opioid co-poisoning is suspected with respiratory depression or arrest, AHA recommends considering naloxone before other antidotes while supporting ventilation. Flumazenil has no role in benzodiazepine-related cardiac arrest.",
+        "references": [
+          "https://www.ahajournals.org/doi/10.1161/CIR.0000000000001161"
+        ]
+      }
+    ],
+    "originalPdf": "tipsemergencies/station-11.pdf",
+    "originalPages": [
+      13
+    ],
+    "sourceTitle": "TOACS at Your Tips · Clinical Emergencies & Poisoning",
+    "sourcePdfSha256": "c7262002a3088c13fd66e7113f6571f210ce6e0d0612a671f3fb3f8e3c91021b",
+    "sourceNote": "Scenario, answers and source notes transcribed from the supplied PDF. Clinical clarifications are shown separately.",
+    "sourceNotes": "KEY FACTS\n• Benzodiazepines (BZD) are CNS depressants.\n• Overdose typically causes CNS depression (drowsiness, confusion, ataxia, coma) with mild to moderate respiratory depression.\n• Often occurs in the setting of intentional self-harm, especially in individuals with psychiatric illness or recent psychosocial stressors (e.g., relationship breakup).\n• BZD overdose is rarely fatal when taken alone, but toxicity can be more severe when combined with other CNS depressants (e.g., alcohol, opioids).\n\nCOMMON CLINICAL FEATURES\nCNS: Drowsiness, decreased responsiveness, confusion, ataxia, coma.\nRespiratory: Mild to moderate respiratory depression.\nCardiovascular: Hypotension (e.g., BP 95/60 mmHg), bradycardia (e.g., HR 54 bpm).\nOther: Cool peripheries (↓ metabolic rate).\n\nFLUMAZENIL — KEY POINTS\n• A competitive antagonist at the benzodiazepine receptor.\n• Reverses the sedative effects of benzodiazepines.\n• Ideal use: isolated iatrogenic cases or BZD overdose in BZD-naive patients.\n• Use with caution or avoid in chronic BZD users (risk of withdrawal and seizures), and mixed overdoses (e.g., tricyclic antidepressants, pro-convulsants).\n\nMANAGEMENT ALGORITHM (OVERVIEW)\nABC assessment (airway, breathing, circulation) → Supportive care + assisted ventilation (if respiratory depression) → Flumazenil (when appropriate) → Observe until recovery and assess safety for discharge.",
+    "reviewedDate": "2026-12-11"
+  },
+  {
+    "id": "tips-emergencies-12",
+    "title": "Station 12",
+    "system": "Clinical Emergencies & Poisoning",
+    "scenario": "34 years old schizophrenic news agent has been transferred from the psychiatric unit to the acute medical ward. His consciousness level has deteriorated throughout the day. He is rigid, has an axillary temperature of 38.5°C and is hypertensive with a systolic reading of 195 mmHg.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is your diagnosis?",
+        "answer": "Neuroleptic Malignant Syndrome."
+      },
+      {
+        "question": "How will you investigate?",
+        "answer": "• CBC to check for leukocytosis.\n• UCE (hyperkalemia and increased serum creatinine).\n• LDH (increased).\n• Creatine kinase (CK) is often markedly elevated.\n• LFTs (increased AST, ALT and ALP).\n• Uric acid (increased secondary to rhabdomyolysis).\n• Hyperphosphatemia, hyperkalemia and hypocalcemia (secondary to rhabdomyolysis).\n• Urine DR (myoglobinuria).\n• ABGs (metabolic acidosis)."
+      },
+      {
+        "question": "What is your management plan?",
+        "answer": "• ICU admission.\n• Discontinue all antipsychotics.\n• Circulatory and ventilatory support as needed.\n• Start active external cooling. Antipyretics are generally ineffective for this type of hyperthermia.\n• Aggressive fluid resuscitation.\n• Bromocriptine may be effective for mild to moderate NMS.\n• Dantrolene is used for muscle rigidity.\n• In resistant cases: electroconvulsive therapy (ECT), or neuromuscular blockade and mechanical ventilation.",
+        "clinicalUpdate": "Supportive critical care and stopping dopamine-blocking drugs remain central. Specific medicines should be selected with specialists according to severity; evidence is limited. BAP guidance considers lorazepam for mild or early NMS, bromocriptine or amantadine for moderate illness, and dantrolene particularly for severe rigidity and hyperthermia. ECT may be considered for persistent or severe illness. Fluids should be guided by volume status and input/output, with active assessment for hyperkalemia, rhabdomyolysis and renal failure.",
+        "references": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC10101189/"
+        ]
+      }
+    ],
+    "originalPdf": "tipsemergencies/station-12.pdf",
+    "originalPages": [
+      14
+    ],
+    "sourceTitle": "TOACS at Your Tips · Clinical Emergencies & Poisoning",
+    "sourcePdfSha256": "c7262002a3088c13fd66e7113f6571f210ce6e0d0612a671f3fb3f8e3c91021b",
+    "sourceNote": "Scenario, answers and source notes transcribed from the supplied PDF. Clinical clarifications are shown separately.",
+    "sourceNotes": "KEY FACTS — Neuroleptic Malignant Syndrome (NMS)\nA life-threatening idiosyncratic reaction to dopamine antagonist drugs (e.g., antipsychotics) characterized by:\n• Hyperthermia.\n• Severe generalized “lead-pipe” rigidity.\n• Altered mental status (e.g., confusion, stupor, coma).\n• Autonomic instability (e.g., hypertension, tachycardia, diaphoresis).\nOnset: usually within days to weeks of starting or increasing the dose of antipsychotics.\nMajor complication: rhabdomyolysis, which can lead to acute kidney injury, electrolyte disturbances, and metabolic acidosis.\n\nINVESTIGATION FINDINGS (SUMMARY)\nCBC: Leukocytosis.\nUCE: Hyperkalemia and ↑ serum creatinine.\nLDH: Increased.\nCreatine kinase (CK): Increased (often markedly).\nLFTs: Increased AST, ALT and ALP.\nUric acid: Increased (secondary to rhabdomyolysis).\nSerum electrolytes: Hyperphosphatemia, hyperkalemia, hypocalcemia (secondary to rhabdomyolysis).\nUrine DR: Myoglobinuria.\nABGs: Metabolic acidosis.\n\nPATHOPHYSIOLOGY (AT A GLANCE)\nDopamine antagonism (antipsychotics) → Central dopamine blockade (hypothalamus & striatal pathways) → NMS.\nAssociated effects:\n• Muscle rigidity & hypermetabolism.\n• Hyperthermia.\n• Rhabdomyolysis (↑ CK, ↑ LDH, myoglobinuria); muscle breakdown.\n• Electrolyte disturbances (↑ K⁺, ↑ PO₄³⁻, ↓ Ca²⁺).\n• Acute kidney injury.\n• Metabolic acidosis.",
+    "reviewedDate": "2026-12-11"
+  }
+]

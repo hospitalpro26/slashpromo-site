@@ -126,7 +126,7 @@ for category, count in re.findall(r'\("([a-z]+)", "[^"]+", (\d+)\)', category_so
             "sha256": {name: sha256(data) for name, data in sorted(files.items())},
         },
     }
-assert len(catalog) == 60
+assert len(catalog) == 61
 catalog_json = json.dumps(catalog, sort_keys=True, separators=(",", ":"))
 tag = "study-packs-" + sha256(catalog_json.encode())[:24]
 catalog_path.parent.mkdir(parents=True, exist_ok=True)
