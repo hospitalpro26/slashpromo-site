@@ -101,6 +101,19 @@ public class TipsStationViewTest {
         assertEquals(1, finished.get());
     }
 
+    @Test public void stationControlsAndScenarioImageWorkBeforeRevealingAnyAnswer() throws Exception {
+        AtomicInteger nextStation=new AtomicInteger();
+        Bitmap scan=Bitmap.createBitmap(200,100,Bitmap.Config.ARGB_8888);
+        JSONObject station=fixture().put("scenarioImageCaption","CT abdomen from original PDF");
+        view=new TipsStationView(activity,station,0,saved::set,original::incrementAndGet,finished::incrementAndGet,
+            null,nextStation::incrementAndGet,scan);
+        activity.setContentView(view);
+        assertFalse(button("Previous station").isEnabled());assertTrue(button("Next station").isEnabled());
+        assertNotNull(text(view,"CT abdomen from original PDF"));assertNull(text(view,"Synthetic answer 1"));
+        button("Next station").performClick();assertEquals(1,nextStation.get());
+        assertNull(text(view,"Synthetic answer 1"));
+    }
+
     @Test public void outOfRangeResumeIsClampedAndOriginalZoomFits() throws Exception {
         open(99); assertEquals(2, view.position());
         open(-1); assertEquals(0, view.position());

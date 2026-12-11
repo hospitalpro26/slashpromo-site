@@ -20,6 +20,7 @@ enum ToacsCategory {
     HEME("hematology", "Hematology", 7),
     NEURO("neurology", "Neurology", 9),
     TIPS_NEUROLOGY("tipsneurology", "TOACS at Your Tips · Neurology", 9),
+    TIPS_NEPHROLOGY("tipsnephrology", "TOACS at Your Tips · Nephrology", 6),
     NEPHRO("nephrology", "Nephrology", 6),
     TOX("toxicology", "Toxicology", 13),
     INFECTIOUS("infectious", "Infectious Diseases", 6),
@@ -80,6 +81,12 @@ enum ToacsCategory {
     boolean isTuberculosis() { return id.startsWith("tb"); }
 
     boolean isTips() { return name().startsWith("TIPS_"); }
+
+    String tipsTitle() { return title.replace("TOACS at Your Tips · ", ""); }
+
+    boolean acceptsScenarioImage(String path) {
+        return isTips() && path != null && path.matches(id + "/[a-zA-Z0-9_-]+[.](png|jpg|webp)");
+    }
 
     boolean acceptsOriginalPdf(String path) {
         return isTips() && path != null

@@ -263,6 +263,7 @@ public final class OwnerCentreActivity extends Activity {
         if (destination.equals("mlc")) startActivity(new Intent(this, MlcOwnerActivity.class));
         else if (destination.equals("short-cases")) startActivity(new Intent(this, ShortCaseOwnerActivity.class));
         else if (destination.equals("long-cases")) startActivity(new Intent(this, LongCaseOwnerActivity.class));
+        else if (destination.equals("toacs-tips")) startActivity(new Intent(this, TipsOwnerActivity.class));
         else if (destination.equals("davidson-24")) startActivity(new Intent(this, DavidsonOwnerActivity.class));
         else if (destination.equals("cmdt-2026")) startActivity(new Intent(this, CmdtOwnerActivity.class));
         else if (destination.equals("oxford-clinical")) startActivity(new Intent(this, OxfordClinicalOwnerActivity.class));
@@ -321,6 +322,7 @@ public final class OwnerCentreActivity extends Activity {
             body.addView(second, new LinearLayout.LayoutParams(-1, -2));
         }
         destination(body, "registration", "Registration", "Email and Google sign-up options", "members", OwnerUi.TEAL, OwnerUi.MINT, "registration_options", false);
+        destination(body, "toacs-tips", "TOACS at Your Tips", "One-time codes and approvals for all systems", "book", OwnerUi.TEAL, OwnerUi.MINT, null, false);
         destination(body, "short-cases", "Short Cases", "Book codes and approvals", "book", OwnerUi.TEAL, OwnerUi.MINT, "short_cases_book", false);
         destination(body, "long-cases", "Long Cases", "Separate book codes and approvals", "book", OwnerUi.TEAL, OwnerUi.MINT, "long_cases_book", false);
         destination(body, "davidson-24", "Davidson’s Medicine", "Personal codes and book approvals", "book", OwnerUi.TEAL, OwnerUi.MINT, "davidson_24_book", false);

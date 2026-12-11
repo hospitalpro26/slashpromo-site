@@ -15,10 +15,15 @@ public final class BulkStudyService extends JobService {
     private static SharedPreferences records(Context c){return c.getSharedPreferences("selected_study_downloads",MODE_PRIVATE);}
     static boolean selected(Context c,ToacsCategory category){return records(c).contains(category.id);}
     static synchronized boolean start(Context c,Map<ToacsCategory,ToacsCatalog.Entry> plan){
+        return start(c,plan,false);
+    }
+    static synchronized boolean start(Context c,Map<ToacsCategory,ToacsCatalog.Entry> plan,boolean repair){
+        for(ToacsCategory category:plan.keySet())if(category.isTips()&&!TipsAccess.approved(c))return false;
         SharedPreferences.Editor edit=records(c).edit();
         for(Map.Entry<ToacsCategory,ToacsCatalog.Entry> item:plan.entrySet()){
             edit.putString(item.getKey().id,item.getValue().metadata.toString());
             edit.remove(item.getKey().id+".attempt");
+            edit.putBoolean(item.getKey().id+".repair",repair);
         }
         if(!edit.commit())return false;
         JobScheduler scheduler=c.getSystemService(JobScheduler.class);
@@ -28,7 +33,7 @@ public final class BulkStudyService extends JobService {
     }
     static synchronized void forget(Context c,ToacsCategory category,String expected){
         if(expected==null || expected.equals(records(c).getString(category.id,null)))
-            records(c).edit().remove(category.id).remove(category.id+".attempt").commit();
+            records(c).edit().remove(category.id).remove(category.id+".attempt").remove(category.id+".repair").commit();
     }
     @Override public boolean onStartJob(JobParameters job){
         thread=new Thread(()->runSelected(job),"Slashview selected study packs");
@@ -49,11 +54,12 @@ public final class BulkStudyService extends JobService {
                     String selection=(String)plan.get(category.id);
                     if(selection==null)continue;
                     try{
+                        if(category.isTips() && !TipsAccess.approved(this)) { forget(this,category,selection); continue; }
                         JSONObject data=new JSONObject(selection);
                         ToacsCatalog.Entry entry=ToacsCatalog.readEntry(category,data.getString("tag"),data.getJSONObject("pack"));
                         synchronized(ToacsDownloadController.class){
                             if(!selection.equals(records(this).getString(category.id,null)))continue;
-                            if(store.matchesInstalled(category,entry)||store.installedRevision(category)>entry.manifest.getLong("version")){
+                        if((store.matchesInstalled(category,entry)&&!records(this).getBoolean(category.id+".repair",false))||store.installedRevision(category)>entry.manifest.getLong("version")){
                                 forget(this,category,selection);continue;
                             }
                             long id=state.jobId(category);

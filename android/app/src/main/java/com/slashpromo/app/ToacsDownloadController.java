@@ -34,6 +34,8 @@ final class ToacsDownloadController {
     long enqueueSelected(Context context, ToacsCategory category, ToacsCatalog.Entry entry,
                          boolean wifiOnly) throws IOException {
         synchronized (ToacsDownloadController.class) {
+            if (category.isTips() && !TipsAccess.approved(context))
+                throw new IOException("TOACS at Your Tips owner approval is required");
             Uri archive = entry.url;
             if (archive == null || !"https".equalsIgnoreCase(archive.getScheme())
                     || archive.getHost() == null || archive.getUserInfo() != null)

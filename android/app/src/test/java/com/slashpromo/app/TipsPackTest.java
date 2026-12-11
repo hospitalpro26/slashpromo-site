@@ -129,6 +129,23 @@ public class TipsPackTest {
         }
     }
 
+    @Test public void scenarioImageIsVerifiedAndRequiredForOfflineReadiness() throws Exception {
+        Map<String,byte[]> good=files(pdf(2));
+        String path="tipsneurology/scan.webp";
+        android.graphics.Bitmap scan=android.graphics.Bitmap.createBitmap(20,10,android.graphics.Bitmap.Config.ARGB_8888);
+        ByteArrayOutputStream out=new ByteArrayOutputStream();scan.compress(android.graphics.Bitmap.CompressFormat.WEBP,90,out);scan.recycle();
+        JSONArray data=new JSONArray(new String(good.get(category.stationFileName()),StandardCharsets.UTF_8));
+        data.getJSONObject(0).put("scenarioImage",path).put("scenarioImageCaption","Synthetic scan");
+        good.put(category.stationFileName(),data.toString().getBytes(StandardCharsets.UTF_8));good.put(path,out.toByteArray());
+        ToacsPackStore store=installed(good);assertTrue(store.hasInstalledFiles(category));
+        try(InputStream in=store.openScenarioImage(category,path)){assertTrue(in.read()!=-1);}
+        Map<String,byte[]> bad=new LinkedHashMap<>(good);bad.put(path,new byte[]{1,2,3});
+        assertThrows(IOException.class,()->new ToacsPackInstaller(store).install(category,archive(bad),manifest(bad,2)));
+        assertTrue(store.hasInstalledFiles(category));
+        assertThrows(IOException.class,()->store.openScenarioImage(category,"tipsnephrology/scan.webp"));
+        assertTrue(new File(store.installedDirectory(category),path).delete());assertFalse(store.hasInstalledFiles(category));
+    }
+
     @Test public void backgroundCoordinatorInitializesPdfResourcesWithoutOpeningAnActivity() throws Exception {
         // Simulate a new process: no reader has initialized the library's asset loader.
         java.lang.reflect.Field assets = null;

@@ -127,7 +127,7 @@ abstract class BookApprovalActivity extends ShortCaseScreen {
         if (token.isEmpty()) { forgetAccess(); signIn(); return; }
         if (disconnected()) {
             if (useCachedApproval(token)) return;
-            if (book()==BookEdition.DAVIDSON && noNetwork()) {
+            if ((book()==BookEdition.DAVIDSON || book()==BookEdition.TIPS) && noNetwork()) {
                 // No network is not a revocation. Keep downloaded files and the existing ticket.
                 clearBook();
                 screen(book().title+" · Offline access");
