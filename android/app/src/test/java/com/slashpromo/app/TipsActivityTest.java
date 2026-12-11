@@ -29,17 +29,29 @@ import static org.junit.Assert.*;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk=28,application=Application.class,instrumentedPackages={"com.slashpromo.app"},
-    shadows={BookOfflineAccessTest.Transport.class,BookOfflineAccessTest.DeviceKey.class,BookOfflineAccessTest.Connection.class})
+    shadows={TipsActivityTest.Transport.class,BookOfflineAccessTest.DeviceKey.class,BookOfflineAccessTest.Connection.class})
 @LooperMode(LooperMode.Mode.PAUSED)
 public class TipsActivityTest {
+    @org.robolectric.annotation.Implements(value=AccountClient.class,isInAndroidSdk=false)
+    public static class Transport {
+        static String session,status;static int requests,revision;static boolean fail;
+        @org.robolectric.annotation.Implementation protected String session(){return session;}
+        @org.robolectric.annotation.Implementation protected String deviceId(){return "b".repeat(64);}
+        @org.robolectric.annotation.Implementation protected AccountClient.Result request(String path,JSONObject body,String token)throws Exception {
+            assertEquals(BookEdition.TIPS.access,path);assertEquals(BookOfflineAccessTest.SESSION,token);requests++;
+            if(fail)throw new java.io.IOException("Synthetic offline connection");
+            return new AccountClient.Result(200,new JSONObject().put("status",status)
+                .put("accountId",BookOfflineAccessTest.ACCOUNT).put("revision",revision));
+        }
+    }
     private ActivityController<TipsActivity> controller;
     private TipsActivity activity;
     private OxfordClinicalOffline cache;
     @Before public void prepare() throws Exception {
         Context context=RuntimeEnvironment.getApplication();
-        BookOfflineAccessTest.Transport.session=BookOfflineAccessTest.SESSION;
-        BookOfflineAccessTest.Transport.status="approved"; BookOfflineAccessTest.Transport.revision=3;
-        BookOfflineAccessTest.Transport.requests=0; BookOfflineAccessTest.Transport.fail=false;
+        TipsActivityTest.Transport.session=BookOfflineAccessTest.SESSION;
+        TipsActivityTest.Transport.status="approved"; TipsActivityTest.Transport.revision=3;
+        TipsActivityTest.Transport.requests=0; TipsActivityTest.Transport.fail=false;
         BookOfflineAccessTest.DeviceKey.fail=false;
         BookOfflineAccessTest.Connection.connected=false;BookOfflineAccessTest.Connection.validated=false;
         cache=new OxfordClinicalOffline(context,new AccountClient(context),BookEdition.TIPS);cache.revoke();
@@ -73,7 +85,7 @@ public class TipsActivityTest {
         assertThrows(java.io.IOException.class,()->new ToacsDownloadController(activity).enqueueSelected(activity,
             ToacsCategory.TIPS_NEPHROLOGY,new ToacsCatalog(activity).entry(ToacsCategory.TIPS_NEPHROLOGY),false));
         BookOfflineAccessTest.Connection.connected=BookOfflineAccessTest.Connection.validated=true;
-        BookOfflineAccessTest.Transport.status="pending"; activity.refresh();settle();
+        TipsActivityTest.Transport.status="pending"; activity.refresh();settle();
         assertNotNull(text(root(),"Awaiting owner approval"));assertNull(text(root(),"Exam practice"));
         assertTrue(new ToacsPackStore(activity).hasInstalledFiles(ToacsCategory.TIPS_NEPHROLOGY));
     }
@@ -93,18 +105,18 @@ public class TipsActivityTest {
         assertFalse(text(root(),"Previous station").isEnabled());
         for(int i=1;i<6;i++)text(root(),"Next station").performClick();
         assertFalse(text(root(),"Next station").isEnabled());
-        assertEquals(0,BookOfflineAccessTest.Transport.requests);
+        assertEquals(0,TipsActivityTest.Transport.requests);
         assertEquals("7,12",activity.getSharedPreferences("LibraryActivity",0).getString("study.legacy.bookmarks",""));
     }
     @Test public void revokedApprovalAndAnotherSessionLockExistingDownloads() throws Exception {
         grant();open(null);fixture(6);system();text(root(),"Exam practice").performClick();
         text(root(),"Reveal answer").performClick();assertNotNull(text(root(),"Synthetic answer 1"));
         BookOfflineAccessTest.Connection.connected=BookOfflineAccessTest.Connection.validated=true;
-        BookOfflineAccessTest.Transport.status="revoked";activity.refresh();settle();
+        TipsActivityTest.Transport.status="revoked";activity.refresh();settle();
         assertNull(text(root(),"Synthetic answer 1"));assertFalse(TipsAccess.approved(activity));
         assertTrue(new ToacsPackStore(activity).hasInstalledFiles(ToacsCategory.TIPS_NEPHROLOGY));
         grant();BookOfflineAccessTest.Connection.connected=false;
-        BookOfflineAccessTest.Transport.session="c".repeat(64);activity.refresh();
+        TipsActivityTest.Transport.session="c".repeat(64);activity.refresh();
         assertNull(text(root(),"Exam practice"));assertFalse(TipsAccess.approved(activity));
     }
     private void fixture() throws Exception { fixture(1); }

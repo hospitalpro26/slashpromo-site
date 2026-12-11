@@ -30,6 +30,7 @@ import static org.junit.Assert.*;
 /** Exercises complete downloaded packs, including their original PDF, without network access. */
 @RunWith(RobolectricTestRunner.class)
 @Config(manifest = Config.NONE, sdk = 28)
+@org.robolectric.annotation.GraphicsMode(org.robolectric.annotation.GraphicsMode.Mode.NATIVE)
 public class TipsPackTest {
     @Rule public TemporaryFolder temporary = new TemporaryFolder();
     private final ToacsCategory category = ToacsCategory.TIPS_NEUROLOGY;
