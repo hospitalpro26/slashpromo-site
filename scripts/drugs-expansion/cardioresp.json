@@ -1,0 +1,1320 @@
+{
+  "systems": [],
+  "sources": [
+    {
+      "id": "cp-apixaban",
+      "title": "Apixaban: UK prescribing information",
+      "url": "https://www.medicines.org.uk/emc/medicine/27220"
+    },
+    {
+      "id": "cp-symbicort",
+      "title": "Budesonide/formoterol 200/6 Turbohaler: UK prescribing information",
+      "url": "https://www.medicines.org.uk/emc/medicine/4821"
+    },
+    {
+      "id": "cp-tiotropium",
+      "title": "Tiotropium HandiHaler: UK prescribing information",
+      "url": "https://www.medicines.org.uk/emc/product/1693/smpc"
+    },
+    {
+      "id": "cp-bronchiectasis",
+      "title": "NICE NG117: adult bronchiectasis antibiotic selection",
+      "url": "https://www.nice.org.uk/guidance/ng117/resources/visual-summary-pdf-6606081325"
+    },
+    {
+      "id": "cp-acs",
+      "title": "NICE NG185: acute coronary syndromes",
+      "url": "https://www.nice.org.uk/guidance/ng185/chapter/Recommendations"
+    },
+    {
+      "id": "cp-ticagrelor",
+      "title": "Ticagrelor: UK prescribing information",
+      "url": "https://www.medicines.org.uk/emc/product/5767/smpc"
+    },
+    {
+      "id": "cp-valves",
+      "title": "NICE NG208: adult valve disease",
+      "url": "https://www.nice.org.uk/guidance/ng208/chapter/recommendations"
+    },
+    {
+      "id": "cp-copd",
+      "title": "NICE NG115: COPD and cor pulmonale",
+      "url": "https://www.nice.org.uk/guidance/ng115/chapter/recommendations"
+    },
+    {
+      "id": "cp-ild",
+      "title": "NICE CG163: idiopathic pulmonary fibrosis",
+      "url": "https://www.nice.org.uk/guidance/cg163/chapter/recommendations"
+    },
+    {
+      "id": "cp-nintedanib",
+      "title": "Nintedanib: UK prescribing information",
+      "url": "https://www.medicines.org.uk/emc/product/7705/smpc"
+    },
+    {
+      "id": "cp-cf",
+      "title": "NICE NG78: cystic fibrosis",
+      "url": "https://www.nice.org.uk/guidance/ng78/chapter/Recommendations"
+    },
+    {
+      "id": "cp-dornase",
+      "title": "Dornase alfa: UK prescribing information",
+      "url": "https://www.medicines.org.uk/emc/product/1112/smpc"
+    },
+    {
+      "id": "cp-lung-cancer",
+      "title": "NICE NG122: lung cancer management",
+      "url": "https://www.nice.org.uk/guidance/ng122/chapter/Management"
+    },
+    {
+      "id": "cp-ach",
+      "title": "ESC adult congenital heart disease guideline",
+      "url": "https://academic.oup.com/eurheartj/article/42/6/563/5898606"
+    },
+    {
+      "id": "cp-lung-abscess",
+      "title": "MSD Professional: lung abscess treatment",
+      "url": "https://www.msdmanuals.com/professional/pulmonary-disorders/lung-abscess/lung-abscess"
+    },
+    {
+      "id": "cp-unasyn",
+      "title": "Pfizer: ampicillin/sulbactam prescribing information",
+      "url": "https://labeling.pfizer.com/ShowLabeling.aspx?id=16456"
+    },
+    {
+      "id": "cp-svco",
+      "title": "NHS GGC: superior vena cava obstruction",
+      "url": "https://handbook.ggcmedicines.org.uk/guidelines/respiratory-system/initial-management-of-superior-vena-cava-obstruction/"
+    },
+    {
+      "id": "cp-atelectasis",
+      "title": "MSD Professional: atelectasis",
+      "url": "https://www.msdmanuals.com/professional/pulmonary-disorders/bronchiectasis-and-atelectasis/atelectasis"
+    },
+    {
+      "id": "cp-pleural",
+      "title": "BTS: pleural disease guideline",
+      "url": "https://www.brit-thoracic.org.uk/clinical-resources/guidelines/pleural-disease-full-guideline/"
+    }
+  ],
+  "drugs": [
+    {
+      "id": "apixaban",
+      "name": "Apixaban",
+      "drugClass": "Factor Xa inhibitor",
+      "summary": "Indication-specific anticoagulation; assess bleeding risk.",
+      "contraindications": "Active bleeding or hepatic coagulopathy.",
+      "interactions": "Avoid strong combined CYP3A4/P-gp inhibitors; inducers can reduce efficacy.",
+      "renal": "VTE: caution CrCl 15–29; UK label does not recommend below 15 or dialysis. AF reduction rules differ.",
+      "hepatic": "Avoid severe impairment; contraindicated with coagulopathy.",
+      "pregnancy": "Avoid in pregnancy; choose specialist-approved alternative.",
+      "monitoring": "CBC, renal/liver function and bleeding; INR does not titrate therapy.",
+      "sourceIds": [
+        "cp-apixaban"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "budesonide-formoterol",
+      "name": "Budesonide / formoterol",
+      "drugClass": "Inhaled corticosteroid / LABA",
+      "summary": "Device-specific controller and reliever regimen.",
+      "contraindications": "Ingredient allergy including relevant milk-protein allergy.",
+      "interactions": "Strong CYP3A4 inhibitors increase budesonide exposure; beta-blockers antagonize bronchodilation.",
+      "renal": "No established adjustment; assess clinically.",
+      "hepatic": "Severe liver dysfunction may increase exposure.",
+      "pregnancy": "Use when benefit outweighs risk; maintain asthma control.",
+      "monitoring": "Technique, symptom use, thrush, pulse and potassium if high exposure.",
+      "sourceIds": [
+        "cp-symbicort"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "tiotropium-handihaler",
+      "name": "Tiotropium (HandiHaler)",
+      "drugClass": "Long-acting muscarinic antagonist",
+      "summary": "Maintenance COPD bronchodilator; not rescue treatment.",
+      "contraindications": "Atropine-derivative hypersensitivity.",
+      "interactions": "Avoid duplicate anticholinergics.",
+      "renal": "CrCl ≤50: use only after benefit/risk assessment.",
+      "hepatic": "No adjustment generally required.",
+      "pregnancy": "Prefer avoidance unless clinically justified.",
+      "monitoring": "Dry mouth, urinary retention, glaucoma symptoms and inhaler technique.",
+      "sourceIds": [
+        "cp-tiotropium"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "ticagrelor",
+      "name": "Ticagrelor",
+      "drugClass": "P2Y12 inhibitor",
+      "summary": "ACS antiplatelet selected with the reperfusion plan.",
+      "contraindications": "Active bleeding, prior intracranial haemorrhage, severe hepatic impairment.",
+      "interactions": "Strong CYP3A4 inhibitors contraindicated; review anticoagulants and digoxin.",
+      "renal": "No routine adjustment; monitor renal function.",
+      "hepatic": "Avoid severe impairment; caution moderate impairment.",
+      "pregnancy": "Not recommended; specialist assessment.",
+      "monitoring": "Bleeding, dyspnoea, bradycardia and creatinine.",
+      "sourceIds": [
+        "cp-ticagrelor"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "aspirin",
+      "name": "Aspirin",
+      "drugClass": "Antiplatelet",
+      "summary": "Initial ACS platelet inhibition; does not replace reperfusion.",
+      "contraindications": "Active serious bleeding or aspirin hypersensitivity.",
+      "interactions": "Anticoagulants and NSAIDs increase bleeding.",
+      "renal": "Assess AKI and bleeding risk.",
+      "hepatic": "Avoid severe hepatic coagulopathy; obtain specialist advice.",
+      "pregnancy": "ACS requires obstetric/cardiology assessment; dose and trimester matter.",
+      "monitoring": "Bleeding, haemoglobin and allergy.",
+      "sourceIds": [
+        "cp-acs"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "nintedanib",
+      "name": "Nintedanib",
+      "drugClass": "Antifibrotic kinase inhibitor",
+      "summary": "Specialist therapy for eligible fibrosing ILD.",
+      "contraindications": "Pregnancy or ingredient/peanut/soya allergy as formulation specifies.",
+      "interactions": "P-gp inhibitors raise exposure; inducers reduce it; anticoagulation increases concern for bleeding.",
+      "renal": "No initial change mild/moderate impairment; severe impairment unstudied.",
+      "hepatic": "Child-Pugh A: 100 mg twice daily; avoid B/C.",
+      "pregnancy": "Contraindicated; effective contraception during and for 3 months after.",
+      "monitoring": "LFTs baseline and first month, regularly next 2 months then periodically; diarrhoea, weight, bleeding.",
+      "sourceIds": [
+        "cp-nintedanib"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "dornase-alfa",
+      "name": "Dornase alfa",
+      "drugClass": "Inhaled recombinant DNase",
+      "summary": "Mucoactive therapy for cystic fibrosis.",
+      "contraindications": "Hypersensitivity to dornase alfa.",
+      "interactions": "Do not mix/dilute with other nebulised medicines.",
+      "renal": "No established dose adjustment; specialist review.",
+      "hepatic": "No established dose adjustment; specialist review.",
+      "pregnancy": "Limited evidence; use after benefit/risk assessment.",
+      "monitoring": "Lung function, voice change, rash and treatment tolerance.",
+      "sourceIds": [
+        "cp-dornase"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "ampicillin-sulbactam",
+      "name": "Ampicillin / sulbactam",
+      "drugClass": "Penicillin / beta-lactamase inhibitor",
+      "summary": "Combination antibacterial; dose states total combined mass.",
+      "contraindications": "Severe beta-lactam allergy or previous associated cholestatic jaundice.",
+      "interactions": "Review allopurinol, methotrexate and anticoagulants.",
+      "renal": "CrCl 15–29: 1.5–3 g every 12 h; 5–14: every 24 h; dialysis needs protocol.",
+      "hepatic": "Monitor liver tests, especially prolonged treatment.",
+      "pregnancy": "Use if clinically indicated after assessment.",
+      "monitoring": "Renal/liver function, blood count, allergy and antibiotic-associated diarrhoea.",
+      "sourceIds": [
+        "cp-unasyn"
+      ],
+      "aliases": []
+    }
+  ],
+  "conditions": [
+    {
+      "id": "cp-pe",
+      "name": "Pulmonary embolism / deep vein thrombosis",
+      "systemId": "cardiovascular",
+      "overview": "Confirm and risk-stratify suspected VTE; unstable PE requires emergency reperfusion assessment.",
+      "approach": [
+        "Assess haemodynamic status, bleeding risk, pregnancy and kidney function.",
+        "Choose anticoagulation and duration with the VTE pathway; shock requires urgent specialist reperfusion."
+      ],
+      "redFlags": [
+        "Shock, syncope or severe hypoxaemia."
+      ],
+      "sourceIds": [
+        "cp-apixaban"
+      ],
+      "regimens": [
+        {
+          "drugId": "apixaban",
+          "role": "Stable adult PE/DVT",
+          "dose": "10 mg twice daily for 7 days, then 5 mg twice daily",
+          "route": "Oral",
+          "frequency": "Twice daily",
+          "duration": "At least 3 months; reassess recurrence/bleeding risk",
+          "maxDose": "20 mg/day first week; then 10 mg/day",
+          "sourceIds": [
+            "cp-apixaban"
+          ],
+          "notes": [
+            "Not a substitute for heparin/reperfusion in unstable PE. AF dose-reduction rules do not apply to acute VTE."
+          ]
+        }
+      ],
+      "aliases": [
+        "PE",
+        "DVT",
+        "saddle embolism"
+      ]
+    },
+    {
+      "id": "cp-asthma",
+      "name": "Bronchial asthma — controller and reliever",
+      "systemId": "respiratory",
+      "overview": "Adult maintenance-and-reliever example using a specific ICS/formoterol device.",
+      "approach": [
+        "Confirm variable airflow obstruction and teach technique/action plan.",
+        "Step treatment according to control and exacerbations."
+      ],
+      "redFlags": [
+        "Silent chest, exhaustion or poor response needs emergency treatment."
+      ],
+      "sourceIds": [
+        "cp-symbicort"
+      ],
+      "regimens": [
+        {
+          "drugId": "budesonide-formoterol",
+          "role": "Maintenance and reliever therapy",
+          "dose": "200/6 microgram metered (160/4.5 delivered) Turbohaler: 1 inhalation morning and evening; 1 extra as needed",
+          "route": "Inhaled",
+          "frequency": "Twice daily maintenance plus symptom doses",
+          "duration": "Ongoing; reassess control and step down when appropriate",
+          "maxDose": "6 on one occasion; >8/day needs review; 12/day only briefly",
+          "sourceIds": [
+            "cp-symbicort"
+          ],
+          "notes": [
+            "Do not transfer puff counts to another strength/device. Rinse mouth after maintenance use."
+          ]
+        }
+      ],
+      "aliases": [
+        "MART",
+        "asthma"
+      ]
+    },
+    {
+      "id": "cp-copd-maintenance",
+      "name": "COPD — chronic bronchitis / emphysema",
+      "systemId": "respiratory",
+      "overview": "Maintenance treatment differs from the separate exacerbation entry.",
+      "approach": [
+        "Confirm post-bronchodilator obstruction; stop smoking, vaccinate and offer rehabilitation.",
+        "Choose LAMA/LABA and, where indicated, ICS according to symptoms, exacerbations and asthma features."
+      ],
+      "redFlags": [
+        "New resting hypoxaemia or acute respiratory deterioration."
+      ],
+      "sourceIds": [
+        "cp-copd",
+        "cp-tiotropium"
+      ],
+      "regimens": [
+        {
+          "drugId": "tiotropium-handihaler",
+          "role": "LAMA maintenance option",
+          "dose": "Contents of one 18 microgram capsule via HandiHaler",
+          "route": "Inhaled; never swallow capsule",
+          "frequency": "Once daily",
+          "duration": "Ongoing with symptom/technique review",
+          "maxDose": "One capsule daily",
+          "sourceIds": [
+            "cp-tiotropium"
+          ],
+          "notes": []
+        }
+      ],
+      "aliases": [
+        "chronic bronchitis",
+        "bullous emphysema"
+      ]
+    },
+    {
+      "id": "cp-bronchiectasis",
+      "name": "Bronchiectasis — infective exacerbation",
+      "systemId": "respiratory",
+      "overview": "Treat a sustained deterioration using sputum culture and previous susceptibility.",
+      "approach": [
+        "Airway clearance and sputum culture; choose antibiotics for pathogen and severity.",
+        "Review IV treatment at 48 hours; recurrent exacerbations require respiratory review."
+      ],
+      "redFlags": [
+        "Sepsis, respiratory failure or major haemoptysis."
+      ],
+      "sourceIds": [
+        "cp-bronchiectasis"
+      ],
+      "regimens": [
+        {
+          "drugId": "amoxicillin",
+          "role": "Empiric option when prior cultures support susceptibility",
+          "dose": "500 mg",
+          "route": "Oral",
+          "frequency": "Three times daily",
+          "duration": "7–14 days",
+          "maxDose": "1.5 g/day in this regimen",
+          "sourceIds": [
+            "cp-bronchiectasis"
+          ],
+          "notes": []
+        },
+        {
+          "drugId": "doxycycline",
+          "role": "Alternative adult oral option",
+          "dose": "200 mg on day 1, then 100 mg daily",
+          "route": "Oral",
+          "frequency": "Once daily after loading",
+          "duration": "7–14 days total",
+          "maxDose": "200 mg day 1; then 100 mg/day",
+          "sourceIds": [
+            "cp-bronchiectasis"
+          ],
+          "notes": [
+            "Not for pregnancy; neither regimen covers known Pseudomonas reliably."
+          ]
+        }
+      ],
+      "aliases": []
+    },
+    {
+      "id": "cp-acs",
+      "name": "Acute coronary syndrome / myocardial infarction",
+      "systemId": "cardiovascular",
+      "overview": "STEMI requires immediate reperfusion; NSTEMI treatment follows risk and angiography plans.",
+      "approach": [
+        "Activate ACS pathway; obtain ECG and assess haemodynamics.",
+        "Select antithrombin/P2Y12 therapy with cardiology; do not delay PCI."
+      ],
+      "redFlags": [
+        "Ongoing chest pain, shock or arrhythmia."
+      ],
+      "sourceIds": [
+        "cp-acs",
+        "cp-ticagrelor"
+      ],
+      "regimens": [
+        {
+          "drugId": "aspirin",
+          "role": "Initial ACS dose",
+          "dose": "300 mg loading dose",
+          "route": "Oral; chew/disperse according to formulation",
+          "frequency": "Once at presentation",
+          "duration": "Then maintenance selected with antithrombotic plan",
+          "maxDose": "300 mg loading",
+          "sourceIds": [
+            "cp-acs"
+          ],
+          "notes": []
+        },
+        {
+          "drugId": "ticagrelor",
+          "role": "Selected ACS dual-antiplatelet option",
+          "dose": "180 mg loading, then 90 mg",
+          "route": "Oral",
+          "frequency": "Twice daily after loading",
+          "duration": "Usually 12 months; modify for bleeding and PCI plan",
+          "maxDose": "180 mg load; maintenance 180 mg/day",
+          "sourceIds": [
+            "cp-ticagrelor"
+          ],
+          "notes": [
+            "Use low-dose aspirin alongside unless specialist plan says otherwise. Not automatic before coronary anatomy is known in every NSTEMI."
+          ]
+        }
+      ],
+      "aliases": [
+        "STEMI",
+        "NSTEMI",
+        "inferior MI",
+        "posterior MI"
+      ]
+    },
+    {
+      "id": "cp-ild",
+      "name": "Interstitial lung disease / idiopathic pulmonary fibrosis",
+      "systemId": "respiratory",
+      "overview": "HRCT pattern alone does not establish ILD cause.",
+      "approach": [
+        "ILD multidisciplinary assessment, exposure/autoimmune workup, rehabilitation and oxygen assessment.",
+        "Antifibrotic eligibility and adverse effects require specialist review."
+      ],
+      "redFlags": [
+        "Acute deterioration requires evaluation for infection, PE or acute exacerbation."
+      ],
+      "sourceIds": [
+        "cp-ild",
+        "cp-nintedanib"
+      ],
+      "regimens": [
+        {
+          "drugId": "nintedanib",
+          "role": "Eligible IPF / progressive fibrosing ILD",
+          "dose": "150 mg with food; reduce to 100 mg if required",
+          "route": "Oral",
+          "frequency": "Twice daily about 12 hours apart",
+          "duration": "Ongoing specialist review",
+          "maxDose": "300 mg/day; Child-Pugh A 200 mg/day",
+          "sourceIds": [
+            "cp-nintedanib"
+          ],
+          "notes": [
+            "Not for every ILD; do not use routine prednisolone/azathioprine to modify IPF."
+          ]
+        }
+      ],
+      "aliases": [
+        "UIP",
+        "diffuse parenchymal lung disease"
+      ]
+    },
+    {
+      "id": "cp-cystic-fibrosis",
+      "name": "Cystic fibrosis",
+      "systemId": "respiratory",
+      "overview": "Multisystem disease needing CF-team care.",
+      "approach": [
+        "Individual airway clearance, culture-directed antibiotics and nutritional/pancreatic assessment.",
+        "Assess genotype-specific CFTR-modulator eligibility."
+      ],
+      "redFlags": [
+        "Haemoptysis, pneumothorax or respiratory failure."
+      ],
+      "sourceIds": [
+        "cp-cf",
+        "cp-dornase"
+      ],
+      "regimens": [
+        {
+          "drugId": "dornase-alfa",
+          "role": "Mucoactive therapy",
+          "dose": "2.5 mg (one 2.5 mL ampoule) undiluted",
+          "route": "Nebulised using compatible device",
+          "frequency": "Once daily",
+          "duration": "Ongoing with lung-function review",
+          "maxDose": "Selected adults >21 years may need twice daily under specialist care",
+          "sourceIds": [
+            "cp-dornase"
+          ],
+          "notes": [
+            "Continue physiotherapy; do not dilute or mix in nebuliser."
+          ]
+        }
+      ],
+      "aliases": []
+    },
+    {
+      "id": "cp-mitral-stenosis",
+      "name": "Mitral stenosis",
+      "systemId": "cardiovascular",
+      "overview": "Structural valve disease requiring echocardiographic assessment.",
+      "approach": [
+        "Assess severity and ventricular function."
+      ],
+      "redFlags": [
+        "Syncope, pulmonary oedema or shock."
+      ],
+      "sourceIds": [
+        "cp-valves"
+      ],
+      "regimens": [],
+      "aliases": [],
+      "nonDrugManagement": "Valve-team assessment; balloon intervention requires suitable anatomy. Control congestion/rate and assess anticoagulation. For AF with moderate/severe rheumatic mitral stenosis use a VKA such as warfarin, not a DOAC; INR-guided dosing."
+    },
+    {
+      "id": "cp-mitral-regurgitation",
+      "name": "Mitral regurgitation",
+      "systemId": "cardiovascular",
+      "overview": "Structural valve disease requiring echocardiographic assessment.",
+      "approach": [
+        "Assess severity and ventricular function."
+      ],
+      "redFlags": [
+        "Syncope, pulmonary oedema or shock."
+      ],
+      "sourceIds": [
+        "cp-valves"
+      ],
+      "regimens": [],
+      "aliases": [],
+      "nonDrugManagement": "Assess repair suitability and ventricular function. Treat congestion while arranging indicated valve intervention."
+    },
+    {
+      "id": "cp-aortic-stenosis",
+      "name": "Aortic stenosis",
+      "systemId": "cardiovascular",
+      "overview": "Structural valve disease requiring echocardiographic assessment.",
+      "approach": [
+        "Assess severity and ventricular function."
+      ],
+      "redFlags": [
+        "Syncope, pulmonary oedema or shock."
+      ],
+      "sourceIds": [
+        "cp-valves"
+      ],
+      "regimens": [],
+      "aliases": [],
+      "nonDrugManagement": "Symptomatic severe disease needs prompt valve intervention assessment; medicines do not remove obstruction."
+    },
+    {
+      "id": "cp-aortic-regurgitation",
+      "name": "Aortic regurgitation",
+      "systemId": "cardiovascular",
+      "overview": "Structural valve disease requiring echocardiographic assessment.",
+      "approach": [
+        "Assess severity and ventricular function."
+      ],
+      "redFlags": [
+        "Syncope, pulmonary oedema or shock."
+      ],
+      "sourceIds": [
+        "cp-valves"
+      ],
+      "regimens": [],
+      "aliases": [],
+      "nonDrugManagement": "Assess aortic root and ventricular consequences; severe disease requires surgical assessment."
+    },
+    {
+      "id": "cp-mixed-mitral",
+      "name": "Mixed mitral valve disease",
+      "systemId": "cardiovascular",
+      "overview": "Structural valve disease requiring echocardiographic assessment.",
+      "approach": [
+        "Assess severity and ventricular function."
+      ],
+      "redFlags": [
+        "Syncope, pulmonary oedema or shock."
+      ],
+      "sourceIds": [
+        "cp-valves"
+      ],
+      "regimens": [],
+      "aliases": [],
+      "nonDrugManagement": "Evaluate combined stenosis/regurgitation; significant regurgitation alters balloon-valvotomy suitability."
+    },
+    {
+      "id": "cp-mixed-aortic",
+      "name": "Mixed aortic valve disease",
+      "systemId": "cardiovascular",
+      "overview": "Structural valve disease requiring echocardiographic assessment.",
+      "approach": [
+        "Assess severity and ventricular function."
+      ],
+      "redFlags": [
+        "Syncope, pulmonary oedema or shock."
+      ],
+      "sourceIds": [
+        "cp-valves"
+      ],
+      "regimens": [],
+      "aliases": [],
+      "nonDrugManagement": "Quantify combined haemodynamic burden and refer for valve intervention assessment."
+    },
+    {
+      "id": "cp-coarctation",
+      "name": "Coarctation of the aorta",
+      "systemId": "cardiovascular",
+      "overview": "Adult congenital cardiac assessment.",
+      "approach": [
+        "Define anatomy and haemodynamics."
+      ],
+      "redFlags": [
+        "Cyanosis, syncope or decompensation."
+      ],
+      "sourceIds": [
+        "cp-ach"
+      ],
+      "regimens": [],
+      "aliases": [],
+      "nonDrugManagement": "Congenital-team assessment for repair and hypertension control; lifelong aortic surveillance."
+    },
+    {
+      "id": "cp-eisenmenger",
+      "name": "Eisenmenger syndrome",
+      "systemId": "cardiovascular",
+      "overview": "Adult congenital cardiac assessment.",
+      "approach": [
+        "Define anatomy and haemodynamics."
+      ],
+      "redFlags": [
+        "Cyanosis, syncope or decompensation."
+      ],
+      "sourceIds": [
+        "cp-ach"
+      ],
+      "regimens": [],
+      "aliases": [],
+      "nonDrugManagement": "Pulmonary-hypertension/congenital team selects targeted therapy; avoid routine shunt closure and phlebotomy."
+    },
+    {
+      "id": "cp-asd",
+      "name": "Atrial septal defect",
+      "systemId": "cardiovascular",
+      "overview": "Adult congenital cardiac assessment.",
+      "approach": [
+        "Define anatomy and haemodynamics."
+      ],
+      "redFlags": [
+        "Cyanosis, syncope or decompensation."
+      ],
+      "sourceIds": [
+        "cp-ach"
+      ],
+      "regimens": [],
+      "aliases": [],
+      "nonDrugManagement": "Assess right-heart volume load and pulmonary vascular resistance before closure."
+    },
+    {
+      "id": "cp-vsd",
+      "name": "Ventricular septal defect",
+      "systemId": "cardiovascular",
+      "overview": "Adult congenital cardiac assessment.",
+      "approach": [
+        "Define anatomy and haemodynamics."
+      ],
+      "redFlags": [
+        "Cyanosis, syncope or decompensation."
+      ],
+      "sourceIds": [
+        "cp-ach"
+      ],
+      "regimens": [],
+      "aliases": [],
+      "nonDrugManagement": "Intervention depends on shunt, ventricular burden and pulmonary vascular resistance."
+    },
+    {
+      "id": "cp-pda",
+      "name": "Patent ductus arteriosus",
+      "systemId": "cardiovascular",
+      "overview": "Adult congenital cardiac assessment.",
+      "approach": [
+        "Define anatomy and haemodynamics."
+      ],
+      "redFlags": [
+        "Cyanosis, syncope or decompensation."
+      ],
+      "sourceIds": [
+        "cp-ach"
+      ],
+      "regimens": [],
+      "aliases": [],
+      "nonDrugManagement": "Adult closure decisions require congenital assessment; neonatal drug-closure regimens do not apply."
+    },
+    {
+      "id": "cp-tetralogy",
+      "name": "Repaired tetralogy of Fallot",
+      "systemId": "cardiovascular",
+      "overview": "Adult congenital cardiac assessment.",
+      "approach": [
+        "Define anatomy and haemodynamics."
+      ],
+      "redFlags": [
+        "Cyanosis, syncope or decompensation."
+      ],
+      "sourceIds": [
+        "cp-ach"
+      ],
+      "regimens": [],
+      "aliases": [],
+      "nonDrugManagement": "Assess residual valve lesions, RV function and arrhythmia risk; lifelong congenital follow-up."
+    },
+    {
+      "id": "cp-dextrocardia",
+      "name": "Dextrocardia",
+      "systemId": "cardiovascular",
+      "overview": "Adult congenital cardiac assessment.",
+      "approach": [
+        "Define anatomy and haemodynamics."
+      ],
+      "redFlags": [
+        "Cyanosis, syncope or decompensation."
+      ],
+      "sourceIds": [
+        "cp-ach"
+      ],
+      "regimens": [],
+      "aliases": [],
+      "nonDrugManagement": "Verify lead placement and associated anatomy; isolated position does not itself require a drug."
+    },
+    {
+      "id": "cp-lung-cancer",
+      "name": "Lung cancer / bronchial carcinoma",
+      "systemId": "respiratory",
+      "overview": "Treatment requires histology, stage and molecular characterization.",
+      "approach": [
+        "Urgent lung-cancer multidisciplinary assessment.",
+        "Select surgery, radiotherapy or systemic therapy using subtype, stage and fitness."
+      ],
+      "redFlags": [
+        "Major haemoptysis or airway/SVC obstruction."
+      ],
+      "sourceIds": [
+        "cp-lung-cancer"
+      ],
+      "regimens": [],
+      "aliases": [],
+      "nonDrugManagement": "No single cytotoxic regimen fits all lung cancers. Obtain tissue and staging, then use the oncology protocol with organ-function and interaction checks."
+    },
+    {
+      "id": "cp-cor-pulmonale",
+      "name": "Cor pulmonale due to chronic lung disease",
+      "systemId": "respiratory",
+      "overview": "Treat underlying respiratory disease and assess chronic hypoxaemia.",
+      "approach": [
+        "Optimize lung treatment and assess long-term oxygen eligibility.",
+        "Diuretics can relieve oedema, with careful renal/electrolyte monitoring."
+      ],
+      "redFlags": [
+        "Rapid oedema increase, syncope or severe hypoxaemia."
+      ],
+      "sourceIds": [
+        "cp-copd"
+      ],
+      "regimens": [],
+      "aliases": [],
+      "nonDrugManagement": "Do not routinely substitute pulmonary-arterial-hypertension vasodilators for optimal COPD care. Diuretic dosing must follow volume status and renal response."
+    },
+    {
+      "id": "cp-lung-abscess",
+      "name": "Lung abscess",
+      "systemId": "respiratory",
+      "overview": "Necrotizing infection needing anaerobic coverage and cause assessment.",
+      "approach": [
+        "Obtain cultures and assess aspiration, obstruction and TB.",
+        "Drain associated empyema; reassess nonresponse for obstruction or resistant pathogens."
+      ],
+      "redFlags": [
+        "Sepsis, respiratory failure or major haemoptysis."
+      ],
+      "sourceIds": [
+        "cp-lung-abscess",
+        "cp-unasyn"
+      ],
+      "regimens": [
+        {
+          "drugId": "ampicillin-sulbactam",
+          "role": "Adult IV option with normal renal function",
+          "dose": "3 g (ampicillin 2 g + sulbactam 1 g)",
+          "route": "IV infusion over 15–30 minutes",
+          "frequency": "Every 6 hours",
+          "duration": "Step down when stable; total commonly 3–6 weeks, response/imaging guided",
+          "maxDose": "12 g combined daily (sulbactam 4 g)",
+          "sourceIds": [
+            "cp-lung-abscess",
+            "cp-unasyn"
+          ],
+          "notes": [
+            "Adjust to cultures and renal function. Product label supplies dose; clinical source supports lung-abscess use."
+          ]
+        }
+      ],
+      "aliases": []
+    },
+    {
+      "id": "cp-svco",
+      "name": "Superior vena cava obstruction",
+      "systemId": "respiratory",
+      "overview": "Urgent diagnosis of malignant or thrombotic venous obstruction.",
+      "approach": [
+        "Escalate to respiratory/oncology and consider urgent stenting.",
+        "Obtain CT and tissue diagnosis; thrombosis may require anticoagulation."
+      ],
+      "redFlags": [
+        "Stridor, confusion or rapidly worsening swelling."
+      ],
+      "sourceIds": [
+        "cp-svco"
+      ],
+      "regimens": [
+        {
+          "drugId": "dexamethasone",
+          "role": "Selected malignant SVCO: specialist-directed symptom relief",
+          "dose": "8 mg",
+          "route": "Oral; IV if unable to swallow",
+          "frequency": "Twice daily (morning and lunchtime)",
+          "duration": "Review response by 7 days; taper when improving",
+          "maxDose": "16 mg/day in this protocol",
+          "sourceIds": [
+            "cp-svco"
+          ],
+          "notes": [
+            "Discuss before steroids if lymphoma suspected because tissue diagnosis may be obscured. Not a substitute for urgent stenting when indicated; use gastroprotection as appropriate."
+          ]
+        }
+      ],
+      "aliases": []
+    },
+    {
+      "id": "cp-atelectasis",
+      "name": "Atelectasis / lobar collapse",
+      "systemId": "respiratory",
+      "overview": "Find the cause of loss of lung volume.",
+      "approach": [
+        "Encourage effective cough, mobilization and adequate analgesia.",
+        "Investigate persistent or obstructive collapse with CT/bronchoscopy."
+      ],
+      "redFlags": [
+        "Severe hypoxaemia or suspected airway obstruction."
+      ],
+      "sourceIds": [
+        "cp-atelectasis"
+      ],
+      "regimens": [],
+      "aliases": [],
+      "nonDrugManagement": "Remove mucus or foreign-body obstruction and treat any tumour/infection. Antibiotics are for a demonstrated infection, not collapse alone."
+    },
+    {
+      "id": "cp-pneumothorax",
+      "name": "Pneumothorax",
+      "systemId": "respiratory",
+      "overview": "Clinical stability determines observation versus pleural intervention.",
+      "approach": [
+        "Assess respiratory and haemodynamic compromise immediately.",
+        "Choose conservative, ambulatory, aspiration or drainage pathway with appropriate follow-up."
+      ],
+      "redFlags": [
+        "Suspected tension pneumothorax needs immediate decompression; do not wait for imaging."
+      ],
+      "sourceIds": [
+        "cp-pleural"
+      ],
+      "regimens": [],
+      "aliases": [],
+      "nonDrugManagement": "Air evacuation is definitive when intervention is needed. A medicine-only regimen cannot correct tension physiology; discuss recurrence prevention after recovery."
+    },
+    {
+      "id": "cp-atrial-fibrillation",
+      "name": "Atrial fibrillation / atrial flutter — stroke prevention",
+      "systemId": "cardiovascular",
+      "overview": "Rate/rhythm and stroke prevention are separate treatment decisions.",
+      "approach": [
+        "Unstable rhythm requires emergency cardioversion assessment.",
+        "Assess stroke/bleeding risk, renal function and valve disease before anticoagulation."
+      ],
+      "redFlags": [
+        "Shock, chest pain, heart failure or pre-excited rapid irregular rhythm."
+      ],
+      "sourceIds": [
+        "cp-apixaban"
+      ],
+      "regimens": [
+        {
+          "drugId": "apixaban",
+          "role": "Eligible nonvalvular AF requiring anticoagulation",
+          "dose": "5 mg; use 2.5 mg if at least TWO: age ≥80, weight ≤60 kg, creatinine ≥1.5 mg/dL; UK CrCl 15–29 also 2.5 mg",
+          "route": "Oral",
+          "frequency": "Twice daily",
+          "duration": "Long-term with periodic review",
+          "maxDose": "10 mg/day standard; 5 mg/day reduced",
+          "sourceIds": [
+            "cp-apixaban"
+          ],
+          "notes": [
+            "Do not use for mechanical valves or moderate/severe rheumatic mitral stenosis; VKA pathway required. Not a rate-control drug."
+          ]
+        }
+      ],
+      "aliases": [
+        "AF",
+        "atrial flutter"
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "asset": "toacs-clinicalcardio.json",
+      "stationId": "SV-LONG-CARDIO-001",
+      "conditionIds": [
+        "cp-mitral-stenosis"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalcardio.json",
+      "stationId": "SV-LONG-CARDIO-002",
+      "conditionIds": [
+        "cp-mitral-regurgitation"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalcardio.json",
+      "stationId": "SV-LONG-CARDIO-003",
+      "conditionIds": [
+        "cp-coarctation"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalcardio.json",
+      "stationId": "SV-LONG-CARDIO-004",
+      "conditionIds": [
+        "cp-aortic-stenosis"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalcardio.json",
+      "stationId": "SV-LONG-CARDIO-005",
+      "conditionIds": [
+        "cp-eisenmenger"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalcardio.json",
+      "stationId": "SV-LONG-CARDIO-006",
+      "conditionIds": [
+        "cp-aortic-regurgitation"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalcardio.json",
+      "stationId": "SV-LONG-CARDIO-007",
+      "conditionIds": [
+        "infect-endocarditis"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalcardio.json",
+      "stationId": "SV-LONG-CARDIO-008",
+      "conditionIds": [
+        "cp-asd"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalcardio.json",
+      "stationId": "SV-LONG-CARDIO-009",
+      "conditionIds": [
+        "cp-mixed-mitral"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalcardio.json",
+      "stationId": "SV-LONG-CARDIO-010",
+      "conditionIds": [
+        "hypertension"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalcardio.json",
+      "stationId": "SV-LONG-CARDIO-011",
+      "conditionIds": [
+        "cp-tetralogy"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalcardio.json",
+      "stationId": "SV-LONG-CARDIO-012",
+      "conditionIds": [
+        "stable-hfref"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalcardio.json",
+      "stationId": "SV-LONG-CARDIO-013",
+      "conditionIds": [
+        "cp-vsd"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalcardio.json",
+      "stationId": "SV-LONG-CARDIO-014",
+      "conditionIds": [
+        "cp-rheumatic-fever"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalcardio.json",
+      "stationId": "SV-LONG-CARDIO-015",
+      "conditionIds": [
+        "cp-mixed-aortic"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalcardio.json",
+      "stationId": "SV-LONG-CARDIO-016",
+      "conditionIds": [
+        "cp-pda"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalcardio.json",
+      "stationId": "SV-LONG-CARDIO-017",
+      "conditionIds": [
+        "cp-hcm"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalresp.json",
+      "stationId": "SV-LONG-RESP-001",
+      "conditionIds": [
+        "cp-bronchiectasis"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalresp.json",
+      "stationId": "SV-LONG-RESP-002",
+      "conditionIds": [
+        "cp-asthma"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalresp.json",
+      "stationId": "SV-LONG-RESP-003",
+      "conditionIds": [
+        "cp-lung-cancer"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalresp.json",
+      "stationId": "SV-LONG-RESP-004",
+      "conditionIds": [
+        "cp-copd-maintenance"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalresp.json",
+      "stationId": "SV-LONG-RESP-005",
+      "conditionIds": [
+        "tb-pleural"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalresp.json",
+      "stationId": "SV-LONG-RESP-006",
+      "conditionIds": [
+        "cp-copd-maintenance"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalresp.json",
+      "stationId": "SV-LONG-RESP-007",
+      "conditionIds": [
+        "cp-ild"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalresp.json",
+      "stationId": "SV-LONG-RESP-008",
+      "conditionIds": [
+        "cp-copd-maintenance"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalresp.json",
+      "stationId": "SV-LONG-RESP-009",
+      "conditionIds": [
+        "cp-svco"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalresp.json",
+      "stationId": "SV-LONG-RESP-010",
+      "conditionIds": [
+        "cp-lung-abscess"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalresp.json",
+      "stationId": "SV-LONG-RESP-011",
+      "conditionIds": [
+        "cp-cor-pulmonale"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalresp.json",
+      "stationId": "SV-LONG-RESP-012",
+      "conditionIds": [
+        "cp-pneumothorax"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalresp.json",
+      "stationId": "SV-LONG-RESP-013",
+      "conditionIds": [
+        "community-pneumonia-low-severity"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalresp.json",
+      "stationId": "SV-LONG-RESP-014",
+      "conditionIds": [
+        "cp-atelectasis"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalresp.json",
+      "stationId": "SV-LONG-RESP-015",
+      "conditionIds": [
+        "cp-cystic-fibrosis"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalrespsectionb.json",
+      "stationId": "SV-LONG-RESP-B-001",
+      "conditionIds": [
+        "cp-asthma"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalrespsectionb.json",
+      "stationId": "SV-LONG-RESP-B-002",
+      "conditionIds": [
+        "cp-copd-maintenance"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalrespsectionb.json",
+      "stationId": "SV-LONG-RESP-B-003",
+      "conditionIds": [
+        "cp-copd-maintenance"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalrespsectionb.json",
+      "stationId": "SV-LONG-RESP-B-004",
+      "conditionIds": [
+        "cp-copd-maintenance"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalrespsectionb.json",
+      "stationId": "SV-LONG-RESP-B-005",
+      "conditionIds": [
+        "cp-cor-pulmonale"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalrespsectionb.json",
+      "stationId": "SV-LONG-RESP-B-006",
+      "conditionIds": [
+        "cp-bronchiectasis"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalrespsectionb.json",
+      "stationId": "SV-LONG-RESP-B-007",
+      "conditionIds": [
+        "tb-pleural"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalrespsectionb.json",
+      "stationId": "SV-LONG-RESP-B-008",
+      "conditionIds": [
+        "cp-lung-abscess"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalrespsectionb.json",
+      "stationId": "SV-LONG-RESP-B-009",
+      "conditionIds": [
+        "cp-lung-cancer"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalrespsectionb.json",
+      "stationId": "SV-LONG-RESP-B-010",
+      "conditionIds": [
+        "community-pneumonia-low-severity"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalrespsectionb.json",
+      "stationId": "SV-LONG-RESP-B-011",
+      "conditionIds": [
+        "cp-pneumothorax"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalrespsectionb.json",
+      "stationId": "SV-LONG-RESP-B-012",
+      "conditionIds": [
+        "cp-atelectasis"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalrespsectionb.json",
+      "stationId": "SV-LONG-RESP-B-013",
+      "conditionIds": [
+        "cp-svco"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalrespsectionb.json",
+      "stationId": "SV-LONG-RESP-B-014",
+      "conditionIds": [
+        "cp-ild"
+      ]
+    },
+    {
+      "asset": "toacs-clinicalrespsectionb.json",
+      "stationId": "SV-LONG-RESP-B-015",
+      "conditionIds": [
+        "cp-cystic-fibrosis"
+      ]
+    },
+    {
+      "asset": "toacs-chestct.json",
+      "stationId": "SV-TOACS-CHESTCT-001",
+      "conditionIds": [
+        "cp-lung-cancer"
+      ]
+    },
+    {
+      "asset": "toacs-chestct.json",
+      "stationId": "SV-TOACS-CHESTCT-002",
+      "conditionIds": [
+        "cp-pe"
+      ]
+    },
+    {
+      "asset": "toacs-chestct.json",
+      "stationId": "SV-TOACS-CHESTCT-003",
+      "conditionIds": [
+        "cp-copd-maintenance"
+      ]
+    },
+    {
+      "asset": "toacs-chestct.json",
+      "stationId": "SV-TOACS-CHESTCT-004",
+      "conditionIds": [
+        "cp-atelectasis"
+      ]
+    },
+    {
+      "asset": "toacs-chestct.json",
+      "stationId": "SV-TOACS-CHESTCT-005",
+      "conditionIds": [
+        "cp-bronchiectasis"
+      ]
+    },
+    {
+      "asset": "toacs-chestct.json",
+      "stationId": "SV-TOACS-CHESTCT-006",
+      "conditionIds": [
+        "cp-ild"
+      ]
+    },
+    {
+      "asset": "toacs-chestct.json",
+      "stationId": "SV-TOACS-CHESTCT-007",
+      "conditionIds": [
+        "community-pneumonia-low-severity"
+      ]
+    },
+    {
+      "asset": "toacs-chestct.json",
+      "stationId": "SV-TOACS-CHESTCT-008",
+      "conditionIds": [
+        "cp-pneumothorax"
+      ]
+    }
+  ]
+}

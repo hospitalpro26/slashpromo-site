@@ -1,0 +1,1736 @@
+{
+  "systems": [
+    {
+      "id": "hematology",
+      "title": "Haematology"
+    }
+  ],
+  "sources": [
+    {
+      "id": "endo-crises",
+      "title": "ADA/EASD/JBDS/AACE/DTS 2024 hyperglycemic crises consensus",
+      "url": "https://diabetesjournals.org/care/article/47/8/1257/156858/Hyperglycemic-Crises-in-Adults-With-Diabetes-A"
+    },
+    {
+      "id": "endo-adrenal",
+      "title": "Society for Endocrinology: adrenal crisis",
+      "url": "https://www.endocrinology.org/clinical-practice/clinical-guidance/adrenal-crisis/"
+    },
+    {
+      "id": "endo-storm",
+      "title": "2026 joint consensus on thyroid storm",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13506520/"
+    },
+    {
+      "id": "endo-storm-iodide",
+      "title": "Endotext: treatment of thyroid storm",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK278927/table/thyroid-storm.T.treatment_of_thyroid_sto/"
+    },
+    {
+      "id": "endo-ddavp",
+      "title": "Desmopressin tablets SmPC",
+      "url": "https://www.medicines.org.uk/emc/product/11939/smpc"
+    },
+    {
+      "id": "endo-hemin",
+      "title": "Normosang hemin SmPC",
+      "url": "https://www.medicines.org.uk/emc/product/6235/smpc"
+    },
+    {
+      "id": "endo-phenoxy",
+      "title": "Phenoxybenzamine SmPC",
+      "url": "https://www.medicines.org.uk/emc/product/6036/smpc"
+    },
+    {
+      "id": "endo-octreotide",
+      "title": "Octreotide injection SmPC",
+      "url": "https://www.medicines.org.uk/emc/product/6404/smpc"
+    },
+    {
+      "id": "endo-cabergoline",
+      "title": "Cabergoline SmPC",
+      "url": "https://www.medicines.org.uk/emc/product/101124/smpc"
+    },
+    {
+      "id": "rheum-mtx",
+      "title": "Methotrexate Orion SmPC",
+      "url": "https://www.medicines.org.uk/emc/product/10988/smpc"
+    },
+    {
+      "id": "rheum-ritux",
+      "title": "Rixathon rituximab SmPC",
+      "url": "https://www.medicines.org.uk/emc/product/10322/smpc"
+    },
+    {
+      "id": "rheum-hcq",
+      "title": "Hydroxychloroquine SmPC",
+      "url": "https://www.medicines.org.uk/emc/product/1764/smpc"
+    },
+    {
+      "id": "rheum-nifedipine",
+      "title": "Nifedipress MR SmPC",
+      "url": "https://www.medicines.org.uk/emc/product/658/smpc"
+    },
+    {
+      "id": "hem-zanubrutinib",
+      "title": "Brukinsa zanubrutinib SmPC",
+      "url": "https://www.medicines.org.uk/emc/product/102713/smpc"
+    },
+    {
+      "id": "hem-zoledronate",
+      "title": "Zoledronic acid SmPC",
+      "url": "https://www.medicines.org.uk/emc/product/2597/smpc"
+    },
+    {
+      "id": "hem-aspirin",
+      "title": "Aspirin 75 mg SmPC",
+      "url": "https://www.medicines.org.uk/emc/product/102206/smpc"
+    },
+    {
+      "id": "hem-ceftriaxone",
+      "title": "Ceftriaxone SmPC",
+      "url": "https://www.medicines.org.uk/emc/product/15101/smpc"
+    },
+    {
+      "id": "rheum-anakinra",
+      "title": "Kineret anakinra SmPC",
+      "url": "https://www.medicines.org.uk/emc/medicine/23104"
+    },
+    {
+      "id": "rheum-lupus",
+      "title": "EULAR recommendations for SLE: 2023 update",
+      "url": "https://ard.bmj.com/content/early/2023/10/11/ard-2023-224762.long"
+    },
+    {
+      "id": "rheum-aps",
+      "title": "EULAR recommendations for APS in adults",
+      "url": "https://ard.bmj.com/content/early/2019/05/14/annrheumdis-2019-215213.long"
+    },
+    {
+      "id": "rheum-sjogren",
+      "title": "EULAR recommendations for Sjogren syndrome",
+      "url": "https://ard.bmj.com/content/early/2019/10/31/annrheumdis-2019-216114?versioned=true"
+    },
+    {
+      "id": "rheum-ssc",
+      "title": "EULAR systemic sclerosis recommendations: 2023 update",
+      "url": "https://ard.bmj.com/content/annrheumdis/early/2024/10/10/ard-2024-226430.full.pdf"
+    },
+    {
+      "id": "rheum-duloxetine",
+      "title": "DailyMed: duloxetine delayed-release prescribing information",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a105a648-6a97-4151-b9de-d7eac90a8f79"
+    },
+    {
+      "id": "rheum-osteonecrosis",
+      "title": "AAOS: osteonecrosis of the hip",
+      "url": "https://www.orthoinfo.org/bodypart/hip-thigh/osteonecrosis-of-the-hip/"
+    },
+    {
+      "id": "hem-g6pd",
+      "title": "MedlinePlus: G6PD deficiency",
+      "url": "https://www.medlineplus.gov/ency/article/000528.htm"
+    },
+    {
+      "id": "rheum-enoxaparin",
+      "title": "Clexane enoxaparin SmPC",
+      "url": "https://www.medicines.org.uk/emc/medicine/24345"
+    },
+    {
+      "id": "hem-tls",
+      "title": "Fasturtec rasburicase SmPC",
+      "url": "https://www.medicines.org.uk/emc/medicine/4604"
+    },
+    {
+      "id": "hem-lead",
+      "title": "WHO guideline: clinical management of exposure to lead",
+      "url": "https://www.who.int/publications/i/item/9789240037045"
+    },
+    {
+      "id": "hem-aa",
+      "title": "BSH 2024: adult aplastic anaemia",
+      "url": "https://cms.b-s-h.org.uk/guidelines/guidelines/guidelines-for-the-diagnosis-and-management-of-adult-aplastic-anaemia"
+    },
+    {
+      "id": "hem-pv",
+      "title": "BSH: specific situations in polycythaemia vera",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6519221/"
+    },
+    {
+      "id": "hem-acs",
+      "title": "NHLBI: evidence-based sickle cell disease recommendations",
+      "url": "https://www.nhlbi.nih.gov/sites/default/files/media/docs/Evd-Bsd_SickleCellDis_Rep2014.pdf"
+    },
+    {
+      "id": "hem-cap",
+      "title": "ATS/IDSA: adult community-acquired pneumonia guideline",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/pmid/31573350/"
+    },
+    {
+      "id": "endo-pituitary",
+      "title": "Endocrine Society: hormone replacement in hypopituitarism",
+      "url": "https://www.endocrine.org/clinical-practice-guidelines/hormone-replacement-in-hypopituitarism"
+    },
+    {
+      "id": "rheum-kdigo-ln",
+      "title": "KDIGO 2024 lupus nephritis guideline",
+      "url": "https://kdigo.org/wp-content/uploads/2024/01/KDIGO-2024-Lupus-Nephritis-Guideline.pdf"
+    }
+  ],
+  "drugs": [
+    {
+      "id": "insulin-regular",
+      "name": "Regular human insulin",
+      "drugClass": "Short-acting insulin",
+      "summary": "Short-acting insulin used in monitored DKA/HHS and acute potassium-shifting protocols; glucose and potassium monitoring are essential.",
+      "contraindications": "Hypoglycaemia; defer crisis infusion with potassium below 3.5 mmol/L.",
+      "interactions": "Glucose-lowering therapies add hypoglycaemia; corticosteroids increase requirements.",
+      "renal": "Reduced clearance may lower requirements; intensive glucose/potassium monitoring.",
+      "hepatic": "Requirements may fall with impaired glucose production.",
+      "pregnancy": "Used when indicated; DKA in pregnancy needs immediate obstetric and critical-care input.",
+      "monitoring": "Hourly or 1–2-hourly glucose, potassium and acid-base status; infusion pump and independent dose check.",
+      "sourceIds": [
+        "endo-crises"
+      ]
+    },
+    {
+      "id": "hydrocortisone",
+      "name": "Hydrocortisone (systemic)",
+      "drugClass": "Glucocorticoid",
+      "summary": "Emergency cortisol replacement.",
+      "contraindications": "Do not delay lifesaving replacement for suspected adrenal crisis.",
+      "interactions": "Enzyme inducers can increase steroid clearance; glucose-lowering treatment may need adjustment.",
+      "renal": "Monitor fluid retention, potassium and blood pressure.",
+      "hepatic": "Clinical response guides emergency treatment; severe illness changes steroid handling.",
+      "pregnancy": "Treat adrenal crisis immediately, including in pregnancy.",
+      "monitoring": "Blood pressure, glucose, electrolytes, fluid balance and infection.",
+      "sourceIds": [
+        "endo-adrenal",
+        "endo-storm"
+      ]
+    },
+    {
+      "id": "desmopressin",
+      "name": "Desmopressin",
+      "drugClass": "Vasopressin analogue",
+      "summary": "Replacement for central diabetes insipidus; formulations are not dose-equivalent.",
+      "contraindications": "Hyponatraemia, SIADH; exclude compulsive polydipsia and assess heart failure.",
+      "interactions": "SSRIs, carbamazepine, NSAIDs and loperamide increase water-retention risk.",
+      "renal": "Use specialist advice in renal dysfunction; product restrictions differ by formulation.",
+      "hepatic": "No routine adjustment specified; manage fluid balance carefully.",
+      "pregnancy": "May be used for a clear indication with endocrine/obstetric review and BP monitoring.",
+      "monitoring": "Sodium, urine volume, weight and fluid balance; avoid excessive drinking.",
+      "sourceIds": [
+        "endo-ddavp"
+      ]
+    },
+    {
+      "id": "hemin",
+      "name": "Human hemin (Normosang)",
+      "drugClass": "Haem replacement",
+      "summary": "Treats acute hepatic porphyria attacks.",
+      "contraindications": "Hypersensitivity; confirm biochemical/clinical indication.",
+      "interactions": "Review all co-medications against an acute-porphyria safety database.",
+      "renal": "Monitor kidney function; overdose can cause renal injury.",
+      "hepatic": "Avoid excess doses; repeated courses require iron and hepatic surveillance.",
+      "pregnancy": "Specialist benefit-risk assessment; untreated severe attacks also threaten pregnancy.",
+      "monitoring": "Clinical response, sodium, respiratory function, infusion vein and ferritin with repeated treatment.",
+      "sourceIds": [
+        "endo-hemin"
+      ]
+    },
+    {
+      "id": "phenoxybenzamine",
+      "name": "Phenoxybenzamine",
+      "drugClass": "Irreversible alpha blocker",
+      "summary": "Preoperative control of catecholamine hypertension.",
+      "contraindications": "Recent myocardial infarction or cerebrovascular accident; marked hypotension.",
+      "interactions": "Add beta blockade only after adequate alpha blockade; other hypotensives add effects.",
+      "renal": "Cautious titration in renal damage.",
+      "hepatic": "No standard adjustment; titrate to haemodynamics under specialist care.",
+      "pregnancy": "Specialist endocrine/obstetric management.",
+      "monitoring": "Supine/standing BP, pulse, orthostasis and volume status.",
+      "sourceIds": [
+        "endo-phenoxy"
+      ]
+    },
+    {
+      "id": "octreotide",
+      "name": "Octreotide",
+      "drugClass": "Somatostatin analogue",
+      "summary": "Controls hormone-mediated symptoms of functional neuroendocrine tumours.",
+      "contraindications": "Hypersensitivity; caution conduction disease.",
+      "interactions": "May alter insulin, ciclosporin and beta-blocker effects.",
+      "renal": "SC exposure usually does not require adjustment; individualize in advanced disease.",
+      "hepatic": "Cirrhosis can prolong exposure; adjust maintenance as needed.",
+      "pregnancy": "Limited data; specialist benefit-risk decision.",
+      "monitoring": "Glucose, heart rate, LFTs, thyroid function and gallbladder symptoms.",
+      "sourceIds": [
+        "endo-octreotide"
+      ]
+    },
+    {
+      "id": "cabergoline",
+      "name": "Cabergoline",
+      "drugClass": "Dopamine agonist",
+      "summary": "Treats confirmed hyperprolactinaemia/prolactinoma.",
+      "contraindications": "Ergot hypersensitivity; valvular or fibrotic disease relevant to long-term therapy.",
+      "interactions": "Dopamine antagonists reduce effect; macrolides may increase exposure.",
+      "renal": "No routine adjustment in moderate impairment; monitor tolerance.",
+      "hepatic": "Consider lower doses in severe hepatic impairment.",
+      "pregnancy": "Discuss conception and pregnancy with pituitary team; management depends on tumour size.",
+      "monitoring": "Prolactin, BP, psychiatric/impulse symptoms; echocardiography per protocol.",
+      "sourceIds": [
+        "endo-cabergoline"
+      ]
+    },
+    {
+      "id": "methimazole",
+      "name": "Methimazole (thiamazole)",
+      "drugClass": "Thionamide",
+      "summary": "Blocks new thyroid hormone production.",
+      "contraindications": "Previous serious thionamide reaction; stop and assess fever/sore throat or jaundice.",
+      "interactions": "Anticoagulant and digoxin needs change as euthyroidism returns.",
+      "renal": "No automatic fixed adjustment; endocrine monitoring.",
+      "hepatic": "Monitor liver injury; specialist decision in significant dysfunction.",
+      "pregnancy": "Teratogenic concern in first trimester; pregnancy-specific thionamide selection.",
+      "monitoring": "CBC when infection symptoms occur, liver tests, free T4/T3; clinical stability in storm.",
+      "sourceIds": [
+        "endo-storm"
+      ]
+    },
+    {
+      "id": "potassium-iodide",
+      "name": "Potassium iodide",
+      "drugClass": "Iodide",
+      "summary": "Short-term hormone-release blockade in selected thyroid storm.",
+      "contraindications": "Iodide hypersensitivity; ineffective for hormone excess from destructive thyroiditis.",
+      "interactions": "Potassium-raising medicines require review; interferes with radioiodine uptake.",
+      "renal": "Monitor potassium and renal function.",
+      "hepatic": "No standard adjustment; ICU specialist direction.",
+      "pregnancy": "Fetal thyroid suppression risk; emergency specialist selection.",
+      "monitoring": "Thyroid response, iodism, potassium; verify exact solution concentration.",
+      "sourceIds": [
+        "endo-storm-iodide",
+        "endo-storm"
+      ]
+    },
+    {
+      "id": "propranolol",
+      "name": "Propranolol",
+      "drugClass": "Non-selective beta blocker",
+      "summary": "Adrenergic control in selected haemodynamically stable thyroid storm.",
+      "contraindications": "Asthma, bradycardia, heart block, hypotension or decompensated low-output heart failure.",
+      "interactions": "Verapamil/diltiazem increase heart-block risk; masks hypoglycaemia.",
+      "renal": "Titrate cautiously in severe disease.",
+      "hepatic": "Reduced clearance can increase effect.",
+      "pregnancy": "Specialist use; monitor fetal growth and neonatal bradycardia/hypoglycaemia.",
+      "monitoring": "ECG, pulse, BP and perfusion; echocardiography if cardiac dysfunction suspected.",
+      "sourceIds": [
+        "endo-storm"
+      ]
+    },
+    {
+      "id": "anakinra",
+      "name": "Anakinra",
+      "drugClass": "IL-1 receptor antagonist",
+      "summary": "Specialist treatment for active adult-onset Still disease.",
+      "contraindications": "Active severe infection or neutropenia; check hypersensitivity.",
+      "interactions": "Avoid combined TNF inhibition and live vaccines.",
+      "renal": "Consider every-other-day administration if CrCl below 30 mL/min.",
+      "hepatic": "Caution in severe impairment; monitor liver enzymes.",
+      "pregnancy": "Limited evidence: rheumatology/obstetric decision.",
+      "monitoring": "CBC/neutrophils, infection, liver enzymes and response.",
+      "sourceIds": [
+        "rheum-anakinra"
+      ]
+    },
+    {
+      "id": "methotrexate",
+      "name": "Methotrexate",
+      "drugClass": "Conventional DMARD",
+      "summary": "Weekly disease modification in inflammatory arthritis.",
+      "contraindications": "Pregnancy, breastfeeding, major hepatic/renal dysfunction, cytopenias or serious infection.",
+      "interactions": "Avoid trimethoprim/co-trimoxazole; review NSAIDs, PPIs, alcohol and other hepatotoxic drugs.",
+      "renal": "Reduce with impaired clearance; avoid severe impairment and follow product renal thresholds.",
+      "hepatic": "Avoid significant hepatic disease and excess alcohol.",
+      "pregnancy": "Contraindicated for rheumatic disease; preconception washout and contraception per current label.",
+      "monitoring": "CBC, LFTs, creatinine; check weekly-only understanding; new cough requires review.",
+      "sourceIds": [
+        "rheum-mtx"
+      ]
+    },
+    {
+      "id": "hydroxychloroquine",
+      "name": "Hydroxychloroquine",
+      "drugClass": "Antimalarial DMARD",
+      "summary": "Baseline therapy for SLE unless contraindicated.",
+      "contraindications": "Retinal/macular disease and hypersensitivity; assess QT risk.",
+      "interactions": "QT-prolonging medicines and tamoxifen raise toxicity concerns.",
+      "renal": "Dose reduction may be needed; renal disease increases retinal risk.",
+      "hepatic": "Consider dose reduction and closer monitoring.",
+      "pregnancy": "Usually continued in SLE after specialist benefit-risk review; avoid abrupt unsupervised withdrawal.",
+      "monitoring": "Retinal screening, weight-based dose, renal function and ECG where indicated.",
+      "sourceIds": [
+        "rheum-hcq",
+        "rheum-lupus",
+        "rheum-kdigo-ln"
+      ]
+    },
+    {
+      "id": "rituximab",
+      "name": "Rituximab",
+      "drugClass": "Anti-CD20 biologic",
+      "summary": "Specialist remission induction for ANCA vasculitis.",
+      "contraindications": "Severe active infection; hepatitis B reactivation risk and infusion hypersensitivity.",
+      "interactions": "Review other immunosuppressants; avoid live vaccines during immune depletion.",
+      "renal": "No fixed renal dose reduction; severity and infections guide treatment.",
+      "hepatic": "Screen HBV; hepatology prophylaxis when indicated.",
+      "pregnancy": "Specialist assessment; fetal/neonatal B-cell depletion possible.",
+      "monitoring": "HBsAg/anti-HBc, CBC, immunoglobulins, infusion reactions, infections; PJP prevention plan.",
+      "sourceIds": [
+        "rheum-ritux"
+      ]
+    },
+    {
+      "id": "duloxetine",
+      "name": "Duloxetine",
+      "drugClass": "SNRI",
+      "summary": "Option for persistent fibromyalgia pain alongside exercise and psychological care.",
+      "contraindications": "MAOI use; avoid severe renal impairment and chronic liver disease.",
+      "interactions": "Serotonergic drugs risk serotonin syndrome; bleeding risk with anticoagulants/NSAIDs.",
+      "renal": "Avoid GFR below 30 mL/min.",
+      "hepatic": "Avoid chronic liver disease/cirrhosis.",
+      "pregnancy": "Individual benefit-risk review; neonatal adaptation and postpartum bleeding concerns.",
+      "monitoring": "BP, sodium if at risk, mood/suicidality, response and withdrawal symptoms.",
+      "sourceIds": [
+        "rheum-duloxetine"
+      ]
+    },
+    {
+      "id": "enoxaparin",
+      "name": "Enoxaparin",
+      "drugClass": "Low molecular weight heparin",
+      "summary": "Initial treatment of venous thrombosis.",
+      "contraindications": "Active major bleeding; immune HIT history; neuraxial timing restrictions.",
+      "interactions": "Antiplatelets, NSAIDs and other anticoagulants increase bleeding.",
+      "renal": "CrCl 15–30: treatment 1 mg/kg once daily; below 15 specialist alternative.",
+      "hepatic": "Caution bleeding risk and coagulopathy.",
+      "pregnancy": "Commonly selected in pregnancy with specialist obstetric dosing.",
+      "monitoring": "CBC/platelets, renal function, bleeding; anti-Xa in selected circumstances.",
+      "sourceIds": [
+        "rheum-enoxaparin"
+      ]
+    },
+    {
+      "id": "warfarin",
+      "name": "Warfarin",
+      "drugClass": "Vitamin K antagonist",
+      "summary": "Long-term secondary thrombosis prevention in appropriate APS.",
+      "contraindications": "Active major bleeding; pregnancy usually contraindicates use.",
+      "interactions": "Numerous antibiotic, antifungal, herbal and dietary interactions: check each change.",
+      "renal": "No simple renal formula; CKD increases bleeding risk.",
+      "hepatic": "Liver dysfunction increases sensitivity and may invalidate ordinary INR interpretation.",
+      "pregnancy": "Use pregnancy-specific heparin plan for APS; specialist exceptions concern mechanical valves.",
+      "monitoring": "Frequent INR during initiation/changes; CBC, bleeding and adherence.",
+      "sourceIds": [
+        "rheum-aps"
+      ]
+    },
+    {
+      "id": "nifedipine-mr",
+      "name": "Nifedipine (modified release)",
+      "drugClass": "Dihydropyridine calcium-channel blocker",
+      "summary": "Vasodilator used for systemic-sclerosis Raynaud symptoms.",
+      "contraindications": "Cardiogenic shock, significant aortic stenosis; review product restrictions after recent MI.",
+      "interactions": "CYP3A4 inhibitors/inducers; avoid grapefruit and rifampicin.",
+      "renal": "No routine renal adjustment; monitor hypotension in dialysis.",
+      "hepatic": "Reduced dosing may be necessary.",
+      "pregnancy": "Use obstetric-approved regimen when needed.",
+      "monitoring": "BP, oedema, dizziness and digital perfusion; swallow MR tablets whole.",
+      "sourceIds": [
+        "rheum-nifedipine",
+        "rheum-ssc"
+      ]
+    },
+    {
+      "id": "rasburicase",
+      "name": "Rasburicase",
+      "drugClass": "Recombinant urate oxidase",
+      "summary": "Rapid urate reduction in selected tumour lysis syndrome.",
+      "contraindications": "G6PD deficiency, haemolysis/methemoglobinaemia risk; severe hypersensitivity.",
+      "interactions": "Give via separate line from chemotherapy.",
+      "renal": "No label dose adjustment.",
+      "hepatic": "No label dose adjustment.",
+      "pregnancy": "Insufficient data; oncology/obstetric benefit-risk decision.",
+      "monitoring": "G6PD status, urate, electrolytes, creatinine; urate specimen must remain chilled and promptly processed.",
+      "sourceIds": [
+        "hem-tls"
+      ]
+    },
+    {
+      "id": "zanubrutinib",
+      "name": "Zanubrutinib",
+      "drugClass": "BTK inhibitor",
+      "summary": "Specialist systemic option for Waldenstrom macroglobulinaemia.",
+      "contraindications": "Hypersensitivity; assess serious bleeding and infection.",
+      "interactions": "CYP3A inhibitors require dose reduction; avoid strong inducers; antithrombotics add bleeding.",
+      "renal": "No adjustment CrCl at least 15; monitor severe impairment/dialysis closely.",
+      "hepatic": "Severe impairment: label recommends 80 mg twice daily.",
+      "pregnancy": "Avoid pregnancy; contraception per product label.",
+      "monitoring": "CBC, infections, bleeding, BP and arrhythmia; perioperative interruption plan.",
+      "sourceIds": [
+        "hem-zanubrutinib"
+      ]
+    },
+    {
+      "id": "zoledronic-acid",
+      "name": "Zoledronic acid",
+      "drugClass": "IV bisphosphonate",
+      "summary": "Treats tumour-induced hypercalcaemia and selected malignant bone disease.",
+      "contraindications": "Hypersensitivity, breastfeeding; assess hypocalcaemia and jaw/dental disease.",
+      "interactions": "Nephrotoxic medicines and calcium-lowering drugs add risk; do not mix with calcium-containing infusions.",
+      "renal": "TIH: severe renal impairment needs explicit risk-benefit review; bone-maintenance doses have separate CrCl reductions.",
+      "hepatic": "Insufficient data for a specific adjustment.",
+      "pregnancy": "Avoid in pregnancy.",
+      "monitoring": "Calcium, phosphate, magnesium, creatinine, hydration and dental health.",
+      "sourceIds": [
+        "hem-zoledronate"
+      ]
+    },
+    {
+      "id": "aspirin",
+      "name": "Aspirin",
+      "drugClass": "Antiplatelet",
+      "summary": "Low-dose thrombosis prevention in selected polycythaemia vera.",
+      "contraindications": "Active bleeding/ulcer, bleeding diathesis, aspirin allergy or severe hepatic/renal insufficiency.",
+      "interactions": "Anticoagulants/NSAIDs increase bleeding; methotrexate interaction.",
+      "renal": "Avoid severe impairment; monitor kidney function.",
+      "hepatic": "Avoid severe impairment; monitor bleeding/liver function.",
+      "pregnancy": "Only use an obstetric-directed low-dose regimen when indicated.",
+      "monitoring": "Bleeding, GI symptoms, Hb and platelet-related acquired von Willebrand disease.",
+      "sourceIds": [
+        "hem-aspirin",
+        "hem-pv"
+      ]
+    },
+    {
+      "id": "ceftriaxone",
+      "name": "Ceftriaxone",
+      "drugClass": "Third-generation cephalosporin",
+      "summary": "Selected empiric typical-bacterial coverage in acute chest syndrome.",
+      "contraindications": "Serious beta-lactam hypersensitivity; previous ceftriaxone immune haemolysis.",
+      "interactions": "Never mix with calcium-containing IV fluids; review anticoagulants.",
+      "renal": "Usually unchanged in isolated renal impairment; severe combined impairment needs specialist dosing.",
+      "hepatic": "Usually unchanged in isolated impairment; caution combined renal/hepatic failure.",
+      "pregnancy": "Use when clinically indicated after benefit-risk assessment.",
+      "monitoring": "Allergy, CBC, LFTs, cultures; observe for rare severe immune haemolysis in sickle cell disease.",
+      "sourceIds": [
+        "hem-ceftriaxone",
+        "hem-acs"
+      ]
+    },
+    {
+      "id": "azithromycin",
+      "name": "Azithromycin",
+      "drugClass": "Macrolide",
+      "summary": "Atypical bacterial coverage in acute chest syndrome with a beta-lactam.",
+      "contraindications": "Macrolide hypersensitivity; assess QT prolongation and prior cholestatic injury.",
+      "interactions": "Other QT-prolonging agents and warfarin need review.",
+      "renal": "Caution in severe impairment.",
+      "hepatic": "Avoid significant active hepatic injury; monitor symptoms.",
+      "pregnancy": "Use if clinically indicated.",
+      "monitoring": "QT/electrolytes when at risk, LFTs, clinical response and diarrhoea.",
+      "sourceIds": [
+        "hem-cap"
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "id": "endo-dka",
+      "systemId": "endocrine",
+      "name": "Diabetic ketoacidosis",
+      "aliases": [
+        "DKA",
+        "type 1 diabetes emergency"
+      ],
+      "overview": "Acute ketonaemia and acidosis require monitored fluids, insulin and electrolyte correction.",
+      "approach": [
+        "Treat the precipitant. Give isotonic/balanced crystalloid with repeated assessment; use smaller boluses in cardiac/renal disease.",
+        "Replace potassium per protocol; with K below 3.5 mmol/L, replace potassium and defer insulin until above 3.5. Add dextrose as glucose falls; resolution depends on ketones and acidosis."
+      ],
+      "redFlags": [
+        "Shock, altered consciousness, pregnancy or severe acidosis require urgent escalation."
+      ],
+      "sourceIds": [
+        "endo-crises"
+      ],
+      "regimens": [
+        {
+          "drugId": "insulin-regular",
+          "role": "IV crisis infusion",
+          "dose": "0.1 units/kg/hour; reduce to 0.05 units/kg/hour when glucose is below 250 mg/dL (13.9 mmol/L), adding 5–10% dextrose.",
+          "route": "IV pump infusion",
+          "frequency": "Continuous",
+          "duration": "Until ketoacidosis resolves; overlap subcutaneous insulin according to protocol",
+          "maxDose": "No universal maximum; titrate using monitored protocol",
+          "notes": [
+            "Do not stop solely because glucose normalizes."
+          ],
+          "sourceIds": [
+            "endo-crises"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "endo-hhs",
+      "systemId": "endocrine",
+      "name": "Hyperosmolar hyperglycaemic state",
+      "aliases": [
+        "HHS",
+        "HONK"
+      ],
+      "overview": "Severe dehydration and hyperosmolality, usually without substantial ketoacidosis.",
+      "approach": [
+        "Restore circulation cautiously; monitor sodium and osmolality; aim osmolality fall 3–8 mOsm/kg/hour.",
+        "Check potassium before insulin; manage mixed DKA/HHS with the DKA infusion pathway."
+      ],
+      "redFlags": [
+        "Neurological deterioration, shock or fluid overload requires critical-care review."
+      ],
+      "sourceIds": [
+        "endo-crises"
+      ],
+      "regimens": [
+        {
+          "drugId": "insulin-regular",
+          "role": "HHS without substantial ketonaemia/acidosis",
+          "dose": "0.05 units/kg/hour after initial fluid/electrolyte assessment; mixed DKA/HHS uses 0.1 units/kg/hour.",
+          "route": "IV pump infusion",
+          "frequency": "Continuous",
+          "duration": "Until hyperosmolar state resolves and subcutaneous transition is appropriate",
+          "maxDose": "No universal maximum; protocol-directed",
+          "notes": [
+            "Avoid rapid glucose/osmolality shifts; defer if potassium below 3.5 mmol/L."
+          ],
+          "sourceIds": [
+            "endo-crises"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "endo-adrenal-crisis",
+      "systemId": "endocrine",
+      "name": "Adrenal crisis",
+      "aliases": [
+        "Addisonian crisis",
+        "primary adrenal insufficiency",
+        "APS-2",
+        "secondary adrenal insufficiency",
+        "Sheehan syndrome",
+        "postpartum hypopituitarism"
+      ],
+      "overview": "Give emergency glucocorticoid replacement immediately when clinically suspected.",
+      "approach": [
+        "Obtain cortisol/ACTH if this does not delay therapy; restore circulating volume with isotonic saline and treat hypoglycaemia.",
+        "After recovery, endocrinology establishes oral replacement, mineralocorticoid need, sick-day rules and emergency injection training.",
+        "In suspected pituitary failure, establish glucocorticoid cover BEFORE levothyroxine. Central hypothyroidism is monitored with free T4, not TSH alone; endocrinology plans ongoing replacement."
+      ],
+      "redFlags": [
+        "Shock, vomiting or altered consciousness is an emergency; do not wait for stimulation testing."
+      ],
+      "sourceIds": [
+        "endo-adrenal",
+        "endo-pituitary"
+      ],
+      "regimens": [
+        {
+          "drugId": "hydrocortisone",
+          "role": "Immediate emergency replacement",
+          "dose": "100 mg immediately, then 200 mg over 24 hours by infusion OR 50 mg every 6 hours.",
+          "route": "IV; initial IM if IV access delayed",
+          "frequency": "Initial bolus then continuous infusion or 6-hourly",
+          "duration": "Until clinical recovery; specialist taper to oral replacement",
+          "maxDose": "Emergency regimen 200 mg/24 hours after loading dose",
+          "notes": [],
+          "sourceIds": [
+            "endo-adrenal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "endo-central-di",
+      "systemId": "endocrine",
+      "name": "Central diabetes insipidus",
+      "aliases": [
+        "arginine vasopressin deficiency",
+        "AVP-D",
+        "cranial DI"
+      ],
+      "overview": "Desmopressin replacement must be matched to sodium and fluid balance.",
+      "approach": [
+        "Ensure water access; assess adrenal/pituitary function and replace deficits in the correct sequence.",
+        "Decompensated hypernatraemia requires a supervised IV fluid/desmopressin plan; the oral maintenance doses below are not an emergency correction protocol."
+      ],
+      "redFlags": [
+        "Confusion, inability to drink or severe sodium disturbance requires urgent monitored admission."
+      ],
+      "sourceIds": [
+        "endo-ddavp"
+      ],
+      "regimens": [
+        {
+          "drugId": "desmopressin",
+          "role": "Oral tablet maintenance",
+          "dose": "Start 100 micrograms; usual maintenance 100–200 micrograms per dose, individualized.",
+          "route": "Oral tablet",
+          "frequency": "Three times daily",
+          "duration": "Long term with regular sodium/fluid review",
+          "maxDose": "Label daily range 200–1200 micrograms; specialist titration",
+          "notes": [
+            "Do not interchange tablet, melt, nasal and injectable doses."
+          ],
+          "sourceIds": [
+            "endo-ddavp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "endo-porphyria",
+      "systemId": "endocrine",
+      "name": "Acute intermittent porphyria",
+      "aliases": [
+        "AIP",
+        "acute hepatic porphyria"
+      ],
+      "overview": "A neurovisceral attack needs trigger withdrawal and specialist haem therapy.",
+      "approach": [
+        "Stop unsafe medicines; obtain light-protected urine PBG/ALA.",
+        "Treat pain, nutrition and electrolyte abnormalities; monitor respiratory weakness."
+      ],
+      "redFlags": [
+        "Weakness, seizures, hyponatraemia or autonomic instability require monitored admission."
+      ],
+      "sourceIds": [
+        "endo-hemin"
+      ],
+      "regimens": [
+        {
+          "drugId": "hemin",
+          "role": "Acute attack: Normosang formulation",
+          "dose": "3 mg/kg diluted and administered per product preparation instructions.",
+          "route": "IV infusion over at least 30 minutes into a large/central vein",
+          "frequency": "Once daily",
+          "duration": "4 days",
+          "maxDose": "250 mg/day",
+          "notes": [
+            "This formulation-specific regimen must not be substituted for another hemin product without checking its label."
+          ],
+          "sourceIds": [
+            "endo-hemin"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "endo-pheochromocytoma",
+      "systemId": "endocrine",
+      "name": "Phaeochromocytoma",
+      "aliases": [
+        "pheochromocytoma",
+        "MEN2"
+      ],
+      "overview": "Definitive treatment is surgery after specialist haemodynamic preparation.",
+      "approach": [
+        "Confirm catecholamine excess and stage/localize tumour; evaluate genetic syndrome.",
+        "Establish alpha blockade and appropriate salt/fluid repletion before considering beta blockade for persistent tachycardia."
+      ],
+      "redFlags": [
+        "Catecholamine crisis or pulmonary oedema requires ICU; oral preparation is not crisis treatment."
+      ],
+      "sourceIds": [
+        "endo-phenoxy"
+      ],
+      "regimens": [
+        {
+          "drugId": "phenoxybenzamine",
+          "role": "Alpha blockade for hypertensive episodes/preoperative preparation",
+          "dose": "Start 10 mg daily; increase by 10 mg/day according to response and orthostasis. Usual total 1–2 mg/kg/day in two doses.",
+          "route": "Oral",
+          "frequency": "Initially daily, then divided twice daily",
+          "duration": "Until surgery or specialist reassessment",
+          "maxDose": "No fixed label maximum; titrate to BP and adverse effects",
+          "notes": [
+            "Never start beta blockade before adequate alpha blockade."
+          ],
+          "sourceIds": [
+            "endo-phenoxy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "endo-carcinoid",
+      "systemId": "endocrine",
+      "name": "Carcinoid syndrome",
+      "aliases": [
+        "neuroendocrine tumour",
+        "carcinoid heart disease"
+      ],
+      "overview": "Control secretory symptoms while the NET team manages tumour burden and cardiac complications.",
+      "approach": [
+        "Assess hydration, nutrition and carcinoid heart disease.",
+        "Surgery, somatostatin-receptor therapies and telotristat for resistant diarrhoea are specialist options."
+      ],
+      "redFlags": [
+        "Carcinoid crisis requires monitored IV therapy; these SC doses are routine symptom-control doses."
+      ],
+      "sourceIds": [
+        "endo-octreotide"
+      ],
+      "regimens": [
+        {
+          "drugId": "octreotide",
+          "role": "Short-acting symptom control",
+          "dose": "Start 50 micrograms once or twice daily; increase gradually to 100–200 micrograms per dose.",
+          "route": "Subcutaneous",
+          "frequency": "Up to three times daily after titration",
+          "duration": "Review symptoms and hormone markers; reassess nonresponse after one week at maximum tolerated dose",
+          "maxDose": "Usual listed range up to 200 micrograms three times daily; higher doses only by NET specialist",
+          "notes": [],
+          "sourceIds": [
+            "endo-octreotide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "endo-men1",
+      "systemId": "endocrine",
+      "name": "Multiple endocrine neoplasia type 1",
+      "aliases": [
+        "MEN1",
+        "glucagonoma",
+        "prolactinoma",
+        "primary hyperparathyroidism"
+      ],
+      "overview": "Treatment depends on which MEN1-associated tumours are present.",
+      "approach": [
+        "Coordinate genetics, endocrine surgery and NET surveillance; parathyroid surgery is often definitive for clinically significant hyperparathyroidism.",
+        "The medicines below apply only to confirmed functional tumours; they are not a mandatory combined MEN1 regimen."
+      ],
+      "redFlags": [
+        "Visual deterioration, severe hypercalcaemia, hypoglycaemia or thromboembolism needs urgent review."
+      ],
+      "sourceIds": [
+        "endo-cabergoline",
+        "endo-octreotide"
+      ],
+      "regimens": [
+        {
+          "drugId": "cabergoline",
+          "role": "Confirmed prolactinoma",
+          "dose": "Start 0.5 mg/week as one dose or 0.25 mg twice weekly; increase weekly total by 0.5 mg at monthly reviews.",
+          "route": "Oral",
+          "frequency": "Once or twice weekly",
+          "duration": "Ongoing; review prolactin and tumour response",
+          "maxDose": "Usual range 0.25–2 mg/week; higher dosing only with pituitary specialist",
+          "notes": [],
+          "sourceIds": [
+            "endo-cabergoline"
+          ]
+        },
+        {
+          "drugId": "octreotide",
+          "role": "Symptomatic functional GEP tumour, including glucagonoma",
+          "dose": "Start 50 micrograms once or twice daily; titrate to 100–200 micrograms three times daily.",
+          "route": "Subcutaneous",
+          "frequency": "One to three times daily",
+          "duration": "Individualized symptom-control course",
+          "maxDose": "Higher than 600 micrograms/day requires specialist justification",
+          "notes": [],
+          "sourceIds": [
+            "endo-octreotide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "endo-thyroid-storm",
+      "systemId": "endocrine",
+      "name": "Thyroid storm",
+      "aliases": [
+        "thyrotoxic crisis"
+      ],
+      "overview": "Clinical emergency requiring ICU support and combined therapy tailored to the cause.",
+      "approach": [
+        "Cool, rehydrate carefully, treat precipitant and assess cardiac function.",
+        "Give thionamide before iodide; beta blockade can collapse a patient with low-output failure. PTU is an alternative, especially in selected first-trimester pregnancy, but hepatic toxicity matters."
+      ],
+      "redFlags": [
+        "Heart failure, shock, arrhythmia or agitation requires immediate critical care."
+      ],
+      "sourceIds": [
+        "endo-storm",
+        "endo-storm-iodide"
+      ],
+      "regimens": [
+        {
+          "drugId": "methimazole",
+          "role": "Inhibit hormone synthesis",
+          "dose": "Total 60–80 mg/day, e.g. 20 mg every 6–8 hours.",
+          "route": "Oral or nasogastric",
+          "frequency": "Divided 3–4 times daily",
+          "duration": "Reduce promptly as storm stabilizes",
+          "maxDose": "80 mg/day in this emergency regimen",
+          "notes": [],
+          "sourceIds": [
+            "endo-storm"
+          ]
+        },
+        {
+          "drugId": "potassium-iodide",
+          "role": "Block hormone release in synthesis-driven storm",
+          "dose": "250 mg; start at least 1 hour AFTER the first thionamide dose.",
+          "route": "Oral or nasogastric",
+          "frequency": "Every 6 hours",
+          "duration": "Short term; stop when stabilized",
+          "maxDose": "1000 mg/day in this regimen",
+          "notes": [
+            "Verify milligrams and exact product concentration; never assume drops are interchangeable."
+          ],
+          "sourceIds": [
+            "endo-storm-iodide",
+            "endo-storm"
+          ]
+        },
+        {
+          "drugId": "hydrocortisone",
+          "role": "Stress-dose steroid adjunct",
+          "dose": "100 mg IV initially, then 50 mg every 6 hours (2026 joint consensus regimen).",
+          "route": "IV",
+          "frequency": "Loading then every 6 hours",
+          "duration": "Until stabilization; specialist taper",
+          "maxDose": "200 mg/day after loading in this regimen",
+          "notes": [],
+          "sourceIds": [
+            "endo-storm"
+          ]
+        },
+        {
+          "drugId": "propranolol",
+          "role": "Only if haemodynamically stable without significant ventricular dysfunction",
+          "dose": "Start cautiously; specialist titration toward 60–80 mg every 4 hours if tolerated.",
+          "route": "Oral",
+          "frequency": "Every 4 hours",
+          "duration": "During acute storm, then reduce as controlled",
+          "maxDose": "480 mg/day is the upper listed storm regimen, not a routine starting dose",
+          "notes": [
+            "Avoid in shock/decompensated failure or asthma; monitored short-acting beta blockade may be chosen by ICU."
+          ],
+          "sourceIds": [
+            "endo-storm"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rheum-still",
+      "systemId": "rheumatology",
+      "name": "Adult-onset Still disease",
+      "aliases": [
+        "AOSD"
+      ],
+      "overview": "Exclude infection/malignancy and treat systemic inflammation with rheumatology.",
+      "approach": [
+        "Early IL-1/IL-6-directed therapy may reduce steroid exposure; select according to disease phenotype.",
+        "Evaluate cytopenias, ferritin, liver function and coagulation for macrophage activation syndrome."
+      ],
+      "redFlags": [
+        "Suspected MAS, myocarditis or respiratory failure requires urgent admission."
+      ],
+      "sourceIds": [
+        "rheum-anakinra"
+      ],
+      "regimens": [
+        {
+          "drugId": "anakinra",
+          "role": "Specialist IL-1 treatment",
+          "dose": "Adults at least 50 kg: 100 mg; below 50 kg: start 1–2 mg/kg.",
+          "route": "Subcutaneous",
+          "frequency": "Once daily",
+          "duration": "Assess response after 1 month; continuation individualized",
+          "maxDose": "100 mg/day usual adult label regimen; escalation requires specialist protocol",
+          "notes": [
+            "Consider alternate-day dosing if CrCl below 30 mL/min."
+          ],
+          "sourceIds": [
+            "rheum-anakinra"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rheum-gpa",
+      "systemId": "rheumatology",
+      "name": "Granulomatosis with polyangiitis",
+      "aliases": [
+        "GPA",
+        "ANCA vasculitis",
+        "pulmonary renal syndrome"
+      ],
+      "overview": "Organ-threatening disease needs urgent specialist induction, not isolated symptomatic treatment.",
+      "approach": [
+        "Combine induction immunotherapy with a glucocorticoid protocol; assess need for cyclophosphamide or selected plasma exchange.",
+        "Screen HBV/TB and infections; plan vaccination, PJP prevention and maintenance therapy."
+      ],
+      "redFlags": [
+        "Pulmonary haemorrhage, rapidly worsening renal function or hypoxaemia requires hospital/ICU."
+      ],
+      "sourceIds": [
+        "rheum-ritux"
+      ],
+      "regimens": [
+        {
+          "drugId": "rituximab",
+          "role": "Adult remission induction option",
+          "dose": "375 mg/m² with supervised premedication and infusion-rate protocol.",
+          "route": "IV infusion",
+          "frequency": "Once weekly",
+          "duration": "4 infusions over 4 weeks",
+          "maxDose": "375 mg/m² per infusion in this regimen",
+          "notes": [
+            "Given with glucocorticoids; do not treat active infection as vasculitis without assessment."
+          ],
+          "sourceIds": [
+            "rheum-ritux"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rheum-sle",
+      "systemId": "rheumatology",
+      "name": "Systemic lupus erythematosus and lupus nephritis",
+      "aliases": [
+        "SLE",
+        "lupus in pregnancy"
+      ],
+      "overview": "Baseline therapy plus organ-directed immunosuppression; nephritis requires renal/rheumatology assessment.",
+      "approach": [
+        "Hydroxychloroquine is usually continued, including during pregnancy after specialist review.",
+        "Active nephritis in pregnancy needs maternal-fetal medicine; azathioprine/calcineurin inhibitors and steroids may be selected. Mycophenolate and methotrexate are inappropriate in pregnancy.",
+        "Pregnancy care includes consideration of low-dose aspirin before 16 weeks, blood pressure/renal monitoring, and fetal surveillance; active nephritis is not treated with hydroxychloroquine alone."
+      ],
+      "redFlags": [
+        "Rising creatinine, severe hypertension, CNS disease or pulmonary haemorrhage requires urgent admission."
+      ],
+      "sourceIds": [
+        "rheum-lupus",
+        "rheum-hcq",
+        "rheum-kdigo-ln"
+      ],
+      "regimens": [
+        {
+          "drugId": "hydroxychloroquine",
+          "role": "Baseline SLE therapy",
+          "dose": "Target about 5 mg/kg actual body weight/day, usually 200–400 mg/day, individualized for retinal/flare risk.",
+          "route": "Oral with food",
+          "frequency": "Once daily or divided twice daily",
+          "duration": "Long term with retinal surveillance",
+          "maxDose": "Usually 400 mg/day; weight and renal function may require lower dosing",
+          "notes": [
+            "Guideline weight-based target differs from older product-label ideal-weight wording."
+          ],
+          "sourceIds": [
+            "rheum-lupus",
+            "rheum-hcq"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rheum-ra",
+      "systemId": "rheumatology",
+      "name": "Rheumatoid arthritis",
+      "aliases": [
+        "RA",
+        "inflammatory polyarthritis"
+      ],
+      "overview": "Treat to target with a DMARD and rehabilitation; NSAIDs alone do not prevent damage.",
+      "approach": [
+        "Arrange early rheumatology review, baseline infection screening and appropriate vaccination.",
+        "Prescribe folate supplementation per local methotrexate protocol; consider short steroid bridging or alternative DMARDs when needed."
+      ],
+      "redFlags": [
+        "Painful red eye or reduced vision requires urgent ophthalmology; new infection may require withholding therapy."
+      ],
+      "sourceIds": [
+        "rheum-mtx"
+      ],
+      "regimens": [
+        {
+          "drugId": "methotrexate",
+          "role": "Conventional first-line DMARD when suitable",
+          "dose": "Start 7.5–15 mg ONCE WEEKLY; titrate with laboratory review.",
+          "route": "Oral; SC alternative requires appropriate product",
+          "frequency": "ONCE WEEKLY on one named day",
+          "duration": "Long term; reassess disease activity and toxicity regularly",
+          "maxDose": "25 mg/week for the cited Orion product; other products may specify lower limits",
+          "notes": [
+            "Never prescribe this rheumatology regimen daily."
+          ],
+          "sourceIds": [
+            "rheum-mtx"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hem-g6pd-haemolysis",
+      "systemId": "hematology",
+      "name": "G6PD deficiency with acute haemolysis",
+      "aliases": [
+        "G6PD",
+        "primaquine haemolysis"
+      ],
+      "overview": "Remove the oxidant trigger and assess anaemia, haemolysis and renal injury.",
+      "approach": [
+        "Stop the culprit drug; treat infection with a G6PD-compatible medicine if present.",
+        "Crossmatch and transfuse when clinically indicated; monitor Hb, bilirubin, creatinine and urine output."
+      ],
+      "redFlags": [
+        "Syncope, chest pain, severe dyspnoea or oliguria requires urgent admission."
+      ],
+      "sourceIds": [
+        "hem-g6pd"
+      ],
+      "regimens": [],
+      "nonDrugManagement": "There is no antidote or routine steroid regimen. Trigger avoidance, supportive care and indicated transfusion are central."
+    },
+    {
+      "id": "rheum-osteonecrosis",
+      "systemId": "rheumatology",
+      "name": "Osteonecrosis of the femoral head",
+      "aliases": [
+        "avascular necrosis",
+        "AVN"
+      ],
+      "overview": "Early orthopaedic staging determines whether joint-preserving surgery is possible.",
+      "approach": [
+        "Reduce loading with walking aids and provide individualized analgesia.",
+        "Review steroid exposure without abrupt withdrawal; core decompression may help before collapse; replacement is often needed after collapse."
+      ],
+      "redFlags": [
+        "Sudden inability to bear weight or fever requires reassessment for fracture/infection."
+      ],
+      "sourceIds": [
+        "rheum-osteonecrosis"
+      ],
+      "regimens": [],
+      "nonDrugManagement": "No standard medicine reverses established femoral-head necrosis; treatment is primarily orthopaedic and rehabilitative."
+    },
+    {
+      "id": "rheum-fibromyalgia",
+      "systemId": "rheumatology",
+      "name": "Fibromyalgia",
+      "aliases": [
+        "widespread pain syndrome"
+      ],
+      "overview": "Use education, paced exercise, sleep interventions and psychological therapy; medicine is an adjunct.",
+      "approach": [
+        "Set functional goals and review any trial for benefit/adverse effects.",
+        "Avoid routine opioids and immunosuppression for fibromyalgia itself."
+      ],
+      "redFlags": [
+        "Objective weakness, inflammatory signs or focal neurological deficits warrant investigation for another disorder."
+      ],
+      "sourceIds": [
+        "rheum-duloxetine"
+      ],
+      "regimens": [
+        {
+          "drugId": "duloxetine",
+          "role": "Persistent pain option",
+          "dose": "30 mg daily for 1 week, then 60 mg daily if needed and tolerated.",
+          "route": "Oral delayed-release capsule",
+          "frequency": "Once daily",
+          "duration": "Review response after an adequate trial; taper if stopping",
+          "maxDose": "60 mg/day for fibromyalgia; higher doses add toxicity without demonstrated benefit",
+          "notes": [],
+          "sourceIds": [
+            "rheum-duloxetine"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rheum-aps",
+      "systemId": "rheumatology",
+      "name": "Thrombotic antiphospholipid syndrome",
+      "aliases": [
+        "APS",
+        "recurrent DVT"
+      ],
+      "overview": "Confirm thrombosis and persistent antibodies; choose anticoagulation for event type and pregnancy status.",
+      "approach": [
+        "Acute venous thrombosis requires therapeutic heparin followed by a vitamin K antagonist when appropriate.",
+        "Avoid rivaroxaban in triple-positive APS; arterial/recurrent events need specialist target decisions."
+      ],
+      "redFlags": [
+        "Suspected PE, stroke or catastrophic APS needs urgent hospital care."
+      ],
+      "sourceIds": [
+        "rheum-aps",
+        "rheum-enoxaparin"
+      ],
+      "regimens": [
+        {
+          "drugId": "enoxaparin",
+          "role": "Acute DVT/PE treatment while initiating long-term therapy",
+          "dose": "1 mg/kg per dose using actual body weight; CrCl 15–30 mL/min: 1 mg/kg once daily.",
+          "route": "Subcutaneous",
+          "frequency": "Every 12 hours if renal function permits",
+          "duration": "Bridge according to anticoagulation protocol until VKA is therapeutic",
+          "maxDose": "Weight-based; no universal fixed maximum",
+          "notes": [],
+          "sourceIds": [
+            "rheum-enoxaparin",
+            "rheum-aps"
+          ]
+        },
+        {
+          "drugId": "warfarin",
+          "role": "Secondary prevention after venous thrombosis",
+          "dose": "Individualized daily dose titrated to INR 2–3; use a validated initiation/bridging protocol.",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "Often long term after unprovoked thrombotic APS; specialist review",
+          "maxDose": "No fixed mg maximum; INR-guided",
+          "notes": [
+            "Not the routine APS anticoagulant during pregnancy."
+          ],
+          "sourceIds": [
+            "rheum-aps"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rheum-cryoglobulinemia",
+      "systemId": "rheumatology",
+      "name": "Cryoglobulinaemic vasculitis with Sjogren syndrome",
+      "aliases": [
+        "mixed cryoglobulinaemia",
+        "Sjogren vasculitis",
+        "sicca"
+      ],
+      "overview": "Identify underlying autoimmune disease, viral infection or B-cell malignancy before choosing therapy.",
+      "approach": [
+        "Provide sicca care and assess urine, renal function, neuropathy and skin injury.",
+        "Treat HCV if present; severe refractory systemic Sjogren disease may warrant off-label rituximab with specialist glucocorticoid/plasma-exchange planning."
+      ],
+      "redFlags": [
+        "Glomerulonephritis, pulmonary haemorrhage, neuropathic progression or digital ischaemia needs urgent specialist care."
+      ],
+      "sourceIds": [
+        "rheum-sjogren"
+      ],
+      "regimens": [],
+      "nonDrugManagement": "No single regimen fits all cryoglobulin types and organ patterns. Rheumatology/haematology chooses immunotherapy and plasma exchange; do not extrapolate an oncology rituximab schedule without a disease-specific plan."
+    },
+    {
+      "id": "rheum-systemic-sclerosis",
+      "systemId": "rheumatology",
+      "name": "Systemic sclerosis",
+      "aliases": [
+        "CREST",
+        "scleroderma",
+        "Raynaud phenomenon"
+      ],
+      "overview": "Treat each involved organ and screen for pulmonary vascular/interstitial disease.",
+      "approach": [
+        "Warmth/smoking cessation support digital perfusion; reflux needs acid suppression and lifestyle care.",
+        "Digital ulcers, ILD and PAH need specialist therapy; renal crisis requires urgent ACE-inhibitor treatment."
+      ],
+      "redFlags": [
+        "New hypertension/AKI, critical digital ischaemia or worsening breathlessness is urgent."
+      ],
+      "sourceIds": [
+        "rheum-ssc",
+        "rheum-nifedipine",
+        "omeprazole-label"
+      ],
+      "regimens": [
+        {
+          "drugId": "nifedipine-mr",
+          "role": "Raynaud vasodilation (guideline use; may be off-label for product)",
+          "dose": "Start 10 mg every 12 hours; titrate cautiously according to BP and symptoms.",
+          "route": "Oral modified-release",
+          "frequency": "Every 12 hours",
+          "duration": "Ongoing if beneficial",
+          "maxDose": "80 mg/day is cited product maximum; use lowest effective dose",
+          "notes": [],
+          "sourceIds": [
+            "rheum-ssc",
+            "rheum-nifedipine"
+          ]
+        },
+        {
+          "drugId": "omeprazole",
+          "role": "Associated symptomatic reflux",
+          "dose": "20 mg.",
+          "route": "Oral",
+          "frequency": "Once daily before food",
+          "duration": "Initial 4–8 weeks then reassess; specialist adjustment if refractory",
+          "maxDose": "20 mg/day in this initial regimen",
+          "notes": [
+            "Dysphagia/weight loss requires evaluation, not indefinite empirical escalation."
+          ],
+          "sourceIds": [
+            "omeprazole-label"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hem-polycythaemia-vera",
+      "systemId": "hematology",
+      "name": "Polycythaemia vera",
+      "aliases": [
+        "PV",
+        "polycythemia vera"
+      ],
+      "overview": "Reduce vascular risk with haematocrit control and appropriate antithrombotic/cytoreductive therapy.",
+      "approach": [
+        "Venesection target haematocrit below 45%; manage smoking and cardiovascular risks.",
+        "Cytoreduction selection depends on age, thrombosis, counts and symptoms; assess acquired von Willebrand disease with extreme thrombocytosis."
+      ],
+      "redFlags": [
+        "TIA/stroke, thrombosis or major bleeding warrants urgent assessment."
+      ],
+      "sourceIds": [
+        "hem-pv",
+        "hem-aspirin"
+      ],
+      "regimens": [
+        {
+          "drugId": "aspirin",
+          "role": "Low-dose antiplatelet if no contraindication",
+          "dose": "75–100 mg.",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "Long term with bleeding review",
+          "maxDose": "100 mg/day for this PV regimen",
+          "notes": [
+            "With active bleeding or acquired von Willebrand disease, seek specialist advice before aspirin."
+          ],
+          "sourceIds": [
+            "hem-pv",
+            "hem-aspirin"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hem-aplastic-anaemia",
+      "systemId": "hematology",
+      "name": "Acquired aplastic anaemia",
+      "aliases": [
+        "aplastic anemia",
+        "bone marrow failure"
+      ],
+      "overview": "Severity, age, donor availability and exclusion of inherited disease determine treatment.",
+      "approach": [
+        "Provide indicated red-cell/platelet support, infection prophylaxis and prompt neutropenic-sepsis treatment.",
+        "Severe disease may require matched-donor HSCT or horse ATG plus ciclosporin with eltrombopag; choice and dosing belong to a specialist protocol."
+      ],
+      "redFlags": [
+        "Fever with neutropenia, bleeding or symptomatic severe anaemia requires urgent admission."
+      ],
+      "sourceIds": [
+        "hem-aa"
+      ],
+      "regimens": [],
+      "nonDrugManagement": "Transplant and combination immunosuppression require centre-specific dosing, drug levels, renal/hepatic assessment and infusion monitoring; no universal stand-alone dose schedule is provided."
+    },
+    {
+      "id": "hem-acute-chest",
+      "systemId": "hematology",
+      "name": "Sickle cell acute chest syndrome",
+      "aliases": [
+        "ACS in sickle cell disease"
+      ],
+      "overview": "Potentially rapidly progressive hypoxaemic illness requiring admission.",
+      "approach": [
+        "Give oxygen for hypoxaemia, careful analgesia/fluids and incentive spirometry; involve haematology early.",
+        "Cover typical and atypical bacteria; transfusion or exchange transfusion may be required for progression."
+      ],
+      "redFlags": [
+        "Increasing oxygen need, multilobar infiltrates or falling Hb requires urgent escalation."
+      ],
+      "sourceIds": [
+        "hem-acs",
+        "hem-cap",
+        "hem-ceftriaxone"
+      ],
+      "regimens": [
+        {
+          "drugId": "ceftriaxone",
+          "role": "Typical bacterial coverage example",
+          "dose": "1–2 g.",
+          "route": "IV",
+          "frequency": "Once daily",
+          "duration": "Review daily; usually at least 5 days for accompanying bacterial pneumonia, extend for complications/organism",
+          "maxDose": "2 g/day in this pneumonia regimen",
+          "notes": [
+            "Select local antibiotic protocol; observe for rare immune haemolysis."
+          ],
+          "sourceIds": [
+            "hem-ceftriaxone",
+            "hem-cap",
+            "hem-acs"
+          ]
+        },
+        {
+          "drugId": "azithromycin",
+          "role": "Atypical coverage with a beta-lactam",
+          "dose": "500 mg.",
+          "route": "Oral; IV if enteral route unsuitable under local protocol",
+          "frequency": "Once daily",
+          "duration": "Review at 48–72 hours; pneumonia duration guided by clinical stability and organism",
+          "maxDose": "500 mg/day in this regimen",
+          "notes": [
+            "Check QT interval, potassium and interacting drugs."
+          ],
+          "sourceIds": [
+            "hem-cap",
+            "hem-acs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hem-lead-poisoning",
+      "systemId": "hematology",
+      "name": "Lead poisoning with anaemia",
+      "aliases": [
+        "lead toxicity",
+        "basophilic stippling"
+      ],
+      "overview": "Confirm venous blood lead concentration and eliminate exposure.",
+      "approach": [
+        "Contact toxicology/occupational health; evaluate neurological, renal and haematological effects.",
+        "Chelation depends on concentration, symptoms and pregnancy. Correct proven nutrient deficiency; do not give iron solely because stippling is present."
+      ],
+      "redFlags": [
+        "Encephalopathy, severe colic or rapidly worsening renal function needs urgent admission."
+      ],
+      "sourceIds": [
+        "hem-lead"
+      ],
+      "regimens": [],
+      "nonDrugManagement": "Toxicology selects oral succimer or parenteral chelation according to severity and blood lead concentration. A universal chelation prescription is inappropriate without these details."
+    },
+    {
+      "id": "hem-waldenstrom",
+      "systemId": "hematology",
+      "name": "Waldenstrom macroglobulinaemia",
+      "aliases": [
+        "lymphoplasmacytic lymphoma",
+        "IgM hyperviscosity"
+      ],
+      "overview": "Symptomatic hyperviscosity is an emergency requiring plasma exchange before definitive systemic therapy.",
+      "approach": [
+        "Assess retina, bleeding, neurological status and IgM/viscosity; do not delay emergency apheresis for laboratory confirmation.",
+        "Haematology selects a BTK inhibitor or chemoimmunotherapy; rituximab may initially raise IgM."
+      ],
+      "redFlags": [
+        "Visual loss, confusion, mucosal bleeding or cardiopulmonary compromise requires urgent apheresis assessment."
+      ],
+      "sourceIds": [
+        "hem-zanubrutinib"
+      ],
+      "regimens": [
+        {
+          "drugId": "zanubrutinib",
+          "role": "Systemic option under UK label: previously treated or first-line unsuitable for chemoimmunotherapy",
+          "dose": "160 mg twice daily OR 320 mg once daily.",
+          "route": "Oral",
+          "frequency": "Twice daily or once daily",
+          "duration": "Until progression or unacceptable toxicity",
+          "maxDose": "320 mg/day; reduce for interactions, severe hepatic disease or toxicity per label",
+          "notes": [
+            "Does not replace urgent plasma exchange for symptomatic hyperviscosity."
+          ],
+          "sourceIds": [
+            "hem-zanubrutinib"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hem-myeloma",
+      "systemId": "hematology",
+      "name": "Multiple myeloma",
+      "aliases": [
+        "plasma cell myeloma",
+        "myeloma hypercalcaemia"
+      ],
+      "overview": "Systemic therapy depends on fitness, cytogenetics, renal function and transplant eligibility.",
+      "approach": [
+        "Urgent haematology assessment; protect renal function and evaluate bone/spinal complications.",
+        "The regimen below treats tumour-induced hypercalcaemia, not the plasma-cell malignancy; anti-myeloma combinations require a full specialist protocol."
+      ],
+      "redFlags": [
+        "Cord-compression symptoms, severe hypercalcaemia, sepsis or acute kidney injury require urgent care."
+      ],
+      "sourceIds": [
+        "hem-zoledronate"
+      ],
+      "regimens": [
+        {
+          "drugId": "zoledronic-acid",
+          "role": "Tumour-induced hypercalcaemia with corrected calcium at least 3.0 mmol/L",
+          "dose": "4 mg after assessment of hydration and renal risk.",
+          "route": "IV infusion over at least 15 minutes",
+          "frequency": "Single dose",
+          "duration": "Reassess calcium and clinical response before considering further therapy",
+          "maxDose": "4 mg per infusion for this indication",
+          "notes": [
+            "Severe renal impairment requires an explicit specialist risk-benefit decision; chronic bone-protection dosing uses separate renal reductions."
+          ],
+          "sourceIds": [
+            "hem-zoledronate"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hem-tumour-lysis",
+      "systemId": "hematology",
+      "name": "Tumour lysis syndrome",
+      "aliases": [
+        "TLS",
+        "tumor lysis syndrome"
+      ],
+      "overview": "Critical electrolyte/urate disturbance requires haematology, renal and often intensive care.",
+      "approach": [
+        "Monitor ECG, potassium, phosphate, calcium, urate and renal function frequently; give carefully monitored hydration.",
+        "Treat hyperkalaemia immediately; renal replacement may be necessary. Rasburicase does not correct every TLS abnormality."
+      ],
+      "redFlags": [
+        "Arrhythmia, seizure, oliguria or fluid overload requires emergency escalation."
+      ],
+      "sourceIds": [
+        "hem-tls"
+      ],
+      "regimens": [
+        {
+          "drugId": "rasburicase",
+          "role": "Rapid urate reduction when appropriate",
+          "dose": "0.2 mg/kg.",
+          "route": "IV infusion over 30 minutes",
+          "frequency": "Once daily",
+          "duration": "Up to 7 days under the cited UK label; actual duration guided by urate/clinical response",
+          "maxDose": "0.2 mg/kg/day in this regimen",
+          "notes": [
+            "Contraindicated in G6PD deficiency. Obtain appropriate screening before use; chill urate samples to avoid falsely low results."
+          ],
+          "sourceIds": [
+            "hem-tls"
+          ]
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "asset": "toacs-endocrinology.json",
+      "stationId": "SV-TOACS-ENDO-008",
+      "conditionIds": [
+        "endo-dka"
+      ]
+    },
+    {
+      "asset": "toacs-endocrinology.json",
+      "stationId": "SV-TOACS-ENDO-009",
+      "conditionIds": [
+        "endo-hhs"
+      ]
+    },
+    {
+      "asset": "toacs-endocrinology.json",
+      "stationId": "SV-TOACS-ENDO-001",
+      "conditionIds": [
+        "endo-adrenal-crisis"
+      ]
+    },
+    {
+      "asset": "toacs-endocrinology.json",
+      "stationId": "SV-TOACS-ENDO-007",
+      "conditionIds": [
+        "endo-central-di"
+      ]
+    },
+    {
+      "asset": "toacs-endocrinology.json",
+      "stationId": "SV-TOACS-ENDO-003",
+      "conditionIds": [
+        "endo-porphyria"
+      ]
+    },
+    {
+      "asset": "toacs-endocrinology.json",
+      "stationId": "SV-TOACS-ENDO-004",
+      "conditionIds": [
+        "endo-pheochromocytoma"
+      ]
+    },
+    {
+      "asset": "toacs-endocrinology.json",
+      "stationId": "SV-TOACS-ENDO-002",
+      "conditionIds": [
+        "endo-carcinoid"
+      ]
+    },
+    {
+      "asset": "toacs-endocrinology.json",
+      "stationId": "SV-TOACS-ENDO-006",
+      "conditionIds": [
+        "endo-men1"
+      ]
+    },
+    {
+      "asset": "toacs-endocrinology.json",
+      "stationId": "SV-TOACS-ENDO-005",
+      "conditionIds": [
+        "endo-thyroid-storm"
+      ]
+    },
+    {
+      "asset": "toacs-rheumatology.json",
+      "stationId": "SV-TOACS-RHEUM-001",
+      "conditionIds": [
+        "rheum-still"
+      ]
+    },
+    {
+      "asset": "toacs-rheumatology.json",
+      "stationId": "SV-TOACS-RHEUM-002",
+      "conditionIds": [
+        "rheum-gpa"
+      ]
+    },
+    {
+      "asset": "toacs-rheumatology.json",
+      "stationId": "SV-TOACS-RHEUM-003",
+      "conditionIds": [
+        "rheum-sle"
+      ]
+    },
+    {
+      "asset": "toacs-rheumatology.json",
+      "stationId": "SV-TOACS-RHEUM-004",
+      "conditionIds": [
+        "rheum-ra"
+      ]
+    },
+    {
+      "asset": "toacs-rheumatology.json",
+      "stationId": "SV-TOACS-RHEUM-005",
+      "conditionIds": [
+        "hem-g6pd-haemolysis"
+      ]
+    },
+    {
+      "asset": "toacs-rheumatology.json",
+      "stationId": "SV-TOACS-RHEUM-006",
+      "conditionIds": [
+        "rheum-osteonecrosis"
+      ]
+    },
+    {
+      "asset": "toacs-rheumatology.json",
+      "stationId": "SV-TOACS-RHEUM-007",
+      "conditionIds": [
+        "rheum-fibromyalgia"
+      ]
+    },
+    {
+      "asset": "toacs-rheumatology.json",
+      "stationId": "SV-TOACS-RHEUM-008",
+      "conditionIds": [
+        "rheum-aps"
+      ]
+    },
+    {
+      "asset": "toacs-rheumatology.json",
+      "stationId": "SV-TOACS-RHEUM-009",
+      "conditionIds": [
+        "rheum-cryoglobulinemia"
+      ]
+    },
+    {
+      "asset": "toacs-rheumatology.json",
+      "stationId": "SV-TOACS-RHEUM-010",
+      "conditionIds": [
+        "rheum-systemic-sclerosis"
+      ]
+    },
+    {
+      "asset": "toacs-hematology.json",
+      "stationId": "SV-TOACS-HEM-001",
+      "conditionIds": [
+        "hem-polycythaemia-vera"
+      ]
+    },
+    {
+      "asset": "toacs-hematology.json",
+      "stationId": "SV-TOACS-HEM-002",
+      "conditionIds": [
+        "hem-aplastic-anaemia"
+      ]
+    },
+    {
+      "asset": "toacs-hematology.json",
+      "stationId": "SV-TOACS-HEM-003",
+      "conditionIds": [
+        "hem-acute-chest"
+      ]
+    },
+    {
+      "asset": "toacs-hematology.json",
+      "stationId": "SV-TOACS-HEM-004",
+      "conditionIds": [
+        "hem-lead-poisoning"
+      ]
+    },
+    {
+      "asset": "toacs-hematology.json",
+      "stationId": "SV-TOACS-HEM-005",
+      "conditionIds": [
+        "hem-waldenstrom"
+      ]
+    },
+    {
+      "asset": "toacs-hematology.json",
+      "stationId": "SV-TOACS-HEM-006",
+      "conditionIds": [
+        "hem-myeloma"
+      ]
+    },
+    {
+      "asset": "toacs-hematology.json",
+      "stationId": "SV-TOACS-HEM-007",
+      "conditionIds": [
+        "hem-tumour-lysis"
+      ]
+    }
+  ]
+}

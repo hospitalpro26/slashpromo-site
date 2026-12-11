@@ -1,0 +1,1377 @@
+{
+  "systems": [],
+  "sources": [
+    {
+      "id": "nr-iih",
+      "title": "IIH consensus management guideline (JNNP)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6166610/"
+    },
+    {
+      "id": "nr-acetazolamide",
+      "title": "Acetazolamide 250 mg UK SmPC",
+      "url": "https://www.medicines.org.uk/emc/product/100949/smpc"
+    },
+    {
+      "id": "nr-ivig",
+      "title": "Privigen IV immunoglobulin UK SmPC",
+      "url": "https://www.medicines.org.uk/emc/product/6428/smpc"
+    },
+    {
+      "id": "nr-ms",
+      "title": "NICE NG220: multiple sclerosis management",
+      "url": "https://www.nice.org.uk/guidance/ng220/chapter/Recommendations"
+    },
+    {
+      "id": "nr-methylprednisolone",
+      "title": "Solu-Medrone 1 g UK SmPC",
+      "url": "https://www.medicines.org.uk/emc/product/3066/smpc"
+    },
+    {
+      "id": "nr-hypopp",
+      "title": "GeneReviews: hypokalemic periodic paralysis",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK1338/"
+    },
+    {
+      "id": "nr-stroke",
+      "title": "NICE NG128: acute stroke management",
+      "url": "https://www.nice.org.uk/guidance/ng128/chapter/recommendations"
+    },
+    {
+      "id": "nr-alteplase",
+      "title": "Actilyse UK SmPC: indication-specific thrombolysis",
+      "url": "https://www.medicines.org.uk/emc/product/898/smpc"
+    },
+    {
+      "id": "nr-aspirin",
+      "title": "Aspirin 300 mg UK SmPC: cautions",
+      "url": "https://www.medicines.org.uk/emc/product/8627/smpc"
+    },
+    {
+      "id": "nr-mg",
+      "title": "Guideline for management of myasthenic syndromes",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10752078/"
+    },
+    {
+      "id": "nr-pyridostigmine",
+      "title": "Mestinon 60 mg UK SmPC",
+      "url": "https://www.medicines.org.uk/emc/product/962/smpc"
+    },
+    {
+      "id": "nr-nmosd",
+      "title": "NEMOS recommendations: NMOSD attacks",
+      "url": "https://link.springer.com/article/10.1007/s00415-023-11910-z"
+    },
+    {
+      "id": "nr-mscc",
+      "title": "NICE NG234: metastatic spinal cord compression",
+      "url": "https://www.nice.org.uk/guidance/ng234/chapter/recommendations"
+    },
+    {
+      "id": "nr-b12",
+      "title": "Hydroxocobalamin 1 mg/mL UK SmPC",
+      "url": "https://www.medicines.org.uk/emc/product/100455/smpc"
+    },
+    {
+      "id": "nr-meningitis",
+      "title": "NICE NG240: bacterial meningitis",
+      "url": "https://www.nice.org.uk/guidance/ng240/chapter/Recommendations"
+    },
+    {
+      "id": "nr-meningitis-dose",
+      "title": "Oxford University Hospitals: community-acquired meningitis",
+      "url": "https://ouh.quris.com/hospital-guidelines/adult-antimicrobial-guide/empiric-treatment/central-nervous-system/meningitis-community-acquired/"
+    },
+    {
+      "id": "nr-dex-dose",
+      "title": "NICE evidence review: corticosteroids for bacterial meningitis",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK604108/"
+    },
+    {
+      "id": "nr-dexamethasone",
+      "title": "Dexamethasone injection UK SmPC",
+      "url": "https://www.medicines.org.uk/emc/product/4659/smpc"
+    },
+    {
+      "id": "nr-ceftriaxone",
+      "title": "Ceftriaxone 2 g UK SmPC",
+      "url": "https://www.medicines.org.uk/emc/product/15101/smpc"
+    },
+    {
+      "id": "nr-abscess",
+      "title": "Oxford University Hospitals: community-acquired brain abscess",
+      "url": "https://ouh.quris.com/hospital-guidelines/adult-antimicrobial-guide/empiric-treatment/central-nervous-system/community-acquired-brain-abscess/"
+    },
+    {
+      "id": "nr-metronidazole",
+      "title": "Metronidazole IV UK SmPC",
+      "url": "https://www.medicines.org.uk/emc/product/1842/smpc"
+    },
+    {
+      "id": "nr-sodium",
+      "title": "European endocrine/renal guideline: hyponatraemia",
+      "url": "https://academic.oup.com/ejendo/article/170/3/G1/6668028"
+    },
+    {
+      "id": "nr-tolvaptan",
+      "title": "Jinarc UK SmPC: ADPKD formulation and monitoring",
+      "url": "https://www.medicines.org.uk/emc/product/6847/smpc"
+    },
+    {
+      "id": "nr-ckd",
+      "title": "KDIGO 2024 CKD guideline executive summary",
+      "url": "https://kdigo.org/wp-content/uploads/2017/02/KDIGO-2024-CKD-Guideline-Executive-Summary.pdf"
+    },
+    {
+      "id": "nr-aki",
+      "title": "NICE NG148: acute kidney injury",
+      "url": "https://www.nice.org.uk/guidance/ng148/chapter/Recommendations"
+    },
+    {
+      "id": "nr-hivan",
+      "title": "HIVMA/IDSA: kidney disease in HIV",
+      "url": "https://www.idsociety.org/practice-guideline/chronic-kidney-disease-in-hiv"
+    },
+    {
+      "id": "nr-furosemide",
+      "title": "Furosemide 10 mg/mL UK SmPC",
+      "url": "https://www.medicines.org.uk/emc/product/101893/smpc"
+    },
+    {
+      "id": "nr-ras",
+      "title": "AHA scientific statement: renovascular disease",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11731842/"
+    },
+    {
+      "id": "nr-gbs-consensus",
+      "title": "GBS consensus guideline: treatment and Miller Fisher syndrome",
+      "url": "https://www.nature.com/articles/s41582-019-0250-9"
+    }
+  ],
+  "drugs": [
+    {
+      "id": "acetazolamide",
+      "name": "Acetazolamide",
+      "drugClass": "Carbonic anhydrase inhibitor",
+      "summary": "Reduces CSF production; IIH use is specialist-directed and off label.",
+      "contraindications": "Avoid with marked renal/hepatic disease, depressed sodium/potassium, hyperchloraemic acidosis or sulfonamide hypersensitivity.",
+      "interactions": "High-dose aspirin can cause severe acidosis; other carbonic anhydrase inhibitors increase toxicity; lithium levels may fall.",
+      "renal": "Renally cleared; avoid marked impairment and obtain a renal dosing plan.",
+      "hepatic": "Avoid significant liver disease/cirrhosis because encephalopathy may worsen.",
+      "pregnancy": "Avoid routine use in pregnancy, particularly the first trimester; specialist risk–benefit discussion required.",
+      "monitoring": "Visual fields, papilloedema, renal function, bicarbonate, sodium/potassium, blood count, rash and renal stones.",
+      "sourceIds": [
+        "nr-acetazolamide",
+        "nr-iih"
+      ]
+    },
+    {
+      "id": "immunoglobulin-iv",
+      "name": "Immunoglobulin (IVIG)",
+      "drugClass": "Human normal immunoglobulin",
+      "summary": "Immunomodulation in selected acute neurological disease.",
+      "contraindications": "Previous severe immunoglobulin reaction; consider anti-IgA-associated anaphylaxis; product-specific contraindications apply.",
+      "interactions": "Can reduce live-vaccine effectiveness; avoid concurrent nephrotoxins where possible.",
+      "renal": "AKI risk: assess hydration and creatinine, use product-specific minimum practical infusion rate.",
+      "hepatic": "No routine adjustment established; individualize if volume-sensitive.",
+      "pregnancy": "May be used when indicated after specialist assessment; check the chosen product.",
+      "monitoring": "Infusion reactions, urine output/creatinine, thrombosis, haemolysis, fluid overload and aseptic meningitis.",
+      "sourceIds": [
+        "nr-ivig"
+      ]
+    },
+    {
+      "id": "methylprednisolone",
+      "name": "Methylprednisolone",
+      "drugClass": "Systemic glucocorticoid",
+      "summary": "Short high-dose courses suppress acute CNS inflammation; disease-specific selection is essential.",
+      "contraindications": "Untreated systemic infection unless appropriate antimicrobial treatment accompanies steroids; live vaccines at immunosuppressive doses.",
+      "interactions": "CYP3A inhibitors/inducers change exposure; NSAIDs increase GI risk; glucose-lowering therapy may need adjustment.",
+      "renal": "No routine dose adjustment; monitor blood pressure, fluid balance and electrolytes.",
+      "hepatic": "Cirrhosis can increase steroid effects; monitor for liver injury after pulse treatment.",
+      "pregnancy": "Specialist use when maternal benefit justifies risk; consider glucose and fetal effects.",
+      "monitoring": "Glucose, BP, potassium, infection, mood/psychosis; cardiac observation during high-dose IV administration.",
+      "sourceIds": [
+        "nr-methylprednisolone"
+      ]
+    },
+    {
+      "id": "potassium-chloride",
+      "name": "Potassium chloride",
+      "drugClass": "Electrolyte replacement",
+      "summary": "Corrects documented hypokalaemia; redistribution syndromes require cautious replacement.",
+      "contraindications": "Hyperkalaemia, significant impairment of potassium excretion or unassessed oliguria; never give IV concentrate undiluted.",
+      "interactions": "ACE inhibitors, ARBs, potassium-sparing diuretics and trimethoprim increase hyperkalaemia risk.",
+      "renal": "Reduce or withhold supplementation according to urine output and repeated potassium; obtain specialist advice in AKI/CKD.",
+      "hepatic": "No fixed hepatic adjustment; renal function and acid–base status determine safety.",
+      "pregnancy": "Use for confirmed deficiency under monitoring; maternal potassium must remain within target.",
+      "monitoring": "ECG, frequent potassium, magnesium, renal function and rebound hyperkalaemia after recovery.",
+      "sourceIds": [
+        "nr-hypopp"
+      ]
+    },
+    {
+      "id": "aspirin",
+      "name": "Aspirin",
+      "drugClass": "Antiplatelet salicylate",
+      "summary": "Antiplatelet treatment selected according to stroke/cardiovascular indication.",
+      "contraindications": "Active bleeding, intracranial haemorrhage, aspirin hypersensitivity or aspirin-induced bronchospasm; active peptic ulcer.",
+      "interactions": "Anticoagulants, other antiplatelets, NSAIDs and steroids increase bleeding; methotrexate toxicity may increase.",
+      "renal": "Caution in CKD; avoid severe impairment according to product information.",
+      "hepatic": "Avoid severe hepatic failure or bleeding diathesis.",
+      "pregnancy": "Dose- and indication-specific assessment; avoid the 300 mg regimen in late pregnancy without specialist direction.",
+      "monitoring": "GI/intracranial bleeding, haemoglobin, allergy and renal function.",
+      "sourceIds": [
+        "nr-aspirin"
+      ]
+    },
+    {
+      "id": "alteplase",
+      "name": "Alteplase",
+      "drugClass": "Fibrinolytic",
+      "summary": "Time-critical thrombolysis; dose and exclusions differ between stroke, MI and PE.",
+      "contraindications": "Intracranial bleeding, active major bleeding, uncontrolled severe hypertension and other stroke-thrombolysis exclusions; use the full checklist.",
+      "interactions": "Anticoagulants/antiplatelets increase bleeding; ACE inhibitors may increase angioedema risk.",
+      "renal": "No standard renal adjustment; renal failure may alter bleeding risk and concomitant anticoagulant clearance.",
+      "hepatic": "Severe hepatic disease/coagulopathy may preclude use.",
+      "pregnancy": "Emergency specialist risk–benefit assessment; not a routine pregnancy regimen.",
+      "monitoring": "BP, neurological status, bleeding and airway angioedema in a stroke unit with repeat brain imaging.",
+      "sourceIds": [
+        "nr-alteplase"
+      ]
+    },
+    {
+      "id": "pyridostigmine",
+      "name": "Pyridostigmine",
+      "drugClass": "Acetylcholinesterase inhibitor",
+      "summary": "Symptomatic treatment of myasthenia; not sufficient for respiratory crisis.",
+      "contraindications": "Mechanical gastrointestinal/urinary obstruction; caution with asthma, bradycardia and conduction disease.",
+      "interactions": "Neuromuscular blockers, aminoglycosides and medicines that impair neuromuscular transmission need specialist review.",
+      "renal": "Renally excreted; lower doses may be required, titrated to effect.",
+      "hepatic": "No established fixed reduction; titrate clinically.",
+      "pregnancy": "Commonly used in MG pregnancy under specialist care; avoid unsupervised dose changes.",
+      "monitoring": "Bulbar/respiratory function, pulse, diarrhoea, sweating, fasciculation and cholinergic weakness.",
+      "sourceIds": [
+        "nr-pyridostigmine"
+      ]
+    },
+    {
+      "id": "hydroxocobalamin",
+      "name": "Hydroxocobalamin",
+      "drugClass": "Vitamin B12 replacement",
+      "summary": "Parenteral replacement for B12 deficiency with neurological involvement.",
+      "contraindications": "Known hypersensitivity, including cobalt allergy; evaluate rather than treating unexplained anaemia blindly.",
+      "interactions": "Chloramphenicol can blunt haematological response; folate alone may mask B12 deficiency.",
+      "renal": "No routine replacement-dose adjustment specified; assess underlying disease.",
+      "hepatic": "No routine replacement-dose adjustment specified.",
+      "pregnancy": "Treat confirmed deficiency in pregnancy; assess the cause and ongoing replacement needs.",
+      "monitoring": "Neurological recovery, CBC/reticulocytes and potassium during brisk haematological response.",
+      "sourceIds": [
+        "nr-b12"
+      ]
+    },
+    {
+      "id": "ceftriaxone",
+      "name": "Ceftriaxone",
+      "drugClass": "Third-generation cephalosporin",
+      "summary": "Parenteral antibacterial; CNS infections require high-dose indication-specific regimens.",
+      "contraindications": "Cephalosporin allergy or severe immediate beta-lactam hypersensitivity; never use lidocaine-reconstituted solution intravenously.",
+      "interactions": "Do not mix or simultaneously infuse with calcium-containing IV solutions; monitor anticoagulant effect.",
+      "renal": "Product information limits dose to 2 g/day at CrCl <10 mL/min; high-dose CNS infection needs infection/pharmacy advice.",
+      "hepatic": "No routine adjustment in mild/moderate isolated impairment; monitor closely with combined severe renal/hepatic dysfunction.",
+      "pregnancy": "Use when clinically indicated after maternal/fetal assessment.",
+      "monitoring": "Clinical response/cultures, CBC, renal/liver tests, diarrhoea, biliary complications and encephalopathy.",
+      "sourceIds": [
+        "nr-ceftriaxone"
+      ]
+    },
+    {
+      "id": "dexamethasone",
+      "name": "Dexamethasone",
+      "drugClass": "Systemic glucocorticoid",
+      "summary": "Disease-specific adjunct; formulations can express strength as base or phosphate.",
+      "contraindications": "Untreated systemic infection without appropriate anti-infective treatment; hypersensitivity to product/excipients.",
+      "interactions": "CYP3A interactions, NSAID bleeding risk, glucose-lowering therapy and live vaccines require review.",
+      "renal": "Monitor fluid balance, glucose and electrolytes; no standard fixed renal reduction.",
+      "hepatic": "Effects may be enhanced in cirrhosis; formulation excipients also matter.",
+      "pregnancy": "Use when benefit warrants risk; specialist assessment with prolonged/repeated courses.",
+      "monitoring": "Glucose, BP, mood, infection, GI complications and adrenal suppression if prolonged.",
+      "sourceIds": [
+        "nr-dexamethasone"
+      ]
+    },
+    {
+      "id": "metronidazole",
+      "name": "Metronidazole",
+      "drugClass": "Nitroimidazole antibacterial",
+      "summary": "Anaerobic component of selected combination regimens.",
+      "contraindications": "Hypersensitivity; specialist assessment in Cockayne syndrome or significant neurological toxicity.",
+      "interactions": "Avoid alcohol during and for 72 hours after treatment; potentiates warfarin; lithium/disulfiram interactions.",
+      "renal": "Review in severe failure/dialysis because metabolites accumulate and dialysis removes drug.",
+      "hepatic": "Reduce dose in severe dysfunction; monitor neurotoxicity and liver tests.",
+      "pregnancy": "Use when indicated after assessment; breastfeeding advice depends on regimen/product.",
+      "monitoring": "Neuropathy/ataxia, CBC with prolonged use, liver tests and INR with warfarin.",
+      "sourceIds": [
+        "nr-metronidazole"
+      ]
+    },
+    {
+      "id": "sodium-chloride-hypertonic",
+      "name": "Sodium chloride 3%",
+      "drugClass": "Hypertonic electrolyte solution",
+      "summary": "Emergency treatment of severe symptomatic hypotonic hyponatraemia under close monitoring.",
+      "contraindications": "Not a routine maintenance fluid; avoid uncontrolled correction or use without sodium monitoring.",
+      "interactions": "Other sodium-raising treatments, potassium replacement and spontaneous water diuresis can accelerate correction.",
+      "renal": "Renal failure or fluid overload requires nephrology-directed dosing and fluid assessment.",
+      "hepatic": "Advanced liver disease increases osmotic demyelination risk; use a stricter correction limit.",
+      "pregnancy": "Treat life-threatening maternal hyponatraemia with specialist monitoring.",
+      "monitoring": "Serum sodium after each bolus then every 2–4 hours during active correction, urine output, neurological status and fluid balance.",
+      "sourceIds": [
+        "nr-sodium"
+      ]
+    },
+    {
+      "id": "tolvaptan",
+      "name": "Tolvaptan",
+      "drugClass": "Vasopressin V2 receptor antagonist",
+      "summary": "Selected rapidly progressive ADPKD; ADPKD dosing differs from hyponatraemia products.",
+      "contraindications": "Anuria, volume depletion, hypernatraemia, inability to sense/respond to thirst, significant liver injury or pregnancy/breastfeeding.",
+      "interactions": "CYP3A inhibitors require major dose changes; avoid grapefruit and strong inducers.",
+      "renal": "Specialist selection by progression risk and eGFR; discontinue if progressing to CKD stage 5 per cited label.",
+      "hepatic": "Baseline ALT/AST/bilirubin; monthly for 18 months then every 3 months; stop and assess symptoms of liver injury.",
+      "pregnancy": "Contraindicated during pregnancy and breastfeeding; effective contraception required.",
+      "monitoring": "Hydration, thirst/polyuria, sodium, renal function, weight and scheduled liver tests.",
+      "sourceIds": [
+        "nr-tolvaptan"
+      ]
+    },
+    {
+      "id": "furosemide",
+      "name": "Furosemide",
+      "drugClass": "Loop diuretic",
+      "summary": "Relieves fluid overload; does not reverse intrinsic AKI.",
+      "contraindications": "Hypovolaemia, severe electrolyte depletion, anuria unresponsive to furosemide; assess hypotension and obstruction.",
+      "interactions": "NSAIDs reduce effect/increase AKI risk; aminoglycosides increase ototoxicity; hypokalaemia increases digoxin toxicity.",
+      "renal": "Higher doses may be needed in CKD; monitor response rather than repeat blindly. Slow IV rate further in severe failure.",
+      "hepatic": "Cautious titration to avoid hypokalaemia, dehydration and encephalopathy.",
+      "pregnancy": "Use only for clear maternal indication with monitoring, not normal pregnancy oedema.",
+      "monitoring": "Weight, urine output, BP, creatinine, sodium/potassium/magnesium, hearing at high/rapid IV doses.",
+      "sourceIds": [
+        "nr-furosemide"
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "id": "neuro-iih",
+      "systemId": "neurology",
+      "name": "Idiopathic intracranial hypertension",
+      "aliases": [
+        "IIH",
+        "pseudotumour cerebri"
+      ],
+      "overview": "Protect vision while reducing intracranial pressure after excluding secondary causes.",
+      "approach": [
+        "Weight management is disease modifying. Document visual fields and optic discs; exclude venous thrombosis.",
+        "Urgent neuro-ophthalmology review if vision deteriorates; surgery may be needed despite medicines."
+      ],
+      "redFlags": [
+        "Rapid visual loss requires urgent surgical assessment."
+      ],
+      "sourceIds": [
+        "nr-iih",
+        "nr-acetazolamide"
+      ],
+      "regimens": [
+        {
+          "drugId": "acetazolamide",
+          "role": "First-line medication when appropriate",
+          "dose": "Start 250–500 mg; titrate to tolerance and visual response.",
+          "route": "Oral",
+          "frequency": "Twice daily initially",
+          "duration": "Review visual function and tolerability during titration; ongoing duration individualized",
+          "maxDose": "Up to 4 g/day in the IIH trial; many tolerate substantially less.",
+          "notes": [
+            "Off-label IIH use; avoid a fixed high-dose target."
+          ],
+          "sourceIds": [
+            "nr-iih",
+            "nr-acetazolamide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neuro-gbs",
+      "systemId": "neurology",
+      "name": "Guillain–Barré syndrome / Miller Fisher overlap",
+      "aliases": [
+        "GBS",
+        "AIDP",
+        "AMAN"
+      ],
+      "overview": "Rapidly progressive immune neuropathy requiring respiratory and autonomic assessment.",
+      "approach": [
+        "Admit progressive disease; monitor vital capacity, swallowing, ECG and autonomic instability.",
+        "IVIG or plasma exchange is chosen for disabling/progressive GBS. Steroids alone are ineffective."
+      ],
+      "redFlags": [
+        "Bulbar weakness, reduced respiratory capacity or arrhythmia requires intensive care."
+      ],
+      "sourceIds": [
+        "nr-ivig",
+        "nr-gbs-consensus"
+      ],
+      "regimens": [
+        {
+          "drugId": "immunoglobulin-iv",
+          "role": "Immunotherapy for significant GBS or Miller Fisher with GBS overlap",
+          "dose": "0.4 g/kg per day using the approved institutional dosing weight.",
+          "route": "IV infusion",
+          "frequency": "Once daily",
+          "duration": "5 days",
+          "maxDose": "Total 2 g/kg for this course.",
+          "notes": [
+            "Use product-specific infusion rates; assess thrombotic, renal and volume risks.",
+            "Plasma exchange is an alternative; do not routinely combine sequential treatments."
+          ],
+          "sourceIds": [
+            "nr-ivig"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neuro-miller-fisher",
+      "systemId": "neurology",
+      "name": "Miller Fisher syndrome — isolated",
+      "aliases": [
+        "MFS",
+        "ophthalmoplegia ataxia areflexia"
+      ],
+      "overview": "Often self-limited GBS-spectrum disease; distinguish isolated disease from generalised weakness.",
+      "approach": [
+        "Monitor for bulbar, respiratory or autonomic progression.",
+        "Support mobility, falls prevention and eye symptoms. Escalate to GBS treatment when overlap or significant progression occurs."
+      ],
+      "redFlags": [
+        "New limb or respiratory weakness changes the treatment pathway."
+      ],
+      "sourceIds": [
+        "nr-ivig",
+        "nr-gbs-consensus"
+      ],
+      "regimens": [],
+      "nonDrugManagement": "Isolated stable Miller Fisher syndrome may recover with observation and supportive care; routine IVIG benefit is uncertain. Specialist assessment determines whether the GBS regimen is appropriate."
+    },
+    {
+      "id": "neuro-ms",
+      "systemId": "neurology",
+      "name": "Multiple sclerosis — acute relapse",
+      "aliases": [
+        "MS",
+        "demyelination"
+      ],
+      "overview": "Treat functionally important relapse after excluding infection and pseudo-relapse.",
+      "approach": [
+        "Discuss with an MS specialist. Assess infection, glucose, pregnancy and mental-health risk.",
+        "Disease-modifying treatment and rehabilitation require a separate longitudinal plan."
+      ],
+      "redFlags": [
+        "Severe deficit, inability to walk or self-care warrants admission."
+      ],
+      "sourceIds": [
+        "nr-ms",
+        "nr-methylprednisolone"
+      ],
+      "regimens": [
+        {
+          "drugId": "methylprednisolone",
+          "role": "Oral relapse treatment",
+          "dose": "500 mg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "5 days",
+          "maxDose": "500 mg/day for this regimen.",
+          "notes": [
+            "Not every relapse requires steroids. Do not self-start a stored course."
+          ],
+          "sourceIds": [
+            "nr-ms"
+          ]
+        },
+        {
+          "drugId": "methylprednisolone",
+          "role": "Alternative for severe relapse or oral failure/intolerance",
+          "dose": "1 g infused over at least 30 minutes.",
+          "route": "IV infusion",
+          "frequency": "Once daily",
+          "duration": "3–5 days",
+          "maxDose": "1 g/day for this regimen.",
+          "notes": [
+            "Monitor glucose, BP and mood; do not combine with the oral course routinely."
+          ],
+          "sourceIds": [
+            "nr-ms",
+            "nr-methylprednisolone"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neuro-hypokalaemic-paralysis",
+      "systemId": "neurology",
+      "name": "Hypokalaemic periodic paralysis",
+      "aliases": [
+        "hypokalemic paralysis",
+        "HypoPP"
+      ],
+      "overview": "Confirm low potassium and distinguish redistribution from true potassium depletion.",
+      "approach": [
+        "Check ECG, potassium, magnesium, renal function and thyroid tests.",
+        "Avoid glucose-rich replacement fluids; respiratory weakness or arrhythmia needs a monitored unit."
+      ],
+      "redFlags": [
+        "Rebound hyperkalaemia can occur because total body potassium may be normal."
+      ],
+      "sourceIds": [
+        "nr-hypopp"
+      ],
+      "regimens": [
+        {
+          "drugId": "potassium-chloride",
+          "role": "Acute attack with safe swallowing and preserved potassium excretion",
+          "dose": "Oral immediate-release potassium chloride 1 mmol/kg; reassess potassium/ECG and clinical response before further replacement.",
+          "route": "Oral",
+          "frequency": "Initial dose; a further 0.3 mmol/kg after 30 minutes only if still needed under monitoring",
+          "duration": "Until recovery and potassium correction; observe for rebound",
+          "maxDose": "Do not exceed 200 mmol in 24 hours; this ceiling is not a treatment target.",
+          "notes": [
+            "1 mmol potassium = 1 mEq. Use a lower individualized dose when thyrotoxic redistribution, renal impairment or other hyperkalaemia risks exist.",
+            "IV potassium is reserved for severe cases with a pump and continuous ECG; never an IV bolus."
+          ],
+          "sourceIds": [
+            "nr-hypopp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neuro-ischaemic-stroke",
+      "systemId": "neurology",
+      "name": "Acute ischaemic stroke / lateral medullary infarction",
+      "aliases": [
+        "Wallenberg",
+        "PICA",
+        "posterior circulation stroke"
+      ],
+      "overview": "Activate the stroke pathway; assess onset time, imaging, airway and swallowing.",
+      "approach": [
+        "Consider IV thrombolysis and/or thrombectomy using current stroke-team eligibility criteria.",
+        "Investigate vertebral dissection when appropriate; choose subsequent antithrombotic therapy with the stroke team."
+      ],
+      "redFlags": [
+        "Do not give antiplatelets before excluding haemorrhage; posterior circulation stroke may threaten airway."
+      ],
+      "sourceIds": [
+        "nr-stroke",
+        "nr-alteplase"
+      ],
+      "regimens": [
+        {
+          "drugId": "alteplase",
+          "role": "Eligible acute ischaemic stroke within the licensed treatment window",
+          "dose": "0.9 mg/kg total: 10% as IV bolus, remaining 90% over 60 minutes.",
+          "route": "IV bolus then infusion",
+          "frequency": "One course",
+          "duration": "Start as early as possible, within 4.5 hours of last known well under the cited label",
+          "maxDose": "90 mg total.",
+          "notes": [
+            "Use the formal thrombolysis contraindication checklist. Before treatment, BP must be at or below 185/110 mmHg and controllable; monitor throughout treatment and for 24 hours, treating BP above 180/105 mmHg with the stroke-team IV protocol. Selected extended-window treatment follows specialist imaging protocols.",
+            "Avoid antiplatelets/anticoagulants for the first 24 hours after thrombolysis and until follow-up imaging excludes bleeding."
+          ],
+          "sourceIds": [
+            "nr-alteplase"
+          ]
+        },
+        {
+          "drugId": "aspirin",
+          "role": "Early antiplatelet after haemorrhage excluded and thrombolysis restrictions met",
+          "dose": "300 mg",
+          "route": "Oral; rectal or enteral-tube alternative if swallowing unsafe",
+          "frequency": "Once daily",
+          "duration": "Up to 14 days, then definitive secondary prevention; earlier transition if discharged",
+          "maxDose": "300 mg/day in this regimen.",
+          "notes": [
+            "For the acute dose use an appropriate immediate-release preparation, not an enteric-coated tablet through a tube."
+          ],
+          "sourceIds": [
+            "nr-stroke"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neuro-myasthenia",
+      "systemId": "neurology",
+      "name": "Myasthenia gravis and myasthenic crisis",
+      "aliases": [
+        "MG",
+        "ocular myasthenia"
+      ],
+      "overview": "Symptomatic treatment plus specialist immune therapy according to severity.",
+      "approach": [
+        "Check swallowing and serial respiratory function; crisis requires ICU airway support.",
+        "Evaluate thymoma. Steroids and steroid-sparing treatment need individualized initiation because early worsening can occur."
+      ],
+      "redFlags": [
+        "Avoid medicines that worsen neuromuscular transmission; oral pyridostigmine does not treat respiratory failure."
+      ],
+      "sourceIds": [
+        "nr-pyridostigmine",
+        "nr-mg"
+      ],
+      "regimens": [
+        {
+          "drugId": "pyridostigmine",
+          "role": "Symptomatic treatment in stable MG",
+          "dose": "30–60 mg initially; individual doses may be titrated within the labelled 30–120 mg range.",
+          "route": "Oral",
+          "frequency": "Usually every 3–4 hours while awake, timed before meals/activity",
+          "duration": "Ongoing, titrated to function and adverse effects",
+          "maxDose": "No universal safe maximum; higher total doses require neurologist review.",
+          "notes": [
+            "Reduce dose in renal impairment; excess causes cholinergic weakness and secretions."
+          ],
+          "sourceIds": [
+            "nr-pyridostigmine"
+          ]
+        },
+        {
+          "drugId": "immunoglobulin-iv",
+          "role": "Short-term rescue for significant exacerbation/crisis under ICU/neurology care",
+          "dose": "0.4 g/kg/day",
+          "route": "IV infusion",
+          "frequency": "Once daily",
+          "duration": "5 days; an alternative is 1 g/kg/day for 2 days",
+          "maxDose": "2 g/kg total course.",
+          "notes": [
+            "Plasma exchange is an alternative and may act faster; assess renal/thrombotic risks and product infusion limits."
+          ],
+          "sourceIds": [
+            "nr-mg",
+            "nr-ivig"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neuro-inflammatory-myelitis",
+      "systemId": "neurology",
+      "name": "Acute inflammatory myelitis / NMOSD attack",
+      "aliases": [
+        "transverse myelitis",
+        "NMO",
+        "AQP4"
+      ],
+      "overview": "Urgently exclude compression and infection before attributing myelopathy to inflammation.",
+      "approach": [
+        "MRI spine and targeted brain/CSF/antibody assessment guide cause-specific treatment.",
+        "Early plasma exchange is considered for severe or steroid-unresponsive NMOSD; long-term relapse prevention is specialist-directed."
+      ],
+      "redFlags": [
+        "Urinary retention, rapidly progressive weakness or respiratory involvement requires admission."
+      ],
+      "sourceIds": [
+        "nr-nmosd",
+        "nr-methylprednisolone"
+      ],
+      "regimens": [
+        {
+          "drugId": "methylprednisolone",
+          "role": "Acute confirmed/suspected NMOSD inflammatory attack after specialist assessment",
+          "dose": "1 g over at least 30 minutes.",
+          "route": "IV infusion",
+          "frequency": "Once daily",
+          "duration": "3–5 days, then a specialist-selected oral taper",
+          "maxDose": "1 g/day for the pulse.",
+          "notes": [
+            "Not a treatment for undiagnosed compressive, infective or vascular myelopathy."
+          ],
+          "sourceIds": [
+            "nr-nmosd",
+            "nr-methylprednisolone"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neuro-compressive-myelopathy",
+      "systemId": "neurology",
+      "name": "Acute compressive myelopathy — malignant spinal cord compression",
+      "aliases": [
+        "MSCC",
+        "dorsal myelopathy"
+      ],
+      "overview": "Spinal cord compression needs emergency imaging and definitive treatment; drug selection depends on cause.",
+      "approach": [
+        "Urgent MRI and spinal/oncology assessment; stabilize suspected unstable spine.",
+        "Epidural abscess requires antimicrobials and source control, and spinal TB needs a TB regimen; do not apply malignant-compression steroids automatically to these causes."
+      ],
+      "redFlags": [
+        "New weakness, sensory level or bladder/bowel dysfunction is an emergency."
+      ],
+      "sourceIds": [
+        "nr-mscc"
+      ],
+      "regimens": [
+        {
+          "drugId": "dexamethasone",
+          "role": "Neurological symptoms/signs of metastatic spinal cord compression",
+          "dose": "16 mg as soon as possible.",
+          "route": "Oral or equivalent parenteral dose",
+          "frequency": "Once daily",
+          "duration": "Continue while awaiting surgery/radiotherapy, then taper under the treating team",
+          "maxDose": "16 mg/day in this pathway.",
+          "notes": [
+            "Stop if MSCC is ruled out; monitor glucose and give gastric protection.",
+            "Seek haematology advice before steroids for suspected lymphoma/myeloma without neurological compromise because biopsy yield may be affected."
+          ],
+          "sourceIds": [
+            "nr-mscc"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neuro-b12-myelopathy",
+      "systemId": "neurology",
+      "name": "Vitamin B12 deficiency myeloneuropathy",
+      "aliases": [
+        "subacute combined degeneration",
+        "SACD",
+        "B12 neuropathy"
+      ],
+      "overview": "Neurological B12 deficiency requires prompt replacement and investigation of the cause.",
+      "approach": [
+        "Investigate diet, autoimmune gastritis, malabsorption, medicines and nitrous oxide exposure.",
+        "Do not give folate alone before correcting B12 deficiency."
+      ],
+      "redFlags": [
+        "Progressive cord signs may also need spinal imaging to exclude another cause."
+      ],
+      "sourceIds": [
+        "nr-b12"
+      ],
+      "regimens": [
+        {
+          "drugId": "hydroxocobalamin",
+          "role": "Neurological B12 replacement",
+          "dose": "1 mg (1000 micrograms)",
+          "route": "Intramuscular",
+          "frequency": "Alternate days initially",
+          "duration": "Continue while neurological improvement occurs; maintenance 1 mg every 2–3 months if ongoing cause",
+          "maxDose": "1 mg per injection in this replacement regimen.",
+          "notes": [
+            "Lifelong maintenance is needed for irreversible causes; follow specialist/local neurological maintenance interval."
+          ],
+          "sourceIds": [
+            "nr-b12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neuro-meningitis",
+      "systemId": "neurology",
+      "name": "Acute bacterial meningitis",
+      "aliases": [
+        "meningococcal meningitis",
+        "pneumococcal meningitis"
+      ],
+      "overview": "Immediate hospital treatment; do not delay antibiotics for imaging or unsafe lumbar puncture.",
+      "approach": [
+        "Obtain cultures promptly; tailor therapy to organism, resistance and immune status.",
+        "Add Listeria-active therapy when at risk; add resistant-pneumococcal coverage when indicated by local epidemiology."
+      ],
+      "redFlags": [
+        "Seizure, shock, focal deficit or impaired consciousness requires critical-care assessment."
+      ],
+      "sourceIds": [
+        "nr-meningitis",
+        "nr-meningitis-dose"
+      ],
+      "regimens": [
+        {
+          "drugId": "ceftriaxone",
+          "role": "Empiric core therapy in adults",
+          "dose": "2 g",
+          "route": "IV infusion over at least 30 minutes",
+          "frequency": "Every 12 hours",
+          "duration": "Pathogen-directed, commonly 5–21 days; specialist review determines duration",
+          "maxDose": "4 g/day normally; severe renal impairment requires specialist adjustment.",
+          "notes": [
+            "Does not cover Listeria; assess beta-lactam allergy and local resistance."
+          ],
+          "sourceIds": [
+            "nr-meningitis-dose",
+            "nr-ceftriaxone"
+          ]
+        },
+        {
+          "drugId": "amoxicillin",
+          "role": "Add for Listeria risk, not a substitute for ceftriaxone",
+          "dose": "2 g",
+          "route": "IV",
+          "frequency": "Every 4 hours",
+          "duration": "Stop if Listeria excluded; confirmed infection needs an infection-specialist course",
+          "maxDose": "12 g/day before renal adjustment.",
+          "notes": [
+            "Renally adjust; relevant risks include older age, pregnancy and immunosuppression."
+          ],
+          "sourceIds": [
+            "nr-meningitis-dose"
+          ]
+        },
+        {
+          "drugId": "dexamethasone",
+          "role": "Adjunct when bacterial meningitis strongly suspected",
+          "dose": "10 mg per dose as the guideline regimen; verify whether local injection labelling expresses base or phosphate.",
+          "route": "IV",
+          "frequency": "Every 6 hours",
+          "duration": "Up to 4 days; continue for pneumococcus/H. influenzae, otherwise stop or seek advice",
+          "maxDose": "40 mg/day using the stated guideline dose convention.",
+          "notes": [
+            "Start with/before the first antibiotic if possible, but never delay antibiotics.",
+            "For 3.3 mg/mL dexamethasone-base products, Oxford uses 8.25 mg base per dose; confirm the equivalent volume with pharmacy."
+          ],
+          "sourceIds": [
+            "nr-dex-dose",
+            "nr-meningitis",
+            "nr-meningitis-dose"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neuro-brain-abscess",
+      "systemId": "neurology",
+      "name": "Community-acquired cerebral abscess",
+      "aliases": [
+        "brain abscess"
+      ],
+      "overview": "Urgent neurosurgical/infection assessment with imaging and microbiological source control.",
+      "approach": [
+        "Drain/biopsy when feasible and tailor to culture and source.",
+        "Post-neurosurgical, MRSA, immunocompromised and fungal cases need different/additional therapy."
+      ],
+      "redFlags": [
+        "Avoid lumbar puncture in suspected space-occupying abscess; mass effect can cause herniation."
+      ],
+      "sourceIds": [
+        "nr-abscess"
+      ],
+      "regimens": [
+        {
+          "drugId": "ceftriaxone",
+          "role": "Empiric antibacterial component for community-acquired abscess",
+          "dose": "2 g",
+          "route": "IV",
+          "frequency": "Every 12 hours",
+          "duration": "Specialist course, often 4–6 weeks after adequate source control in the cited protocol; longer when needed",
+          "maxDose": "4 g/day normally; adjust in severe renal dysfunction.",
+          "notes": [
+            "Use together with anaerobic coverage; reassess imaging and cultures."
+          ],
+          "sourceIds": [
+            "nr-abscess",
+            "nr-ceftriaxone"
+          ]
+        },
+        {
+          "drugId": "metronidazole",
+          "role": "Anaerobic component with ceftriaxone",
+          "dose": "500 mg IV or 400 mg orally when enteral treatment is suitable.",
+          "route": "IV infusion or oral",
+          "frequency": "Every 8 hours",
+          "duration": "Alongside specialist abscess regimen; monitor toxicity during prolonged therapy",
+          "maxDose": "1.5 g/day IV or 1.2 g/day orally in this regimen.",
+          "notes": [
+            "Oral conversion and overall duration depend on drainage and response."
+          ],
+          "sourceIds": [
+            "nr-abscess",
+            "nr-metronidazole"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "renal-siadh",
+      "systemId": "nephrology",
+      "name": "SIADH / severe symptomatic hyponatraemia",
+      "aliases": [
+        "hyponatremia",
+        "low sodium"
+      ],
+      "overview": "Treat severe neurological symptoms first, then confirm hypotonicity and determine cause.",
+      "approach": [
+        "Assess volume status, glucose, cortisol, thyroid and urine studies before diagnosing SIADH.",
+        "Stable SIADH usually requires treating the trigger and individualized fluid restriction. Hypovolaemia or shock needs a different fluid strategy."
+      ],
+      "redFlags": [
+        "Seizures, coma or cardiorespiratory compromise needs a monitored emergency pathway."
+      ],
+      "sourceIds": [
+        "nr-sodium"
+      ],
+      "regimens": [
+        {
+          "drugId": "sodium-chloride-hypertonic",
+          "role": "Severe neurological symptoms from hyponatraemia",
+          "dose": "150 mL of 3% sodium chloride over 20 minutes.",
+          "route": "IV infusion",
+          "frequency": "Check sodium and symptoms after each bolus; repeat up to two further boluses only if needed",
+          "duration": "Initial rescue, then individualized monitored correction",
+          "maxDose": "Aim initial rise about 5 mmol/L; do not exceed 10 mmol/L in first 24 hours or 8 mmol/L per subsequent 24 hours.",
+          "notes": [
+            "Use a stricter limit of 8 mmol/L/24 hours in patients at high risk of osmotic demyelination.",
+            "Stop rescue boluses when symptoms improve or target rise achieved; urgent specialist reversal plan if overcorrection occurs."
+          ],
+          "sourceIds": [
+            "nr-sodium"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "renal-ckd",
+      "systemId": "nephrology",
+      "name": "Chronic kidney disease / advanced kidney failure",
+      "aliases": [
+        "CKD",
+        "ESKD",
+        "uraemia"
+      ],
+      "overview": "Reduce progression where possible and manage complications according to stage and patient goals.",
+      "approach": [
+        "Control BP and albuminuria; ACE inhibitor/ARB use requires potassium and creatinine monitoring.",
+        "Assess anaemia/iron, mineral-bone disease, nutrition and cardiovascular risk. Plan dialysis/transplant or conservative care with nephrology."
+      ],
+      "redFlags": [
+        "Refractory pulmonary oedema, hyperkalaemia, acidosis or uraemic complications require urgent kidney-replacement assessment."
+      ],
+      "sourceIds": [
+        "nr-ckd",
+        "nr-aki"
+      ],
+      "regimens": [
+        {
+          "drugId": "empagliflozin",
+          "role": "Kidney-protective option in eligible stable CKD",
+          "dose": "10 mg",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "Ongoing with review; withhold during critical illness/prolonged fasting or surgery",
+          "maxDose": "10 mg/day for kidney protection.",
+          "notes": [
+            "Initiate according to CKD indication, eGFR (generally at least 20) and local label; not a treatment for unstable AKI or dialysis-dependent failure.",
+            "Do not extrapolate to ADPKD or active immunosuppressed glomerular disease without specialist advice."
+          ],
+          "sourceIds": [
+            "nr-ckd",
+            "empagliflozin-label"
+          ]
+        },
+        {
+          "drugId": "furosemide",
+          "role": "Symptomatic fluid overload, when diuresis remains possible",
+          "dose": "20–40 mg IV initially in a loop-naive adult; existing diuretic exposure and CKD may require a different initial dose.",
+          "route": "Slow IV injection/infusion",
+          "frequency": "Reassess urine output, BP and symptoms before repeat/escalation",
+          "duration": "Acute decongestion then oral plan when stable",
+          "maxDose": "IV rate no more than 4 mg/min; no more than 2.5 mg/min with advanced renal failure.",
+          "notes": [
+            "No fixed cumulative dose for all CKD patients; specialist escalation and dialysis assessment if ineffective."
+          ],
+          "sourceIds": [
+            "nr-furosemide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "renal-renovascular",
+      "systemId": "nephrology",
+      "name": "Renal artery stenosis / renovascular hypertension",
+      "aliases": [
+        "RAS",
+        "Pickering syndrome",
+        "flash pulmonary oedema"
+      ],
+      "overview": "Medical vascular-risk management is usual; selected high-risk presentations need revascularization review.",
+      "approach": [
+        "Recurrent flash pulmonary oedema, resistant hypertension or rapidly declining function warrants multidisciplinary assessment.",
+        "ACE inhibitor/ARB use in bilateral disease or a solitary functioning kidney requires close specialist supervision and renal monitoring."
+      ],
+      "redFlags": [
+        "Acute pulmonary oedema requires emergency respiratory/cardiac treatment, not only oral BP tablets."
+      ],
+      "sourceIds": [
+        "nr-ras"
+      ],
+      "regimens": [
+        {
+          "drugId": "amlodipine",
+          "role": "Longer-term BP control as one component of the plan",
+          "dose": "5 mg initially; consider 2.5 mg in frailty or hepatic impairment.",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "Ongoing; titrate to BP and tolerance",
+          "maxDose": "10 mg/day.",
+          "notes": [
+            "This is not the acute hypertensive pulmonary-oedema regimen."
+          ],
+          "sourceIds": [
+            "amlodipine-label"
+          ]
+        },
+        {
+          "drugId": "atorvastatin",
+          "role": "Vascular-risk reduction in atherosclerotic disease when indicated",
+          "dose": "10–80 mg selected according to cardiovascular risk, interactions and tolerability.",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "Ongoing with lipid/liver and clinical review",
+          "maxDose": "80 mg/day.",
+          "notes": [
+            "Assess interactions, particularly with concurrent antiviral therapy."
+          ],
+          "sourceIds": [
+            "atorvastatin-label"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "renal-adpkd",
+      "systemId": "nephrology",
+      "name": "Autosomal dominant polycystic kidney disease",
+      "aliases": [
+        "ADPKD",
+        "adult polycystic kidney"
+      ],
+      "overview": "Control BP and complications; disease-modifying therapy is restricted to suitable progressive disease.",
+      "approach": [
+        "Assess eGFR trajectory and kidney volume/progression risk with nephrology.",
+        "Discuss cyst infection/bleeding, pain and individualized intracranial aneurysm screening."
+      ],
+      "redFlags": [
+        "Thunderclap headache, haematuria with instability or febrile flank pain needs urgent assessment."
+      ],
+      "sourceIds": [
+        "nr-tolvaptan"
+      ],
+      "regimens": [
+        {
+          "drugId": "tolvaptan",
+          "role": "Selected rapidly progressive ADPKD under nephrology supervision",
+          "dose": "Start 45 mg on waking plus 15 mg 8 hours later; titrate at least weekly to 60/30 mg, then 90/30 mg if tolerated.",
+          "route": "Oral",
+          "frequency": "Twice daily split dose; morning at least 30 minutes before food",
+          "duration": "Long term while benefit and safety criteria remain; regular review",
+          "maxDose": "120 mg/day (90 mg + 30 mg).",
+          "notes": [
+            "Maintain access to drinking water and interrupt if unable to drink.",
+            "Monthly liver tests for 18 months, then every 3 months; apply CYP3A interaction reductions."
+          ],
+          "sourceIds": [
+            "nr-tolvaptan"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "renal-hivan",
+      "systemId": "nephrology",
+      "name": "HIV-associated nephropathy / nephrotic syndrome",
+      "aliases": [
+        "HIVAN",
+        "HIV FSGS"
+      ],
+      "overview": "Confirm the renal lesion and promptly establish effective HIV treatment.",
+      "approach": [
+        "ART is central: HIV resistance, hepatitis B, interactions and kidney function determine the complete regimen.",
+        "Biopsy may distinguish collapsing FSGS from other lesions; assess oedema, thrombosis and infection risk."
+      ],
+      "redFlags": [
+        "Rapid deterioration, severe fluid overload or opportunistic infection requires urgent specialist care."
+      ],
+      "sourceIds": [
+        "nr-hivan"
+      ],
+      "regimens": [
+        {
+          "drugId": "losartan",
+          "role": "Proteinuria/BP reduction when appropriate, alongside ART",
+          "dose": "25–50 mg initially according to volume status, BP and tolerance.",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "Ongoing with renal function and potassium review",
+          "maxDose": "100 mg/day.",
+          "notes": [
+            "Avoid in pregnancy, significant hyperkalaemia or unstable AKI; do not combine with an ACE inhibitor.",
+            "This is supportive renal treatment, not antiviral therapy."
+          ],
+          "sourceIds": [
+            "nr-hivan",
+            "losartan-label"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "renal-aki",
+      "systemId": "nephrology",
+      "name": "Acute kidney injury during sepsis",
+      "aliases": [
+        "AKI",
+        "acute tubular injury",
+        "ATN"
+      ],
+      "overview": "Treat the precipitant, restore appropriate perfusion and prevent further renal injury.",
+      "approach": [
+        "Prompt source-directed antibiotics and source control are essential; renal doses must be reassessed as function changes.",
+        "Give crystalloid only according to volume/perfusion assessment, stop avoidable nephrotoxins, exclude obstruction and monitor urine output/electrolytes.",
+        "Loop diuretics are reserved for overload; low-dose dopamine does not treat AKI."
+      ],
+      "redFlags": [
+        "Refractory hyperkalaemia, acidosis, oedema or uraemic complications requires urgent nephrology/critical-care review."
+      ],
+      "sourceIds": [
+        "nr-aki"
+      ],
+      "regimens": [],
+      "nonDrugManagement": "There is no universal drug or dose that reverses AKI. Treatment is cause-specific, with individualized fluids, infection therapy, electrolyte correction and kidney replacement when indicated."
+    }
+  ],
+  "coverage": [
+    {
+      "asset": "toacs-neurology.json",
+      "stationId": "SV-TOACS-NEU-001",
+      "conditionIds": [
+        "neuro-iih"
+      ]
+    },
+    {
+      "asset": "toacs-tipsneurology.json",
+      "stationId": "tips-neurology-01",
+      "conditionIds": [
+        "neuro-iih"
+      ]
+    },
+    {
+      "asset": "toacs-neurology.json",
+      "stationId": "SV-TOACS-NEU-002",
+      "conditionIds": [
+        "neuro-miller-fisher",
+        "neuro-gbs"
+      ]
+    },
+    {
+      "asset": "toacs-tipsneurology.json",
+      "stationId": "tips-neurology-02",
+      "conditionIds": [
+        "neuro-miller-fisher",
+        "neuro-gbs"
+      ]
+    },
+    {
+      "asset": "toacs-neurology.json",
+      "stationId": "SV-TOACS-NEU-003",
+      "conditionIds": [
+        "neuro-ms"
+      ]
+    },
+    {
+      "asset": "toacs-tipsneurology.json",
+      "stationId": "tips-neurology-03",
+      "conditionIds": [
+        "neuro-ms"
+      ]
+    },
+    {
+      "asset": "toacs-neurology.json",
+      "stationId": "SV-TOACS-NEU-004",
+      "conditionIds": [
+        "neuro-hypokalaemic-paralysis",
+        "neuro-gbs"
+      ]
+    },
+    {
+      "asset": "toacs-tipsneurology.json",
+      "stationId": "tips-neurology-04",
+      "conditionIds": [
+        "neuro-hypokalaemic-paralysis",
+        "neuro-gbs"
+      ]
+    },
+    {
+      "asset": "toacs-neurology.json",
+      "stationId": "SV-TOACS-NEU-005",
+      "conditionIds": [
+        "neuro-ischaemic-stroke"
+      ]
+    },
+    {
+      "asset": "toacs-tipsneurology.json",
+      "stationId": "tips-neurology-05",
+      "conditionIds": [
+        "neuro-ischaemic-stroke"
+      ]
+    },
+    {
+      "asset": "toacs-neurology.json",
+      "stationId": "SV-TOACS-NEU-006",
+      "conditionIds": [
+        "neuro-myasthenia"
+      ]
+    },
+    {
+      "asset": "toacs-tipsneurology.json",
+      "stationId": "tips-neurology-06",
+      "conditionIds": [
+        "neuro-myasthenia"
+      ]
+    },
+    {
+      "asset": "toacs-neurology.json",
+      "stationId": "SV-TOACS-NEU-007",
+      "conditionIds": [
+        "neuro-inflammatory-myelitis",
+        "neuro-compressive-myelopathy"
+      ]
+    },
+    {
+      "asset": "toacs-tipsneurology.json",
+      "stationId": "tips-neurology-07",
+      "conditionIds": [
+        "neuro-inflammatory-myelitis",
+        "neuro-compressive-myelopathy"
+      ]
+    },
+    {
+      "asset": "toacs-neurology.json",
+      "stationId": "SV-TOACS-NEU-008",
+      "conditionIds": [
+        "neuro-b12-myelopathy"
+      ]
+    },
+    {
+      "asset": "toacs-tipsneurology.json",
+      "stationId": "tips-neurology-08",
+      "conditionIds": [
+        "neuro-b12-myelopathy"
+      ]
+    },
+    {
+      "asset": "toacs-neurology.json",
+      "stationId": "SV-TOACS-NEU-009",
+      "conditionIds": [
+        "neuro-meningitis",
+        "neuro-brain-abscess"
+      ]
+    },
+    {
+      "asset": "toacs-tipsneurology.json",
+      "stationId": "tips-neurology-09",
+      "conditionIds": [
+        "neuro-meningitis",
+        "neuro-brain-abscess"
+      ]
+    },
+    {
+      "asset": "toacs-nephrology.json",
+      "stationId": "SV-TOACS-NEPH-001",
+      "conditionIds": [
+        "renal-renovascular"
+      ]
+    },
+    {
+      "asset": "toacs-tipsnephrology.json",
+      "stationId": "tips-nephrology-01",
+      "conditionIds": [
+        "renal-renovascular"
+      ]
+    },
+    {
+      "asset": "toacs-nephrology.json",
+      "stationId": "SV-TOACS-NEPH-002",
+      "conditionIds": [
+        "renal-adpkd"
+      ]
+    },
+    {
+      "asset": "toacs-tipsnephrology.json",
+      "stationId": "tips-nephrology-02",
+      "conditionIds": [
+        "renal-adpkd"
+      ]
+    },
+    {
+      "asset": "toacs-nephrology.json",
+      "stationId": "SV-TOACS-NEPH-003",
+      "conditionIds": [
+        "renal-aki"
+      ]
+    },
+    {
+      "asset": "toacs-tipsnephrology.json",
+      "stationId": "tips-nephrology-03",
+      "conditionIds": [
+        "renal-aki"
+      ]
+    },
+    {
+      "asset": "toacs-nephrology.json",
+      "stationId": "SV-TOACS-NEPH-004",
+      "conditionIds": [
+        "renal-siadh"
+      ]
+    },
+    {
+      "asset": "toacs-tipsnephrology.json",
+      "stationId": "tips-nephrology-04",
+      "conditionIds": [
+        "renal-siadh"
+      ]
+    },
+    {
+      "asset": "toacs-nephrology.json",
+      "stationId": "SV-TOACS-NEPH-005",
+      "conditionIds": [
+        "renal-hivan"
+      ]
+    },
+    {
+      "asset": "toacs-tipsnephrology.json",
+      "stationId": "tips-nephrology-05",
+      "conditionIds": [
+        "renal-hivan"
+      ]
+    },
+    {
+      "asset": "toacs-nephrology.json",
+      "stationId": "SV-TOACS-NEPH-006",
+      "conditionIds": [
+        "renal-ckd"
+      ]
+    },
+    {
+      "asset": "toacs-tipsnephrology.json",
+      "stationId": "tips-nephrology-06",
+      "conditionIds": [
+        "renal-ckd"
+      ]
+    }
+  ]
+}

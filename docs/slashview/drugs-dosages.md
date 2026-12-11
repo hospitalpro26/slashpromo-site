@@ -65,3 +65,7 @@ checks, not a physical-device or independent clinical validation.
 | Dermatology | Tinea corporis / pedis — localised skin infection; Localised mild dermatitis / eczema |
 | Renal & urinary | Uncomplicated cystitis: nonpregnant adult women |
 | Infectious diseases | Herpes zoster: immunocompetent adult |
+
+## TOACS expansion prepared in Build 147
+
+See [the expansion report](drugs-toacs-expansion.md) for the current scope, coverage, validation and release status. The initial counts above describe the original baseline.

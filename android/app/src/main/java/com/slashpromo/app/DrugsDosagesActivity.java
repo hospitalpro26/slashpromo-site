@@ -257,12 +257,20 @@ public final class DrugsDosagesActivity extends Activity {
             paragraph(urgent, redFlags);
         }
         accordion(body, "approach", "Treatment approach", DrugReferenceCatalog.joined(condition.optJSONArray("approach")), true);
-        heading(body, "Medicines for this condition", 22);
-        paragraph(body, "Read each medicine’s role. Options listed together are not necessarily prescribed together.");
+        String nonDrugManagement = text(condition, "nonDrugManagement");
+        if (!nonDrugManagement.isEmpty()) {
+            LinearLayout management = OwnerUi.card(body);
+            heading(management, "Supportive, procedural or specialist management", 20);
+            paragraph(management, nonDrugManagement);
+        }
         JSONArray regimens = condition.optJSONArray("regimens");
-        if (regimens != null) for (int i = 0; i < regimens.length(); i++) {
-            JSONObject regimen = regimens.optJSONObject(i);
-            if (regimen != null) regimen(body, regimen, text(condition, "name"), true);
+        if (regimens != null && regimens.length() > 0) {
+            heading(body, "Medicines for this condition", 22);
+            paragraph(body, "Read each medicine’s role. Options listed together are not necessarily prescribed together.");
+            for (int i = 0; i < regimens.length(); i++) {
+                JSONObject regimen = regimens.optJSONObject(i);
+                if (regimen != null) regimen(body, regimen, text(condition, "name"), true);
+            }
         }
         sources(body, condition.optJSONArray("sourceIds"));
         checkedDate();

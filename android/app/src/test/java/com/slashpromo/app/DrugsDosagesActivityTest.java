@@ -11,6 +11,7 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 import org.json.JSONObject;
+import org.json.JSONArray;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
@@ -131,6 +132,28 @@ public class DrugsDosagesActivityTest {
         assertNotNull(findText(root(), "Browse by system"));
         activity.onBackPressed();
         assertTrue("Home must return to the library instead of reopening old details", activity.isFinishing());
+    }
+
+    @Test public void procedureLedConditionShowsItsPlanWithoutEmptyDrugHeading() throws Exception {
+        open(null);
+        JSONObject data = DrugReferenceCatalogTest.sourceData();
+        JSONObject condition = data.getJSONArray("conditions").getJSONObject(0);
+        String plan = "Urgent specialist assessment for definitive procedural treatment; stabilize and monitor while arranging transfer.";
+        condition.put("regimens", new JSONArray());
+        condition.put("nonDrugManagement", plan);
+        java.lang.reflect.Field catalogField = DrugsDosagesActivity.class.getDeclaredField("catalog");
+        catalogField.setAccessible(true);
+        catalogField.set(activity, new DrugReferenceCatalog(data));
+        java.lang.reflect.Method navigate = DrugsDosagesActivity.class.getDeclaredMethod("navigate", String.class, String.class, String.class);
+        navigate.setAccessible(true);
+        navigate.invoke(activity, "condition", condition.getString("id"), "");
+        assertNotNull(findText(root(), "Supportive, procedural or specialist management"));
+        assertNotNull(findText(root(), plan));
+        assertNull(findText(root(), "Medicines for this condition"));
+        clickText("☆ Save reference");
+        clickText("Home");
+        clickText("Saved references");
+        assertNotNull(findText(root(), condition.getString("name") + "  ›"));
     }
 
     private void recreate() {

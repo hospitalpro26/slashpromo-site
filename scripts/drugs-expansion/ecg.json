@@ -1,0 +1,1191 @@
+{
+  "systems": [],
+  "sources": [
+    {
+      "id": "ecg-als",
+      "title": "RCUK 2025 adult advanced life support",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-advanced-life-support-guidelines"
+    },
+    {
+      "id": "ecg-tachy",
+      "title": "RCUK 2025 tachyarrhythmia algorithm",
+      "url": "https://www.resus.org.uk/sites/default/files/2025-10/Adult%20tachyarrhythmia%20algorithm%202025.pdf"
+    },
+    {
+      "id": "ecg-brady",
+      "title": "RCUK 2025 bradyarrhythmia algorithm",
+      "url": "https://www.resus.org.uk/sites/default/files/2025-10/Adult%20bradyarrhythmia%202025.pdf"
+    },
+    {
+      "id": "ecg-pericarditis",
+      "title": "ESC: acute pericarditis treatment",
+      "url": "https://www.escardio.org/communities/councils/cardiology-practice/scientific-documents-and-publications/ejournal/volume-15/Management-of-acute-pericarditis-treatment-and-follow-up/"
+    },
+    {
+      "id": "ecg-hcm",
+      "title": "ACC 2024 HCM guideline",
+      "url": "https://www.acc.org/latest-in-cardiology/ten-points-to-remember/2024/05/06/15/12/2024-hypertrophic-cardiomyopathy-gl"
+    },
+    {
+      "id": "ecg-propranolol",
+      "title": "Propranolol UK SmPC: HCM",
+      "url": "https://www.medicines.org.uk/emc/product/100821/smpc"
+    },
+    {
+      "id": "ecg-brugada",
+      "title": "BrugadaDrugs expert group: emergencies",
+      "url": "https://www.brugadadrugs.org/emergencies/"
+    },
+    {
+      "id": "ecg-procainamide",
+      "title": "DailyMed: procainamide injection",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=42405567-3d04-7aec-e063-6294a90aba0a"
+    },
+    {
+      "id": "ecg-amiodarone",
+      "title": "Amiodarone IV UK SmPC",
+      "url": "https://www.medicines.org.uk/emc/product/3940/smpc"
+    },
+    {
+      "id": "ecg-magnesium",
+      "title": "Magnesium sulfate UK SmPC",
+      "url": "https://www.medicines.org.uk/emc/product/13170/smpc"
+    },
+    {
+      "id": "ecg-colchicine",
+      "title": "Colchicine UK SmPC",
+      "url": "https://www.medicines.org.uk/emc/product/6415/smpc"
+    },
+    {
+      "id": "ecg-ibuprofen",
+      "title": "Ibuprofen UK SmPC",
+      "url": "https://www.medicines.org.uk/emc/product/7021/smpc"
+    },
+    {
+      "id": "ecg-metoprolol",
+      "title": "Metoprolol tartrate UK SmPC",
+      "url": "https://www.medicines.org.uk/emc/product/12971/smpc"
+    },
+    {
+      "id": "ecg-adenosine",
+      "title": "Adenosine UK SmPC",
+      "url": "https://www.medicines.org.uk/emc/product/4766/smpc"
+    },
+    {
+      "id": "ecg-special",
+      "title": "RCUK 2025 special circumstances",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/special-circumstances-guidelines"
+    },
+    {
+      "id": "ecg-lowk",
+      "title": "NHS SPS: hypokalaemia",
+      "url": "https://sps.nhs.uk/articles/hypokalaemia/"
+    },
+    {
+      "id": "ecg-highca",
+      "title": "Society for Endocrinology: hypercalcaemia",
+      "url": "https://www.endocrinology.org/media/4277/emergency-guidance_acute-hypercalcaemia-in-adults.pdf"
+    },
+    {
+      "id": "ecg-lowca",
+      "title": "Society for Endocrinology: acute hypocalcaemia addendum",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8117371/"
+    },
+    {
+      "id": "ecg-tca",
+      "title": "Queensland Poisons: sodium bicarbonate",
+      "url": "https://www.poisonsinfo.health.qld.gov.au/for-health-professionals/antidote-stocking-recommendations/sodium-bicarbonate"
+    },
+    {
+      "id": "ecg-calcium",
+      "title": "Calcium gluconate 10% UK SmPC",
+      "url": "https://www.medicines.org.uk/emc/product/6264/smpc"
+    },
+    {
+      "id": "ecg-aha-poisons",
+      "title": "AHA 2025 special circumstances: sodium-channel blocker toxicity",
+      "url": "https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-and-pediatric-special-circumstances-of-resuscitation"
+    }
+  ],
+  "drugs": [
+    {
+      "id": "procainamide",
+      "name": "Procainamide",
+      "drugClass": "Class Ia antiarrhythmic",
+      "summary": "Hospital therapy for selected sustained tachyarrhythmia.",
+      "contraindications": "Avoid torsades/long QT, complete block without pacing, SLE, severe HF, acute MI or ESRD.",
+      "interactions": "Other QT/conduction-slowing drugs increase proarrhythmia.",
+      "renal": "Drug and NAPA accumulate; reduce/avoid according to renal function.",
+      "hepatic": "Individualize in hepatic dysfunction.",
+      "pregnancy": "Emergency specialist benefit–risk assessment.",
+      "monitoring": "Continuous ECG/QRS/QT and BP; stop for hypotension or excessive conduction slowing.",
+      "sourceIds": [
+        "ecg-procainamide",
+        "ecg-tachy"
+      ]
+    },
+    {
+      "id": "amiodarone",
+      "name": "Amiodarone",
+      "drugClass": "Class III antiarrhythmic",
+      "summary": "Different IV regimens apply with a pulse and during arrest.",
+      "contraindications": "Avoid QT-related torsades, pre-excited AF, marked block without pacing and thyroid disease; ALS arrest exceptions apply.",
+      "interactions": "Raises warfarin/digoxin exposure; additive QT/bradycardia interactions.",
+      "renal": "No usual renal change; correct electrolytes.",
+      "hepatic": "Assess liver tests; hepatic injury may require stopping.",
+      "pregnancy": "Avoid except life-threatening indications; fetal thyroid risk.",
+      "monitoring": "ECG/BP during IV use; thyroid, liver and pulmonary monitoring for continuing treatment.",
+      "sourceIds": [
+        "ecg-amiodarone"
+      ]
+    },
+    {
+      "id": "magnesium-sulfate",
+      "name": "Magnesium sulfate",
+      "drugClass": "Electrolyte / antiarrhythmic",
+      "summary": "Torsades treatment uses an emergency infusion regimen.",
+      "contraindications": "Marked renal failure, myasthenia, magnesium toxicity or heart block require specialist assessment.",
+      "interactions": "Potentiates neuromuscular blockers and hypotension.",
+      "renal": "Reduce further doses in renal failure; monitor magnesium and urine output.",
+      "hepatic": "No routine isolated hepatic adjustment; assess severe disease.",
+      "pregnancy": "Use for a clear indication; prolonged exposure affects fetal mineral balance.",
+      "monitoring": "ECG, BP, breathing, reflexes, magnesium, calcium and renal function.",
+      "sourceIds": [
+        "ecg-magnesium"
+      ]
+    },
+    {
+      "id": "ibuprofen",
+      "name": "Ibuprofen",
+      "drugClass": "NSAID",
+      "summary": "Anti-inflammatory treatment with gastroprotection when indicated.",
+      "contraindications": "GI bleeding, NSAID allergy, severe renal/hepatic/HF and late pregnancy.",
+      "interactions": "Anticoagulants/antiplatelets increase bleeding; ACEi/ARB plus diuretic increases AKI risk.",
+      "renal": "Avoid AKI/severe impairment; monitor creatinine.",
+      "hepatic": "Avoid severe failure.",
+      "pregnancy": "Avoid from 20 weeks unless specifically necessary; contraindicated in third trimester.",
+      "monitoring": "GI bleeding, BP, oedema and renal function.",
+      "sourceIds": [
+        "ecg-ibuprofen"
+      ]
+    },
+    {
+      "id": "colchicine",
+      "name": "Colchicine",
+      "drugClass": "Anti-inflammatory",
+      "summary": "Pericarditis adjunct with a narrow safety margin.",
+      "contraindications": "Avoid severe renal/hepatic failure and dangerous interacting combinations.",
+      "interactions": "CYP3A4/P-gp inhibitors can cause fatal toxicity; statins increase myopathy risk.",
+      "renal": "Reduce/avoid by severity; dialysis does not reliably remove drug.",
+      "hepatic": "Reduce/avoid; never combine impairment with strong CYP3A4/P-gp inhibitors.",
+      "pregnancy": "Specialist advice: cited product restricts pregnancy/breastfeeding use.",
+      "monitoring": "Diarrhoea, vomiting, muscle weakness, CBC and renal/liver tests.",
+      "sourceIds": [
+        "ecg-colchicine"
+      ]
+    },
+    {
+      "id": "metoprolol-tartrate",
+      "name": "Metoprolol tartrate",
+      "drugClass": "Beta1 blocker",
+      "summary": "Rate control in stable suitable supraventricular arrhythmia.",
+      "contraindications": "Bradycardia, advanced block, shock, decompensated HF or severe bronchospasm.",
+      "interactions": "Verapamil/diltiazem/digoxin increase block; CYP2D6 inhibitors increase exposure.",
+      "renal": "No usual adjustment.",
+      "hepatic": "Start lower in significant impairment.",
+      "pregnancy": "Assess need; fetal growth and neonatal bradycardia/hypoglycaemia may require monitoring.",
+      "monitoring": "Pulse, BP, ECG, bronchospasm and HF; withdraw gradually.",
+      "sourceIds": [
+        "ecg-metoprolol"
+      ]
+    },
+    {
+      "id": "adenosine",
+      "name": "Adenosine",
+      "drugClass": "AV nodal blocker",
+      "summary": "Rapid IV conversion of selected regular narrow-complex SVT.",
+      "contraindications": "Avoid pre-excited AF, irregular broad-complex rhythm, bronchospastic asthma, long QT or advanced block without pacing.",
+      "interactions": "Dipyridamole potentiates; caffeine/theophylline antagonize; transplant/central delivery increases sensitivity.",
+      "renal": "No routine adjustment.",
+      "hepatic": "No routine adjustment.",
+      "pregnancy": "Use after acute benefit–risk assessment.",
+      "monitoring": "Continuous ECG/BP with immediate resuscitation capability.",
+      "sourceIds": [
+        "ecg-adenosine"
+      ]
+    },
+    {
+      "id": "calcium-gluconate",
+      "name": "Calcium gluconate 10%",
+      "drugClass": "Calcium salt",
+      "summary": "IV membrane stabilization or calcium replacement; doses differ by indication.",
+      "contraindications": "Hypercalcaemia; caution with digoxin toxicity and significant renal disease.",
+      "interactions": "Do not mix with bicarbonate or ceftriaxone; digoxin increases arrhythmia risk.",
+      "renal": "Monitor calcium/phosphate closely; specialist advice in advanced kidney failure.",
+      "hepatic": "No usual isolated hepatic adjustment.",
+      "pregnancy": "Treat clear maternal indications under monitoring.",
+      "monitoring": "ECG, calcium, renal function and infusion-site extravasation.",
+      "sourceIds": [
+        "ecg-calcium"
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "id": "ecg-brugada",
+      "systemId": "cardiovascular",
+      "name": "Brugada syndrome / type 1 pattern",
+      "aliases": [
+        "Brugada"
+      ],
+      "overview": "Evaluate symptoms, family history and arrhythmia risk.",
+      "approach": [
+        "Treat fever, remove provoking drugs and correct electrolytes.",
+        "Electrophysiology selects ICD, quinidine or isoprenaline for appropriate cases; storm requires ICU care."
+      ],
+      "redFlags": [
+        "Syncope or ventricular arrhythmia is urgent."
+      ],
+      "sourceIds": [
+        "ecg-brugada"
+      ],
+      "regimens": [
+        {
+          "drugId": "paracetamol",
+          "role": "Fever control",
+          "dose": "500 mg–1 g for adults at least 50 kg without hepatic risk.",
+          "route": "Oral",
+          "frequency": "Every 4–6 hours as needed",
+          "duration": "Short course",
+          "maxDose": "4 g/day; lower with low weight or liver/alcohol-related risk.",
+          "notes": [
+            "Count combination products."
+          ],
+          "sourceIds": [
+            "inf-msf-paracetamol",
+            "ecg-brugada"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ecg-wpw",
+      "systemId": "cardiovascular",
+      "name": "Ventricular pre-excitation / WPW",
+      "aliases": [
+        "Wolff Parkinson White",
+        "accessory pathway"
+      ],
+      "overview": "Treatment depends on rhythm and stability.",
+      "approach": [
+        "Risk-assess resting pre-excitation; symptomatic pathways may need ablation.",
+        "Unstable arrhythmia needs synchronized cardioversion."
+      ],
+      "redFlags": [
+        "Avoid AV nodal blockers and IV amiodarone in pre-excited AF."
+      ],
+      "sourceIds": [
+        "ecg-tachy"
+      ],
+      "regimens": [
+        {
+          "drugId": "procainamide",
+          "role": "Selected stable pre-excited AF",
+          "dose": "10–15 mg/kg over 20 minutes.",
+          "route": "IV infusion",
+          "frequency": "One load",
+          "duration": "Acute conversion",
+          "maxDose": "1 g total.",
+          "notes": [
+            "Continuous ECG/BP; stop for hypotension or excessive QRS widening."
+          ],
+          "sourceIds": [
+            "ecg-tachy",
+            "ecg-als",
+            "ecg-procainamide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ecg-vt",
+      "systemId": "cardiovascular",
+      "name": "Sustained ventricular tachycardia",
+      "aliases": [
+        "VT",
+        "VF"
+      ],
+      "overview": "Manage uncertain broad-complex tachycardia as VT.",
+      "approach": [
+        "Unstable with pulse: synchronized cardioversion.",
+        "Pulseless: CPR/defibrillation and full ALS. Correct reversible causes."
+      ],
+      "redFlags": [
+        "Pulse and arrest doses must not be interchanged."
+      ],
+      "sourceIds": [
+        "ecg-als",
+        "ecg-tachy"
+      ],
+      "regimens": [
+        {
+          "drugId": "procainamide",
+          "role": "Selected VT with pulse",
+          "dose": "10–15 mg/kg over 20 minutes.",
+          "route": "IV infusion",
+          "frequency": "Once",
+          "duration": "Acute treatment",
+          "maxDose": "1 g.",
+          "notes": [
+            "Avoid severe HF, acute MI, ESRD and long QT."
+          ],
+          "sourceIds": [
+            "ecg-tachy",
+            "ecg-als"
+          ]
+        },
+        {
+          "drugId": "amiodarone",
+          "role": "Alternative appropriate VT-with-pulse therapy",
+          "dose": "300 mg over 10–60 minutes, then 900 mg over 24 hours.",
+          "route": "IV infusion",
+          "frequency": "Load then infusion",
+          "duration": "Initial monitored 24 hours",
+          "maxDose": "1.2 g across stated load/maintenance.",
+          "notes": [
+            "Avoid torsades and pre-excited AF."
+          ],
+          "sourceIds": [
+            "ecg-tachy",
+            "ecg-amiodarone"
+          ]
+        },
+        {
+          "drugId": "amiodarone",
+          "role": "Shock-refractory VF/pulseless VT",
+          "dose": "300 mg after third shock; 150 mg after fifth if needed.",
+          "route": "IV during CPR",
+          "frequency": "Shock-sequence dosing",
+          "duration": "During ALS",
+          "maxDose": "450 mg in these two doses.",
+          "notes": [
+            "Continue defibrillation/CPR."
+          ],
+          "sourceIds": [
+            "ecg-als"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ecg-torsades",
+      "systemId": "cardiovascular",
+      "name": "Torsades de pointes / acquired long QT",
+      "aliases": [
+        "TdP",
+        "QT prolongation"
+      ],
+      "overview": "Remove triggers and correct electrolytes.",
+      "approach": [
+        "Defibrillate sustained unstable or pulseless polymorphic VT.",
+        "Recurrent pause-related episodes may need pacing; congenital long QT needs specialist care."
+      ],
+      "redFlags": [
+        "Avoid amiodarone/procainamide in QT-related torsades."
+      ],
+      "sourceIds": [
+        "ecg-tachy"
+      ],
+      "regimens": [
+        {
+          "drugId": "magnesium-sulfate",
+          "role": "Torsades rescue",
+          "dose": "2 g (about 8 mmol magnesium) diluted over 10 minutes.",
+          "route": "IV infusion",
+          "frequency": "Initial dose, then specialist reassessment",
+          "duration": "Acute rescue",
+          "maxDose": "2 g initial; further doses depend on renal function and monitoring.",
+          "notes": [
+            "Can work despite a normal measured magnesium."
+          ],
+          "sourceIds": [
+            "ecg-tachy",
+            "ecg-magnesium"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ecg-av-block",
+      "systemId": "cardiovascular",
+      "name": "Atrioventricular block — Mobitz I/II or complete",
+      "aliases": [
+        "Wenckebach",
+        "heart block"
+      ],
+      "overview": "Assess symptoms, QRS width and reversible causes.",
+      "approach": [
+        "High-grade block requires pacing assessment; treat ischaemia/electrolytes and review medicines."
+      ],
+      "redFlags": [
+        "Do not delay pacing in unstable high-grade block."
+      ],
+      "sourceIds": [
+        "ecg-brady",
+        "ecg-als"
+      ],
+      "regimens": [
+        {
+          "drugId": "atropine",
+          "role": "Compromised nodal bradycardia when appropriate",
+          "dose": "500 micrograms",
+          "route": "IV",
+          "frequency": "Repeat every 3–5 minutes if needed",
+          "duration": "Bridge to cause correction/pacing",
+          "maxDose": "3 mg total.",
+          "notes": [
+            "RCUK regimen: avoid in cardiac transplant and high-degree AV block with broad QRS."
+          ],
+          "sourceIds": [
+            "ecg-brady",
+            "ecg-als"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ecg-sinus-node",
+      "systemId": "cardiovascular",
+      "name": "Sinus-node dysfunction",
+      "aliases": [
+        "sick sinus",
+        "tachy brady"
+      ],
+      "overview": "Assess symptoms, QRS width and reversible causes.",
+      "approach": [
+        "Correlate symptoms with rhythm; persistent symptomatic disease often needs pacing."
+      ],
+      "redFlags": [
+        "Do not delay pacing in unstable high-grade block."
+      ],
+      "sourceIds": [
+        "ecg-brady",
+        "ecg-als"
+      ],
+      "regimens": [
+        {
+          "drugId": "atropine",
+          "role": "Compromised nodal bradycardia when appropriate",
+          "dose": "500 micrograms",
+          "route": "IV",
+          "frequency": "Repeat every 3–5 minutes if needed",
+          "duration": "Bridge to cause correction/pacing",
+          "maxDose": "3 mg total.",
+          "notes": [
+            "RCUK regimen: avoid in cardiac transplant and high-degree AV block with broad QRS."
+          ],
+          "sourceIds": [
+            "ecg-brady",
+            "ecg-als"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ecg-flutter",
+      "systemId": "cardiovascular",
+      "name": "Atrial flutter",
+      "aliases": [],
+      "overview": "Assess stability, ventricular function and thromboembolic risk.",
+      "approach": [
+        "Unstable: cardioversion. Stable: rate/rhythm strategy and possible ablation.",
+        "Assess anticoagulation using the AF/flutter pathway."
+      ],
+      "redFlags": [
+        "Exclude pre-excitation before nodal blockers."
+      ],
+      "sourceIds": [
+        "ecg-tachy",
+        "ecg-metoprolol"
+      ],
+      "regimens": [
+        {
+          "drugId": "metoprolol-tartrate",
+          "role": "Stable oral rate control option",
+          "dose": "50 mg; start lower with frailty/low BP/hepatic impairment.",
+          "route": "Oral",
+          "frequency": "Twice or three times daily; titrate",
+          "duration": "Until rhythm-plan review",
+          "maxDose": "300 mg/day in arrhythmia label.",
+          "notes": [
+            "Avoid decompensated HF, bradycardia/block or severe bronchospasm."
+          ],
+          "sourceIds": [
+            "ecg-metoprolol"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ecg-svt",
+      "systemId": "cardiovascular",
+      "name": "Regular narrow-complex supraventricular tachycardia",
+      "aliases": [
+        "SVT",
+        "AVNRT"
+      ],
+      "overview": "Vagal manoeuvres first when stable.",
+      "approach": [
+        "Instability requires synchronized cardioversion.",
+        "Confirm regular narrow rhythm without pre-excitation."
+      ],
+      "redFlags": [
+        "Not for sinus tachycardia or pre-excited AF."
+      ],
+      "sourceIds": [
+        "ecg-tachy"
+      ],
+      "regimens": [
+        {
+          "drugId": "adenosine",
+          "role": "Stable SVT after vagal manoeuvres",
+          "dose": "6 mg rapid IV bolus/flush; then 12 mg, then 18 mg if needed.",
+          "route": "Rapid IV bolus",
+          "frequency": "Sequential monitored doses",
+          "duration": "Acute conversion",
+          "maxDose": "18 mg maximum single dose in RCUK2025 sequence.",
+          "notes": [
+            "18 mg exceeds the cited UK licence range; follow local ALS policy. Reduce initial dose with increased sensitivity."
+          ],
+          "sourceIds": [
+            "ecg-tachy",
+            "ecg-adenosine"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ecg-pericarditis",
+      "systemId": "cardiovascular",
+      "name": "Acute idiopathic / viral pericarditis",
+      "aliases": [],
+      "overview": "Exclude MI, secondary causes and myocardial involvement.",
+      "approach": [
+        "Anti-inflammatory therapy with gastric protection and colchicine where suitable.",
+        "Restrict strenuous activity until recovery; investigate TB when relevant."
+      ],
+      "redFlags": [
+        "Large effusion, hypotension, fever or poor response requires admission review."
+      ],
+      "sourceIds": [
+        "ecg-pericarditis"
+      ],
+      "regimens": [
+        {
+          "drugId": "ibuprofen",
+          "role": "Anti-inflammatory option",
+          "dose": "600 mg with food.",
+          "route": "Oral",
+          "frequency": "Every 8 hours",
+          "duration": "1–2 weeks then symptom/CRP-guided taper",
+          "maxDose": "1.8 g/day in this regimen.",
+          "notes": [
+            "Provide gastroprotection; avoid significant renal/bleeding risk."
+          ],
+          "sourceIds": [
+            "ecg-pericarditis",
+            "ecg-ibuprofen"
+          ]
+        },
+        {
+          "drugId": "colchicine",
+          "role": "Adjunct",
+          "dose": "0.5 mg daily if <70 kg; 0.5 mg twice daily if at least 70 kg.",
+          "route": "Oral",
+          "frequency": "Once/twice daily by weight",
+          "duration": "3 months initially; recurrent disease often 6 months",
+          "maxDose": "1 mg/day before organ-function/interaction reduction.",
+          "notes": [
+            "No loading dose; review interactions."
+          ],
+          "sourceIds": [
+            "ecg-pericarditis",
+            "ecg-colchicine"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ecg-effusion",
+      "systemId": "cardiovascular",
+      "name": "Large pericardial effusion / tamponade",
+      "aliases": [
+        "electrical alternans"
+      ],
+      "overview": "Determine haemodynamic effect with urgent echocardiography.",
+      "approach": [
+        "Urgent drainage for tamponade; investigate infection, malignancy or uraemia."
+      ],
+      "redFlags": [
+        "Hypotension, raised JVP or collapse requires emergency treatment."
+      ],
+      "sourceIds": [
+        "ecg-pericarditis"
+      ],
+      "regimens": [],
+      "nonDrugManagement": "No medicine replaces drainage in tamponade; temporary resuscitation is a bridge only."
+    },
+    {
+      "id": "cp-hcm",
+      "systemId": "cardiovascular",
+      "name": "Hypertrophic obstructive cardiomyopathy",
+      "aliases": [
+        "HCM",
+        "HOCM"
+      ],
+      "overview": "Treat obstructive symptoms and assess sudden-death risk.",
+      "approach": [
+        "Nonvasodilating beta blockers are first-line; HCM team selects alternatives and advanced therapy.",
+        "Family screening and ICD risk assessment are essential."
+      ],
+      "redFlags": [
+        "Syncope or ventricular arrhythmia needs urgent review."
+      ],
+      "sourceIds": [
+        "ecg-hcm"
+      ],
+      "regimens": [
+        {
+          "drugId": "propranolol",
+          "role": "Beta-blocker option for symptomatic obstruction",
+          "dose": "10–40 mg; start low and titrate.",
+          "route": "Oral",
+          "frequency": "Three or four times daily",
+          "duration": "Ongoing review",
+          "maxDose": "160 mg/day within cited HOCM range.",
+          "notes": [
+            "Avoid severe asthma/block/bradycardia; avoid dehydration or excessive vasodilation."
+          ],
+          "sourceIds": [
+            "ecg-propranolol",
+            "ecg-hcm"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ecg-rbbb",
+      "systemId": "cardiovascular",
+      "name": "Right bundle branch block",
+      "aliases": [
+        "RBBB"
+      ],
+      "overview": "Interpret in the clinical context.",
+      "approach": [
+        "Compare prior ECG; assess structural or acute causes when symptomatic."
+      ],
+      "redFlags": [
+        "Syncope, chest pain or acute dyspnoea requires investigation."
+      ],
+      "sourceIds": [
+        "ecg-als"
+      ],
+      "regimens": [],
+      "nonDrugManagement": "Isolated stable RBBB needs no ECG-directed medicine. Treat the underlying cause and assess associated conduction disease."
+    },
+    {
+      "id": "renal-hyperkalaemia",
+      "systemId": "nephrology",
+      "name": "Acute hyperkalaemia",
+      "aliases": [
+        "hyperkalemia",
+        "high potassium"
+      ],
+      "overview": "ECG toxicity or severe potassium elevation is an emergency.",
+      "approach": [
+        "Stop potassium-raising agents; stabilize myocardium, shift potassium and arrange removal.",
+        "Refractory severe disease or renal failure may need urgent dialysis."
+      ],
+      "redFlags": [
+        "Calcium stabilizes myocardium but does not lower potassium; shifting treatment wears off."
+      ],
+      "sourceIds": [
+        "ecg-special"
+      ],
+      "regimens": [
+        {
+          "drugId": "calcium-gluconate",
+          "role": "ECG toxicity from hyperkalaemia",
+          "dose": "30 mL of 10% solution over 10 minutes.",
+          "route": "IV",
+          "frequency": "Initial dose; reassess ECG before repeat",
+          "duration": "Immediate stabilization",
+          "maxDose": "30 mL initial dose; further treatment ECG-guided.",
+          "notes": [
+            "Do not substitute equal volumes of calcium chloride."
+          ],
+          "sourceIds": [
+            "ecg-special",
+            "ecg-calcium"
+          ]
+        },
+        {
+          "drugId": "insulin-regular",
+          "role": "Shift potassium intracellularly",
+          "dose": "10 units soluble insulin WITH 25 g glucose over 15–30 minutes.",
+          "route": "IV infusion",
+          "frequency": "One initial treatment then reassess potassium/glucose",
+          "duration": "Acute treatment with glucose monitoring for at least 6 hours",
+          "maxDose": "10 units initial; repeat only after review.",
+          "notes": [
+            "If pretreatment glucose <7 mmol/L, follow with glucose 10% at 50 mL/hour for 5 hours.",
+            "Check glucose frequently and treat hypoglycaemia promptly; monitor rebound potassium."
+          ],
+          "sourceIds": [
+            "ecg-special"
+          ]
+        },
+        {
+          "drugId": "salbutamol",
+          "role": "Adjunct, not sole treatment",
+          "dose": "10–20 mg",
+          "route": "Nebulised",
+          "frequency": "Initial dose then clinical reassessment",
+          "duration": "Acute potassium shift",
+          "maxDose": "20 mg initial nebulised dose.",
+          "notes": [
+            "Monitor pulse/ECG; response is variable."
+          ],
+          "sourceIds": [
+            "ecg-special"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "renal-hypokalaemia",
+      "systemId": "nephrology",
+      "name": "Hypokalaemia — potassium depletion",
+      "aliases": [
+        "hypokalemia",
+        "low potassium"
+      ],
+      "overview": "Use symptoms, ECG, severity and renal function to select replacement.",
+      "approach": [
+        "Treat the cause and magnesium deficiency; confirm urine output.",
+        "Severe symptoms or ECG abnormalities need monitored IV correction."
+      ],
+      "redFlags": [
+        "Never give IV potassium as a bolus or undiluted concentrate."
+      ],
+      "sourceIds": [
+        "ecg-lowk"
+      ],
+      "regimens": [
+        {
+          "drugId": "potassium-chloride",
+          "role": "Mild depletion with safe enteral route",
+          "dose": "24 mmol potassium per dose; formulation volume depends on concentration.",
+          "route": "Oral",
+          "frequency": "Two or three times daily initially",
+          "duration": "Reassess levels and ongoing losses",
+          "maxDose": "72 mmol/day in this example; reduce with renal impairment.",
+          "notes": [
+            "Give with/after food; this is not the redistribution/periodic-paralysis regimen."
+          ],
+          "sourceIds": [
+            "ecg-lowk"
+          ]
+        },
+        {
+          "drugId": "potassium-chloride",
+          "role": "Severe/symptomatic depletion or oral route unavailable",
+          "dose": "Use a pharmacy-prepared diluted infusion, usually 20–40 mmol/L; prescribe the total mmol separately from concentration.",
+          "route": "IV infusion pump",
+          "frequency": "Normally no faster than 10 mmol/hour",
+          "duration": "Repeat potassium and reassess before further replacement",
+          "maxDose": "Routine peripheral concentration at most 40 mmol/L; higher rates/concentrations require specialist local protocol.",
+          "notes": [
+            "Monitor ECG, potassium, magnesium and renal function; avoid glucose-containing replacement when possible."
+          ],
+          "sourceIds": [
+            "ecg-lowk"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "endo-hypercalcaemia",
+      "systemId": "endocrine",
+      "name": "Acute severe hypercalcaemia",
+      "aliases": [
+        "hypercalcemia",
+        "high calcium"
+      ],
+      "overview": "Rehydrate according to volume status and identify the cause.",
+      "approach": [
+        "Measure calcium, PTH, renal function and ECG; consider malignancy or hyperparathyroidism.",
+        "Individualized IV 0.9% saline is initial therapy; avoid indiscriminate large volumes in renal/heart failure."
+      ],
+      "redFlags": [
+        "Confusion, arrhythmia, dehydration or renal failure needs inpatient care."
+      ],
+      "sourceIds": [
+        "ecg-highca"
+      ],
+      "regimens": [
+        {
+          "drugId": "zoledronic-acid",
+          "role": "Selected persistent severe hypercalcaemia after hydration",
+          "dose": "4 mg infused over at least 15 minutes.",
+          "route": "IV infusion",
+          "frequency": "Single initial dose",
+          "duration": "Review calcium over following 2–4 days; repeat only by specialist plan",
+          "maxDose": "4 mg initial; renal impairment may require avoidance or an alternative.",
+          "notes": [
+            "Check renal function and vitamin D; this is not the osteoporosis schedule."
+          ],
+          "sourceIds": [
+            "ecg-highca",
+            "hem-zoledronate"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "endo-hypocalcaemia",
+      "systemId": "endocrine",
+      "name": "Acute symptomatic hypocalcaemia",
+      "aliases": [
+        "hypocalcemia",
+        "low calcium"
+      ],
+      "overview": "Urgently correct symptomatic or severe low calcium while treating the cause.",
+      "approach": [
+        "Check calcium/magnesium/phosphate, renal function, PTH and vitamin D.",
+        "Correct magnesium deficiency; specialist calcium infusion or active vitamin D may be needed."
+      ],
+      "redFlags": [
+        "Tetany, seizure, laryngospasm or arrhythmia requires monitored treatment."
+      ],
+      "sourceIds": [
+        "ecg-lowca"
+      ],
+      "regimens": [
+        {
+          "drugId": "calcium-gluconate",
+          "role": "Initial symptomatic hypocalcaemia rescue",
+          "dose": "10–20 mL of 10% solution diluted in 50–100 mL glucose 5% or saline 0.9%, over 10 minutes.",
+          "route": "IV infusion",
+          "frequency": "Initial dose; reassess symptoms/ECG/calcium before repeat",
+          "duration": "Until symptoms controlled, then maintenance plan",
+          "maxDose": "10–20 mL initial; cumulative dosing based on repeated calcium.",
+          "notes": [
+            "Calcium chloride has different concentration and tissue-injury risks; not volume-equivalent."
+          ],
+          "sourceIds": [
+            "ecg-lowca",
+            "ecg-calcium"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tox-tricyclic",
+      "systemId": "toxicology",
+      "name": "Tricyclic antidepressant cardiotoxicity",
+      "aliases": [
+        "TCA overdose",
+        "amitriptyline poisoning"
+      ],
+      "overview": "Treat sodium-channel blockade, seizures and haemodynamic compromise in critical care.",
+      "approach": [
+        "Urgent toxicology input; secure ventilation when needed and monitor ECG/blood gases.",
+        "Avoid antiarrhythmics that further block sodium channels; benzodiazepines are preferred for seizures."
+      ],
+      "redFlags": [
+        "QRS widening, hypotension, ventricular arrhythmia or seizures indicate severe toxicity."
+      ],
+      "sourceIds": [
+        "ecg-tca",
+        "ecg-aha-poisons"
+      ],
+      "regimens": [
+        {
+          "drugId": "sodium-bicarbonate",
+          "role": "Cardiotoxicity with QRS widening / sodium-channel blockade",
+          "dose": "1 mmol/kg of 8.4% sodium bicarbonate (1 mmol/mL) as IV bolus.",
+          "route": "IV",
+          "frequency": "Reassess ECG/BP/gas; repeat at 5-minute intervals only as directed",
+          "duration": "Until toxicologist-defined ECG/haemodynamic response",
+          "maxDose": "Cited poison-centre ceiling 6 mmol/kg; stop earlier for excessive alkalemia or sodium rise.",
+          "notes": [
+            "Monitor pH, sodium, potassium and ionized calcium; ventilation must be managed alongside bicarbonate.",
+            "This is not the urinary-alkalinisation regimen for salicylates.",
+            "Do not exceed serum pH 7.55 or sodium 155 mmol/L; these are safety ceilings, not targets."
+          ],
+          "sourceIds": [
+            "ecg-tca",
+            "ecg-aha-poisons"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "emergency-hypothermia",
+      "systemId": "toxicology",
+      "name": "Accidental hypothermia",
+      "aliases": [
+        "J waves",
+        "Osborn waves"
+      ],
+      "overview": "Measure core temperature and use the hypothermia resuscitation pathway.",
+      "approach": [
+        "Handle gently, prevent heat loss and begin controlled rewarming.",
+        "Unstable severe hypothermia/cardiac arrest requires transfer for advanced or extracorporeal rewarming when appropriate."
+      ],
+      "redFlags": [
+        "Bradycardia and J waves can reflect hypothermia; aggressive rhythm treatment without rewarming may be harmful."
+      ],
+      "sourceIds": [
+        "ecg-special"
+      ],
+      "regimens": [],
+      "nonDrugManagement": "Rewarming and supportive resuscitation are primary. Arrest drug timing and defibrillation are temperature-dependent; follow the dedicated ALS hypothermia protocol rather than standard repeated dosing."
+    },
+    {
+      "id": "ecg-cerebral-t-waves",
+      "systemId": "cardiovascular",
+      "name": "Cerebral T-wave changes / neurogenic cardiac dysfunction",
+      "aliases": [],
+      "overview": "ECG changes are nonspecific and may accompany an acute cerebral event.",
+      "approach": [
+        "Urgent neurological examination and brain imaging alongside serial ECG, troponin and echo.",
+        "Consider ACS and stress cardiomyopathy; treat the established cause."
+      ],
+      "redFlags": [
+        "Do not give automatic ACS antithrombotics before intracranial bleeding is assessed."
+      ],
+      "sourceIds": [
+        "nr-stroke",
+        "ecg-als"
+      ],
+      "regimens": [],
+      "nonDrugManagement": "There is no ECG-directed drug for cerebral T waves. Stroke subtype, intracranial bleeding and cardiac findings determine treatment."
+    }
+  ],
+  "coverage": [
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-001",
+      "conditionIds": [
+        "ecg-wpw"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-002",
+      "conditionIds": [
+        "ecg-pericarditis"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-003",
+      "conditionIds": [
+        "renal-hyperkalaemia"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-004",
+      "conditionIds": [
+        "emergency-hypothermia"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-005",
+      "conditionIds": [
+        "cp-acs"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-006",
+      "conditionIds": [
+        "cp-pe"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-007",
+      "conditionIds": [
+        "ecg-av-block"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-008",
+      "conditionIds": [
+        "ecg-brugada"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-009",
+      "conditionIds": [
+        "cp-acs"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-010",
+      "conditionIds": [
+        "ecg-torsades"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-011",
+      "conditionIds": [
+        "ecg-flutter"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-012",
+      "conditionIds": [
+        "ecg-torsades"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-013",
+      "conditionIds": [
+        "ecg-sinus-node"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-014",
+      "conditionIds": [
+        "ecg-effusion"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-015",
+      "conditionIds": [
+        "renal-hyperkalaemia"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-016",
+      "conditionIds": [
+        "ecg-vt"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-017",
+      "conditionIds": [
+        "cp-dextrocardia"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-018",
+      "conditionIds": [
+        "ecg-av-block"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-019",
+      "conditionIds": [
+        "ecg-av-block"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-020",
+      "conditionIds": [
+        "ecg-av-block"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-021",
+      "conditionIds": [
+        "cp-pe"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-022",
+      "conditionIds": [
+        "cp-hcm"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-023",
+      "conditionIds": [
+        "tox-tricyclic"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-024",
+      "conditionIds": [
+        "cp-acs",
+        "ecg-av-block"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-025",
+      "conditionIds": [
+        "renal-hypokalaemia"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-026",
+      "conditionIds": [
+        "ecg-cerebral-t-waves"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-027",
+      "conditionIds": [
+        "ecg-rbbb"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-028",
+      "conditionIds": [
+        "ecg-wpw"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-029",
+      "conditionIds": [
+        "endo-hypercalcaemia"
+      ]
+    },
+    {
+      "asset": "toacs-ecg.json",
+      "stationId": "SV-TOACS-ECG-030",
+      "conditionIds": [
+        "renal-hyperkalaemia",
+        "endo-hypocalcaemia"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,297 @@
+{
+  "systems": [],
+  "sources": [
+    {
+      "id": "sup-ssc-2026",
+      "title": "Surviving Sepsis Campaign: adult guidelines 2026",
+      "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026"
+    },
+    {
+      "id": "sup-ssc-steroid-dose",
+      "title": "Surviving Sepsis Campaign: hydrocortisone dose reference",
+      "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-guidelines-2021"
+    },
+    {
+      "id": "sup-norepi-smpc",
+      "title": "Noradrenaline infusion: UK product information",
+      "url": "https://www.medicines.org.uk/emc/product/8776/smpc"
+    },
+    {
+      "id": "sup-acr-gca",
+      "title": "ACR/Vasculitis Foundation: giant-cell arteritis guideline",
+      "url": "https://acrjournals.onlinelibrary.wiley.com/doi/full/10.1002/art.41774"
+    },
+    {
+      "id": "sup-tocilizumab-smpc",
+      "title": "Tocilizumab subcutaneous: UK product information",
+      "url": "https://www.medicines.org.uk/emc/product/5357/smpc"
+    },
+    {
+      "id": "sup-isham-abpa",
+      "title": "ISHAM: allergic bronchopulmonary aspergillosis guideline 2024",
+      "url": "https://publications.ersnet.org/content/erj/63/4/2400061.full"
+    },
+    {
+      "id": "sup-isham-abpa-doses",
+      "title": "ISHAM ABPA guideline: treatment doses, Table 6",
+      "url": "https://publications.ersnet.org/ers-lookup/tab-link/TB6/606437"
+    },
+    {
+      "id": "sup-itraconazole-drap",
+      "title": "Pakistan DRAP: itraconazole capsule product information",
+      "url": "https://eapp.dra.gov.pk/smpcView.php?application_trackingNumber=DTG-6W5-2RSM&product_id=146532"
+    }
+  ],
+  "drugs": [
+    {
+      "id": "norepinephrine",
+      "name": "Norepinephrine (noradrenaline)",
+      "drugClass": "Catecholamine vasopressor",
+      "summary": "First-line vasopressor in septic shock; critical-care infusion.",
+      "contraindications": "Correct volume depletion alongside treatment; extravasation causes tissue necrosis.",
+      "interactions": "MAO inhibitors, tricyclic antidepressants and some anaesthetics can increase cardiovascular effects.",
+      "renal": "Titrate to perfusion rather than a fixed renal dose; monitor urine output.",
+      "hepatic": "Titrate clinically; monitor perfusion and organ function.",
+      "pregnancy": "Maternal resuscitation takes priority; specialist assessment of uteroplacental perfusion.",
+      "monitoring": "Continuous BP/ECG, infusion site, peripheral perfusion, urine output and lactate trend.",
+      "sourceIds": [
+        "sup-norepi-smpc",
+        "sup-ssc-2026"
+      ]
+    },
+    {
+      "id": "tocilizumab",
+      "name": "Tocilizumab",
+      "drugClass": "IL-6 receptor inhibitor",
+      "summary": "Specialist steroid-sparing therapy for giant-cell arteritis.",
+      "contraindications": "Active serious infection; significant cytopenia or liver-test abnormality requires label-based exclusion/holding.",
+      "interactions": "Changes CYP-mediated drug exposure; monitor warfarin, ciclosporin and similar narrow-therapeutic-index medicines; avoid live vaccines.",
+      "renal": "No adjustment for mild impairment; limited severe-disease data.",
+      "hepatic": "Avoid active liver disease/significant abnormalities; follow interruption thresholds.",
+      "pregnancy": "Use only if clearly necessary after specialist review; discuss contraception and lactation.",
+      "monitoring": "Screen TB/hepatitis; CBC, platelets, LFTs and lipids; CRP can be suppressed despite infection.",
+      "sourceIds": [
+        "sup-tocilizumab-smpc"
+      ]
+    },
+    {
+      "id": "itraconazole-capsules",
+      "name": "Itraconazole (conventional capsules)",
+      "drugClass": "Triazole antifungal",
+      "summary": "Alternative initial therapy for acute ABPA; formulation-specific dosing.",
+      "contraindications": "Ventricular dysfunction/heart-failure history unless serious life-threatening infection; pregnancy; contraindicated CYP3A4 combinations.",
+      "interactions": "Strong CYP3A4 inhibitor; multiple statin/antiarrhythmic interactions. PPIs reduce capsule absorption. Inhaled steroids can cause systemic steroid excess.",
+      "renal": "Variable exposure; use drug levels and clinical assessment in impairment.",
+      "hepatic": "Avoid active/significant liver disease unless benefit clearly outweighs risk; monitor.",
+      "pregnancy": "Avoid in pregnancy; effective contraception through the menstrual period after treatment.",
+      "monitoring": "LFTs, itraconazole trough, oedema/heart-failure symptoms, interactions and response.",
+      "sourceIds": [
+        "sup-itraconazole-drap",
+        "sup-isham-abpa-doses"
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "id": "sup-septic-shock",
+      "systemId": "infectious",
+      "name": "Septic shock",
+      "aliases": [
+        "sepsis",
+        "urosepsis",
+        "vasopressor-dependent shock"
+      ],
+      "overview": "Emergency treatment combines antimicrobials, source control and circulatory support.",
+      "approach": [
+        "Obtain cultures without delaying prompt source-appropriate IV antibiotics; choose dose/coverage from infection source, prior cultures, local resistance and renal function.",
+        "Give balanced crystalloid with frequent response and overload reassessment; seek urgent source control, including drainage of obstructed urinary infection.",
+        "Use norepinephrine for persistent hypotension; initial MAP target generally 65 mmHg, individualized to perfusion. Escalating requirements need critical-care reassessment and additional vasoactive treatment."
+      ],
+      "redFlags": [
+        "Persistent hypotension, rising lactate, oliguria or altered consciousness requires immediate high-acuity care."
+      ],
+      "sourceIds": [
+        "sup-ssc-2026"
+      ],
+      "regimens": [
+        {
+          "drugId": "norepinephrine",
+          "role": "First-line vasopressor",
+          "dose": "Start approximately 0.05–0.15 micrograms/kg/min of norepinephrine BASE; titrate to response",
+          "route": "Continuous IV infusion using a pump",
+          "frequency": "Continuous",
+          "duration": "Until shock resolves; taper under close monitoring",
+          "maxDose": "No universal maximum; cited product maintenance range 0.05–1.5 micrograms/kg/min",
+          "notes": [
+            "Concentration and salt/base expression must be checked. This product specifies central administration; do not delay life-saving treatment where an approved monitored peripheral protocol is available."
+          ],
+          "sourceIds": [
+            "sup-norepi-smpc",
+            "sup-ssc-2026"
+          ]
+        },
+        {
+          "drugId": "hydrocortisone",
+          "role": "Adjunct in septic shock, especially ongoing vasopressor requirement",
+          "dose": "50 mg every 6 hours OR 200 mg over 24 hours",
+          "route": "IV",
+          "frequency": "Every 6 hours or continuous infusion",
+          "duration": "Daily review; discontinue/taper according to shock resolution and ICU protocol",
+          "maxDose": "200 mg/day in this low-dose regimen",
+          "notes": [
+            "Monitor glucose, sodium, potassium and secondary infection."
+          ],
+          "sourceIds": [
+            "sup-ssc-steroid-dose",
+            "sup-ssc-2026"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sup-giant-cell-arteritis",
+      "systemId": "rheumatology",
+      "name": "Giant-cell arteritis",
+      "aliases": [
+        "GCA",
+        "temporal arteritis",
+        "arteritic visual loss"
+      ],
+      "overview": "Treat immediately when strongly suspected; threatened vision requires same-day specialist care.",
+      "approach": [
+        "Do not delay glucocorticoids for biopsy or imaging when vision is threatened.",
+        "Arrange temporal/axillary vascular assessment and ophthalmology/rheumatology review.",
+        "After induction, plan an individualized taper, relapse surveillance and prevention of steroid complications. Tocilizumab may reduce steroid exposure."
+      ],
+      "redFlags": [
+        "Transient or persistent monocular visual loss, diplopia or jaw claudication is urgent."
+      ],
+      "sourceIds": [
+        "sup-acr-gca"
+      ],
+      "regimens": [
+        {
+          "drugId": "methylprednisolone",
+          "role": "Threatened vision: specialist-directed pulse treatment",
+          "dose": "500–1000 mg/day",
+          "route": "IV infusion",
+          "frequency": "Once daily",
+          "duration": "3–5 days, followed by oral glucocorticoid plan",
+          "maxDose": "1000 mg/day",
+          "notes": [
+            "Use monitored infusion; assess glucose, BP, infection and mental-state effects."
+          ],
+          "sourceIds": [
+            "sup-acr-gca"
+          ]
+        },
+        {
+          "drugId": "prednisolone",
+          "role": "High-dose oral induction when indicated, including after pulse therapy",
+          "dose": "1 mg/kg/day (prednisone-equivalent regimen)",
+          "route": "Oral",
+          "frequency": "Once daily",
+          "duration": "Until disease controlled, followed by individualized taper",
+          "maxDose": "80 mg/day in the cited ACR high-dose definition",
+          "notes": [
+            "Do not stop abruptly after prolonged treatment."
+          ],
+          "sourceIds": [
+            "sup-acr-gca"
+          ]
+        },
+        {
+          "drugId": "tocilizumab",
+          "role": "Specialist steroid-sparing treatment",
+          "dose": "162 mg",
+          "route": "Subcutaneous",
+          "frequency": "Once weekly",
+          "duration": "With glucocorticoid taper; duration beyond 52 weeks individualized",
+          "maxDose": "162 mg/week in this regimen",
+          "notes": [
+            "Not sole treatment for an acute visual-threatening relapse. Screen infection and apply label laboratory holding rules."
+          ],
+          "sourceIds": [
+            "sup-tocilizumab-smpc"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sup-abpa",
+      "systemId": "respiratory",
+      "name": "Allergic bronchopulmonary aspergillosis",
+      "aliases": [
+        "ABPA",
+        "allergic bronchopulmonary mycosis"
+      ],
+      "overview": "Confirm fungal sensitisation and the full diagnostic criteria; bronchiectasis alone does not establish ABPA.",
+      "approach": [
+        "Optimize asthma care and airway clearance; follow symptoms, imaging and total IgE.",
+        "For acute ABPA, choose oral prednisolone OR itraconazole as initial therapy; routine combination is not first line.",
+        "Asymptomatic ABPA does not automatically require systemic treatment. Recurrent/treatment-dependent disease needs specialist reassessment."
+      ],
+      "redFlags": [
+        "Respiratory deterioration, haemoptysis or suspected invasive infection needs urgent evaluation."
+      ],
+      "sourceIds": [
+        "sup-isham-abpa"
+      ],
+      "regimens": [
+        {
+          "drugId": "prednisolone",
+          "role": "Initial anti-inflammatory option for acute ABPA",
+          "dose": "0.5 mg/kg/day initially",
+          "route": "Oral",
+          "frequency": "Once daily initially",
+          "duration": "2–4 weeks initially, then taper to complete approximately 4 months",
+          "maxDose": "Weight-based; individualized by specialist",
+          "notes": [
+            "Monitor steroid adverse effects and distinguish ABPA relapse from infection."
+          ],
+          "sourceIds": [
+            "sup-isham-abpa"
+          ]
+        },
+        {
+          "drugId": "itraconazole-capsules",
+          "role": "Alternative initial therapy, especially when systemic steroids are unsuitable",
+          "dose": "200 mg",
+          "route": "Oral conventional capsules with meals",
+          "frequency": "Twice daily",
+          "duration": "4 months, with response and drug-level review",
+          "maxDose": "600 mg/day only with specialist dose adjustment; usual regimen 400 mg/day",
+          "notes": [
+            "Target trough at least 0.5 mg/L. Conventional capsules, solution and super-bioavailable products are not interchangeable dose-for-dose."
+          ],
+          "sourceIds": [
+            "sup-isham-abpa-doses"
+          ]
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "asset": "toacs.json",
+      "stationId": "septic-shock",
+      "conditionIds": [
+        "sup-septic-shock"
+      ]
+    },
+    {
+      "asset": "toacs.json",
+      "stationId": "giant-cell-arteritis",
+      "conditionIds": [
+        "sup-giant-cell-arteritis"
+      ]
+    },
+    {
+      "asset": "toacs-chestct.json",
+      "stationId": "SV-TOACS-CHESTCT-005",
+      "conditionIds": [
+        "sup-abpa"
+      ]
+    }
+  ]
+}

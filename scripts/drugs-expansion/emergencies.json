@@ -1,0 +1,1278 @@
+{
+  "systems": [
+    {
+      "id": "toxicology",
+      "title": "Toxicology & antidotes"
+    }
+  ],
+  "sources": [
+    {
+      "id": "tox-fomepizole",
+      "title": "DailyMed: fomepizole injection prescribing information",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=6fed6052-f159-46d6-8be1-31e18a7ba918"
+    },
+    {
+      "id": "tox-nac",
+      "title": "FDA: Acetadote prescribing information (2025)",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/021539s021lbl.pdf"
+    },
+    {
+      "id": "tox-cyanokit",
+      "title": "DailyMed: Cyanokit hydroxocobalamin prescribing information",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d56fcc8d-bd64-46ab-b0c0-2124bd745a6b"
+    },
+    {
+      "id": "tox-co",
+      "title": "CDC: clinical guidance for carbon monoxide poisoning",
+      "url": "https://www.cdc.gov/carbon-monoxide/hcp/clinical-guidance/"
+    },
+    {
+      "id": "tox-atropine",
+      "title": "Atropine sulfate injection: UK SmPC",
+      "url": "https://www.medicines.org.uk/emc/product/6282/smpc"
+    },
+    {
+      "id": "tox-pralidoxime",
+      "title": "DailyMed: Protopam chloride prescribing information",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2741d8fd-51c2-46be-880b-99f2b20a6137"
+    },
+    {
+      "id": "tox-pralidoxime-infusion",
+      "title": "Atlantic Canada Poison Centre: pralidoxime adult protocol",
+      "url": "https://atlanticcanadapoisoncentre.ca/pralidoxime-adult.html"
+    },
+    {
+      "id": "tox-flumazenil",
+      "title": "DailyMed: flumazenil injection prescribing information",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=442ed32b-b508-40cc-9915-ff05674566da"
+    },
+    {
+      "id": "tox-lithium-extrip",
+      "title": "EXTRIP: lithium extracorporeal treatment recommendations",
+      "url": "https://www.extrip-workgroup.org/lithium"
+    },
+    {
+      "id": "tox-salicylate-extrip",
+      "title": "EXTRIP: salicylate extracorporeal treatment recommendations",
+      "url": "https://www.extrip-workgroup.org/salicylates"
+    },
+    {
+      "id": "tox-bicarbonate",
+      "title": "Atlantic Canada Poison Centre: sodium bicarbonate adult protocol",
+      "url": "https://atlanticcanadapoisoncentre.ca/sodium-bicarbonate-adult.html"
+    },
+    {
+      "id": "tox-cyproheptadine",
+      "title": "Canadian Antidote Guide: cyproheptadine",
+      "url": "https://www.ciusss-capitalenationale.gouv.qc.ca/en/antidotes/cyproheptadine"
+    },
+    {
+      "id": "tox-cypro-label",
+      "title": "DailyMed: cyproheptadine prescribing information",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1d668d93-8c9e-479e-ad8d-59656c8dec1b"
+    },
+    {
+      "id": "tox-benzodiazepines",
+      "title": "Canadian Antidote Guide: benzodiazepines",
+      "url": "https://www.ciusss-capitalenationale.gouv.qc.ca/en/antidotes/benzodiazepines"
+    },
+    {
+      "id": "tox-benzo-adult",
+      "title": "Canadian Antidote Guide: adult benzodiazepine dose table",
+      "url": "https://www.ciusss-capitalenationale.gouv.qc.ca/sites/d8/files/Microsites/CAPQ/Antidotes/Benzodiazepines_Adult%20Dose.pdf"
+    },
+    {
+      "id": "tox-snake-who",
+      "title": "WHO: guidelines for management of snakebites, second edition",
+      "url": "https://www.who.int/publications-detail-redirect/9789290225300"
+    },
+    {
+      "id": "tox-snake-treatment",
+      "title": "WHO: snakebite envenoming treatment",
+      "url": "https://www.who.int/teams/control-of-neglected-tropical-diseases/snakebite-envenoming/treatment"
+    },
+    {
+      "id": "tox-arsenic",
+      "title": "ATSDR: clinician brief on arsenic",
+      "url": "https://atsdr.cdc.gov/environmental-medicine/hcp/clinician-briefs/arsenic.html"
+    },
+    {
+      "id": "tox-lead",
+      "title": "ATSDR: lead medical management guidelines",
+      "url": "https://wwwn.cdc.gov/Tsp/MMG/MMGDetails.aspx?mmgid=1203&toxid=22"
+    },
+    {
+      "id": "tox-succimer",
+      "title": "Queensland Poisons Information Centre: succimer",
+      "url": "https://www.poisonsinfo.health.qld.gov.au/for-health-professionals/antidote-stocking-recommendations/succimer-dimercaptosuccinic-acid-dmsa"
+    },
+    {
+      "id": "tox-succimer-label",
+      "title": "DailyMed: Chemet succimer prescribing information",
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=62035612-9505-3a3f-1ac8-e2dbd711d24e&type=display"
+    },
+    {
+      "id": "tox-dimercaprol",
+      "title": "FDA: BAL in Oil prescribing information (2026)",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/005939s018lbl.pdf"
+    },
+    {
+      "id": "emergency-midodrine",
+      "title": "DailyMed: midodrine prescribing information",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=863f12bd-d4a9-4547-8667-5dfa9e2ce6d1"
+    },
+    {
+      "id": "emergency-psp",
+      "title": "CurePSP Centers of Care consensus: clinical management of PSP and CBS",
+      "url": "https://www.frontiersin.org/journals/neurology/articles/10.3389/fneur.2021.694872/full"
+    },
+    {
+      "id": "emergency-levodopa",
+      "title": "DailyMed: Sinemet carbidopa/levodopa prescribing information",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9b17b028-964a-473c-823d-81423535bd66"
+    },
+    {
+      "id": "emergency-myositis",
+      "title": "BSR guideline: idiopathic inflammatory myopathy",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9398208/"
+    },
+    {
+      "id": "emergency-octagam",
+      "title": "DailyMed: Octagam 10% adult dermatomyositis prescribing information",
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=eb4c342b-122c-0072-1428-1747882e6c00"
+    },
+    {
+      "id": "tox-nms-mhra",
+      "title": "MHRA: neuroleptic malignant syndrome management",
+      "url": "https://cpd.mhra.gov.uk/antipsychotics/CON155606_16/"
+    },
+    {
+      "id": "tox-nms-bap",
+      "title": "British Association for Psychopharmacology: catatonia and NMS consensus guideline",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10101189/"
+    }
+  ],
+  "drugs": [
+    {
+      "id": "fomepizole",
+      "name": "Fomepizole",
+      "drugClass": "Alcohol dehydrogenase inhibitor",
+      "summary": "Antidote for methanol and ethylene glycol.",
+      "contraindications": "Serious allergy to fomepizole or pyrazoles.",
+      "interactions": "Ethanol slows elimination; do not combine antidotes without toxicology advice.",
+      "renal": "Dialysable: increase dosing frequency during haemodialysis; follow start/stop adjustment table.",
+      "hepatic": "Monitor transaminases; no validated fixed adjustment.",
+      "pregnancy": "Limited data; toxicology/obstetric assessment for life-threatening exposure.",
+      "monitoring": "Blood gas, anion gap, toxic alcohol concentration, electrolytes and kidney function.",
+      "sourceIds": [
+        "tox-fomepizole"
+      ]
+    },
+    {
+      "id": "acetylcysteine",
+      "name": "Acetylcysteine (NAC)",
+      "drugClass": "Glutathione precursor antidote",
+      "summary": "Prevents or treats acetaminophen liver injury.",
+      "contraindications": "Previous hypersensitivity requires specialist risk assessment; manage infusion reactions promptly.",
+      "interactions": "Do not mix other medicines in the infusion; verify diluent compatibility.",
+      "renal": "Assess fluid volume and electrolytes; renal injury does not remove the antidote indication.",
+      "hepatic": "Continue according to liver injury and toxicology criteria.",
+      "pregnancy": "Do not delay indicated treatment because of pregnancy.",
+      "monitoring": "Paracetamol, ALT/AST, INR, glucose, renal function, fluid balance and infusion reactions.",
+      "sourceIds": [
+        "tox-nac"
+      ]
+    },
+    {
+      "id": "hydroxocobalamin",
+      "name": "Hydroxocobalamin (cyanide antidote)",
+      "drugClass": "Cyanide-binding antidote",
+      "summary": "Emergency antidote; 5 g preparation differs from vitamin B12 replacement.",
+      "contraindications": "No labelled absolute contraindication; assess prior hypersensitivity.",
+      "interactions": "Separate IV line; incompatible with several drugs and interferes with laboratory/colorimetric tests.",
+      "renal": "Monitor creatinine and urine output; may interfere with dialysis blood-leak detectors.",
+      "hepatic": "No established adjustment; emergency treatment guided by response.",
+      "pregnancy": "Life-threatening maternal poisoning justifies urgent antidote assessment.",
+      "monitoring": "BP, lactate, haemodynamics, oxygenation, kidney function and hypersensitivity.",
+      "sourceIds": [
+        "tox-cyanokit"
+      ]
+    },
+    {
+      "id": "oxygen",
+      "name": "Medical oxygen",
+      "drugClass": "Inhaled gas",
+      "summary": "High-concentration oxygen for carbon monoxide poisoning.",
+      "contraindications": "No contraindication to emergency oxygen in suspected CO poisoning.",
+      "interactions": "Fire hazard: keep ignition sources away.",
+      "renal": "No renal dose adjustment.",
+      "hepatic": "No hepatic dose adjustment.",
+      "pregnancy": "Give promptly; urgent hyperbaric assessment in pregnant patients.",
+      "monitoring": "Clinical/neurological response, blood gases and co-oximetry; standard pulse oximetry can mislead.",
+      "sourceIds": [
+        "tox-co"
+      ]
+    },
+    {
+      "id": "atropine",
+      "name": "Atropine sulfate",
+      "drugClass": "Antimuscarinic antidote",
+      "summary": "Muscarinic antagonist used in organophosphate poisoning and selected symptomatic bradycardia; dosing and limits differ by indication.",
+      "contraindications": "Emergency indication may override antimuscarinic cautions; watch ileus, urinary retention and glaucoma.",
+      "interactions": "Other anticholinergics increase delirium, tachycardia and hyperthermia.",
+      "renal": "Titrate to clinical endpoints; monitor urine retention.",
+      "hepatic": "Titrate to response; no fixed toxicology adjustment.",
+      "pregnancy": "Urgent risk-benefit assessment; do not delay treatment of severe maternal poisoning.",
+      "monitoring": "Air entry, bronchial secretions, BP, pulse, temperature and delirium.",
+      "sourceIds": [
+        "tox-atropine"
+      ]
+    },
+    {
+      "id": "pralidoxime",
+      "name": "Pralidoxime chloride",
+      "drugClass": "Cholinesterase reactivator",
+      "summary": "Adjunct to atropine for selected organophosphate poisoning.",
+      "contraindications": "Hypersensitivity; not a substitute for atropine or ventilation.",
+      "interactions": "Atropine effects can intensify; avoid rapid injection.",
+      "renal": "Reduce maintenance exposure with renal impairment under toxicology guidance.",
+      "hepatic": "No established fixed adjustment.",
+      "pregnancy": "Limited data; use if severe exposure warrants it.",
+      "monitoring": "Muscle strength, ventilation, BP, ECG and kidney function.",
+      "sourceIds": [
+        "tox-pralidoxime",
+        "tox-pralidoxime-infusion"
+      ]
+    },
+    {
+      "id": "flumazenil",
+      "name": "Flumazenil",
+      "drugClass": "Benzodiazepine receptor antagonist",
+      "summary": "Selected isolated benzodiazepine toxicity; not routine empiric reversal.",
+      "contraindications": "Avoid in dependence, seizures, proconvulsant/mixed overdose, or benzodiazepines used to control life-threatening conditions.",
+      "interactions": "Can unmask cyclic antidepressant toxicity and precipitate withdrawal/seizures.",
+      "renal": "No routine renal adjustment.",
+      "hepatic": "Clearance reduced: reduce repeat doses and monitor longer.",
+      "pregnancy": "Use only when clinical benefit clearly outweighs risk.",
+      "monitoring": "Airway, ventilation, ECG, recurrent sedation and seizures.",
+      "sourceIds": [
+        "tox-flumazenil"
+      ]
+    },
+    {
+      "id": "sodium-bicarbonate",
+      "name": "Sodium bicarbonate",
+      "drugClass": "Alkalinising agent",
+      "summary": "Enhances salicylate elimination when appropriately monitored.",
+      "contraindications": "Avoid uncontrolled alkalemia; sodium/fluid overload and hypokalaemia can limit treatment.",
+      "interactions": "Do not share an incompatible line, particularly with calcium-containing solutions.",
+      "renal": "Fluid overload/oliguria may make dialysis necessary.",
+      "hepatic": "Sodium retention and oedema require close assessment.",
+      "pregnancy": "Use for a clear maternal indication with biochemical monitoring.",
+      "monitoring": "Blood/urine pH, potassium, sodium, ionised calcium, fluid balance and serial salicylate.",
+      "sourceIds": [
+        "tox-bicarbonate"
+      ]
+    },
+    {
+      "id": "cyproheptadine",
+      "name": "Cyproheptadine",
+      "drugClass": "Serotonin antagonist / sedating antihistamine",
+      "summary": "Off-label enteral adjunct for serotonin toxicity.",
+      "contraindications": "Angle-closure glaucoma, obstructive GI/urinary disease; product label contraindicates MAOI therapy and breastfeeding.",
+      "interactions": "Additive sedation and anticholinergic effects; specialist review if MAOI exposure caused toxicity.",
+      "renal": "No short-course adjustment specified by antidote guideline.",
+      "hepatic": "No short-course adjustment specified; reassess sedation.",
+      "pregnancy": "Use after risk assessment in severe poisoning; breastfeeding requires specialist advice.",
+      "monitoring": "Mental state, clonus, temperature, BP, urinary retention and sedation.",
+      "sourceIds": [
+        "tox-cyproheptadine",
+        "tox-cypro-label"
+      ]
+    },
+    {
+      "id": "lorazepam",
+      "name": "Lorazepam",
+      "drugClass": "Benzodiazepine",
+      "summary": "Sedation and control of toxic neuromuscular activity.",
+      "contraindications": "Unprotected airway or respiratory compromise requires resuscitation capability; avoid routine use in unexplained sedative overdose.",
+      "interactions": "Opioids/alcohol/other sedatives increase respiratory depression.",
+      "renal": "Short bolus treatment usually needs no adjustment; prolonged IV exposure risks propylene glycol accumulation.",
+      "hepatic": "Increased sensitivity; titrate cautiously.",
+      "pregnancy": "Treat serious maternal toxicity with obstetric input; monitor neonate after repeated late-pregnancy exposure.",
+      "monitoring": "Respiratory rate, oxygenation, sedation, BP; airway equipment immediately available.",
+      "sourceIds": [
+        "tox-benzodiazepines",
+        "tox-benzo-adult"
+      ]
+    },
+    {
+      "id": "succimer",
+      "name": "Succimer (DMSA)",
+      "drugClass": "Heavy-metal chelator",
+      "summary": "Specialist oral chelation; adult use is off-label under US labelling.",
+      "contraindications": "Hypersensitivity; not adequate sole treatment of lead encephalopathy.",
+      "interactions": "Can affect laboratory assays; avoid combining chelators without a specialist plan.",
+      "renal": "Assess renal function and hydration before and during treatment.",
+      "hepatic": "Check ALT/AST at baseline and at least weekly; interrupt for substantial rise.",
+      "pregnancy": "Potential fetal harm; individualized specialist assessment.",
+      "monitoring": "CBC/differential, transaminases, renal function, rash and serial metal levels/rebound.",
+      "sourceIds": [
+        "tox-succimer-label",
+        "tox-succimer"
+      ]
+    },
+    {
+      "id": "dimercaprol",
+      "name": "Dimercaprol (BAL in Oil)",
+      "drugClass": "Parenteral metal chelator",
+      "summary": "Selected severe acute arsenic toxicity under specialist care.",
+      "contraindications": "Peanut allergy; hepatic insufficiency except post-arsenical jaundice; concomitant iron.",
+      "interactions": "Iron forms toxic complexes; avoid nephrotoxic combinations where possible.",
+      "renal": "Nephrotoxicity risk: frequent creatinine and urine-output checks.",
+      "hepatic": "Contraindicated except post-arsenical jaundice.",
+      "pregnancy": "Limited human data; specialist risk assessment.",
+      "monitoring": "BP, pulse, renal tests, urinalysis, liver tests and injection reactions.",
+      "sourceIds": [
+        "tox-dimercaprol"
+      ]
+    },
+    {
+      "id": "snake-antivenom",
+      "name": "Snake antivenom (species-appropriate)",
+      "drugClass": "Venom-neutralising immunoglobulin",
+      "summary": "Use only a validated product effective for the likely local species.",
+      "contraindications": "Do not administer without evidence of envenoming; prior allergy increases reaction risk but may not preclude lifesaving treatment.",
+      "interactions": "Not interchangeable across species/products; clotting-factor replacement does not neutralise venom.",
+      "renal": "Assess AKI; dialysis may be needed independently of antivenom.",
+      "hepatic": "Coagulopathy may reflect venom toxicity; monitor liver and coagulation where indicated.",
+      "pregnancy": "Maternal systemic envenoming requires urgent specialist treatment.",
+      "monitoring": "Continuous early reaction monitoring, bleeding/coagulation, neurological weakness, urine output and swelling.",
+      "sourceIds": [
+        "tox-snake-treatment",
+        "tox-snake-who"
+      ]
+    },
+    {
+      "id": "midodrine",
+      "name": "Midodrine",
+      "drugClass": "Peripheral alpha-1 agonist",
+      "summary": "Symptomatic neurogenic orthostatic hypotension after conservative measures.",
+      "contraindications": "Supine hypertension, urinary retention, acute renal disease, severe organic heart disease, phaeochromocytoma or thyrotoxicosis.",
+      "interactions": "Other pressors increase hypertension; beta blockers/digoxin can worsen bradycardia.",
+      "renal": "Start 2.5 mg in renal impairment; acute renal disease is contraindicated.",
+      "hepatic": "Use cautiously; not adequately studied.",
+      "pregnancy": "Limited evidence; specialist decision.",
+      "monitoring": "Supine/standing BP, pulse, urinary retention and symptomatic benefit.",
+      "sourceIds": [
+        "emergency-midodrine"
+      ]
+    },
+    {
+      "id": "carbidopa-levodopa",
+      "name": "Carbidopa / levodopa (immediate release)",
+      "drugClass": "Dopamine precursor with decarboxylase inhibitor",
+      "summary": "Specialist symptomatic trial for disabling PSP parkinsonism.",
+      "contraindications": "Nonselective MAOI use; narrow-angle glaucoma; review psychosis.",
+      "interactions": "Antipsychotics/metoclopramide oppose effect; iron and high-protein meals can reduce absorption.",
+      "renal": "Monitor renal function; no single fixed renal adjustment.",
+      "hepatic": "Monitor liver function during ongoing treatment.",
+      "pregnancy": "Use only after specialist assessment.",
+      "monitoring": "Orthostatic BP, hallucinations, dyskinesia, somnolence and functional response; avoid abrupt withdrawal.",
+      "sourceIds": [
+        "emergency-levodopa"
+      ]
+    },
+    {
+      "id": "immunoglobulin-iv",
+      "name": "Human normal immunoglobulin (IVIG)",
+      "drugClass": "Immunomodulatory immunoglobulin",
+      "summary": "Selected severe/refractory inflammatory disease; products have different infusion instructions.",
+      "contraindications": "Prior severe immunoglobulin reaction; IgA deficiency with anti-IgA antibodies and hypersensitivity history.",
+      "interactions": "Can impair live vaccine response; some products interfere with glucose meters.",
+      "renal": "Hydrate appropriately; slow infusion and monitor AKI; stop if kidney function deteriorates.",
+      "hepatic": "No routine hepatic adjustment; assess clinical status.",
+      "pregnancy": "Specialist risk-benefit assessment.",
+      "monitoring": "Renal function, urine output, thrombosis, haemolysis, aseptic meningitis and infusion reactions.",
+      "sourceIds": [
+        "emergency-octagam"
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "id": "tox-organophosphate",
+      "systemId": "toxicology",
+      "name": "Organophosphate poisoning",
+      "aliases": [
+        "OP poisoning",
+        "cholinergic crisis"
+      ],
+      "overview": "Emergency atropinisation with respiratory support and selective oxime treatment.",
+      "approach": [
+        "Use protective equipment, remove contaminated clothes and wash exposed skin.",
+        "Secure ventilation; titrate atropine to clear bronchial secretions and adequate circulation. Oximes require product/timing assessment."
+      ],
+      "redFlags": [
+        "Respiratory weakness, bronchorrhoea or coma requires immediate resuscitation."
+      ],
+      "sourceIds": [
+        "tox-atropine",
+        "tox-pralidoxime",
+        "tox-pralidoxime-infusion"
+      ],
+      "regimens": [
+        {
+          "drugId": "atropine",
+          "role": "First-line muscarinic antidote",
+          "dose": "Start 2 mg; repeat or double successive doses in severe unresponsive poisoning.",
+          "route": "IV",
+          "frequency": "Reassess every 5 minutes; severe cases may need doubling every 5–10 minutes.",
+          "duration": "Until bronchial secretions and circulation improve; then specialist-directed maintenance.",
+          "maxDose": "No fixed cumulative poisoning ceiling; titrate to benefit/toxicity, not the 3 mg bradycardia limit.",
+          "notes": [
+            "Pupil size alone is not the endpoint. Watch delirium, hyperthermia and ileus."
+          ],
+          "sourceIds": [
+            "tox-atropine"
+          ]
+        },
+        {
+          "drugId": "pralidoxime",
+          "role": "Adjunct for nicotinic weakness where indicated",
+          "dose": "1–2 g in 100 mL 0.9% saline over 15–30 minutes.",
+          "route": "IV infusion",
+          "frequency": "A further 1–2 g after about 1 hour if weakness persists; alternatively infusion 8–10 mg/kg/hour.",
+          "duration": "Continue according to symptoms and agent with toxicology review.",
+          "maxDose": "Infusion ceiling 650 mg/hour in the cited adult poison-centre protocol.",
+          "notes": [
+            "Begin after atropine is established; reduce maintenance in renal impairment."
+          ],
+          "sourceIds": [
+            "tox-pralidoxime",
+            "tox-pralidoxime-infusion"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tox-ethylene-glycol",
+      "systemId": "toxicology",
+      "name": "Ethylene glycol poisoning",
+      "aliases": [
+        "antifreeze poisoning"
+      ],
+      "overview": "Toxic alcohol emergency: block metabolism and assess urgent dialysis.",
+      "approach": [
+        "Consult toxicology/nephrology immediately; do not wait for a level when clinical suspicion is strong.",
+        "Correct acidosis and electrolyte derangement; dialysis is needed for severe acidosis, organ injury or other specialist criteria."
+      ],
+      "redFlags": [
+        "Visual toxicity, coma, severe acidosis or renal failure requires critical care."
+      ],
+      "sourceIds": [
+        "tox-fomepizole"
+      ],
+      "regimens": [
+        {
+          "drugId": "fomepizole",
+          "role": "Alcohol-dehydrogenase blockade",
+          "dose": "15 mg/kg loading; then 10 mg/kg for four doses; subsequently 15 mg/kg per dose.",
+          "route": "Diluted IV infusion over 30 minutes",
+          "frequency": "Maintenance every 12 hours; every 4 hours during haemodialysis.",
+          "duration": "Until level <20 mg/dL or undetectable, normal pH and asymptomatic.",
+          "maxDose": "Weight-based schedule; no single fixed cumulative maximum.",
+          "notes": [
+            "Use the source table for doses when dialysis starts/ends; never give undiluted or as an IV push."
+          ],
+          "sourceIds": [
+            "tox-fomepizole"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tox-methanol",
+      "systemId": "toxicology",
+      "name": "Methanol poisoning",
+      "aliases": [
+        "toxic alcohol",
+        "methyl alcohol"
+      ],
+      "overview": "Toxic alcohol emergency: block metabolism and assess urgent dialysis.",
+      "approach": [
+        "Consult toxicology/nephrology immediately; do not wait for a level when clinical suspicion is strong.",
+        "Correct acidosis and electrolyte derangement; dialysis is needed for severe acidosis, organ injury or other specialist criteria."
+      ],
+      "redFlags": [
+        "Visual toxicity, coma, severe acidosis or renal failure requires critical care."
+      ],
+      "sourceIds": [
+        "tox-fomepizole"
+      ],
+      "regimens": [
+        {
+          "drugId": "fomepizole",
+          "role": "Alcohol-dehydrogenase blockade",
+          "dose": "15 mg/kg loading; then 10 mg/kg for four doses; subsequently 15 mg/kg per dose.",
+          "route": "Diluted IV infusion over 30 minutes",
+          "frequency": "Maintenance every 12 hours; every 4 hours during haemodialysis.",
+          "duration": "Until level <20 mg/dL or undetectable, normal pH and asymptomatic.",
+          "maxDose": "Weight-based schedule; no single fixed cumulative maximum.",
+          "notes": [
+            "Use the source table for doses when dialysis starts/ends; never give undiluted or as an IV push."
+          ],
+          "sourceIds": [
+            "tox-fomepizole"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tox-lithium",
+      "systemId": "toxicology",
+      "name": "Lithium toxicity",
+      "aliases": [
+        "lithium poisoning",
+        "chronic lithium toxicity"
+      ],
+      "overview": "Withdrawal, volume correction and dialysis assessment are central; no specific antidote.",
+      "approach": [
+        "Stop lithium and interacting drugs; correct dehydration with individually prescribed isotonic fluid.",
+        "Follow neurological status, ECG, serial lithium, renal function and sodium; arrange nephrology/toxicology review."
+      ],
+      "redFlags": [
+        "Dialyse for reduced consciousness, seizures or life-threatening dysrhythmia regardless of level; also if renal impairment and lithium >4 mmol/L."
+      ],
+      "sourceIds": [
+        "tox-lithium-extrip"
+      ],
+      "regimens": [],
+      "nonDrugManagement": "Haemodialysis is preferred for severe toxicity. Consider dialysis for lithium >5 mmol/L, significant confusion or projected >36 hours to reach <1 mmol/L. Check rebound levels over 12 hours after dialysis. Activated charcoal does not treat lithium absorption."
+    },
+    {
+      "id": "tox-paracetamol",
+      "systemId": "toxicology",
+      "name": "Paracetamol poisoning",
+      "aliases": [
+        "acetaminophen overdose",
+        "NAC",
+        "acute toxic liver injury"
+      ],
+      "overview": "Start NAC promptly for indicated, delayed or uncertain potentially toxic exposure.",
+      "approach": [
+        "Use a nomogram only for the appropriate timed single acute ingestion.",
+        "Delayed liver injury requires NAC and urgent toxicology/hepatology assessment even with a low paracetamol level."
+      ],
+      "redFlags": [
+        "Hypoglycaemia, acidosis, rising INR or encephalopathy: urgent liver-failure pathway."
+      ],
+      "sourceIds": [
+        "tox-nac"
+      ],
+      "regimens": [
+        {
+          "drugId": "acetylcysteine",
+          "role": "IV antidote: three-bag regimen",
+          "dose": "150 mg/kg over 1 hour, then 50 mg/kg over 4 hours, then 100 mg/kg over 16 hours.",
+          "route": "Diluted IV infusion",
+          "frequency": "Three sequential infusions",
+          "duration": "21 hours initially; extend if paracetamol detectable, ALT/AST rising or INR elevated.",
+          "maxDose": "300 mg/kg initial total; cited FDA table caps at 100 kg: 15 g + 5 g + 10 g.",
+          "notes": [
+            "For 41–99 kg, labelled diluent volumes are 200/500/1000 mL. Adjust for low weight/fluid restriction with pharmacy. Monitor infusion reactions."
+          ],
+          "sourceIds": [
+            "tox-nac"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tox-cyanide",
+      "systemId": "toxicology",
+      "name": "Cyanide poisoning",
+      "aliases": [
+        "nitroprusside toxicity",
+        "smoke inhalation cyanide"
+      ],
+      "overview": "Give antidote promptly for a compatible severe exposure.",
+      "approach": [
+        "Stop nitroprusside/exposure, give oxygen and support airway/circulation.",
+        "Use exposure history and clinical severity; testing must not delay treatment."
+      ],
+      "redFlags": [
+        "Shock or severe lactic acidosis with plausible exposure is an emergency."
+      ],
+      "sourceIds": [
+        "tox-cyanokit"
+      ],
+      "regimens": [
+        {
+          "drugId": "hydroxocobalamin",
+          "role": "First-line cyanide-binding antidote",
+          "dose": "5 g over 15 minutes; may repeat 5 g according to severity/response.",
+          "route": "IV infusion through a separate line",
+          "frequency": "Initial dose; second infusion over 15 minutes to 2 hours if needed.",
+          "duration": "Emergency course with reassessment",
+          "maxDose": "10 g total in the labelled adult regimen.",
+          "notes": [
+            "Reconstitute according to product label; alert laboratory and dialysis teams about red discoloration/interference."
+          ],
+          "sourceIds": [
+            "tox-cyanokit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tox-carbon-monoxide",
+      "systemId": "toxicology",
+      "name": "Carbon monoxide poisoning",
+      "aliases": [
+        "CO poisoning",
+        "carboxyhaemoglobin"
+      ],
+      "overview": "High-concentration oxygen and assessment for hyperbaric treatment.",
+      "approach": [
+        "Remove from exposure; assess neurological and cardiac injury and pregnancy.",
+        "Consider hyperbaric treatment for neurological/cardiac injury, severe acidosis, loss of consciousness or high COHb; pregnancy warrants urgent assessment."
+      ],
+      "redFlags": [
+        "A normal conventional pulse-oximeter reading does not exclude poisoning."
+      ],
+      "sourceIds": [
+        "tox-co"
+      ],
+      "regimens": [
+        {
+          "drugId": "oxygen",
+          "role": "Immediate oxygen treatment",
+          "dose": "100% inspired oxygen using a suitable delivery system.",
+          "route": "Inhalation; ventilatory support if needed",
+          "frequency": "Continuous",
+          "duration": "Until symptom-free, often 4–5 hours; individualize with toxicology/hyperbaric team.",
+          "maxDose": "Maximum inspired fraction 1.0; duration is response-based.",
+          "notes": [
+            "Follow serial neurological examinations and co-oximetry; clinical severity outweighs COHb alone."
+          ],
+          "sourceIds": [
+            "tox-co"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tox-salicylate",
+      "systemId": "toxicology",
+      "name": "Salicylate poisoning",
+      "aliases": [
+        "aspirin overdose",
+        "salicylism"
+      ],
+      "overview": "Alkalinisation and early dialysis assessment; follow clinical status and serial concentrations.",
+      "approach": [
+        "Correct hypokalaemia, glucose deficit and volume depletion; monitor acid-base state frequently.",
+        "Urgent dialysis for altered mental status, new oxygen-requiring hypoxaemia or failed standard therapy; severe levels and renal impairment lower thresholds."
+      ],
+      "redFlags": [
+        "Acidaemia, pulmonary oedema or neurological change requires critical care; avoid loss of compensatory ventilation."
+      ],
+      "sourceIds": [
+        "tox-bicarbonate",
+        "tox-salicylate-extrip"
+      ],
+      "regimens": [
+        {
+          "drugId": "sodium-bicarbonate",
+          "role": "Urine alkalinisation when appropriate",
+          "dose": "150 mmol in a final volume of 1 litre (150 mL of 8.4% solution plus 850 mL of 5% glucose).",
+          "route": "IV infusion",
+          "frequency": "Typically 150–200 mL/hour, adjusted to pH, potassium and volume status.",
+          "duration": "Until clinical/laboratory resolution or dialysis plan",
+          "maxDose": "No fixed total; biochemical/volume limits govern dosing.",
+          "notes": [
+            "Target urine pH >7.5. Correct potassium; monitor serum pH and sodium. Oliguria/fluid overload may prevent safe alkalinisation."
+          ],
+          "sourceIds": [
+            "tox-bicarbonate"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tox-serotonin",
+      "systemId": "toxicology",
+      "name": "Serotonin toxicity",
+      "aliases": [
+        "serotonin syndrome",
+        "Hunter criteria"
+      ],
+      "overview": "Withdraw serotonergic drugs; control agitation, muscle activity and hyperthermia.",
+      "approach": [
+        "Stop causative drugs and begin supportive care/cooling.",
+        "Benzodiazepines treat agitation or spontaneous neuromuscular activity; cyproheptadine is an enteral adjunct, not a substitute for resuscitation."
+      ],
+      "redFlags": [
+        "Severe hyperthermia, rigidity, acidosis or reduced consciousness requires ICU/airway management."
+      ],
+      "sourceIds": [
+        "tox-benzodiazepines",
+        "tox-cyproheptadine"
+      ],
+      "regimens": [
+        {
+          "drugId": "lorazepam",
+          "role": "Control agitation/neuromuscular activity",
+          "dose": "1–2 mg, cautiously titrated.",
+          "route": "Slow IV",
+          "frequency": "May repeat every 15–20 minutes with continuous respiratory assessment.",
+          "duration": "Until symptoms controlled; reassess throughout observation.",
+          "maxDose": "No universal toxicology total; respiratory/sedation endpoints limit titration.",
+          "notes": [
+            "Use resuscitation monitoring. Isolated inducible clonus without agitation/spontaneous muscle activity does not alone require sedation."
+          ],
+          "sourceIds": [
+            "tox-benzo-adult"
+          ]
+        },
+        {
+          "drugId": "cyproheptadine",
+          "role": "Off-label adjunct for persistent moderate/severe toxicity",
+          "dose": "12 mg initially; then 2–4 mg per dose.",
+          "route": "Oral or nasogastric",
+          "frequency": "Every 2 hours after the initial dose until response.",
+          "duration": "Reassess within 24 hours; specialist advice before continuing.",
+          "maxDose": "32 mg/day in cited antidote protocol.",
+          "notes": [
+            "Sedation/anticholinergic effects; no parenteral formulation. Review MAOI exposure and contraindications with toxicology."
+          ],
+          "sourceIds": [
+            "tox-cyproheptadine"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tox-nms",
+      "systemId": "toxicology",
+      "name": "Neuroleptic malignant syndrome",
+      "aliases": [
+        "NMS",
+        "dopamine-blocker hyperthermia"
+      ],
+      "overview": "Immediately withdraw dopamine blockers and arrange intensive supportive treatment.",
+      "approach": [
+        "Provide active cooling, IV fluid/electrolyte management and renal/CK monitoring.",
+        "Toxicology/critical-care teams select benzodiazepines and, for severe refractory cases, off-label bromocriptine/dantrolene or ECT; no universal regimen is appropriate."
+      ],
+      "redFlags": [
+        "Rigidity with fever, altered consciousness and autonomic instability is an emergency."
+      ],
+      "sourceIds": [
+        "tox-nms-mhra",
+        "tox-nms-bap",
+        "tox-benzodiazepines"
+      ],
+      "regimens": [],
+      "nonDrugManagement": "Airway support, cooling and treatment of rhabdomyolysis/renal injury take priority. Medication choice and titration require bedside specialist assessment; do not substitute a malignant-hyperthermia protocol for NMS."
+    },
+    {
+      "id": "tox-benzodiazepine",
+      "systemId": "toxicology",
+      "name": "Benzodiazepine poisoning",
+      "aliases": [
+        "sedative overdose",
+        "diazepam overdose"
+      ],
+      "overview": "Airway and ventilation support usually suffice; reversal is reserved for carefully selected isolated toxicity.",
+      "approach": [
+        "Check glucose and assess co-ingestants.",
+        "Avoid empiric flumazenil with dependence, seizures, unknown ingestion or proconvulsant co-ingestion; obtain toxicology advice."
+      ],
+      "redFlags": [
+        "Hypoventilation/coma needs airway support; recurrent sedation can occur after reversal."
+      ],
+      "sourceIds": [
+        "tox-flumazenil"
+      ],
+      "regimens": [
+        {
+          "drugId": "flumazenil",
+          "role": "Selected low-seizure-risk isolated overdose only",
+          "dose": "0.2 mg over 30 seconds; after 30 seconds give 0.3 mg if needed; then 0.5 mg increments over 30 seconds.",
+          "route": "IV",
+          "frequency": "Subsequent increments at 1-minute intervals.",
+          "duration": "Emergency titration; observe for resedation.",
+          "maxDose": "Usually 3 mg cumulative; up to 5 mg only selected partial responders. Repeat treatment ≤1 mg per episode and ≤3 mg/hour.",
+          "notes": [
+            "Not routine. Secure airway/IV access first and prepare to manage seizures.",
+            "If resedation occurs, repeat treatment only at intervals of at least 20 minutes, within the repeat-dose/hourly limits."
+          ],
+          "sourceIds": [
+            "tox-flumazenil"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tox-lead",
+      "systemId": "toxicology",
+      "name": "Lead poisoning",
+      "aliases": [
+        "plumbism",
+        "lead colic",
+        "occupational lead toxicity"
+      ],
+      "overview": "Remove exposure and select chelation by clinical severity and confirmed venous lead level.",
+      "approach": [
+        "Stop occupational/household exposure and investigate contacts where relevant.",
+        "Chelation needs toxicology supervision; encephalopathy requires inpatient parenteral combination treatment rather than oral succimer alone."
+      ],
+      "redFlags": [
+        "Encephalopathy, seizures or very high lead levels require urgent admission."
+      ],
+      "sourceIds": [
+        "tox-lead",
+        "tox-succimer"
+      ],
+      "regimens": [
+        {
+          "drugId": "succimer",
+          "role": "Specialist oral chelation for selected adults without encephalopathy",
+          "dose": "10 mg/kg per dose, up to 600 mg.",
+          "route": "Oral",
+          "frequency": "Every 8 hours for 5 days, then every 12 hours for 14 days.",
+          "duration": "19-day course with serial levels and rebound review.",
+          "maxDose": "600 mg/dose in cited Queensland protocol.",
+          "notes": [
+            "Adult use is off-label under US labelling. Check CBC/ALT/renal function; exposure control is essential."
+          ],
+          "sourceIds": [
+            "tox-succimer",
+            "tox-succimer-label"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tox-arsenic",
+      "systemId": "toxicology",
+      "name": "Arsenic toxicity",
+      "aliases": [
+        "arsenic poisoning",
+        "chronic arsenicosis"
+      ],
+      "overview": "End chronic exposure; severe acute toxicity may need urgent chelation.",
+      "approach": [
+        "Confirm exposure with appropriate arsenic speciation and assess ECG, electrolytes, renal/liver function.",
+        "Chronic exposure is managed primarily by source removal and follow-up; chelation is not automatic for longstanding neuropathy."
+      ],
+      "redFlags": [
+        "Severe gastrointestinal loss, shock, dysrhythmia or encephalopathy warrants critical care/toxicology."
+      ],
+      "sourceIds": [
+        "tox-arsenic",
+        "tox-dimercaprol"
+      ],
+      "regimens": [
+        {
+          "drugId": "dimercaprol",
+          "role": "Specialist option for severe acute arsenic poisoning",
+          "dose": "3 mg/kg per dose.",
+          "route": "Deep IM only",
+          "frequency": "Every 4 hours for 2 days; four doses on day 3; then twice daily for 10 days.",
+          "duration": "Labelled 13-day schedule; specialist may change agent/course.",
+          "maxDose": "3 mg/kg per dose in this severe-arsenic schedule.",
+          "notes": [
+            "Not a routine chronic-arsenicosis treatment. Check peanut allergy, liver/renal function; avoid iron products."
+          ],
+          "sourceIds": [
+            "tox-dimercaprol"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "emergency-snakebite",
+      "systemId": "toxicology",
+      "name": "Snakebite envenoming",
+      "aliases": [
+        "venom-induced coagulopathy",
+        "neurotoxic snakebite"
+      ],
+      "overview": "Species-appropriate antivenom plus respiratory, renal and haemostatic support.",
+      "approach": [
+        "Immobilise and transfer urgently; avoid incisions, suction and tight tourniquets.",
+        "Use clinical/laboratory evidence of systemic or significant local envenoming to guide antivenom; monitor for early reactions."
+      ],
+      "redFlags": [
+        "Bulbar weakness, respiratory failure, spontaneous bleeding, shock or AKI needs emergency treatment."
+      ],
+      "sourceIds": [
+        "tox-snake-who",
+        "tox-snake-treatment"
+      ],
+      "regimens": [
+        {
+          "drugId": "snake-antivenom",
+          "role": "Neutralise clinically important envenoming",
+          "dose": "Product- and species-specific neutralising dose; verify the stocked Pakistan product and local protocol.",
+          "route": "Usually IV according to the exact product instructions",
+          "frequency": "Reassess bleeding, coagulation and neurological/cardiovascular signs to decide repetition.",
+          "duration": "Acute treatment until envenoming controlled; continue observation for recurrence.",
+          "maxDose": "No universal vial maximum: potency/species and response determine dose.",
+          "notes": [
+            "Have anaphylaxis treatment and ventilation immediately available. Do not translate a vial count from a different antivenom."
+          ],
+          "sourceIds": [
+            "tox-snake-who",
+            "tox-snake-treatment"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "emergency-diabetic-autonomic",
+      "systemId": "neurology",
+      "name": "Diabetic autonomic neuropathy with orthostatic hypotension",
+      "aliases": [
+        "neurogenic orthostatic hypotension",
+        "diabetic dysautonomia"
+      ],
+      "overview": "Treat reversible causes and use pressor therapy only for persistent disabling orthostatic symptoms.",
+      "approach": [
+        "Review BP-lowering drugs and hydration; use postural measures/compression where appropriate.",
+        "Assess gastroparesis and bladder dysfunction separately; midodrine can worsen urinary retention."
+      ],
+      "redFlags": [
+        "Syncope with injury, chest pain or severe supine hypertension requires urgent assessment."
+      ],
+      "sourceIds": [
+        "emergency-midodrine"
+      ],
+      "regimens": [
+        {
+          "drugId": "midodrine",
+          "role": "Persistent symptomatic orthostatic hypotension",
+          "dose": "2.5 mg starting dose in renal impairment; titrate to effective dose, usually up to 10 mg per dose.",
+          "route": "Oral",
+          "frequency": "Three times during daytime, approximately 4 hours apart.",
+          "duration": "Continue only with symptomatic benefit and regular BP review.",
+          "maxDose": "30 mg/day; greater daily doses not systematically established.",
+          "notes": [
+            "Last dose at least 4 hours before bedtime; avoid lying flat after dosing. Stop for excessive supine BP."
+          ],
+          "sourceIds": [
+            "emergency-midodrine"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "emergency-psp",
+      "systemId": "neurology",
+      "name": "Progressive supranuclear palsy",
+      "aliases": [
+        "PSP",
+        "Richardson syndrome"
+      ],
+      "overview": "Rehabilitation, swallowing/falls care and a selected levodopa trial for disabling parkinsonism.",
+      "approach": [
+        "Arrange movement-disorder, physiotherapy, speech/swallow and nutritional support.",
+        "Levodopa may help rigidity/bradykinesia; falls and gaze palsy usually respond poorly."
+      ],
+      "redFlags": [
+        "Choking, aspiration, weight loss or recurrent injurious falls need prompt multidisciplinary review."
+      ],
+      "sourceIds": [
+        "emergency-psp",
+        "emergency-levodopa"
+      ],
+      "regimens": [
+        {
+          "drugId": "carbidopa-levodopa",
+          "role": "Specialist off-label trial for function-limiting PSP parkinsonism",
+          "dose": "Immediate-release 25/100 mg formulation; gradually titrate the levodopa component over at least 1 month.",
+          "route": "Oral",
+          "frequency": "Daily total divided through the waking day; titration schedule individualized.",
+          "duration": "Assess at maximum tolerated dose for at least 1 month; taper over at least 2 weeks if ineffective.",
+          "maxDose": "CurePSP trial target 900–1200 mg levodopa/day; formulation/carbidopa limits require specialist review.",
+          "notes": [
+            "This PSP consensus regimen differs from routine product-label initiation. Avoid abrupt withdrawal."
+          ],
+          "sourceIds": [
+            "emergency-psp",
+            "emergency-levodopa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "emergency-dermatomyositis",
+      "systemId": "rheumatology",
+      "name": "Dermatomyositis with dysphagia",
+      "aliases": [
+        "inflammatory myositis",
+        "bulbar myositis"
+      ],
+      "overview": "Induction immunosuppression with early swallowing and respiratory assessment.",
+      "approach": [
+        "Assess aspiration, respiratory muscle weakness, interstitial lung disease and associated malignancy.",
+        "Add a specialist-selected steroid-sparing agent; consider IV therapy if swallowing/absorption is unsafe and IVIG for severe/refractory disease."
+      ],
+      "redFlags": [
+        "Bulbar or respiratory weakness can require admission and protected nutrition/airway support."
+      ],
+      "sourceIds": [
+        "emergency-myositis",
+        "emergency-octagam"
+      ],
+      "regimens": [
+        {
+          "drugId": "prednisolone",
+          "role": "Adult induction for active muscle inflammation",
+          "dose": "0.5–1 mg/kg/day, usually 40–60 mg/day.",
+          "route": "Oral if swallowing is safe",
+          "frequency": "Once daily",
+          "duration": "Taper to clinical response; specialist-led maintenance/steroid-sparing treatment.",
+          "maxDose": "No universal fixed maximum; usual range 40–60 mg/day in BSR guidance.",
+          "notes": [
+            "Monitor strength, swallowing, CK, glucose, infection and bone protection."
+          ],
+          "sourceIds": [
+            "emergency-myositis"
+          ]
+        },
+        {
+          "drugId": "immunoglobulin-iv",
+          "role": "Selected severe/refractory adult dermatomyositis: Octagam 10% example",
+          "dose": "2 g/kg total divided equally over 2–5 consecutive days.",
+          "route": "IV infusion; product-specific",
+          "frequency": "Repeat every 4 weeks if indicated.",
+          "duration": "Reassess response and continued need each cycle.",
+          "maxDose": "2 g/kg per cycle; for this product start 0.01 mL/kg/min and do not exceed 0.04 mL/kg/min in dermatomyositis.",
+          "notes": [
+            "For additional renal/thrombosis risk use the minimum feasible rate; cited label limits high-risk infusion to 0.03 mL/kg/min. Do not transfer rates to other IVIG products.",
+            "Use a glucose-specific testing method: maltose can falsely elevate readings on incompatible meters, leading to inappropriate insulin dosing."
+          ],
+          "sourceIds": [
+            "emergency-octagam"
+          ]
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "asset": "toacs-toxicology.json",
+      "stationId": "SV-TOACS-TOX-006",
+      "conditionIds": [
+        "tox-organophosphate"
+      ]
+    },
+    {
+      "asset": "toacs-toxicology.json",
+      "stationId": "SV-TOACS-TOX-010",
+      "conditionIds": [
+        "tox-carbon-monoxide"
+      ]
+    },
+    {
+      "asset": "toacs-toxicology.json",
+      "stationId": "SV-TOACS-TOX-012",
+      "conditionIds": [
+        "tox-nms"
+      ]
+    },
+    {
+      "asset": "toacs-toxicology.json",
+      "stationId": "SV-TOACS-TOX-003",
+      "conditionIds": [
+        "tox-lithium"
+      ]
+    },
+    {
+      "asset": "toacs-toxicology.json",
+      "stationId": "SV-TOACS-TOX-007",
+      "conditionIds": [
+        "tox-paracetamol"
+      ]
+    },
+    {
+      "asset": "toacs-toxicology.json",
+      "stationId": "SV-TOACS-TOX-002",
+      "conditionIds": [
+        "tox-ethylene-glycol"
+      ]
+    },
+    {
+      "asset": "toacs-toxicology.json",
+      "stationId": "SV-TOACS-TOX-013",
+      "conditionIds": [
+        "tox-salicylate"
+      ]
+    },
+    {
+      "asset": "toacs-toxicology.json",
+      "stationId": "SV-TOACS-TOX-005",
+      "conditionIds": [
+        "tox-lead"
+      ]
+    },
+    {
+      "asset": "toacs-toxicology.json",
+      "stationId": "SV-TOACS-TOX-001",
+      "conditionIds": [
+        "tox-serotonin"
+      ]
+    },
+    {
+      "asset": "toacs-toxicology.json",
+      "stationId": "SV-TOACS-TOX-011",
+      "conditionIds": [
+        "tox-benzodiazepine"
+      ]
+    },
+    {
+      "asset": "toacs-toxicology.json",
+      "stationId": "SV-TOACS-TOX-008",
+      "conditionIds": [
+        "tox-arsenic"
+      ]
+    },
+    {
+      "asset": "toacs-toxicology.json",
+      "stationId": "SV-TOACS-TOX-004",
+      "conditionIds": [
+        "tox-methanol"
+      ]
+    },
+    {
+      "asset": "toacs-toxicology.json",
+      "stationId": "SV-TOACS-TOX-009",
+      "conditionIds": [
+        "tox-cyanide"
+      ]
+    },
+    {
+      "asset": "toacs-tipsemergencies.json",
+      "stationId": "tips-emergencies-01",
+      "conditionIds": [
+        "tox-serotonin"
+      ]
+    },
+    {
+      "asset": "toacs-tipsemergencies.json",
+      "stationId": "tips-emergencies-02",
+      "conditionIds": [
+        "tox-ethylene-glycol"
+      ]
+    },
+    {
+      "asset": "toacs-tipsemergencies.json",
+      "stationId": "tips-emergencies-03",
+      "conditionIds": [
+        "tox-lithium"
+      ]
+    },
+    {
+      "asset": "toacs-tipsemergencies.json",
+      "stationId": "tips-emergencies-04",
+      "conditionIds": [
+        "tox-methanol"
+      ]
+    },
+    {
+      "asset": "toacs-tipsemergencies.json",
+      "stationId": "tips-emergencies-05",
+      "conditionIds": [
+        "tox-lead"
+      ]
+    },
+    {
+      "asset": "toacs-tipsemergencies.json",
+      "stationId": "tips-emergencies-06",
+      "conditionIds": [
+        "tox-organophosphate"
+      ]
+    },
+    {
+      "asset": "toacs-tipsemergencies.json",
+      "stationId": "tips-emergencies-07",
+      "conditionIds": [
+        "tox-paracetamol"
+      ]
+    },
+    {
+      "asset": "toacs-tipsemergencies.json",
+      "stationId": "tips-emergencies-08",
+      "conditionIds": [
+        "tox-arsenic"
+      ]
+    },
+    {
+      "asset": "toacs-tipsemergencies.json",
+      "stationId": "tips-emergencies-09",
+      "conditionIds": [
+        "tox-cyanide"
+      ]
+    },
+    {
+      "asset": "toacs-tipsemergencies.json",
+      "stationId": "tips-emergencies-10",
+      "conditionIds": [
+        "tox-carbon-monoxide"
+      ]
+    },
+    {
+      "asset": "toacs-tipsemergencies.json",
+      "stationId": "tips-emergencies-11",
+      "conditionIds": [
+        "tox-benzodiazepine"
+      ]
+    },
+    {
+      "asset": "toacs-tipsemergencies.json",
+      "stationId": "tips-emergencies-12",
+      "conditionIds": [
+        "tox-nms"
+      ]
+    },
+    {
+      "asset": "toacs-miscellaneous.json",
+      "stationId": "SV-TOACS-MISC-005",
+      "conditionIds": [
+        "emergency-snakebite"
+      ]
+    },
+    {
+      "asset": "toacs-miscellaneous.json",
+      "stationId": "SV-TOACS-MISC-003",
+      "conditionIds": [
+        "emergency-diabetic-autonomic"
+      ]
+    },
+    {
+      "asset": "toacs-miscellaneous.json",
+      "stationId": "SV-TOACS-MISC-004",
+      "conditionIds": [
+        "emergency-psp"
+      ]
+    },
+    {
+      "asset": "toacs-miscellaneous.json",
+      "stationId": "SV-TOACS-MISC-001",
+      "conditionIds": [
+        "endo-adrenal-crisis"
+      ]
+    },
+    {
+      "asset": "toacs-miscellaneous.json",
+      "stationId": "SV-TOACS-MISC-002",
+      "conditionIds": [
+        "emergency-dermatomyositis"
+      ]
+    }
+  ]
+}
