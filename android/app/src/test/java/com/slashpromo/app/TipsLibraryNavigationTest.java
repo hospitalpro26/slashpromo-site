@@ -94,15 +94,41 @@ public class TipsLibraryNavigationTest {
 
     private void fixture() throws Exception {
         ToacsCategory category = ToacsCategory.TIPS_NEUROLOGY;
-        File directory = new ToacsPackStore(activity).installedDirectory(category);
-        assertTrue(directory.isDirectory() || directory.mkdirs());
+        String original = "tipsneurology/station-01.pdf";
         JSONObject station = TipsStationViewTest.fixture().put("id", "tips-synthetic-01")
-                .put("system", "Neurology").put("findings", new JSONArray())
-                .put("originalPdf", "tipsneurology/station-01.pdf").put("originalPages", new JSONArray().put(1).put(2));
-        Files.write(new File(directory, category.stationFileName()).toPath(),
-                new JSONArray().put(station).toString().getBytes(StandardCharsets.UTF_8));
-        Files.write(new File(directory, "manifest.json").toPath(),
-                new JSONObject().put("stationCount", 1).put("version", 1).toString().getBytes(StandardCharsets.UTF_8));
+                .put("title", "Neurology - Station 1").put("system", "Neurology").put("findings", new JSONArray())
+                .put("originalPdf", original).put("originalPages", new JSONArray().put(1).put(2));
+        java.util.Map<String, byte[]> files = new java.util.LinkedHashMap<>();
+        files.put(category.stationFileName(), new JSONArray().put(station).toString().getBytes(StandardCharsets.UTF_8));
+        com.tom_roush.pdfbox.android.PDFBoxResourceLoader.init(activity);
+        try (com.tom_roush.pdfbox.pdmodel.PDDocument document = new com.tom_roush.pdfbox.pdmodel.PDDocument();
+             java.io.ByteArrayOutputStream output = new java.io.ByteArrayOutputStream()) {
+            for (int page = 0; page < 2; page++)
+                document.addPage(new com.tom_roush.pdfbox.pdmodel.PDPage(com.tom_roush.pdfbox.pdmodel.common.PDRectangle.A4));
+            document.save(output);
+            files.put(original, output.toByteArray());
+        }
+        JSONObject hashes = new JSONObject();
+        for (java.util.Map.Entry<String, byte[]> file : files.entrySet()) {
+            StringBuilder digest = new StringBuilder();
+            for (byte value : java.security.MessageDigest.getInstance("SHA-256").digest(file.getValue()))
+                digest.append(String.format(java.util.Locale.ROOT, "%02x", value & 255));
+            hashes.put(file.getKey(), digest.toString());
+        }
+        JSONObject manifest = new JSONObject().put("schemaVersion", 1).put("category", category.id)
+                .put("stationCount", 1).put("version", 1).put("sha256", hashes);
+        File archive = File.createTempFile("tips-navigation-", ".zip", activity.getCacheDir());
+        try {
+            try (java.util.zip.ZipOutputStream zip = new java.util.zip.ZipOutputStream(Files.newOutputStream(archive.toPath()))) {
+                for (java.util.Map.Entry<String, byte[]> file : files.entrySet()) {
+                    zip.putNextEntry(new java.util.zip.ZipEntry(file.getKey()));
+                    zip.write(file.getValue()); zip.closeEntry();
+                }
+            }
+            ToacsPackStore store = new ToacsPackStore(activity);
+            new ToacsPackInstaller(store).install(category, archive, manifest);
+            assertTrue("Both exam text and original PDF must be installed", store.hasInstalledFiles(category));
+        } finally { archive.delete(); }
     }
     private View root() { return activity.findViewById(android.R.id.content); }
     private void call(String name) throws Exception {
