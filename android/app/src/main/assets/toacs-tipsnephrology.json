@@ -1,0 +1,274 @@
+[
+  {
+    "id": "tips-nephrology-01",
+    "title": "Station 1",
+    "system": "Nephrology",
+    "scenario": "60 years old male presented to the emergency department with sudden onset shortness of breath. He is an active smoker and has a history of hypertension and rheumatoid arthritis for the last 15 years. His medications included ramipril, methotrexate and prednisone. On examination, BP = 170/105 mmHg; a bruit was audible in the left carotid artery. Chest auscultation reveals crackles in the lower zones bilaterally. Investigations reveal Hb = 9.0, MCV = 70, Urea = 40, Creatinine = 2.8, potassium = 2.8, Urinalysis = protein+.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is your diagnosis?",
+        "answer": "Renal artery stenosis"
+      },
+      {
+        "question": "How will you investigate the patient?",
+        "answer": "BUN and serum creatinine (elevated if there is significant\nrenal ischemia).\nSerum potassium (low).\nUrinalysis (proteinuria, low urinary osmolality, low urinary\nsodium, FeNa less than 1%).\nSerum renin, aldosterone activity (high).\nAbdominal ultrasound (asymmetric kidney size if one renal\nartery is primarily affected, or small hyperechoic kidneys if both\nare affected).\nDoppler ultrasonography, CT angiography, or magnetic\nresonance angiography (MRA).\nRenal angiography is the gold standard for diagnosis (lesions are\nmost commonly found in the proximal third or ostial region of the\nrenal artery)."
+      },
+      {
+        "question": "How will you treat the patient?",
+        "answer": "a) Medical management:\nCalcium channel blockers to control blood pressure and\noptimize renal perfusion.\nCorrect electrolyte imbalances.\nStatins (for conditions associated with atherosclerosis).\n\nb) Surgical management:\nAngioplasty with or without stenting.\nSurgical bypass.\nNephrectomy (in patients with unilateral renovascular disease).\nTreatment of fibromuscular dysplasia with percutaneous\ntransluminal angioplasty is often curative."
+      }
+    ],
+    "originalPdf": "tipsnephrology/station-01.pdf",
+    "originalPages": [
+      1
+    ],
+    "sourceTitle": "TOACS at Your Tips · Nephrology",
+    "sourcePdfSha256": "8077e8d522e99b8ed85d7f1b5534f9237117f9650e393ed897b0c7feb436f7dc",
+    "originalIndexPdf": "tipsnephrology/station-06.pdf",
+    "originalIndexPages": [
+      10,
+      11,
+      12
+    ],
+    "originalIndexStartPage": 2,
+    "clinicalUpdate": "Renal artery stenosis does not automatically require a stent. Optimize medical treatment and assess the clinical syndrome. Recurrent flash pulmonary oedema, progressive loss of kidney function, selected fibromuscular dysplasia and refractory hypertension warrant specialist assessment for revascularization. Acute breathlessness in this scenario needs immediate cardiopulmonary assessment. Angiography or nephrectomy is not a routine first step for every stenosis.",
+    "examTips": [
+      "Connect sudden pulmonary oedema, hypertension and renal impairment; then assess the airway, breathing and circulation.",
+      "Describe medical treatment first and give a specific indication before proposing revascularization."
+    ],
+    "mnemonic": "RAS: Respiratory distress, Arterial hypertension, Struggling kidneys — a memory aid, not diagnostic criteria.",
+    "references": [
+      "https://professional.heart.org/en/science-news/revascularization-for-renovascular-disease/top-things-to-know"
+    ],
+    "reviewedDate": "2026-12-11"
+  },
+  {
+    "id": "tips-nephrology-02",
+    "title": "Station 2",
+    "system": "Nephrology",
+    "scenario": "45 years old male presents to the emergency department with abdominal pain, pruritus and reduced urine output. Past medical history includes sensorineural hearing loss and recent treatment for chlamydia. Investigations reveal urea = 40, creatinine = 2.5, potassium = 5.8. Urinalysis reveals leukocytes+, protein+, blood++. CT scan of the abdomen is shown below:",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is your diagnosis?",
+        "answer": "Adult polycystic kidney disease"
+      },
+      {
+        "question": "How will you investigate the patient?",
+        "answer": "Serum UCE including calcium and phosphorus.\nCBC count (mostly normal).\nUrinalysis (hematuria, proteinuria).\nUrine culture.\nIntact parathyroid hormone assay.\nGenetic testing (PKD1 & PKD2 mutation).\nUltrasonographic diagnostic criteria for ADPKD1 are as follows:\nAt least 2 cysts in 1 kidney or 1 cyst in each kidney in an at-risk\npatient younger than 30 years.\nAt least 2 cysts in each kidney in an at-risk patient aged 30–59 years.\n\nUltrasonographic criteria (continued)\nAt least 4 cysts in each kidney in an at-risk patient aged 60 years or older.\n\nCerebral aneurysm screening\nScreening with MRA in certain situations:\nBefore major elective surgery.\nCentral nervous system signs or symptoms; family history of\nintracranial aneurysm or intracranial hemorrhage.\nHigh-risk occupation (e.g., airline pilot).\nNew-onset severe headache.                                                      MRA (brain vessels)"
+      },
+      {
+        "question": "How will you treat the patient?",
+        "answer": "Blood pressure control\nControl blood pressure with ACEIs or ARBs.\nIntensive blood pressure control (goal ≤110/75 mmHg) is\nrecommended in adults younger than 50 years with eGFR\n>60 mL/minute/1.73 m².\nFor all other affected individuals, goal blood pressure is ≤130/85 mmHg.\n\nInfections and supportive care\nTreat UTIs.\nTreat cyst infections: fluoroquinolones (ciprofloxacin 500 mg every\n12 hours, or levofloxacin 500 mg once daily if GFR is normal), or\ntrimethoprim-sulfamethoxazole double-strength tablet twice daily.\nHydration (2–3 L/day) is recommended to prevent precipitation of stones.\nFor pain relief, bed rest and analgesics are recommended. Cyst\ndecompression can help with chronic pain.\n\nDisease-modifying therapy\nVasopressin receptor antagonists decrease the rate of change in total\nkidney volume and eGFR decline. Tolvaptan is FDA-approved for treatment\nof autosomal dominant polycystic kidney disease.\n\nProcedural and surgical management\nSurgical drainage: Usually with ultrasonographically guided puncture for\ninfected kidney/liver cysts not responding to conventional antibiotics.\nNephrectomy: Last resort for pain control in patients with inaccessible\ncysts in the renal medullae; bilateral nephrectomy in patients with\nsevere hepatic involvement.†\nPartial hepatectomy: To manage massive hepatomegaly.\nLiver transplantation: For portal hypertension due to polycystic liver, or\nhepatomegaly with nonresectable areas.\n\n† Source wording requires verification: severe hepatic involvement alone is not a standard indication for\nbilateral nephrectomy. Reference: KDIGO 2025 ADPKD guideline, Figure 21 and Chapter 5."
+      }
+    ],
+    "originalPdf": "tipsnephrology/station-02.pdf",
+    "originalPages": [
+      2,
+      3
+    ],
+    "sourceTitle": "TOACS at Your Tips · Nephrology",
+    "sourcePdfSha256": "8077e8d522e99b8ed85d7f1b5534f9237117f9650e393ed897b0c7feb436f7dc",
+    "originalIndexPdf": "tipsnephrology/station-06.pdf",
+    "originalIndexPages": [
+      10,
+      11,
+      12
+    ],
+    "originalIndexStartPage": 2,
+    "scenarioImage": "tipsnephrology/station-02-ct.webp",
+    "scenarioImageCaption": "CT abdomen · image from the original PDF",
+    "clinicalUpdate": "Use age- and family-history-specific imaging criteria; the original answer reproduces older PKD1 criteria. KDIGO 2025 recommends considering tolvaptan for adults with ADPKD, eGFR ≥25 mL/min/1.73 m² and risk of rapid progression. It requires counselling about aquaresis and regular liver tests. Tailor water intake, blood-pressure targets and antibiotic doses to kidney function and clinical status. Severe polycystic liver disease alone is not a standard indication for bilateral nephrectomy; kidney and liver procedures have different indications.",
+    "examTips": [
+      "Read the CT before revealing the diagnosis.",
+      "Separate diagnosis, progression risk, complications and treatment in your answer."
+    ],
+    "mnemonic": "CYST: Cysts and family history; assess Your kidney trajectory; Screen selected complications; Tailor treatment.",
+    "references": [
+      "https://kdigo.org/wp-content/uploads/2025/01/KDIGO-2025-ADPKD-Guideline.pdf"
+    ],
+    "reviewedDate": "2026-12-11"
+  },
+  {
+    "id": "tips-nephrology-03",
+    "title": "Station 3",
+    "system": "Nephrology",
+    "scenario": "40 years old female, a known case of systemic lupus erythematosus, presents with high-grade fever and productive cough for 4 days. Current medications include prednisone, HCQ, yearly bisphosphonates and occasional naproxen. On examination, she is febrile, temperature 36.5°C, pulse 130 bpm, BP = 80/50 mmHg and cold peripheries. Chest auscultation reveals bronchial breathing in the left midzone of the chest. Her investigations are Hb = 10.5, MCV = 85, TLC = 17, Urea = 200, creatinine = 3.5, serum sodium = 128, urinalysis = protein+. Urine output is about 400 mL in the last 24 hours. Source note: The book prints 36.5°C despite describing the patient as febrile; verify the temperature.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is your diagnosis?",
+        "answer": "Acute kidney injury with underlying lower respiratory tract infection.\nKDIGO definition of AKI\nAKI is defined by the following changes in serum creatinine or urine output:\nRise in serum creatinine ≥0.3 mg/dL within 48 hours.\nRise in serum creatinine ≥1.5 times baseline, known or presumed to have\noccurred within the prior seven days.\nUrine output <0.5 mL/kg/hour for six hours."
+      },
+      {
+        "question": "How will you investigate the patient?",
+        "answer": "CBC (anemia, leukocytosis).\nBUN and serum creatinine (elevated).\nABGs (metabolic acidosis).\nSerum electrolytes (hyperkalemia).\nUrinalysis.\nUrine electrolytes (fractional excretion of sodium [FENa] in the\nsetting of oliguria).\nECG (peaked T waves, PR prolongation, and QRS widening secondary\nto hyperkalemia).\nSerum calcium (low), serum phosphate (elevated).\nSerologic tests: May show systemic diseases associated with AKI, such as\nlupus nephritis, ANCA vasculitis, anti-GBM disease or Goodpasture syndrome.\nComplement testing.\nRenal ultrasonography (evaluate existing renal disease: kidney length,\ncortical echogenicity or cortical thinning, and urinary obstruction).\nAortorenal angiography (for renal vascular disorders).\nRenal biopsy (useful in identifying intrarenal causes of AKI and directing\ntargeted therapy)."
+      },
+      {
+        "question": "How will you treat the patient?",
+        "answer": "General AKI management\nTreat the underlying etiology.\nAvoid nephrotoxic drugs.\nAntibiotics for underlying causative infections.\nCorrection of fluid overload with loop diuretics and fluid restriction.\nCorrection of severe acidosis with alkali administration.\nCorrection of life-threatening hyperkalemia.\nCorrection of hematologic abnormalities (e.g., blood loss, anemia, uremic platelet\ndysfunction) with measures such as RBC or platelet transfusions and administration of\ndesmopressin or estrogens, respectively.\nHemodialysis for refractory acidosis, hypervolemia with pulmonary edema, life-threatening\nhyperkalemia, and uremic signs or symptoms.\nRestriction of sodium, potassium and fluids becomes crucial in oliguric AKI with hyperkalemia.\nSurgical intervention for AKI secondary to postrenal obstruction."
+      }
+    ],
+    "originalPdf": "tipsnephrology/station-03.pdf",
+    "originalPages": [
+      4,
+      5
+    ],
+    "sourceTitle": "TOACS at Your Tips · Nephrology",
+    "sourcePdfSha256": "8077e8d522e99b8ed85d7f1b5534f9237117f9650e393ed897b0c7feb436f7dc",
+    "originalIndexPdf": "tipsnephrology/station-06.pdf",
+    "originalIndexPages": [
+      10,
+      11,
+      12
+    ],
+    "originalIndexStartPage": 2,
+    "clinicalUpdate": "BP 80/50 mmHg with cold peripheries and suspected infection requires urgent stabilization. Assess fluid responsiveness and use isotonic crystalloid for intravascular depletion with frequent reassessment; add vasopressor support when indicated. Do not apply the source’s fluid-restriction advice to untreated hypovolaemic shock. Review nephrotoxins, monitor urine output and creatinine, and investigate reversible causes. Diuretics treat fluid overload, not the kidney injury itself. Emergency kidney replacement therapy depends on life-threatening fluid, electrolyte or acid–base complications, not a creatinine threshold alone.",
+    "examTips": [
+      "State AKI and the likely precipitant, but also consider lupus nephritis, drug effects and obstruction.",
+      "Apply KDIGO change-from-baseline and urine-output criteria; a single creatinine cannot stage every case."
+    ],
+    "mnemonic": "AKI: Assess perfusion; Keep nephrotoxins away; Identify and treat the cause.",
+    "references": [
+      "https://kdigo.org/wp-content/uploads/2016/10/KDIGO-2012-AKI-Guideline-English.pdf"
+    ],
+    "reviewedDate": "2026-12-11"
+  },
+  {
+    "id": "tips-nephrology-04",
+    "title": "Station 4",
+    "system": "Nephrology",
+    "scenario": "A 65-year-old man presents with breathlessness for 2 weeks. He has type 2 diabetes, hypothyroidism and depression. His BP is 80/50 mmHg, pulse 90 beats/min, respiratory rate 26 breaths/min and oxygen saturation 94% on 4 L of oxygen. There are crackles in the left lower zone and no peripheral edema. TLC 14,000, serum sodium 124, creatinine 1.7 and serum osmolality 220 mOsm/kg.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is your diagnosis?",
+        "answer": "Hyponatremia due to SIADH triggered by community-acquired\npneumonia.\nClinical note — BP 80/50 mmHg warrants urgent stabilization.\nAssess volume status and confirm euvolemia before diagnosing\nSIADH or restricting fluids.\nHyponatremia means serum sodium <135 mEq/L.\nMild                 Moderate                Profound\n130–134                 125–129                   <125\nmmol/L                  mmol/L                   mmol/L"
+      },
+      {
+        "question": "How will you investigate the patient?",
+        "answer": "Serum osmolality.\nUrine osmolality.\nUrine sodium concentration.\nBUN and creatinine.\nTSH and cortisol if thyroid or adrenal insufficiency is suspected.\nSerum albumin, triglycerides and serum protein electrophoresis\nfor iso-osmolar hyponatremia.\nHead CT and chest X-ray in selected patients with suspected\nSIADH or cerebral salt wasting.\nBlood glucose."
+      },
+      {
+        "question": "How will you treat the patient?",
+        "answer": "Treat the underlying cause. Monitor serum sodium and urine\noutput closely.\nAcute symptomatic hyponatremia (<48 hours)\nSevere symptoms — Give 100 mL of 3% NaCl IV over 10 minutes.\nReassess after each bolus and repeat up to twice if needed.\nEstimated sodium rise per bolus is 1–2 mEq/L.\nModerate symptoms — The book lists 3% hypertonic saline at\n0.5–2 mL/kg/hour under close monitoring.\nChronic SIADH (≥48 hours)\nFor stable, euvolemic patients, first-line fluid restriction aims for\nintake 500 mL/day below the 24-hour urine volume.\n\nPersistent urine concentration in SIADH\nIf urine osmolality remains >300 mOsm/kg despite\nfluid restriction, the book lists two options for\nspecialist review.\nLoop diuretics\nVasopressin receptor antagonists (vaptans)\nAvoid vaptans in profound hyponatremia.\n\nSodium correction\n\nDaily goal           4–6 mEq/L\nMaximum rise         8 mEq/L in 24 hours\nMonitor serum sodium and urine output closely.\n\nPreventing overcorrection\nIn selected patients at high risk of osmotic\ndemyelination, consider IV desmopressin acetate\n(DDAVP) under specialist supervision to prevent\nexcessive water diuresis.\n\nHypovolemic hyponatremia\nRestore circulating volume with 0.9% saline or a\nbalanced crystalloid such as Ringer’s lactate. If\ncirculation is unstable, prioritize resuscitation.\n\nKEY FACTS\n1) Classify hyponatremia by effective osmolality\nHypertonic\nIsotonic\nHypotonic\nHypotonic hyponatremia is true\nhyponatremia.\n\n2) Classify hypotonic hyponatremia by volume status\nHypervolemic\nEuvolemic\nHypovolemic"
+      }
+    ],
+    "originalPdf": "tipsnephrology/station-04.pdf",
+    "originalPages": [
+      6,
+      7
+    ],
+    "sourceTitle": "TOACS at Your Tips · Nephrology",
+    "sourcePdfSha256": "8077e8d522e99b8ed85d7f1b5534f9237117f9650e393ed897b0c7feb436f7dc",
+    "originalIndexPdf": "tipsnephrology/station-06.pdf",
+    "originalIndexPages": [
+      10,
+      11,
+      12
+    ],
+    "originalIndexStartPage": 2,
+    "clinicalUpdate": "Treat symptomatic hyponatraemia according to symptom severity, not duration alone. Society for Endocrinology guidance supports monitored hypertonic-saline boluses for severe or moderately severe symptoms, with repeated sodium measurements and expert supervision. Hypotension in this case requires urgent assessment and resuscitation; do not assume euvolaemic SIADH or restrict fluids before addressing circulatory instability. Avoid overcorrection and monitor urine output for sudden water diuresis. Follow the local bolus protocol and correction limits; high-risk patients need particularly conservative correction. Vaptans are not emergency treatment for symptomatic hyponatraemia.",
+    "examTips": [
+      "Confirm hypotonicity, assess volume status, review medicines and exclude endocrine causes before labelling SIADH.",
+      "Describe both the initial symptom-relief goal and the maximum safe correction."
+    ],
+    "mnemonic": "SALT: Symptoms; Assess circulation; Look for cause; Track sodium and urine output.",
+    "references": [
+      "https://www.endocrinology.org/media/xhrhxhxm/emergency-management-of-severe-and-moderately-severely-symptomatic-hyponatraemia-in-adult-patients-2022.pdf"
+    ],
+    "reviewedDate": "2026-12-11"
+  },
+  {
+    "id": "tips-nephrology-05",
+    "title": "Station 5",
+    "system": "Nephrology",
+    "scenario": "A 40-year-old businessman presents with four months of fatigue and weight loss. He recently developed persistent diarrhoea. He has also had frothy urine and dysuria for one month. His BP is 125/70 mmHg and his pulse is 96 beats/min. He has periorbital puffiness and bilateral pedal edema. Blood tests show Hb 10.5, WBC 4.0, neutrophils 3.3, lymphocytes 0.6 and creatinine 1.8. Urinalysis shows protein 3+. Ultrasound KUB shows structurally normal kidneys.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is your diagnosis?",
+        "answer": "Suspected nephrotic syndrome\nThe book suggests focal segmental\nglomerulosclerosis (FSGS) secondary to HIV.\n\nClinical note — Quantify urine protein, check\nserum albumin and test for HIV. A kidney biopsy\ncan confirm FSGS.\n\nPeriorbital puffiness         Bilateral pedal edema            Frothy urine"
+      },
+      {
+        "question": "How will you investigate the patient?",
+        "answer": "Complete blood count (CBC)\nUrea, creatinine and electrolytes (UCE)\nSerum cholesterol\n\nUrinalysis may show protein 3+ or 4+.\nExamine urine sediment for waxy, fatty and\ngranular casts, oval fat bodies and dysmorphic\nRBCs.\nMeasure 24-hour urine protein or a spot urine\nprotein-to-creatinine ratio (PCR).\nCheck for low serum albumin.\n\nScreen for hepatitis B and C, HIV and syphilis.\nCheck ANA, anti-dsDNA and complement\nlevels.\nCheck anti-PLA2R antibodies if membranous\nnephropathy is suspected.\nRenal ultrasonography and kidney biopsy."
+      },
+      {
+        "question": "How will you treat the patient?",
+        "answer": "Secondary FSGS\nTreat the underlying cause. Start antiretroviral\ntherapy for confirmed HIV infection.\nAvoid routine immunosuppression in secondary FSGS.\n\nSupportive care\nIndividualize dietary protein restriction. Limit salt\nto reduce edema.\nFor proteinuria, use an ACE inhibitor or an ARB.\nConsider an SGLT2 inhibitor or a mineralocorticoid\nreceptor antagonist in selected patients.\nFor refractory edema, a loop diuretic plus a thiazide\nmay be needed under close monitoring.\nManage hyperlipidemia with diet, exercise and statins.\nDocumented thrombosis\nThe book lists warfarin for at least 3–6 months. Assess the\nneed for longer treatment after renal vein thrombosis,\npulmonary embolism or recurrent events, or if nephrotic\nsyndrome persists.\n\nPrimary FSGS with nephrotic syndrome\nThe book lists oral prednisone 1 mg/kg/day for 4–16 weeks\nfollowed by a slow taper.\nFor steroid resistance or intolerance, consider a calcineurin\ninhibitor. The book also lists mycophenolate mofetil for\nspecialist review.\nPrimary FSGS can recur after kidney transplantation."
+      }
+    ],
+    "originalPdf": "tipsnephrology/station-05.pdf",
+    "originalPages": [
+      8,
+      9
+    ],
+    "sourceTitle": "TOACS at Your Tips · Nephrology",
+    "sourcePdfSha256": "8077e8d522e99b8ed85d7f1b5534f9237117f9650e393ed897b0c7feb436f7dc",
+    "originalIndexPdf": "tipsnephrology/station-06.pdf",
+    "originalIndexPages": [
+      10,
+      11,
+      12
+    ],
+    "originalIndexStartPage": 2,
+    "clinicalUpdate": "FSGS is a biopsy pattern with primary, genetic and secondary causes. KDIGO distinguishes primary FSGS with nephrotic syndrome from secondary FSGS and FSGS of undetermined cause. Do not automatically give immunosuppression for a secondary lesion. Primary disease may receive glucocorticoids; steroid-resistant primary disease is generally treated with a calcineurin inhibitor under specialist monitoring. Confirm protein loss and serum albumin, investigate the suspected HIV association, and tailor treatment to the established cause.",
+    "examTips": [
+      "Say “suspected nephrotic syndrome” before claiming a biopsy diagnosis.",
+      "Separate supportive treatment from disease-specific treatment; primary and secondary FSGS are managed differently."
+    ],
+    "mnemonic": "FSGS: Find the cause; Size the protein loss; Guide treatment by classification; Support the kidneys.",
+    "references": [
+      "https://kdigo.org/wp-content/uploads/2017/02/KDIGO-GD-Guideline-Key-Takeaways-for-Clinicians-FSGS.pdf"
+    ],
+    "reviewedDate": "2026-12-11"
+  },
+  {
+    "id": "tips-nephrology-06",
+    "title": "Station 6",
+    "system": "Nephrology",
+    "scenario": "A 70-year-old man presents to the outpatient clinic with a history of recurrent abdominal pain, burning on urination and fever over many years. He has become more breathless than usual and feels increasingly unwell. His blood pressure is 170/90 mmHg. Chest examination reveals crackles and a mild wheeze. His hemoglobin is 9.5 g/dL. Chest X-ray shows no consolidation.",
+    "findings": [],
+    "questions": [
+      {
+        "question": "What is your diagnosis?",
+        "answer": "Suspected chronic kidney\ndisease (CKD)\nClinical note\nConfirm CKD by documenting kidney damage\nor an eGFR below 60 mL/min/1.73 m² for at\nleast 3 months. Review previous results and\ncheck the urine albumin-to-creatinine ratio (ACR).\n\nFindings in this case\n\nHigh blood pressure                Anemia               Chest findings\n170/90 mmHg                  Hb 9.5 g/dL        Crackles and mild wheeze"
+      },
+      {
+        "question": "How will you investigate the patient?",
+        "answer": "CBC may show anemia. Check urea, creatinine\nand electrolytes for raised creatinine and\nhyperkalemia.\nLook for low calcium, high phosphate and\nraised PTH.\nCheck ABGs for metabolic acidosis and HbA1c\nfor diabetes.\nUrine microscopy may show broad waxy casts,\nwith or without proteinuria. Check eGFR and\nurine ACR.\nUltrasound may show small, echogenic kidneys\nunder 9–10 cm. Enlarged kidneys can occur with\nADPKD, diabetic nephropathy, plasma cell myeloma,\namyloidosis, HIV or urinary obstruction."
+      },
+      {
+        "question": "How will you treat the patient?",
+        "answer": "A. Diet and fluids\nTailor the book’s examples to nutritional status, fluid\nbalance and blood results.\nProtein 0.6–0.8 g/kg/day under dietary supervision.\nLimit excess animal protein.\nSodium goal 2 g/day to control BP and fluid overload.\nA fluid limit of 2 L/day may suit selected patients.\nIf potassium is high, review dates and bananas. The book\nsuggests a limit of 50–60 mEq/day.\nIf phosphate is high, the book suggests 800–1,000 mg of\nphosphorus daily. Limit cola and processed foods. Review\nportions of eggs, dairy, nuts, beans and meat.\n\nB. Medication review\nAdjust insulin and oral diabetes drugs as needed.\nStop metformin if eGFR falls below 30 mL/min/1.73 m² to\nreduce the risk of lactic acidosis.\nIf potassium is high, review potassium-sparing diuretics\nand ACE inhibitors.\nAvoid NSAIDs and magnesium-containing laxatives or\nantacids in advanced CKD. Assess risk before IV contrast.\nUse PPIs only when indicated.\n\nC. Kidney failure\nOptions include hemodialysis, peritoneal dialysis and\nkidney transplantation.\nAn eGFR below 15 mL/min/1.73 m² alone does not\nmandate dialysis.\nUrgent indications include uremic encephalopathy,\nuremic pericarditis, fluid overload despite diuretics and\nrefractory hyperkalemia."
+      }
+    ],
+    "originalPdf": "tipsnephrology/station-06.pdf",
+    "originalPages": [
+      10,
+      11,
+      12
+    ],
+    "sourceTitle": "TOACS at Your Tips · Nephrology",
+    "sourcePdfSha256": "8077e8d522e99b8ed85d7f1b5534f9237117f9650e393ed897b0c7feb436f7dc",
+    "originalIndexPdf": "tipsnephrology/station-06.pdf",
+    "originalIndexPages": [
+      10,
+      11,
+      12
+    ],
+    "originalIndexStartPage": 2,
+    "clinicalUpdate": "Classify CKD by cause, GFR and albuminuria, and confirm chronicity. KDIGO 2024 suggests about 0.8 g/kg/day protein for adults with CKD G3–G5; nutrition and potassium or fluid restrictions need individual assessment. SGLT2 inhibitors are recommended for adults with CKD and eGFR ≥20 mL/min/1.73 m² plus ACR ≥200 mg/g, or heart failure irrespective of albuminuria. Review contraindications and acute-illness precautions. Treat manageable hyperkalaemia where possible rather than automatically abandoning beneficial renin–angiotensin blockade. Dialysis decisions incorporate symptoms and refractory complications, not eGFR alone.",
+    "examTips": [
+      "Present cause, GFR category and albuminuria category together.",
+      "Distinguish stable CKD planning from urgent pulmonary oedema, hyperkalaemia or uraemic complications."
+    ],
+    "mnemonic": "CGA: Cause, GFR, Albuminuria. Then assess complications and progression risk.",
+    "references": [
+      "https://kdigo.org/wp-content/uploads/2017/02/KDIGO-2024-CKD-Guideline-Executive-Summary.pdf"
+    ],
+    "reviewedDate": "2026-12-11"
+  }
+]

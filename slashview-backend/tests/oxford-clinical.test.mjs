@@ -1,13 +1,19 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {setup,call} from './account-fixture.mjs';
-for (const [slug,table,otherBook] of [['oxford-clinical','oxford_clinical_access','cmdt-2026'],['cmdt-2026','cmdt_2026_access','oxford-clinical'],['davidson-24','davidson_24_access','cmdt-2026']]) {
+for (const [slug,table,otherBook] of [['oxford-clinical','oxford_clinical_access','cmdt-2026'],['cmdt-2026','cmdt_2026_access','oxford-clinical'],['davidson-24','davidson_24_access','cmdt-2026'],['toacs-tips','toacs_tips_access','cmdt-2026']]) {
 const root='/v1/'+slug,ownerApi='/v1/owner/'+slug;
 test(slug+' uses a separate account-bound one-time code and owner approval',async t=>{
  const {db,env,member}=setup();t.after(()=>db.close());
  const owner=await member('owner@example.test'),reader=await member('oxford@example.test'),other=await member('other@example.test',{persistent:0});
  const action=(op,rev,auth=owner.auth)=>call(env,ownerApi+'/'+op,{accountId:reader.id,expectedRevision:rev},auth);
  const access=(auth)=>call(env,root+'/access',undefined,auth);
+ if(slug==='toacs-tips') {
+  const ownerAccess=await access(owner.auth);
+  assert.equal(ownerAccess.body.status,'approved');
+  assert.equal(ownerAccess.body.accountId,owner.id);
+  assert.equal(db.prepare('SELECT count(*) AS n FROM '+table).get().n,0);
+ }
  const redeem=(code,auth)=>call(env,root+'/request',{code},auth);
  assert.equal((await access()).status,401);
  assert.equal((await access(reader.auth)).body.status,'locked');

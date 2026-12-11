@@ -783,13 +783,13 @@ public final class LibraryActivity extends Activity {
             long currentRevision = 0;
             if (latestOnly) {
                 for (ToacsCategory category : ToacsCategory.values()) {
-                    if (hepatology ? !category.isHepatology() : (category.isHepatology() || category.isTuberculosis() || category == ToacsCategory.CRITERIA || category.isLongCase() != clinical)) continue;
+                    if (category.isTips() || (hepatology ? !category.isHepatology() : (category.isHepatology() || category.isTuberculosis() || category == ToacsCategory.CRITERIA || category.isLongCase() != clinical))) continue;
                     ToacsCatalog.Entry entry = catalog.entry(category);
                     if (entry != null) currentRevision = Math.max(currentRevision, entry.manifest.optLong("version"));
                 }
             }
             for (ToacsCategory category : ToacsCategory.values()) {
-                if (hepatology ? !category.isHepatology() : (category.isHepatology() || category.isTuberculosis() || category == ToacsCategory.CRITERIA || category.isLongCase() != clinical)) continue;
+                if (category.isTips() || (hepatology ? !category.isHepatology() : (category.isHepatology() || category.isTuberculosis() || category == ToacsCategory.CRITERIA || category.isLongCase() != clinical))) continue;
                 ToacsCatalog.Entry entry = catalog.entry(category);
                 if (entry == null) continue;
                 if (store.hasInstalledFiles(category)) {
@@ -928,96 +928,19 @@ public final class LibraryActivity extends Activity {
         }
     }
 
-    private void tipsMenu() {
-        studyScreen("TOACS at Your Tips", "Back to FCPS II TOACS", this::toacsMenu);
-        body.addView(label("Practise one question at a time, then review the original pages. Download each system once for both views offline.", 16));
-        ToacsPackStore store = new ToacsPackStore(this);
-        for (ToacsCategory category : ToacsCategory.values()) {
-            if (!category.isTips()) continue;
-            boolean installed = store.hasInstalledFiles(category);
-            ToacsCatalog.Entry entry = toacsEntry(category);
-            String status = installed ? "Downloaded · Exam practice and original print available offline"
-                    : "Not downloaded · Download this system separately";
-            if (!installed && entry != null) status += " · " + android.text.format.Formatter.formatShortFileSize(this, entry.bytes);
-            int count = installed ? store.installedStationCount(category) : entry == null ? 0 : entry.manifest.optInt("stationCount");
-            menuCard(category == ToacsCategory.TIPS_NEUROLOGY ? "Neurology" : category.title,
-                    count + (count == 1 ? " station · " : " stations · ") + status,
-                    () -> { if (installed) tipsSystem(category); else toacsCategory(category); }, true);
-        }
+    private void launchTips(ToacsCategory category, String station, int question, String mode) {
+        Intent intent = new Intent(this, TipsActivity.class);
+        if (category != null) intent.putExtra("tips.section", category.id);
+        if (station != null) intent.putExtra("tips.station", station);
+        intent.putExtra("tips.question", question);
+        intent.putExtra("tips.mode", mode);
+        startActivity(intent);
     }
 
-    private void tipsSystem(ToacsCategory category) {
-        if (!new ToacsPackStore(this).hasInstalledFiles(category)) { toacsCategory(category); return; }
-        studyScreen(category == ToacsCategory.TIPS_NEUROLOGY ? "Neurology · TOACS at Your Tips" : category.title,
-                "Back to TOACS at Your Tips", this::tipsMenu);
-        body.addView(label("Downloaded · Available offline", 15));
-        button("Manage this system’s download", () -> toacsCategory(category));
-        try {
-            org.json.JSONArray stations = loadStudyCards(category);
-            stationPacks.put(category.id, stations);
-            body.addView(label(stations.length() + (stations.length() == 1 ? " station" : " stations")
-                    + " · Answers stay hidden until revealed", 15));
-            org.json.JSONObject first = stations.optJSONObject(0);
-            if (first != null && first.has("originalIndexPdf") && first.has("originalIndexPages")) {
-                org.json.JSONObject index = new org.json.JSONObject()
-                        .put("originalPdf", first.getString("originalIndexPdf"))
-                        .put("originalPages", first.getJSONArray("originalIndexPages"))
-                        .put("originalStartPage", first.optInt("originalIndexStartPage", 0));
-                button("Original station index · includes topic names", () -> openTipsOriginal(category, index));
-            }
-            for (int i = 0; i < stations.length(); i++) {
-                final int number = i;
-                org.json.JSONObject station = stations.getJSONObject(i);
-                TextView title = label("Station " + (i + 1), 22);
-                title.setTypeface(null, android.graphics.Typeface.BOLD);
-                body.addView(title);
-                if (category.id.equals(prefs().getString(TOACS_RESUME + "section", ""))
-                        && station.optString("id").equals(prefs().getString(TOACS_RESUME + "id", "")))
-                    button("Resume exam practice", () -> resumeStation(category, station.optString("id")));
-                org.json.JSONArray questions = station.optJSONArray("questions");
-                int questionCount = questions == null ? 0 : questions.length();
-                menuCard("Exam practice", questionCount + (questionCount == 1 ? " question" : " questions")
-                        + " · Scenario → Question → Reveal answer", () -> openStation(category.id, number), true);
-                org.json.JSONArray pages = station.optJSONArray("originalPages");
-                int pageCount = pages == null ? 0 : pages.length();
-                menuCard("Original print", pageCount + (pageCount == 1 ? " original page" : " original pages")
-                        + " · Includes answers · Pinch to zoom", () -> openTipsOriginal(category, station), true);
-            }
-        } catch (IOException | org.json.JSONException error) {
-            body.addView(label("This system’s download could not be opened. Use Manage download to repair it.", 16));
-        }
-    }
-
+    private void tipsMenu() { launchTips(null, null, 0, "menu"); }
+    private void tipsSystem(ToacsCategory category) { launchTips(category, null, 0, "system"); }
     private void openTipsStation(ToacsCategory category, int number, org.json.JSONObject station, int stage) {
-        studyScreen(station.optString("system", category.title) + " · Station " + (number + 1), "Back to stations", () -> tipsSystem(category));
-        activeTipsSection = category.id; activeTipsStation = station.optString("id");
-        org.json.JSONArray questions = station.optJSONArray("questions");
-        body.addView(new TipsStationView(this, station, stage, position -> {
-            org.json.JSONObject question = questions == null ? null : questions.optJSONObject(position);
-            prefs().edit().putString(TOACS_RESUME + "section", category.id)
-                    .putString(TOACS_RESUME + "id", station.optString("id"))
-                    .putInt(TOACS_RESUME + "question", position)
-                    .putString(TOACS_RESUME + "prompt", question == null ? "" : question.optString("question")).apply();
-        }, () -> openTipsOriginal(category, station), () -> tipsSystem(category)),
-                new LinearLayout.LayoutParams(-1, -2));
-    }
-
-    private void openTipsOriginal(ToacsCategory category, org.json.JSONObject station) {
-        try {
-            File pdf = new ToacsPackStore(this).originalPdfFile(category, station.getString("originalPdf"));
-            org.json.JSONArray originals = station.getJSONArray("originalPages");
-            int[] pages = new int[originals.length()];
-            for (int i = 0; i < pages.length; i++) pages[i] = originals.getInt(i);
-            if (pages.length == 0) throw new IOException("No original pages");
-            if (tipsOriginalReader != null) tipsOriginalReader.dismiss();
-            tipsOriginalReader = new TipsOriginalReader(this, pdf, pages, station.optInt("originalStartPage", 0));
-            tipsOriginalReader.show();
-        } catch (IOException | org.json.JSONException error) {
-            new AlertDialog.Builder(this).setTitle("Original print unavailable")
-                    .setMessage("Repair this system’s download to restore its original pages.")
-                    .setPositiveButton("Manage download", (dialog, which) -> toacsCategory(category))
-                    .setNegativeButton("Close", null).show();
-        }
+        launchTips(category, station == null ? null : station.optString("id"), stage, "station");
     }
 
     private void ctMenu() {
@@ -1090,6 +1013,7 @@ public final class LibraryActivity extends Activity {
     }
 
     private void toacsCategory(ToacsCategory category, boolean checkLatest) {
+        if (category.isTips()) { launchTips(category, null, 0, "download"); return; }
         studyScreen(category.title, packSectionLabel(category), () -> backToPackSection(category));
         int screen = generation;
         TextView catalogNotice = label(studyCatalogCheckedAt > 0
@@ -1260,6 +1184,7 @@ public final class LibraryActivity extends Activity {
 
     private org.json.JSONArray loadStudyCards(ToacsCategory category)
             throws IOException, org.json.JSONException {
+        if (category.isTips()) throw new IOException("Open TOACS at Your Tips through its approval screen");
         try (InputStream in = new ToacsPackStore(this).openStations(category);
              ByteArrayOutputStream out = new ByteArrayOutputStream()) {
             byte[] buffer = new byte[4096];
@@ -1845,6 +1770,7 @@ public final class LibraryActivity extends Activity {
     }
 
     private void resumeStation(ToacsCategory category, String stationId) {
+        if (category.isTips()) { launchTips(category, stationId, -1, "station"); return; }
         try {
             org.json.JSONArray stations = loadStudyCards(category);
             for (int i = 0; i < stations.length(); i++) {

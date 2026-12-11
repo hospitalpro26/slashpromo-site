@@ -43,7 +43,8 @@ final class ToacsPackExtractor {
                     continue;
                 }
                 boolean stationFile = name.equals(category.stationFileName());
-                boolean allowed = stationFile || category.acceptsImage(name) || category.acceptsOriginalPdf(name);
+                boolean allowed = stationFile || category.acceptsImage(name) || category.acceptsOriginalPdf(name)
+                        || category.acceptsScenarioImage(name);
                 if (!allowed) throw new IOException("Unexpected archive filename");
                 File output = new File(root, name).getCanonicalFile();
                 if (!output.getPath().startsWith(root.getPath() + File.separator) || output.exists())

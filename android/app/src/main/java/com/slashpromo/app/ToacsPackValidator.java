@@ -57,6 +57,20 @@ final class ToacsPackValidator {
                 if (station.getString("title").trim().isEmpty() || station.getString("system").trim().isEmpty())
                     throw new IOException("Invalid exam station heading");
                 validateTipsEnrichment(station);
+                if (station.has("scenarioImage")) {
+                    String image = station.getString("scenarioImage");
+                    if (!category.acceptsScenarioImage(image)) throw new IOException("Invalid scenario image");
+                    File imageFile = verifiedFile(directory, image, hashes);
+                    android.graphics.BitmapFactory.Options dimensions = new android.graphics.BitmapFactory.Options();
+                    dimensions.inJustDecodeBounds = true;
+                    android.graphics.BitmapFactory.decodeFile(imageFile.getPath(), dimensions);
+                    if (dimensions.outWidth <= 0 || dimensions.outHeight <= 0
+                            || (long) dimensions.outWidth * dimensions.outHeight > 16_000_000L)
+                        throw new IOException("Invalid or oversized scenario image");
+                    required.add(image);
+                    if (station.optString("scenarioImageCaption").trim().isEmpty())
+                        throw new IOException("Missing scenario image caption");
+                }
                 JSONArray questions = station.getJSONArray("questions");
                 for (int q = 0; q < questions.length(); q++) {
                     JSONObject question = questions.getJSONObject(q);

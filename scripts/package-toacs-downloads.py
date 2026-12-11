@@ -76,6 +76,11 @@ for category, count in re.findall(r'\("([a-z]+)", "[^"]+", (\d+)\)', category_so
                 question["question"].strip() and question["answer"].strip()
                 for question in station["questions"]
             ), station["id"]
+            if "scenarioImage" in station:
+                path = station["scenarioImage"]
+                assert re.fullmatch(rf"{category}/[a-zA-Z0-9_-]+\.(png|jpg|webp)", path), path
+                assert station["scenarioImageCaption"].strip()
+                files[path] = (assets / path).read_bytes()
             pages = station["originalPages"]
             assert pages and all(isinstance(page, int) and 0 < page <= 10000 for page in pages)
             assert pages == sorted(set(pages)), station["id"]
@@ -121,7 +126,7 @@ for category, count in re.findall(r'\("([a-z]+)", "[^"]+", (\d+)\)', category_so
             "sha256": {name: sha256(data) for name, data in sorted(files.items())},
         },
     }
-assert len(catalog) == 58
+assert len(catalog) == 59
 catalog_json = json.dumps(catalog, sort_keys=True, separators=(",", ":"))
 tag = "study-packs-" + sha256(catalog_json.encode())[:24]
 catalog_path.parent.mkdir(parents=True, exist_ok=True)

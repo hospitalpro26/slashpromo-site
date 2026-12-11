@@ -22,10 +22,20 @@ final class TipsStationView extends LinearLayout {
     private final LinearLayout questionArea;
     private int position;
     private boolean opened;
+    private final Runnable previousStation, nextStation;
+    private final android.graphics.Bitmap scenarioImage;
 
     TipsStationView(Context context, JSONObject station, int initial,
                     IntConsumer savePosition, Runnable original, Runnable finish) {
+        this(context, station, initial, savePosition, original, finish, null, null, null);
+    }
+
+    TipsStationView(Context context, JSONObject station, int initial,
+                    IntConsumer savePosition, Runnable original, Runnable finish,
+                    Runnable previousStation, Runnable nextStation, android.graphics.Bitmap scenarioImage) {
         super(context);
+        this.previousStation = previousStation; this.nextStation = nextStation;
+        this.scenarioImage = scenarioImage;
         this.station = station;
         this.questions = station.optJSONArray("questions");
         this.savePosition = savePosition;
@@ -40,6 +50,7 @@ final class TipsStationView extends LinearLayout {
         paper.setColor(0xfff8f1e6); paper.setCornerRadius(dp(12));
         scenarioArea.setBackground(paper);
         addView(scenarioArea, new LayoutParams(-1, -2));
+        stationNavigation(this);
         action(this, "Original print · includes answers", original);
         questionArea = new LinearLayout(context);
         questionArea.setOrientation(VERTICAL);
@@ -64,6 +75,13 @@ final class TipsStationView extends LinearLayout {
         text(scenarioArea, "Clinical scenario", 17, INK, true);
         String scenario = question.optString("scenario").trim();
         text(scenarioArea, scenario.isEmpty() ? station.optString("scenario") : scenario, 18, INK, false);
+        if (scenarioImage != null) {
+            android.widget.ImageView scan = new android.widget.ImageView(getContext());
+            scan.setImageBitmap(scenarioImage); scan.setAdjustViewBounds(true);
+            scan.setContentDescription(station.optString("scenarioImageCaption", "Clinical image from the original PDF"));
+            scenarioArea.addView(scan, new LayoutParams(-1, -2));
+            text(scenarioArea, station.optString("scenarioImageCaption"), 13, INK, false);
+        }
         text(questionArea, "Question " + (position + 1) + " of " + questions.length(), 14, 0xff52656c, false);
         TextView prompt = text(questionArea, question.optString("question"), 20, RED, true);
         prompt.setContentDescription("Question " + (position + 1) + ". " + question.optString("question"));
@@ -107,6 +125,17 @@ final class TipsStationView extends LinearLayout {
         });
         if (position > 0) action(questionArea, "Previous question", () -> show(position - 1));
         action(questionArea, "Restart station", () -> show(0));
+        stationNavigation(questionArea);
+    }
+
+    private void stationNavigation(LinearLayout parent) {
+        if (previousStation == null && nextStation == null) return;
+        LinearLayout row = new LinearLayout(getContext());
+        Button previous = action(row, "Previous station", () -> { if (previousStation != null) previousStation.run(); });
+        Button next = action(row, "Next station", () -> { if (nextStation != null) nextStation.run(); });
+        previous.setEnabled(previousStation != null); next.setEnabled(nextStation != null);
+        previous.setLayoutParams(new LayoutParams(0, -2, 1)); next.setLayoutParams(new LayoutParams(0, -2, 1));
+        parent.addView(row, new LayoutParams(-1, -2));
     }
 
 

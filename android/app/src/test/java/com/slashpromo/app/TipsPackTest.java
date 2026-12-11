@@ -30,6 +30,7 @@ import static org.junit.Assert.*;
 /** Exercises complete downloaded packs, including their original PDF, without network access. */
 @RunWith(RobolectricTestRunner.class)
 @Config(manifest = Config.NONE, sdk = 28)
+@org.robolectric.annotation.GraphicsMode(org.robolectric.annotation.GraphicsMode.Mode.NATIVE)
 public class TipsPackTest {
     @Rule public TemporaryFolder temporary = new TemporaryFolder();
     private final ToacsCategory category = ToacsCategory.TIPS_NEUROLOGY;
@@ -127,6 +128,23 @@ public class TipsPackTest {
         try (PDDocument document = PDDocument.load(store.originalPdfFile(category, PDF_PATH))) {
             assertEquals(2, document.getNumberOfPages());
         }
+    }
+
+    @Test public void scenarioImageIsVerifiedAndRequiredForOfflineReadiness() throws Exception {
+        Map<String,byte[]> good=files(pdf(2));
+        String path="tipsneurology/scan.webp";
+        android.graphics.Bitmap scan=android.graphics.Bitmap.createBitmap(20,10,android.graphics.Bitmap.Config.ARGB_8888);
+        ByteArrayOutputStream out=new ByteArrayOutputStream();scan.compress(android.graphics.Bitmap.CompressFormat.WEBP,90,out);scan.recycle();
+        JSONArray data=new JSONArray(new String(good.get(category.stationFileName()),StandardCharsets.UTF_8));
+        data.getJSONObject(0).put("scenarioImage",path).put("scenarioImageCaption","Synthetic scan");
+        good.put(category.stationFileName(),data.toString().getBytes(StandardCharsets.UTF_8));good.put(path,out.toByteArray());
+        ToacsPackStore store=installed(good);assertTrue(store.hasInstalledFiles(category));
+        try(InputStream in=store.openScenarioImage(category,path)){assertTrue(in.read()!=-1);}
+        Map<String,byte[]> bad=new LinkedHashMap<>(good);bad.put(path,new byte[]{1,2,3});
+        assertThrows(IOException.class,()->new ToacsPackInstaller(store).install(category,archive(bad),manifest(bad,2)));
+        assertTrue(store.hasInstalledFiles(category));
+        assertThrows(IOException.class,()->store.openScenarioImage(category,"tipsnephrology/scan.webp"));
+        assertTrue(new File(store.installedDirectory(category),path).delete());assertFalse(store.hasInstalledFiles(category));
     }
 
     @Test public void backgroundCoordinatorInitializesPdfResourcesWithoutOpeningAnActivity() throws Exception {

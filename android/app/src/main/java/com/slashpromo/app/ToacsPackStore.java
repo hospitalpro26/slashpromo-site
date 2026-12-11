@@ -85,6 +85,10 @@ final class ToacsPackStore {
         java.util.Iterator<String> paths = hashes.keys();
         while (paths.hasNext()) {
             String path = paths.next();
+            if (category.acceptsScenarioImage(path)) {
+                File image = new File(installedDirectory(category), path);
+                if (!image.isFile() || image.length() == 0) return false;
+            }
             if (category.acceptsOriginalPdf(path)) {
                 try {
                     if (originalPdfFile(category, path).length() == 0) return false;
@@ -129,6 +133,11 @@ final class ToacsPackStore {
             throw new IOException("Invalid clinical image path");
         }
         return openInstalledFile(category, relativePath);
+    }
+
+    InputStream openScenarioImage(ToacsCategory category, String path) throws IOException {
+        if (!category.acceptsScenarioImage(path)) throw new IOException("Invalid scenario image");
+        return openInstalledFile(category, path);
     }
 
     File originalPdfFile(ToacsCategory category, String relativePath) throws IOException {

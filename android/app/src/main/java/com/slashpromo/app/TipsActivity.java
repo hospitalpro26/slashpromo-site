@@ -1,0 +1,287 @@
+package com.slashpromo.app;
+
+import android.app.AlertDialog;
+import android.app.DownloadManager;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.view.View;
+import android.widget.Button;
+import android.widget.ProgressBar;
+import android.widget.TextView;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.util.Collections;
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+/** One independently approved section, with separate, explicit system downloads. */
+public final class TipsActivity extends BookApprovalActivity {
+    static final String RESUME = "offlineStudy.toacsResume.";
+    private ToacsCategory category;
+    private String mode = "menu", stationId = "";
+    private int question;
+    private ToacsCatalog catalog;
+    private TipsOriginalReader original;
+    private Bitmap scenarioBitmap;
+    private final Handler progress = new Handler(Looper.getMainLooper());
+
+    @Override BookEdition book() { return BookEdition.TIPS; }
+    @Override boolean showOfflineNotice() { return true; }
+    @Override void clearBook() { clearContent(); }
+    private SharedPreferences study() { return getSharedPreferences("LibraryActivity", MODE_PRIVATE); }
+
+    @Override protected void onCreate(Bundle saved) {
+        super.onCreate(saved);
+        com.tom_roush.pdfbox.android.PDFBoxResourceLoader.init(this);
+        Bundle input = saved == null ? getIntent().getExtras() : saved;
+        if (input != null) {
+            try {
+                ToacsCategory selected = ToacsCategory.fromId(input.getString("tips.section", ""));
+                if (selected.isTips()) category = selected;
+            } catch (IllegalArgumentException ignored) { }
+            stationId = input.getString("tips.station", "");
+            question = input.getInt("tips.question", -1);
+            mode = input.getString("tips.mode", category == null ? "menu" : stationId.isEmpty() ? "system" : "station");
+        }
+    }
+
+    @Override protected void onSaveInstanceState(Bundle state) {
+        super.onSaveInstanceState(state);
+        state.putString("tips.section", category == null ? "" : category.id);
+        state.putString("tips.station", stationId);
+        state.putString("tips.mode", mode);
+        state.putInt("tips.question", question);
+    }
+
+    @Override void approved(String account, String token) {
+        if (catalog == null) catalog = new ToacsCatalog(this);
+        if (category == null || "menu".equals(mode)) systems();
+        else if ("download".equals(mode)) downloads();
+        else if ("station".equals(mode)) {
+            try {
+                JSONArray stations = stations();
+                for (int i = 0; i < stations.length(); i++) {
+                    if (stationId.equals(stations.getJSONObject(i).optString("id"))) {
+                        station(i, question < 0 ? savedQuestion(stations.getJSONObject(i)) : question);
+                        return;
+                    }
+                }
+                system();
+            } catch (Exception missing) { downloads(); }
+        } else system();
+    }
+
+    private boolean allowed() {
+        if (canRead(generation)) return true;
+        refresh(); return false;
+    }
+
+    private void systems() {
+        if (!allowed()) return;
+        mode = "menu"; category = null; stationId = "";
+        screen(book().title);
+        OwnerUi.text(body, "Your approval covers all systems. Download each system once for exam practice and original pages offline.", 16, OwnerUi.INK, false);
+        ToacsPackStore store = new ToacsPackStore(this);
+        for (ToacsCategory item : ToacsCategory.values()) {
+            if (!item.isTips()) continue;
+            ToacsCatalog.Entry entry = catalog.entry(item);
+            boolean installed = store.hasInstalledFiles(item);
+            int count = installed ? store.installedStationCount(item) : entry == null ? item.bundledStationCount : entry.manifest.optInt("stationCount");
+            String status = installed ? "Downloaded · available offline" : "Not downloaded";
+            android.widget.LinearLayout card = OwnerUi.card(body);
+            OwnerUi.text(card, item.tipsTitle(), 21, OwnerUi.INK, true);
+            OwnerUi.text(card, count + " stations · " + status, 15, OwnerUi.MUTED, false);
+            OwnerUi.button(card, installed ? "Open " + item.tipsTitle() : "Download " + item.tipsTitle(), true, () -> {
+                category = item; stationId = ""; if (installed) system(); else downloads();
+            });
+        }
+    }
+
+    private JSONArray stations() throws Exception {
+        try (InputStream in = new ToacsPackStore(this).openStations(category);
+             ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+            byte[] buffer = new byte[8192]; int count;
+            while ((count = in.read(buffer)) != -1) {
+                if (out.size() + count > 4 * 1024 * 1024) throw new java.io.IOException("Station file too large");
+                out.write(buffer, 0, count);
+            }
+            return new JSONArray(out.toString("UTF-8"));
+        }
+    }
+
+    private void system() {
+        if (!allowed()) return;
+        if (!new ToacsPackStore(this).hasInstalledFiles(category)) { downloads(); return; }
+        mode = "system"; stationId = "";
+        screen(category.tipsTitle() + " · TOACS at Your Tips");
+        OwnerUi.button(body, "Manage this system’s download", false, this::downloads);
+        try {
+            JSONArray items = stations();
+            OwnerUi.text(body, items.length() + " stations · Answers stay hidden until revealed", 16, OwnerUi.INK, false);
+            JSONObject first = items.getJSONObject(0);
+            if (first.has("originalIndexPdf")) {
+                JSONObject index = new JSONObject().put("originalPdf", first.getString("originalIndexPdf"))
+                        .put("originalPages", first.getJSONArray("originalIndexPages"))
+                        .put("originalStartPage", first.optInt("originalIndexStartPage", 0));
+                OwnerUi.button(body, "Original station index · includes topic names", false, () -> original(index));
+            }
+            for (int i = 0; i < items.length(); i++) {
+                int number = i; JSONObject item = items.getJSONObject(i);
+                android.widget.LinearLayout card = OwnerUi.card(body);
+                OwnerUi.text(card, "Station " + (i + 1), 21, OwnerUi.INK, true);
+                OwnerUi.text(card, item.getJSONArray("questions").length() + " questions · Available offline", 14, OwnerUi.MUTED, false);
+                if (category.id.equals(study().getString(RESUME + "section", ""))
+                        && item.optString("id").equals(study().getString(RESUME + "id", "")))
+                    OwnerUi.button(card, "Resume exam practice", true, () -> station(number, savedQuestion(item)));
+                OwnerUi.button(card, "Exam practice", true, () -> station(number, 0));
+                OwnerUi.button(card, "Original print · includes answers", false, () -> original(item));
+            }
+        } catch (Exception corrupt) {
+            message("This system could not be read. Use Manage this system’s download to repair it.");
+        }
+    }
+
+    private int savedQuestion(JSONObject item) {
+        if (!category.id.equals(study().getString(RESUME + "section", ""))
+                || !item.optString("id").equals(study().getString(RESUME + "id", ""))) return 0;
+        int saved = study().getInt(RESUME + "question", 0);
+        JSONObject prompt = item.optJSONArray("questions").optJSONObject(saved);
+        return prompt != null && prompt.optString("question").equals(study().getString(RESUME + "prompt", "")) ? saved : 0;
+    }
+
+    private void station(int number, int start) {
+        if (!allowed()) return;
+        try {
+            JSONArray items = stations();
+            if (number < 0 || number >= items.length()) return;
+            JSONObject item = items.getJSONObject(number);
+            mode = "station"; stationId = item.getString("id"); question = start;
+            screen(category.tipsTitle() + " · Station " + (number + 1) + " of " + items.length());
+            OwnerUi.button(body, "All stations", false, this::system);
+            if (item.has("scenarioImage")) {
+                try (InputStream in = new ToacsPackStore(this).openScenarioImage(category, item.getString("scenarioImage"))) {
+                    BitmapFactory.Options options = new BitmapFactory.Options(); options.inSampleSize = 1;
+                    scenarioBitmap = BitmapFactory.decodeStream(in, null, options);
+                    if (scenarioBitmap == null) throw new java.io.IOException("Scenario image unavailable");
+                }
+            }
+            body.addView(new TipsStationView(this, item, start, position -> {
+                question = position;
+                JSONObject prompt = item.optJSONArray("questions").optJSONObject(position);
+                study().edit().putString(RESUME + "section", category.id).putString(RESUME + "id", stationId)
+                        .putInt(RESUME + "question", position)
+                        .putString(RESUME + "prompt", prompt == null ? "" : prompt.optString("question")).apply();
+            }, () -> original(item), this::system,
+                    number > 0 ? () -> station(number - 1, 0) : null,
+                    number + 1 < items.length() ? () -> station(number + 1, 0) : null,
+                    scenarioBitmap));
+        } catch (Exception corrupt) {
+            mode = "system"; screen(category.tipsTitle());
+            message("This station could not be opened. Your saved progress is kept.");
+            OwnerUi.button(body, "Manage this system’s download", true, this::downloads);
+        }
+    }
+
+    private void original(JSONObject item) {
+        if (!allowed()) return;
+        try {
+            JSONArray source = item.getJSONArray("originalPages");
+            int[] pages = new int[source.length()];
+            for (int i = 0; i < pages.length; i++) pages[i] = source.getInt(i);
+            if (original != null) original.dismiss();
+            original = new TipsOriginalReader(this,
+                    new ToacsPackStore(this).originalPdfFile(category, item.getString("originalPdf")),
+                    pages, item.optInt("originalStartPage", 0));
+            original.show();
+        } catch (Exception missing) { message("Repair this system’s download to restore the original pages."); }
+    }
+
+    private void downloads() {
+        if (!allowed()) return;
+        mode = "download";
+        screen(category.tipsTitle() + " · Download");
+        final int view = generation;
+        ToacsCategory selected = category;
+        ToacsCatalog.Entry entry = catalog.entry(selected);
+        ToacsPackStore store = new ToacsPackStore(this);
+        ToacsDownloadController transfers = new ToacsDownloadController(this);
+        OwnerUi.text(body, "Download this system separately. Exam practice and original print are included. Existing downloads and bookmarks are kept during an update.", 16, OwnerUi.INK, false);
+        Button check = OwnerUi.button(body, "Check for new stations", false, () -> {
+            checkCatalog(view);
+        });
+        if (entry == null) { message("Download metadata unavailable. Check for new stations."); return; }
+        OwnerUi.text(body, entry.manifest.optInt("stationCount") + " stations · "
+                + android.text.format.Formatter.formatShortFileSize(this, entry.bytes), 16, OwnerUi.INK, true);
+        TextView state = OwnerUi.text(body, "", 16, OwnerUi.TEAL, true);
+        ProgressBar bar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+        bar.setMax(100); body.addView(bar);
+        Button read = OwnerUi.button(body, "Open stations", true, this::system);
+        Button start = OwnerUi.button(body, store.hasInstalledFiles(selected) ? "Update or repair download" : "Download and install", true, () -> {
+            if (!allowed()) return;
+            if (!TipsAccess.approved(this)) { message("Offline approval could not be saved. Reconnect and check approval before downloading."); return; }
+            if (BulkStudyService.start(this, Collections.singletonMap(selected, entry), true)) downloads();
+            else message("Android could not queue this download. Please retry.");
+        });
+        Button stop = OwnerUi.button(body, "Stop download", false, () -> {
+            if (!allowed()) return;
+            BulkStudyService.forget(this, selected, null);
+            long id = new ToacsDownloadState(this).jobId(selected);
+            if (id >= 0) transfers.discardJob(selected, id);
+            downloads();
+        });
+        progress.post(new Runnable() { public void run() {
+            if (!canRead(view)) return;
+            boolean active = BulkStudyService.selected(TipsActivity.this, selected);
+            boolean installed = store.hasInstalledFiles(selected);
+            boolean current = store.matchesInstalled(selected, entry);
+            ToacsDownloadController.Progress p = transfers.progress(selected);
+            read.setVisibility(installed ? View.VISIBLE : View.GONE);
+            start.setEnabled(!active); stop.setVisibility(active ? View.VISIBLE : View.GONE);
+            check.setEnabled(!active);
+            bar.setVisibility(active ? View.VISIBLE : View.GONE);
+            if (active && p.total > 0) {
+                int percent = (int) Math.min(100, p.received * 100 / p.total);
+                bar.setIndeterminate(false); bar.setProgress(percent);
+                state.setText(percent == 100 ? "Verifying and installing…" : "Downloading · " + percent + "%");
+            } else if (active) { bar.setIndeterminate(true); state.setText("Queued · Download continues in the background"); }
+            else if (p.status == DownloadManager.STATUS_FAILED) state.setText("Download interrupted. Tap Update or repair download to retry.");
+            else state.setText(current ? "Downloaded · 100% · Available offline" : installed
+                    ? "An update is available · Existing stations remain available offline" : "Not downloaded · Tap Download and install");
+            if (active) progress.postDelayed(this, 600);
+        }});
+    }
+
+    private void checkCatalog(int view) {
+        message("Checking available systems and updates…");
+        worker.execute(() -> {
+            ToacsCatalog found = null;
+            try {
+                ToacsCatalog next = ToacsCatalog.fetchLatest();
+                if (next.includesSupportedPacksFrom(new ToacsCatalog(this))) found = next;
+            } catch (Exception ignored) { }
+            final ToacsCatalog result = found;
+            runOnUiThread(() -> {
+                if (!canRead(view)) return;
+                if (result == null) { message("Could not check for updates. Existing downloads remain available."); return; }
+                catalog = result; downloads();
+            });
+        });
+    }
+
+    @Override void navigateUp() {
+        if (approvedSession.isEmpty() || "menu".equals(mode)) { finish(); return; }
+        if ("station".equals(mode)) system(); else systems();
+    }
+    @Override public void onBackPressed() { navigateUp(); }
+    @Override void clearContent() {
+        progress.removeCallbacksAndMessages(null);
+        if (original != null) { original.dismiss(); original = null; }
+        super.clearContent();
+        if (scenarioBitmap != null) { scenarioBitmap.recycle(); scenarioBitmap = null; }
+    }
+}
