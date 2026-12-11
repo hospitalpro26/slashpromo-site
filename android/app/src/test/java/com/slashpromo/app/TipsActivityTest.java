@@ -62,11 +62,13 @@ public class TipsActivityTest {
         context.getSharedPreferences("LibraryActivity",0).edit().clear().putString("study.legacy.bookmarks","7,12").commit();
         new ToacsPackInstaller(new ToacsPackStore(context)).remove(ToacsCategory.TIPS_NEPHROLOGY);
         new ToacsPackInstaller(new ToacsPackStore(RuntimeEnvironment.getApplication())).remove(ToacsCategory.TIPS_INFECTIOUS);
+        new ToacsPackInstaller(new ToacsPackStore(context)).remove(ToacsCategory.TIPS_EMERGENCIES);
     }
     @After public void close() throws Exception {
         if(controller!=null)controller.pause().stop().destroy();
         new ToacsPackInstaller(new ToacsPackStore(RuntimeEnvironment.getApplication())).remove(ToacsCategory.TIPS_NEPHROLOGY);
         new ToacsPackInstaller(new ToacsPackStore(RuntimeEnvironment.getApplication())).remove(ToacsCategory.TIPS_INFECTIOUS);
+        new ToacsPackInstaller(new ToacsPackStore(RuntimeEnvironment.getApplication())).remove(ToacsCategory.TIPS_EMERGENCIES);
         cache.revoke();
     }
     private void grant() throws Exception {cache.accept(BookOfflineAccessTest.ACCOUNT,3,BookOfflineAccessTest.SESSION);}
@@ -144,6 +146,43 @@ public class TipsActivityTest {
         assertEquals(0,Transport.requests);
     }
 
+    @Test public void emergencyStationsKeepApprovalHiddenAnswersAndAllOriginalPagesOffline() throws Exception {
+        selected = ToacsCategory.TIPS_EMERGENCIES;
+        open(null); fixture(12); system();
+        assertNull(text(root(), "Exam practice"));
+        assertThrows(java.io.IOException.class, () -> new ToacsDownloadController(activity)
+                .enqueueSelected(activity, selected, new ToacsCatalog(activity).entry(selected), false));
+        grant(); activity.refresh();
+        assertNotNull(text(root(), "12 stations · Answers stay hidden until revealed"));
+        text(root(), "Exam practice").performClick();
+        ToacsPackStore store = new ToacsPackStore(activity);
+        int totalPages = 0;
+        for (int i = 1; i <= 12; i++) {
+            assertNotNull(text(root(), "Clinical Emergencies & Poisoning · Station " + i + " of 12"));
+            assertNotNull(text(root(), "Synthetic question 1?"));
+            assertNull(text(root(), "Synthetic answer 1"));
+            assertEquals(i > 1, text(root(), "Previous station").isEnabled());
+            assertEquals(i < 12, text(root(), "Next station").isEnabled());
+            String path = String.format(java.util.Locale.ROOT, "tipsemergencies/station-%02d.pdf", i);
+            try (com.tom_roush.pdfbox.pdmodel.PDDocument pdf =
+                    com.tom_roush.pdfbox.pdmodel.PDDocument.load(store.originalPdfFile(selected, path))) {
+                int expectedPages = i == 4 || i == 5 ? 2 : 1;
+                assertEquals(expectedPages, pdf.getNumberOfPages());
+                totalPages += pdf.getNumberOfPages();
+            }
+            text(root(), "Reveal answer").performClick();
+            assertNotNull(text(root(), "Synthetic answer 1"));
+            if (i < 12) text(root(), "Next station").performClick();
+        }
+        assertEquals(14, totalPages);
+        text(root(), "Previous station").performClick();
+        assertNotNull(text(root(), "Clinical Emergencies & Poisoning · Station 11 of 12"));
+        assertNull(text(root(), "Synthetic answer 1"));
+        assertEquals(0, Transport.requests);
+        assertEquals("7,12", activity.getSharedPreferences("LibraryActivity", 0)
+                .getString("study.legacy.bookmarks", ""));
+    }
+
     private void fixture() throws Exception { fixture(1); }
 
     private void fixture(int count) throws Exception {
@@ -151,25 +190,36 @@ public class TipsActivityTest {
         String original = category.id + "/station-01.pdf";
         String indexedOriginal = String.format(java.util.Locale.ROOT, category.id + "/station-%02d.pdf", count);
         JSONObject station = TipsStationViewTest.fixture().put("id", "tips-synthetic-01")
-                .put("title", "Nephrology - Station 1").put("system", category.tipsTitle()).put("findings", new JSONArray())
+                .put("title", "Station 1").put("system", category.tipsTitle()).put("findings", new JSONArray())
                 .put("originalPdf", original).put("originalPages", new JSONArray().put(1).put(2));
         java.util.Map<String, byte[]> files = new java.util.LinkedHashMap<>();
         JSONArray stations = new JSONArray();
+        com.tom_roush.pdfbox.android.PDFBoxResourceLoader.init(activity);
         for (int i = 1; i <= count; i++) {
             JSONObject item = new JSONObject(station.toString());
             item.put("id", String.format(java.util.Locale.ROOT, "tips-synthetic-%02d", i));
-            item.put("title", "Nephrology - Station " + i);
-            if (i == 1 && count > 1) item.put("originalIndexPdf", indexedOriginal)
-                    .put("originalIndexPages", new JSONArray().put(16).put(17).put(18))
-                    .put("originalIndexStartPage", 2);
-            if (i == count && count > 1) item.put("originalPdf", indexedOriginal)
-                    .put("originalPages", new JSONArray().put(16).put(17).put(18));
+            item.put("title", "Station " + i);
+            if (category == ToacsCategory.TIPS_EMERGENCIES) {
+                int firstPage = i < 5 ? i : i == 5 ? 6 : i + 2;
+                JSONArray pages = new JSONArray().put(firstPage);
+                if (i == 4 || i == 5) pages.put(firstPage + 1);
+                String path = String.format(java.util.Locale.ROOT, category.id + "/station-%02d.pdf", i);
+                item.put("originalPdf", path).put("originalPages", pages);
+                files.put(path, pdfBytes(pages.length()));
+            } else {
+                if (i == 1 && count > 1) item.put("originalIndexPdf", indexedOriginal)
+                        .put("originalIndexPages", new JSONArray().put(16).put(17).put(18))
+                        .put("originalIndexStartPage", 2);
+                if (i == count && count > 1) item.put("originalPdf", indexedOriginal)
+                        .put("originalPages", new JSONArray().put(16).put(17).put(18));
+            }
             stations.put(item);
         }
         files.put(category.stationFileName(), stations.toString().getBytes(StandardCharsets.UTF_8));
-        com.tom_roush.pdfbox.android.PDFBoxResourceLoader.init(activity);
-        files.put(original, pdfBytes(2));
-        if (count > 1) files.put(indexedOriginal, pdfBytes(3));
+        if (category != ToacsCategory.TIPS_EMERGENCIES) {
+            files.put(original, pdfBytes(2));
+            if (count > 1) files.put(indexedOriginal, pdfBytes(3));
+        }
         JSONObject hashes = new JSONObject();
         for (java.util.Map.Entry<String, byte[]> file : files.entrySet()) {
             StringBuilder digest = new StringBuilder();
