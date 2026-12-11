@@ -19,7 +19,7 @@ enum ToacsCategory {
     RHEUM("rheumatology", "Rheumatology", 10),
     HEME("hematology", "Hematology", 7),
     NEURO("neurology", "Neurology", 9),
-    TIPS_NEUROLOGY("tipsneurology", "TOACS at Your Tips · Neurology", 1),
+    TIPS_NEUROLOGY("tipsneurology", "TOACS at Your Tips · Neurology", 9),
     NEPHRO("nephrology", "Nephrology", 6),
     TOX("toxicology", "Toxicology", 13),
     INFECTIOUS("infectious", "Infectious Diseases", 6),

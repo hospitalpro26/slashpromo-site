@@ -56,12 +56,15 @@ final class ToacsPackValidator {
             if (category.isTips()) {
                 if (station.getString("title").trim().isEmpty() || station.getString("system").trim().isEmpty())
                     throw new IOException("Invalid exam station heading");
+                validateTipsEnrichment(station);
                 JSONArray questions = station.getJSONArray("questions");
                 for (int q = 0; q < questions.length(); q++) {
                     JSONObject question = questions.getJSONObject(q);
                     if (question.getString("question").trim().isEmpty()
                             || question.getString("answer").trim().isEmpty())
                         throw new IOException("Incomplete exam question");
+                    if (question.has("scenario") && question.getString("scenario").trim().isEmpty())
+                        throw new IOException("Empty question scenario");
                     if (question.has("clinicalUpdate")) {
                         if (question.getString("clinicalUpdate").trim().isEmpty())
                             throw new IOException("Empty clinical update");
@@ -88,6 +91,25 @@ final class ToacsPackValidator {
                 File originalFile = verifiedFile(directory, original, hashes);
                 required.add(original);
                 validateOriginalPdf(originalFile, pages.length());
+                if (station.has("originalIndexPdf")) {
+                    String index = station.getString("originalIndexPdf");
+                    if (!category.acceptsOriginalPdf(index)) throw new IOException("Invalid PDF index path");
+                    JSONArray indexPages = station.getJSONArray("originalIndexPages");
+                    if (indexPages.length() == 0 || indexPages.length() > 1000)
+                        throw new IOException("Invalid PDF index pages");
+                    int start = station.optInt("originalIndexStartPage", 0);
+                    if (start < 0 || start >= indexPages.length()) throw new IOException("Invalid PDF index start");
+                    int previousIndex = 0;
+                    for (int p = 0; p < indexPages.length(); p++) {
+                        int page = indexPages.getInt(p);
+                        if (page <= previousIndex || page > 10000) throw new IOException("Invalid PDF index page order");
+                        previousIndex = page;
+                    }
+                    validateOriginalPdf(verifiedFile(directory, index, hashes), indexPages.length());
+                    required.add(index);
+                } else if (station.has("originalIndexPages")) {
+                    throw new IOException("Missing PDF index file");
+                }
             }
             if (category == ToacsCategory.CRITERIA
                     && (station.getString("system").trim().isEmpty()
@@ -179,6 +201,32 @@ final class ToacsPackValidator {
             }
         }
         if (hashes.length() != required.size()) throw new IOException("Unexpected manifest entries");
+    }
+
+    private static void validateTipsEnrichment(JSONObject station) throws Exception {
+        for (String field : new String[]{"sourceNotes", "mnemonic"}) {
+            if (station.has(field) && station.getString(field).trim().isEmpty())
+                throw new IOException("Empty study note");
+        }
+        if (station.has("examTips")) {
+            JSONArray tips = station.getJSONArray("examTips");
+            if (tips.length() == 0) throw new IOException("Empty exam tips");
+            for (int i = 0; i < tips.length(); i++)
+                if (tips.getString(i).trim().isEmpty()) throw new IOException("Empty exam tip");
+        }
+        if (station.has("clinicalUpdate")) {
+            if (station.getString("clinicalUpdate").trim().isEmpty()
+                    || !station.getString("reviewedDate").matches("\\d{4}-\\d{2}-\\d{2}"))
+                throw new IOException("Invalid clinical review");
+            JSONArray references = station.getJSONArray("references");
+            if (references.length() == 0) throw new IOException("Missing clinical update references");
+            for (int i = 0; i < references.length(); i++) {
+                java.net.URI reference = new java.net.URI(references.getString(i));
+                if (!"https".equals(reference.getScheme()) || reference.getHost() == null
+                        || reference.getUserInfo() != null)
+                    throw new IOException("Invalid clinical update reference");
+            }
+        }
     }
 
     private static void validateOriginalPdf(File file, int pageCount) throws IOException {

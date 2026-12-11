@@ -49,10 +49,25 @@ public class TipsStationInstrumentedTest {
                     app.onActivity(activity -> {
                         View root = activity.findViewById(android.R.id.content);
                         assertNull(text(root, "Synthetic diagnosis"));
+                        assertNull(text(root, "Clinical updates & exam tips"));
+                        assertNull(text(root, "Synthetic station update"));
                         assertFalse(text(root, "Next question").isEnabled());
                         tap(root, "Reveal answer");
                         assertNotNull(text(root, "Synthetic diagnosis"));
+                        assertNotNull(text(root,
+                                "Clinical guidance has been updated. Review Clinical updates & exam tips before applying treatment."));
+                        assertNull(text(root, "Synthetic station update"));
+                        tap(root, "Clinical updates & exam tips");
+                        assertNotNull(text(root, "Learning notes · separate from the PDF"));
+                        assertNotNull(text(root, "Synthetic station update"));
+                        assertNotNull(text(root, "• Synthetic exam pearl"));
+                        assertNotNull(text(root, "Synthetic mnemonic"));
+                        assertNotNull(text(root, "https://example.org/reviewed-teaching"));
+                        tap(root, "More from the original PDF");
+                        assertNotNull(text(root, "Synthetic original source note"));
                         tap(root, "Hide answer"); assertNull(text(root, "Synthetic diagnosis"));
+                        assertNull(text(root, "Synthetic station update"));
+                        assertNull(text(root, "Synthetic original source note"));
                         tap(root, "Next question");
                         assertNotNull(text(root, "How would you investigate?"));
                         assertNull(text(root, "Synthetic investigation"));
@@ -112,11 +127,54 @@ public class TipsStationInstrumentedTest {
         }
     }
 
+    @Test public void originalIndexStartsAtItsOwnPageAndClampsSavedPage() throws Exception {
+        Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        File pdf = new File(context.getCacheDir(), "tips-synthetic-index.pdf");
+        createPdf(pdf, 3);
+        AtomicReference<TipsOriginalReader> dialog = new AtomicReference<>();
+        try (ActivityScenario<SupportActivity> app = ActivityScenario.launch(SupportActivity.class)) {
+            try {
+                app.onActivity(activity -> {
+                    TipsOriginalReader reader = new TipsOriginalReader(activity, pdf, new int[]{16, 17, 18}, 2);
+                    dialog.set(reader); reader.show();
+                });
+                awaitPage(app, dialog, "Original page 18 · 3 of 3 · Pinch to zoom");
+                app.onActivity(activity -> {
+                    View root = dialog.get().getWindow().getDecorView();
+                    assertFalse(description(root, "Next original page").isEnabled());
+                    assertTrue(description(root, "Previous original page").isEnabled());
+                    description(root, "Previous original page").performClick();
+                });
+                awaitPage(app, dialog, "Original page 17 · 2 of 3 · Pinch to zoom");
+                app.onActivity(activity -> {
+                    dialog.get().dismiss();
+                    TipsOriginalReader reader = new TipsOriginalReader(activity, pdf, new int[]{16, 17, 18}, 99);
+                    dialog.set(reader); reader.show();
+                });
+                awaitPage(app, dialog, "Original page 18 · 3 of 3 · Pinch to zoom");
+                app.onActivity(activity -> {
+                    dialog.get().dismiss();
+                    TipsOriginalReader reader = new TipsOriginalReader(activity, pdf, new int[]{16, 17, 18}, -1);
+                    dialog.set(reader); reader.show();
+                });
+                awaitPage(app, dialog, "Original page 16 · 1 of 3 · Pinch to zoom");
+            } finally {
+                app.onActivity(activity -> { if (dialog.get() != null) dialog.get().dismiss(); });
+            }
+        } finally { pdf.delete(); }
+    }
+
     private static void attach(SupportActivity activity, File pdf,
                                AtomicReference<TipsOriginalReader> dialog, AtomicInteger finished) {
         try {
             android.content.SharedPreferences prefs = activity.getSharedPreferences("tips-device-test", 0);
             JSONObject station = new JSONObject().put("scenario", "A synthetic examination scenario used to test offline learning.")
+                    .put("sourceNotes", "Synthetic original source note")
+                    .put("clinicalUpdate", "Synthetic station update")
+                    .put("examTips", new JSONArray().put("Synthetic exam pearl"))
+                    .put("mnemonic", "Synthetic mnemonic")
+                    .put("reviewedDate", "2026-12-11")
+                    .put("references", new JSONArray().put("https://example.org/reviewed-teaching"))
                     .put("questions", new JSONArray()
                             .put(new JSONObject().put("question", "What is your diagnosis?").put("answer", "Synthetic diagnosis"))
                             .put(new JSONObject().put("question", "How would you investigate?").put("answer", "Synthetic investigation"))
@@ -132,11 +190,13 @@ public class TipsStationInstrumentedTest {
         } catch (Exception error) { throw new AssertionError(error); }
     }
 
-    private static void createPdf(File file) throws Exception {
+    private static void createPdf(File file) throws Exception { createPdf(file, 2); }
+
+    private static void createPdf(File file, int pages) throws Exception {
         PdfDocument document = new PdfDocument();
         try {
             Paint paint = new Paint();
-            for (int index = 0; index < 2; index++) {
+            for (int index = 0; index < pages; index++) {
                 PdfDocument.Page page = document.startPage(new PdfDocument.PageInfo.Builder(600, 800, index + 1).create());
                 page.getCanvas().drawColor(Color.WHITE);
                 paint.setColor(index == 0 ? 0xffddeeff : 0xffffe7c2); page.getCanvas().drawRect(0, 100, 600, 700, paint);

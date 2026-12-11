@@ -14,7 +14,9 @@ import java.util.function.IntConsumer;
 /** One prompt at a time. Source answers and clinical updates stay hidden until requested. */
 final class TipsStationView extends LinearLayout {
     private static final int INK = 0xff0a2637, RED = 0xffb42318, BLUE = 0xff144ba1;
+    private final JSONObject station;
     private final JSONArray questions;
+    private final LinearLayout scenarioArea;
     private final IntConsumer savePosition;
     private final Runnable finish;
     private final LinearLayout questionArea;
@@ -24,21 +26,20 @@ final class TipsStationView extends LinearLayout {
     TipsStationView(Context context, JSONObject station, int initial,
                     IntConsumer savePosition, Runnable original, Runnable finish) {
         super(context);
+        this.station = station;
         this.questions = station.optJSONArray("questions");
         this.savePosition = savePosition;
         this.finish = finish;
         setOrientation(VERTICAL);
         text(this, "EXAM PRACTICE", 13, 0xff104c4d, true);
         text(this, "Read the scenario, give your answer, then tap Reveal answer.", 15, INK, false);
-        LinearLayout scenario = new LinearLayout(context);
-        scenario.setOrientation(VERTICAL);
-        scenario.setPadding(dp(14), dp(12), dp(14), dp(12));
+        scenarioArea = new LinearLayout(context);
+        scenarioArea.setOrientation(VERTICAL);
+        scenarioArea.setPadding(dp(14), dp(12), dp(14), dp(12));
         GradientDrawable paper = new GradientDrawable();
         paper.setColor(0xfff8f1e6); paper.setCornerRadius(dp(12));
-        scenario.setBackground(paper);
-        text(scenario, "Clinical scenario", 17, INK, true);
-        text(scenario, station.optString("scenario"), 18, INK, false);
-        addView(scenario, new LayoutParams(-1, -2));
+        scenarioArea.setBackground(paper);
+        addView(scenarioArea, new LayoutParams(-1, -2));
         action(this, "Original print · includes answers", original);
         questionArea = new LinearLayout(context);
         questionArea.setOrientation(VERTICAL);
@@ -59,6 +60,10 @@ final class TipsStationView extends LinearLayout {
         position = Math.max(0, Math.min(requested, questions.length() - 1));
         savePosition.accept(position);
         JSONObject question = questions.optJSONObject(position);
+        scenarioArea.removeAllViews();
+        text(scenarioArea, "Clinical scenario", 17, INK, true);
+        String scenario = question.optString("scenario").trim();
+        text(scenarioArea, scenario.isEmpty() ? station.optString("scenario") : scenario, 18, INK, false);
         text(questionArea, "Question " + (position + 1) + " of " + questions.length(), 14, 0xff52656c, false);
         TextView prompt = text(questionArea, question.optString("question"), 20, RED, true);
         prompt.setContentDescription("Question " + (position + 1) + ". " + question.optString("question"));
@@ -89,13 +94,11 @@ final class TipsStationView extends LinearLayout {
                     note.setBackground(fill);
                     text(note, "Clinical update · separate from the PDF", 15, 0xff6c4600, true);
                     text(note, update, 16, INK, false);
-                    JSONArray references = question.optJSONArray("references");
-                    for (int i = 0; references != null && i < references.length(); i++) {
-                        TextView reference = text(note, references.optString(i), 13, BLUE, false);
-                        android.text.util.Linkify.addLinks(reference, android.text.util.Linkify.WEB_URLS);
-                    }
+                    references(note, question.optJSONArray("references"));
                     answer.addView(note, new LayoutParams(-1, -2));
                 }
+                sourceNotes(answer);
+                learningNotes(answer);
             }
             boolean visible = answer.getVisibility() != VISIBLE;
             answer.setVisibility(visible ? VISIBLE : GONE);
@@ -104,6 +107,84 @@ final class TipsStationView extends LinearLayout {
         });
         if (position > 0) action(questionArea, "Previous question", () -> show(position - 1));
         action(questionArea, "Restart station", () -> show(0));
+    }
+
+
+    private void sourceNotes(LinearLayout answer) {
+        String notes = station.optString("sourceNotes").trim();
+        if (notes.isEmpty()) return;
+        LinearLayout content = card(0xffedf3fb);
+        text(content, "Additional notes from the PDF", 15, BLUE, true);
+        text(content, notes, 17, BLUE, false);
+        expandable(answer, "More from the original PDF", "Hide original notes", content);
+    }
+
+    private void learningNotes(LinearLayout answer) {
+        String update = station.optString("clinicalUpdate").trim();
+        String mnemonic = station.optString("mnemonic").trim();
+        JSONArray tips = station.optJSONArray("examTips");
+        if (update.isEmpty() && mnemonic.isEmpty() && (tips == null || tips.length() == 0)) return;
+        if (!update.isEmpty()) {
+            TextView notice = text(answer,
+                    "Clinical guidance has been updated. Review Clinical updates & exam tips before applying treatment.",
+                    15, 0xff6c4600, true);
+            notice.setPadding(dp(10), dp(10), dp(10), dp(10));
+            notice.setBackgroundColor(0xfffff4dd);
+        }
+        LinearLayout content = card(0xffedf8f3);
+        text(content, "Learning notes · separate from the PDF", 16, 0xff145c48, true);
+        String reviewed = station.optString("reviewedDate").trim();
+        if (!reviewed.isEmpty()) text(content, "Reviewed " + reviewed, 13, 0xff52656c, false);
+        if (!update.isEmpty()) {
+            text(content, "Clinical update", 17, 0xff145c48, true);
+            text(content, update, 17, INK, false);
+        }
+        if (tips != null && tips.length() > 0) {
+            text(content, "Exam tips", 17, 0xff145c48, true);
+            for (int i = 0; i < tips.length(); i++) {
+                String tip = tips.optString(i).trim();
+                if (!tip.isEmpty()) text(content, "• " + tip, 17, INK, false);
+            }
+        }
+        if (!mnemonic.isEmpty()) {
+            text(content, "Memory aid", 17, 0xff145c48, true);
+            text(content, mnemonic, 17, INK, false);
+            text(content, "A recall aid; use the full clinical assessment and criteria.", 13, 0xff52656c, false);
+        }
+        JSONArray references = station.optJSONArray("references");
+        if (references != null && references.length() > 0) {
+            text(content, "Sources for the learning notes", 14, BLUE, true);
+            references(content, references);
+        }
+        expandable(answer, "Clinical updates & exam tips", "Hide clinical updates & exam tips", content);
+    }
+
+    private LinearLayout card(int color) {
+        LinearLayout content = new LinearLayout(getContext());
+        content.setOrientation(VERTICAL);
+        content.setPadding(dp(12), dp(10), dp(12), dp(10));
+        GradientDrawable fill = new GradientDrawable();
+        fill.setColor(color); fill.setCornerRadius(dp(10));
+        content.setBackground(fill);
+        return content;
+    }
+
+    private void expandable(LinearLayout parent, String show, String hide, LinearLayout content) {
+        content.setVisibility(GONE);
+        Button toggle = action(parent, show, () -> {});
+        parent.addView(content, new LayoutParams(-1, -2));
+        toggle.setOnClickListener(view -> {
+            boolean visible = content.getVisibility() != VISIBLE;
+            content.setVisibility(visible ? VISIBLE : GONE);
+            toggle.setText(visible ? hide : show);
+        });
+    }
+
+    private void references(LinearLayout parent, JSONArray references) {
+        for (int i = 0; references != null && i < references.length(); i++) {
+            TextView reference = text(parent, references.optString(i), 13, BLUE, false);
+            android.text.util.Linkify.addLinks(reference, android.text.util.Linkify.WEB_URLS);
+        }
     }
 
     private TextView text(LinearLayout parent, String value, int sp, int color, boolean bold) {

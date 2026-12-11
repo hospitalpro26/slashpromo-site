@@ -37,8 +37,13 @@ final class TipsOriginalReader extends Dialog {
     private boolean closed;
 
     TipsOriginalReader(Activity activity, File source, int[] sourcePages) {
+        this(activity, source, sourcePages, 0);
+    }
+
+    TipsOriginalReader(Activity activity, File source, int[] sourcePages, int initialPage) {
         super(activity, android.R.style.Theme_Material_Light_NoActionBar_Fullscreen);
         this.activity = activity; this.source = source; this.sourcePages = sourcePages.clone();
+        int startPage = Math.max(0, Math.min(initialPage, sourcePages.length - 1));
         LinearLayout root = new LinearLayout(activity);
         root.setOrientation(LinearLayout.VERTICAL); root.setBackgroundColor(0xfff8f1e6);
         root.setOnApplyWindowInsetsListener((v, insets) -> {
@@ -68,7 +73,7 @@ final class TipsOriginalReader extends Dialog {
         });
         ScreenshotPolicy.apply(activity, getWindow());
         setOnShowListener(dialog -> {
-            getWindow().setLayout(-1, -1); root.requestApplyInsets(); load(0);
+            getWindow().setLayout(-1, -1); root.requestApplyInsets(); load(startPage);
         });
     }
 
