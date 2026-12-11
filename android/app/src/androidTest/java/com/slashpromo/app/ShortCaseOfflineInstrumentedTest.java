@@ -212,13 +212,23 @@ public class ShortCaseOfflineInstrumentedTest {
                     assertNotNull(signOut);
                     assertTrue(signOut.performClick());
                     assertTrue(client.session().isEmpty());
+                    assertFalse(ExamAccess.approved(context));
                     assertFalse(store.saved(grant, SYSTEM));
                 });
             }
             try (ActivityScenario<ShortCaseBookActivity> reader = ActivityScenario.launch(ShortCaseBookActivity.class)) {
                 reader.onActivity(activity -> {
-                    assertNotNull(find(activity.root, "Open account"));
+                    assertNotNull(find(activity.root, "Unlock Exam Preparation"));
+                    assertNull(find(activity.root, "Search the whole book"));
+                    assertNull(find(activity.root, "System collections"));
                     assertNull(find(activity.root, "Read offline"));
+                });
+            }
+            try (ActivityScenario<ExamAccessActivity> exam = ActivityScenario.launch(ExamAccessActivity.class)) {
+                exam.onActivity(activity -> {
+                    assertNotNull(find(activity.root, "Register or sign in"));
+                    assertNull(findInput(activity.body));
+                    assertFalse(activity.isFinishing());
                 });
             }
         } finally {
