@@ -2720,7 +2720,7 @@ public final class LibraryActivity extends Activity {
         dashboard.exam(this::examMenu);
         addResumeStation(dashboard::resumeStation);
         dashboard.group();
-        dashboard.row("exam", "MRCP Part 2", "1,800 questions · 6 banks including Gastroenterology",
+        dashboard.row("exam", "MRCP Part 2", "2,100 questions · 7 banks including Hepatology",
                 () -> startActivity(new Intent(this, MrcpActivity.class)));
 
         dashboard.section("Clinical reference");
