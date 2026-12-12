@@ -64,9 +64,9 @@ final class AccountClient {
    String token=new String(c.doFinal(Base64.decode(parts[1],Base64.NO_WRAP)),StandardCharsets.UTF_8);if(!token.matches("[a-f0-9]{64}"))throw new Exception();return token;
   }catch(Exception e){return "";}
  }
- HttpsURLConnection mrcpConnection(String token) throws Exception {
+ HttpsURLConnection mrcpConnection(String token,MrcpBank.Edition edition) throws Exception {
   if(token.isEmpty() || !token.equals(session()))throw new SecurityException();
-  HttpsURLConnection c=(HttpsURLConnection)new URL(BASE+"/v1/mrcp2/haematology/v1").openConnection();
+  HttpsURLConnection c=(HttpsURLConnection)new URL(BASE+edition.route).openConnection();
   c.setConnectTimeout(12000); c.setReadTimeout(30000);
   c.setInstanceFollowRedirects(false); c.setUseCaches(false);
   c.setRequestProperty("Accept-Encoding","identity");

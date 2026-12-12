@@ -1,5 +1,6 @@
 package com.slashpromo.app;
 import android.app.*;
+import static com.slashpromo.app.MrcpBank.Edition.*;
 import android.content.Context;
 import android.os.Looper;
 import android.view.*;
@@ -31,6 +32,24 @@ public class MrcpTest {
             for(int i=0;i<g.getChildCount();i++){TextView t=find(g.getChildAt(i),prefix);if(t!=null)return t;}}
         return null;
     }
+    @Test public void registeredMenuOpensBothBanksWithoutAutomaticDownload()throws Exception{
+        gate.accept(ACCOUNT,1,SESSION);
+        ActivityController<MrcpActivity> ctl=Robolectric.buildActivity(MrcpActivity.class).setup();
+        try{
+            MrcpActivity a=ctl.get();
+            java.util.concurrent.ExecutorService io=org.robolectric.util.ReflectionHelpers.getField(a,"io");
+            io.submit(()->{}).get(15,java.util.concurrent.TimeUnit.SECONDS);
+            Shadows.shadowOf(Looper.getMainLooper()).idle();
+            View root=a.getWindow().getDecorView();
+            for(MrcpBank.Edition item:MrcpBank.Edition.values()){
+                TextView label=find(root,item.title);
+                assertNotNull(label);
+                find((View)label.getParent(),"Open question bank").performClick();
+                assertEquals(item.id,Shadows.shadowOf(a).getNextStartedActivity().getStringExtra(MrcpActivity.BANK));
+            }
+            assertEquals(0,Transport.requests);
+        }finally{ctl.pause().stop().destroy();}
+    }
     @Test public void guestCannotBrowseOrDownload(){
         Transport.session="";
         ActivityController<MrcpActivity> ctl=Robolectric.buildActivity(MrcpActivity.class).setup();
@@ -46,26 +65,39 @@ public class MrcpTest {
         gate.accept(ACCOUNT,1,SESSION);
         assertFalse(ExamAccess.approved(c));
         byte[] bytes={12,10,9};
-        byte[] sealed=gate.protectMrcp(bytes,ACCOUNT,SESSION,true);
+        byte[] sealed=gate.protectMrcp(bytes,ACCOUNT,SESSION,true,HAEM);
         assertFalse(Arrays.equals(sealed,bytes));
-        assertArrayEquals(bytes,gate.protectMrcp(sealed,ACCOUNT,SESSION,false));
+        assertArrayEquals(bytes,gate.protectMrcp(sealed,ACCOUNT,SESSION,false,HAEM));
         Transport.session="f".repeat(64);
         assertThrows(Exception.class,()->gate.current(SESSION));
         assertThrows(Exception.class,()->gate.current(Transport.session));
         String other="2".repeat(32);
         gate.accept(other,1,Transport.session);
-        assertThrows(Exception.class,()->gate.protectMrcp(sealed,other,Transport.session,false));
-        assertNotEquals(MrcpBank.file(c,ACCOUNT).getBaseFile(),MrcpBank.file(c,other).getBaseFile());
+        assertThrows(Exception.class,()->gate.protectMrcp(sealed,other,Transport.session,false,HAEM));
+        assertNotEquals(MrcpBank.file(c,ACCOUNT,HAEM).getBaseFile(),MrcpBank.file(c,other,HAEM).getBaseFile());
         gate.revoke();assertThrows(Exception.class,()->gate.current(Transport.session));
     }
+    @Test public void separateBanksShareRegistrationButNotStorageOrProgress()throws Exception{
+        gate.accept(ACCOUNT,1,SESSION);
+        assertEquals("mrcp2.haem.v1."+ACCOUNT, HAEM.preferences(ACCOUNT));
+        assertEquals(ACCOUNT+"-haem-v1", MrcpBank.file(c,ACCOUNT,HAEM).getBaseFile().getName());
+        assertNotEquals(HAEM.preferences(ACCOUNT),EMERG.preferences(ACCOUNT));
+        assertNotEquals(MrcpBank.file(c,ACCOUNT,HAEM).getBaseFile(),MrcpBank.file(c,ACCOUNT,EMERG).getBaseFile());
+        byte[] original={1,2,3};
+        byte[] bytes=gate.protectMrcp(original,ACCOUNT,SESSION,true,EMERG);
+        assertThrows(Exception.class,()->gate.protectMrcp(bytes,ACCOUNT,SESSION,false,HAEM));
+        assertArrayEquals(original,gate.protectMrcp(bytes,ACCOUNT,SESSION,false,EMERG));
+        assertNull(MrcpBank.Edition.from("unrecognised"));
+        assertThrows(IOException.class,()->new MrcpBank(new byte[EMERG.size],EMERG));
+    }
     @Test public void interruptedOversizedAndTamperedPayloadsAreRejected()throws Exception{
-        assertThrows(EOFException.class,()->MrcpBank.read(new ByteArrayInputStream(new byte[9]),p->{}));
-        assertThrows(IOException.class,()->MrcpBank.read(new ByteArrayInputStream(new byte[MrcpBank.SIZE+1]),p->{}));
-        assertThrows(IOException.class,()->new MrcpBank(new byte[MrcpBank.SIZE]));
+        assertThrows(EOFException.class,()->MrcpBank.read(new ByteArrayInputStream(new byte[9]),p->{},HAEM));
+        assertThrows(IOException.class,()->MrcpBank.read(new ByteArrayInputStream(new byte[HAEM.size+1]),p->{},HAEM));
+        assertThrows(IOException.class,()->new MrcpBank(new byte[HAEM.size],HAEM));
     }
     @Test public void percentageIsMonotonicAndNeverClaimsUnverifiedCompletion()throws Exception{
         List<Integer> steps=new ArrayList<>();
-        MrcpBank.read(new ByteArrayInputStream(new byte[MrcpBank.SIZE]),steps::add);
+        MrcpBank.read(new ByteArrayInputStream(new byte[HAEM.size]),steps::add,HAEM);
         assertTrue(steps.size()>2);
         for(int i=1;i<steps.size();i++)assertTrue(steps.get(i)>steps.get(i-1));
         assertEquals(99,(int)steps.get(steps.size()-1));

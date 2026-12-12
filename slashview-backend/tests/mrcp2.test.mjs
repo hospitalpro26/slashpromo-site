@@ -1,8 +1,9 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {worker, setup,call} from './account-fixture.mjs';
-const path='/v1/mrcp2/haematology/v1';
-test('MRCP2 bank rejects guests, incorrect devices, unapproved and expired accounts',async t=>{
+for(const [endpoint,edition] of [['haematology','haem-v1'],['emergencies','emerg-v1']]){
+const path='/v1/mrcp2/'+endpoint+'/v1';
+test('MRCP2 '+edition+' bank rejects guests, incorrect devices, unapproved and expired accounts',async t=>{
  const {db,env,member}=setup();t.after(()=>db.close());
  assert.equal((await call(env,path)).status,401);
  const user=await member('registered@example.test');
@@ -14,17 +15,17 @@ test('MRCP2 bank rejects guests, incorrect devices, unapproved and expired accou
  const legacy=await member('old@example.test',{persistent:0});
  assert.equal((await call(env,path,undefined,{Authorization:legacy.auth.Authorization})).status,403);
 });
-test('MRCP2 requires no FCPS grant, joins ordered UTF-8 fragments, never caches, fails closed',async t=>{
+test('MRCP2 '+edition+' requires no FCPS grant, joins ordered UTF-8 fragments, never caches, fails closed',async t=>{
  const {db,env,member}=setup();t.after(()=>db.close());
  const {auth}=await member('registered@example.test');
  assert.equal((await call(env,path,undefined,auth)).status,503);
  assert.equal((await call(env,path,{},auth)).status,405);
  assert.equal((await call(env,path+'?other=1',undefined,auth)).status,400);
  const add=db.prepare('INSERT INTO mrcp_packs VALUES(?,?,?)');
- add.run('haem-v1',1,'β"}');
+ add.run(edition,1,'β"}');
  assert.equal((await call(env,path,undefined,auth)).status,503);
- add.run('haem-v1',0,'{"name":"α');
- add.run('unrelated',0,'ignore');
+ add.run(edition,0,'{"name":"α');
+ add.run(edition==='haem-v1'?'emerg-v1':'haem-v1',0,'ignore');
  const res=await worker.fetch(new Request('https://example.test'+path,{headers:auth}),env);
  assert.equal(res.status,200);
  assert.equal(res.headers.get('Cache-Control'),'no-store');
@@ -34,3 +35,4 @@ test('MRCP2 requires no FCPS grant, joins ordered UTF-8 fragments, never caches,
  await call(env,'/v1/logout',{},auth);
  assert.equal((await call(env,path,undefined,auth)).status,401);
 });
+}
