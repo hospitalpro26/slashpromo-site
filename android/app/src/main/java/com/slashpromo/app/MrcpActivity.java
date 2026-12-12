@@ -178,7 +178,8 @@ public final class MrcpActivity extends Activity {
         for(MrcpBank.Edition item:MrcpBank.Edition.values()){
             LinearLayout section=card(body);
             line(section,item.title,21,NAVY,true);
-            line(section,item==MrcpBank.Edition.PULM?"300 cases  ·  20 chest imaging questions"
+            line(section,item==MrcpBank.Edition.ENDO?"300 cases  ·  20 graph questions"
+                    :item==MrcpBank.Edition.PULM?"300 cases  ·  20 chest imaging questions"
                     :item==MrcpBank.Edition.NEPH?"300 cases  ·  6 CTs and 14 ultrasounds"
                     :item==MrcpBank.Edition.EMERG
                     ?"150 poisoning cases  ·  150 clinical emergencies"
@@ -197,6 +198,8 @@ public final class MrcpActivity extends Activity {
         LinearLayout hero=card(body);
         line(hero,edition.title,25,NAVY,true);
         line(hero,"300 clinical scenarios  ·  Best of five",16,INK,false);
+        if(edition==MrcpBank.Edition.ENDO)
+            line(hero,"20 graphs  ·  Glucose and hormone tests"+(offline?"":"  ·  1.4 MB with charts"),15,INK,false);
         if(edition==MrcpBank.Edition.PULM)
             line(hero,"20 image cases  ·  Chest CT and X-ray"+(offline?"":"  ·  2.2 MB with images"),15,INK,false);
         if(edition==MrcpBank.Edition.NEPH)
@@ -222,7 +225,7 @@ public final class MrcpActivity extends Activity {
             if(prefs.contains("last"))action(body,"Resume question "+(1+prefs.getInt("last",0)),NAVY,WHITE,()->start("resume",""));
             if(done<300)action(body,"Mixed practice  ·  "+(300-done)+" unseen",TEAL,WHITE,()->start("new",""));
             if(bank.imageCount>0)
-                action(body,"Image practice  ·  "+bank.imageCount+" scans",PALE_BLUE,BLUE,()->start("images",""));
+                action(body,edition==MrcpBank.Edition.ENDO?"Graph practice  ·  "+bank.imageCount+" charts":"Image practice  ·  "+bank.imageCount+" scans",PALE_BLUE,BLUE,()->start("images",""));
             action(body,"Browse all 300 questions",WHITE,BLUE,()->start("all",""));
             action(body,"Go to question number",WHITE,BLUE,this::jump);
             if(done>right)action(body,"Retry incorrect  ·  "+(done-right),PALE_RED,RED,()->start("wrong",""));
@@ -336,11 +339,13 @@ public final class MrcpActivity extends Activity {
             }
             if(q.figure!=null){
                 LinearLayout credits=card(body);
-                line(credits,"Image credit",14,TEAL,true);
+                line(credits,edition==MrcpBank.Edition.ENDO?"Chart data":"Image credit",14,TEAL,true);
                 line(credits,q.figure.credit,14,INK,false);
-                action(credits,"Original figure  ↗",WHITE,BLUE,()->openWeb(q.figure.source));
-                action(credits,"CC BY "+(q.figure.licence.contains("/3.0/")?"3.0":"4.0")+" licence  ↗",
-                        WHITE,BLUE,()->openWeb(q.figure.licence));
+                if(edition!=MrcpBank.Edition.ENDO){
+                    action(credits,"Original figure  ↗",WHITE,BLUE,()->openWeb(q.figure.source));
+                    action(credits,"CC BY "+(q.figure.licence.contains("/3.0/")?"3.0":"4.0")+" licence  ↗",
+                            WHITE,BLUE,()->openWeb(q.figure.licence));
+                }
             }
             action(body,"Reading for this topic",WHITE,BLUE,()->references(q));
             action(body,"Try again",WHITE,BLUE,()->{pending=-1;showQuestion(false,false);});
@@ -361,17 +366,18 @@ public final class MrcpActivity extends Activity {
         view.setTextColor(yes?BLUE:INK);
     }
     private void figure(LinearLayout parent,MrcpBank.Figure figure){
+        boolean chart=edition==MrcpBank.Edition.ENDO;
         android.graphics.Bitmap bitmap=figure.bitmap();
         if(bitmap==null){
-            line(parent,"Unable to display this scan. Reopen the bank to retry.",15,RED,true);
+            line(parent,"Unable to display this figure. Reopen the bank to retry.",15,RED,true);
             return;
         }
-        line(parent,figure.modality+"  ·  Teaching image",14,TEAL,true);
+        line(parent,figure.modality+(chart?"  ·  Simulated":"  ·  Teaching image"),14,TEAL,true);
         ImageView image=new ImageView(this);
         image.setScaleType(ImageView.ScaleType.FIT_CENTER);
         image.setAdjustViewBounds(true);
         image.setImageBitmap(bitmap);
-        image.setContentDescription(figure.modality+". Open full-screen scan");
+        image.setContentDescription(figure.modality+(chart?". "+figure.credit+" Open full-screen chart":". Open full-screen scan"));
         Runnable inspect=()->{
             if(!allowed() || scanDialog!=null)return;
             Dialog window=new Dialog(this,android.R.style.Theme_Material_NoActionBar);
@@ -396,7 +402,7 @@ public final class MrcpActivity extends Activity {
         };
         image.setOnClickListener(v->inspect.run());
         parent.addView(image,new LinearLayout.LayoutParams(-1,-2));
-        action(parent,"Enlarge scan",PALE_BLUE,BLUE,inspect);
+        action(parent,chart?"Enlarge chart":"Enlarge scan",PALE_BLUE,BLUE,inspect);
     }
     private void closeScan(){
         if(scanDialog!=null){scanDialog.dismiss();scanDialog=null;}

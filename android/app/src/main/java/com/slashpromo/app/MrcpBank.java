@@ -19,7 +19,9 @@ final class MrcpBank {
         NEPH("neph", "Nephrology", "/v1/mrcp2/nephrology/v1", "nephrology-v1", 2057342,
                 "4559057a05003c6a6a3ac967bb60de0c07704ef11fd1259b741ad0eab64e7f3e"),
         PULM("pulm", "Pulmonology", "/v1/mrcp2/pulmonology/v1", "pulmonology-v1", 2171626,
-                "cc5fe610e336866e411e8f755617e0e716dede8383e80b5f39a59b019d76b8a9");
+                "cc5fe610e336866e411e8f755617e0e716dede8383e80b5f39a59b019d76b8a9"),
+        ENDO("endo", "Endocrinology", "/v1/mrcp2/endocrinology/v1", "endocrinology-v1", 1351243,
+                "5e91664d59107c57da23a303841cd29423b352ea893c1ecc1085ca578a6d9f9e");
 
         final String id, title, route, purpose, sha;
         final int size;
@@ -41,7 +43,7 @@ final class MrcpBank {
     static final class Figure {
         final String modality,credit,source,licence;
         private final byte[] bytes;
-        Figure(JSONArray row) throws Exception {
+        Figure(JSONArray row,boolean chart) throws Exception {
             modality=row.getString(0);
             credit=row.getString(1);
             source=row.getString(2);
@@ -51,7 +53,8 @@ final class MrcpBank {
             bounds.inJustDecodeBounds=true;
             android.graphics.BitmapFactory.decodeByteArray(bytes,0,bytes.length,bounds);
             if(bounds.outWidth<=0 || bounds.outHeight<=0 || bounds.outWidth>2048 || bounds.outHeight>2048
-                    || !source.startsWith("https://") || !licence.startsWith("https://creativecommons.org/licenses/by/"))
+                    || (chart ? !credit.startsWith("Simulated teaching data.") || !source.isEmpty() || !licence.isEmpty()
+                              : !source.startsWith("https://") || !licence.startsWith("https://creativecommons.org/licenses/by/")))
                 throw new IOException("Invalid image or credit");
         }
         android.graphics.Bitmap bitmap(){
@@ -64,8 +67,8 @@ final class MrcpBank {
         final int answer;
         final Figure figure;
         final String[] labels = new String[5], clues = new String[5];
-        Question(JSONObject group, int n, JSONArray media) throws Exception {
-            figure=media==null?null:new Figure(media);
+        Question(JSONObject group, int n, JSONArray media, boolean chart) throws Exception {
+            figure=media==null?null:new Figure(media,chart);
             topic=group.getString("topic"); section=group.getString("name");
             refs=group.getString("refs");
             JSONArray rows=group.getJSONArray("rows"), row=rows.getJSONArray(n);
@@ -94,11 +97,11 @@ final class MrcpBank {
                 String id=Integer.toString(questions.size()+1);
                 JSONArray media=figures==null?null:figures.optJSONArray(id);
                 if(media!=null)attached++;
-                questions.add(new Question(groups.getJSONObject(i),n,media));
+                questions.add(new Question(groups.getJSONObject(i),n,media,edition==Edition.ENDO));
             }
         }
         imageCount=attached;
-        if(imageCount!=((edition==Edition.NEPH || edition==Edition.PULM)?20:0) || figures!=null && imageCount!=figures.length())
+        if(imageCount!=((edition==Edition.NEPH || edition==Edition.PULM || edition==Edition.ENDO)?20:0) || figures!=null && imageCount!=figures.length())
             throw new IOException("Incomplete image set");
         if(questions.size()!=COUNT) throw new IOException("Incomplete question set");
     }
