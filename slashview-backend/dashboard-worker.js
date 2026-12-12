@@ -4779,7 +4779,8 @@ export default {
    path==="/v1/mrcp2/emergencies/v1"?"emerg-v1":
    path==="/v1/mrcp2/nephrology/v1"?"neph-v1":
    path==="/v1/mrcp2/pulmonology/v1"?"pulm-v1":
-   path==="/v1/mrcp2/endocrinology/v1"?"endo-v1":null;
+   path==="/v1/mrcp2/endocrinology/v1"?"endo-v1":
+   path==="/v1/mrcp2/gastroenterology/v1"?"gastro-v1":null;
   const monitorAccess=path==="/v1/smart-monitor/access";
   const ownerMonitor=path==="/v1/owner/smart-monitor";
   const ownerAction=ownerMonitor||["/v1/owner/approve","/v1/owner/devices/reset","/v1/owner/registration-policy"].includes(path);

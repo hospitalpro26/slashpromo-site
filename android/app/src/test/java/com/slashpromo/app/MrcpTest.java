@@ -41,7 +41,7 @@ public class MrcpTest {
             io.submit(()->{}).get(15,java.util.concurrent.TimeUnit.SECONDS);
             Shadows.shadowOf(Looper.getMainLooper()).idle();
             View root=a.getWindow().getDecorView();
-            assertNotNull(find(root,"1,500 best-of-five"));
+            assertNotNull(find(root,"1,800 best-of-five"));
             for(MrcpBank.Edition item:MrcpBank.Edition.values()){
                 TextView label=find(root,item.title);
                 assertNotNull(label);
@@ -111,6 +111,15 @@ public class MrcpTest {
             assertThrows(Exception.class,()->gate.protectMrcp(ciphertext,ACCOUNT,SESSION,false,ENDO));
         }
         assertThrows(IOException.class,()->new MrcpBank(new byte[ENDO.size],ENDO));
+        assertEquals(GASTRO,MrcpBank.Edition.from("gastro"));
+        for(MrcpBank.Edition other:MrcpBank.Edition.values()){
+            if(other==GASTRO)continue;
+            assertNotEquals(GASTRO.preferences(ACCOUNT),other.preferences(ACCOUNT));
+            assertNotEquals(MrcpBank.file(c,ACCOUNT,GASTRO).getBaseFile(),MrcpBank.file(c,ACCOUNT,other).getBaseFile());
+            byte[] ciphertext=gate.protectMrcp(original,ACCOUNT,SESSION,true,other);
+            assertThrows(Exception.class,()->gate.protectMrcp(ciphertext,ACCOUNT,SESSION,false,GASTRO));
+        }
+        assertThrows(IOException.class,()->new MrcpBank(new byte[GASTRO.size],GASTRO));
         assertNull(MrcpBank.Edition.from("unrecognised"));
         assertThrows(IOException.class,()->new MrcpBank(new byte[EMERG.size],EMERG));
     }
