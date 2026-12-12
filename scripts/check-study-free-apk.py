@@ -7,7 +7,7 @@ with ZipFile(sys.argv[1]) as apk:
     leaked = [name for name in apk.namelist() if re.match(
         r"^assets/(toacs(?:[-/]|\.json$)|tips[a-z]+/|ecg/|xray/|skull/|spine/|hands/|brainct/|chestct/|hepatobiliaryct/|renalct/|spinemri/|brainmri/|instruments/|tbradiology/|mcqs?(?:[-/.]|$))", name, re.I
     ) or name.rsplit("/", 1)[-1].casefold() in {
-        "haem-v1.json", "haem-v1.sql", "emerg-v1.json", "emerg-v1.sql", "neph-v1.json", "neph-v1.sql", "pulm-v1.json", "pulm-v1.sql", "endo-v1.json", "endo-v1.sql", "images.data", "foils.txt", "cases.txt", "special.json",
+        "haem-v1.json", "haem-v1.sql", "emerg-v1.json", "emerg-v1.sql", "neph-v1.json", "neph-v1.sql", "pulm-v1.json", "pulm-v1.sql", "endo-v1.json", "endo-v1.sql", "gastro-v1.json", "gastro-v1.sql", "images.data", "foils.txt", "cases.txt", "special.json",
         "cardiovascular.html", "respiratory.html", "abdomen.html", "haematology.html",
         "endocrinology.html", "nephrology.html", "neurology.html", "rheumatology.html",
         "eye.html", "dermatology.html", "miscellaneous.html", "data-interpretation.html", "imaging.html",

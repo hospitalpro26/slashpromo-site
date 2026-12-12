@@ -178,7 +178,8 @@ public final class MrcpActivity extends Activity {
         for(MrcpBank.Edition item:MrcpBank.Edition.values()){
             LinearLayout section=card(body);
             line(section,item.title,21,NAVY,true);
-            line(section,item==MrcpBank.Edition.ENDO?"300 cases  ·  20 graph questions"
+            line(section,item==MrcpBank.Edition.GASTRO?"300 cases  ·  20 abdominal imaging questions"
+                    :item==MrcpBank.Edition.ENDO?"300 cases  ·  20 graph questions"
                     :item==MrcpBank.Edition.PULM?"300 cases  ·  20 chest imaging questions"
                     :item==MrcpBank.Edition.NEPH?"300 cases  ·  6 CTs and 14 ultrasounds"
                     :item==MrcpBank.Edition.EMERG
@@ -198,6 +199,8 @@ public final class MrcpActivity extends Activity {
         LinearLayout hero=card(body);
         line(hero,edition.title,25,NAVY,true);
         line(hero,"300 clinical scenarios  ·  Best of five",16,INK,false);
+        if(edition==MrcpBank.Edition.GASTRO)
+            line(hero,"20 image cases  ·  Abdominal CT and MRI"+(offline?"":"  ·  2.3 MB with images"),15,INK,false);
         if(edition==MrcpBank.Edition.ENDO)
             line(hero,"20 graphs  ·  Glucose and hormone tests"+(offline?"":"  ·  1.4 MB with charts"),15,INK,false);
         if(edition==MrcpBank.Edition.PULM)
@@ -343,7 +346,8 @@ public final class MrcpActivity extends Activity {
                 line(credits,q.figure.credit,14,INK,false);
                 if(edition!=MrcpBank.Edition.ENDO){
                     action(credits,"Original figure  ↗",WHITE,BLUE,()->openWeb(q.figure.source));
-                    action(credits,"CC BY "+(q.figure.licence.contains("/3.0/")?"3.0":"4.0")+" licence  ↗",
+                    String version=q.figure.licence.contains("/2.0/")?"2.0":q.figure.licence.contains("/3.0/")?"3.0":"4.0";
+                    action(credits,"CC BY "+version+" licence  ↗",
                             WHITE,BLUE,()->openWeb(q.figure.licence));
                 }
             }

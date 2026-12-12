@@ -21,7 +21,9 @@ final class MrcpBank {
         PULM("pulm", "Pulmonology", "/v1/mrcp2/pulmonology/v1", "pulmonology-v1", 2171626,
                 "cc5fe610e336866e411e8f755617e0e716dede8383e80b5f39a59b019d76b8a9"),
         ENDO("endo", "Endocrinology", "/v1/mrcp2/endocrinology/v1", "endocrinology-v1", 1351243,
-                "5e91664d59107c57da23a303841cd29423b352ea893c1ecc1085ca578a6d9f9e");
+                "5e91664d59107c57da23a303841cd29423b352ea893c1ecc1085ca578a6d9f9e"),
+        GASTRO("gastro", "Gastroenterology", "/v1/mrcp2/gastroenterology/v1", "gastroenterology-v1", 2284840,
+                "29442298d59093aab0f21773416c21450666d71da5a19a81b43af6afebed5055");
 
         final String id, title, route, purpose, sha;
         final int size;
@@ -101,7 +103,7 @@ final class MrcpBank {
             }
         }
         imageCount=attached;
-        if(imageCount!=((edition==Edition.NEPH || edition==Edition.PULM || edition==Edition.ENDO)?20:0) || figures!=null && imageCount!=figures.length())
+        if(imageCount!=((edition==Edition.NEPH || edition==Edition.PULM || edition==Edition.ENDO || edition==Edition.GASTRO)?20:0) || figures!=null && imageCount!=figures.length())
             throw new IOException("Incomplete image set");
         if(questions.size()!=COUNT) throw new IOException("Incomplete question set");
     }
