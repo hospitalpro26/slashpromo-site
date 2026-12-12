@@ -17,7 +17,9 @@ final class MrcpBank {
         EMERG("emerg", "Poisoning & Clinical Emergencies", "/v1/mrcp2/emergencies/v1", "emergencies-v1", 181760,
                 "489b0dd5c8cd50c740ba90a8d403068f7a361d377f99cb42be9171483e0a4462"),
         NEPH("neph", "Nephrology", "/v1/mrcp2/nephrology/v1", "nephrology-v1", 2057342,
-                "4559057a05003c6a6a3ac967bb60de0c07704ef11fd1259b741ad0eab64e7f3e");
+                "4559057a05003c6a6a3ac967bb60de0c07704ef11fd1259b741ad0eab64e7f3e"),
+        PULM("pulm", "Pulmonology", "/v1/mrcp2/pulmonology/v1", "pulmonology-v1", 2171626,
+                "cc5fe610e336866e411e8f755617e0e716dede8383e80b5f39a59b019d76b8a9");
 
         final String id, title, route, purpose, sha;
         final int size;
@@ -96,7 +98,7 @@ final class MrcpBank {
             }
         }
         imageCount=attached;
-        if(imageCount!=(edition==Edition.NEPH?20:0) || figures!=null && imageCount!=figures.length())
+        if(imageCount!=((edition==Edition.NEPH || edition==Edition.PULM)?20:0) || figures!=null && imageCount!=figures.length())
             throw new IOException("Incomplete image set");
         if(questions.size()!=COUNT) throw new IOException("Incomplete question set");
     }

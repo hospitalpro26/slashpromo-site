@@ -174,11 +174,12 @@ public final class MrcpActivity extends Activity {
         page(false);
         line(body,"MRCP Part 2",28,NAVY,true);
         int banks=MrcpBank.Edition.values().length;
-        line(body,(banks*MrcpBank.COUNT)+" best-of-five cases  ·  "+banks+" banks",16,TEAL,true);
+        line(body,java.text.NumberFormat.getIntegerInstance(java.util.Locale.UK).format(banks*MrcpBank.COUNT)+" best-of-five cases  ·  "+banks+" banks",16,TEAL,true);
         for(MrcpBank.Edition item:MrcpBank.Edition.values()){
             LinearLayout section=card(body);
             line(section,item.title,21,NAVY,true);
-            line(section,item==MrcpBank.Edition.NEPH?"300 cases  ·  6 CTs and 14 ultrasounds"
+            line(section,item==MrcpBank.Edition.PULM?"300 cases  ·  20 chest imaging questions"
+                    :item==MrcpBank.Edition.NEPH?"300 cases  ·  6 CTs and 14 ultrasounds"
                     :item==MrcpBank.Edition.EMERG
                     ?"150 poisoning cases  ·  150 clinical emergencies"
                     :"300 cases  ·  Blood disorders and their management",15,INK,false);
@@ -196,6 +197,8 @@ public final class MrcpActivity extends Activity {
         LinearLayout hero=card(body);
         line(hero,edition.title,25,NAVY,true);
         line(hero,"300 clinical scenarios  ·  Best of five",16,INK,false);
+        if(edition==MrcpBank.Edition.PULM)
+            line(hero,"20 image cases  ·  Chest CT and X-ray"+(offline?"":"  ·  2.2 MB with images"),15,INK,false);
         if(edition==MrcpBank.Edition.NEPH)
             line(hero,"20 image cases  ·  6 CTs and 14 ultrasounds"+(offline?"":"  ·  2.1 MB with scans"),15,INK,false);
         line(hero,offline?"100%  ·  Available offline":bank==null?"Available to download":"Online session  ·  Not saved",14,TEAL,true);
