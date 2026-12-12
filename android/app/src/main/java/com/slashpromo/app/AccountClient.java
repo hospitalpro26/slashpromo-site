@@ -64,7 +64,17 @@ final class AccountClient {
    String token=new String(c.doFinal(Base64.decode(parts[1],Base64.NO_WRAP)),StandardCharsets.UTF_8);if(!token.matches("[a-f0-9]{64}"))throw new Exception();return token;
   }catch(Exception e){return "";}
  }
- void clearSession(){new OxfordClinicalOffline(context,this,BookEdition.EXAM).revoke();prefs.edit().remove("session").apply();new ShortCaseOffline(context,this).revoke();new LongCaseOffline(context,this).revoke();new OxfordClinicalOffline(context,this).revoke();new OxfordClinicalOffline(context,this,BookEdition.CMDT).revoke();new OxfordClinicalOffline(context,this,BookEdition.DAVIDSON).revoke();new OxfordClinicalOffline(context,this,BookEdition.TIPS).revoke();OxfordClinicalOffline.smartMonitor(context,this).revoke();}
+ HttpsURLConnection mrcpConnection(String token) throws Exception {
+  if(token.isEmpty() || !token.equals(session()))throw new SecurityException();
+  HttpsURLConnection c=(HttpsURLConnection)new URL(BASE+"/v1/mrcp2/haematology/v1").openConnection();
+  c.setConnectTimeout(12000); c.setReadTimeout(30000);
+  c.setInstanceFollowRedirects(false); c.setUseCaches(false);
+  c.setRequestProperty("Accept-Encoding","identity");
+  c.setRequestProperty("Authorization","Bearer "+token);
+  c.setRequestProperty("X-Slashview-Installation",deviceId());
+  return c;
+ }
+ void clearSession(){OxfordClinicalOffline.mrcp(context,this).revoke();new OxfordClinicalOffline(context,this,BookEdition.EXAM).revoke();prefs.edit().remove("session").apply();new ShortCaseOffline(context,this).revoke();new LongCaseOffline(context,this).revoke();new OxfordClinicalOffline(context,this).revoke();new OxfordClinicalOffline(context,this,BookEdition.CMDT).revoke();new OxfordClinicalOffline(context,this,BookEdition.DAVIDSON).revoke();new OxfordClinicalOffline(context,this,BookEdition.TIPS).revoke();OxfordClinicalOffline.smartMonitor(context,this).revoke();}
  static final class Result {
   final int status;final JSONObject body;
   Result(int s,JSONObject b){status=s;body=b;}

@@ -2719,6 +2719,9 @@ public final class LibraryActivity extends Activity {
                 ready ? () -> page(pageToResume) : this::pickBook);
         dashboard.exam(this::examMenu);
         addResumeStation(dashboard::resumeStation);
+        dashboard.group();
+        dashboard.row("exam", "MRCP Part 2", "Haematology · 300 questions · Offline practice",
+                () -> startActivity(new Intent(this, MrcpActivity.class)));
 
         dashboard.section("Clinical reference");
         dashboard.group();

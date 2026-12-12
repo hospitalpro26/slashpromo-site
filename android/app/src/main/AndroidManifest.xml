@@ -29,6 +29,7 @@
         <activity android:name=".LongCaseOwnerActivity" android:exported="false" android:windowSoftInputMode="adjustResize"/>
         <activity android:name=".SmartMonitorActivity" android:exported="false" />
         <activity android:name=".DrugsDosagesActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".MrcpActivity" android:exported="false" />
         <activity android:name=".TipsActivity" android:exported="false" />
         <activity android:name=".TipsOwnerActivity" android:exported="false" />
         <activity android:name=".ExamAccessActivity" android:exported="false" />

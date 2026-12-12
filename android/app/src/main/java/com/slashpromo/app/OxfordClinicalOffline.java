@@ -31,6 +31,14 @@ final class OxfordClinicalOffline {
     OxfordClinicalOffline(Context context,AccountClient client,BookEdition book){
         this(context,client,book.alias,book.folder,VALIDITY);
     }
+    static OxfordClinicalOffline mrcp(Context context, AccountClient client) {
+        return new OxfordClinicalOffline(context,client,"slashview.mrcp2.v1","mrcp2",VALIDITY);
+    }
+    byte[] protectMrcp(byte[] bytes, String account, String token, boolean seal) throws Exception {
+        if (!alias.equals("slashview.mrcp2.v1") || !current(token).equals(account)) throw new SecurityException();
+        String purpose = alias + ":haematology-v1:" + client.deviceId() + ":" + account;
+        return seal ? MlcCrypto.encrypt(bytes,deviceKey(),purpose) : MlcCrypto.decrypt(bytes,deviceKey(),purpose);
+    }
     static OxfordClinicalOffline smartMonitor(Context context,AccountClient client){
         return new OxfordClinicalOffline(context,client,"slashview.smart.monitor.demo.v1","smart-monitor-demo-v1",24L*60*60*1000);
     }

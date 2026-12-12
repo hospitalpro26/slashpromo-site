@@ -492,6 +492,7 @@ export default {
    return createSession(env,account,input.deviceId,req.headers.get("X-Slashview-Installation"));
   }
   const messageRoute = path === "/v1/messages" || path.startsWith("/v1/messages/");
+  const mrcp=path==="/v1/mrcp2/haematology/v1";
   const monitorAccess=path==="/v1/smart-monitor/access";
   const ownerMonitor=path==="/v1/owner/smart-monitor";
   const ownerAction=ownerMonitor||["/v1/owner/approve","/v1/owner/devices/reset","/v1/owner/registration-policy"].includes(path);
@@ -499,7 +500,7 @@ export default {
   const shortCaseRoute=path.startsWith("/v1/short-cases/")||path==="/v1/owner/short-cases"||path.startsWith("/v1/owner/short-cases/");
   const longCaseRoute=path.startsWith("/v1/long-cases/")||path==="/v1/owner/long-cases"||path.startsWith("/v1/owner/long-cases/");
   const bookRoute=/^\/v1\/(?:owner\/)?(oxford-clinical|cmdt-2026|davidson-24|toacs-tips|exam-preparation)(?:\/|$)/.exec(path);
-  if(monitorAccess || messageRoute || ownerAction || mlcRoute || shortCaseRoute || longCaseRoute || bookRoute || ["/v1/me","/v1/logout","/v1/owner/summary","/v1/owner/screenshot-policy"].includes(path)){
+  if(mrcp || monitorAccess || messageRoute || ownerAction || mlcRoute || shortCaseRoute || longCaseRoute || bookRoute || ["/v1/me","/v1/logout","/v1/owner/summary","/v1/owner/screenshot-policy"].includes(path)){
    const auth=req.headers.get("Authorization")||"";
    if(!/^Bearer [a-f0-9]{64}$/.test(auth))return json({error:"Unauthorized"},401);
    const hash=await digest(auth.slice(7));
@@ -509,7 +510,7 @@ export default {
     const result=await env.DB.prepare("DELETE FROM sessions WHERE token_hash=? AND (persistent=0 OR device_hash=?)").bind(hash,deviceHash).run();
     return result.meta.changes===1?json({message:"Signed out"}):json({error:"Unauthorized"},401);
    }
-   if(!monitorAccess && !messageRoute && !ownerAction && !mlcRoute && !shortCaseRoute && !longCaseRoute && !bookRoute && path!=="/v1/owner/screenshot-policy" && (!["/v1/me","/v1/owner/summary"].includes(path)||req.method!=="GET"))return json({error:"Not found"},404);
+   if(!mrcp && !monitorAccess && !messageRoute && !ownerAction && !mlcRoute && !shortCaseRoute && !longCaseRoute && !bookRoute && path!=="/v1/owner/screenshot-policy" && (!["/v1/me","/v1/owner/summary"].includes(path)||req.method!=="GET"))return json({error:"Not found"},404);
    const now=Math.floor(Date.now()/1000);
    const account=await env.DB.prepare("SELECT a.id,a.name,a.email,a.status,a.email_verified_at,a.manual_request,a.trial_until,a.paid_until,s.device_hash,s.persistent FROM membership_accounts a JOIN sessions s ON s.account_id=a.id WHERE s.token_hash=? AND ((s.persistent=0 AND s.expires_at>?) OR (s.persistent=1 AND s.device_hash=?)) AND EXISTS(SELECT 1 FROM devices d WHERE d.account_id=a.id AND d.device_hash=s.device_hash)").bind(hash,now,deviceHash).first();
    if(!account||account.status!=="approved"||(!account.manual_request&&!account.email_verified_at))return json({error:"Unauthorized"},401);
@@ -551,6 +552,18 @@ export default {
    }
    if(messageRoute) return await messageCentre(req,env,account,membership==="owner"&&env.REVIEW_ADMIN_ENABLED==="true",path.slice("/v1/messages".length));
    if(membership==="expired")return json({error:"Membership expired",membership},403);
+   if(mrcp){
+    if(!verifiedDevice)return json({error:"Verified installation required"},403);
+    if(req.method!=="GET")return json({error:"Method not allowed"},405);
+    if(new URL(req.url).search)return json({error:"Unexpected parameters"},400);
+    const parts=await env.DB.prepare("SELECT part, fragment FROM mrcp_packs WHERE edition=? ORDER BY part")
+     .bind("haem-v1").all();
+    if(!parts.results.length || parts.results.some((p,i)=>p.part!==i))return json({error:"Pack unavailable"},503);
+    const bytes=new TextEncoder().encode(parts.results.map(p=>p.fragment).join(""));
+    return new Response(bytes,{headers:{"Content-Type":"application/json; charset=utf-8",
+     "Content-Length":String(bytes.byteLength),"Cache-Control":"no-store","Vary":"Authorization, X-Slashview-Installation",
+     "X-Content-Type-Options":"nosniff"}});
+   }
    if(monitorAccess){
     if(req.method!=="GET")return json({error:"Method not allowed"},405);
     if(!verifiedDevice)return json({error:"Verified installation required"},403);
