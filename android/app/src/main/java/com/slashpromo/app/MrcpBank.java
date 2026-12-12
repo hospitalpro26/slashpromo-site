@@ -11,8 +11,24 @@ import org.json.*;
 
 /** Only the digest and expected size are bundled. All choices are stable across sessions. */
 final class MrcpBank {
-    static final String SHA = "dc100026410bd5bbf63c15de9ccf0e8a4217da0ce31cc3957bd64ef2459dbe52";
-    static final int SIZE = 183998;
+    enum Edition {
+        HAEM("haem", "Haematology", "/v1/mrcp2/haematology/v1", "haematology-v1", 183998,
+                "dc100026410bd5bbf63c15de9ccf0e8a4217da0ce31cc3957bd64ef2459dbe52"),
+        EMERG("emerg", "Poisoning & Clinical Emergencies", "/v1/mrcp2/emergencies/v1", "emergencies-v1", 181760,
+                "489b0dd5c8cd50c740ba90a8d403068f7a361d377f99cb42be9171483e0a4462");
+
+        final String id, title, route, purpose, sha;
+        final int size;
+        Edition(String id,String title,String route,String purpose,int size,String sha){
+            this.id=id; this.title=title; this.route=route; this.purpose=purpose;
+            this.size=size; this.sha=sha;
+        }
+        String preferences(String account){ return "mrcp2."+id+".v1."+account; }
+        static Edition from(String value){
+            for(Edition e:values()) if(e.id.equals(value))return e;
+            return null;
+        }
+    }
     static final int COUNT = 300;
     private static final Object LOCK = new Object();
     final JSONObject sources;
@@ -36,55 +52,56 @@ final class MrcpBank {
             }
         }
     }
-    MrcpBank(byte[] data) throws Exception {
-        if(data.length!=SIZE || !MlcCrypto.hex(MessageDigest.getInstance("SHA-256").digest(data)).equals(SHA))
+    MrcpBank(byte[] data, Edition edition) throws Exception {
+        if(data.length!=edition.size || !MlcCrypto.hex(MessageDigest.getInstance("SHA-256").digest(data)).equals(edition.sha))
             throw new IOException("Incomplete or unexpected edition");
         JSONObject doc=new JSONObject(new String(data, StandardCharsets.UTF_8));
+        if(!doc.getString("edition").equals(edition.id+"-v1"))throw new IOException("Unexpected edition");
         sources=doc.getJSONObject("sources");
         JSONArray groups=doc.getJSONArray("sets");
         for(int i=0;i<groups.length();i++)
             for(int n=0;n<10;n++) questions.add(new Question(groups.getJSONObject(i),n));
         if(questions.size()!=COUNT) throw new IOException("Incomplete question set");
     }
-    static AtomicFile file(Context c,String id){
+    static AtomicFile file(Context c,String id,Edition edition){
         if(!id.matches("[0-9a-f]{32}"))throw new SecurityException();
-        return new AtomicFile(new File(c.getNoBackupFilesDir(),"mrcp2/"+id+"-haem-v1"));
+        return new AtomicFile(new File(c.getNoBackupFilesDir(),"mrcp2/"+id+"-"+edition.id+"-v1"));
     }
-    static MrcpBank open(AtomicFile file,OxfordClinicalOffline access,String id,String token) throws Exception {
+    static MrcpBank open(AtomicFile file,OxfordClinicalOffline access,String id,String token,Edition edition) throws Exception {
         synchronized(LOCK){
-            byte[] data=access.protectMrcp(MlcAuthorization.readBounded(file,SIZE+128),id,token,false);
-            try{return new MrcpBank(data);}finally{MlcCrypto.wipe(data);}
+            byte[] data=access.protectMrcp(MlcAuthorization.readBounded(file,edition.size+128),id,token,false,edition);
+            try{return new MrcpBank(data,edition);}finally{MlcCrypto.wipe(data);}
         }
     }
     interface Progress {void update(int percent);}
-    static byte[] read(InputStream input,Progress progress) throws IOException {
-        byte[] bytes=new byte[SIZE];
+    static byte[] read(InputStream input,Progress progress,Edition edition) throws IOException {
+        byte[] bytes=new byte[edition.size];
         int pos=0,last=-1;
-        while(pos<SIZE){
+        while(pos<edition.size){
             if(Thread.currentThread().isInterrupted())throw new InterruptedIOException();
-            int got=input.read(bytes,pos,Math.min(16384,SIZE-pos));
+            int got=input.read(bytes,pos,Math.min(16384,edition.size-pos));
             if(got<=0)throw new EOFException();
             pos+=got;
-            int percent=99*pos/SIZE;
+            int percent=99*pos/edition.size;
             if(percent>last){progress.update(percent);last=percent;}
         }
         if(input.read()!=-1)throw new IOException("Oversized content");
         return bytes;
     }
     static MrcpBank fetch(AccountClient client,OxfordClinicalOffline access,String id,String token,
-                          AtomicFile file,Progress progress) throws Exception {
-        HttpsURLConnection connection=client.mrcpConnection(token);
+                          AtomicFile file,Progress progress,Edition edition) throws Exception {
+        HttpsURLConnection connection=client.mrcpConnection(token,edition);
         try{
             int status=connection.getResponseCode();
             if(status==401 || status==403)throw new SecurityException();
             if(status!=200)throw new IOException("Download unavailable");
             try(InputStream input=connection.getInputStream()){
-                byte[] data=read(input,progress);
+                byte[] data=read(input,progress,edition);
                 try{
-                    MrcpBank checked=new MrcpBank(data);
+                    MrcpBank checked=new MrcpBank(data,edition);
                     if(file!=null){
                         synchronized(LOCK){
-                            MlcAuthorization.write(file,access.protectMrcp(data,id,token,true));
+                            MlcAuthorization.write(file,access.protectMrcp(data,id,token,true,edition));
                         }
                     }
                     return checked;

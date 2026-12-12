@@ -34,9 +34,9 @@ final class OxfordClinicalOffline {
     static OxfordClinicalOffline mrcp(Context context, AccountClient client) {
         return new OxfordClinicalOffline(context,client,"slashview.mrcp2.v1","mrcp2",VALIDITY);
     }
-    byte[] protectMrcp(byte[] bytes, String account, String token, boolean seal) throws Exception {
+    byte[] protectMrcp(byte[] bytes, String account, String token, boolean seal, MrcpBank.Edition edition) throws Exception {
         if (!alias.equals("slashview.mrcp2.v1") || !current(token).equals(account)) throw new SecurityException();
-        String purpose = alias + ":haematology-v1:" + client.deviceId() + ":" + account;
+        String purpose = alias + ":" + edition.purpose + ":" + client.deviceId() + ":" + account;
         return seal ? MlcCrypto.encrypt(bytes,deviceKey(),purpose) : MlcCrypto.decrypt(bytes,deviceKey(),purpose);
     }
     static OxfordClinicalOffline smartMonitor(Context context,AccountClient client){

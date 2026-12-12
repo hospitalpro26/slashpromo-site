@@ -21,6 +21,8 @@ public final class MrcpActivity extends Activity {
     private SharedPreferences prefs;
     private AtomicFile file;
     private MrcpBank bank;
+    private MrcpBank.Edition edition;
+    static final String BANK="mrcp.bank";
     private LinearLayout body;
     private ScrollView scroll;
     private boolean working, offline, reviewing, inCase;
@@ -37,6 +39,7 @@ public final class MrcpActivity extends Activity {
     public void onCreate(Bundle state){
         super.onCreate(state);
         ScreenshotPolicy.apply(this,getWindow());
+        edition=MrcpBank.Edition.from(getIntent().getStringExtra(BANK));
         client=new AccountClient(this);
         ticket=OxfordClinicalOffline.mrcp(this,client);
         scroll=new ScrollView(this);
@@ -53,7 +56,7 @@ public final class MrcpActivity extends Activity {
         super.onResume();
         handler.postDelayed(monitor,60000);
         if(working)return;
-        if(account.isEmpty())check();else allowed();
+        if(account.isEmpty())check();else if(allowed() && edition==null)chooseBank();
     }
     protected void onPause(){handler.removeCallbacks(monitor);super.onPause();}
     protected void onDestroy(){io.shutdownNow();super.onDestroy();}
@@ -72,8 +75,9 @@ public final class MrcpActivity extends Activity {
     }
     private void page(boolean question){
         inCase=question;body.removeAllViews();
-        action(body,question?"‹   Haematology overview":"‹   Slashview home",BACKGROUND,BLUE,this::onBackPressed);
-        line(body,"MRCP PART 2     /     HAEMATOLOGY",13,TEAL,true);
+        String back=question?"Bank overview":edition==null?"Slashview home":"MRCP Part 2";
+        action(body,"‹   "+back,BACKGROUND,BLUE,this::onBackPressed);
+        if(edition!=null)line(body,question?"MRCP PART 2    /    "+edition.title:"MRCP PART 2",13,TEAL,true);
         scroll.scrollTo(0,0);
     }
     private boolean allowed(){
@@ -108,18 +112,25 @@ public final class MrcpActivity extends Activity {
                     ticket.accept(id,1,session);
                 }
                 String current=id;
-                AtomicFile storage=MrcpBank.file(this,id);
+                if(edition==null){
+                    ui(()->{
+                        working=false; account=current;
+                        if(allowed())chooseBank();
+                    });
+                    return;
+                }
+                AtomicFile storage=MrcpBank.file(this,id,edition);
                 MrcpBank cached=null;
                 boolean corrupt=false;
                 if(storage.getBaseFile().exists() || new java.io.File(storage.getBaseFile()+".bak").exists()){
-                    try{cached=MrcpBank.open(storage,ticket,id,session);}catch(Exception e){corrupt=true;}
+                    try{cached=MrcpBank.open(storage,ticket,id,session,edition);}catch(Exception e){corrupt=true;}
                 }
                 final MrcpBank local=cached;
                 final boolean damaged=corrupt;
                 ui(()->{
                     working=false; account=current;
                     if(!allowed())return;
-                    prefs=getSharedPreferences("mrcp2.haem.v1."+account,MODE_PRIVATE);
+                    prefs=getSharedPreferences(edition.preferences(account),MODE_PRIVATE);
                     bank=local;offline=local!=null;file=storage;dashboard();
                     if(damaged)line(body,"Could not verify the saved copy. Download again to repair it.",15,RED,true);
                 });
@@ -141,7 +152,7 @@ public final class MrcpActivity extends Activity {
             try{
                 MrcpBank loaded=MrcpBank.fetch(client,ticket,who,session,dest,n->ui(()->{
                     bar.setProgress(n);status.setText(label+" · "+n+"%");
-                }));
+                }),edition);
                 ui(()->{
                     working=false;if(!who.equals(account)||!allowed())return;
                     bank=loaded;offline=save;dashboard();
@@ -157,10 +168,29 @@ public final class MrcpActivity extends Activity {
     }
     private int chosen(int i){return prefs.getInt("pick."+i,-1);}
     private boolean saved(int i){return prefs.getBoolean("flag."+i,false);}
+    private void chooseBank(){
+        page(false);
+        line(body,"MRCP Part 2",28,NAVY,true);
+        line(body,"600 best-of-five cases  ·  2 banks",16,TEAL,true);
+        for(MrcpBank.Edition item:MrcpBank.Edition.values()){
+            LinearLayout section=card(body);
+            line(section,item.title,21,NAVY,true);
+            line(section,item==MrcpBank.Edition.EMERG
+                    ?"150 poisoning cases  ·  150 clinical emergencies"
+                    :"300 cases  ·  Blood disorders and their management",15,INK,false);
+            SharedPreferences history=getSharedPreferences(item.preferences(account),MODE_PRIVATE);
+            int done=0;
+            for(int i=0;i<MrcpBank.COUNT;i++)if(history.contains("pick."+i))done++;
+            line(section,done+" / 300 attempted",14,MUTED,true);
+            action(section,history.contains("last")?"Continue practice  ›":"Open question bank  ›",TEAL,WHITE,
+                    ()->startActivity(new Intent(this,MrcpActivity.class).putExtra(BANK,item.id)));
+        }
+        line(body,"Open a bank to practise online or download it separately. Your answers and bookmarks stay with each bank.",15,MUTED,false);
+    }
     private void dashboard(){
         page(false);
         LinearLayout hero=card(body);
-        line(hero,"Haematology",27,NAVY,true);
+        line(hero,edition.title,25,NAVY,true);
         line(hero,"300 clinical scenarios  ·  Best of five",16,INK,false);
         line(hero,offline?"100%  ·  Available offline":bank==null?"Available to download":"Online session  ·  Not saved",14,TEAL,true);
         if(bank==null){

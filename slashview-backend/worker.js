@@ -492,7 +492,8 @@ export default {
    return createSession(env,account,input.deviceId,req.headers.get("X-Slashview-Installation"));
   }
   const messageRoute = path === "/v1/messages" || path.startsWith("/v1/messages/");
-  const mrcp=path==="/v1/mrcp2/haematology/v1";
+  const mrcp=path==="/v1/mrcp2/haematology/v1"?"haem-v1":
+   path==="/v1/mrcp2/emergencies/v1"?"emerg-v1":null;
   const monitorAccess=path==="/v1/smart-monitor/access";
   const ownerMonitor=path==="/v1/owner/smart-monitor";
   const ownerAction=ownerMonitor||["/v1/owner/approve","/v1/owner/devices/reset","/v1/owner/registration-policy"].includes(path);
@@ -557,7 +558,7 @@ export default {
     if(req.method!=="GET")return json({error:"Method not allowed"},405);
     if(new URL(req.url).search)return json({error:"Unexpected parameters"},400);
     const parts=await env.DB.prepare("SELECT part, fragment FROM mrcp_packs WHERE edition=? ORDER BY part")
-     .bind("haem-v1").all();
+     .bind(mrcp).all();
     if(!parts.results.length || parts.results.some((p,i)=>p.part!==i))return json({error:"Pack unavailable"},503);
     const bytes=new TextEncoder().encode(parts.results.map(p=>p.fragment).join(""));
     return new Response(bytes,{headers:{"Content-Type":"application/json; charset=utf-8",
