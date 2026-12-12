@@ -178,7 +178,8 @@ public final class MrcpActivity extends Activity {
         for(MrcpBank.Edition item:MrcpBank.Edition.values()){
             LinearLayout section=card(body);
             line(section,item.title,21,NAVY,true);
-            line(section,item==MrcpBank.Edition.GASTRO?"300 cases  ·  20 abdominal imaging questions"
+            line(section,item==MrcpBank.Edition.HEP?"300 cases  ·  20 liver imaging questions"
+                    :item==MrcpBank.Edition.GASTRO?"300 cases  ·  20 abdominal imaging questions"
                     :item==MrcpBank.Edition.ENDO?"300 cases  ·  20 graph questions"
                     :item==MrcpBank.Edition.PULM?"300 cases  ·  20 chest imaging questions"
                     :item==MrcpBank.Edition.NEPH?"300 cases  ·  6 CTs and 14 ultrasounds"
@@ -199,6 +200,8 @@ public final class MrcpActivity extends Activity {
         LinearLayout hero=card(body);
         line(hero,edition.title,25,NAVY,true);
         line(hero,"300 clinical scenarios  ·  Best of five",16,INK,false);
+        if(edition==MrcpBank.Edition.HEP)
+            line(hero,"20 image cases  ·  Liver CT, MRI and ultrasound"+(offline?"":"  ·  2.7 MB with images"),15,INK,false);
         if(edition==MrcpBank.Edition.GASTRO)
             line(hero,"20 image cases  ·  Abdominal CT and MRI"+(offline?"":"  ·  2.3 MB with images"),15,INK,false);
         if(edition==MrcpBank.Edition.ENDO)
