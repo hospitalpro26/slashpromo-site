@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {worker, setup,call} from './account-fixture.mjs';
-for(const [endpoint,edition] of [['haematology','haem-v1'],['emergencies','emerg-v1']]){
+for(const [endpoint,edition] of [['haematology','haem-v1'],['emergencies','emerg-v1'],['nephrology','neph-v1']]){
 const path='/v1/mrcp2/'+endpoint+'/v1';
 test('MRCP2 '+edition+' bank rejects guests, incorrect devices, unapproved and expired accounts',async t=>{
  const {db,env,member}=setup();t.after(()=>db.close());

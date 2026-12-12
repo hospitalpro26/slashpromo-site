@@ -21,6 +21,7 @@ public final class MrcpActivity extends Activity {
     private SharedPreferences prefs;
     private AtomicFile file;
     private MrcpBank bank;
+    private Dialog scanDialog;
     private MrcpBank.Edition edition;
     static final String BANK="mrcp.bank";
     private LinearLayout body;
@@ -58,7 +59,7 @@ public final class MrcpActivity extends Activity {
         if(working)return;
         if(account.isEmpty())check();else if(allowed() && edition==null)chooseBank();
     }
-    protected void onPause(){handler.removeCallbacks(monitor);super.onPause();}
+    protected void onPause(){closeScan();handler.removeCallbacks(monitor);super.onPause();}
     protected void onDestroy(){io.shutdownNow();super.onDestroy();}
     public void onBackPressed(){if(inCase && allowed())dashboard();else finish();}
     private int d(int n){return dp(this,n);}
@@ -86,6 +87,7 @@ public final class MrcpActivity extends Activity {
         return false;
     }
     private void locked(String message){
+        closeScan();
         account="";token="";bank=null;prefs=null;file=null;queue.clear();offline=false;working=false;
         page(false);
         line(body,"Registration required",25,NAVY,true);
@@ -171,11 +173,13 @@ public final class MrcpActivity extends Activity {
     private void chooseBank(){
         page(false);
         line(body,"MRCP Part 2",28,NAVY,true);
-        line(body,"600 best-of-five cases  ·  2 banks",16,TEAL,true);
+        int banks=MrcpBank.Edition.values().length;
+        line(body,(banks*MrcpBank.COUNT)+" best-of-five cases  ·  "+banks+" banks",16,TEAL,true);
         for(MrcpBank.Edition item:MrcpBank.Edition.values()){
             LinearLayout section=card(body);
             line(section,item.title,21,NAVY,true);
-            line(section,item==MrcpBank.Edition.EMERG
+            line(section,item==MrcpBank.Edition.NEPH?"300 cases  ·  6 CTs and 14 ultrasounds"
+                    :item==MrcpBank.Edition.EMERG
                     ?"150 poisoning cases  ·  150 clinical emergencies"
                     :"300 cases  ·  Blood disorders and their management",15,INK,false);
             SharedPreferences history=getSharedPreferences(item.preferences(account),MODE_PRIVATE);
@@ -192,6 +196,8 @@ public final class MrcpActivity extends Activity {
         LinearLayout hero=card(body);
         line(hero,edition.title,25,NAVY,true);
         line(hero,"300 clinical scenarios  ·  Best of five",16,INK,false);
+        if(edition==MrcpBank.Edition.NEPH)
+            line(hero,"20 image cases  ·  6 CTs and 14 ultrasounds"+(offline?"":"  ·  2.1 MB with scans"),15,INK,false);
         line(hero,offline?"100%  ·  Available offline":bank==null?"Available to download":"Online session  ·  Not saved",14,TEAL,true);
         if(bank==null){
             action(body,"Download for offline practice",NAVY,WHITE,()->load(true));
@@ -212,6 +218,8 @@ public final class MrcpActivity extends Activity {
             if(!offline)action(body,"Download for offline practice",MINT,TEAL,()->load(true));
             if(prefs.contains("last"))action(body,"Resume question "+(1+prefs.getInt("last",0)),NAVY,WHITE,()->start("resume",""));
             if(done<300)action(body,"Mixed practice  ·  "+(300-done)+" unseen",TEAL,WHITE,()->start("new",""));
+            if(bank.imageCount>0)
+                action(body,"Image practice  ·  "+bank.imageCount+" scans",PALE_BLUE,BLUE,()->start("images",""));
             action(body,"Browse all 300 questions",WHITE,BLUE,()->start("all",""));
             action(body,"Go to question number",WHITE,BLUE,this::jump);
             if(done>right)action(body,"Retry incorrect  ·  "+(done-right),PALE_RED,RED,()->start("wrong",""));
@@ -257,7 +265,8 @@ public final class MrcpActivity extends Activity {
         }else{
             for(int i=0;i<300;i++){
                 MrcpBank.Question q=bank.questions.get(i);
-                if(mode.equals("all") || mode.equals("topic")&&topic.equals(q.topic)
+                if(mode.equals("all") || mode.equals("images")&&q.figure!=null
+                        || mode.equals("topic")&&topic.equals(q.topic)
                         || mode.equals("new")&&chosen(i)<0 || mode.equals("saved")&&saved(i)
                         || reviewing&&chosen(i)>=0&&chosen(i)!=q.answer)queue.add(i);
             }
@@ -278,7 +287,9 @@ public final class MrcpActivity extends Activity {
         page(true);
         line(body,"Question "+(i+1)+"     ·     "+(position+1)+" of "+queue.size()+" in this set",15,MUTED,true);
         LinearLayout caseCard=card(body);
-        line(caseCard,q.stem,17,INK,false);line(caseCard,q.ask,17,NAVY,true);
+        line(caseCard,q.stem,17,INK,false);
+        if(q.figure!=null)figure(caseCard,q.figure);
+        line(caseCard,q.ask,17,NAVY,true);
         TextView[] options=new TextView[5];
         TextView submit=text(this,"Check answer",16,WHITE,true);
         int pick=revealed?chosen(i):pending;
@@ -320,6 +331,14 @@ public final class MrcpActivity extends Activity {
                 line(note,(char)('A'+k)+"   "+q.labels[k],16,k==pick?RED:NAVY,true);
                 line(note,q.clues[k],15,INK,false);
             }
+            if(q.figure!=null){
+                LinearLayout credits=card(body);
+                line(credits,"Image credit",14,TEAL,true);
+                line(credits,q.figure.credit,14,INK,false);
+                action(credits,"Original figure  ↗",WHITE,BLUE,()->openWeb(q.figure.source));
+                action(credits,"CC BY "+(q.figure.licence.contains("/3.0/")?"3.0":"4.0")+" licence  ↗",
+                        WHITE,BLUE,()->openWeb(q.figure.licence));
+            }
             action(body,"Reading for this topic",WHITE,BLUE,()->references(q));
             action(body,"Try again",WHITE,BLUE,()->{pending=-1;showQuestion(false,false);});
             if(focus)scroll.post(()->scroll.scrollTo(0,Math.max(0,result.getTop()-d(32))));
@@ -338,14 +357,58 @@ public final class MrcpActivity extends Activity {
         view.setBackground(background(this,yes?PALE_BLUE:WHITE,12,yes?BLUE:BORDER));
         view.setTextColor(yes?BLUE:INK);
     }
+    private void figure(LinearLayout parent,MrcpBank.Figure figure){
+        android.graphics.Bitmap bitmap=figure.bitmap();
+        if(bitmap==null){
+            line(parent,"Unable to display this scan. Reopen the bank to retry.",15,RED,true);
+            return;
+        }
+        line(parent,figure.modality+"  ·  Teaching image",14,TEAL,true);
+        ImageView image=new ImageView(this);
+        image.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        image.setAdjustViewBounds(true);
+        image.setImageBitmap(bitmap);
+        image.setContentDescription(figure.modality+". Open full-screen scan");
+        Runnable inspect=()->{
+            if(!allowed() || scanDialog!=null)return;
+            Dialog window=new Dialog(this,android.R.style.Theme_Material_NoActionBar);
+            scanDialog=window;
+            LinearLayout panel=column(this);
+            panel.setBackgroundColor(NAVY);
+            panel.setOnApplyWindowInsetsListener((v,insets)->{
+                v.setPadding(insets.getSystemWindowInsetLeft()+d(8),insets.getSystemWindowInsetTop()+d(6),
+                    insets.getSystemWindowInsetRight()+d(8),insets.getSystemWindowInsetBottom()+d(6));
+                return insets;
+            });
+            action(panel,"‹   Back to question",NAVY,WHITE,window::dismiss);
+            EcgView viewer=new EcgView(this,bitmap);
+            viewer.setBackgroundColor(android.graphics.Color.BLACK);
+            viewer.setContentDescription(figure.modality+". Pinch to zoom and drag to move.");
+            panel.addView(viewer,new LinearLayout.LayoutParams(-1,0,1));
+            line(panel,"Pinch to zoom  ·  Drag to inspect",15,WHITE,false);
+            window.setContentView(panel);
+            ScreenshotPolicy.apply(this,window.getWindow());
+            window.setOnDismissListener(d->{if(scanDialog==window)scanDialog=null;});
+            window.show();
+        };
+        image.setOnClickListener(v->inspect.run());
+        parent.addView(image,new LinearLayout.LayoutParams(-1,-2));
+        action(parent,"Enlarge scan",PALE_BLUE,BLUE,inspect);
+    }
+    private void closeScan(){
+        if(scanDialog!=null){scanDialog.dismiss();scanDialog=null;}
+    }
+    private void openWeb(String link){
+        if(!allowed())return;
+        Uri url=Uri.parse(link);
+        if("https".equals(url.getScheme()))try{startActivity(new Intent(Intent.ACTION_VIEW,url));}
+        catch(ActivityNotFoundException ignored){Toast.makeText(this,"Browser unavailable",Toast.LENGTH_SHORT).show();}
+    }
     private void references(MrcpBank.Question q){
         String[] keys=q.refs.split(" "),labels=new String[keys.length];
         for(int i=0;i<keys.length;i++)labels[i]=bank.sources.optJSONArray(keys[i]).optString(0);
         new AlertDialog.Builder(this).setTitle(q.section+" · online reading").setItems(labels,(dlg,index)->{
-            if(!allowed())return;
-            Uri url=Uri.parse(bank.sources.optJSONArray(keys[index]).optString(1));
-            if("https".equals(url.getScheme()))try{startActivity(new Intent(Intent.ACTION_VIEW,url));}
-            catch(ActivityNotFoundException ignored){Toast.makeText(this,"Browser unavailable",Toast.LENGTH_SHORT).show();}
+            openWeb(bank.sources.optJSONArray(keys[index]).optString(1));
         }).show();
     }
 }

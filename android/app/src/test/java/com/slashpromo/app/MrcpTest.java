@@ -32,7 +32,7 @@ public class MrcpTest {
             for(int i=0;i<g.getChildCount();i++){TextView t=find(g.getChildAt(i),prefix);if(t!=null)return t;}}
         return null;
     }
-    @Test public void registeredMenuOpensBothBanksWithoutAutomaticDownload()throws Exception{
+    @Test public void registeredMenuOpensAllBanksWithoutAutomaticDownload()throws Exception{
         gate.accept(ACCOUNT,1,SESSION);
         ActivityController<MrcpActivity> ctl=Robolectric.buildActivity(MrcpActivity.class).setup();
         try{
@@ -87,6 +87,11 @@ public class MrcpTest {
         byte[] bytes=gate.protectMrcp(original,ACCOUNT,SESSION,true,EMERG);
         assertThrows(Exception.class,()->gate.protectMrcp(bytes,ACCOUNT,SESSION,false,HAEM));
         assertArrayEquals(original,gate.protectMrcp(bytes,ACCOUNT,SESSION,false,EMERG));
+        assertEquals(NEPH,MrcpBank.Edition.from("neph"));
+        assertNotEquals(NEPH.preferences(ACCOUNT),EMERG.preferences(ACCOUNT));
+        assertNotEquals(NEPH.preferences(ACCOUNT),HAEM.preferences(ACCOUNT));
+        assertThrows(Exception.class,()->gate.protectMrcp(bytes,ACCOUNT,SESSION,false,NEPH));
+        assertThrows(IOException.class,()->new MrcpBank(new byte[NEPH.size],NEPH));
         assertNull(MrcpBank.Edition.from("unrecognised"));
         assertThrows(IOException.class,()->new MrcpBank(new byte[EMERG.size],EMERG));
     }

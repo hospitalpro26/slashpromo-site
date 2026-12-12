@@ -15,7 +15,9 @@ final class MrcpBank {
         HAEM("haem", "Haematology", "/v1/mrcp2/haematology/v1", "haematology-v1", 183998,
                 "dc100026410bd5bbf63c15de9ccf0e8a4217da0ce31cc3957bd64ef2459dbe52"),
         EMERG("emerg", "Poisoning & Clinical Emergencies", "/v1/mrcp2/emergencies/v1", "emergencies-v1", 181760,
-                "489b0dd5c8cd50c740ba90a8d403068f7a361d377f99cb42be9171483e0a4462");
+                "489b0dd5c8cd50c740ba90a8d403068f7a361d377f99cb42be9171483e0a4462"),
+        NEPH("neph", "Nephrology", "/v1/mrcp2/nephrology/v1", "nephrology-v1", 2057342,
+                "4559057a05003c6a6a3ac967bb60de0c07704ef11fd1259b741ad0eab64e7f3e");
 
         final String id, title, route, purpose, sha;
         final int size;
@@ -32,12 +34,36 @@ final class MrcpBank {
     static final int COUNT = 300;
     private static final Object LOCK = new Object();
     final JSONObject sources;
+    final int imageCount;
+    /** The signed app pins the entire edition. No separate public image requests. */
+    static final class Figure {
+        final String modality,credit,source,licence;
+        private final byte[] bytes;
+        Figure(JSONArray row) throws Exception {
+            modality=row.getString(0);
+            credit=row.getString(1);
+            source=row.getString(2);
+            licence=row.getString(3);
+            bytes=android.util.Base64.decode(row.getString(4),android.util.Base64.NO_WRAP);
+            android.graphics.BitmapFactory.Options bounds=new android.graphics.BitmapFactory.Options();
+            bounds.inJustDecodeBounds=true;
+            android.graphics.BitmapFactory.decodeByteArray(bytes,0,bytes.length,bounds);
+            if(bounds.outWidth<=0 || bounds.outHeight<=0 || bounds.outWidth>2048 || bounds.outHeight>2048
+                    || !source.startsWith("https://") || !licence.startsWith("https://creativecommons.org/licenses/by/"))
+                throw new IOException("Invalid image or credit");
+        }
+        android.graphics.Bitmap bitmap(){
+            return android.graphics.BitmapFactory.decodeByteArray(bytes,0,bytes.length);
+        }
+    }
     final List<Question> questions = new ArrayList<>();
     static final class Question {
         final String topic, section, ask, stem, why, refs;
         final int answer;
+        final Figure figure;
         final String[] labels = new String[5], clues = new String[5];
-        Question(JSONObject group, int n) throws JSONException {
+        Question(JSONObject group, int n, JSONArray media) throws Exception {
+            figure=media==null?null:new Figure(media);
             topic=group.getString("topic"); section=group.getString("name");
             refs=group.getString("refs");
             JSONArray rows=group.getJSONArray("rows"), row=rows.getJSONArray(n);
@@ -59,8 +85,19 @@ final class MrcpBank {
         if(!doc.getString("edition").equals(edition.id+"-v1"))throw new IOException("Unexpected edition");
         sources=doc.getJSONObject("sources");
         JSONArray groups=doc.getJSONArray("sets");
-        for(int i=0;i<groups.length();i++)
-            for(int n=0;n<10;n++) questions.add(new Question(groups.getJSONObject(i),n));
+        JSONObject figures=doc.optJSONObject("figures");
+        int attached=0;
+        for(int i=0;i<groups.length();i++){
+            for(int n=0;n<10;n++){
+                String id=Integer.toString(questions.size()+1);
+                JSONArray media=figures==null?null:figures.optJSONArray(id);
+                if(media!=null)attached++;
+                questions.add(new Question(groups.getJSONObject(i),n,media));
+            }
+        }
+        imageCount=attached;
+        if(imageCount!=(edition==Edition.NEPH?20:0) || figures!=null && imageCount!=figures.length())
+            throw new IOException("Incomplete image set");
         if(questions.size()!=COUNT) throw new IOException("Incomplete question set");
     }
     static AtomicFile file(Context c,String id,Edition edition){
