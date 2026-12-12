@@ -25,7 +25,13 @@ final class MrcpBank {
         GASTRO("gastro", "Gastroenterology", "/v1/mrcp2/gastroenterology/v1", "gastroenterology-v1", 2284840,
                 "29442298d59093aab0f21773416c21450666d71da5a19a81b43af6afebed5055"),
         HEP("hep", "Hepatology", "/v1/mrcp2/hepatology/v1", "hepatology-v1", 2742724,
-                "174a4105c3f48ae67b821a5569eedb5814e8c2aab78f1a3791cfad2214a86743");
+                "174a4105c3f48ae67b821a5569eedb5814e8c2aab78f1a3791cfad2214a86743"),
+        NEURO("neuro", "Neurology", "/v1/mrcp2/neurology/v1", "neurology-v1", 153613,
+                "5c2e4ce80f5dba5e77450b7c573f67ec3e9c04b0ed0a6a5c252fe3176e197013"),
+        CARDIO("cardio", "Cardiology", "/v1/mrcp2/cardiology/v1", "cardiology-v1", 165903,
+                "d1a00e32eee163db1ec56b0d34af90fd675ab4e0a34d91df8511cb07c2d73e5d"),
+        RHEUM("rheum", "Rheumatology", "/v1/mrcp2/rheumatology/v1", "rheumatology-v1", 171608,
+                "b6159ceb5658d0207e719f4a03940e6ca0767aa7eb672261261eabfd03960392");
 
         final String id, title, route, purpose, sha;
         final int size;
@@ -83,7 +89,9 @@ final class MrcpBank {
             if(keys.length()!=5 || answer<0) throw new JSONException("Invalid key");
             for(int i=0;i<5;i++){
                 JSONArray choice=rows.getJSONArray(keys.charAt(i)-'0');
-                labels[i]=choice.getString(0); clues[i]=choice.getString(3);
+                labels[i]=choice.getString(0);
+                clues[i]=i!=answer && group.optBoolean("explainAlternatives",false)
+                        ? choice.getString(2) : choice.getString(3);
             }
         }
     }

@@ -178,7 +178,10 @@ public final class MrcpActivity extends Activity {
         for(MrcpBank.Edition item:MrcpBank.Edition.values()){
             LinearLayout section=card(body);
             line(section,item.title,21,NAVY,true);
-            line(section,item==MrcpBank.Edition.HEP?"300 cases  ·  20 liver imaging questions"
+            line(section,item==MrcpBank.Edition.NEURO?"300 cases  ·  Stroke, seizures and neuromuscular disease"
+                    :item==MrcpBank.Edition.CARDIO?"300 cases  ·  Rhythm disorders, valve disease and heart failure"
+                    :item==MrcpBank.Edition.RHEUM?"300 cases  ·  Arthritis, connective tissue disease and vasculitis"
+                    :item==MrcpBank.Edition.HEP?"300 cases  ·  20 liver imaging questions"
                     :item==MrcpBank.Edition.GASTRO?"300 cases  ·  20 abdominal imaging questions"
                     :item==MrcpBank.Edition.ENDO?"300 cases  ·  20 graph questions"
                     :item==MrcpBank.Edition.PULM?"300 cases  ·  20 chest imaging questions"
