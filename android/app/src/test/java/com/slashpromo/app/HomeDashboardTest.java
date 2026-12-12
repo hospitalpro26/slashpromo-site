@@ -49,6 +49,17 @@ public class HomeDashboardTest {
         controller.pause().stop().destroy();
     }
 
+    @Test public void mrcpIsAStandAloneHomeDestination() {
+        unlock();
+        List<View> views = descendants(screen());
+        View entry = label(views, "MRCP Part 2");
+        assertTrue(views.indexOf(entry) > views.indexOf(label(views,"Exam preparation")));
+        assertTrue(views.indexOf(entry) < views.indexOf(label(views,"Drugs & Dosages")));
+        assertTrue(action(entry).performClick());
+        Intent intent=Shadows.shadowOf(activity).getNextStartedActivity();
+        assertEquals(MrcpActivity.class.getName(),intent.getComponent().getClassName());
+    }
+
     @Test public void universalSearchIsAccessibleWithoutImportingOrDeletingBooks() {
         unlock();
         ViewGroup root = screen();

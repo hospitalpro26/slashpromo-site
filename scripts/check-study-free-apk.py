@@ -7,6 +7,7 @@ with ZipFile(sys.argv[1]) as apk:
     leaked = [name for name in apk.namelist() if re.match(
         r"^assets/(toacs(?:[-/]|\.json$)|tips[a-z]+/|ecg/|xray/|skull/|spine/|hands/|brainct/|chestct/|hepatobiliaryct/|renalct/|spinemri/|brainmri/|instruments/|tbradiology/|mcqs?(?:[-/.]|$))", name, re.I
     ) or name.rsplit("/", 1)[-1].casefold() in {
+        "haem-v1.json", "haem-v1.sql", "cases.txt", "special.json",
         "cardiovascular.html", "respiratory.html", "abdomen.html", "haematology.html",
         "endocrinology.html", "nephrology.html", "neurology.html", "rheumatology.html",
         "eye.html", "dermatology.html", "miscellaneous.html", "data-interpretation.html", "imaging.html",
