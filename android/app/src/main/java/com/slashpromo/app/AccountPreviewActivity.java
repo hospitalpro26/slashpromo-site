@@ -14,6 +14,11 @@ public class AccountPreviewActivity extends Activity {
  private final ExecutorService worker=Executors.newFixedThreadPool(2);
  private int generation=0;
  private Button ownerButton;
+ private TextView sharingSummary;
+ void updateSharingSummary(){
+  if(sharingSummary!=null)sharingSummary.setText(StudySharing.summary(this));
+ }
+ @Override protected void onResume(){super.onResume();updateSharingSummary();}
  boolean onMembershipScreen(){return ownerButton!=null;}
  private static final String GOOGLE_CLIENT_ID="166627999058-jhqsuk4urhlalnlcrhh98djdoh0lui5l.apps.googleusercontent.com"; // public web OAuth client ID, provision before enabling
  private android.os.CancellationSignal googleCancel;
@@ -94,7 +99,7 @@ public class AccountPreviewActivity extends Activity {
  }
  private void renderScreen(String mode,JSONObject policy,String verificationEmail,String notice){
   if(mode.equals("Owner Centre")){startActivity(new android.content.Intent(this,OwnerCentreActivity.class));return;}
-  generation++;ownerButton=null;ScrollView sc=new ScrollView(this);body=new LinearLayout(this);body.setOrientation(1);body.setPadding(dp(20),dp(24),dp(20),dp(24));sc.addView(body);setContentView(sc);sc.setOnApplyWindowInsetsListener((view,insets)->{view.setPadding(insets.getSystemWindowInsetLeft(),insets.getSystemWindowInsetTop(),insets.getSystemWindowInsetRight(),insets.getSystemWindowInsetBottom());return insets;});sc.requestApplyInsets();
+  generation++;ownerButton=null;sharingSummary=null;ScrollView sc=new ScrollView(this);body=new LinearLayout(this);body.setOrientation(1);body.setPadding(dp(20),dp(24),dp(20),dp(24));sc.addView(body);setContentView(sc);sc.setOnApplyWindowInsetsListener((view,insets)->{view.setPadding(insets.getSystemWindowInsetLeft(),insets.getSystemWindowInsetTop(),insets.getSystemWindowInsetRight(),insets.getSystemWindowInsetBottom());return insets;});sc.requestApplyInsets();
   label("Slashview",32);label("Read. Learn. Explore.",16);label(mode,24);
   if(!AccountClient.ENABLED)label("Design preview only. Do not enter real credentials. Nothing is submitted.",16);
   label("Your books, notes and highlights remain on this device.",14);
@@ -108,7 +113,18 @@ public class AccountPreviewActivity extends Activity {
   }else if(mode.equals("Membership")){
    Button check=button("Check membership",()->{});check.setOnClickListener(v->call(check,status,"/v1/me",null,true));check.setEnabled(AccountClient.ENABLED);
    ownerButton=button("Owner Centre",()->screen("Owner Centre"));ownerButton.setVisibility(android.view.View.GONE);
-   button("Activity sharing",()->StudySharing.open(this)).setEnabled(AccountClient.ENABLED);
+   OwnerUi.gap(body,12);
+   LinearLayout privacy=OwnerUi.card(body);
+   OwnerUi.label(privacy,"PRIVACY");
+   OwnerUi.gap(privacy,6);
+   OwnerUi.text(privacy,"Activity sharing",19,OwnerUi.INK,true);
+   OwnerUi.gap(privacy,8);
+   sharingSummary=OwnerUi.text(privacy,"",15,OwnerUi.TEAL,true);
+   sharingSummary.setAccessibilityLiveRegion(android.view.View.ACCESSIBILITY_LIVE_REGION_POLITE);
+   updateSharingSummary();
+   OwnerUi.gap(privacy,8);
+   OwnerUi.text(privacy,"Optional and off by default. The Slashview owner can see your name and registration city. If you opt in, the owner can also see your shared activity under your name for up to 90 days.",14,OwnerUi.MUTED,false);
+   OwnerUi.button(privacy,"Manage activity sharing",false,()->StudySharing.open(this)).setEnabled(AccountClient.ENABLED);
    call(check,status,"/v1/me",null,true);
    button("Sign out", this::signOut).setEnabled(AccountClient.ENABLED);
   }else if(mode.equals("Register")){

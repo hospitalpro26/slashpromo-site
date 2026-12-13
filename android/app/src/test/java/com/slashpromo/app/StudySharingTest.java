@@ -6,6 +6,7 @@ import android.content.SharedPreferences;
 import android.os.Looper;
 import java.lang.reflect.Method;
 import java.time.Instant;
+import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.TimeUnit;
 import org.json.JSONArray;
@@ -19,6 +20,7 @@ import org.robolectric.RuntimeEnvironment;
 import org.robolectric.Shadows;
 import org.robolectric.annotation.Config;
 import org.robolectric.annotation.LooperMode;
+import org.robolectric.shadows.ShadowAlertDialog;
 import org.robolectric.util.ReflectionHelpers;
 import static org.junit.Assert.*;
 
@@ -40,7 +42,7 @@ public class StudySharingTest {
         local = app.getSharedPreferences("slashview_sharing_v1",Context.MODE_PRIVATE);
         session.edit().putString("session","synthetic-a").commit();
         reader = Robolectric.buildActivity(MrcpActivity.class).get();
-        ReflectionHelpers.setField(t,"build",156);
+        ReflectionHelpers.setField(t,"build",157);
     }
     private Object call(String name,Class<?>[] args,Object... values) throws Exception {
         Method m = StudySharing.class.getDeclaredMethod(name,args);
@@ -74,6 +76,58 @@ public class StudySharingTest {
         StudySharing.section(reader,"private-file.pdf");
         StudySharing.answer(reader,"free text",false);
         t.paused(reader);
+    }
+    private void shows(String expected) {
+        String summary = StudySharing.summary(app);
+        assertTrue(summary, summary.toLowerCase(Locale.ROOT).contains(expected));
+    }
+    @Test public void membershipSummaryReflectsOnlyThisSessionAndNeverOptsIn() throws Exception {
+        shows("unconfirmed");
+        assertFalse(local.contains("mode"));
+        simulateStudy();
+        assertNull(flight());
+        response(USER,"off",0);
+        shows("off");
+        simulateStudy();
+        assertNull(flight());
+        assertEquals("off",local.getString("mode",""));
+        assertEquals(0,local.getInt("revision",-1));
+        response(USER,"basic",1);
+        shows("basic activity");
+        response(USER,"study",2);
+        shows("study totals");
+        session.edit().putString("session","synthetic-b").commit();
+        shows("unconfirmed");
+        assertFalse(StudySharing.summary(app).toLowerCase(Locale.ROOT).contains("study totals"));
+        simulateStudy();
+        assertNull(flight());
+    }
+    @Test public void settingsOpenOnlyOnRequestAndClosingDoesNotEnableSharing() throws Exception {
+        // Attach a window without starting the app's foreground network timer.
+        var controller = Robolectric.buildActivity(Activity.class).create();
+        Activity screen = controller.get();
+        t.resumed(screen);
+        try {
+            var previous = ShadowAlertDialog.getLatestAlertDialog();
+            response(USER,"off",0);
+            t.minute();
+            shows("off");
+            Shadows.shadowOf(Looper.getMainLooper()).idle();
+            assertSame(previous,ShadowAlertDialog.getLatestAlertDialog());
+            StudySharing.open(screen);
+            var settings = ShadowAlertDialog.getLatestAlertDialog();
+            assertNotNull(settings);
+            assertNotSame(previous,settings);
+            assertTrue(settings.isShowing());
+            settings.dismiss();
+            Shadows.shadowOf(Looper.getMainLooper()).idle();
+            shows("off");
+            assertEquals(0,local.getInt("revision",-1));
+            assertNull(flight());
+        } finally {
+            t.paused(screen);
+            controller.destroy();
+        }
     }
     @Test public void defaultAndBasicScopesNeverIncludeStudyRows() throws Exception {
         simulateStudy();
@@ -120,15 +174,19 @@ public class StudySharingTest {
         io.submit(()->{}).get(10,TimeUnit.SECONDS);
         Shadows.shadowOf(Looper.getMainLooper()).idle();
         assertNull(flight());
+        shows("pending");
         session.edit().remove("session").commit();
         session.edit().putString("session","synthetic-c").commit();
         app.sharing = t = new StudySharing(app);
-        ReflectionHelpers.setField(t,"build",156);
+        ReflectionHelpers.setField(t,"build",157);
         // Server still has the old consent after an offline withdrawal.
         response(USER,"study",1);
+        shows("pending");
         simulateStudy();
         assertNull(flight());
         response(USER,"off",2);
+        shows("off");
+        assertFalse(StudySharing.summary(app).toLowerCase(Locale.ROOT).contains("pending"));
         simulateStudy();
         assertNull(flight());
         response(USER,"basic",3);

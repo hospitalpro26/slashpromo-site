@@ -62,7 +62,7 @@ final class StudySharing {
         };
     private WeakReference<Activity> current = new WeakReference<>(null);
     private volatile int generation;
-    private boolean opened, syncing, changing, checking, prompting;
+    private boolean opened, syncing, changing, checking;
     private long start = -1, nextSend, nextCheck;
 
     StudySharing(Context c) {
@@ -138,7 +138,6 @@ final class StudySharing {
     private int revision() { return local.getInt("revision",-1); }
     private String mode() { return local.getString("mode",OFF); }
     private String withdrawal() { return "withdraw."+digest(id()); }
-    private String asked() { return "asked."+digest(id()); }
     private boolean pending() {
         return !id().isEmpty() && choices.getBoolean(withdrawal(),false);
     }
@@ -148,6 +147,7 @@ final class StudySharing {
         start = -1; nextSend = 0; nextCheck = 0;
         syncing = changing = checking = opened = false;
         local.edit().clear().apply();
+        updateSummary();
     }
     private boolean checkBinding() {
         String stored = local.getString("binding","");
@@ -340,7 +340,7 @@ final class StudySharing {
         main.post(() -> {
             if (!key.equals(binding())) return;
             if (result.status == 401 || result.status == 403) { reset(); return; }
-            if (result.ok() && !expected.isEmpty()) refresh(expected,null,true);
+            if (result.ok() && !expected.isEmpty()) refresh(expected,null);
         });
     }
     private boolean accept(JSONObject answer,String key,String expected) {
@@ -356,9 +356,10 @@ final class StudySharing {
             begin();
         }
         if (OFF.equals(value)) choices.edit().remove(withdrawal()).apply();
+        updateSummary();
         return true;
     }
-    private void refresh(String expected, Activity screen, boolean invite) {
+    private void refresh(String expected, Activity screen) {
         String key = binding();
         if (key.isEmpty()) { if (screen != null) notice("Sign in to manage sharing."); return; }
         if (changing || checking) {
@@ -373,13 +374,13 @@ final class StudySharing {
             main.post(() -> {
                 if (!matches(key,version)) return;
                 checking = false;
-                boolean confirmed = result != null && result.ok() && accept(result.body,key,expected);
+                if (result != null && result.ok()) accept(result.body,key,expected);
                 if (result != null && (result.status == 401 || result.status == 403)) reset();
                 if (pending()) change(OFF,null);
                 if (screen != null && live(screen)) {
                     if (checkBinding()) settings(screen);
                     else notice("Connect and sign in to check activity sharing. Sharing is off on this phone.");
-                } else if (confirmed && invite) invite();
+                }
             });
         });
     }
@@ -391,13 +392,14 @@ final class StudySharing {
         catch (Exception invalid) { return; }
         if (OFF.equals(desired)) {
             // Persist a withdrawal across restarts, sign-out and another member signing in.
-            choices.edit().putBoolean(withdrawal(),true).putBoolean(asked(),true).apply();
+            choices.edit().putBoolean(withdrawal(),true).apply();
             int prior = revision();
             reset();
             local.edit().putString("binding",key).putString("account",account).putInt("revision",prior)
                 .putString("mode",OFF).apply();
         }
         changing = true;
+        updateSummary();
         nextCheck = SystemClock.elapsedRealtime() + INTERVAL;
         int version = generation;
         network.execute(() -> {
@@ -407,7 +409,7 @@ final class StudySharing {
                 changing = false;
                 boolean valid = result != null && (result.ok() || result.status == 409)
                     && accept(result.body,key,account);
-                if (valid) choices.edit().putBoolean(asked(),true).apply();
+                updateSummary();
                 if (screen != null && live(screen)) {
                     if (pending()) notice("Stopped on this phone. Keep this account signed in and reconnect to finish deletion.");
                     else if (!valid) notice("Could not confirm the change. Check your connection and try again.");
@@ -421,34 +423,36 @@ final class StudySharing {
 
     private boolean live(Activity a) { return a != null && !a.isFinishing() && !a.isDestroyed() && current.get() == a; }
     private void notice(String text) { Toast.makeText(context,text,Toast.LENGTH_LONG).show(); }
-    private void invite() {
-        Activity a = current.get();
-        if (!live(a) || !OFF.equals(mode()) || revision() != 0 || pending() || prompting
-            || choices.getBoolean(asked(),false) || !a.hasWindowFocus()) return;
-        if (!(a instanceof AccountPreviewActivity && ((AccountPreviewActivity)a).onMembershipScreen())
-            && !(a instanceof LibraryActivity && ((LibraryActivity)a).isStudySharingHome())) return;
-        String key = binding();
-        int version = generation;
-        AlertDialog dialog = new AlertDialog.Builder(a)
-            .setTitle("Help improve Slashview?")
-            .setMessage("Activity sharing is optional and off. If you opt in, the Slashview owner can see activity linked to your name. Your membership and study tools work either way. You can decide later under Online account › Membership › Activity sharing.")
-            .setNegativeButton("Keep private",null)
-            .setPositiveButton("Review options",(d,w) -> { if (matches(key,version) && live(a)) settings(a); })
-            .create();
-        dialog.setOnDismissListener(d -> prompting = false);
-        dialog.show();
-        prompting = true;
-        choices.edit().putBoolean(asked(),true).apply();
+    // Show only the setting bound to the current session. An unavailable preference
+    // means this device cannot share, but another device may already be enrolled.
+    static String summary(Context c) {
+        StudySharing t = tracker(c);
+        if (t == null || t.binding().isEmpty()) return "Sign in to see your sharing setting.";
+        if (!t.binding().equals(t.local.getString("binding","")) || t.id().isEmpty())
+            return "Unconfirmed · Sharing is paused on this phone. Connect to check your setting.";
+        if (t.pending()) return "Off on this phone · Deletion pending. Stay signed in and reconnect to finish.";
+        String status = STUDY.equals(t.mode()) ? "Study totals · The owner can see your app activity, section use, scores and download results."
+            : BASIC.equals(t.mode()) ? "Basic activity · The owner can see sign-in and usage times, visits and your app version."
+            : "Off · This phone does not share app activity or study totals.";
+        return t.changing ? "Saving your choice… " + status : status;
     }
+
+    private void updateSummary() {
+        Activity a = current.get();
+        if (a instanceof AccountPreviewActivity && live(a))
+            ((AccountPreviewActivity) a).updateSharingSummary();
+    }
+
+    // Only a member tapping the control in Membership may open the settings.
     static void open(Activity a) {
         StudySharing t = tracker(a);
         if (t == null) return;
         if (t.checkBinding()) t.settings(a);
-        else t.refresh("",a,false);
+        else t.refresh("",a);
     }
     private void settings(Activity a) {
         if (!live(a) || !checkBinding()) return;
-        choices.edit().putBoolean(asked(),true).apply();
+        if (a instanceof AccountPreviewActivity && !((AccountPreviewActivity)a).onMembershipScreen()) return;
         String key = binding();
         int version = generation;
         String currentMode = pending() ? "Off here · deletion pending" :
@@ -462,21 +466,22 @@ final class StudySharing {
         TextView detail = new TextView(a);
         detail.setTextSize(15);
         detail.setText("Current setting · " + currentMode +
-            "\n\nSharing is optional across your account. Your name and registration city remain visible for account management even when sharing is off. The Slashview owner can link the following activity to your name to improve the app." +
-            "\n\nBasic activity\nSign-ins, app version, last activity, visits and foreground time on study screens." +
-            "\n\nStudy totals\nEverything in Basic plus daily section and specialty use, time, question attempts and correct counts, completions and download results." +
-            "\n\nNo GPS, private file names or contents, notes, answer text, messages, MLC or Smart Monitor data." +
-            "\n\nShared activity is kept for up to 90 days. Offline totals sync on reconnection. Changing levels clears previous shared activity. Stopping pauses this phone immediately and deletes shared activity once the server confirms. Account details and your own study records stay intact." +
+            "\n\nSharing is optional and off by default. Your choice applies across your account. It never affects membership or access to study tools." +
+            "\n\nThe Slashview owner can see your name and registration city for account management even when sharing is off. If you opt in, shared activity is linked to your name to help improve Slashview." +
+            "\n\nBasic activity\nLast sign-in, last use, last sync, app version, visits and time with study screens open." +
+            "\n\nStudy totals\nBasic activity plus time and visits by section or specialty, questions attempted, correct answers, station reviews and selected download results." +
+            "\n\nWe exclude GPS, personal file names and contents, notes, answer text, messages, MLC and Smart Monitor records." +
+            "\n\nOffline totals sync when you reconnect. Shared activity is kept for up to 90 days. Changing levels clears previous shared activity. Stopping pauses sharing on this phone immediately and deletes shared records once the server confirms. Your study history stays on your device." +
             (pending() ? "\n\nStay signed in and reconnect so deletion can finish." : ""));
         panel.addView(detail);
         AlertDialog dialog = new AlertDialog.Builder(a).setTitle("Activity sharing")
             .setView(scroll).setNegativeButton("Close",null).create();
+        if (!OFF.equals(mode()) || pending()) option(panel,dialog,
+            pending() ? "Retry deletion" : "Stop sharing and delete shared activity",OFF,key,version);
         if (!pending()) {
             if (!BASIC.equals(mode())) option(panel,dialog,"Share basic activity",BASIC,key,version);
             if (!STUDY.equals(mode())) option(panel,dialog,"Share study totals",STUDY,key,version);
         }
-        if (!OFF.equals(mode()) || pending()) option(panel,dialog,
-            pending() ? "Retry deletion" : "Stop sharing and delete activity",OFF,key,version);
         dialog.show();
     }
     private void option(LinearLayout panel,AlertDialog dialog,String label,String desired,String key,int version) {

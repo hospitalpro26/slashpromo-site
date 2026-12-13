@@ -2720,11 +2720,6 @@ public final class LibraryActivity extends Activity {
         startActivity(Intent.createChooser(share, "Share Slashview with friends"));
     }
 
-    boolean isStudySharingHome() {
-        return homeDashboard != null && studyBack == null && !busy && !fullscreen
-                && !isFinishing() && !isDestroyed() && hasWindowFocus() && pendingUpdateNotice == null;
-    }
-
     private void home(){
         studyBack = null;
         long resumeVersion = prefs().getLong(STUDY_UPDATE_RESUME, 0);
