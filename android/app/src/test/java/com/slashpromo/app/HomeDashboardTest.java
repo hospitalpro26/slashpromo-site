@@ -49,6 +49,17 @@ public class HomeDashboardTest {
         controller.pause().stop().destroy();
     }
 
+    @Test public void dictionaryOpensImmediatelyAfterMrcp() {
+        unlock();
+        List<View> views = descendants(screen());
+        View entry = label(views, "Medical Dictionary");
+        assertTrue(views.indexOf(entry) > views.indexOf(label(views,"MRCP Part 2")));
+        assertTrue(views.indexOf(entry) < views.indexOf(label(views,"Drugs & Dosages")));
+        assertTrue(action(entry).performClick());
+        Intent intent = Shadows.shadowOf(activity).getNextStartedActivity();
+        assertEquals(MedicalDictionaryActivity.class.getName(),intent.getComponent().getClassName());
+    }
+
     @Test public void mrcpIsAStandAloneHomeDestination() {
         unlock();
         List<View> views = descendants(screen());

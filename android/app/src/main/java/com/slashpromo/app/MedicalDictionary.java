@@ -1,0 +1,248 @@
+package com.slashpromo.app;
+
+import android.content.Context;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.io.*;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.security.MessageDigest;
+import java.text.Normalizer;
+import java.util.*;
+import java.util.zip.GZIPInputStream;
+
+/** Local reference only. No queries, saved terms or account identifiers leave the device. */
+final class MedicalDictionary {
+    static final String EDITION = "android-158";
+    static final String BASE = "https://raw.githubusercontent.com/hospitalpro26/slashpromo-site/";
+    static final int PAGE = 30;
+    static final class Pack {
+        final String key, title, file, digest;
+        final int count, bytes, size;
+        final File target;
+
+        Pack(JSONObject meta, File dir) throws Exception {
+            key = meta.getString("key");
+            title = meta.getString("title");
+            file = meta.getString("file");
+            digest = meta.getString("sha256");
+            bytes = meta.getInt("bytes");
+            size = meta.getInt("size");
+            count = meta.getInt("count");
+            if (!key.matches("[a-z]+") || !file.matches(key+"-[0-9a-f]{12}\\.db\\.gz")
+                    || !digest.matches("[0-9a-f]{64}") || count<=0 || bytes<=0 || size<=0)
+                throw new IOException("Invalid medical dictionary metadata");
+            target = new File(dir,file.substring(0,file.length()-3));
+        }
+
+        boolean installed() { return target.isFile() && target.length()==size; }
+        SQLiteDatabase open(File db) {
+            return SQLiteDatabase.openDatabase(db.getPath(),null,
+                    SQLiteDatabase.OPEN_READONLY | SQLiteDatabase.NO_LOCALIZED_COLLATORS);
+        }
+    }
+
+    static List<Pack> catalog(Context context) {
+        try (InputStream in=context.getResources().openRawResource(R.raw.medical_dictionary);
+             ByteArrayOutputStream out=new ByteArrayOutputStream()) {
+            byte[] buf=new byte[4096];
+            for(int n;(n=in.read(buf))!=-1;) out.write(buf,0,n);
+            JSONArray items=new JSONArray(out.toString("UTF-8"));
+            ArrayList<Pack> packs=new ArrayList<>();
+            File dir=new File(context.getNoBackupFilesDir(),"medical-dictionary");
+            for(int i=0;i<items.length();i++) packs.add(new Pack(items.getJSONObject(i),dir));
+            return packs;
+        } catch (Exception e) { throw new IllegalStateException("Missing dictionary catalog",e); }
+    }
+
+    interface Transfer {
+        boolean active();
+        void update(DownloadProgress progress);
+    }
+
+    static void download(Context c, String selection, Transfer job) throws Exception {
+        List<Pack> queue=new ArrayList<>();
+        long total=0, done=0;
+        for(Pack p:catalog(c)) {
+            if(!p.installed() && (selection.equals("all") || p.key.equals(selection))) {
+                queue.add(p);
+                total+=p.bytes;
+            }
+        }
+        for(Pack p:queue) {
+            if(!job.active())throw new InterruptedIOException();
+            URL url=new URL(BASE+EDITION+"/android/dictionary/"+p.file);
+            HttpURLConnection connection=(HttpURLConnection)url.openConnection();
+            connection.setInstanceFollowRedirects(false);
+            connection.setRequestProperty("Accept-Encoding","identity");
+            connection.setConnectTimeout(15000);
+            connection.setReadTimeout(30000);
+            try {
+                if(connection.getResponseCode()!=200) throw new IOException("Dictionary unavailable");
+                try(InputStream stream=connection.getInputStream()) { install(p,stream,done,total,job); }
+            } finally { connection.disconnect(); }
+            done+=p.bytes;
+        }
+    }
+
+    // Read a bounded stream, then verify the uncompressed data against the signed APK
+    // before passing it to SQLite. A failed or stopped download cannot replace a working copy.
+    static void install(Pack pack, InputStream stream, long start, long total, Transfer job) throws Exception {
+        File dir=pack.target.getParentFile();
+        if(!dir.isDirectory() && !dir.mkdirs() && !dir.isDirectory())throw new IOException("Storage unavailable");
+        if(dir.getUsableSpace()<pack.size+1048576L)throw new IOException("Insufficient space");
+        File tmp=File.createTempFile("pending-", ".part",dir);
+        try {
+            MessageDigest sha=MessageDigest.getInstance("SHA-256");
+            InputStream counted=new FilterInputStream(stream) {
+                long read, sent=-1;
+                void track(int n) throws IOException {
+                    if(n<0)return;
+                    read+=n;
+                    if(read>pack.bytes || !job.active())throw new InterruptedIOException();
+                    long percentage=100L*(start+read)/total;
+                    if(percentage!=sent) {
+                        sent=percentage;
+                        job.update(new DownloadProgress(DownloadProgress.Stage.DOWNLOADING,start+read,total,pack.title));
+                    }
+                }
+                @Override public int read() throws IOException {
+                    int value=in.read(); track(value<0?-1:1); return value;
+                }
+                @Override public int read(byte[] b,int off,int len) throws IOException {
+                    int n=in.read(b,off,len); track(n); return n;
+                }
+            };
+            try(GZIPInputStream in=new GZIPInputStream(new BufferedInputStream(counted,32768),32768);
+                FileOutputStream out=new FileOutputStream(tmp)) {
+                byte[] buffer=new byte[65536];
+                int written=0;
+                for(int n;(n=in.read(buffer))!=-1;) {
+                    written+=n;
+                    if(written>pack.size || !job.active())throw new InterruptedIOException();
+                    sha.update(buffer,0,n);
+                    out.write(buffer,0,n);
+                }
+                out.getFD().sync();
+            }
+            job.update(new DownloadProgress(DownloadProgress.Stage.VERIFYING,start+pack.bytes,total,
+                    "Verifying "+pack.title+"…"));
+            StringBuilder hex=new StringBuilder();
+            for(byte b:sha.digest())hex.append(String.format(Locale.US,"%02x",b&255));
+            if(tmp.length()!=pack.size || !pack.digest.contentEquals(hex))throw new IOException("Incomplete database");
+            try(SQLiteDatabase db=pack.open(tmp);
+                Cursor row=db.rawQuery("SELECT (SELECT count(*) FROM entries), (SELECT count(*) FROM lookup)",null)) {
+                if(db.getVersion()!=1 || !row.moveToFirst() || row.getInt(0)!=pack.count || row.getInt(1)!=pack.count)
+                    throw new IOException("Missing entries");
+            }
+            if(!job.active())throw new InterruptedIOException();
+            if(!tmp.renameTo(pack.target))throw new IOException("Install failed");
+        } finally { if(tmp.exists())tmp.delete(); }
+    }
+
+    // Kept in sync with scripts/build-medical-dictionary.py
+    static String normalize(String input) {
+        return Normalizer.normalize(input.toLowerCase(Locale.ROOT),Normalizer.Form.NFKD)
+                .replaceAll("\\p{M}+","").replace("haem","hem").replace("aemia","emia")
+                .replace("oed","ed").replace("oesoph","esoph").replace("paed","ped")
+                .replace("gynae","gyne").replace("ischaem","ischem").replace("diarrhoea","diarrhea")
+                .replace("melaena","melena").replace("gynaeco","gyneco").replace("pnoea","pnea")
+                .replace("coeliac","celiac").replace("tumour","tumor").replace("leuka","leuk")
+                .replace("anaesth","anesth").replace("orthopaed","orthoped").replace("oestrog","estrog")
+                .replace("'","").replace("’","").replaceAll("[^a-z0-9]+"," ").trim();
+    }
+
+    static final class Hit {
+        final Pack pack;
+        final String id, title, term;
+        final int rank;
+        Hit(Pack p, Cursor row) {
+            pack=p; id=row.getString(0); title=row.getString(1);
+            term=row.getString(2); rank=row.getInt(3);
+        }
+    }
+    static final class Definition {
+        final Hit hit;
+        final String aliases, notes, source, guide, credit;
+        final List<Hit> related;
+        Definition(Hit item,Cursor c,List<Hit> other) {
+            hit=item; aliases=c.getString(0); notes=c.getString(1); source=c.getString(2);
+            guide=c.getString(3); credit=c.getString(4); related=other;
+        }
+    }
+
+    // Access confined to a single query executor in the activity.
+    static final class Index implements AutoCloseable {
+        final List<Pack> packs;
+        final Map<String,SQLiteDatabase> open=new HashMap<>();
+        Index(List<Pack> packs) { this.packs=packs; }
+        SQLiteDatabase db(Pack p) {
+            SQLiteDatabase db=open.get(p.key);
+            if(db==null) {
+                db=p.open(p.target);
+                open.put(p.key,db);
+            }
+            return db;
+        }
+        public void close() {
+            for(SQLiteDatabase db:open.values()) db.close();
+            open.clear();
+        }
+
+        List<Hit> search(String input,String filter,String letter,int limit) {
+            String q=normalize(input);
+            List<Hit> hits=new ArrayList<>();
+            if(!input.trim().isEmpty() && q.isEmpty()) return hits;
+            String sql;
+            String[] args;
+            if(!q.isEmpty()) {
+                sql="SELECT id,title,term,CASE WHEN term=? THEN 0 WHEN instr(names,?)>0 THEN 1 "+
+                        "WHEN instr(term,?)=1 THEN 2 WHEN instr(names,?)>0 THEN 3 "+
+                        "WHEN instr(term,?)>0 THEN 4 ELSE 5 END AS relevance FROM lookup "+
+                        "WHERE instr(names,?)>0 ORDER BY relevance,term LIMIT ?";
+                args=new String[]{q,"|"+q+"|",q,"|"+q,q,q,""+limit};
+            } else {
+                String prefix=letter.toLowerCase(Locale.ROOT);
+                sql="SELECT id,title,term,0 FROM lookup WHERE term>=? AND term<? ORDER BY term LIMIT ?";
+                args=new String[]{prefix,prefix+"~",""+limit};
+            }
+            for(Pack p:packs) {
+                if(!p.installed() || !filter.isEmpty() && !filter.equals(p.key))continue;
+                try(Cursor rows=db(p).rawQuery(sql,args)) {
+                    while(rows.moveToNext())hits.add(new Hit(p,rows));
+                }
+            }
+            hits.sort(Comparator.comparingInt((Hit h)->h.rank).thenComparing(h->h.term));
+            return hits.size()>limit ? new ArrayList<>(hits.subList(0,limit)) : hits;
+        }
+
+        List<Hit> resolve(List<String> ids) {
+            if(ids.isEmpty())return Collections.emptyList();
+            Map<String,Hit> found=new HashMap<>();
+            for(int first=0;first<ids.size();first+=200) {
+                List<String> part=ids.subList(first,Math.min(first+200,ids.size()));
+                String sql="SELECT id,title,'',0 FROM entries WHERE id IN ("+
+                        android.text.TextUtils.join(",",Collections.nCopies(part.size(),"?"))+")";
+                for(Pack p:packs) if(p.installed()) {
+                    try(Cursor c=db(p).rawQuery(sql,part.toArray(new String[0]))) {
+                        while(c.moveToNext())found.put(c.getString(0),new Hit(p,c));
+                    }
+                }
+            }
+            List<Hit> hits=new ArrayList<>();
+            for(String id:ids)if(found.containsKey(id))hits.add(found.get(id));
+            return hits;
+        }
+        Definition read(Hit item) {
+            try(Cursor c=db(item.pack).rawQuery("SELECT aliases,notes,source,guide,credit,related FROM entries WHERE id=?",
+                    new String[]{item.id})) {
+                if(!c.moveToFirst()) throw new IllegalStateException("Missing dictionary entry");
+                String ids=c.getString(5);
+                return new Definition(item,c,ids.isEmpty()?Collections.emptyList():resolve(Arrays.asList(ids.split(" "))));
+            }
+        }
+    }
+}
