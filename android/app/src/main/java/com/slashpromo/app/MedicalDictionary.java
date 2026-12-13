@@ -14,7 +14,7 @@ import java.text.Normalizer;
 import java.util.*;
 import java.util.zip.GZIPInputStream;
 
-/** Local reference only. No queries, saved terms or account identifiers leave the device. */
+/** Read-only local lookup. Optional missing-term reporting is handled separately. */
 final class MedicalDictionary {
     static final String EDITION = "android-158";
     static final String BASE = "https://raw.githubusercontent.com/hospitalpro26/slashpromo-site/";

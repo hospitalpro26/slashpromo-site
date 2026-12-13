@@ -27,6 +27,7 @@ public final class MedicalDictionaryActivity extends Activity {
     private SharedPreferences prefs;
     private List<Pack> packs;
     private Index index;
+    private DictionaryRequests requests;
     private LinearLayout bar, body, results;
     private ScrollView scroll;
     private TextView status;
@@ -41,6 +42,7 @@ public final class MedicalDictionaryActivity extends Activity {
         prefs=getSharedPreferences("medical_dictionary_device",MODE_PRIVATE);
         packs=catalog(this);
         index=new Index(packs);
+        requests=new DictionaryRequests(this);
         LinearLayout root=column(this);
         root.setBackgroundColor(BACKGROUND);
         root.setOnApplyWindowInsetsListener((v,i)->{
@@ -181,6 +183,7 @@ public final class MedicalDictionaryActivity extends Activity {
             caption(top,"Needs "+mb(size)+" of free space after installation.");
         }
         caption(top,"NLM MeSH 2026 · MedlinePlus · NCI Thesaurus™");
+        sharingButton(top);
         button(top,"Sources & clinical limitations",false,this::sources);
         label(body,"CATEGORIES");gap(body,9);
         for(Pack p:packs) {
@@ -252,13 +255,29 @@ public final class MedicalDictionaryActivity extends Activity {
         text(body,count(available())+" entries offline",14,TEAL,true);
         EditText field=new EditText(this);
         styleField(field);
-        field.setHint("Search a term, symptom or abbreviation");
+        field.setHint("Term or symptom");
         field.setSingleLine(true);field.setImeOptions(EditorInfo.IME_ACTION_SEARCH);
         field.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
         field.setFilters(new InputFilter[]{new InputFilter.LengthFilter(100)});
         field.setText(query);field.setSelection(query.length());
-        field.setOnEditorActionListener((v,i,e)->{keyboardOff();main.removeCallbacks(search);results();return true;});
-        body.addView(field);
+        field.setOnEditorActionListener((v,i,e)->{
+            if(i==EditorInfo.IME_ACTION_SEARCH || e!=null && e.getKeyCode()==android.view.KeyEvent.KEYCODE_ENTER){
+                if(e==null || e.getAction()==android.view.KeyEvent.ACTION_DOWN)submitSearch();
+                return true;
+            }
+            return false;
+        });
+        LinearLayout searchRow=row(this);
+        LinearLayout.LayoutParams width=new LinearLayout.LayoutParams(0,-2,1);
+        width.setMargins(0,d(6),d(7),d(9));
+        searchRow.addView(field,width);
+        chip(searchRow,"Search",true,this::submitSearch);
+        body.addView(searchRow);
+        if(requests.enabled() && list.equals("All") && filter.isEmpty()) {
+            TextView sharing=text(body,"Missing-term sharing is on  ·  Manage",13,TEAL,true);
+            sharing.setPadding(0,0,0,d(9));
+            clickable(sharing,BACKGROUND,8,0,()->sharing(null));
+        }
         strip(new String[]{"All","Saved","Recent"},list,s->{
             resetFilters();list=s;browse();
         });
@@ -303,11 +322,94 @@ public final class MedicalDictionaryActivity extends Activity {
         if("Recent".equals(key) && saved.size()>25)saved=saved.subList(0,25);
         prefs.edit().putString(key,TextUtils.join(" ",saved)).apply();
     }
-    private void results() {
+    private boolean fullDictionary(){
+        for(Pack p:packs)if(!p.installed())return false;
+        return true;
+    }
+
+    private void sharingButton(LinearLayout box) {
+        boolean on=requests.enabled();
+        button(box,"Share missing terms · "+(on?"On":"Off"),false,()->sharing(null));
+    }
+
+    private void sharing(String term) {
+        String session=new AccountClient(this).session();
+        if(session.isEmpty()){
+            new AlertDialog.Builder(this).setTitle("Sign in to suggest terms")
+                .setMessage("Search stays private without an account. You can still use every downloaded category.")
+                .setNegativeButton("Close",null).setPositiveButton("Sign in",(dialog,which)->
+                    startActivity(new android.content.Intent(this,AccountPreviewActivity.class))).show();
+            return;
+        }
+        boolean on=requests.matches(session);
+        String intro=on?"Missing-term sharing is on for this sign-in on this phone.":
+            "Optional and off by default. Turning this on applies only to this sign-in on this phone.";
+        String note=intro+"\n\nWhen you press Search and the full dictionary has no result, Slashview will automatically send the short term for review. Successful searches and typing stay private."+
+            "\n\nThe service verifies your account. The owner sees the term, report count and most recent day, without a member name. Never enter a name, patient detail or personal information."+
+            "\n\nOffline suggestions retry for up to 7 days. Turning this off clears pending suggestions. Already shared counts remain grouped for 90 days after the latest report. Change this anytime in Dictionary downloads.";
+        if(!on && term!=null)note+="\n\nInclude this term too?\n“"+term+"”";
+        new AlertDialog.Builder(this).setTitle("Share missing dictionary terms?")
+            .setMessage(note).setNegativeButton(on?"Keep on":"Keep off",null)
+            .setPositiveButton(on?"Turn off":term==null?"Turn on":"Turn on & share",(dialog,which)->{
+                if(!session.equals(new AccountClient(this).session()))return;
+                if(on)DictionaryRequests.stop(this);
+                else if(!requests.start(session))return;
+                if("downloads".equals(page))downloads();
+                else if(!on && term!=null && term.equals(DictionaryRequests.clean(query)))submitSearch();
+                else browse();
+            }).show();
+    }
+
+    private void submitSearch(){
+        keyboardOff();main.removeCallbacks(search);
+        offset=browseY=0;
+        results(true);
+    }
+
+    private void missing(LinearLayout box,boolean submitted,String raw,String mode,String category,String session){
+        if(!"All".equals(mode)||!category.isEmpty()||raw.trim().isEmpty())return;
+        if(!fullDictionary()){
+            caption(box,"Some categories are missing. Download all eight before sharing missing terms.");
+            button(box,"Manage downloads",false,this::downloads);
+            return;
+        }
+        String term=DictionaryRequests.clean(raw);
+        if(term.isEmpty()){
+            caption(box,"Only short medical terms can be suggested. Leave out personal details and numbers.");
+            return;
+        }
+        if(!requests.enabled()){
+            button(box,"Suggest missing terms · Off",false,()->sharing(term));
+            return;
+        }
+        if(!DictionaryRequests.eligible(submitted,true,mode,category,raw)){
+            caption(box,"Press Search to share this missing term. Never include patient details.");
+            return;
+        }
+        String key=requests.queue(term,session,System.currentTimeMillis());
+        if(key.isEmpty()){
+            caption(box,"No new report queued. Repeated terms are limited to one per day on this phone.");
+            return;
+        }
+        DictionaryRequests.later(this);
+        TextView notice=text(box,"Queued for the owner · "+term,15,TEAL,true);
+        LinearLayout actions=column(this);
+        box.addView(actions);
+        button(actions,"Undo sharing · 15 seconds",false,()->{
+            boolean cancelled=requests.undo(key,System.currentTimeMillis());
+            notice.setText(cancelled?"Sharing cancelled for this term.":"The undo period has ended.");
+            actions.setVisibility(View.GONE);
+        });
+        main.postDelayed(()->actions.setVisibility(View.GONE),DictionaryRequests.GRACE);
+    }
+
+    private void results() {results(false);}
+    private void results(boolean submitted) {
         if(!"browse".equals(page))return;
         final int token=++generation, first=offset;
         final String q=query, category=filter, initial=letter, mode=list;
         final int limit=first+PAGE;
+        final String session=submitted && fullDictionary() && requests.enabled()?new AccountClient(this).session():"";
         results.removeAllViews();
         text(results,"Looking up terms…",15,MUTED,false);
         io.execute(()->{
@@ -327,6 +429,7 @@ public final class MedicalDictionaryActivity extends Activity {
                         LinearLayout box=card(results);
                         text(box,mode.equals("All")?"No offline matches":"No matching "+mode.toLowerCase(Locale.ROOT)+" terms",18,NAVY,true);
                         caption(box,mode.equals("Saved")?"Tap Save on an entry to keep it here.":"Try another spelling or check your downloaded categories.");
+                        missing(box,submitted,q,mode,category,session);
                         button(box,"Browse all offline terms",false,()->{resetFilters();browse();});
                     } else {
                         label(results,(first+1)+"–"+Math.min(rows.size(),limit)+"    /    "+(q.trim().isEmpty()?mode.toUpperCase(Locale.ROOT):"MATCHES"));

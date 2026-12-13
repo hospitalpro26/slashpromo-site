@@ -503,6 +503,67 @@ async function ownerInsights(req,db,path) {
  return json({member:results[0],sections:await insightsSectionsFor(db,first,id)});
 }
 
+// Dictionary feedback is independent of member insights. Only aggregate terms and
+// coarse dates are retained. Do not log the body or include the term in a URL.
+const dictionaryStates = new Set(["new","planned","added","dismissed"]);
+const dictionaryBlocked = /\b(?:i|im|my|me|we|our|he|she|his|her|you|your|name|patient|patients|doctor|dr|mr|mrs|miss|prof|address|phone|email|contact|cnic|dob|age|aged|years|old|born|mobile|hospital|ward|bed|record|file|id|whatsapp|www|com|https?|gmail|password|secret|token|son|daughter|father|mother|wife|husband|male|female|boy|girl|case|suffering|please|have|has|am|feeling|live|living)\b/;
+function dictionaryTerm(raw) {
+ if(typeof raw!=="string" || raw.length>80 || !/^[A-Za-z '-]+$/.test(raw))return "";
+ const value=raw.trim().toLowerCase().replace(/ +/g," ");
+ if(value.length<3 || value.length>60 || value.split(" ").length>5 ||
+    !/^[a-z]+(?:[ '-][a-z]+)*$/.test(value) || dictionaryBlocked.test(value) || /(.)\1{3}/.test(value))return "";
+ return value;
+}
+async function expireDictionaryRequests(db,now) {
+ await db.batch([
+  db.prepare("DELETE FROM dictionary_request_receipts WHERE expires_day<?").bind(insightsDay(now)),
+  db.prepare("DELETE FROM dictionary_requests WHERE last_day<?").bind(insightsDay(now-89*insightsDayMs))
+ ]);
+}
+async function dictionaryRequests(req,db,path,id) {
+ if(req.method!=="POST")return json({error:"Method not allowed"},405);
+ const bad=()=>json({error:"Invalid dictionary request"},400);
+ if(new URL(req.url).search)return bad();
+ const submit=path==="/v1/dictionary/misses";
+ if(await limited(db,"dict:"+(submit?"add:":"review:")+id,submit?40:180,600))return json({error:"Try again later"},429);
+ const input=await readJson(req,512);
+ const now=Date.now(), today=insightsDay(now);
+ if(submit) {
+  if(!insightsKeys(input,["term","receipt","consent"])||input.consent!=="misses-v1"||
+      typeof input.receipt!=="string"||!uuid.test(input.receipt))return bad();
+  const term=dictionaryTerm(input.term);
+  if(!term)return bad();
+  await expireDictionaryRequests(db,now);
+  const marker=random(16);
+  // A single transaction makes an interrupted upload safe to retry.
+  await db.batch([
+   db.prepare("INSERT INTO dictionary_request_receipts(receipt,marker,expires_day) VALUES (?,?,?) ON CONFLICT(receipt) DO NOTHING")
+    .bind(input.receipt,marker,insightsDay(now+8*insightsDayMs)),
+   db.prepare(`INSERT INTO dictionary_requests(term,last_day)
+    SELECT ?,? WHERE EXISTS(SELECT 1 FROM dictionary_request_receipts WHERE receipt=? AND marker=?)
+    ON CONFLICT(term) DO UPDATE SET reports=reports+1,last_day=max(last_day,excluded.last_day)`)
+    .bind(term,today,input.receipt,marker)
+  ]);
+  return json({accepted:true});
+ }
+ if(!dictionaryStates.has(input?.state))return bad();
+ if(path==="/v1/owner/dictionary/status") {
+  if(!insightsKeys(input,["term","state","from"])||!dictionaryStates.has(input.from)||
+     !dictionaryTerm(input.term)||input.term!==dictionaryTerm(input.term))return bad();
+  const result=await db.prepare("UPDATE dictionary_requests SET state=? WHERE term=? AND state=? AND last_day>=?")
+    .bind(input.state,input.term,input.from,insightsDay(now-89*insightsDayMs)).run();
+  return result.meta.changes?json({updated:true}):json({error:"List changed. Refresh to continue."},409);
+ }
+ if(!insightsKeys(input,["state","offset"])||!Number.isSafeInteger(input.offset)||input.offset<0||input.offset>1000000)return bad();
+ await expireDictionaryRequests(db,now);
+ const totals=await db.prepare("SELECT state,count(*) AS n FROM dictionary_requests GROUP BY state").all();
+ const {results}=await db.prepare(`SELECT term,reports,last_day AS lastDay FROM dictionary_requests
+   WHERE state=? ORDER BY reports DESC,last_day DESC,term LIMIT 30 OFFSET ?`).bind(input.state,input.offset).all();
+ const counts={new:0,planned:0,added:0,dismissed:0};
+ for(const row of totals.results) counts[row.state]=row.n;
+ return json({counts,items:results});
+}
+
 export default {
  async scheduled(event,env,ctx){
   const now=Math.floor(Date.now()/1000);
@@ -513,6 +574,7 @@ export default {
    env.DB.prepare("DELETE FROM google_nonces WHERE expires_at<=?").bind(now)
   ]);
   await clearOldInsights(env.DB);
+  await expireDictionaryRequests(env.DB,Date.now());
  },
  async fetch(req,env,ctx){
  try {
@@ -705,7 +767,9 @@ export default {
   const bookRoute=/^\/v1\/(?:owner\/)?(oxford-clinical|cmdt-2026|davidson-24|toacs-tips|exam-preparation)(?:\/|$)/.exec(path);
   const insightsMember=["/v1/insights","/v1/insights/consent","/v1/insights/sync"].includes(path);
   const insightsOwner=["/v1/owner/insights","/v1/owner/insights/members","/v1/owner/insights/member"].includes(path);
-  if(insightsMember || insightsOwner || mrcp || monitorAccess || messageRoute || ownerAction || mlcRoute || shortCaseRoute || longCaseRoute || bookRoute || ["/v1/me","/v1/logout","/v1/owner/summary","/v1/owner/screenshot-policy"].includes(path)){
+  const dictionaryOwner=path==="/v1/owner/dictionary/list" || path==="/v1/owner/dictionary/status";
+  const dictionaryRoute=dictionaryOwner||path==="/v1/dictionary/misses";
+  if(dictionaryRoute || insightsMember || insightsOwner || mrcp || monitorAccess || messageRoute || ownerAction || mlcRoute || shortCaseRoute || longCaseRoute || bookRoute || ["/v1/me","/v1/logout","/v1/owner/summary","/v1/owner/screenshot-policy"].includes(path)){
    const auth=req.headers.get("Authorization")||"";
    if(!/^Bearer [a-f0-9]{64}$/.test(auth))return json({error:"Unauthorized"},401);
    const hash=await digest(auth.slice(7));
@@ -715,7 +779,7 @@ export default {
     const result=await env.DB.prepare("DELETE FROM sessions WHERE token_hash=? AND (persistent=0 OR device_hash=?)").bind(hash,deviceHash).run();
     return result.meta.changes===1?json({message:"Signed out"}):json({error:"Unauthorized"},401);
    }
-   if(!insightsMember && !insightsOwner && !mrcp && !monitorAccess && !messageRoute && !ownerAction && !mlcRoute && !shortCaseRoute && !longCaseRoute && !bookRoute && path!=="/v1/owner/screenshot-policy" && (!["/v1/me","/v1/owner/summary"].includes(path)||req.method!=="GET"))return json({error:"Not found"},404);
+   if(!dictionaryRoute && !insightsMember && !insightsOwner && !mrcp && !monitorAccess && !messageRoute && !ownerAction && !mlcRoute && !shortCaseRoute && !longCaseRoute && !bookRoute && path!=="/v1/owner/screenshot-policy" && (!["/v1/me","/v1/owner/summary"].includes(path)||req.method!=="GET"))return json({error:"Not found"},404);
    const now=Math.floor(Date.now()/1000);
    const account=await env.DB.prepare("SELECT a.id,a.name,a.email,a.status,a.email_verified_at,a.manual_request,a.trial_until,a.paid_until,s.device_hash,s.persistent FROM membership_accounts a JOIN sessions s ON s.account_id=a.id WHERE s.token_hash=? AND ((s.persistent=0 AND s.expires_at>?) OR (s.persistent=1 AND s.device_hash=?)) AND EXISTS(SELECT 1 FROM devices d WHERE d.account_id=a.id AND d.device_hash=s.device_hash)").bind(hash,now,deviceHash).first();
    if(!account||account.status!=="approved"||(!account.manual_request&&!account.email_verified_at))return json({error:"Unauthorized"},401);
@@ -727,6 +791,11 @@ export default {
    delete account.device_hash;
    delete account.persistent;
    const membership=entitlement(await ownerMembership(env,account));
+   if(dictionaryRoute) {
+    if(!verifiedDevice || (dictionaryOwner && (membership!=="owner" || env.REVIEW_ADMIN_ENABLED!=="true")))
+     return json({error:"Forbidden"},403);
+    return await dictionaryRequests(req,env.DB,path,account.id);
+   }
    if(insightsMember||insightsOwner) {
     if(!verifiedDevice) return json({error:"Verified installation required"},403);
     // Also expire activity in environments without a configured scheduled trigger.

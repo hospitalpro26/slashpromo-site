@@ -56,6 +56,7 @@ final class AccountClient {
   if(!token.matches("[a-f0-9]{64}"))throw new IllegalArgumentException("Invalid session");
   Cipher c=Cipher.getInstance("AES/GCM/NoPadding");c.init(Cipher.ENCRYPT_MODE,key());
   String record=Base64.encodeToString(c.getIV(),Base64.NO_WRAP)+":"+Base64.encodeToString(c.doFinal(token.getBytes(StandardCharsets.UTF_8)),Base64.NO_WRAP);
+  DictionaryRequests.stop(context);
   if(!prefs.edit().putString("session",record).commit())throw new IllegalStateException("Cannot save session");
  }
  synchronized String session() {
@@ -74,7 +75,7 @@ final class AccountClient {
   c.setRequestProperty("X-Slashview-Installation",deviceId());
   return c;
  }
- void clearSession(){OxfordClinicalOffline.mrcp(context,this).revoke();new OxfordClinicalOffline(context,this,BookEdition.EXAM).revoke();prefs.edit().remove("session").apply();new ShortCaseOffline(context,this).revoke();new LongCaseOffline(context,this).revoke();new OxfordClinicalOffline(context,this).revoke();new OxfordClinicalOffline(context,this,BookEdition.CMDT).revoke();new OxfordClinicalOffline(context,this,BookEdition.DAVIDSON).revoke();new OxfordClinicalOffline(context,this,BookEdition.TIPS).revoke();OxfordClinicalOffline.smartMonitor(context,this).revoke();}
+ void clearSession(){DictionaryRequests.stop(context);OxfordClinicalOffline.mrcp(context,this).revoke();new OxfordClinicalOffline(context,this,BookEdition.EXAM).revoke();prefs.edit().remove("session").apply();new ShortCaseOffline(context,this).revoke();new LongCaseOffline(context,this).revoke();new OxfordClinicalOffline(context,this).revoke();new OxfordClinicalOffline(context,this,BookEdition.CMDT).revoke();new OxfordClinicalOffline(context,this,BookEdition.DAVIDSON).revoke();new OxfordClinicalOffline(context,this,BookEdition.TIPS).revoke();OxfordClinicalOffline.smartMonitor(context,this).revoke();}
  static final class Result {
   final int status;final JSONObject body;
   Result(int s,JSONObject b){status=s;body=b;}
@@ -95,6 +96,9 @@ final class AccountClient {
  Result request(String path,JSONObject payload,String token) throws Exception {
   if(!ENABLED)throw new IllegalStateException("Account service is not enabled");
   boolean accountPath=path.matches("/v1/(register|login|me|logout|verification/request|verification/confirm|recovery/request|recovery/confirm|google/nonce|google/login|smart-monitor/access|owner/smart-monitor|owner/summary|owner/approve|owner/devices/reset|owner/registration-policy|registration-policy|owner/screenshot-policy|screenshot-policy)");
+  boolean dictionaryPath=DictionaryRequests.path(path);
+  if(dictionaryPath && (payload==null || token==null || token.isEmpty() || !token.equals(session())))
+   throw new IllegalArgumentException("Invalid dictionary request");
   boolean messagePath=isAllowedMessagePath(path);
   boolean insightsPath=isInsightsPath(path);
   if(insightsPath && ((payload!=null)!=("/v1/insights/sync".equals(path)||"/v1/insights/consent".equals(path))
@@ -103,7 +107,7 @@ final class AccountClient {
   boolean shortCasePath=ShortCaseService.isJsonPath(path);
   boolean longCasePath=LongCaseService.isJsonPath(path);
   boolean oxfordClinicalPath=OxfordClinicalService.isJsonPath(path)||BookEdition.CMDT.allows(path)||BookEdition.DAVIDSON.allows(path)||BookEdition.TIPS.allows(path)||BookEdition.EXAM.allows(path);
-  if(!insightsPath&&!accountPath&&!messagePath&&!mlcPath&&!shortCasePath&&!longCasePath&&!oxfordClinicalPath)throw new IllegalArgumentException("Invalid endpoint");
+  if(!dictionaryPath&&!insightsPath&&!accountPath&&!messagePath&&!mlcPath&&!shortCasePath&&!longCasePath&&!oxfordClinicalPath)throw new IllegalArgumentException("Invalid endpoint");
   int responseLimit=mlcPath||ShortCaseService.TOPICS.equals(path)?1048576:insightsPath||messagePath||shortCasePath||longCasePath||oxfordClinicalPath?262144:65536;
   HttpsURLConnection c=(HttpsURLConnection)new URL(BASE+path).openConnection();
   try{

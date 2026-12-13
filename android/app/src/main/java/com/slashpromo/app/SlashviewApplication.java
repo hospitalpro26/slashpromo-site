@@ -19,6 +19,7 @@ public final class SlashviewApplication extends Application implements Applicati
         @Override public void run() {
             if (started == 0) return;
             sharing.minute();
+            DictionaryRequests.flush(SlashviewApplication.this);
             if (!fetching) {
                 fetching = true;
                 long revision = ScreenshotPolicy.revision();
