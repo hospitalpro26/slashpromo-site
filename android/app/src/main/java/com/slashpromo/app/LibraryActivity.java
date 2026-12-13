@@ -758,6 +758,14 @@ public final class LibraryActivity extends Activity {
         body.addView(heading);
     }
 
+    private static String analyticsSection(ToacsCategory category) {
+        if (category.isTips()) return "tips";
+        if (category.isTuberculosis()) return "tb";
+        if (category.isHepatology()) return "hepatology";
+        if (category == ToacsCategory.CRITERIA) return "criteria";
+        return category.isLongCase() ? "long" : "toacs";
+    }
+
     private void backToPackSection(ToacsCategory category) {
         if (category.isTips()) tipsMenu();
         else if (category.isHepatology()) hepatologyCategory(category);
@@ -797,6 +805,7 @@ public final class LibraryActivity extends Activity {
         try { prepareLibraryLayout(); }
         finally { preparingExamScreen = false; }
         beginExam();
+        StudySharing.section(this, "exam");
         studyBack = this::home;
         ExamMenuView menu = new ExamMenuView(this, studyBack);
         body = menu.content;
@@ -814,6 +823,7 @@ public final class LibraryActivity extends Activity {
     private void clinicalMenu() {
         if (!requireExam(this::clinicalMenu)) return;
         examScreen("FCPS-II Clinical", "Back to Exam", this::examMenu);
+        StudySharing.section(this, "long");
         studyDownloadAction("Download latest FCPS-II Clinical material", true, true);
         studyDownloadAction("Download all FCPS-II Clinical material", false, true);
         button("Section A", this::longCasesMenu);
@@ -823,6 +833,7 @@ public final class LibraryActivity extends Activity {
     private void longCasesMenu() {
         if (!requireExam(this::longCasesMenu)) return;
         examScreen("Section A · Long Cases", "Back to FCPS-II Clinical", this::clinicalMenu);
+        StudySharing.section(this, "long");
         body.addView(label("Original practice cases · pending clinical review", 15));
         ToacsPackStore store = new ToacsPackStore(this);
         addToacsCard(store, ToacsCategory.CLINICAL_CARDIO);
@@ -832,6 +843,7 @@ public final class LibraryActivity extends Activity {
     private void sectionBMenu() {
         if (!requireExam(this::sectionBMenu)) return;
         examScreen("Section B · Long Cases", "Back to FCPS-II Clinical", this::clinicalMenu);
+        StudySharing.section(this, "long");
         menuCard("Respiratory System", "Long cases · history, examination and original viva questions",
                 this::respiratorySectionBMenu, true);
     }
@@ -839,6 +851,7 @@ public final class LibraryActivity extends Activity {
     private void respiratorySectionBMenu() {
         if (!requireExam(this::respiratorySectionBMenu)) return;
         examScreen("Section B · Respiratory System", "Back to Section B", this::sectionBMenu);
+        StudySharing.section(this, "long");
         body.addView(label("Read the history and answer each question before revealing the answer.", 16));
         addToacsCard(new ToacsPackStore(this), ToacsCategory.CLINICAL_RESP_SECTION_B);
         int screen = generation;
@@ -859,6 +872,7 @@ public final class LibraryActivity extends Activity {
         String section = hepatology ? "Hepatology" : clinical ? "FCPS-II Clinical" : "FCPS II TOACS";
         Runnable openSection = hepatology ? this::hepatologyDownloads : clinical ? this::clinicalMenu : this::toacsMenu;
         examScreen((latestOnly ? "Latest " : "All ") + section + " material", "Back to " + section, openSection);
+        StudySharing.section(this, hepatology ? "hepatology" : clinical ? "long" : "toacs");
         int screen = generation;
         TextView status = label("Checking published study packs…", 16);
         body.addView(status);
@@ -1016,6 +1030,7 @@ public final class LibraryActivity extends Activity {
     private void toacsMenu() {
         if (!requireExam(this::toacsMenu)) return;
         examScreen("FCPS II TOACS", "Back to Exam", this::examMenu);
+        StudySharing.section(this, "toacs");
         addResumeStation();
         studyDownloadAction("Download latest Part II material", true, false);
         studyDownloadAction("Download all FCPS-II TOACS material", false, false);
@@ -1058,6 +1073,7 @@ public final class LibraryActivity extends Activity {
     private void ctMenu() {
         if (!requireExam(this::ctMenu)) return;
         examScreen("CT scans", "Back to FCPS II TOACS", this::toacsMenu);
+        StudySharing.section(this, "toacs");
         ToacsPackStore store = new ToacsPackStore(this);
         for (ToacsCategory category : ToacsCategory.values())
             if (category.isCt()) addToacsCard(store, category);
@@ -1066,6 +1082,7 @@ public final class LibraryActivity extends Activity {
     private void mriMenu() {
         if (!requireExam(this::mriMenu)) return;
         examScreen("MRI", "Back to FCPS II TOACS", this::toacsMenu);
+        StudySharing.section(this, "toacs");
         ToacsPackStore store = new ToacsPackStore(this);
         addToacsCard(store, ToacsCategory.SPINEMRI);
         addToacsCard(store, ToacsCategory.BRAINMRI);
@@ -1074,6 +1091,7 @@ public final class LibraryActivity extends Activity {
     private void xrayMenu() {
         if (!requireExam(this::xrayMenu)) return;
         examScreen("X-rays", "Back to FCPS II TOACS", this::toacsMenu);
+        StudySharing.section(this, "toacs");
         ToacsPackStore store = new ToacsPackStore(this);
         addToacsCard(store, ToacsCategory.XRAY);
         addToacsCard(store, ToacsCategory.SKULL);
@@ -1131,6 +1149,7 @@ public final class LibraryActivity extends Activity {
         if (!requireExam(() -> toacsCategory(category, checkLatest))) return;
         if (category.isTips()) { launchTips(category, null, 0, "download"); return; }
         examScreen(category.title, packSectionLabel(category), () -> backToPackSection(category));
+        StudySharing.section(this, analyticsSection(category));
         int screen = generation;
         TextView catalogNotice = label(studyCatalogCheckedAt > 0
                 ? "Published material checked during this session." : "Check for new stations without removing your download.", 15);
@@ -1335,6 +1354,7 @@ public final class LibraryActivity extends Activity {
     private void hepatologyMenu() {
         if (!requireExam(this::hepatologyMenu)) return;
         examScreen("Hepatology", "Back to Exam", this::examMenu);
+        StudySharing.section(this, "hepatology");
         hepatologyHero("Understand. Recall. Apply.", "25 core areas · 175 study cards & recall games · 725 unique MCQs");
         body.addView(label("Study by topic, practise with explanations, or test yourself across the whole subject.", 16));
         button("Manage downloads", this::hepatologyDownloads);
@@ -1372,6 +1392,7 @@ public final class LibraryActivity extends Activity {
     private void hepatologyGuidelines() {
         if (!requireExam(this::hepatologyGuidelines)) return;
         examScreen("Guideline desk", "Back to Hepatology", this::hepatologyMenu);
+        StudySharing.section(this, "hepatology");
         hepatologyHero("Know the recommendation", "Sources and editions checked 1 December 2026");
         body.addView(label("International guidance is labelled by source. Drug approval, dose and access can differ by country. Each card links its references.", 16));
         for (ToacsCategory category : hepatologyCategories()) if (category != ToacsCategory.HEPMIXED)
@@ -1381,6 +1402,7 @@ public final class LibraryActivity extends Activity {
     private void hepatologyDownloads() {
         if (!requireExam(this::hepatologyDownloads)) return;
         examScreen("Manage Hepatology downloads", "Back to Hepatology", this::hepatologyMenu);
+        StudySharing.section(this, "hepatology");
         body.addView(label("Each topic includes its reading cards, games and MCQs. App updates do not download study material. Removing a pack keeps bookmarks and progress.", 16));
         button("Download all Hepatology material", () -> bulkStudyMenu(false, false, true));
         button("Update my downloaded Hepatology packs", () -> bulkStudyMenu(true, false, true));
@@ -1394,6 +1416,7 @@ public final class LibraryActivity extends Activity {
     private void hepatologyCategory(ToacsCategory category) {
         if (!requireExam(() -> hepatologyCategory(category))) return;
         examScreen(category.title, "Back to Hepatology", this::hepatologyMenu);
+        StudySharing.section(this, analyticsSection(category));
         boolean mixed = category == ToacsCategory.HEPMIXED;
         hepatologyHero(category.title, mixed ? "100-question mixed revision · Drawn from the topic banks"
                 : "Read the approach. Recall the facts. Apply them in MCQs.");
@@ -1471,6 +1494,7 @@ public final class LibraryActivity extends Activity {
         if (!requireExam(() -> hepatologyList(category, mode))) return;
         if (!new ToacsPackStore(this).hasInstalledFiles(category)) { toacsCategory(category); return; }
         examScreen(category.title, "Back to topic hub", () -> hepatologyCategory(category));
+        StudySharing.section(this, analyticsSection(category));
         String caption = "games".equals(mode) ? "Recall games" : "wrong".equals(mode) ? "Incorrect answers"
                 : "unanswered".equals(mode) ? "Unanswered MCQs" : "mcq".equals(mode) ? "MCQ practice"
                 : "guidelines".equals(mode) ? "Guidelines" : "pregnancy".equals(mode) ? "Pregnancy" : "Study topics";
@@ -1523,6 +1547,7 @@ public final class LibraryActivity extends Activity {
     private void tuberculosisMenu() {
         if (!requireExam(this::tuberculosisMenu)) return;
         examScreen("Tuberculosis", "Back to Exam", this::examMenu);
+        StudySharing.section(this, "tb");
         body.addView(label("Learn · Recall · Practise", 18));
         body.addView(label("Download each section when you need it. Study material stays separate from app updates.", 16));
         button("Manage TB downloads", this::tbDownloads);
@@ -1546,6 +1571,7 @@ public final class LibraryActivity extends Activity {
     private void tbDownloads() {
         if (!requireExam(this::tbDownloads)) return;
         examScreen("Manage TB downloads", "Back to Tuberculosis", this::tuberculosisMenu);
+        StudySharing.section(this, "tb");
         body.addView(label("Download, update, retry or remove each section independently. Removing material keeps revision progress and bookmarks.", 16));
         for (ToacsCategory category : tbCategories()) button(category.title, () -> toacsCategory(category));
     }
@@ -1572,6 +1598,7 @@ public final class LibraryActivity extends Activity {
         if (!requireExam(() -> tbSection(category))) return;
         if (!new ToacsPackStore(this).hasInstalledFiles(category)) { toacsCategory(category); return; }
         examScreen(category.title, "Back to Tuberculosis", this::tuberculosisMenu);
+        StudySharing.section(this, analyticsSection(category));
         button("Manage download / check updates", () -> toacsCategory(category));
         try {
             java.util.List<org.json.JSONObject> cards = tbCards(category);
@@ -1641,6 +1668,7 @@ public final class LibraryActivity extends Activity {
         org.json.JSONObject card = cards.get(index); String id = card.optString("id");
         prefs().edit().putString(learningPrefix(category) + "resume.category", category.id).putString(learningPrefix(category) + "resume.id", id).putString(learningPrefix(category) + "resume.mode", mode).apply();
         examScreen(card.optString("title", "Study practice"), "Back to " + category.title, () -> learningList(category, mode));
+        StudySharing.section(this, analyticsSection(category));
         body.addView(label((index + 1) + " of " + cards.size() + " · " + card.optString("system"), 15));
         if (index > 0) button("Previous", () -> tbItem(category, cards, index - 1, mode));
         if (index + 1 < cards.size()) button("Next", () -> tbItem(category, cards, index + 1, mode));
@@ -1683,6 +1711,7 @@ public final class LibraryActivity extends Activity {
                 View selected = choices.findViewById(choices.getCheckedRadioButtonId());
                 if (selected == null) { feedback.setText("Select one answer first."); return; }
                 boolean right = options.get((Integer) selected.getTag()).optBoolean("correct");
+                StudySharing.answer(this, analyticsSection(category), right);
                 String answer = ""; for (org.json.JSONObject option : options) if (option.optBoolean("correct")) answer = option.optString("text");
                 feedback.setText((right ? "Correct. " : "Not quite. ") + "Answer: " + answer + "\n\n" + card.optString("explanation"));
                 prefs().edit().putInt(learningPrefix(category) + "result." + id, right ? 1 : 0).apply();
@@ -1700,6 +1729,7 @@ public final class LibraryActivity extends Activity {
             }
             if (card.has("challenge")) button("Play recall challenge", () -> {
                 examScreen(card.optString("title"), "Back to topic", () -> tbItem(category, cards, index, mode));
+                StudySharing.section(this, analyticsSection(category));
                 showCriteriaChallenge(card.optJSONArray("challenge"), card, () -> tbItem(category, cards, index, mode));
             });
         }
@@ -1710,6 +1740,7 @@ public final class LibraryActivity extends Activity {
     private void diagnosticCriteria() {
         if (!requireExam(this::diagnosticCriteria)) return;
         examScreen("Diagnostic Criteria", "Back to Exam", this::examMenu);
+        StudySharing.section(this, "criteria");
         ToacsCategory category = ToacsCategory.CRITERIA;
         if (!new ToacsPackStore(this).hasInstalledFiles(category)) {
             body.addView(label("Download the criteria cards to study them offline.", 16));
@@ -1737,6 +1768,7 @@ public final class LibraryActivity extends Activity {
     private void showCriteriaSystem(String title, java.util.List<org.json.JSONObject> cards) {
         if (!requireExam(() -> showCriteriaSystem(title, cards))) return;
         examScreen(title, "Back to Diagnostic Criteria", this::diagnosticCriteria);
+        StudySharing.section(this, "criteria");
         for (org.json.JSONObject card : cards) {
             menuCard(card.optString("scenario"), card.optString("basis"),
                     () -> showCriteriaCard(title, cards, card), true);
@@ -1751,6 +1783,7 @@ public final class LibraryActivity extends Activity {
                                   org.json.JSONObject card, boolean playing) {
         if (!requireExam(this::diagnosticCriteria)) return;
         examScreen(card.optString("scenario"), "Back to " + system, () -> showCriteriaSystem(system, cards));
+        StudySharing.section(this, "criteria");
         org.json.JSONArray options = card.optJSONArray("challenge");
         if (options != null && options.length() > 0) {
             LinearLayout modes = new LinearLayout(this);
@@ -1940,6 +1973,7 @@ public final class LibraryActivity extends Activity {
         ToacsCategory category = ToacsCategory.fromId(section);
         if (category.isTips()) { tipsSystem(category); return; }
         examScreen(category.title, packSectionLabel(category), () -> backToPackSection(category));
+        StudySharing.section(this, analyticsSection(category));
         button("Manage " + category.title + " download", () -> toacsCategory(category));
         org.json.JSONArray stations;
         try {
@@ -1978,6 +2012,7 @@ public final class LibraryActivity extends Activity {
         if (category.isTips()) { openTipsStation(category, number, station, stage); return; }
         examScreen((category.isLongCase() ? "Case " : "Station ") + (number + 1) + " of " + stations.length(),
                 packSectionLabel(category), () -> backToPackSection(category));
+        StudySharing.section(this, analyticsSection(category));
         if (!category.isLongCase()) {
             button("View additional questions", () -> showAdditionalQuestions(station));
             org.json.JSONObject management = station.optJSONObject(
@@ -2390,6 +2425,7 @@ public final class LibraryActivity extends Activity {
             if (stage + 1 < stageCount) {
                 stationPrompt(section, number, station, stage + 1);
             } else {
+                StudySharing.complete(this, analyticsSection(category));
                 if (!section.equals("mixed")) {
                     org.json.JSONArray points = station.optJSONArray("learningPoints");
                     String creditKey = category.imageCreditKey();
@@ -2632,7 +2668,8 @@ public final class LibraryActivity extends Activity {
         root.requestApplyInsets();
     }
     private void prepareLibraryLayout() {
-        if (preparingExamScreen) dismissExamDialogs(); else leaveExam();
+        if (preparingExamScreen) dismissExamDialogs();
+        else { StudySharing.section(this, ""); leaveExam(); }
         activeTipsSection = activeTipsStation = null;
         if (tipsOriginalReader != null) { tipsOriginalReader.dismiss(); tipsOriginalReader = null; }
         homeDashboard = null;
@@ -2681,6 +2718,11 @@ public final class LibraryActivity extends Activity {
         share.putExtra(Intent.EXTRA_TEXT, "Slashview for Android\n"
                 + "https://github.com/hospitalpro26/slashpromo-site/releases/latest");
         startActivity(Intent.createChooser(share, "Share Slashview with friends"));
+    }
+
+    boolean isStudySharingHome() {
+        return homeDashboard != null && studyBack == null && !busy && !fullscreen
+                && !isFinishing() && !isDestroyed() && hasWindowFocus() && pendingUpdateNotice == null;
     }
 
     private void home(){

@@ -103,6 +103,7 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
     }
 
     @Override void clearExamState() {
+        StudySharing.section(this, "");
         if (reader != null && chapter != null) rememberPlace();
         timer.removeCallbacksAndMessages(null);
         approvedAccount = approvedSession = returningSession = "";
@@ -131,6 +132,7 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
         if (!"approved".equals(status) || (!approvedAccount.isEmpty() && !approvedAccount.equals(accountId))) resetNavigation();
         approvedAccount = "approved".equals(status) && accountId.matches("[a-f0-9]{32}") ? accountId : "";
         approvedSession = approvedAccount.isEmpty() ? "" : client.session();
+        StudySharing.section(this, approvedAccount.isEmpty() ? "" : "short");
         if (!"approved".equals(status) || !returningSession.equals(client.session())) pausedPlace = null;
         if (!"approved".equals(status)) {
             LinearLayout card = OwnerUi.card(body);

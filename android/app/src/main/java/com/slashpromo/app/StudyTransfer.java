@@ -237,7 +237,15 @@ public final class StudyTransfer extends JobService {
         main.post(()->{
             if(running.get(job.getJobId())!=self)return;
             running.remove(job.getJobId());
-            if(valid(info))stage(job,finalStage,end);
+            if(valid(info)) {
+                stage(job,finalStage,end);
+                if(k != Kind.UPDATE && (finalStage == DownloadProgress.Stage.READY ||
+                        finalStage == DownloadProgress.Stage.SAVED || finalStage == DownloadProgress.Stage.ERROR)) {
+                    String section = k == Kind.SHORT ? "short" : k == Kind.LONG ? "long"
+                            : k == Kind.OXFORD ? "oxford" : k == Kind.DAVIDSON ? "davidson" : "cmdt";
+                    StudySharing.download(this, section, finalStage != DownloadProgress.Stage.ERROR, account);
+                }
+            }
             jobFinished(job,again);
         });
     }

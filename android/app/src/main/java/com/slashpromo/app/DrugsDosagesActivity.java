@@ -45,6 +45,7 @@ public final class DrugsDosagesActivity extends Activity {
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        StudySharing.section(this, "drugs");
         ScreenshotPolicy.apply(this, getWindow());
         preferences = getSharedPreferences("drug-reference", MODE_PRIVATE);
         root = OwnerUi.column(this);

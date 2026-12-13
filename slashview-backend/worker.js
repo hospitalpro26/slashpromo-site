@@ -44,13 +44,17 @@ async function ownerMembership(env,account){
 async function createSession(env,account,deviceId,installation){
  if(typeof deviceId!=="string"||!/^[a-f0-9]{64}$/.test(deviceId))return json({error:"Installation identifier required"},400);
  const device=await digest(deviceId), token=random(32), hash=await digest(token), expires=Math.floor(Date.now()/1000)+86400;
- const persistent=installation===deviceId?1:0;
+ const persistent=installation===deviceId?1:0, loginAt=new Date().toISOString();
  const results=await env.DB.batch([
   env.DB.prepare("INSERT INTO devices(account_id,device_hash,created_at) SELECT ?,?,? WHERE EXISTS(SELECT 1 FROM accounts WHERE id=? AND status='approved') AND ((SELECT COUNT(*) FROM devices WHERE account_id=?)<2 OR EXISTS(SELECT 1 FROM devices WHERE account_id=? AND device_hash=?)) ON CONFLICT(account_id,device_hash) DO NOTHING").bind(account.id,device,new Date().toISOString(),account.id,account.id,account.id,device),
   env.DB.prepare("DELETE FROM sessions WHERE account_id=? AND device_hash=?").bind(account.id,device),
   env.DB.prepare("INSERT INTO sessions(token_hash,account_id,expires_at,device_hash,persistent) SELECT ?,?,?,?,? WHERE EXISTS(SELECT 1 FROM devices WHERE account_id=? AND device_hash=?) AND EXISTS(SELECT 1 FROM membership_accounts WHERE id=? AND status='approved' AND eligible_for_approval=1)").bind(hash,account.id,expires,device,persistent,account.id,device,account.id)
  ]);
  if(results[2].meta.changes!==1)return json({error:"Device limit reached or account unavailable"},403);
+ // Optional reporting must never make a successful login fail.
+ try {
+  await env.DB.prepare("UPDATE insights_preferences SET last_login=max(coalesce(last_login,''),?) WHERE account_id=? AND enabled_at<=? AND mode IN ('basic','study')").bind(loginAt,account.id,loginAt).run();
+ } catch { /* Preserve the session if reporting is temporarily unavailable. */ }
  return json({token,expires_at:persistent?null:expires});
 }
 async function readJson(req,max=4096){
@@ -310,6 +314,195 @@ async function smartMonitorPolicy(db) {
  const row=await db.prepare("SELECT enabled,lab_enabled FROM smart_monitor_policy WHERE id=1").first();
  return {enabled:row?.enabled===1,labEnabled:row?.lab_enabled===1};
 }
+// Slashview only. Store account-scoped deltas for the current sharing revision.
+// Timestamps are UTC. Calendar windows use Pakistan time (UTC+05:00).
+const insightsDayMs = 86400000;
+const insightsDay = ms => new Date(ms+5*3600000).toISOString().slice(0,10);
+const insightsSections = new Set([
+ "app","mrcp","cmdt","toacs","tips","short","long","davidson","oxford","tb","hepatology",
+ "criteria","drugs","reader","exam","mrcp-haem","mrcp-emerg","mrcp-neph","mrcp-pulm","mrcp-endo",
+ "mrcp-gastro","mrcp-hep","mrcp-neuro","mrcp-cardio","mrcp-rheum"
+]);
+const insightsCounters = ["seconds","opens","attempts","correct","completed","downloads","failures"];
+function insightsKeys(object,keys) {
+ return object && typeof object==="object" && !Array.isArray(object) &&
+  Object.keys(object).length===keys.length && keys.every(k=>Object.hasOwn(object,k));
+}
+function insightsPreference(id,row) {
+ return {accountId:id,mode:row?.mode||"off",revision:row?.revision||0};
+}
+async function readInsights(db,id) {
+ return db.prepare("SELECT mode,revision,enabled_at FROM insights_preferences WHERE account_id=?").bind(id).first();
+}
+const insightsCleaned=new WeakMap();
+async function clearOldInsights(db) {
+ const first=insightsDay(Date.now()-89*insightsDayMs);
+ const since=first+"T00:00:00.000+05:00";
+ const cutoff=new Date(since).toISOString();
+ await db.batch([
+  db.prepare("DELETE FROM insights_daily WHERE day<?").bind(first),
+  db.prepare("DELETE FROM insights_receipts WHERE day<?").bind(first),
+  db.prepare("UPDATE insights_preferences SET last_login=NULL WHERE last_login<?").bind(cutoff),
+  db.prepare("UPDATE insights_preferences SET last_active=NULL WHERE last_active<?").bind(cutoff),
+  db.prepare("UPDATE insights_preferences SET last_sync=NULL, version=NULL WHERE last_sync<?").bind(cutoff)
+ ]);
+ insightsCleaned.set(db,first);
+}
+async function insightsConsent(db,id,mode,revision) {
+ const enabled = mode==="off" ? null : new Date().toISOString();
+ // Only the first revision may create a preference. Wipe counters and receipts when
+ // changing scopes, without ever wiping a newer revision on stale-device retries.
+ const statement = revision===0
+  ? db.prepare("INSERT INTO insights_preferences(account_id,mode,revision,enabled_at) VALUES (?,?,1,?) ON CONFLICT(account_id) DO NOTHING").bind(id,mode,enabled)
+  : db.prepare(`UPDATE insights_preferences SET mode=?, revision=revision+1, enabled_at=?,
+     last_login=NULL, last_active=NULL, last_sync=NULL, version=NULL WHERE account_id=? AND revision=?`).bind(mode,enabled,id,revision);
+ const result=await db.batch([
+  statement,
+  db.prepare("DELETE FROM insights_daily WHERE account_id=? AND revision < (SELECT revision FROM insights_preferences WHERE account_id=?)").bind(id,id),
+  db.prepare("DELETE FROM insights_receipts WHERE account_id=? AND revision < (SELECT revision FROM insights_preferences WHERE account_id=?)").bind(id,id)
+ ]);
+ if(!result[0].meta.changes) return json(insightsPreference(id,await readInsights(db,id)),409);
+ return json({accountId:id,mode,revision:revision+1});
+}
+function validInsightsRow(row,first,today,mode) {
+ if(!insightsKeys(row,["day","section",...insightsCounters]) || !insightsSections.has(row.section)) return false;
+ if(typeof row.day!=="string" || !/^\d{4}-\d{2}-\d{2}$/.test(row.day) || row.day<first || row.day>today ||
+    !Number.isFinite(Date.parse(row.day)) || insightsDay(Date.parse(row.day))!==row.day) return false;
+ if(!insightsCounters.every(k=>Number.isSafeInteger(row[k]) && row[k]>=0 && row[k]<=86400) || row.correct>row.attempts) return false;
+ if(row.section==="app") return insightsCounters.slice(2).every(k=>row[k]===0);
+ return mode==="study";
+}
+async function insightsSync(db,id,current,input) {
+ const {batch,version,rows,revision,lastActive}=input;
+ const now=Date.now(), stamp=new Date(now).toISOString(), today=insightsDay(now);
+ const first=insightsDay(Math.max(now-89*insightsDayMs, Date.parse(current.enabled_at)-300000));
+ const time=Date.parse(lastActive);
+ if(typeof batch!=="string" || !/^[a-f0-9]{32}$/.test(batch) || !Number.isSafeInteger(version) || version<1 || version>2147483647 ||
+    typeof lastActive!=="string" || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/.test(lastActive) ||
+    !Number.isFinite(time) || time>now+300000 || insightsDay(time)<first ||
+    !Array.isArray(rows) || rows.length>50 || rows.some(row=>!validInsightsRow(row,first,today,current.mode)))
+  return json({error:"Invalid activity summary"},400);
+ const active=new Date(Math.min(time,now)).toISOString(), marker=random(16);
+ // A heartbeat counts as active even if the client has no completed foreground seconds yet.
+ const totals=rows.concat({day:insightsDay(Math.min(time,now)),section:"app",seconds:0,opens:0,attempts:0,correct:0,completed:0,downloads:0,failures:0});
+ // Each SQL statement also checks the revision or a one-use receipt marker in this
+ // transaction. A concurrent withdrawal cannot resurrect data, even on offline replay.
+ const receipt="EXISTS (SELECT 1 FROM insights_receipts WHERE account_id=? AND batch=? AND marker=?)";
+ const result=await db.batch([
+  db.prepare(`INSERT INTO insights_receipts(account_id,revision,batch,marker,day)
+    SELECT account_id,revision,?,?,? FROM insights_preferences WHERE account_id=? AND revision=? AND mode=?
+    ON CONFLICT(account_id,batch) DO NOTHING`).bind(batch,marker,today,id,revision,current.mode),
+  db.prepare(`INSERT INTO insights_daily(account_id,revision,day,section,seconds,opens,attempts,correct,completed,downloads,failures)
+   SELECT ?,?,json_extract(value,'$.day'),json_extract(value,'$.section'),json_extract(value,'$.seconds'),
+    json_extract(value,'$.opens'),json_extract(value,'$.attempts'),json_extract(value,'$.correct'),
+    json_extract(value,'$.completed'),json_extract(value,'$.downloads'),json_extract(value,'$.failures')
+   FROM json_each(?) WHERE ${receipt}
+   ON CONFLICT(account_id,day,section) DO UPDATE SET seconds=seconds+excluded.seconds, opens=opens+excluded.opens,
+    attempts=attempts+excluded.attempts,correct=correct+excluded.correct,completed=completed+excluded.completed,
+    downloads=downloads+excluded.downloads,failures=failures+excluded.failures`).bind(id,revision,JSON.stringify(totals),id,batch,marker),
+  db.prepare(`UPDATE insights_preferences SET version=CASE WHEN last_active IS NULL OR last_active<=? THEN ? ELSE version END,
+    last_active=max(coalesce(last_active,''),?), last_sync=max(coalesce(last_sync,''),?)
+    WHERE account_id=? AND revision=? AND ${receipt}`).bind(active,version,active,stamp,id,revision,id,batch,marker)
+ ]);
+ if(!result[0].meta.changes) {
+  const latest=insightsPreference(id,await readInsights(db,id));
+  if(latest.revision!==revision) return json(latest,409);
+ }
+ return json({ok:true});
+}
+async function memberInsights(req,db,id,path,membership) {
+ if(new URL(req.url).search) return json({error:"Unexpected parameters"},400);
+ if(path==="/v1/insights") {
+  if(req.method!=="GET") return json({error:"Method not allowed"},405);
+  return json(insightsPreference(id,await readInsights(db,id)));
+ }
+ if(req.method!=="POST") return json({error:"Method not allowed"},405);
+ const consent=path==="/v1/insights/consent";
+ if(await limited(db,"insights:"+(consent?"consent:":"sync:")+id,consent?30:150,600)) return json({error:"Try again later"},429);
+ const input=await readJson(req,consent?512:16384);
+ if(!insightsKeys(input,consent?["accountId","revision","mode"]:["accountId","revision","batch","lastActive","version","rows"]) ||
+    !Number.isSafeInteger(input.revision) || input.revision<0 ||
+    (consent && !["off","basic","study"].includes(input.mode))) return json({error:"Invalid sharing request"},400);
+ if(input.accountId!==id) return json({error:"Account changed"},403);
+ const row=await readInsights(db,id), current=insightsPreference(id,row);
+ if(current.revision!==input.revision || (!consent && current.mode==="off")) return json(current,409);
+ // A signed-in member can always withdraw, including after a trial ends.
+ if(membership==="expired" && (!consent || input.mode!=="off")) return json({error:"Membership expired"},403);
+ if(consent) return current.mode===input.mode ? json(current) : insightsConsent(db,id,input.mode,current.revision);
+ return insightsSync(db,id,row,input);
+}
+const insightsTotals = `
+ COALESCE(SUM(CASE WHEN d.section='app' THEN d.seconds ELSE 0 END),0) AS seconds,
+ COALESCE(SUM(CASE WHEN d.section='app' THEN d.opens ELSE 0 END),0) AS opens,
+ COALESCE(SUM(d.attempts),0) AS attempts, COALESCE(SUM(d.correct),0) AS correct,
+ COALESCE(SUM(d.completed),0) AS completed, COALESCE(SUM(d.downloads),0) AS downloads,
+ COALESCE(SUM(d.failures),0) AS failures`;
+async function insightsSectionsFor(db,first,id) {
+ const query=`SELECT section, COUNT(DISTINCT account_id) AS members,
+   SUM(seconds) AS seconds, SUM(opens) AS opens, SUM(attempts) AS attempts, SUM(correct) AS correct,
+   SUM(completed) AS completed, SUM(downloads) AS downloads, SUM(failures) AS failures
+   FROM insights_daily WHERE day>=? AND section!='app' ${id?"AND account_id=?":""}
+   GROUP BY section ORDER BY seconds DESC,opens DESC,section`;
+ return (await db.prepare(query).bind(...(id?[first,id]:[first])).all()).results;
+}
+async function insightsOverview(db,days,first,cutoff,now) {
+ const [counts,totals,active,registrations,usage,sections,cities,builds]=await Promise.all([
+  db.prepare(`SELECT COUNT(*) AS total, COUNT(CASE WHEN p.mode IN ('basic','study') THEN 1 END) AS sharing,
+    COUNT(CASE WHEN p.mode='study' THEN 1 END) AS study, COUNT(CASE WHEN p.last_active>=? THEN 1 END) AS recent
+    FROM accounts a LEFT JOIN insights_preferences p ON p.account_id=a.id`).bind(new Date(now-300000).toISOString()).first(),
+  db.prepare("SELECT "+insightsTotals+" FROM insights_daily d WHERE d.day>=?").bind(first).first(),
+  db.prepare(`SELECT COUNT(*) AS active, COUNT(CASE WHEN n>=2 THEN 1 END) AS returningMembers
+    FROM (SELECT account_id, COUNT(DISTINCT day) AS n FROM insights_daily WHERE day>=? GROUP BY account_id)`).bind(first).first(),
+  db.prepare("SELECT date(created_at,'+5 hours') AS day, COUNT(*) AS newMembers FROM accounts WHERE date(created_at,'+5 hours')>=? GROUP BY day").bind(first).all(),
+  db.prepare(`SELECT day, COUNT(DISTINCT account_id) AS active, SUM(CASE WHEN section='app' THEN seconds ELSE 0 END) AS seconds,
+    SUM(attempts) AS attempts FROM insights_daily WHERE day>=? GROUP BY day`).bind(first).all(),
+  insightsSectionsFor(db,first),
+  db.prepare(`SELECT trim(city) AS city, COUNT(*) AS members FROM account_profiles WHERE length(trim(city))>0
+    GROUP BY trim(city) COLLATE NOCASE ORDER BY members DESC,city LIMIT 20`).all(),
+  db.prepare(`SELECT version, COUNT(*) AS members FROM insights_preferences WHERE last_sync>=? AND version IS NOT NULL
+    GROUP BY version ORDER BY members DESC,version DESC LIMIT 20`).bind(cutoff).all()
+ ]);
+ const daily=Array.from({length:days},(_,i)=>{
+  const day=insightsDay(now-(days-i-1)*insightsDayMs);
+  return {day,active:0,seconds:0,attempts:0,newMembers:0,...registrations.results.find(r=>r.day===day),...usage.results.find(r=>r.day===day)};
+ });
+ return json({days,...counts,...totals,active:active.active,returning:active.returningMembers,
+  daily,sections,cities:cities.results,builds:builds.results});
+}
+async function ownerInsights(req,db,path) {
+ if(req.method!=="GET") return json({error:"Method not allowed"},405);
+ const params=new URL(req.url).searchParams;
+ const detail=path==="/v1/owner/insights/member", list=path==="/v1/owner/insights/members";
+ const allowed=detail?["days","id"]:list?["days","q","after"]:["days"];
+ const invalid=()=>json({error:"Invalid insights filter"},400);
+ if([...params.keys()].some(k=>!allowed.includes(k)||params.getAll(k).length!==1) ||
+    !["1","7","30","90"].includes(params.get("days"))) return invalid();
+ const days=Number(params.get("days")), now=Date.now(), first=insightsDay(now-(days-1)*insightsDayMs);
+ const cutoff=new Date(insightsDay(now-89*insightsDayMs)+"T00:00:00.000+05:00").toISOString();
+ if(!detail&&!list) return insightsOverview(db,days,first,cutoff,now);
+ const q=(params.get("q")||"").trim(), after=params.get("after")||"", id=params.get("id")||"";
+ const validId=/^[a-f0-9]{32}$/;
+ if(q.length>100 || (after&&!validId.test(after)) || (detail&&!validId.test(id))) return invalid();
+ // Page by opaque account ID, then join only that page's totals. Never expose
+ // contact details, installation hashes, session material or raw answers here.
+ const sql=`WITH page AS (SELECT a.id,a.name,p.city,a.status,strftime('%Y-%m-%dT%H:%M:%fZ',a.created_at) AS registered
+  FROM accounts a LEFT JOIN account_profiles p ON p.account_id=a.id
+  WHERE ${detail?"a.id=?":"a.id>? AND (?='' OR instr(lower(a.name),lower(?))>0 OR instr(lower(p.city),lower(?))>0)"}
+  ORDER BY a.id LIMIT 51)
+  SELECT a.*, COALESCE(s.mode,'off') AS mode,
+   CASE WHEN s.last_login>=? THEN s.last_login END AS lastLogin,
+   CASE WHEN s.last_active>=? THEN s.last_active END AS lastActive,
+   CASE WHEN s.last_sync>=? THEN s.last_sync END AS lastSync,
+   CASE WHEN s.last_sync>=? THEN s.version END AS version, ${insightsTotals}
+  FROM page a LEFT JOIN insights_preferences s ON s.account_id=a.id
+  LEFT JOIN insights_daily d ON d.account_id=a.id AND d.day>=?
+  GROUP BY a.id ORDER BY a.id`;
+ const {results}=await db.prepare(sql).bind(...(detail?[id]:[after,q,q,q]),cutoff,cutoff,cutoff,cutoff,first).all();
+ if(list) return json({members:results.slice(0,50),next:results.length>50?results[49].id:null});
+ if(!results.length) return json({error:"Member not found"},404);
+ return json({member:results[0],sections:await insightsSectionsFor(db,first,id)});
+}
+
 export default {
  async scheduled(event,env,ctx){
   const now=Math.floor(Date.now()/1000);
@@ -319,6 +512,7 @@ export default {
    env.DB.prepare("DELETE FROM account_tokens WHERE expires_at<=?").bind(now),
    env.DB.prepare("DELETE FROM google_nonces WHERE expires_at<=?").bind(now)
   ]);
+  await clearOldInsights(env.DB);
  },
  async fetch(req,env,ctx){
  try {
@@ -509,7 +703,9 @@ export default {
   const shortCaseRoute=path.startsWith("/v1/short-cases/")||path==="/v1/owner/short-cases"||path.startsWith("/v1/owner/short-cases/");
   const longCaseRoute=path.startsWith("/v1/long-cases/")||path==="/v1/owner/long-cases"||path.startsWith("/v1/owner/long-cases/");
   const bookRoute=/^\/v1\/(?:owner\/)?(oxford-clinical|cmdt-2026|davidson-24|toacs-tips|exam-preparation)(?:\/|$)/.exec(path);
-  if(mrcp || monitorAccess || messageRoute || ownerAction || mlcRoute || shortCaseRoute || longCaseRoute || bookRoute || ["/v1/me","/v1/logout","/v1/owner/summary","/v1/owner/screenshot-policy"].includes(path)){
+  const insightsMember=["/v1/insights","/v1/insights/consent","/v1/insights/sync"].includes(path);
+  const insightsOwner=["/v1/owner/insights","/v1/owner/insights/members","/v1/owner/insights/member"].includes(path);
+  if(insightsMember || insightsOwner || mrcp || monitorAccess || messageRoute || ownerAction || mlcRoute || shortCaseRoute || longCaseRoute || bookRoute || ["/v1/me","/v1/logout","/v1/owner/summary","/v1/owner/screenshot-policy"].includes(path)){
    const auth=req.headers.get("Authorization")||"";
    if(!/^Bearer [a-f0-9]{64}$/.test(auth))return json({error:"Unauthorized"},401);
    const hash=await digest(auth.slice(7));
@@ -519,7 +715,7 @@ export default {
     const result=await env.DB.prepare("DELETE FROM sessions WHERE token_hash=? AND (persistent=0 OR device_hash=?)").bind(hash,deviceHash).run();
     return result.meta.changes===1?json({message:"Signed out"}):json({error:"Unauthorized"},401);
    }
-   if(!mrcp && !monitorAccess && !messageRoute && !ownerAction && !mlcRoute && !shortCaseRoute && !longCaseRoute && !bookRoute && path!=="/v1/owner/screenshot-policy" && (!["/v1/me","/v1/owner/summary"].includes(path)||req.method!=="GET"))return json({error:"Not found"},404);
+   if(!insightsMember && !insightsOwner && !mrcp && !monitorAccess && !messageRoute && !ownerAction && !mlcRoute && !shortCaseRoute && !longCaseRoute && !bookRoute && path!=="/v1/owner/screenshot-policy" && (!["/v1/me","/v1/owner/summary"].includes(path)||req.method!=="GET"))return json({error:"Not found"},404);
    const now=Math.floor(Date.now()/1000);
    const account=await env.DB.prepare("SELECT a.id,a.name,a.email,a.status,a.email_verified_at,a.manual_request,a.trial_until,a.paid_until,s.device_hash,s.persistent FROM membership_accounts a JOIN sessions s ON s.account_id=a.id WHERE s.token_hash=? AND ((s.persistent=0 AND s.expires_at>?) OR (s.persistent=1 AND s.device_hash=?)) AND EXISTS(SELECT 1 FROM devices d WHERE d.account_id=a.id AND d.device_hash=s.device_hash)").bind(hash,now,deviceHash).first();
    if(!account||account.status!=="approved"||(!account.manual_request&&!account.email_verified_at))return json({error:"Unauthorized"},401);
@@ -531,6 +727,20 @@ export default {
    delete account.device_hash;
    delete account.persistent;
    const membership=entitlement(await ownerMembership(env,account));
+   if(insightsMember||insightsOwner) {
+    if(!verifiedDevice) return json({error:"Verified installation required"},403);
+    // Also expire activity in environments without a configured scheduled trigger.
+    if(insightsCleaned.get(env.DB)!==insightsDay(Date.now()-89*insightsDayMs)) {
+     const cleanup=clearOldInsights(env.DB).catch(()=>{ /* Retry on the next request. */ });
+     if(ctx?.waitUntil) ctx.waitUntil(cleanup);
+     else await cleanup;
+    }
+    if(insightsOwner) {
+     if(membership!=="owner"||env.REVIEW_ADMIN_ENABLED!=="true") return json({error:"Forbidden"},403);
+     return await ownerInsights(req,env.DB,path);
+    }
+    return await memberInsights(req,env.DB,account.id,path,membership);
+   }
    if(ownerAction){
     if(membership!=="owner"||env.REVIEW_ADMIN_ENABLED!=="true"||!verifiedDevice)return json({error:"Forbidden"},403);
     if(ownerMonitor){

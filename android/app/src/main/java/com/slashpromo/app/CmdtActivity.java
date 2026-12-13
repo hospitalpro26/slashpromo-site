@@ -241,6 +241,7 @@ public final class CmdtActivity extends BookApprovalActivity {
             if(choice<0)OwnerUi.button(card,label,false,()->{
                 if(!requireExamAccess())return;
                 if(!approvedSession.equals(client.session())){refresh();return;}
+                StudySharing.answer(this, "cmdt", selected == q.optInt("answer"));
                 getPreferences(0).edit().putInt(quizKey("answer."+at),selected).apply();render();
             });
             else OwnerUi.text(card,(n==choice?"Your choice · ":"")+label,16,n==q.optInt("answer")?OwnerUi.TEAL:OwnerUi.INK,n==q.optInt("answer")||n==choice);

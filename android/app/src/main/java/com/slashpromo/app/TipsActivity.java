@@ -177,7 +177,9 @@ public final class TipsActivity extends BookApprovalActivity {
                 study().edit().putString(RESUME + "section", category.id).putString(RESUME + "id", stationId)
                         .putInt(RESUME + "question", position)
                         .putString(RESUME + "prompt", prompt == null ? "" : prompt.optString("question")).apply();
-            }, () -> original(item), this::system,
+            }, () -> original(item), () -> {
+                if (allowed()) { StudySharing.complete(this, "tips"); system(); }
+            },
                     number > 0 ? () -> station(number - 1, 0) : null,
                     number + 1 < items.length() ? () -> station(number + 1, 0) : null,
                     scenarioBitmap));
