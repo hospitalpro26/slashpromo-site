@@ -309,7 +309,7 @@ public final class OwnerCentreActivity extends Activity {
         OwnerUi.text(body, "Your workspaces", 18, OwnerUi.INK, true);
         OwnerUi.gap(body, 12);
         destination(body, "insights", "Analytics & Insights", "All members, app activity and study progress", "members", OwnerUi.BLUE, OwnerUi.PALE_BLUE, "member_insights", false);
-        destination(body, "dictionary-requests", "Dictionary requests", "Missing terms, report counts and review status", "messages", OwnerUi.TEAL, OwnerUi.MINT, "dictionary_requests_v1", false);
+        destination(body, "dictionary-requests", "Dictionary requests", "Missing terms", "messages", OwnerUi.TEAL, OwnerUi.MINT, "dictionary_requests_v1", false);
         if (compact) {
             destination(body, "members", "Members", "Registrations & authorized devices", "members", OwnerUi.TEAL, OwnerUi.MINT, null, false);
             destination(body, "mlc", "MLC authorizations", "Doctors, hospitals, stamps & signatures", "mlc", OwnerUi.BLUE, OwnerUi.PALE_BLUE, "mlc_hospital_authorizations", false);
