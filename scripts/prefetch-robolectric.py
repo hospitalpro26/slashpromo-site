@@ -17,6 +17,7 @@ import tempfile
 
 
 BASE_URL = "https://repo.maven.apache.org/maven2/org/robolectric/android-all-instrumented"
+MIRROR_URL = "https://maven-central.storage-download.googleapis.com/maven2/org/robolectric/android-all-instrumented"
 # SHA512 values checked against Maven Central and the successful local test cache
 # on 2026-12-12. A changed remote checksum must never silently replace these pins.
 ARTIFACTS = (
@@ -46,6 +47,15 @@ def read_checksum(path):
 
 
 def download(url, destination, checksum=False):
+    try:
+        fetch(url, destination, checksum)
+    except subprocess.SubprocessError:
+        # Only retry transport failures. A bad checksum still fails the build.
+        print("Retrying via Google's Maven Central mirror", flush=True)
+        fetch(url.replace(BASE_URL, MIRROR_URL, 1), destination, checksum)
+
+
+def fetch(url, destination, checksum):
     # Retry transport errors and HTTP errors (including Maven throttling). The
     # subprocess timeout also bounds the whole retry operation, not just a read.
     subprocess.run(

@@ -125,7 +125,7 @@ public class OwnerCentreActivityTest {
 
     @Test public void verifiedOwnerGetsFocusedNavigationAndANameFilteredRecentList() throws Exception {
         launchAndLoad();
-        for (String target : new String[]{"members", "messages", "notifications", "mlc", "settings"})
+        for (String target : new String[]{"members", "messages", "notifications", "mlc", "settings", "dictionary-requests"})
             assertNotNull("Missing owner destination " + target, tagged("owner-" + target));
         assertNull("Registration does not belong on the owner dashboard", button("Register"));
         assertFalse("Dashboard must not inline member records", visibleText().contains("Demo Dr Nadia Khan"));
@@ -347,7 +347,7 @@ public class OwnerCentreActivityTest {
     }
 
     private void assertNoEnabledOwnerDestinations() {
-        for (String name : new String[]{"members", "messages", "notifications", "mlc", "settings"}) {
+        for (String name : new String[]{"members", "messages", "notifications", "mlc", "settings", "dictionary-requests"}) {
             View destination = tagged("owner-" + name);
             assertTrue("Access failure retained enabled control: " + name, destination == null || !destination.isEnabled());
         }
