@@ -178,7 +178,11 @@ public final class LibraryActivity extends Activity {
         }catch(Exception ignored){}finally{runOnUiThread(()->updateNoticeRunning=false);}}).start();
     }
     @Override protected void onResume(){
-        super.onResume();readingForeground=true;
+        super.onResume();
+        if (!AppLock.get(this).open() || isFinishing()) return;
+        readingForeground=true;
+        if (libraryRoot == null) init();
+        if (homeDashboard != null) homeDashboard.refreshSecurity();
         if (examAccessOpening && examGateDeparted) {
             examAccessOpening = examGateDeparted = false;
             Runnable destination = pendingExamNavigation;
@@ -573,10 +577,8 @@ public final class LibraryActivity extends Activity {
         super.onCreate(b);
         if (b != null) { restoreTipsSection = b.getString("tips.section"); restoreTipsStation = b.getString("tips.station"); }
         ScreenshotPolicy.apply(this,getWindow());
-        android.app.KeyguardManager kg=(android.app.KeyguardManager)getSystemService(KEYGUARD_SERVICE);
-        if(!kg.isDeviceSecure()){new AlertDialog.Builder(this).setMessage("Set a secure screen lock in Android settings before using the private library.").setPositiveButton("Close",(d,w)->finish()).setOnCancelListener(d->finish()).show();return;}
-        Intent auth=kg.createConfirmDeviceCredentialIntent("Private medical library","Unlock with your device credential");
-        if(auth==null){finish();return;}startActivityForResult(auth,32);
+        // Attach before onStart. The library is initialized only after a successful unlock.
+        AppLock.get(this);
     }
     private File scanDraft(){return new File(libraryRoot,"scan-draft");}
     private String scanDraftId(){
@@ -2797,6 +2799,7 @@ public final class LibraryActivity extends Activity {
         dashboard.row("goal", "Smart Monitor (Beta)", "Offline research demo", () -> startActivity(new Intent(this, SmartMonitorActivity.class)));
         dashboard.row("chat", "Nearby Chat", null, () -> startActivity(new Intent(this, NearbyChatActivity.class)));
         dashboard.row("account", "Online account", null, this::openOnlineAccount);
+        dashboard.row("security", "Security", AppLock.get(this).summary(), this::security);
         dashboard.row("updates", "Updates", null, this::openUpdates);
         dashboard.row("help", "Help & Support", null, () -> startActivity(new Intent(this, SupportActivity.class)));
         dashboard.share(this::shareSlashview);
@@ -2819,11 +2822,14 @@ public final class LibraryActivity extends Activity {
         startActivity(new Intent(this, AccountPreviewActivity.class));
     }
 
+    private void security() { AppLock.get(this).settings(this); }
+
     private void accountOptions() {
         new AlertDialog.Builder(this).setTitle("Account")
-                .setItems(new String[]{"Online account", "Local profile (this device)"}, (dialog, which) -> {
+                .setItems(new String[]{"Online account", "Local profile (this device)", "Security"}, (dialog, which) -> {
                     if (which == 0) openOnlineAccount();
-                    else localAccount();
+                    else if (which == 1) localAccount();
+                    else security();
                 }).setNegativeButton("Close", null).show();
     }
     private void readerSettings(int number){
@@ -2990,7 +2996,7 @@ public final class LibraryActivity extends Activity {
             button("Study & revision",this::revisionMenu);
         }
     }
-    @Override protected void onActivityResult(int req,int result,Intent data){super.onActivityResult(req,result,data);if(req==BACKUP_EXPORT||req==BACKUP_RESTORE){if(result==RESULT_OK&&data!=null&&data.getData()!=null&&!busy&&libraryRoot!=null&&Build.VERSION.SDK_INT>=26)backupPassword(data.getData(),req==BACKUP_RESTORE);return;}if(req==32){if(result==RESULT_OK)init();else finish();return;}if(req==SCAN&&result==RESULT_OK&&data!=null&&!busy&&libraryRoot!=null){com.google.mlkit.vision.documentscanner.GmsDocumentScanningResult scanned=com.google.mlkit.vision.documentscanner.GmsDocumentScanningResult.fromActivityResultIntent(data);if(scanned!=null&&scanned.getPdf()!=null){if(prefs().getBoolean("offlineScan.batchMode",false))saveScanBatch(scanned.getPdf().getUri());else importBook(scanned.getPdf().getUri(),true);}return;}if(req==PICK&&result==RESULT_OK&&data!=null&&data.getData()!=null&&!busy&&libraryRoot!=null){importBook(data.getData(),false);}}
+    @Override protected void onActivityResult(int req,int result,Intent data){super.onActivityResult(req,result,data);if(req==BACKUP_EXPORT||req==BACKUP_RESTORE){if(result==RESULT_OK&&data!=null&&data.getData()!=null&&!busy&&libraryRoot!=null&&Build.VERSION.SDK_INT>=26)backupPassword(data.getData(),req==BACKUP_RESTORE);return;}if(req==SCAN&&result==RESULT_OK&&data!=null&&!busy&&libraryRoot!=null){com.google.mlkit.vision.documentscanner.GmsDocumentScanningResult scanned=com.google.mlkit.vision.documentscanner.GmsDocumentScanningResult.fromActivityResultIntent(data);if(scanned!=null&&scanned.getPdf()!=null){if(prefs().getBoolean("offlineScan.batchMode",false))saveScanBatch(scanned.getPdf().getUri());else importBook(scanned.getPdf().getUri(),true);}return;}if(req==PICK&&result==RESULT_OK&&data!=null&&data.getData()!=null&&!busy&&libraryRoot!=null){importBook(data.getData(),false);}}
     private void importBook(android.net.Uri uri,boolean scanned){importBook(uri,scanned,null);}
     private void importBook(android.net.Uri uri,boolean scanned,String draftId){
         busy=true;home();worker.execute(()->{

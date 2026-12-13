@@ -30,6 +30,15 @@ final class HomeDashboard {
     final TextView status;
     private LinearLayout toolbar, rows, examPanel;
     private View updateButton;
+    private TextView securityDetail;
+    private View securityRow;
+
+    void refreshSecurity() {
+        if (securityRow == null) return;
+        String summary = AppLock.get(context).summary();
+        securityDetail.setText(summary);
+        securityRow.setContentDescription("Security. " + summary);
+    }
 
     HomeDashboard(Activity context) {
         this.context = context;
@@ -233,6 +242,10 @@ final class HomeDashboard {
                 TextView sub = text(detail, 13, MUTED, false);
                 pad(sub, 0, 3, 0, 0);
                 copy.addView(sub);
+                if ("security".equals(icon)) {
+                    securityDetail = sub;
+                    securityRow = item;
+                }
             }
         }
         item.addView(glyph("chevron", MUTED, 16), dp(20), dp(22));
@@ -400,6 +413,9 @@ final class HomeDashboard {
                     c.drawCircle(12,12,9.5f,pen); c.drawCircle(12,9,3,pen); c.drawArc(6,14,18,23,190,160,false,pen); break;
                 case "updateAvailable":
                     path(c, 5,13, 12,6, 19,13); path(c, 12,6, 12,20); c.drawCircle(20,4,2,pen); break;
+                case "security":
+                    c.drawArc(7,2,17,14,180,180,false,pen); path(c,7,8,7,10); path(c,17,8,17,10);
+                    c.drawRoundRect(4,10,20,22,2,2,pen); path(c,12,15,12,17); break;
                 case "updates":
                     c.drawArc(3,3,21,21,5,282,false,pen); path(c, 20,3, 20,9, 14,9); break;
                 case "exam":
