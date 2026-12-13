@@ -226,6 +226,6 @@ if(!mode.equals("Sign in"))button("Sign in",()->screen("Sign in"));button("Membe
   });
  }
  private java.util.concurrent.Executor getMainExecutorCompat(){return command->runOnUiThread(command);}
- @Override public void onCreate(Bundle b){super.onCreate(b);client=new AccountClient(this);ScreenshotPolicy.apply(this,getWindow());screen(client.session().isEmpty()?"Sign in":"Membership");}
+ @Override public void onCreate(Bundle b){super.onCreate(b);client=new AccountClient(this);ScreenshotPolicy.protectPrivateWindow(this,getWindow());screen(client.session().isEmpty()?"Sign in":"Membership");}
  @Override protected void onDestroy(){generation++;if(googleCancel!=null)googleCancel.cancel();worker.shutdown();super.onDestroy();}
 }

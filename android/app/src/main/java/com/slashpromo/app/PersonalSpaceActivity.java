@@ -64,7 +64,7 @@ public final class PersonalSpaceActivity extends Activity {
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
-        ScreenshotPolicy.apply(this,getWindow());
+        ScreenshotPolicy.protectPrivateWindow(this,getWindow());
         mode = NOTES.equals(getIntent().getStringExtra("section")) ? NOTES : GALLERY;
         root = new File(getNoBackupFilesDir(), "personal-space-v1");
         openHome();
@@ -160,6 +160,7 @@ public final class PersonalSpaceActivity extends Activity {
                 notice("Album could not be saved.");
             }
         }));
+        ScreenshotPolicy.protectPrivateWindow(this,dialog.getWindow());
         dialog.show();
     }
 
@@ -523,6 +524,7 @@ public final class PersonalSpaceActivity extends Activity {
                 });
             });
         }));
+        ScreenshotPolicy.protectPrivateWindow(this,dialog.getWindow());
         dialog.show();
     }
 

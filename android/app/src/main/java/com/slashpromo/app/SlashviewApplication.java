@@ -39,18 +39,18 @@ public final class SlashviewApplication extends Application implements Applicati
                             }
                         } catch (Exception ignored) { /* Retry on the next online check. */ }
                     }
-                    try {
-                        AccountClient.Result result = client.request("/v1/screenshot-policy", null, "");
-                        if (result.ok() && result.body.opt("allowScreenshots") instanceof Boolean)
-                            ScreenshotPolicy.saveIfCurrent(SlashviewApplication.this,
-                                    result.body.getBoolean("allowScreenshots"), revision);
-                    } catch (Exception ignored) { /* Preserve the last verified setting offline. */ }
+                    try { ScreenshotPolicy.sync(SlashviewApplication.this,client,revision); }
                     finally { main.post(() -> fetching = false); }
                 });
             }
             main.postDelayed(this, 60000);
         }
     };
+    void refreshScreenshots() {
+        if(started==0)return;
+        long revision=ScreenshotPolicy.revision();
+        worker.execute(()->ScreenshotPolicy.sync(this,new AccountClient(this),revision));
+    }
     @Override public void onCreate() {
         super.onCreate();
         sharing = new StudySharing(this);

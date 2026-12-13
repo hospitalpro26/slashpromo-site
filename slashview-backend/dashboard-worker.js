@@ -4847,6 +4847,36 @@ async function dictionaryRequests(req,db,path,id) {
  return json({counts,items:results});
 }
 
+async function screenshotMembers(req,db,path,ownerId){
+ if(req.method!=="POST")return json({error:"Method not allowed"},405);
+ const input=await readJson(req,2048);
+ if(!input||typeof input!=="object"||Array.isArray(input))return json({error:"Invalid request"},400);
+ const validId=/^[a-f0-9]{32}$/;
+ if(path==="/v1/owner/screenshot-members"){
+  const {query="",after="",allowedOnly=false}=input;
+  if(typeof query!=="string"||query.length>120||typeof after!=="string"||(after&&!validId.test(after))||typeof allowedOnly!=="boolean")
+   return json({error:"Invalid search"},400);
+  const q=query.trim();
+  const {results}=await db.prepare(`SELECT a.id,a.name,a.email,COALESCE(s.allowed,0) AS granted
+   FROM membership_accounts a LEFT JOIN screenshot_members s ON s.account_id=a.id
+   WHERE a.status='approved' AND a.eligible_for_approval=1 AND a.id>?
+    AND (?=0 OR s.allowed=1) AND (?='' OR instr(lower(a.name),lower(?))>0 OR instr(lower(a.email),lower(?))>0)
+   ORDER BY a.id LIMIT 21`).bind(after,allowedOnly?1:0,q,q,q).all();
+  const global=await db.prepare("SELECT allow_screenshots FROM screenshot_policy WHERE id=1").first();
+  return json({allowScreenshots:global?.allow_screenshots===1,next:results.length>20?results[19].id:"",
+   members:results.slice(0,20).map(({id,name,email,granted})=>({id,name,email,allowed:granted===1,self:id===ownerId}))});
+ }
+ const {id,allowed}=input;
+ if(typeof id!=="string"||!validId.test(id)||typeof allowed!=="boolean"||Object.keys(input).length!==2)
+  return json({error:"Choose a member and permission"},400);
+ const change=await db.prepare(`INSERT INTO screenshot_members(account_id,allowed,updated_by,updated_at)
+  SELECT id,?,?,? FROM membership_accounts WHERE id=? AND status='approved' AND eligible_for_approval=1
+  ON CONFLICT(account_id) DO UPDATE SET allowed=excluded.allowed, updated_by=excluded.updated_by, updated_at=excluded.updated_at`)
+  .bind(allowed?1:0,ownerId,new Date().toISOString(),id).run();
+ if(change.meta.changes!==1)return json({error:"Approved member not found"},404);
+ return json({id,allowed,self:id===ownerId});
+}
+
 export default {
  async scheduled(event,env,ctx){
   const now=Math.floor(Date.now()/1000);
@@ -5050,9 +5080,11 @@ export default {
   const bookRoute=/^\/v1\/(?:owner\/)?(oxford-clinical|cmdt-2026|davidson-24|toacs-tips|exam-preparation)(?:\/|$)/.exec(path);
   const insightsMember=["/v1/insights","/v1/insights/consent","/v1/insights/sync"].includes(path);
   const insightsOwner=["/v1/owner/insights","/v1/owner/insights/members","/v1/owner/insights/member"].includes(path);
+  const memberCapture=path==="/v1/me/screenshot-policy";
+  const ownerCapture=path==="/v1/owner/screenshot-members"||path==="/v1/owner/screenshot-member";
   const dictionaryOwner=path==="/v1/owner/dictionary/list" || path==="/v1/owner/dictionary/status";
   const dictionaryRoute=dictionaryOwner||path==="/v1/dictionary/misses";
-  if(dictionaryRoute || insightsMember || insightsOwner || mrcp || monitorAccess || messageRoute || ownerAction || mlcRoute || shortCaseRoute || longCaseRoute || bookRoute || ["/v1/me","/v1/logout","/v1/owner/summary","/v1/owner/screenshot-policy"].includes(path)){
+  if(memberCapture || ownerCapture || dictionaryRoute || insightsMember || insightsOwner || mrcp || monitorAccess || messageRoute || ownerAction || mlcRoute || shortCaseRoute || longCaseRoute || bookRoute || ["/v1/me","/v1/logout","/v1/owner/summary","/v1/owner/screenshot-policy"].includes(path)){
    const auth=req.headers.get("Authorization")||"";
    if(!/^Bearer [a-f0-9]{64}$/.test(auth))return json({error:"Unauthorized"},401);
    const hash=await digest(auth.slice(7));
@@ -5062,7 +5094,7 @@ export default {
     const result=await env.DB.prepare("DELETE FROM sessions WHERE token_hash=? AND (persistent=0 OR device_hash=?)").bind(hash,deviceHash).run();
     return result.meta.changes===1?json({message:"Signed out"}):json({error:"Unauthorized"},401);
    }
-   if(!dictionaryRoute && !insightsMember && !insightsOwner && !mrcp && !monitorAccess && !messageRoute && !ownerAction && !mlcRoute && !shortCaseRoute && !longCaseRoute && !bookRoute && path!=="/v1/owner/screenshot-policy" && (!["/v1/me","/v1/owner/summary"].includes(path)||req.method!=="GET"))return json({error:"Not found"},404);
+   if(!memberCapture && !ownerCapture && !dictionaryRoute && !insightsMember && !insightsOwner && !mrcp && !monitorAccess && !messageRoute && !ownerAction && !mlcRoute && !shortCaseRoute && !longCaseRoute && !bookRoute && path!=="/v1/owner/screenshot-policy" && (!["/v1/me","/v1/owner/summary"].includes(path)||req.method!=="GET"))return json({error:"Not found"},404);
    const now=Math.floor(Date.now()/1000);
    const account=await env.DB.prepare("SELECT a.id,a.name,a.email,a.status,a.email_verified_at,a.manual_request,a.trial_until,a.paid_until,s.device_hash,s.persistent FROM membership_accounts a JOIN sessions s ON s.account_id=a.id WHERE s.token_hash=? AND ((s.persistent=0 AND s.expires_at>?) OR (s.persistent=1 AND s.device_hash=?)) AND EXISTS(SELECT 1 FROM devices d WHERE d.account_id=a.id AND d.device_hash=s.device_hash)").bind(hash,now,deviceHash).first();
    if(!account||account.status!=="approved"||(!account.manual_request&&!account.email_verified_at))return json({error:"Unauthorized"},401);
@@ -5073,7 +5105,20 @@ export default {
    }
    delete account.device_hash;
    delete account.persistent;
+   if(memberCapture){
+    if(!verifiedDevice)return json({error:"Verified installation required"},403);
+    if(req.method!=="GET")return json({error:"Method not allowed"},405);
+    // A grant is scoped to the authenticated session's account, never to an ID in the request.
+    const row=await env.DB.prepare(`SELECT
+      (SELECT allow_screenshots FROM screenshot_policy WHERE id=1) AS global_setting,
+      (SELECT allowed FROM screenshot_members WHERE account_id=?) AS member_setting`).bind(account.id).first();
+    return json({allowScreenshots:row.global_setting===1,memberAllowed:row.member_setting===1});
+   }
    const membership=entitlement(await ownerMembership(env,account));
+   if(ownerCapture){
+    if(!verifiedDevice||membership!=="owner"||env.REVIEW_ADMIN_ENABLED!=="true")return json({error:"Forbidden"},403);
+    return await screenshotMembers(req,env.DB,path,account.id);
+   }
    if(dictionaryRoute) {
     if(!verifiedDevice || (dictionaryOwner && (membership!=="owner" || env.REVIEW_ADMIN_ENABLED!=="true")))
      return json({error:"Forbidden"},403);
@@ -5163,7 +5208,7 @@ export default {
     if(membership!=="owner"||env.REVIEW_ADMIN_ENABLED!=="true")return json({error:"Forbidden"},403);
     if(req.method!=="POST")return json({error:"Method not allowed"},405);
     const input=await readJson(req,1024);
-    if(!input||typeof input.allowScreenshots!=="boolean")return json({error:"Choose allow or block"},400);
+    if(!input||Object.keys(input).length!==1||typeof input.allowScreenshots!=="boolean")return json({error:"Choose allow or block"},400);
     await env.DB.prepare("INSERT INTO screenshot_policy(id,allow_screenshots,updated_by,updated_at) VALUES (1,?,?,?) ON CONFLICT(id) DO UPDATE SET allow_screenshots=excluded.allow_screenshots,updated_by=excluded.updated_by,updated_at=excluded.updated_at").bind(input.allowScreenshots?1:0,account.id,new Date().toISOString()).run();
     return json({allowScreenshots:input.allowScreenshots});
    }

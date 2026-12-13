@@ -67,6 +67,7 @@ public class OwnerCentreActivityTest {
         OwnerTransport.resets = 0;
         OwnerTransport.policySaves = 0;
         OwnerTransport.lastMember = null;
+        OwnerTransport.memberAllowed=false;OwnerTransport.only=false;OwnerTransport.query="";
         OwnerTransport.allow = true;
         OwnerTransport.summary = fixture();
         OwnerTransport.entered = new CountDownLatch(1);
@@ -237,6 +238,63 @@ public class OwnerCentreActivityTest {
         assertNotNull(approve);
         assertTrue("Stale policy callbacks must not keep the workspace busy", approve.isEnabled());
         assertFalse("A stale policy response must not repaint Members", visibleText().contains("Screenshots & screen recording"));
+    }
+
+    @Test public void allowOneMemberThenRemoveAndReturnToBlockedDefault() throws Exception {
+        OwnerTransport.allow=false;
+        launchAndLoad();
+        click("owner-settings");
+        await(()->tagged("owner-policy-change")!=null);
+        click("owner-capture-members");
+        final String tag="capture-"+OwnerTransport.memberId;
+        await(()->tagged(tag)!=null);
+        assertTrue(visibleText().contains("DEFAULT · BLOCKED"));
+        ((EditText)tagged("capture-query")).setText("ali@example.test");
+        click("capture-search");await(()->tagged(tag)!=null);
+        assertEquals("ali@example.test",OwnerTransport.query);
+        click(tag);
+        AlertDialog confirm=ShadowAlertDialog.getLatestAlertDialog();
+        assertTrue((confirm.getWindow().getAttributes().flags&WindowManager.LayoutParams.FLAG_SECURE)!=0);
+        confirm.getButton(AlertDialog.BUTTON_NEGATIVE).performClick();
+        assertFalse(OwnerTransport.memberAllowed);
+        click(tag);
+        ShadowAlertDialog.getLatestAlertDialog().getButton(AlertDialog.BUTTON_POSITIVE).performClick();
+        await(()->tagged(tag)!=null && visibleText().contains("ALLOWED BY OWNER"));
+        assertTrue(OwnerTransport.memberAllowed);
+        assertFalse(OwnerTransport.allow);
+        assertEquals(0,OwnerTransport.policySaves);
+        click("capture-filter");await(()->tagged(tag)!=null);
+        assertTrue(OwnerTransport.only);
+        click(tag);
+        ShadowAlertDialog.getLatestAlertDialog().getButton(AlertDialog.BUTTON_POSITIVE).performClick();
+        await(()->visibleText().contains("No matching exceptions"));
+        assertFalse(OwnerTransport.memberAllowed);
+        activity.onBackPressed();
+        await(()->tagged("owner-policy-change")!=null);
+        assertTrue(visibleText().contains("Default is off"));
+    }
+
+    @Test public void savingAnExceptionRequiresTheSameOwnerAndAConfirmedResponse() throws Exception {
+        launchAndLoad();
+        click("owner-settings");await(()->tagged("owner-policy-change")!=null);
+        click("owner-capture-members");
+        String tag="capture-"+OwnerTransport.memberId;
+        await(()->tagged(tag)!=null);
+        assertTrue(visibleText().contains("DEFAULT · ALLOWED"));
+        OwnerTransport.policySaveStatus=503;
+        click(tag);
+        ShadowAlertDialog.getLatestAlertDialog().getButton(AlertDialog.BUTTON_POSITIVE).performClick();
+        await(()->tagged("capture-retry")!=null);
+        assertFalse(OwnerTransport.memberAllowed);
+        click("capture-retry");await(()->tagged(tag)!=null);
+        OwnerTransport.policySaveStatus=200;
+        click(tag);
+        OwnerTransport.session="f".repeat(64);
+        ShadowAlertDialog.getLatestAlertDialog().getButton(AlertDialog.BUTTON_POSITIVE).performClick();
+        workerBarrier();
+        assertFalse(OwnerTransport.memberAllowed);
+        assertNull(tagged(tag));
+        assertNotNull(tagged("owner-retry"));
     }
 
     @Test public void failedScreenshotPolicySaveKeepsTheLastConfirmedPolicy() throws Exception {
@@ -415,6 +473,9 @@ public class OwnerCentreActivityTest {
 
     @Implements(value = AccountClient.class, isInAndroidSdk = false)
     public static class OwnerTransport {
+        static final String memberId="a".repeat(32);
+        static volatile boolean memberAllowed, only;
+        static volatile String query;
         static volatile String session;
         static volatile JSONObject summary;
         static volatile int summaryStatus, policySaveStatus, summaryLoads, approvals, resets, policySaves;
@@ -443,6 +504,22 @@ public class OwnerCentreActivityTest {
             if (path.equals("/v1/owner/registration-policy")) {
                 if (payload != null) manualRegistration = payload.getBoolean("emailEnabled");
                 return new AccountClient.Result(200, new JSONObject().put("emailEnabled", manualRegistration).put("googleEnabled", true));
+            }
+            if (path.equals(ScreenshotPolicy.DIRECTORY)) {
+                assertEquals(SESSION,token);
+                query=payload.getString("query");
+                only=payload.getBoolean("allowedOnly");
+                JSONArray members=new JSONArray();
+                if(!only||memberAllowed)members.put(new JSONObject().put("id",memberId).put("name","Demo Ali")
+                        .put("email","ali@example.test").put("allowed",memberAllowed).put("self",false));
+                return new AccountClient.Result(200,new JSONObject().put("allowScreenshots",allow).put("members",members).put("next",""));
+            }
+            if (path.equals(ScreenshotPolicy.CHANGE)) {
+                assertEquals(SESSION,token);
+                assertEquals(memberId,payload.getString("id"));
+                if(policySaveStatus!=200)return new AccountClient.Result(policySaveStatus,new JSONObject());
+                memberAllowed=payload.getBoolean("allowed");
+                return new AccountClient.Result(200,new JSONObject().put("id",memberId).put("allowed",memberAllowed).put("self",false));
             }
             if (path.equals("/v1/screenshot-policy")) {
                 policyEntered.countDown();
