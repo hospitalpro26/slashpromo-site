@@ -56,7 +56,10 @@ public final class SlashviewApplication extends Application implements Applicati
         sharing = new StudySharing(this);
         registerActivityLifecycleCallbacks(this);
     }
-    @Override public void onActivityCreated(Activity a, Bundle b) { ScreenshotPolicy.apply(this, a.getWindow()); }
+    @Override public void onActivityCreated(Activity a, Bundle b) {
+        AppLock.restore(a, b);
+        ScreenshotPolicy.apply(this, a.getWindow());
+    }
     @Override public void onActivityStarted(Activity a) {
         ScreenshotPolicy.apply(this, a.getWindow());
         if (started++ == 0) { main.removeCallbacks(refresh); main.post(refresh); }

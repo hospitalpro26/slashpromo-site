@@ -29,9 +29,7 @@ public class TipsLibraryNavigationTest {
         var controller=Robolectric.buildActivity(LibraryActivity.class).create().start().resume();
         LibraryActivity activity=controller.get();
         try {
-            var request=Shadows.shadowOf(activity).getNextStartedActivityForResult();
-            assertNotNull(request); assertEquals(32,request.requestCode);
-            activity.onActivityResult(32,Activity.RESULT_OK,null);
+            AppLockTest.unlock(controller);
             var preferences=activity.getPreferences(0);
             preferences.edit().putString("study.legacy.bookmarks","7,12").commit();
             var menu=LibraryActivity.class.getDeclaredMethod("tipsMenu"); menu.setAccessible(true); menu.invoke(activity);

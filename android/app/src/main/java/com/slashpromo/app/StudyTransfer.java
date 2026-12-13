@@ -120,7 +120,7 @@ public final class StudyTransfer extends JobService {
             case LONG:target=LongCaseBookActivity.class;break;
             default:target=CmdtActivity.class;
         }
-        PendingIntent open=PendingIntent.getActivity(this,k.id,new Intent(this,target),PendingIntent.FLAG_IMMUTABLE);
+        PendingIntent open=PendingIntent.getActivity(this,k.id,AppLock.entry(new Intent(this,target)),PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         return builder.setSmallIcon(android.R.drawable.stat_sys_download).setContentTitle(k.title)
                 .setContentText(progress.detail()).setContentIntent(open).setOnlyAlertOnce(true).setOngoing(true)
                 .setProgress(100,Math.max(0,progress.percent()),!progress.determinate()).build();

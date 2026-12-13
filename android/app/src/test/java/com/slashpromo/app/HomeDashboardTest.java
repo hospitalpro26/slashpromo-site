@@ -49,6 +49,21 @@ public class HomeDashboardTest {
         controller.pause().stop().destroy();
     }
 
+    @Test public void personalSecurityIsOnHomeAndInAccountOptions() {
+        unlock();
+        View row = action(label(descendants(screen()), "Security"));
+        assertTrue(row.getContentDescription().toString().contains("5 minutes"));
+        assertTrue(row.performClick());
+        AlertDialog picker = ShadowAlertDialog.getLatestAlertDialog();
+        assertEquals("5 minutes",picker.getListView().getItemAtPosition(2));
+        assertEquals(2,picker.getListView().getCheckedItemPosition());
+        picker.dismiss();
+        assertTrue(control("Account options").performClick());
+        AlertDialog account = ShadowAlertDialog.getLatestAlertDialog();
+        assertEquals("Security",account.getListView().getItemAtPosition(2));
+        account.dismiss();
+    }
+
     @Test public void dictionaryOpensImmediatelyAfterMrcp() {
         unlock();
         List<View> views = descendants(screen());
@@ -245,10 +260,7 @@ public class HomeDashboardTest {
     }
 
     private void unlock() {
-        var request = Shadows.shadowOf(activity).getNextStartedActivityForResult();
-        assertNotNull("Device credential confirmation requested", request);
-        assertEquals("android.app.action.CONFIRM_DEVICE_CREDENTIAL", request.intent.getAction());
-        activity.onActivityResult(request.requestCode, Activity.RESULT_OK, null);
+        AppLockTest.unlock(controller);
     }
 
     private void backToHome() {

@@ -86,8 +86,8 @@ public final class AutomaticUpdateService extends JobService {
             manager.createNotificationChannel(new NotificationChannel(
                     CHANNEL, "Slashview app updates", NotificationManager.IMPORTANCE_DEFAULT));
         }
-        Intent open = new Intent(this, UpdateActivity.class);
-        PendingIntent action = PendingIntent.getActivity(this, 0, open, PendingIntent.FLAG_IMMUTABLE);
+        Intent open = AppLock.entry(new Intent(this, UpdateActivity.class));
+        PendingIntent action = PendingIntent.getActivity(this, 0, open, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         Notification.Builder notification = Build.VERSION.SDK_INT >= 26
                 ? new Notification.Builder(this, CHANNEL) : new Notification.Builder(this);
         manager.notify(NOTIFICATION, notification
