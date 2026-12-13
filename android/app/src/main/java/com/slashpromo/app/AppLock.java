@@ -8,6 +8,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.os.SystemClock;
+import android.view.View;
 import java.util.Collections;
 import java.util.Set;
 import java.util.WeakHashMap;
@@ -23,7 +24,7 @@ final class AppLock implements Application.ActivityLifecycleCallbacks {
     private static AppLock current;
     private final Application app;
     private final SharedPreferences settings;
-    private final Set<Activity> hidden = Collections.newSetFromMap(new WeakHashMap<>());
+    private final WeakHashMap<Activity, Integer> hidden = new WeakHashMap<>();
     private final Set<Activity> visible = Collections.newSetFromMap(new WeakHashMap<>());
     private long awaySince = -1;
     private boolean unlocked, showing;
@@ -113,7 +114,7 @@ final class AppLock implements Application.ActivityLifecycleCallbacks {
         unlocked = true;
         awaySince = -1;
         showing = false;
-        for (Activity a : hidden.toArray(new Activity[0])) reveal(a);
+        for (Activity a : hidden.keySet().toArray(new Activity[0])) reveal(a);
     }
 
     boolean open() {
@@ -125,7 +126,9 @@ final class AppLock implements Application.ActivityLifecycleCallbacks {
     }
 
     private void reveal(Activity a) {
-        if (hidden.remove(a) && !a.isDestroyed() && !a.isFinishing()) a.setVisible(true);
+        Integer visibility = hidden.remove(a);
+        if (visibility != null && !a.isDestroyed() && !a.isFinishing())
+            a.findViewById(android.R.id.content).setVisibility(visibility);
     }
     private void launch(Activity a, Integer change) {
         if (showing || a.isFinishing() || a.isDestroyed()) return;
@@ -144,7 +147,13 @@ final class AppLock implements Application.ActivityLifecycleCallbacks {
             reveal(a);
             return;
         }
-        if (hidden.add(a)) a.setVisible(false);
+        // Keep the activity window alive while the opaque lock screen is opening.
+        // Hide its content from rendering, touch and accessibility until confirmed.
+        if (!hidden.containsKey(a)) {
+            View content = a.findViewById(android.R.id.content);
+            hidden.put(a, content.getVisibility());
+            content.setVisibility(View.INVISIBLE);
+        }
         launch(a, null);
     }
 

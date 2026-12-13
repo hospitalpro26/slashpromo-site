@@ -5,6 +5,7 @@ import android.app.AlertDialog;
 import android.app.Application;
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.ListView;
 import java.time.Duration;
 import org.junit.Test;
@@ -45,6 +46,7 @@ public class AppLockTest {
 
     static void unlock(ActivityController<LibraryActivity> host) {
         Intent intent = nextGate(host.get());
+        assertEquals(View.INVISIBLE,host.get().findViewById(android.R.id.content).getVisibility());
         host.pause();
         try (var control = Robolectric.buildActivity(AppLockActivity.class,intent).create().start().resume()) {
             AppLockActivity gate = control.get();
@@ -52,6 +54,7 @@ public class AppLockTest {
             assertTrue(gate.isFinishing());
         }
         host.resume();
+        assertEquals(View.VISIBLE,host.get().findViewById(android.R.id.content).getVisibility());
     }
 
     private static ActivityController<LibraryActivity> launch() {
