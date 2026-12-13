@@ -46,7 +46,7 @@ public final class OwnerCentreActivity extends Activity {
         client = new AccountClient(this);
         if (state != null) {
             String saved = state.getString("owner.page", "overview");
-            if (saved.equals("members") || saved.equals("settings") || saved.equals("registration") || saved.equals("smart-monitor")) page = saved;
+            if (saved.equals("members") || saved.equals("settings") || saved.equals("capture") || saved.equals("registration") || saved.equals("smart-monitor")) page = saved;
         }
         refreshOwner();
     }
@@ -86,6 +86,7 @@ public final class OwnerCentreActivity extends Activity {
             return;
         }
         if (messages != null && messages.onBackPressed()) return;
+        if (page.equals("capture") && ownerVerified) { showPage("settings"); return; }
         if (!page.equals("overview") && ownerVerified) showPage("overview");
         else finish();
     }
@@ -251,6 +252,10 @@ public final class OwnerCentreActivity extends Activity {
                 messages.open();
                 break;
             case "settings": showSettings(); break;
+            case "capture":
+                shell("Member screenshots", "Allow individual members to capture ordinary study screens. Changes also affect screen recording.");
+                new ScreenshotDirectory();
+                break;
             case "smart-monitor": showSmartMonitorPolicy(); break;
             case "registration": showRegistration(); break;
             default: page = "overview"; showOverview();
@@ -336,7 +341,7 @@ public final class OwnerCentreActivity extends Activity {
         destination(body, "cmdt-2026", "CMDT 2026", "Personal codes and book approvals", "book", OwnerUi.TEAL, OwnerUi.MINT, "cmdt_2026_book", false);
         destination(body, "oxford-clinical", "Oxford Clinical Medicine", "Personal codes and book approvals", "book", OwnerUi.TEAL, OwnerUi.MINT, "oxford_clinical_book", false);
         destination(body, "smart-monitor", "Smart Monitor (Beta)", "Enable the offline research demo", "shield", OwnerUi.TEAL, OwnerUi.MINT, "smart_monitor_beta", false);
-        destination(body, "settings", "App privacy", "Screenshot & screen-recording controls", "shield", OwnerUi.TEAL, OwnerUi.MINT, null, false);
+        destination(body, "settings", "App privacy", "Screenshots · Defaults & member exceptions", "shield", OwnerUi.TEAL, OwnerUi.MINT, "screenshot_members", false);
         OwnerUi.gap(body, 8);
         OwnerUi.text(body, "Updated " + DateFormat.getTimeInstance(DateFormat.SHORT).format(new Date(lastUpdated)), 12, OwnerUi.MUTED, false);
     }
@@ -578,10 +583,17 @@ public final class OwnerCentreActivity extends Activity {
         OwnerUi.text(policyCard, "Screenshots & screen recording", 20, OwnerUi.INK, true);
         OwnerUi.gap(policyCard, 10);
         OwnerUi.text(policyCard, "Checking the current setting…", 14, OwnerUi.MUTED, false);
+        LinearLayout access = OwnerUi.card(body);
+        OwnerUi.text(access, "Member exceptions", 18, OwnerUi.INK, true);
+        OwnerUi.gap(access, 7);
+        OwnerUi.text(access, "Let specific members take screenshots while the global default is off. Remove an exception to follow the default again.", 14, OwnerUi.MUTED, false);
+        OwnerUi.button(access, "Manage member screenshots", false, () -> {
+            if (!mutating) showPage("capture");
+        }).setTag("owner-capture-members");
         LinearLayout note = OwnerUi.card(body);
         OwnerUi.text(note, "Private areas stay protected", 16, OwnerUi.INK, true);
         OwnerUi.gap(note, 8);
-        OwnerUi.text(note, "MLC records, signatures and protected owner screens remain private. Updated devices receive this study-app setting when they connect and keep the last received setting offline.", 14, OwnerUi.MUTED, false);
+        OwnerUi.text(note, "Owner screens, sign-in, personal space and MLC records stay protected. Updated devices keep the last synced setting offline. Changes take effect when they next connect.", 14, OwnerUi.MUTED, false);
         requestPolicy(null);
     }
 
@@ -597,14 +609,14 @@ public final class OwnerCentreActivity extends Activity {
         }
         policyCard.addView(OwnerUi.badge(this, screenshotsAllowed ? "ALLOWED" : "BLOCKED", screenshotsAllowed ? OwnerUi.TEAL : OwnerUi.AMBER, screenshotsAllowed ? OwnerUi.MINT : OwnerUi.PALE_AMBER));
         OwnerUi.gap(policyCard, 12);
-        OwnerUi.text(policyCard, screenshotsAllowed ? "Members can capture ordinary study screens." : "Screen capture is blocked on ordinary study screens.", 14, OwnerUi.MUTED, false);
+        OwnerUi.text(policyCard, screenshotsAllowed ? "Default is on for ordinary study screens." : "Default is off. Members with an exception can still capture study screens.", 14, OwnerUi.MUTED, false);
         Button change = OwnerUi.button(policyCard, screenshotsAllowed ? "Block screenshots" : "Allow screenshots", true, () -> {
             if (!ownerReady() || mutating || screenshotsAllowed == null) return;
             final boolean next = !screenshotsAllowed;
             final int version = generation;
             confirmation = new AlertDialog.Builder(this)
                     .setTitle(next ? "Allow screenshots?" : "Block screenshots?")
-                    .setMessage("This changes screenshots and screen recording on updated study apps after their next online sync. Private MLC and owner screens stay protected.")
+                    .setMessage("This changes the default for screenshots and screen recording at the next online sync. Individual exceptions stay in place. Private screens stay protected.")
                     .setNegativeButton("Cancel", null)
                     .setPositiveButton(next ? "Allow screenshots" : "Block screenshots", (dialog, which) -> {
                         if (alive(version)) requestPolicy(next);
@@ -614,6 +626,147 @@ public final class OwnerCentreActivity extends Activity {
         });
         change.setTag("owner-policy-change");
         change.setEnabled(!mutating);
+    }
+
+    /** Search the entire approved directory, independently of the recent-members preview. */
+    private final class ScreenshotDirectory {
+        private final java.util.ArrayDeque<String> pages=new java.util.ArrayDeque<>();
+        private final LinearLayout results;
+        private final EditText field;
+        private final Button search, filter;
+        private final String session=ownerSession;
+        private final int screen=generation;
+        private String query="", after="";
+        private boolean only, busy, global;
+
+        ScreenshotDirectory(){
+            LinearLayout panel=OwnerUi.card(body);
+            OwnerUi.label(panel,"APPROVED MEMBERS");
+            field=new EditText(OwnerCentreActivity.this);
+            OwnerUi.styleField(field);
+            field.setTag("capture-query");
+            field.setHint("Search by name or email");
+            field.setContentDescription("Search approved members by name or email");
+            field.setSingleLine(true);
+            field.setSaveEnabled(false);
+            field.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+            field.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(120)});
+            field.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
+            panel.addView(field);
+            field.setOnEditorActionListener((view,action,event)->{ submit(false);return true; });
+            search=OwnerUi.button(panel,"Search members",true,()->submit(false));
+            search.setTag("capture-search");
+            filter=OwnerUi.button(panel,"Show exceptions only",false,()->submit(true));
+            filter.setTag("capture-filter");
+            results=OwnerUi.column(OwnerCentreActivity.this);
+            body.addView(results,new LinearLayout.LayoutParams(-1,-2));
+            load("");
+        }
+        private void submit(boolean toggle){
+            if(busy || !alive(screen))return;
+            getSystemService(android.view.inputmethod.InputMethodManager.class).hideSoftInputFromWindow(field.getWindowToken(),0);
+            if(toggle)only=!only;
+            filter.setText(only?"Show all approved members":"Show exceptions only");
+            query=field.getText().toString().trim();
+            after="";pages.clear();load("");
+        }
+        private void lock(boolean saving){
+            busy=true;mutating=saving;
+            refresh.setEnabled(false);search.setEnabled(false);filter.setEnabled(false);field.setEnabled(false);
+            results.removeAllViews();
+            OwnerUi.text(results,saving?"Saving this member’s permission…":"Checking permissions…",15,OwnerUi.MUTED,false);
+        }
+        private void run(String route,JSONObject data,boolean saving,java.util.function.Consumer<JSONObject> complete){
+            if(busy || !alive(screen) || !ownerReady())return;
+            lock(saving);
+            worker.execute(()->{
+                AccountClient.Result response=null;
+                try{if(session.equals(client.session()))response=client.request(route,data,session);}
+                catch(Exception unavailable){ /* Confirmed results only. */ }
+                AccountClient.Result result=response;
+                runOnUiThread(()->{
+                    if(!alive(screen))return;
+                    busy=false;mutating=false;
+                    if(!session.equals(client.session()) || (result!=null && (result.status==401||result.status==403))){
+                        accessUnavailable("Recheck your owner sign-in to manage screenshots.");return;
+                    }
+                    refresh.setEnabled(true);search.setEnabled(true);filter.setEnabled(true);field.setEnabled(true);
+                    results.removeAllViews();
+                    complete.accept(result!=null&&result.ok()?result.body:null);
+                });
+            });
+        }
+        private void retry(String message){
+            LinearLayout panel=OwnerUi.card(results);
+            OwnerUi.text(panel,message,15,OwnerUi.MUTED,false);
+            OwnerUi.button(panel,"Reload permissions",false,()->load("")).setTag("capture-retry");
+        }
+        private void load(String notice){
+            status.setText(notice);
+            JSONObject data=json("query",query);
+            try{data.put("allowedOnly",only).put("after",after);}catch(Exception e){throw new IllegalStateException(e);}
+            run(ScreenshotPolicy.DIRECTORY,data,false,response->{
+                JSONArray members=response==null?null:response.optJSONArray("members");
+                if(members==null || !(response.opt("allowScreenshots") instanceof Boolean)){
+                    retry("Could not load member permissions. Check your connection and retry.");return;
+                }
+                global=response.optBoolean("allowScreenshots");
+                String next=response.optString("next","");
+                OwnerUi.text(results,global?"Default is ON. Exceptions will also allow capture when you turn it off."
+                        :"Default is OFF. Only members with an exception can capture study screens.",14,OwnerUi.MUTED,false);
+                OwnerUi.gap(results,12);
+                if(!pages.isEmpty())OwnerUi.button(results,"Previous page",false,()->{
+                    if(!busy){after=pages.pop();load("");}
+                });
+                if(members.length()==0)OwnerUi.text(OwnerUi.card(results),only?"No matching exceptions.":"No matching approved members.",15,OwnerUi.MUTED,false);
+                for(int i=0;i<members.length();i++){
+                    JSONObject item=members.optJSONObject(i);
+                    if(item!=null && item.optString("id").matches("[0-9a-f]{32}") && item.opt("allowed") instanceof Boolean)row(item);
+                }
+                if(next.matches("[a-f0-9]{32}"))OwnerUi.button(results,"Next page",false,()->{
+                    if(!busy){pages.push(after);after=next;load("");}
+                }).setTag("capture-next");
+                if(!notice.isEmpty())status.setText(notice);
+            });
+        }
+        private void row(JSONObject item){
+            boolean allowed=item.optBoolean("allowed");
+            LinearLayout panel=OwnerUi.card(results);
+            OwnerUi.text(panel,item.optString("name","Member")+(item.optBoolean("self")?"  ·  You":""),17,OwnerUi.NAVY,true);
+            OwnerUi.gap(panel,4);
+            OwnerUi.text(panel,item.optString("email"),14,OwnerUi.MUTED,false);
+            OwnerUi.gap(panel,9);
+            panel.addView(OwnerUi.badge(OwnerCentreActivity.this,allowed?"ALLOWED BY OWNER":global?"DEFAULT · ALLOWED":"DEFAULT · BLOCKED",
+                    allowed||global?OwnerUi.TEAL:OwnerUi.AMBER,allowed||global?OwnerUi.MINT:OwnerUi.PALE_AMBER));
+            OwnerUi.button(panel,allowed?"Remove exception":global?"Always allow screenshots":"Allow screenshots",!allowed,
+                    ()->confirm(item,!allowed)).setTag("capture-"+item.optString("id"));
+        }
+        private void confirm(JSONObject item,boolean grant){
+            if(busy || !alive(screen) || !ownerReady())return;
+            String who=item.optString("name")+"\n"+item.optString("email");
+            String detail=grant?"Allow screenshots and screen recording on this member’s ordinary study screens even when the global setting is off?"
+                    :"Return this member to the global setting? "+(global?"Screenshots will still be allowed while the default is on.":"Screenshots will be blocked after sync.");
+            confirmation=new AlertDialog.Builder(OwnerCentreActivity.this)
+                    .setTitle(grant?"Allow this member?":"Remove exception?")
+                    .setMessage(who+"\n\n"+detail+"\n\nApplies after the next online sync on their updated devices. Private screens stay protected.")
+                    .setNegativeButton("Cancel",null)
+                    .setPositiveButton(grant?"Allow screenshots":"Remove exception",(dialog,which)->save(item,grant)).create();
+            ScreenshotPolicy.protectPrivateWindow(OwnerCentreActivity.this,confirmation.getWindow());
+            confirmation.show();
+        }
+        private void save(JSONObject item,boolean grant){
+            String id=item.optString("id");
+            JSONObject data=json("id",id);
+            try{data.put("allowed",grant);}catch(Exception e){throw new IllegalStateException(e);}
+            run(ScreenshotPolicy.CHANGE,data,true,response->{
+                if(response==null || !id.equals(response.optString("id")) || !(response.opt("allowed") instanceof Boolean)
+                        || response.optBoolean("allowed")!=grant){
+                    retry("Could not confirm the change. Reload to check this member’s permission.");return;
+                }
+                if(response.optBoolean("self"))ScreenshotPolicy.saveMember(OwnerCentreActivity.this,grant);
+                load(grant?"Screenshot exception saved.":"Exception removed. The global setting applies.");
+            });
+        }
     }
 
     private void showSmartMonitorPolicy() {

@@ -34,9 +34,10 @@ final class AccountClient {
   c.setRequestProperty("X-Slashview-Installation",deviceId());return c;
  }
  private static final String ALIAS = "slashview.account.session.v1";
+ static final String ACCOUNT_PREFS = "slashview_account_v1";
  private final SharedPreferences prefs;
  private final Context context;
- AccountClient(Context c){context=c.getApplicationContext();prefs=c.getSharedPreferences("slashview_account_v1",Context.MODE_PRIVATE);}
+ AccountClient(Context c){context=c.getApplicationContext();prefs=c.getSharedPreferences(ACCOUNT_PREFS,Context.MODE_PRIVATE);}
  synchronized String deviceId(){
   String id=prefs.getString("installation",null);
   if(id!=null&&id.matches("[a-f0-9]{64}"))return id;
@@ -57,7 +58,10 @@ final class AccountClient {
   Cipher c=Cipher.getInstance("AES/GCM/NoPadding");c.init(Cipher.ENCRYPT_MODE,key());
   String record=Base64.encodeToString(c.getIV(),Base64.NO_WRAP)+":"+Base64.encodeToString(c.doFinal(token.getBytes(StandardCharsets.UTF_8)),Base64.NO_WRAP);
   DictionaryRequests.stop(context);
-  if(!prefs.edit().putString("session",record).commit())throw new IllegalStateException("Cannot save session");
+  synchronized(ScreenshotPolicy.class){
+   if(!prefs.edit().remove(ScreenshotPolicy.GRANT).putString("session",record).commit())throw new IllegalStateException("Cannot save session");
+   ScreenshotPolicy.sessionChanged(context);
+  }
  }
  synchronized String session() {
   try{String record=prefs.getString("session","");if(record.isEmpty())return "";String[] parts=record.split(":");if(parts.length!=2)throw new Exception();
@@ -75,7 +79,11 @@ final class AccountClient {
   c.setRequestProperty("X-Slashview-Installation",deviceId());
   return c;
  }
- void clearSession(){DictionaryRequests.stop(context);OxfordClinicalOffline.mrcp(context,this).revoke();new OxfordClinicalOffline(context,this,BookEdition.EXAM).revoke();prefs.edit().remove("session").apply();new ShortCaseOffline(context,this).revoke();new LongCaseOffline(context,this).revoke();new OxfordClinicalOffline(context,this).revoke();new OxfordClinicalOffline(context,this,BookEdition.CMDT).revoke();new OxfordClinicalOffline(context,this,BookEdition.DAVIDSON).revoke();new OxfordClinicalOffline(context,this,BookEdition.TIPS).revoke();OxfordClinicalOffline.smartMonitor(context,this).revoke();}
+ void clearSession(){DictionaryRequests.stop(context);OxfordClinicalOffline.mrcp(context,this).revoke();new OxfordClinicalOffline(context,this,BookEdition.EXAM).revoke();synchronized(ScreenshotPolicy.class){
+   prefs.edit().remove("session").remove(ScreenshotPolicy.GRANT).apply();
+   ScreenshotPolicy.sessionChanged(context);
+  }
+  new ShortCaseOffline(context,this).revoke();new LongCaseOffline(context,this).revoke();new OxfordClinicalOffline(context,this).revoke();new OxfordClinicalOffline(context,this,BookEdition.CMDT).revoke();new OxfordClinicalOffline(context,this,BookEdition.DAVIDSON).revoke();new OxfordClinicalOffline(context,this,BookEdition.TIPS).revoke();OxfordClinicalOffline.smartMonitor(context,this).revoke();}
  static final class Result {
   final int status;final JSONObject body;
   Result(int s,JSONObject b){status=s;body=b;}
@@ -95,7 +103,10 @@ final class AccountClient {
  }
  Result request(String path,JSONObject payload,String token) throws Exception {
   if(!ENABLED)throw new IllegalStateException("Account service is not enabled");
-  boolean accountPath=path.matches("/v1/(register|login|me|logout|verification/request|verification/confirm|recovery/request|recovery/confirm|google/nonce|google/login|smart-monitor/access|owner/smart-monitor|owner/summary|owner/approve|owner/devices/reset|owner/registration-policy|registration-policy|owner/screenshot-policy|screenshot-policy)");
+  boolean capture=ScreenshotPolicy.MEMBER.equals(path)||ScreenshotPolicy.DIRECTORY.equals(path)||ScreenshotPolicy.CHANGE.equals(path);
+  if(capture && (token==null||token.isEmpty()||!token.equals(session())||(payload==null)!=ScreenshotPolicy.MEMBER.equals(path)))
+   throw new IllegalArgumentException("Invalid screenshot request");
+  boolean accountPath=capture||path.matches("/v1/(register|login|me|logout|verification/request|verification/confirm|recovery/request|recovery/confirm|google/nonce|google/login|smart-monitor/access|owner/smart-monitor|owner/summary|owner/approve|owner/devices/reset|owner/registration-policy|registration-policy|owner/screenshot-policy|screenshot-policy)");
   boolean dictionaryPath=DictionaryRequests.path(path);
   if(dictionaryPath && (payload==null || token==null || token.isEmpty() || !token.equals(session())))
    throw new IllegalArgumentException("Invalid dictionary request");
