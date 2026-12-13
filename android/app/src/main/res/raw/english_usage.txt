@@ -50,3 +50,6 @@ case|A container that protects an object.|غلاف، ڈبہ|Keep your glasses in
 love|Deep affection for someone or something.|محبت|Her love of music began in childhood.|موسیقی سے اس کی محبت بچپن میں شروع ہوئی۔
 bright|Giving out a lot of light.|روشن|The room was bright and warm.|کمرہ روشن اور گرم تھا۔
 bright|Quick to learn and understand.|ذہین|She is a bright student.|وہ ایک ذہین طالبہ ہے۔
+et cetera|And other similar things, often shortened to “etc.”|وغیرہ|We packed fruit, bread, cheese, etc.|ہم نے پھل، روٹی، پنیر وغیرہ پیک کیے۔
+hardware-dependent|Requiring a particular physical device or component to work.|مخصوص ہارڈویئر پر منحصر|Some features are hardware-dependent.|کچھ سہولیات مخصوص ہارڈویئر پر منحصر ہیں۔
+light-emitting|Producing or giving off light.|روشنی خارج کرنے والا|A light-emitting diode is also called an LED.|روشنی خارج کرنے والے ڈائیوڈ کو ایل ای ڈی بھی کہتے ہیں۔

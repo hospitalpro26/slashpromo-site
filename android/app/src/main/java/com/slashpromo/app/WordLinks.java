@@ -12,7 +12,7 @@ import java.util.regex.*;
 /** Keep normal paragraph styling and selection while exposing words as accessible links. */
 final class WordLinks {
     private static final Pattern NUMERIC = Pattern.compile("[0-9-]+");
-    private static final Pattern TOKEN = Pattern.compile("[\\p{IsLatin}0-9]+(?:[-'’‐‑][\\p{IsLatin}0-9]+)*");
+    private static final Pattern TOKEN = Pattern.compile("(?i)\\b(?:nisi prius|e\\.g\\.|i\\.e\\.)|[\\p{IsLatin}0-9]+(?:[-'’‐‑][\\p{IsLatin}0-9]+)*");
 
     static void bind(TextView view, Consumer<String> open) {
         SpannableString s = new SpannableString(view.getText());

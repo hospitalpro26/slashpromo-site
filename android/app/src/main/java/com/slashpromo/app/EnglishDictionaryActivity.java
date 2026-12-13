@@ -417,8 +417,13 @@ public final class EnglishDictionaryActivity extends Activity {
                         text(box,word,24,NAVY,true);
                         String[] row=game.lesson(word);
                         if(row!=null)lesson(box,row,false);
-                        missing(box,word);
-                        if(word.contains("-"))related(box,"Try separately",Arrays.asList(word.split("-")));
+                        List<String[]> extra=usage.get(EnglishLexicon.key(word));
+                        if(extra!=null)showUses(box,extra);
+                        if(extra==null && row==null){
+                            missing(box,word);
+                            if(word.contains("-"))related(box,"Try separately",Arrays.asList(word.split("-")));
+                            translation(box,word,"Translate word with Google");
+                        }else if(installed<total)action(box,"Get the full entry  ›",this::downloads);
                     }else{
                         try{definition(entry);}catch(JSONException ex){failed(token);return;}
                     }
@@ -453,7 +458,7 @@ public final class EnglishDictionaryActivity extends Activity {
         });
         chip(tools,"Listen UK",()->languages.pronounce(title,Locale.UK));
         chip(tools,"Listen US",()->languages.pronounce(title,Locale.US));
-        if(!entry.bases.isEmpty())related(intro,"Also a form of",entry.bases);
+        if(!entry.bases.isEmpty())related(intro,"Other lookups",entry.bases);
         note(intro,"Tap any English word to see its meaning. Back returns to your place.");
         List<String[]> uses=usage.get(k);
         if(uses!=null){
@@ -474,17 +479,7 @@ public final class EnglishDictionaryActivity extends Activity {
             else action(related,"Other Urdu associations  ›",reveal);
         }
         translation(intro,title,"Translate word with Google");
-        if(uses!=null){
-            LinearLayout box=card(body);
-            label(box,"EVERYDAY USE");
-            for(String[] use:uses){
-                gap(box,12);
-                prose(box,use[1],INK);
-                urdu(box,use[2]);
-                prose(box,use[3],MUTED);
-                urdu(box,use[4]);
-            }
-        }
+        if(uses!=null)showUses(card(body),uses);
         String[] study=game.lesson(title);
         if(study!=null){
             LinearLayout box=card(body);label(box,"BILINGUAL PRACTICE");lesson(box,study,false);
@@ -509,6 +504,16 @@ public final class EnglishDictionaryActivity extends Activity {
         for(String u:reverse)wiki(credits,u,"Urdu");
         button(credits,"Sources & usage notes",false,this::about);
         button(body,"New search",true,this::home);
+    }
+    private void showUses(LinearLayout box,List<String[]> uses){
+        label(box,"EVERYDAY USE");
+        for(String[] use:uses){
+            gap(box,12);
+            prose(box,use[1],INK);
+            urdu(box,use[2]);
+            prose(box,use[3],MUTED);
+            urdu(box,use[4]);
+        }
     }
     private void group(JSONObject group,String title)throws JSONException{
         LinearLayout box=card(body);

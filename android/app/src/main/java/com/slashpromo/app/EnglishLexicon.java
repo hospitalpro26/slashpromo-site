@@ -69,9 +69,18 @@ final class EnglishLexicon {
         String k=key(raw);
         if(k.isEmpty())return null;
         List<String> bases=forms(k);
+        switch(k){
+            case "etc":bases.add(0,"et cetera");break;
+            case "e g":bases.add(0,"for example");break;
+            case "i e":bases.add(0,"that is");break;
+        }
         List<String> candidates=new ArrayList<>();
         candidates.add(k);candidates.addAll(bases);
         if(k.contains("-"))candidates.add(k.replace('-',' '));
+        // A plural may point to another spelling, e.g. nanometers to nanometres.
+        if(k.endsWith("meters"))candidates.add(k.substring(0,k.length()-6)+"metre");
+        if(k.endsWith("liters"))candidates.add(k.substring(0,k.length()-6)+"litre");
+
         for(String candidate:candidates)for(Pack p:packs)if(contains(p,candidate)&&p.installed()){
             try(Cursor c=db(p).rawQuery("SELECT title,body FROM entries WHERE id=(SELECT id FROM lookup WHERE term=?)",new String[]{candidate})) {
                 if(c.moveToFirst()){

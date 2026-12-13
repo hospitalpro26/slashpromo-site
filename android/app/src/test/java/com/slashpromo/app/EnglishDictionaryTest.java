@@ -122,6 +122,15 @@ public class EnglishDictionaryTest {
             assertNotNull(find(root,"Question 1 of 10"));
         }
     }
+    @Test public void supplementalUsagesAreAvailableOffline()throws Exception{
+        for(String[] pair:new String[][]{{"hardware-dependent","Requiring a particular"},{"light-emitting","Producing or giving"}}){
+            Intent intent=new Intent(app,EnglishDictionaryActivity.class).putExtra("word",pair[0]);
+            try(var controller=Robolectric.buildActivity(EnglishDictionaryActivity.class,intent).setup()){
+                View root=controller.get().getWindow().getDecorView();
+                assertNotNull(await(root,pair[1]));
+            }
+        }
+    }
     @Test public void nestedDefinitionAndBackStayOnDevice()throws Exception{
         installCore();
         Intent intent=new Intent(app,EnglishDictionaryActivity.class).putExtra("word","bank");
