@@ -1,0 +1,82 @@
+[
+  {
+    "key": "clinical",
+    "title": "Diseases & conditions",
+    "count": 9265,
+    "file": "clinical-70c43c227610.db.gz",
+    "bytes": 2508744,
+    "size": 8605696,
+    "sha256": "cc7354119de4ed218a87d1e82222aaa22acf05c38857d25d8f7f33d4864cb7f4",
+    "compressed": "70c43c227610ca363a842a0db70cd3f2e4778452ccae9df15ae090f93c2e3714"
+  },
+  {
+    "key": "signs",
+    "title": "Signs, symptoms & findings",
+    "count": 8394,
+    "file": "signs-451cc451f8ae.db.gz",
+    "bytes": 1177353,
+    "size": 4165632,
+    "sha256": "4cbd117e889142dee64b4869dc5129ccfa94698524ff51d9b970c6292ff9d37a",
+    "compressed": "451cc451f8ae869c2a385ecb41e3b9155752d2b0b215a618cb77e2ece31a8f9b"
+  },
+  {
+    "key": "tests",
+    "title": "Investigations & procedures",
+    "count": 14233,
+    "file": "tests-c82f1a64718c.db.gz",
+    "bytes": 2305975,
+    "size": 8118272,
+    "sha256": "296504664e6fd1df6da97bc8cad8ddc619bb85657fcb57b94e1fc21cce69e0f0",
+    "compressed": "c82f1a64718c0d27f781b9c12f30d662b540653cb604a360cfd236d95e263e13"
+  },
+  {
+    "key": "anatomy",
+    "title": "Anatomy & physiology",
+    "count": 8078,
+    "file": "anatomy-f86a5086cd9e.db.gz",
+    "bytes": 1495779,
+    "size": 4534272,
+    "sha256": "3085847e1e590b3444112aed89f760f71109132bd2c1460d5e0b6b1dcd094988",
+    "compressed": "f86a5086cd9ec4fd94236e404a986a57290c8aecff27d5c9e049096637b08042"
+  },
+  {
+    "key": "medicines",
+    "title": "Drugs & substances",
+    "count": 10427,
+    "file": "medicines-3ce47adc0974.db.gz",
+    "bytes": 2238210,
+    "size": 7012352,
+    "sha256": "0ab7a7ea4c853591b38c58eb1d5b1a88688e4db9152e9f26c3c2b85b38901418",
+    "compressed": "3ce47adc0974063be26251f74e72a4f3a850882073c3077625d9f9ce50e93443"
+  },
+  {
+    "key": "microbes",
+    "title": "Organisms & infections",
+    "count": 3121,
+    "file": "microbes-0e163cc8fe7c.db.gz",
+    "bytes": 664211,
+    "size": 2039808,
+    "sha256": "04bef8aa854f545d97c143c7505b6e3b9a8252fca521d6144410d917ce281c5b",
+    "compressed": "0e163cc8fe7cf600f6721af469441f90af3f9923ea33af69023346fd2578f429"
+  },
+  {
+    "key": "cancer",
+    "title": "Tumours & oncology",
+    "count": 13635,
+    "file": "cancer-e6dc713a11e2.db.gz",
+    "bytes": 2074660,
+    "size": 9064448,
+    "sha256": "a76a6fe24373c6be2e500ce7b96247469ae4b293c1a1f94c01bf288dbfe773c6",
+    "compressed": "e6dc713a11e2bbea4b42d1608970a827dcada40dd6250608a4fc0a1a8f70d1f7"
+  },
+  {
+    "key": "genetics",
+    "title": "Genetic conditions",
+    "count": 762,
+    "file": "genetics-a3724cd4f786.db.gz",
+    "bytes": 526466,
+    "size": 2347008,
+    "sha256": "2db5c577137aee57f3e501b4e7ea418aef5257e0b9a4de258cf60b99802148e4",
+    "compressed": "a3724cd4f7869cdd7eb5d9a315306b71b829ad789942c3f0928ed4f1f48bce33"
+  }
+]
