@@ -1,5 +1,30 @@
 [
   {
+    "key": "internal",
+    "title": "Internal Medicine",
+    "count": 500,
+    "file": "internal-8a95dd1b3b95.db.gz",
+    "bytes": 411234,
+    "size": 1581056,
+    "sha256": "a76981c874ccb22c184f410433b2e4df3e103da962f88f81e22f26e59352468a",
+    "compressed": "8a95dd1b3b952160c0349590ba4db645aefad72c55b952655917d7fc1148b320",
+    "specialties": {
+      "Allergy, immunology and skin": 18,
+      "Cardiology and vascular medicine": 41,
+      "Endocrinology and metabolism": 51,
+      "Gastroenterology": 26,
+      "General medicine and toxicology": 8,
+      "Haematology": 44,
+      "Hepatology and biliary disease": 19,
+      "Infectious diseases": 73,
+      "Nephrology and electrolytes": 38,
+      "Neurology and sleep medicine": 79,
+      "Oncology": 36,
+      "Respiratory medicine": 32,
+      "Rheumatology": 35
+    }
+  },
+  {
     "key": "clinical",
     "title": "Diseases & conditions",
     "count": 9265,

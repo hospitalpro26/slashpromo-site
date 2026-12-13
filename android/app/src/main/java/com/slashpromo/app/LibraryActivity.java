@@ -2761,7 +2761,7 @@ public final class LibraryActivity extends Activity {
         dashboard.group();
         dashboard.row("exam", "MRCP Part 2", "3,000 questions · 10 separate specialty banks",
                 () -> startActivity(new Intent(this, MrcpActivity.class)));
-        dashboard.row("volume", "Medical Dictionary", "A–Z search · Download for offline use",
+        dashboard.row("volume", "Medical Dictionary", "500 Internal Medicine profiles · Offline search",
                 () -> startActivity(new Intent(this, MedicalDictionaryActivity.class)));
         dashboard.row("volume", "English Dictionary", "English–English · English–Urdu · Word games",
                 () -> startActivity(new Intent(this, EnglishDictionaryActivity.class)));
