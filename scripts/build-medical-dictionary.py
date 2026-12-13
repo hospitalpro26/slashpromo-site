@@ -7,10 +7,9 @@ import re
 import sqlite3
 import sys
 import tempfile
-import unicodedata
 import xml.etree.ElementTree as ET
 import zipfile
-from html.parser import HTMLParser
+from medical_reference import Plain, clean, norm
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -65,16 +64,6 @@ TYPES = {
     "Tissue": "anatomy", "Medical Device": "tests",
 }
 records, by_title, links, tree, parent_paths = {}, {}, collections.defaultdict(list), {}, {}
-split_space = re.compile(r"[^a-z0-9]+")
-def clean(s):
-    return " ".join((s or "").split())
-
-def norm(s):
-    base = "".join(c for c in unicodedata.normalize("NFKD", s.lower()) if not unicodedata.combining(c))
-    for a,b in [("haem","hem"), ("aemia","emia"), ("oed","ed"), ("oesoph","esoph"), ("paed","ped"), ("gynae","gyne"), ("ischaem","ischem"), ("diarrhoea","diarrhea"), ("melaena","melena"), ("gynaeco","gyneco"), ("pnoea","pnea"), ("coeliac","celiac"), ("tumour","tumor"), ("leuka","leuk"), ("anaesth","anesth"), ("orthopaed","orthoped"), ("oestrog","estrog"), ("'",""), ("’","")]:
-        base = base.replace(a,b)
-    return split_space.sub(" ", base).strip()
-
 def insert(uid, title, pack, notes, source, aliases=()):
     title, notes = clean(title), notes.strip()
     key = norm(title)
@@ -159,20 +148,6 @@ def nci():
             if mapped[code] and mapped.get(other):
                 links[mapped[code]].append(mapped[other])
                 links[mapped[other]].append(mapped[code])
-
-class Plain(HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.parts = []
-    def handle_data(self,s):
-        self.parts.append(s)
-    def handle_starttag(self,tag,attrs):
-        if tag in ("p","h2","h3","h4","br","li","tr","div"):
-            self.parts.append("\n")
-        if tag == "li":
-            self.parts.append("• ")
-    def text(self):
-        return "\n".join(clean(x) for x in "".join(self.parts).splitlines() if clean(x))
 
 def medline():
     topics, referenced = {}, []
@@ -306,4 +281,7 @@ bedside()
 print("Entries",len(records),"with extended summaries",sum(bool(r["guide"]) for r in records.values()),flush=True)
 with tempfile.TemporaryDirectory() as temp:
     meta=[build(key,Path(temp)) for key in PACKS]
+# The supplement is built independently and may have a different release tag.
+if META.exists():
+    meta = [p for p in json.loads(META.read_text()) if p["key"] == "internal"] + meta
 META.write_text(json.dumps(meta,indent=2,ensure_ascii=False)+"\n")

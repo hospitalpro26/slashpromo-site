@@ -2,7 +2,9 @@ package com.slashpromo.app;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.Intent;
 import android.content.SharedPreferences;
+import android.net.Uri;
 import android.os.*;
 import android.text.*;
 import android.view.Gravity;
@@ -26,6 +28,8 @@ public final class MedicalDictionaryActivity extends Activity {
     private final Runnable search=this::results;
     private SharedPreferences prefs;
     private List<Pack> packs;
+    private Pack medicine;
+    private String specialty="";
     private Index index;
     private DictionaryRequests requests;
     private LinearLayout bar, body, results;
@@ -41,6 +45,7 @@ public final class MedicalDictionaryActivity extends Activity {
         ScreenshotPolicy.apply(this,getWindow());
         prefs=getSharedPreferences("medical_dictionary_device",MODE_PRIVATE);
         packs=catalog(this);
+        for(Pack p:packs)if(p.internal())medicine=p;
         index=new Index(packs);
         requests=new DictionaryRequests(this);
         LinearLayout root=column(this);
@@ -63,6 +68,7 @@ public final class MedicalDictionaryActivity extends Activity {
         if(state!=null) {
             query=state.getString("q",""); letter=state.getString("letter","");
             filter=state.getString("filter",""); list=state.getString("list","All");
+            specialty=state.getString("specialty","");
             offset=state.getInt("offset");
         }
         if(available()==0 || pending() || state!=null && state.getBoolean("downloads")) downloads();
@@ -72,6 +78,7 @@ public final class MedicalDictionaryActivity extends Activity {
     @Override protected void onSaveInstanceState(Bundle out) {
         out.putString("q",query); out.putString("letter",letter);
         out.putString("filter",filter); out.putString("list",list);
+        out.putString("specialty",specialty);
         out.putInt("offset",offset); out.putBoolean("downloads","downloads".equals(page));
         super.onSaveInstanceState(out);
     }
@@ -148,7 +155,7 @@ public final class MedicalDictionaryActivity extends Activity {
             .setMessage("For learning and terminology lookup. Entries vary in depth and may include older terms. Follow current local guidance for diagnosis and treatment. US resources may refer to US services and emergency numbers.\n\n"+
                 "National Library of Medicine (NLM) · MeSH 2026, selected headings and scope notes.\n\nSource: MedlinePlus, National Library of Medicine. English topic summaries and MedlinePlus Genetics, December 2026 snapshot.\n\n"+
                 "NCI Thesaurus™ · National Cancer Institute, Enterprise Vocabulary Services. December 2026. Selected definitions and names, regrouped with aliases and cross-references. CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/\n\n"+
-                "Slashview is independent. NLM and NCI do not endorse this app. Saved and recently viewed terms stay on this device.")
+                "Internal Medicine · Slashview symptom summaries and clinical notes, with linked terminology references or MedlinePlus background. US emergency numbers in these profiles have been localised. Symptoms overlap and may be absent.\n\nSlashview is independent. NLM and NCI do not endorse this app. Saved and recently viewed terms stay on this device.")
             .setPositiveButton("Close",null).show();
     }
 
@@ -166,7 +173,7 @@ public final class MedicalDictionaryActivity extends Activity {
         label(top,installed==0?"OFFLINE REFERENCE":"OFFLINE LIBRARY");
         gap(top,6);
         text(top,count(total)+" entries",26,NAVY,true);
-        caption(top,installed==0?"Download all eight categories or choose just the ones you need. Search works without internet once saved."
+        caption(top,installed==0?"Download all categories or choose just the ones you need. Search works without internet once saved."
                 :count(installed)+" available offline on this device");
         if(installed>0)button(top,"Open dictionary",true,this::browse);
         if(monitoring) {
@@ -189,13 +196,14 @@ public final class MedicalDictionaryActivity extends Activity {
         for(Pack p:packs) {
             LinearLayout box=card(body);
             text(box,p.title,17,NAVY,true);
-            caption(box,count(p.count)+" entries  ·  "+(p.installed()?mb(p.size)+" on device":mb(p.bytes)+" download"));
+            if(p.internal())caption(box,"Search by disease, abbreviation or symptom across "+p.specialties.size()+" specialties. Works on its own.");
+            caption(box,count(p.count)+(p.internal()?" profiles":" entries")+"  ·  "+(p.installed()?mb(p.size)+" on device":mb(p.bytes)+" download"));
             if(p.installed()) {
                 button(box,"Available offline  ·  Browse",false,()->{
                     resetFilters();filter=p.key;browse();
                 });
                 if(!monitoring)button(box,"Remove offline copy",false,()->remove(p));
-            } else if(!monitoring) button(box,"Download",false,()->start(p.key));
+            } else if(!monitoring) button(box,p.internal()?"Download Internal Medicine":"Download",p.internal(),()->start(p.key));
         }
     }
     private void start(String selection) {
@@ -236,7 +244,7 @@ public final class MedicalDictionaryActivity extends Activity {
                 }).show();
     }
     private void resetFilters(){
-        letter="";query="";filter="";list="All";offset=browseY=0;
+        letter="";query="";filter="";specialty="";list="All";offset=browseY=0;
     }
     private void chooseCategory() {
         ArrayList<String> titles=new ArrayList<>(),keys=new ArrayList<>();
@@ -244,7 +252,20 @@ public final class MedicalDictionaryActivity extends Activity {
         for(Pack p:packs)if(p.installed()){titles.add(p.title);keys.add(p.key);}
         new AlertDialog.Builder(this).setTitle("Browse offline categories")
             .setSingleChoiceItems(titles.toArray(new String[0]),keys.indexOf(filter),(dialog,i)->{
-                dialog.dismiss();filter=keys.get(i);offset=browseY=0;list="All";browse();
+                dialog.dismiss();specialty="";filter=keys.get(i);offset=browseY=0;list="All";browse();
+            }).show();
+    }
+    private void chooseSpecialty(){
+        ArrayList<String> names=new ArrayList<>(),labels=new ArrayList<>();
+        names.add("");labels.add("All specialties  ·  "+medicine.count);
+        for(Map.Entry<String,Integer> group:medicine.specialties.entrySet()){
+            names.add(group.getKey());
+            labels.add(group.getKey()+"  ·  "+group.getValue());
+        }
+        new AlertDialog.Builder(this).setTitle("Internal Medicine")
+            .setSingleChoiceItems(labels.toArray(new String[0]),names.indexOf(specialty),(dialog,i)->{
+                dialog.dismiss();
+                specialty=names.get(i);offset=browseY=0;letter="";browse();
             }).show();
     }
     private void browse() {
@@ -252,10 +273,24 @@ public final class MedicalDictionaryActivity extends Activity {
         reset("browse","Medical Dictionary");
         history.clear();
         chip(bar,"Downloads",false,this::downloads);
-        text(body,count(available())+" entries offline",14,TEAL,true);
+        boolean profiles=INTERNAL.equals(filter);
+        if(profiles){
+            String name=specialty.isEmpty()?"All specialties":specialty;
+            int n=medicine.specialties.getOrDefault(specialty,medicine.count);
+            button(body,name+"  ·  "+n+"  ▾",false,this::chooseSpecialty);
+            caption(body,"Symptom matches are study examples, not a diagnosis.");
+        }else if(list.equals("All") && filter.isEmpty()){
+            boolean local=medicine.installed();
+            button(body,(local?"":"Download ")+"Internal Medicine  ·  "+medicine.count+
+                    (local?" profiles":"  ·  "+mb(medicine.bytes)),false,()->{
+                if(!medicine.installed()){start(INTERNAL);return;}
+                filter=INTERNAL;specialty=letter="";offset=browseY=0;browse();
+            });
+        }
+        if(!profiles)text(body,count(available())+" entries offline",14,TEAL,true);
         EditText field=new EditText(this);
         styleField(field);
-        field.setHint("Term or symptom");
+        field.setHint(profiles?"Disease, abbreviation or symptom":"Term or symptom");
         field.setSingleLine(true);field.setImeOptions(EditorInfo.IME_ACTION_SEARCH);
         field.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
         field.setFilters(new InputFilter[]{new InputFilter.LengthFilter(100)});
@@ -323,7 +358,7 @@ public final class MedicalDictionaryActivity extends Activity {
         prefs.edit().putString(key,TextUtils.join(" ",saved)).apply();
     }
     private boolean fullDictionary(){
-        for(Pack p:packs)if(!p.installed())return false;
+        for(Pack p:packs)if(!p.internal() && !p.installed())return false;
         return true;
     }
 
@@ -369,7 +404,7 @@ public final class MedicalDictionaryActivity extends Activity {
     private void missing(LinearLayout box,boolean submitted,String raw,String mode,String category,String session){
         if(!"All".equals(mode)||!category.isEmpty()||raw.trim().isEmpty())return;
         if(!fullDictionary()){
-            caption(box,"Some categories are missing. Download all eight before sharing missing terms.");
+            caption(box,"Some categories are missing. Download the full reference dictionary before sharing missing terms.");
             button(box,"Manage downloads",false,this::downloads);
             return;
         }
@@ -407,7 +442,7 @@ public final class MedicalDictionaryActivity extends Activity {
     private void results(boolean submitted) {
         if(!"browse".equals(page))return;
         final int token=++generation, first=offset;
-        final String q=query, category=filter, initial=letter, mode=list;
+        final String q=query, category=filter, initial=letter, mode=list, system=specialty;
         final int limit=first+PAGE;
         final String session=submitted && fullDictionary() && requests.enabled()?new AccountClient(this).session():"";
         results.removeAllViews();
@@ -415,7 +450,7 @@ public final class MedicalDictionaryActivity extends Activity {
         io.execute(()->{
             try {
                 List<Hit> rows;
-                if(mode.equals("All"))rows=index.search(q,category,initial,limit+1);
+                if(mode.equals("All"))rows=index.search(q,category,initial,limit+1,system);
                 else {
                     rows=new ArrayList<>(index.resolve(ids(mode)));
                     String term=normalize(q);
@@ -455,7 +490,8 @@ public final class MedicalDictionaryActivity extends Activity {
         LinearLayout box=column(this);
         box.setPadding(d(14),d(12),d(14),d(12));
         text(box,hit.title,16,NAVY,true);gap(box,3);
-        text(box,hit.pack.title,12,MUTED,false);
+        String category=hit.specialty.isEmpty()?hit.pack.title:hit.specialty;
+        text(box,(hit.rank==6?"Symptom match · ":"")+category,12,hit.pack.internal()?TEAL:MUTED,false);
         clickable(box,WHITE,12,BORDER,()->{
             if("browse".equals(page))browseY=scroll.getScrollY();
             history.push(hit);show(hit);
@@ -479,6 +515,38 @@ public final class MedicalDictionaryActivity extends Activity {
         WordLinks.bind(v,word->startActivity(new android.content.Intent(this,EnglishDictionaryActivity.class)
                 .putExtra("word",word)));
     }
+    private void profile(Definition item) {
+        LinearLayout summary=card(body);
+        label(summary,"COMMON SYMPTOMS & SIGNS");gap(summary,8);
+        prose(summary,item.notes);
+        caption(summary,"Presentations vary. A symptom alone cannot confirm a diagnosis.");
+        LinearLayout detail=card(body);
+        label(detail,"CLINICAL OVERVIEW");gap(detail,6);
+        caption(detail,"Tap a word for its meaning. Hold to select text.");
+        StringBuilder paragraph=new StringBuilder();
+        for(String line:item.guide.split("\n")){
+            if(line.isEmpty())continue;
+            if(!line.startsWith("•") && line.endsWith("?")){
+                if(paragraph.length()>0){gap(detail,8);prose(detail,paragraph.toString());paragraph.setLength(0);}
+                gap(detail,14);text(detail,line,17,NAVY,true);
+            }else{
+                if(paragraph.length()>0)paragraph.append(line.startsWith("•")?"\n":"\n\n");
+                paragraph.append(line);
+            }
+        }
+        if(paragraph.length()>0){gap(detail,8);prose(detail,paragraph.toString());}
+        String[] credit=item.credit.split("\n",2);
+        caption(detail,credit[0]);
+        if(credit.length==2 && (credit[1].startsWith("https://medlineplus.gov/") ||
+                credit[1].startsWith("https://meshb.nlm.nih.gov/"))){
+            button(detail,"Open reference online",false,()->{
+                try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(credit[1])));}
+                catch(android.content.ActivityNotFoundException absent){
+                    Toast.makeText(this,"No browser available",Toast.LENGTH_SHORT).show();
+                }
+            });
+        }
+    }
     private void render(Definition item) {
         body.removeAllViews();
         Hit hit=item.hit;
@@ -491,23 +559,26 @@ public final class MedicalDictionaryActivity extends Activity {
             render(item);scroll.post(()->scroll.scrollTo(0,y));
         });
         toggle.setContentDescription(saved?"Remove from saved terms":"Save this term");
-        text(body,hit.pack.title,14,TEAL,true);gap(body,5);
+        text(body,hit.pack.internal()?item.source:hit.pack.title,14,TEAL,true);gap(body,5);
         text(body,hit.title,25,NAVY,true);
         if(!item.aliases.isEmpty())caption(body,"Also indexed under "+item.aliases);
         gap(body,12);
-        LinearLayout card=card(body);
-        boolean full=item.source.startsWith("Source: MedlinePlus");
-        label(card,full?"OVERVIEW":"DEFINITION");gap(card,9);
-        if(full)caption(card,"US reference · Follow local guidance and use local emergency numbers.");
-        caption(card,"Tap an English word for its meaning. Hold to select text.");
-        gap(card,8);
-        prose(card,item.notes);
-        caption(card,item.source);
-        if(!item.guide.isEmpty()){
-            LinearLayout overview=card(body);
-            label(overview,"FURTHER READING");gap(overview,6);
-            caption(overview,"US reference · Follow local guidance and use local emergency numbers.");
-            gap(overview,9);prose(overview,item.guide);caption(overview,item.credit);
+        if(hit.pack.internal())profile(item);
+        else {
+            LinearLayout card=card(body);
+            boolean full=item.source.startsWith("Source: MedlinePlus");
+            label(card,full?"OVERVIEW":"DEFINITION");gap(card,9);
+            if(full)caption(card,"US reference · Follow local guidance and use local emergency numbers.");
+            caption(card,"Tap an English word for its meaning. Hold to select text.");
+            gap(card,8);
+            prose(card,item.notes);
+            caption(card,item.source);
+            if(!item.guide.isEmpty()){
+                LinearLayout overview=card(body);
+                label(overview,"FURTHER READING");gap(overview,6);
+                caption(overview,"US reference · Follow local guidance and use local emergency numbers.");
+                gap(overview,9);prose(overview,item.guide);caption(overview,item.credit);
+            }
         }
         if(!item.related.isEmpty()){
             label(body,"RELATED TERMS");gap(body,8);

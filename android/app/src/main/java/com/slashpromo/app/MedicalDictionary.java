@@ -17,11 +17,13 @@ import java.util.zip.GZIPInputStream;
 /** Read-only local lookup. Optional missing-term reporting is handled separately. */
 final class MedicalDictionary {
     static final String EDITION = "android-158";
+    static final String INTERNAL = "internal";
     static final String BASE = "https://raw.githubusercontent.com/hospitalpro26/slashpromo-site/";
     static final int PAGE = 30;
     static final class Pack {
         final String key, title, file, digest, first, last;
         final boolean common;
+        final SortedMap<String,Integer> specialties=new TreeMap<>();
         final int count, bytes, size;
         final File target;
 
@@ -39,9 +41,25 @@ final class MedicalDictionary {
             if (!key.matches("[a-z]+") || !file.matches(key+"-[0-9a-f]{12}\\.db\\.gz")
                     || !digest.matches("[0-9a-f]{64}") || count<=0 || bytes<=0 || size<=0)
                 throw new IOException("Invalid dictionary metadata");
+            if (internal()) {
+                JSONObject groups=meta.getJSONObject("specialties");
+                int n=0;
+                for(Iterator<String> it=groups.keys();it.hasNext();) {
+                    String name=it.next();
+                    int value=groups.getInt(name);
+                    specialties.put(name,value);
+                    n+=value;
+                }
+                if(n!=count)throw new IOException("Invalid specialty counts");
+            }
             target = new File(dir,file.substring(0,file.length()-3));
         }
 
+        boolean internal(){return INTERNAL.equals(key);}
+        String url(boolean english){
+            if(english)return BASE+"android-161/android/lexicon/"+file;
+            return BASE+(internal()?"android-163":EDITION)+"/android/dictionary/"+file;
+        }
         boolean installed() { return target.isFile() && target.length()==size; }
         SQLiteDatabase open(File db) {
             return SQLiteDatabase.openDatabase(db.getPath(),null,
@@ -84,7 +102,7 @@ final class MedicalDictionary {
         }
         for(Pack p:queue) {
             if(!job.active())throw new InterruptedIOException();
-            URL url=new URL(BASE+(english?"android-161/android/lexicon/":EDITION+"/android/dictionary/")+p.file);
+            URL url=new URL(p.url(english));
             HttpURLConnection connection=(HttpURLConnection)url.openConnection();
             connection.setInstanceFollowRedirects(false);
             connection.setRequestProperty("Accept-Encoding","identity");
@@ -153,7 +171,7 @@ final class MedicalDictionary {
         } finally { if(tmp.exists())tmp.delete(); }
     }
 
-    // Kept in sync with scripts/build-medical-dictionary.py
+    // Kept in sync with scripts/medical_reference.py
     static String normalize(String input) {
         return Normalizer.normalize(input.toLowerCase(Locale.ROOT),Normalizer.Form.NFKD)
                 .replaceAll("\\p{M}+","").replace("haem","hem").replace("aemia","emia")
@@ -167,11 +185,12 @@ final class MedicalDictionary {
 
     static final class Hit {
         final Pack pack;
-        final String id, title, term;
+        final String id, title, term, specialty;
         final int rank;
         Hit(Pack p, Cursor row) {
             pack=p; id=row.getString(0); title=row.getString(1);
             term=row.getString(2); rank=row.getInt(3);
+            specialty=row.getColumnCount()>4?row.getString(4):"";
         }
     }
     static final class Definition {
@@ -203,29 +222,56 @@ final class MedicalDictionary {
         }
 
         List<Hit> search(String input,String filter,String letter,int limit) {
+            return search(input,filter,letter,limit,"");
+        }
+
+        List<Hit> search(String input,String filter,String letter,int limit,String specialty) {
             String q=normalize(input);
             List<Hit> hits=new ArrayList<>();
             if(!input.trim().isEmpty() && q.isEmpty()) return hits;
-            String sql;
-            String[] args;
-            if(!q.isEmpty()) {
-                sql="SELECT id,title,term,CASE WHEN term=? THEN 0 WHEN instr(names,?)>0 THEN 1 "+
-                        "WHEN instr(term,?)=1 THEN 2 WHEN instr(names,?)>0 THEN 3 "+
-                        "WHEN instr(term,?)>0 THEN 4 ELSE 5 END AS relevance FROM lookup "+
-                        "WHERE instr(names,?)>0 ORDER BY relevance,term LIMIT ?";
-                args=new String[]{q,"|"+q+"|",q,"|"+q,q,q,""+limit};
-            } else {
-                String prefix=letter.toLowerCase(Locale.ROOT);
-                sql="SELECT id,title,term,0 FROM lookup WHERE term>=? AND term<? ORDER BY term LIMIT ?";
-                args=new String[]{prefix,prefix+"~",""+limit};
-            }
             for(Pack p:packs) {
                 if(!p.installed() || !filter.isEmpty() && !filter.equals(p.key))continue;
-                try(Cursor rows=db(p).rawQuery(sql,args)) {
+                String extra=p.internal()?",specialty":"";
+                String sql;
+                ArrayList<String> args=new ArrayList<>();
+                if(!q.isEmpty()) {
+                    sql="SELECT id,title,term,CASE WHEN term=? THEN 0 WHEN instr(names,?)>0 THEN 1 "+
+                        "WHEN instr(term,?)=1 THEN 2 WHEN instr(names,?)>0 THEN 3 "+
+                        "WHEN instr(term,?)>0 THEN 4 WHEN instr(names,?)>0 THEN 5 ELSE 6 END AS relevance"+
+                        extra+" FROM lookup WHERE (instr(names,?)>0";
+                    Collections.addAll(args,q,"|"+q+"|",q,"|"+q,q,q,q);
+                    if(p.internal() && q.length()>=3) {
+                        // "Chest pain" should also find "chest or back pain". Keep multiword
+                        // matches in the clinical synopsis, with word boundaries and bound arguments.
+                        String[] words=q.split(" ",8);
+                        sql+=" OR ("+android.text.TextUtils.join(" AND ",
+                                Collections.nCopies(words.length,"instr(presentation,?)>0"))+")";
+                        for(int i=0;i<words.length;i++)
+                            args.add(" "+words[i]+(i==words.length-1?"":" "));
+                    }
+                    sql+=")";
+                } else {
+                    String prefix=letter.toLowerCase(Locale.ROOT);
+                    sql="SELECT id,title,term,0 AS relevance"+extra+" FROM lookup WHERE term>=? AND term<?";
+                    Collections.addAll(args,prefix,prefix+"~");
+                }
+                if(p.internal() && INTERNAL.equals(filter) && !specialty.isEmpty()) {
+                    sql+=" AND specialty=?";
+                    args.add(specialty);
+                }
+                args.add(""+limit);
+                try(Cursor rows=db(p).rawQuery(sql+" ORDER BY relevance,term LIMIT ?",args.toArray(new String[0]))) {
                     while(rows.moveToNext())hits.add(new Hit(p,rows));
                 }
             }
-            hits.sort(Comparator.comparingInt((Hit h)->h.rank).thenComparing(h->h.term));
+            hits.sort(Comparator.comparingInt((Hit h)->h.rank)
+                .thenComparing(h->h.rank<=1 && !q.isEmpty() && !h.pack.internal()).thenComparing(h->h.term));
+            if(filter.isEmpty()){
+                // Prefer the richer profile for a shared headword. Keep the original via category and saved ID.
+                Set<String> profiles=new HashSet<>();
+                for(Hit h:hits)if(h.pack.internal() && h.rank<6)profiles.add(h.term);
+                hits.removeIf(h->!h.pack.internal() && profiles.contains(h.term));
+            }
             return hits.size()>limit ? new ArrayList<>(hits.subList(0,limit)) : hits;
         }
 
@@ -251,7 +297,17 @@ final class MedicalDictionary {
                     new String[]{item.id})) {
                 if(!c.moveToFirst()) throw new IllegalStateException("Missing dictionary entry");
                 String ids=c.getString(5);
-                return new Definition(item,c,ids.isEmpty()?Collections.emptyList():resolve(Arrays.asList(ids.split(" "))));
+                List<Hit> related=new ArrayList<>();
+                // Link shared headwords both ways, including old bookmarks and recent items.
+                String term=normalize(item.title);
+                for(Pack p:packs)if(p.installed() && p.internal()!=item.pack.internal()){
+                    try(Cursor other=db(p).rawQuery("SELECT id,title,term,0 FROM lookup WHERE term=? LIMIT 1",
+                            new String[]{term})){
+                        if(other.moveToFirst())related.add(new Hit(p,other));
+                    }
+                }
+                if(!ids.isEmpty())related.addAll(resolve(Arrays.asList(ids.split(" "))));
+                return new Definition(item,c,related);
             }
         }
     }

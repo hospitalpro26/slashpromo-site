@@ -32,7 +32,7 @@ public class MedicalDictionaryTest {
     @Before public void init(){
         context=RuntimeEnvironment.getApplication();
         packs=catalog(context);
-        assertEquals(8,packs.size());
+        assertEquals(9,packs.size());
         cleanup();
     }
     @After public void cleanup(){if(packs!=null)for(Pack p:packs)p.target.delete();}
@@ -65,7 +65,7 @@ public class MedicalDictionaryTest {
             try(InputStream in=new FileInputStream(archive(p))){install(p,in,0,p.bytes,transfer);}
             assertTrue(p.installed());n+=p.count;
         }
-        assertEquals(67915,n);
+        assertEquals(68415,n);
         String saved;
         try(Index db=new Index(packs)){
             Hit h=db.search("dyspnoea","signs","",10).get(0);
@@ -75,12 +75,98 @@ public class MedicalDictionaryTest {
             assertEquals("Polycythaemia vera",db.search("polycythemia vera","","",10).get(0).title);
             assertEquals("Acute Kidney Injury",db.search("AKI","","",10).get(0).title);
             assertEquals("Murphy sign",db.search("Murphy’s sign","signs","",10).get(0).title);
-            assertTrue(db.read(db.search("asthma","","",10).get(0)).guide.length()>1000);
+            Hit profile=db.search("asthma","","",10).get(0);
+            assertTrue(profile.pack.internal());
+            Definition info=db.read(profile);
+            assertTrue(info.guide.length()>1000);
+            Hit classic=info.related.stream().filter(row->!row.pack.internal()).findFirst().get();
+            assertTrue(db.read(classic).related.stream().anyMatch(row->profile.id.equals(row.id)));
+            assertEquals(1,db.search("asthma","","",100).stream().filter(row->row.term.equals("asthma")).count());
             assertTrue(db.search("","clinical","B",10).get(0).term.startsWith("b"));
             assertTrue(db.search("%%%","","",10).isEmpty());
         }
         try(Index reopened=new Index(catalog(context))){
             assertEquals("Dyspnea",reopened.resolve(Collections.singletonList(saved)).get(0).title);
+        }
+    }
+    private Pack installProfiles() throws Exception{
+        Pack p=packs.stream().filter(Pack::internal).findFirst().get();
+        assertEquals(500,p.count);
+        assertEquals(13,p.specialties.size());
+        assertTrue(p.url(false).contains("/android-163/android/dictionary/"));
+        for(Pack original:packs)if(!original.internal()){
+            assertTrue(original.url(false).contains("/android-158/android/dictionary/"));
+            assertFalse(original.installed());
+        }
+        try(InputStream in=new FileInputStream(archive(p))){install(p,in,0,p.bytes,transfer);}
+        return p;
+    }
+    @Test public void internalMedicineIsIndependentAndComplete() throws Exception{
+        Pack medicine=installProfiles();
+        Set<String> terms=new HashSet<>(),summaries=new HashSet<>(),details=new HashSet<>();
+        try(Index index=new Index(packs)){
+            for(Map.Entry<String,Integer> group:medicine.specialties.entrySet()){
+                List<Hit> items=index.search("",INTERNAL,"",501,group.getKey());
+                assertEquals(group.getValue().intValue(),items.size());
+                for(Hit h:items){
+                    Definition d=index.read(h);
+                    assertEquals(group.getKey(),h.specialty);
+                    assertEquals(h.specialty,d.source);
+                    assertTrue(terms.add(h.term));
+                    assertTrue(d.notes.length()>=60 && summaries.add(d.notes));
+                    assertTrue(d.guide.length()>=140 && details.add(d.guide));
+                    assertTrue(d.credit.contains("https://medlineplus.gov/") || d.credit.contains("https://meshb.nlm.nih.gov/"));
+                    assertEquals(h.id,index.search(h.title,INTERNAL,"",1).get(0).id);
+                }
+            }
+            assertEquals(500,terms.size());
+            assertEquals("Diabetic ketoacidosis",index.search("DKA","","",1).get(0).title);
+            assertEquals("Coeliac disease",index.search("celiac disease",INTERNAL,"",1).get(0).title);
+            assertEquals("Iron deficiency anaemia",index.search("iron deficiency anemia",INTERNAL,"",1).get(0).title);
+            assertEquals("Dengue fever",index.search("retro-orbital pain",INTERNAL,"",1,"Infectious diseases").get(0).title);
+            assertTrue(index.search("retro-orbital pain",INTERNAL,"",10,"Gastroenterology").isEmpty());
+            assertTrue(index.search("chest pain",INTERNAL,"",100).stream().anyMatch(h->h.rank==6&&h.title.equals("Aortic dissection")));
+            assertTrue(index.search("",INTERNAL,"P",501).stream().allMatch(h->h.term.startsWith("p")));
+        }
+    }
+
+    private TextView find(View v,String prefix){
+        if(v instanceof TextView && ((TextView)v).getText().toString().startsWith(prefix))return (TextView)v;
+        if(v instanceof ViewGroup)for(int i=0;i<((ViewGroup)v).getChildCount();i++){
+            TextView found=find(((ViewGroup)v).getChildAt(i),prefix);
+            if(found!=null)return found;
+        }
+        return null;
+    }
+    private void finishLookup(MedicalDictionaryActivity activity) throws Exception{
+        java.lang.reflect.Field field=MedicalDictionaryActivity.class.getDeclaredField("io");
+        field.setAccessible(true);
+        ((java.util.concurrent.ExecutorService)field.get(activity)).submit(()->{}).get(10,java.util.concurrent.TimeUnit.SECONDS);
+        org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
+    }
+    @Test public void internalProfileRendersAndSavesOffline() throws Exception{
+        installProfiles();
+        try(var controller=Robolectric.buildActivity(MedicalDictionaryActivity.class).setup()){
+            MedicalDictionaryActivity a=controller.get();
+            View root=a.getWindow().getDecorView();
+            find(root,"Internal Medicine  ·  500").performClick();
+            finishLookup(a);
+            assertTrue(has(root,"All specialties  ·  500"));
+            ((View)find(root,"Acromegaly").getParent()).performClick();
+            finishLookup(a);
+            assertTrue(has(root,"COMMON SYMPTOMS & SIGNS"));
+            assertTrue(has(root,"Increasing ring or shoe size"));
+            assertTrue(has(root,"CLINICAL OVERVIEW"));
+            assertTrue(has(root,"Open reference online"));
+            find(root,"Save").performClick();
+            assertTrue(has(root,"Saved"));
+            a.onBackPressed();
+            finishLookup(a);
+            find(root,"Saved").performClick();
+            finishLookup(a);
+            assertTrue(has(root,"Acromegaly"));
+            assertFalse(has(root,"Acute Bronchitis"));
+            assertFalse(StudyTransfer.pending(context,StudyTransfer.Kind.DICTIONARY,""));
         }
     }
     @Test public void damagedOrStoppedDownloadsAreNeverInstalled() throws Exception{
