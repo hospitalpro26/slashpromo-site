@@ -80,6 +80,15 @@ final class AccountClient {
   Result(int s,JSONObject b){status=s;body=b;}
   boolean ok(){return status>=200&&status<300;}
  }
+ static boolean isInsightsPath(String path) {
+  if (path == null) return false;
+  String days = "(?:1|7|30|90)";
+  return path.matches("/v1/insights(?:/consent|/sync)?")
+          || path.matches("/v1/owner/insights\\?days=" + days)
+          || path.matches("/v1/owner/insights/member\\?days=" + days + "&id=[0-9a-f]{32}")
+          || path.matches("/v1/owner/insights/members\\?days=" + days
+                  + "&q=[A-Za-z0-9%+_.~*\\-]{0,1200}&after=(?:[0-9a-f]{32})?");
+ }
  static boolean isAllowedMessagePath(String path) {
   return path != null && path.matches("/v1/messages(?:/[0-9a-f-]{36}(?:\\?before=[0-9]{1,16})?|/members\\?q=[A-Za-z0-9%+_.~*\\-]{1,1200}|/broadcast|\\?(?:before=[0-9]{1,16}(?:&notifications=1)?(?:&sent=1)?|notifications=1(?:&sent=1)?|sent=1))?");
  }
@@ -87,12 +96,15 @@ final class AccountClient {
   if(!ENABLED)throw new IllegalStateException("Account service is not enabled");
   boolean accountPath=path.matches("/v1/(register|login|me|logout|verification/request|verification/confirm|recovery/request|recovery/confirm|google/nonce|google/login|smart-monitor/access|owner/smart-monitor|owner/summary|owner/approve|owner/devices/reset|owner/registration-policy|registration-policy|owner/screenshot-policy|screenshot-policy)");
   boolean messagePath=isAllowedMessagePath(path);
+  boolean insightsPath=isInsightsPath(path);
+  if(insightsPath && ((payload!=null)!=("/v1/insights/sync".equals(path)||"/v1/insights/consent".equals(path))
+      || token==null || token.isEmpty() || !token.equals(session()))) throw new IllegalArgumentException("Invalid analytics request");
   boolean mlcPath=path.matches("/v1/mlc/profile|/v1/owner/mlc(?:/(?:assign|suspend|hospital)|\\?q=[A-Za-z0-9%+_.~*\\-]{1,1200})?");
   boolean shortCasePath=ShortCaseService.isJsonPath(path);
   boolean longCasePath=LongCaseService.isJsonPath(path);
   boolean oxfordClinicalPath=OxfordClinicalService.isJsonPath(path)||BookEdition.CMDT.allows(path)||BookEdition.DAVIDSON.allows(path)||BookEdition.TIPS.allows(path)||BookEdition.EXAM.allows(path);
-  if(!accountPath&&!messagePath&&!mlcPath&&!shortCasePath&&!longCasePath&&!oxfordClinicalPath)throw new IllegalArgumentException("Invalid endpoint");
-  int responseLimit=mlcPath||ShortCaseService.TOPICS.equals(path)?1048576:messagePath||shortCasePath||longCasePath||oxfordClinicalPath?262144:65536;
+  if(!insightsPath&&!accountPath&&!messagePath&&!mlcPath&&!shortCasePath&&!longCasePath&&!oxfordClinicalPath)throw new IllegalArgumentException("Invalid endpoint");
+  int responseLimit=mlcPath||ShortCaseService.TOPICS.equals(path)?1048576:insightsPath||messagePath||shortCasePath||longCasePath||oxfordClinicalPath?262144:65536;
   HttpsURLConnection c=(HttpsURLConnection)new URL(BASE+path).openConnection();
   try{
    c.setInstanceFollowRedirects(false);c.setConnectTimeout(10000);c.setReadTimeout(15000);c.setUseCaches(false);

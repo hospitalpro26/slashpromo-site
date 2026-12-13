@@ -283,6 +283,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
     }
 
     @Override void clearExamState() {
+        StudySharing.section(this, "");
         accessTimer.removeCallbacks(verifyOpenReader);
         approvedAccount = approvedSession = pickerAccount = navigationAccount = "";
         system = SystemGroup.RESPIRATORY;
@@ -311,6 +312,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         if (!requireExamAccess()) return;
         approvedAccount = account;
         approvedSession = token;
+        StudySharing.section(this, "long");
         accessTimer.removeCallbacks(verifyOpenReader);
         accessTimer.postDelayed(verifyOpenReader, 60_000L);
         if (!account.equals(navigationAccount)) {

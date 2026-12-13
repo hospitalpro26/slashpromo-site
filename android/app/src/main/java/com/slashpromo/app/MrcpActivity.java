@@ -87,6 +87,7 @@ public final class MrcpActivity extends Activity {
         return false;
     }
     private void locked(String message){
+        StudySharing.section(this, "");
         closeScan();
         account="";token="";bank=null;prefs=null;file=null;queue.clear();offline=false;working=false;
         page(false);
@@ -158,12 +159,14 @@ public final class MrcpActivity extends Activity {
                 ui(()->{
                     working=false;if(!who.equals(account)||!allowed())return;
                     bank=loaded;offline=save;dashboard();
+                    if(save) StudySharing.download(this, "mrcp-" + edition.id, true);
                     if(save)Toast.makeText(this,"100% · Available offline",Toast.LENGTH_SHORT).show();
                 });
             }catch(SecurityException denied){
                 ui(()->{if(session.equals(client.session()))ticket.revoke();locked("Sign in again to verify access.");});
             }catch(Exception problem){
                 ui(()->{working=false;if(!allowed())return;dashboard();
+                    if(save && session.equals(token) && who.equals(account)) StudySharing.download(this, "mrcp-" + edition.id, false);
                     line(body,"Could not download a verified copy. Check the connection and retry. Progress is unchanged.",15,RED,true);});
             }
         });
@@ -171,6 +174,7 @@ public final class MrcpActivity extends Activity {
     private int chosen(int i){return prefs.getInt("pick."+i,-1);}
     private boolean saved(int i){return prefs.getBoolean("flag."+i,false);}
     private void chooseBank(){
+        StudySharing.section(this, "mrcp");
         page(false);
         line(body,"MRCP Part 2",28,NAVY,true);
         int banks=MrcpBank.Edition.values().length;
@@ -199,6 +203,7 @@ public final class MrcpActivity extends Activity {
         line(body,"Open a bank to practise online or download it separately. Your answers and bookmarks stay with each bank.",15,MUTED,false);
     }
     private void dashboard(){
+        StudySharing.section(this, "mrcp-" + edition.id);
         page(false);
         LinearLayout hero=card(body);
         line(hero,edition.title,25,NAVY,true);
@@ -330,6 +335,7 @@ public final class MrcpActivity extends Activity {
             clickable(submit,NAVY,12,0,()->{
                 if(!allowed()||pending<0)return;
                 if(reviewing)retried.add(String.valueOf(i));
+                StudySharing.answer(this, "mrcp-" + edition.id, pending == q.answer);
                 prefs.edit().putInt("pick."+i,pending).putStringSet("retried",new HashSet<>(retried)).apply();
                 showQuestion(true,true);
             });

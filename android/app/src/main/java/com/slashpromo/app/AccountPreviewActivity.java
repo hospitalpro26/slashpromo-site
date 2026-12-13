@@ -14,6 +14,7 @@ public class AccountPreviewActivity extends Activity {
  private final ExecutorService worker=Executors.newFixedThreadPool(2);
  private int generation=0;
  private Button ownerButton;
+ boolean onMembershipScreen(){return ownerButton!=null;}
  private static final String GOOGLE_CLIENT_ID="166627999058-jhqsuk4urhlalnlcrhh98djdoh0lui5l.apps.googleusercontent.com"; // public web OAuth client ID, provision before enabling
  private android.os.CancellationSignal googleCancel;
  private int dp(int n){return Math.round(n*getResources().getDisplayMetrics().density);}
@@ -29,6 +30,8 @@ public class AccountPreviewActivity extends Activity {
    try{
     String token=authenticated?client.session():"";
     AccountClient.Result r=client.request(path,payload,token);
+    if(path.equals("/v1/me") && getApplication() instanceof SlashviewApplication)
+      ((SlashviewApplication)getApplication()).sharing.verified(token,r);
     googleProfile=path.equals("/v1/google/login") && "google_profile_required".equals(r.body.optString("code"));
     if(path.equals("/v1/register")){submitted=r.ok(); registrationClosed="email_registration_unavailable".equals(r.body.optString("code"));}
     if(r.ok()&&(path.equals("/v1/login")||path.equals("/v1/google/login"))&&r.body.has("token")){client.saveSession(r.body.getString("token"));signedIn=true;message="Signed in. Checking membership…";}
@@ -105,6 +108,7 @@ public class AccountPreviewActivity extends Activity {
   }else if(mode.equals("Membership")){
    Button check=button("Check membership",()->{});check.setOnClickListener(v->call(check,status,"/v1/me",null,true));check.setEnabled(AccountClient.ENABLED);
    ownerButton=button("Owner Centre",()->screen("Owner Centre"));ownerButton.setVisibility(android.view.View.GONE);
+   button("Activity sharing",()->StudySharing.open(this)).setEnabled(AccountClient.ENABLED);
    call(check,status,"/v1/me",null,true);
    button("Sign out", this::signOut).setEnabled(AccountClient.ENABLED);
   }else if(mode.equals("Register")){

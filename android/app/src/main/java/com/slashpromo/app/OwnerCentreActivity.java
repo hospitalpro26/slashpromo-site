@@ -261,6 +261,8 @@ public final class OwnerCentreActivity extends Activity {
         if (!ownerReady()) return;
         if (seenKey != null) getSharedPreferences("owner_controls", MODE_PRIVATE).edit().putBoolean(seenKey, true).apply();
         if (destination.equals("mlc")) startActivity(new Intent(this, MlcOwnerActivity.class));
+        else if (destination.equals("insights") || destination.equals("directory"))
+            startActivity(new Intent(this, OwnerInsightsActivity.class).putExtra("directory", destination.equals("directory")));
         else if (destination.equals("short-cases")) startActivity(new Intent(this, ShortCaseOwnerActivity.class));
         else if (destination.equals("long-cases")) startActivity(new Intent(this, LongCaseOwnerActivity.class));
         else if (destination.equals("exam-preparation")) startActivity(new Intent(this, ExamOwnerActivity.class));
@@ -305,6 +307,7 @@ public final class OwnerCentreActivity extends Activity {
         OwnerUi.gap(body, 24);
         OwnerUi.text(body, "Your workspaces", 18, OwnerUi.INK, true);
         OwnerUi.gap(body, 12);
+        destination(body, "insights", "Analytics & Insights", "All members, app activity and study progress", "members", OwnerUi.BLUE, OwnerUi.PALE_BLUE, "member_insights", false);
         if (compact) {
             destination(body, "members", "Members", "Registrations & authorized devices", "members", OwnerUi.TEAL, OwnerUi.MINT, null, false);
             destination(body, "mlc", "MLC authorizations", "Doctors, hospitals, stamps & signatures", "mlc", OwnerUi.BLUE, OwnerUi.PALE_BLUE, "mlc_hospital_authorizations", false);
@@ -394,7 +397,8 @@ public final class OwnerCentreActivity extends Activity {
         OwnerUi.text(searchCard, "The latest " + recent.length() + " registrations. Search and filters apply to this list.", 13, OwnerUi.MUTED, false);
         if (counts.optInt("total") > recent.length()) {
             OwnerUi.gap(searchCard, 5);
-            OwnerUi.text(searchCard, "The service shows up to 50 recent accounts; older accounts are not included here.", 12, OwnerUi.MUTED, false);
+            OwnerUi.text(searchCard, "This list shows up to 50 recent accounts. Find earlier registrations in Analytics & Insights.", 12, OwnerUi.MUTED, false);
+            OwnerUi.button(searchCard, "View all members", false, () -> openControl("directory", "member_insights"));
         }
         EditText search = new EditText(this);
         search.setTag("owner-member-search");

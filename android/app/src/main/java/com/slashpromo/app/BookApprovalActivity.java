@@ -208,6 +208,7 @@ abstract class BookApprovalActivity extends ShortCaseScreen {
 
 
     @Override void clearExamState(){
+        StudySharing.section(this, "");
         downloads.removeCallbacksAndMessages(null);
         accessTimer.removeCallbacks(verifyOpenReader);
         approvedAccount=approvedSession="";
@@ -215,12 +216,14 @@ abstract class BookApprovalActivity extends ShortCaseScreen {
     }
 
     private void forgetAccess(){
+        StudySharing.section(this, "");
         accessTimer.removeCallbacks(verifyOpenReader);offline.revoke();
         approvedAccount=approvedSession="";clearBook();
     }
     private void accessGranted(String account,String token){
         if (!requireExamAccess()) return;
         approvedAccount=account;approvedSession=token;
+        StudySharing.section(this, book().name().toLowerCase(java.util.Locale.ROOT));
         accessTimer.removeCallbacks(verifyOpenReader);accessTimer.postDelayed(verifyOpenReader,60_000L);
         for(StudyTransfer.Kind kind:StudyTransfer.Kind.values()){
             if(kind.edition==book()&&StudyTransfer.pending(this,kind,account)&&!hasInstalledBook(account)){showTransfer(kind);return;}
