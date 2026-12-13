@@ -1,0 +1,62 @@
+abundant|وافر|Available in a large quantity.|Fresh fruit is abundant in summer.|گرمیوں میں تازہ پھل وافر مقدار میں ملتے ہیں۔|plentiful|scarce
+accurate|درست|Free from mistakes in measurement or description.|An accurate map makes the journey easier.|درست نقشہ سفر کو آسان بنا دیتا ہے۔|precise|inaccurate
+adapt|خود کو ڈھالنا|To change to suit new circumstances.|Children often adapt quickly to a new school.|بچے اکثر نئے اسکول کے ماحول میں جلد ڈھل جاتے ہیں۔|adjust|resist change
+adverse|ناموافق|Likely to cause harm or difficulty.|The flight was delayed by adverse weather.|خراب موسم کی وجہ سے پرواز میں تاخیر ہوئی۔|unfavourable|favourable
+alleviate|تکلیف کم کرنا|To make pain or a problem less severe.|A short rest may alleviate the discomfort.|تھوڑی دیر آرام سے تکلیف کم ہو سکتی ہے۔|ease|aggravate
+ambiguous|مبہم|Open to more than one interpretation.|The last line of her message was ambiguous.|اس کے پیغام کی آخری سطر مبہم تھی۔|unclear|unambiguous
+apparent|ظاہر|Easy to see or understand.|The difference became apparent after a week.|ایک ہفتے بعد فرق واضح ہو گیا۔|obvious|hidden
+articulate|خوش بیان|Able to express ideas clearly in speech.|She is an articulate speaker.|وہ ایک خوش بیان مقررہ ہے۔|eloquent|inarticulate
+authentic|اصلی|Genuine and true to its claimed origin.|An expert confirmed that the letter was authentic.|ایک ماہر نے تصدیق کی کہ خط اصلی تھا۔|genuine|fake
+brief|مختصر|Lasting only a short time.|We took a brief break before the next lecture.|اگلے لیکچر سے پہلے ہم نے مختصر وقفہ لیا۔|short|lengthy
+cautious|محتاط|Taking care to avoid possible danger or error.|The team was cautious about drawing conclusions.|ٹیم نے نتائج اخذ کرنے میں احتیاط سے کام لیا۔|careful|reckless
+coherent|مربوط|Organised so that the parts fit together logically.|Her report gave a coherent account of the visit.|اس کی رپورٹ میں دورے کی مربوط تفصیل تھی۔|logical|incoherent
+compassion|ہمدردی|Concern for suffering that makes you want to help.|He treated every visitor with compassion.|اس نے ہر آنے والے سے ہمدردی کا برتاؤ کیا۔|sympathy|indifference
+concise|مختصر اور جامع|Expressing the main points in very few words.|Please keep the summary concise.|براہ کرم خلاصہ مختصر اور جامع رکھیں۔|succinct|wordy
+confirm|تصدیق کرنا|To establish that something is true.|Can you confirm the date of the meeting?|کیا آپ اجلاس کی تاریخ کی تصدیق کر سکتے ہیں؟|verify|disprove
+consistent|یکساں|Following the same pattern over time.|Her performance has been consistent this year.|اس سال اس کی کارکردگی یکساں رہی ہے۔|steady|inconsistent
+credible|قابل اعتبار|Giving good reasons to be believed.|The witness gave a credible account.|گواہ نے قابل اعتبار بیان دیا۔|believable|implausible
+decline|انکار کرنا|To refuse an offer politely.|I had to decline the invitation.|مجھے دعوت قبول کرنے سے انکار کرنا پڑا۔|refuse|accept
+deliberate|دانستہ|Done on purpose after thought.|It was a deliberate choice.|یہ فیصلہ سوچ سمجھ کر کیا گیا تھا۔|intentional|accidental
+diligent|محنتی|Working carefully and with sustained effort.|A diligent student checks each answer.|محنتی طالب علم ہر جواب کو جانچتا ہے۔|hardworking|lazy
+diminish|کم ہونا|To become smaller or weaker.|The noise began to diminish after sunset.|غروب آفتاب کے بعد شور کم ہونے لگا۔|decrease|increase
+diverse|متنوع|Including many different kinds.|Our library has a diverse collection of books.|ہماری لائبریری میں مختلف قسم کی کتابیں ہیں۔|varied|uniform
+durable|پائیدار|Able to withstand wear for a long time.|This bag is made of durable fabric.|یہ بیگ پائیدار کپڑے سے بنا ہے۔|long-lasting|fragile
+efficient|موثر اور کم خرچ|Achieving a result with little wasted time or effort.|The new system is more efficient.|نیا نظام کم وقت میں بہتر کام کرتا ہے۔|economical|wasteful
+enhance|بہتر بنانا|To improve the quality or value of something.|Diagrams enhance our understanding of the topic.|خاکے موضوع کو بہتر سمجھنے میں مدد دیتے ہیں۔|improve|impair
+evident|واضح|Plainly visible or understandable.|Her excitement was evident in her voice.|اس کی آواز سے اس کا جوش ظاہر تھا۔|plain|obscure
+expand|پھیلنا|To become larger in size or extent.|Metals expand when heated.|دھاتیں گرم ہونے پر پھیلتی ہیں۔|enlarge|contract
+explicit|صاف اور واضح|Stated directly and in detail.|The guide gives explicit instructions.|رہنما کتاب میں واضح ہدایات دی گئی ہیں۔|specific|implicit
+feasible|قابل عمل|Possible with the available resources.|A shorter route may be feasible.|شاید مختصر راستہ اختیار کرنا ممکن ہو۔|practical|impracticable
+flexible|لچک دار|Able to change as circumstances require.|We need a flexible schedule.|ہمیں ایسا نظام الاوقات چاہیے جس میں تبدیلی ممکن ہو۔|adaptable|rigid
+frequent|بار بار ہونے والا|Happening often.|Power cuts were frequent last summer.|گزشتہ گرمیوں میں بجلی بار بار جاتی تھی۔|common|infrequent
+gradual|بتدریج|Happening slowly in small steps.|There was a gradual improvement in attendance.|حاضری میں بتدریج بہتری آئی۔|progressive|abrupt
+humble|عاجز|Modest about personal achievements.|She remained humble after winning the prize.|انعام جیتنے کے بعد بھی اس نے عاجزی برقرار رکھی۔|modest|arrogant
+impartial|غیر جانب دار|Treating both sides fairly.|The judge must remain impartial.|جج کو غیر جانب دار رہنا چاہیے۔|unbiased|biased
+inevitable|ناگزیر|Certain to happen even if people try to prevent it.|A delay seemed inevitable in the heavy rain.|تیز بارش میں تاخیر ناگزیر لگ رہی تھی۔|unavoidable|avoidable
+initial|ابتدائی|Coming at the beginning of a process.|The initial results looked promising.|ابتدائی نتائج حوصلہ افزا تھے۔|first|final
+innovative|جدت پسند|Using new ideas or methods.|The teacher tried an innovative approach.|استاد نے ایک نیا طریقہ آزمایا۔|inventive|conventional
+intricate|پیچیدہ|Made of many closely connected details.|The carpet has an intricate pattern.|قالین پر پیچیدہ نقش و نگار ہیں۔|complex|simple
+lucid|صاف اور قابل فہم|Easy to understand because it is clearly expressed.|The tutor gave a lucid explanation.|استاد نے بات صاف اور آسان انداز میں سمجھائی۔|clear|confusing
+maintain|برقرار رکھنا|To keep something in its present condition.|Regular practice helps maintain fluency.|باقاعدہ مشق روانی برقرار رکھنے میں مدد دیتی ہے۔|preserve|neglect
+meticulous|نہایت محتاط|Paying close attention to every detail.|She kept meticulous records of each visit.|اس نے ہر دورے کا ریکارڈ بڑی احتیاط سے رکھا۔|thorough|careless
+mitigate|شدت کم کرنا|To reduce the harmful effects of something.|Trees help mitigate the effects of extreme heat.|درخت شدید گرمی کے اثرات کم کرنے میں مدد دیتے ہیں۔|lessen|worsen
+negligible|نہ ہونے کے برابر|Too small to make a meaningful difference.|The difference in cost was negligible.|قیمت کا فرق نہ ہونے کے برابر تھا۔|insignificant|substantial
+optimistic|پرامید|Expecting a good result.|We remain optimistic about the future.|ہم مستقبل کے بارے میں پرامید ہیں۔|hopeful|pessimistic
+persistent|مسلسل|Continuing for a long time despite difficulty.|Her persistent efforts finally paid off.|آخرکار اس کی مسلسل کوششیں رنگ لائیں۔|sustained|intermittent
+plausible|قرین قیاس|Seeming reasonable enough to be true.|He offered a plausible explanation for the delay.|اس نے تاخیر کی ایک معقول وجہ بتائی۔|reasonable|unlikely
+profound|گہرا|Having a deep and lasting effect.|The book had a profound influence on her.|اس کتاب نے اس پر گہرا اثر ڈالا۔|deep|superficial
+prudent|دور اندیش|Showing careful judgement about future consequences.|It is prudent to keep a spare key.|اضافی چابی رکھنا دانش مندی ہے۔|wise|unwise
+rapid|تیز رفتار|Happening very quickly.|The town experienced rapid growth.|قصبے نے تیزی سے ترقی کی۔|swift|slow
+reliable|قابل بھروسا|Consistently doing what is expected.|We need a reliable source of information.|ہمیں معلومات کے لیے قابل بھروسا ذریعہ چاہیے۔|dependable|unreliable
+reluctant|ہچکچانے والا|Unwilling or hesitant to act.|He was reluctant to ask for help.|وہ مدد مانگنے سے ہچکچا رہا تھا۔|hesitant|eager
+resilient|جلد سنبھل جانے والا|Able to recover well after difficulty.|The community proved resilient after the flood.|سیلاب کے بعد مقامی لوگ جلد سنبھل گئے۔|tough|vulnerable
+retain|محفوظ رکھنا|To keep something instead of losing it.|Short quizzes help students retain information.|مختصر سوالات طلبہ کو معلومات یاد رکھنے میں مدد دیتے ہیں۔|keep|lose
+rigorous|سخت اور مکمل|Extremely thorough and exacting.|The design went through rigorous testing.|ڈیزائن کی سخت اور مکمل جانچ کی گئی۔|strict|lax
+stable|مستحکم|Remaining steady without sudden changes.|Prices remained stable throughout the month.|پورے مہینے قیمتیں مستحکم رہیں۔|steady|unstable
+subtle|باریک|Difficult to notice without close attention.|There is a subtle difference between the two sounds.|دونوں آوازوں میں معمولی سا فرق ہے۔|slight|obvious
+temporary|عارضی|Lasting for a limited period.|The office moved to a temporary building.|دفتر عارضی عمارت میں منتقل ہو گیا۔|short-term|permanent
+transparent|شفاف|Allowing light through so objects can be seen clearly.|The box has a transparent lid.|ڈبے کا ڈھکن شفاف ہے۔|clear|opaque
+urgent|فوری توجہ کا متقاضی|Requiring attention without delay.|This matter is urgent.|یہ معاملہ فوری توجہ چاہتا ہے۔|pressing|nonurgent
+vague|غیر واضح|Lacking enough detail to be understood clearly.|The instructions were too vague to follow.|ہدایات اتنی غیر واضح تھیں کہ ان پر عمل مشکل تھا۔|imprecise|definite
+versatile|کئی کاموں کے قابل|Able to perform many different tasks well.|A smartphone is a versatile tool.|اسمارٹ فون کئی کاموں کے لیے مفید آلہ ہے۔|adaptable|limited
+vivid|جاندار|Producing a strong and clear mental picture.|She gave a vivid description of the old city.|اس نے پرانے شہر کی جاندار تصویر کھینچی۔|striking|dull

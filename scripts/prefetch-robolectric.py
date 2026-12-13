@@ -49,6 +49,8 @@ def read_checksum(path):
 def download(url, destination, checksum=False):
     try:
         fetch(url, destination, checksum)
+        if not destination.is_file():
+            raise subprocess.CalledProcessError(22, "curl")
     except subprocess.SubprocessError:
         # Only retry transport failures. A bad checksum still fails the build.
         print("Retrying via Google's Maven Central mirror", flush=True)

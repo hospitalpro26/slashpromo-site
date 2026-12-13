@@ -1,0 +1,52 @@
+the|A specific person or thing known from context.|مخصوص چیز یا شخص کی طرف اشارہ|Please close the window.|براہ کرم کھڑکی بند کر دیں۔
+a|One person or thing, not yet identified.|ایک|I need a pen.|مجھے ایک قلم چاہیے۔
+an|A form of “a” used before a vowel sound.|ایک|She waited for an hour.|اس نے ایک گھنٹہ انتظار کیا۔
+is|Present form of “be” with he, she, it or a singular noun.|ہے|The room is ready.|کمرہ تیار ہے۔
+are|Present form of “be” with you or a plural subject.|ہیں، ہو|The books are on the desk.|کتابیں میز پر ہیں۔
+was|Past form of “be” with I or a singular subject such as he or she.|تھا، تھی|It was cold yesterday.|کل سردی تھی۔
+were|Past form of “be” with you or a plural subject.|تھے، تھیں|They were at home.|وہ گھر پر تھے۔
+has|A form of “have” used for possession or with a past participle.|رکھتا ہے، کے پاس ہے|She has a new book.|اس کے پاس ایک نئی کتاب ہے۔
+had|Past form of “have” used for possession or to mark an earlier action.|کے پاس تھا، تھا|I had a bicycle.|میرے پاس سائیکل تھی۔
+went|Past tense of “go”.|گیا، گئی، گئے|We went to the market.|ہم بازار گئے۔
+ran|Past tense of “run”.|دوڑا، دوڑی، دوڑے|She ran to catch the bus.|وہ بس پکڑنے کے لیے دوڑی۔
+children|More than one child.|بچے|The children are playing outside.|بچے باہر کھیل رہے ہیں۔
+words|More than one word.|الفاظ|Write three words about your day.|اپنے دن کے بارے میں تین الفاظ لکھیں۔
+bank|A place that keeps money and offers financial services.|بینک|I opened an account at the bank.|میں نے بینک میں کھاتہ کھولا۔
+bank|The land along the edge of a river.|کنارہ|We sat on the bank of the Indus.|ہم دریائے سندھ کے کنارے بیٹھے۔
+bank|To depend on something, usually followed by “on”.|بھروسا کرنا|You can bank on her support.|آپ اس کی مدد پر بھروسا کر سکتے ہیں۔
+run|To move quickly on foot.|دوڑنا|I run in the park each morning.|میں ہر صبح پارک میں دوڑتا ہوں۔
+run|To manage a business or service.|چلانا، انتظام کرنا|They run a small clinic.|وہ ایک چھوٹا سا کلینک چلاتے ہیں۔
+run|To operate a machine or program.|چلانا|Can this laptop run the program?|کیا یہ لیپ ٹاپ یہ پروگرام چلا سکتا ہے؟
+light|Brightness that lets people see.|روشنی|Sunlight filled the room with light.|سورج کی روشنی سے کمرہ بھر گیا۔
+light|Easy to lift or carry.|ہلکا|This bag is light enough to carry.|یہ بیگ اتنا ہلکا ہے کہ اسے اٹھایا جا سکتا ہے۔
+light|To make something start burning.|جلانا|Please light the candle.|براہ کرم موم بتی جلا دیں۔
+charge|A price requested for a service.|فیس، معاوضہ|Is there a charge for delivery?|کیا سامان پہنچانے کی کوئی فیس ہے؟
+charge|To put electrical energy into a battery.|چارج کرنا|I need to charge my phone.|مجھے اپنا فون چارج کرنا ہے۔
+charge|An official accusation.|الزام|The court dismissed the charge.|عدالت نے الزام مسترد کر دیا۔
+patient|A person receiving medical care.|مریض|The doctor listened to the patient.|ڈاکٹر نے مریض کی بات سنی۔
+patient|Able to wait calmly.|صبر کرنے والا|Please be patient while we check the details.|جب تک ہم تفصیلات دیکھتے ہیں براہ کرم صبر کریں۔
+present|A gift.|تحفہ|She gave him a birthday present.|اس نے اسے سالگرہ کا تحفہ دیا۔
+present|In a place at a particular time.|حاضر، موجود|All students were present.|تمام طلبہ حاضر تھے۔
+present|To explain or show something formally.|پیش کرنا|We will present our findings tomorrow.|ہم کل اپنے نتائج پیش کریں گے۔
+right|Correct or suitable.|درست|You chose the right answer.|آپ نے درست جواب منتخب کیا۔
+right|The side opposite the left.|دائیں جانب|Turn right after the bridge.|پل کے بعد دائیں مڑیں۔
+right|Something a person is entitled to.|حق|Every child has a right to education.|ہر بچے کو تعلیم حاصل کرنے کا حق ہے۔
+book|A written work that can be read in print or on a screen.|کتاب|I read a book on the train.|میں نے ٹرین میں ایک کتاب پڑھی۔
+book|To reserve a place or time in advance.|پیشگی مختص کرنا|May I book a room for tonight?|کیا میں آج رات کے لیے کمرہ بک کر سکتا ہوں؟
+apple|A round fruit with firm flesh.|سیب|She cut the apple into slices.|اس نے سیب کے قتلے کاٹے۔
+doctor|A person qualified to practise medicine.|ڈاکٹر، معالج|The doctor arrived early.|ڈاکٹر جلدی پہنچ گیا۔
+hospital|A place where people receive medical care.|ہسپتال|The hospital is near the station.|ہسپتال اسٹیشن کے قریب ہے۔
+word|A unit of language that carries meaning.|لفظ|What does this word mean?|اس لفظ کا کیا مطلب ہے؟
+meaning|The idea expressed by a word or action.|معنی، مطلب|The meaning changes with context.|سیاق و سباق کے ساتھ معنی بدل جاتے ہیں۔
+dictionary|A reference work that explains words.|لغت|I looked up the spelling in a dictionary.|میں نے لغت میں ہجے دیکھے۔
+symptom|A change in how a person feels that can indicate illness.|علامت|She described each symptom clearly.|اس نے ہر علامت صاف الفاظ میں بیان کی۔
+sign|Something that shows another thing may exist or happen.|نشانی، علامت|Dark clouds can be a sign of rain.|گہرے بادل بارش کی نشانی ہو سکتے ہیں۔
+sign|To write your name on a document.|دستخط کرنا|Please sign the form here.|براہ کرم فارم پر یہاں دستخط کریں۔
+acute|In medicine, beginning suddenly or lasting a short time.|اچانک شروع ہونے والا یا مختصر دورانیے کا|The report described an acute illness.|رپورٹ میں اچانک شروع ہونے والی بیماری کا ذکر تھا۔
+acute|Very intense or severe.|شدید|There was an acute shortage of water.|پانی کی شدید قلت تھی۔
+chronic|Continuing over a long period.|دیرینہ، دائمی|The study focused on chronic pain.|تحقیق کا موضوع دائمی درد تھا۔
+case|An example of a particular situation.|معاملہ، صورت|This is an unusual case.|یہ ایک غیر معمولی معاملہ ہے۔
+case|A container that protects an object.|غلاف، ڈبہ|Keep your glasses in their case.|اپنا چشمہ اس کے ڈبے میں رکھیں۔
+love|Deep affection for someone or something.|محبت|Her love of music began in childhood.|موسیقی سے اس کی محبت بچپن میں شروع ہوئی۔
+bright|Giving out a lot of light.|روشن|The room was bright and warm.|کمرہ روشن اور گرم تھا۔
+bright|Quick to learn and understand.|ذہین|She is a bright student.|وہ ایک ذہین طالبہ ہے۔

@@ -73,6 +73,11 @@ public class HomeDashboardTest {
         assertTrue(action(entry).performClick());
         Intent intent = Shadows.shadowOf(activity).getNextStartedActivity();
         assertEquals(MedicalDictionaryActivity.class.getName(),intent.getComponent().getClassName());
+        View english = label(views,"English Dictionary");
+        assertTrue(views.indexOf(english) > views.indexOf(entry));
+        assertTrue(views.indexOf(english) < views.indexOf(label(views,"Drugs & Dosages")));
+        assertTrue(action(english).performClick());
+        assertEquals(EnglishDictionaryActivity.class.getName(),Shadows.shadowOf(activity).getNextStartedActivity().getComponent().getClassName());
     }
 
     @Test public void mrcpIsAStandAloneHomeDestination() {

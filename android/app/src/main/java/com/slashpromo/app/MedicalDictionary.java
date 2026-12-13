@@ -20,13 +20,17 @@ final class MedicalDictionary {
     static final String BASE = "https://raw.githubusercontent.com/hospitalpro26/slashpromo-site/";
     static final int PAGE = 30;
     static final class Pack {
-        final String key, title, file, digest;
+        final String key, title, file, digest, first, last;
+        final boolean common;
         final int count, bytes, size;
         final File target;
 
         Pack(JSONObject meta, File dir) throws Exception {
             key = meta.getString("key");
             title = meta.getString("title");
+            first = meta.optString("start","");
+            last = meta.optString("end","");
+            common = meta.optBoolean("common");
             file = meta.getString("file");
             digest = meta.getString("sha256");
             bytes = meta.getInt("bytes");
@@ -34,7 +38,7 @@ final class MedicalDictionary {
             count = meta.getInt("count");
             if (!key.matches("[a-z]+") || !file.matches(key+"-[0-9a-f]{12}\\.db\\.gz")
                     || !digest.matches("[0-9a-f]{64}") || count<=0 || bytes<=0 || size<=0)
-                throw new IOException("Invalid medical dictionary metadata");
+                throw new IOException("Invalid dictionary metadata");
             target = new File(dir,file.substring(0,file.length()-3));
         }
 
@@ -45,14 +49,16 @@ final class MedicalDictionary {
         }
     }
 
-    static List<Pack> catalog(Context context) {
-        try (InputStream in=context.getResources().openRawResource(R.raw.medical_dictionary);
+    static List<Pack> catalog(Context context) { return catalog(context,false); }
+
+    static List<Pack> catalog(Context context,boolean english) {
+        try (InputStream in=context.getResources().openRawResource(english?R.raw.english_dictionary:R.raw.medical_dictionary);
              ByteArrayOutputStream out=new ByteArrayOutputStream()) {
             byte[] buf=new byte[4096];
             for(int n;(n=in.read(buf))!=-1;) out.write(buf,0,n);
             JSONArray items=new JSONArray(out.toString("UTF-8"));
             ArrayList<Pack> packs=new ArrayList<>();
-            File dir=new File(context.getNoBackupFilesDir(),"medical-dictionary");
+            File dir=new File(context.getNoBackupFilesDir(),english?"english-dictionary":"medical-dictionary");
             for(int i=0;i<items.length();i++) packs.add(new Pack(items.getJSONObject(i),dir));
             return packs;
         } catch (Exception e) { throw new IllegalStateException("Missing dictionary catalog",e); }
@@ -64,17 +70,21 @@ final class MedicalDictionary {
     }
 
     static void download(Context c, String selection, Transfer job) throws Exception {
+        download(c,selection,job,false);
+    }
+
+    static void download(Context c,String selection,Transfer job,boolean english) throws Exception {
         List<Pack> queue=new ArrayList<>();
         long total=0, done=0;
-        for(Pack p:catalog(c)) {
-            if(!p.installed() && (selection.equals("all") || p.key.equals(selection))) {
+        for(Pack p:catalog(c,english)) {
+            if(!p.installed() && (selection.equals("all") || p.key.equals(selection) || (english && p.common && selection.equals("common")))) {
                 queue.add(p);
                 total+=p.bytes;
             }
         }
         for(Pack p:queue) {
             if(!job.active())throw new InterruptedIOException();
-            URL url=new URL(BASE+EDITION+"/android/dictionary/"+p.file);
+            URL url=new URL(BASE+(english?"android-161/android/lexicon/":EDITION+"/android/dictionary/")+p.file);
             HttpURLConnection connection=(HttpURLConnection)url.openConnection();
             connection.setInstanceFollowRedirects(false);
             connection.setRequestProperty("Accept-Encoding","identity");

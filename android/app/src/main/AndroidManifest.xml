@@ -12,6 +12,7 @@
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
     <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation"/>
     <uses-permission android:name="android.permission.NEARBY_WIFI_DEVICES" android:usesPermissionFlags="neverForLocation"/>
+    <queries><intent><action android:name="android.intent.action.TTS_SERVICE"/></intent></queries>
     <application
         android:name=".SlashviewApplication"
         android:allowBackup="false"
@@ -32,6 +33,7 @@
         <activity android:name=".SmartMonitorActivity" android:exported="false" />
         <activity android:name=".DrugsDosagesActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".MrcpActivity" android:exported="false" />
+        <activity android:name=".EnglishDictionaryActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".MedicalDictionaryActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".TipsActivity" android:exported="false" />
         <activity android:name=".TipsOwnerActivity" android:exported="false" />
