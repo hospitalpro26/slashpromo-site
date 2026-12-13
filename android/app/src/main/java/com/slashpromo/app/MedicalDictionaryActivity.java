@@ -475,7 +475,9 @@ public final class MedicalDictionaryActivity extends Activity {
     }
     private void prose(LinearLayout box,String content) {
         TextView v=text(box,content,17,INK,false);
-        v.setLineSpacing(d(5),1);v.setTextIsSelectable(true);
+        v.setLineSpacing(d(5),1);
+        WordLinks.bind(v,word->startActivity(new android.content.Intent(this,EnglishDictionaryActivity.class)
+                .putExtra("word",word)));
     }
     private void render(Definition item) {
         body.removeAllViews();
@@ -497,6 +499,8 @@ public final class MedicalDictionaryActivity extends Activity {
         boolean full=item.source.startsWith("Source: MedlinePlus");
         label(card,full?"OVERVIEW":"DEFINITION");gap(card,9);
         if(full)caption(card,"US reference · Follow local guidance and use local emergency numbers.");
+        caption(card,"Tap an English word for its meaning. Hold to select text.");
+        gap(card,8);
         prose(card,item.notes);
         caption(card,item.source);
         if(!item.guide.isEmpty()){

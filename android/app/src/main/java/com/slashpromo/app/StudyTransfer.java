@@ -26,6 +26,7 @@ public final class StudyTransfer extends JobService {
         SENSE(8528,CmdtMcqBank.Subject.SENSE),
         DAVIDSON(8529,"Davidson’s Medicine",BookEdition.DAVIDSON),
         DICTIONARY(8530,"Medical Dictionary",null),
+        ENGLISH(8531,"English Dictionary",null),
         SHORT(8600,"ABM Short Cases",null), LONG(8700,"ABM Long Cases",null);
         final int id; final String title; final BookEdition edition;
         final CmdtMcqBank.Subject subject;
@@ -70,13 +71,13 @@ public final class StudyTransfer extends JobService {
         return job!=null && account.equals(job.getExtras().getString("account"));
     }
     static boolean examApprovedFor(Context context,Kind kind,String account){
-        if(kind==Kind.UPDATE || kind==Kind.DICTIONARY)return true;
+        if(kind==Kind.UPDATE || kind==Kind.DICTIONARY || kind==Kind.ENGLISH)return true;
         AccountClient client=new AccountClient(context);
         try{return account!=null && account.equals(new OxfordClinicalOffline(context,client,BookEdition.EXAM).current(client.session()));}
         catch(Exception denied){return false;}
     }
     static boolean enqueue(Context c,Kind k,String account,PersistableBundle info){
-        if(k!=Kind.UPDATE&&k!=Kind.DICTIONARY&&(account==null||!account.matches("[a-f0-9]{32}")||!examApprovedFor(c,k,account)))return false;
+        if(k!=Kind.UPDATE&&k!=Kind.DICTIONARY&&k!=Kind.ENGLISH&&(account==null||!account.matches("[a-f0-9]{32}")||!examApprovedFor(c,k,account)))return false;
         String unit=info.getString("unit","");
         if(pending(c,k,account,unit))return true;
         info.putString("account",account);info.putString("kind",k.name());
@@ -113,6 +114,7 @@ public final class StudyTransfer extends JobService {
         Class<?> target;
         switch(k){
             case DICTIONARY:target=MedicalDictionaryActivity.class;break;
+            case ENGLISH:target=EnglishDictionaryActivity.class;break;
             case UPDATE:target=UpdateActivity.class;break;
             case DAVIDSON:target=DavidsonActivity.class;break;
             case OXFORD:target=OxfordClinicalActivity.class;break;
@@ -171,11 +173,11 @@ public final class StudyTransfer extends JobService {
                     if(!self.isInterrupted())stage(job,n<0?DownloadProgress.Stage.VERIFYING:DownloadProgress.Stage.DOWNLOADING,
                             n<0?"Verifying the update…":"Downloading · "+Math.min(99,n)+"%");
                 }))throw new IOException("Another update is being verified.");
-            } else if(k==Kind.DICTIONARY){
+            } else if(k==Kind.DICTIONARY || k==Kind.ENGLISH){
                 MedicalDictionary.download(this,info.getString("selection",""),new MedicalDictionary.Transfer(){
                     public boolean active(){return !self.isInterrupted() && valid(info);}
                     public void update(DownloadProgress progress){StudyTransfer.this.update(job,progress);}
-                });
+                },k==Kind.ENGLISH);
             } else if(k==Kind.SHORT||k==Kind.LONG){
                 downloadCases(job,k,account);
             } else {
@@ -246,7 +248,7 @@ public final class StudyTransfer extends JobService {
             running.remove(job.getJobId());
             if(valid(info)) {
                 stage(job,finalStage,end);
-                if(k != Kind.UPDATE && k != Kind.DICTIONARY && (finalStage == DownloadProgress.Stage.READY ||
+                if(k != Kind.UPDATE && k != Kind.DICTIONARY && k != Kind.ENGLISH && (finalStage == DownloadProgress.Stage.READY ||
                         finalStage == DownloadProgress.Stage.SAVED || finalStage == DownloadProgress.Stage.ERROR)) {
                     String section = k == Kind.SHORT ? "short" : k == Kind.LONG ? "long"
                             : k == Kind.OXFORD ? "oxford" : k == Kind.DAVIDSON ? "davidson" : "cmdt";
