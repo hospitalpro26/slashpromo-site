@@ -7,6 +7,10 @@ on:
       - 'scripts/videos/**'
       - 'videos/**'
       - 'assets/videos/**'
+  pull_request:
+    paths:
+      - '.github/workflows/video-review.yml'
+      - 'scripts/videos/**'
   workflow_dispatch:
   schedule:
     - cron: '23 */6 * * *'
@@ -16,8 +20,18 @@ concurrency:
   group: video-review
   cancel-in-progress: false
 jobs:
+  test:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: python3 -B scripts/videos/test_gallery.py
+      - run: python3 -B scripts/videos/sources.py
   review:
-    if: github.repository == 'hospitalpro26/slashpromo-site'
+    if: github.repository == 'hospitalpro26/slashpromo-site' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
