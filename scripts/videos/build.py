@@ -1,5 +1,6 @@
 """Rebuild the reviewed static gallery from the repository root. Python 3.10+."""
 import html, json, re, sys
+import questions
 from pathlib import Path
 from datetime import date
 from urllib.parse import quote
@@ -23,7 +24,7 @@ def time_badge(v):
     return '<span class="time">'+duration(v)+'</span>' if duration(v) else ''
 def time_text(v):
     return ' &nbsp; · &nbsp; '+duration(v) if duration(v) else ''
-def heading(p): return p['title']+(' • '+p['topic']+' in '+p['city'] if p['city'] else ' • '+p['topic'])
+def heading(p): return questions.guide(p)['title']
 def ld(data): return '<script type="application/ld+json">'+json.dumps(data,ensure_ascii=False).replace('<',r'\u003c')+'</script>'
 def write(rel,content):
     out=ROOT/rel
@@ -63,7 +64,7 @@ HEADER=f'''<a href="#main" class="skip">Skip to content</a>
 FOOTER='''<footer><div class="wrap"><b>SlashPromo</b> · Videos by <a href="https://www.youtube.com/@Slashcure">Slashcure</a>
 <p>These videos provide general information. For personal advice, speak with a qualified clinician. Confirm current OPD hours on Slashcure before visiting.</p>
 <a href="/privacy/">Privacy</a> &nbsp; <a href="/editorial-policy/">Editorial policy</a> &nbsp; <a href="/contact/">Contact</a></div></footer>'''
-def document(title,desc,url,hero,body,schema):
+def document(title,desc,url,hero,body,schema,webpage=None):
     title=e(title+' | SlashPromo')
     trail=[('Home','/'),('Video gallery','/videos/')]
     if url!='/videos/': trail.append((schema['name'],url))
@@ -76,7 +77,7 @@ def document(title,desc,url,hero,body,schema):
 <meta property="og:title" content="{title}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{BASE+url}">
 <meta property="og:type" content="{'website' if url=='/videos/' else 'video.other'}"><meta property="og:image" content="{BASE+cover(hero)}">
 <meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="/assets/videos/gallery.css">
-{ld(schema)}{ld(breadcrumbs)}
+{ld(schema)}{ld(breadcrumbs)}{ld(webpage) if webpage else ''}
 </head><body>{HEADER}<main class="wrap" id="main">{body}</main>{FOOTER}<script defer src="/assets/videos/gallery.js"></script><script defer src="/assets/health-guide-referral-analytics.js"></script></body></html>'''
 
 def card(p,related=False):
@@ -85,6 +86,8 @@ def card(p,related=False):
     tokens=' '.join([p['title'],p['category'],subtitle,p['urdu'],p['keywords'],p['description'],p['headline']])
     badge='<span class="count">2 clips</span>' if len(p['videos'])>1 else ''
     ur=f'<span lang="ur" dir="rtl">{e(p["headline"])}</span>' if p['headline'] and not related else ''
+    if not related:
+        tokens+=' '+' '.join(' '.join(item) for item in questions.guide(p)['items'])
     return f'''<a class="card {'portrait' if p['short'] else 'wide'}" href="{path(p)}" data-key="{e(tokens)}" data-category="{p['category']}" data-city="{e(p['city'])}" data-total="{len(p['videos'])}">
 <span class="cover"><img src="{cover(v)}" alt="" {'loading="lazy"' if p['short'] else ''}>{badge}<span class="play">{PLAY}</span>{time_badge(v)}</span>
 <span class="meta">{e(subtitle)}</span><strong>{e(p['title'])}</strong>{ur}</a>'''
@@ -93,17 +96,24 @@ def gallery():
     options=''.join(f'<option>{e(c)}</option>' for c in sorted({p['city'] for p in pages if p['city']}))
     buttons=''.join(f'<button type="button" data-tab="{s}" aria-pressed="{str(s=="All videos").lower()}">{s}</button>' for s in ['All videos',*CATEGORIES,'Shorts'])
     top=f'''<section class="tools"><div><h1>Video gallery</h1><p lang="ur" dir="rtl">ڈاکٹروں سے ملیے اور صحت کے بارے میں جانیے</p></div>
-<div class="search" hidden><label>{SEARCH}<input type="search" placeholder="Search videos…" aria-label="Search videos" dir="auto"></label>
+<div class="search" hidden><label>{SEARCH}<input type="search" placeholder="Search videos and questions…" aria-label="Search videos and questions" dir="auto"></label>
 <select aria-label="Filter by city"><option value="">All cities</option>{options}</select></div></section>
 <div class="filters" role="group" aria-label="Video categories" hidden>{buttons}</div>
 <div class="results" hidden><span role="status" aria-live="polite"></span><button type="button">Clear filters</button></div>'''
+    index=[]
+    for p in pages:
+        items=questions.guide(p)['items']
+        rows=''.join(f'<a href="{path(p)}#faq-{i}"><span>{e(q)}</span><span lang="ur" dir="rtl">{e(uq)}</span></a>' for i,(q,a,uq,ua) in enumerate(items,1))
+        index.append(f'<div data-guide="{path(p)}"><h3>{e(p["title"])}</h3>{rows}</div>')
+    count=sum(len(questions.guide(p)['items']) for p in pages)
+    top+=f'''<details class="question-index" id="browse"><summary>Browse questions <span class="q-count">{count}</span><span lang="ur" dir="rtl">سوالات دیکھیں</span></summary><div class="topics">{''.join(index)}</div></details>'''
     wide_label='Videos' if any(p.get('auto') and not p['short'] for p in pages) else 'Health guides in Urdu'
     for short,name in [(False,wide_label),(True,'YouTube Shorts')]:
         items=[p for p in pages if p['short']==short]
         count=sum(len(p['videos']) for p in items)
         top+=f'''<section class="shelf"><h2>{name}<span>{count}</span></h2><div class="{'shorts' if short else 'guides'}">{''.join(card(p) for p in items)}</div></section>'''
     schema={'@context':'https://schema.org','@type':'CollectionPage','url':BASE+'/videos/','name':'SlashPromo video gallery','mainEntity':{'@type':'ItemList','itemListElement':[{'@type':'ListItem','position':i+1,'url':BASE+path(p),'name':p['title']} for i,p in enumerate(pages)]}}
-    return document('Health videos, doctors and hospitals in Pakistan','Browse Slashcure videos by doctor, hospital and city in Pakistan. Watch Urdu health guides, short introductions and tutorials.','/videos/',pages[0]['videos'][0],top,schema)
+    return document('Health videos and FAQs in Pakistan | Doctors and hospitals','Find videos by doctor, hospital and city in Pakistan. Read answers in English and Urdu about clinics, OPD schedules, endoscopy and skin health.','/videos/',pages[0]['videos'][0],top,schema)
 
 def detail(p):
     url=BASE+path(p)
@@ -129,17 +139,20 @@ def detail(p):
     def rank(q):
         return (10*int(bool(p['profile']) and p['profile']==q['profile'])+6*int('endoscopy' in p['slug'] and 'endoscopy' in q['slug'])+3*int(p['topic']==q['topic'])+2*int(p['category']==q['category'])+int(p['city']==q['city']))
     more=sorted((q for q in pages if q!=p),key=rank,reverse=True)[:4]
-    body=f'''<a href="/videos/" class="back">← All videos</a>
+    guide=questions.guide(p)
+    body=f'''<div class="watch-nav"><a href="/videos/" class="back">← All videos</a><a href="#questions">Questions and answers ↓</a></div>
 <article class="watch {'vertical' if p['short'] else ''}">{media}
 <div class="info"><div class="meta">{e(p['category'])} &nbsp; / &nbsp; {e(' · '.join(filter(None,[p['topic'],p['city']])))}</div>
 <h1>{e(p["title"])}</h1><small>Slashcure &nbsp; · &nbsp; <time datetime="{v['date']}">{published}</time>{time_text(v)}</small>
 <p>{e(p['description'])}</p><p lang="ur" dir="rtl">{e(p['urdu'])}</p>
 <div class="actions">{links}</div>
 <div class="share"><a href="{youtube(p,v)}" target="_blank" rel="noopener">{YT} Watch on YouTube ↗</a><a href="https://wa.me/?text={quote(p["title"]+" "+url,safe='')}" target="_blank" rel="noopener noreferrer">Share on WhatsApp ↗</a></div>{alt}</div></article>
+{questions.section(p)}
 <section class="shelf"><h2>More to watch</h2><div class="related">{''.join(card(q,True) for q in more)}</div></section>'''
     schema={'@context':'https://schema.org','@type':'VideoObject','name':heading(p),'description':p['description'],'thumbnailUrl':[BASE+cover(v)],'uploadDate':v['date'],'duration':f"PT{v['seconds']}S",'embedUrl':embed(v),'url':url,'publisher':{'@type':'Organization','name':'Slashcure','url':'https://slashcure.com/'},'sameAs':youtube(p,v)}
     if not v.get('seconds'): del schema['duration']
-    return document(heading(p),p['description'],path(p),v,body,schema)
+    schema.update({'@id':url+'#video','mainEntityOfPage':{'@id':url},'keywords':guide['topic']})
+    return document(heading(p),p['description'],path(p),v,body,schema,questions.page_schema(p,url))
 
 def video_map():
     sm=ET.Element('urlset',{'xmlns':'http://www.sitemaps.org/schemas/sitemap/0.9','xmlns:video':'http://www.google.com/schemas/sitemap-video/1.1'})

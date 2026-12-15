@@ -3,6 +3,8 @@
   if (!root) return;
   const search = root.querySelector('input'), city = root.querySelector('select');
   const filters = document.querySelector('.filters'), result = document.querySelector('.results');
+  const index = document.getElementById('browse');
+  const groups = new Map([...document.querySelectorAll('[data-guide]')].map(g=>[g.dataset.guide,g]));
   const tabs = [...filters.querySelectorAll('button')], shelves = [...document.querySelectorAll('.shelf')];
   const normalize = s => s.normalize('NFKD').toLowerCase().replace(/\p{M}/gu,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
   const params = new URLSearchParams(location.search);
@@ -12,7 +14,7 @@
   let category = tabs.find(t => t.dataset.tab===params.get('type'))?.dataset.tab || 'All videos';
   function apply() {
     tabs.forEach(t => t.setAttribute('aria-pressed', t.dataset.tab === category));
-    let total = 0;
+    let total = 0, questions = 0;
     const terms = normalize(search.value).split(' ');
     shelves.forEach(section => {
       let n = 0;
@@ -21,6 +23,11 @@
         const match = category==='All videos' || category===d.category || (category==='Shorts' && card.classList.contains('portrait'));
         const key = normalize(d.key);
         card.hidden = !match || (city.value && d.city !== city.value) || !terms.every(term => key.includes(term));
+        const group = groups.get(card.getAttribute('href'));
+        if (group) {
+          group.hidden = card.hidden;
+          if (!group.hidden) questions += group.querySelectorAll('a').length;
+        }
         if (!card.hidden) n+=Number(d.total);
       });
       total+=n;
@@ -28,6 +35,10 @@
       section.hidden = !n;
     });
     result.hidden = !search.value && !city.value && category==='All videos';
+    if (index) {
+      index.hidden = questions === 0;
+      index.querySelector('.q-count').textContent = questions;
+    }
     result.querySelector('span').textContent = total ? total+' video'+(total===1?'':'s')+' found' : 'No videos match. Try a different name or city.';
     if (/^https?:$/.test(location.protocol) && !document.body.hasAttribute('data-preview')) {
       const p = new URLSearchParams();
@@ -68,4 +79,34 @@
     player.focus();
     player.scrollIntoView({block:'center'});
   };
+})();
+
+(() => {
+  function reveal() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target && target.matches('details')) {
+      target.open = true;
+      target.scrollIntoView({block:'start'});
+    }
+  }
+  window.addEventListener('hashchange',reveal);
+  reveal();
+  if (!navigator.clipboard?.writeText) return;
+  document.querySelectorAll('[data-copy]').forEach(button=>{
+    const link = button.previousElementSibling;
+    link.hidden = true;
+    button.hidden = false;
+    button.setAttribute('aria-live','polite');
+    button.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(location.origin + location.pathname + '#' + button.dataset.copy);
+        button.textContent = 'Link copied';
+        setTimeout(()=>{button.textContent='Copy link';},2300);
+      } catch {
+        button.hidden = true;
+        link.hidden = false;
+        link.focus();
+      }
+    };
+  });
 })();
