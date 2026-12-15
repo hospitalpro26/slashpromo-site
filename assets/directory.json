@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-15",
   "note": "SlashPromo-owned searchable directory. Publicly supplied/profile data must be reviewed before adding or editing; schedules should be verified at the provider.",
   "doctors": [
     {
@@ -195,7 +195,7 @@
       "qualifications": "DPT, MPhil, OMTC",
       "hospital": "Astro Physiocare",
       "url": "/doctors/karachi/dr-anozia-sabir/",
-      "externalProfile": "https://slashcure.com/consultant-physiotherapists/karachi/dr-anozia-sabir",
+      "externalProfile": "https://slashcure.com/physiotherapists/karachi/dr-anozia-sabir",
       "hospitalpro": "",
       "kind": "doctor"
     },
@@ -345,7 +345,7 @@
       "hospital": "NEO Medical Center · Johar Town",
       "qualifications": "DPT",
       "url": "/doctors/lahore/dr-aftab-ansar-lodhi/",
-      "externalProfile": "https://slashcure.com/consultant-physiotherapists/lahore/dr-aftab-ansar-lodhi-pt",
+      "externalProfile": "https://slashcure.com/physiotherapists/lahore/dr-aftab-ansar-lodhi-pt",
       "hospitalpro": "",
       "kind": "doctor"
     },
@@ -375,7 +375,7 @@
       "hospital": "NEO Medical Center · Johar Town",
       "qualifications": "MBBS, MCPS",
       "url": "/doctors/lahore/dr-aurangzaib-muhyuddin/",
-      "externalProfile": "https://slashcure.com/pediatricians/lahore/dr-aurangzaib-muhyuddin",
+      "externalProfile": "https://slashcure.com/paediatricians/lahore/dr-aurangzaib-muhyuddin",
       "hospitalpro": "",
       "kind": "doctor"
     },
@@ -435,7 +435,7 @@
       "hospital": "Rehab Expert Physiotherapy and Rehabilitation · Canal View, near Thokar Niaz Baig",
       "qualifications": "DPT",
       "url": "/doctors/lahore/dr-kareem-nawaz/",
-      "externalProfile": "https://slashcure.com/consultant-physiotherapists/lahore/dr-kareem-nawaz",
+      "externalProfile": "https://slashcure.com/physiotherapists/lahore/dr-kareem-nawaz",
       "hospitalpro": "",
       "kind": "doctor"
     },
@@ -540,7 +540,7 @@
       "hospital": "NEO Medical Center · Johar Town",
       "qualifications": "MBBS, FCPS",
       "url": "/doctors/lahore/dr-sadiya-binish/",
-      "externalProfile": "https://slashcure.com/hospitals/lahore/neo-medical-center",
+      "externalProfile": "https://slashcure.com/gynecologists-obstetricians/lahore/dr-sadiya-binish",
       "hospitalpro": "",
       "kind": "doctor"
     },
@@ -627,10 +627,10 @@
         "Lakhi Ghulam Shah"
       ],
       "specialty": "Consultant Physician",
-      "qualifications": "MBBS, FCPS",
+      "qualifications": "MBBS, (FCPS)",
       "hospital": "THQ Hospital Lakhi Ghulam Shah",
       "url": "/doctors/lakhi-ghulam-shah/dr-muhammad-faheemullah/",
-      "externalProfile": "",
+      "externalProfile": "https://slashcure.com/consultant-physicians/lakhi-ghulam-shah-shikarpur-sindh/dr-muhammad-faheemullah",
       "hospitalpro": "",
       "kind": "doctor"
     },
@@ -736,7 +736,7 @@
       "qualifications": "MBBS, FCPS, EPEMC",
       "hospital": "Alkhair Clinic",
       "url": "/doctors/pano-aqil/dr-farooq-illahi/",
-      "externalProfile": "https://slashcure.com/paediatricians/pano-aqil-sindh/dr-farooq-illahi",
+      "externalProfile": "https://slashcure.com/paediatricians/panoaqil/dr-farooq-illahi",
       "hospitalpro": "",
       "kind": "doctor"
     },
@@ -768,7 +768,7 @@
       "qualifications": "MBBS, MCPS",
       "hospital": "Al Khair Clinic",
       "url": "/doctors/pano-aqil/dr-parvez-ahmed/",
-      "externalProfile": "https://slashcure.com/general-physicians/panoaqi/dr-parvez-ahmed",
+      "externalProfile": "https://slashcure.com/general-physicians/panoaqil/dr-parvez-ahmed",
       "hospitalpro": "",
       "kind": "doctor"
     },
@@ -814,7 +814,7 @@
       "qualifications": "DPT",
       "hospital": "Wellness Physiotherapy Clinic",
       "url": "/doctors/quetta/dr-muhammad-yasir-sajjad/",
-      "externalProfile": "https://slashcure.com/consultant-physiotherapists/quetta/dr-muhammad-yasir-sajjad",
+      "externalProfile": "https://slashcure.com/physiotherapists/quetta/dr-muhammad-yasir-sajjad",
       "hospitalpro": "",
       "kind": "doctor"
     },
@@ -829,7 +829,7 @@
       "qualifications": "Consultant Physiotherapist",
       "hospital": "Wellness Physiotherapy and Rehabilitation Center",
       "url": "/doctors/quetta/dr-muqadas-marri/",
-      "externalProfile": "https://slashcure.com/consultant-physiotherapists/quetta/dr-muqadas-marri",
+      "externalProfile": "https://slashcure.com/physiotherapists/quetta/dr-muqadas-marri",
       "hospitalpro": "",
       "kind": "doctor"
     },
@@ -904,7 +904,7 @@
       "qualifications": "Doctor of Physiotherapy",
       "hospital": "Muhammad Ilyas Medical Center",
       "url": "/doctors/shikarpur/dr-ali-ilyas-napar/",
-      "externalProfile": "https://slashcure.com/consultant-physiotherapists/shikarpur/dr-ali-ilyas-napar",
+      "externalProfile": "https://slashcure.com/physiotherapists/shikarpur/dr-ali-ilyas-napar",
       "hospitalpro": "",
       "kind": "doctor"
     },
@@ -1232,7 +1232,7 @@
       "hospital": "Mustafai Trust Hospital, Sukkur",
       "qualifications": "DPT",
       "url": "/doctors/sukkur/dr-komal-kandhir/",
-      "externalProfile": "https://slashcure.com/consultant-physiotherapists/sukkur/dr-komal-kandhir-pt",
+      "externalProfile": "https://slashcure.com/physiotherapists/sukkur/dr-komal-kandhir-pt",
       "hospitalpro": "https://hospitalpro.online/dr-komal-kandhir.html",
       "kind": "doctor"
     },
@@ -1485,6 +1485,167 @@
       "hospitalpro": "",
       "kind": "doctor",
       "area": "Shikarpur Road; Minara Road"
+    },
+    {
+      "id": "shikarpur-dr-fayyaz-ahmed",
+      "name": "Dr. Fayyaz Ahmed",
+      "city": "Shikarpur",
+      "cities": [
+        "Shikarpur"
+      ],
+      "specialty": "General Physician",
+      "qualifications": "MBBS, RMP",
+      "hospital": "Zaryab Clinic",
+      "url": "/doctors/shikarpur/dr-fayyaz-ahmed/",
+      "externalProfile": "https://slashcure.com/general-physicians/shikarpur/dr-fayyaz-ahmed",
+      "hospitalpro": "",
+      "kind": "doctor",
+      "area": "Allahabad Colony",
+      "searchAliases": [
+        "Fayyaz Ahmed Mahar",
+        "فیاض احمد"
+      ]
+    },
+    {
+      "id": "shikarpur-dr-fazalullah-mahar",
+      "name": "Dr. Fazalullah Mahar",
+      "city": "Shikarpur",
+      "cities": [
+        "Shikarpur"
+      ],
+      "specialty": "Orthopedic Surgeon",
+      "qualifications": "MBBS, MS",
+      "hospital": "RBUT Hospital",
+      "url": "/doctors/shikarpur/dr-fazalullah-mahar/",
+      "externalProfile": "https://slashcure.com/orthopedic-surgeons/shikarpur/dr-fazalullah-mahar",
+      "hospitalpro": "",
+      "kind": "doctor",
+      "area": "Station Road",
+      "searchAliases": [
+        "فضل اللہ مہر"
+      ]
+    },
+    {
+      "id": "sukkur-dr-hammad-hussain",
+      "name": "Dr. Hammad Hussain",
+      "city": "Sukkur",
+      "cities": [
+        "Sukkur"
+      ],
+      "specialty": "Physiotherapist",
+      "qualifications": "DPT",
+      "hospital": "Bhatti Hospital",
+      "url": "/doctors/sukkur/dr-hammad-hussain/",
+      "externalProfile": "https://slashcure.com/physiotherapists/sukkur/dr-hammad-hussain",
+      "hospitalpro": "",
+      "kind": "doctor",
+      "area": "Airport Road",
+      "searchAliases": [
+        "حماد حسین"
+      ]
+    },
+    {
+      "id": "sukkur-dr-sajjad-sarwar",
+      "name": "Dr. Sajjad Sarwar",
+      "city": "Sukkur",
+      "cities": [
+        "Sukkur"
+      ],
+      "specialty": "Orthopedic Surgeon",
+      "qualifications": "FCPS, FACS",
+      "hospital": "River City Hospital",
+      "url": "/doctors/sukkur/dr-sajjad-sarwar/",
+      "externalProfile": "https://slashcure.com/orthopedic-surgeons/sukkur/dr-sajjad-sarwar",
+      "hospitalpro": "",
+      "kind": "doctor",
+      "area": "Sukkur Bypass, near IBA University",
+      "searchAliases": [
+        "سجاد سرور"
+      ]
+    },
+    {
+      "id": "sukkur-dr-sherish-pt",
+      "name": "Dr. Sherish PT",
+      "city": "Sukkur",
+      "cities": [
+        "Sukkur"
+      ],
+      "specialty": "Physiotherapist",
+      "qualifications": "DPT",
+      "hospital": "Halar Memon General Hospital",
+      "url": "/doctors/sukkur/dr-sherish-pt/",
+      "externalProfile": "https://slashcure.com/physiotherapists/sukkur/dr-sherish-pt",
+      "hospitalpro": "",
+      "kind": "doctor",
+      "area": "Opposite Jamia Ashrafia",
+      "searchAliases": [
+        "Sehrish",
+        "سحرش"
+      ]
+    },
+    {
+      "id": "pano-aqil-dr-shahila-simair",
+      "name": "Dr. Shahila Simair",
+      "city": "Pano Aqil",
+      "cities": [
+        "Pano Aqil"
+      ],
+      "specialty": "Physiotherapist",
+      "qualifications": "",
+      "hospital": "Physio Care · Dua Medical Center",
+      "url": "/doctors/pano-aqil/dr-shahila-simair/",
+      "externalProfile": "https://slashcure.com/physiotherapists/panoaqil/dr-shahila-simair",
+      "hospitalpro": "",
+      "kind": "doctor",
+      "area": "Sultan Pur near Pano Aqil Cantt (Physio Care)",
+      "searchAliases": [
+        "PhysioCare",
+        "Panoaqil",
+        "Pano Akil",
+        "شاہلہ سمائر"
+      ]
+    },
+    {
+      "id": "khairpur-dr-salman-wahid",
+      "name": "Dr. Salman Wahid",
+      "city": "Khairpur",
+      "cities": [
+        "Khairpur"
+      ],
+      "specialty": "General & Laparoscopic Surgeon",
+      "qualifications": "MBBS, RMP, FCPS",
+      "hospital": "Shifa Medical Center",
+      "url": "/doctors/khairpur/dr-salman-wahid/",
+      "externalProfile": "https://slashcure.com/general-surgeons-laproscopic-surgeons/khairpur/dr-salman-wahid",
+      "hospitalpro": "",
+      "kind": "doctor",
+      "area": "Near KMC Civil Hospital, Khairpur Mir’s",
+      "searchAliases": [
+        "Salman Wahid Shaikh",
+        "General Surgeon",
+        "سلمان واحد"
+      ]
+    },
+    {
+      "id": "islamabad-dr-muhammad-umer",
+      "name": "Dr. Muhammad Umer",
+      "city": "Islamabad",
+      "cities": [
+        "Islamabad"
+      ],
+      "specialty": "General Physician",
+      "qualifications": "MBBS, RMP",
+      "hospital": "",
+      "url": "/doctors/islamabad/dr-muhammad-umer/",
+      "externalProfile": "https://slashcure.com/general-physicians/islamabad/dr-muhammad-umer",
+      "hospitalpro": "",
+      "kind": "doctor",
+      "searchAliases": [
+        "video consultation",
+        "online consultation",
+        "محمد عمر"
+      ],
+      "consultationMode": "video-only"
     }
   ],
   "hospitals": [
@@ -1718,7 +1879,7 @@
       "name": "River City Hospital",
       "city": "Sukkur",
       "category": "Hospital",
-      "description": "Featured consultations in gastroenterology, women's health, rheumatology and internal medicine.",
+      "description": "Featured consultations in gastroenterology, women's health, rheumatology, internal medicine and orthopedic surgery.",
       "url": "/hospitals/sukkur/river-city-hospital/",
       "hospitalpro": "https://hospitalpro.online/hospitals/river-city-hospital-sukkur/",
       "externalProfile": "",
@@ -1726,7 +1887,8 @@
       "linkedDoctorIds": [
         "sukkur-dr-murk-channa",
         "sukkur-dr-saima-shaikh",
-        "sukkur-dr-bashir-ahmed-khoso"
+        "sukkur-dr-bashir-ahmed-khoso",
+        "sukkur-dr-sajjad-sarwar"
       ]
     },
     {

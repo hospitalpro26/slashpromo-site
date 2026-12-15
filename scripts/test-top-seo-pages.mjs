@@ -16,7 +16,8 @@ const htmls=entries.map(([path,label,guide])=>{
   const title=html.match(/<title>([^<]+)<\/title>/)?.[1]?.replace(/&amp;/g,"&");
   const desc=html.match(/<meta name="description" content="([^"]+)"/)?.[1];
   assert(title&&desc,label+" missing title or description");
-  assert(title.includes(label === "Sukkur"?"Sukkur":label),label+" title lacks entity");
+  const entity=text=>text.replace(/^Dr\. /,"Dr ");
+  assert(entity(title).includes(entity(label)),label+" title lacks entity");
   assert(title.length<=70,label+" has overly long title");
   assert(desc.length>=90&&desc.length<=180,label+" description length out of range");
   assert(!titles.has(title)&&!descriptions.has(desc),"Titles and descriptions must be unique");

@@ -1,0 +1,33 @@
+/* Public profile pages */
+.provider {background:#f3f8fa;color:#17394b;padding:1px 0 48px}
+.provider .wrap {max-width:1080px}
+.provider-path {display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:24px 0;font-size:.88rem;color:#346172}
+.provider a:focus-visible,.recent-profiles a:focus-visible {outline:3px solid #d17c17;outline-offset:4px}
+.provider a:hover,.recent-profiles a:hover strong {text-decoration:underline;text-underline-offset:4px}
+.provider-grid {display:grid;grid-template-columns:minmax(0,2.2fr) minmax(250px,1fr);gap:24px;align-items:start}
+.provider-grid article,.provider-grid aside {background:white;border:1px solid #d7e5eb;border-radius:20px;overflow:hidden;box-shadow:0 6px 28px #0a445207}
+.provider-hero,.provider-body,.provider-grid aside {padding:clamp(22px,3vw,36px)}
+.provider-hero {background:linear-gradient(120deg,#0f3048,#0b5260);color:white}
+.provider .provider-region {color:#aaebe1;font-size:.8rem;font-weight:750;letter-spacing:.1em;text-transform:uppercase;margin:0}
+.provider-hero h1 {font-size:clamp(1.9rem,4vw,3.1rem);line-height:1.1;letter-spacing:-.04em;margin:14px 0;color:white}
+.provider .provider-role {color:#ebf8fa;font-size:1.08rem;margin:0 0 22px;line-height:1.55}
+.provider .provider-cta {display:inline-flex;align-items:center;gap:10px;background:#fff;color:#0e4c57;padding:14px 18px;border-radius:10px;font-weight:750;line-height:1.45}
+.provider h2 {font-size:1.25rem;line-height:1.35;margin:0 0 12px;color:#103449;letter-spacing:-.02em}
+.provider p,.provider dl {color:#385364;line-height:1.75;font-size:1rem;margin:0 0 20px}
+.provider dl div {display:grid;grid-template-columns:minmax(135px,2fr) 3fr;gap:14px;padding:12px 0;border-top:1px solid #e0ebef}
+.provider dt {font-weight:700}
+.provider dd {margin:0}
+.provider p[lang="ur"] {line-height:2.05;margin-bottom:0;background:#eef9f7;padding:16px 20px;border-radius:12px;color:#164c54;font-size:1.12rem}
+.provider aside a {display:flex;justify-content:space-between;gap:10px;border-top:1px solid #dae6ed;color:#006365;padding:14px 0;font-size:.95rem;font-weight:650}
+.provider aside h2:not(:first-child) {margin-top:22px}
+.provider #sp-qa-fallback {padding-top:32px}
+.recent-profiles {padding-block:30px}
+.recent-profiles .recent-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.recent-profiles .recent-grid a {background:white;padding:17px 18px;border:1px solid #c9dde3;border-radius:14px;display:grid;gap:6px;align-content:start;text-decoration:none}
+.recent-profiles .recent-grid a:hover {border-color:#0a7778;background:#f5fbfa}
+.recent-profiles .recent-grid span {font-size:.78rem;font-weight:700;color:#006767;display:flex;justify-content:space-between}
+.recent-profiles .recent-grid strong {font-size:1rem;color:#103449;line-height:1.4}
+.recent-profiles .recent-grid small {color:#486072;line-height:1.45;font-size:.875rem}
+@media(max-width:930px){.recent-profiles .recent-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.provider-grid{grid-template-columns:1fr;gap:16px}.provider dl div{grid-template-columns:1fr;gap:3px}.provider .provider-cta{font-size:.92rem}}
+@media(max-width:530px){.recent-profiles .recent-grid{grid-template-columns:1fr}.recent-profiles .recent-grid a{gap:4px;padding:13px 16px}}

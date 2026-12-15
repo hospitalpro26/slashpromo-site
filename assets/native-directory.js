@@ -47,7 +47,7 @@
     if(/physician|internal medicine|postgraduate trainee/.test(s))return "physician";
     return "other";
   };
-  const searchable = record => normal([record.name,record.city,...(record.cities||[]),title(record),record.hospital,record.area,record.qualifications].join(" "));
+  const searchable = record => normal([record.name,record.city,...(record.cities||[]),title(record),record.hospital,record.area,record.qualifications,...(record.searchAliases||[])].join(" "));
   /* Search aliases point to published medical specialties, not diagnoses or inferred credentials. */
   const specialtyAliases = new Map([
     [["دل کا ڈاکٹر","ماہر امراض قلب","heart doctor","heart specialist","cardiac specialist"],"cardio"],
@@ -135,7 +135,7 @@
           return {url:parsed.href,label:"View hospital listing on Slashcure ↗",direct:true};
       }
     }catch(_){}
-    if(external)return {url:external,label:r.kind==="hospital"?"Open published Slashcure hospital profile ↗":"Check OPD & contact on Slashcure ↗",direct:true};
+    if(external)return {url:external,label:r.consultationMode==="video-only"?"Video consultation on Slashcure ↗":r.kind==="hospital"?"Open published Slashcure hospital profile ↗":"Check OPD & contact on Slashcure ↗",direct:true};
     if(r.kind==="hospital")return {url:"https://slashcure.com/hospitals",label:"Browse hospitals on Slashcure ↗",direct:false};
     const search = new URL("https://slashcure.com/doctors");
     search.searchParams.set("type","all");
@@ -156,7 +156,7 @@
         '<span class="sp-card-type">'+(r.kind==="hospital"?"HEALTHCARE FACILITY":"DOCTOR PROFILE")+' · '+esc(r.city)+'</span>'+
         '<h3><a href="'+esc(r.url)+'">'+esc(r.name)+'</a></h3>'+
         '<p class="sp-card-specialty">'+esc(title(r))+'</p>'+
-        (r.hospital?'<p class="sp-card-clinic">⌖ '+esc(r.hospital)+'</p>':"")+
+        (r.consultationMode==="video-only"?'<p class="sp-card-clinic">Video consultations only</p>':r.hospital?'<p class="sp-card-clinic">⌖ '+esc(r.hospital)+'</p>':"")+
         (r.area?'<p class="sp-card-patient-detail"><strong>Listed area:</strong> '+esc(r.area)+'</p>':"")+
         (r.kind==="hospital"&&r.address?'<p class="sp-card-patient-detail"><strong>Address:</strong> '+esc(r.address)+'</p>':"")+
         '<div class="sp-cross-profile-actions" aria-label="SlashPromo and Slashcure navigation">'+

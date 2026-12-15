@@ -31,7 +31,8 @@ for(const route of routes){
  assert(h.includes("Monday–Sunday")||h.includes("Monday to Sunday"),"Incorrect published weekly hours: "+file);
  assert(!h.includes("A Block")&&!h.includes("اے بلاک")&&!h.includes("Monday–Saturday")&&!h.includes("پیر تا ہفتہ"),"Stale clinic facts: "+file);
  assert(!h.includes("03163896482"),"Private phone exposure: "+file);
- assert(sitemap.includes('<loc>'+url+'</loc><lastmod>2026-11-11</lastmod>'),"Missing refreshed sitemap "+file);
+ const modified=sitemap.split("<loc>"+url+"</loc><lastmod>")[1]?.split("</lastmod>")[0];
+ assert(modified && modified >= "2026-11-11","Missing refreshed sitemap "+file);
  assert(ai.includes(url)&&llms.includes(url)&&full.includes(url),"Missing AI index "+file);
  const s=h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
  assert(s,"Missing JSON-LD "+file);

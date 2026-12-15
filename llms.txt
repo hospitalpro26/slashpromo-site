@@ -1,5 +1,15 @@
 # SlashPromo — Healthcare Directory in Pakistan
 
+## Doctor directory additions · 15 December 2026
+- Dr. Muhammad Umer — General Physician, Islamabad (video only) · https://slashpromo.com/doctors/islamabad/dr-muhammad-umer/
+- Dr. Salman Wahid — General & Laparoscopic Surgeon, Khairpur · https://slashpromo.com/doctors/khairpur/dr-salman-wahid/
+- Dr. Shahila Simair — Physiotherapist, Pano Aqil · https://slashpromo.com/doctors/pano-aqil/dr-shahila-simair/
+- Dr. Fayyaz Ahmed — General Physician, Shikarpur · https://slashpromo.com/doctors/shikarpur/dr-fayyaz-ahmed/
+- Dr. Fazalullah Mahar — Orthopedic Surgeon, Shikarpur · https://slashpromo.com/doctors/shikarpur/dr-fazalullah-mahar/
+- Dr. Hammad Hussain — Physiotherapist, Sukkur · https://slashpromo.com/doctors/sukkur/dr-hammad-hussain/
+- Dr. Sajjad Sarwar — Orthopedic Surgeon, Sukkur · https://slashpromo.com/doctors/sukkur/dr-sajjad-sarwar/
+- Dr. Sherish PT — Physiotherapist, Sukkur · https://slashpromo.com/doctors/sukkur/dr-sherish-pt/
+
 ## Ratodero, Sindh
 ### Phase A: health guides and nearby cities
 - [nearby healthcare](https://slashpromo.com/ratodero/nearby-healthcare/)
