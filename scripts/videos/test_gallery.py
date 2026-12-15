@@ -2,6 +2,7 @@
 from build import ROOT, pages, path, cover, embed, check, ET, BASE, json, re, gallery, detail, video_map
 from discover import queue, CHANNEL
 from questions import guide
+from build import STYLE, SCRIPT
 from html import unescape
 from html.parser import HTMLParser
 from urllib.parse import unquote
@@ -19,6 +20,7 @@ check()
 sm=ET.parse(ROOT/'sitemap.xml')
 urls=[n.text for n in sm.iterfind('.//{*}loc')]
 assert (ROOT/'videos/index.html').read_text()==gallery()
+assert all(url in gallery() and '?v=' in url for url in (STYLE,SCRIPT))
 ai=json.loads((ROOT/'ai-map.json').read_text())
 assert ai['total_urls']==len(urls)==len(set(urls))
 assert {item['url']:item['lastmod'] for item in ai['pages']}=={n.find('{*}loc').text:n.find('{*}lastmod').text for n in sm.getroot()}
@@ -39,6 +41,7 @@ for p in pages:
     assert urls.count(url)==1 and gallery_links.count(path(p))==1
     text=(ROOT/path(p)[1:]/'index.html').read_text()
     assert text==detail(p)
+    assert STYLE in text and SCRIPT in text
     doc=Scan(text)
     data=json.loads(re.search('<script type="application/ld\\+json">(.*?)</script>',text).group(1))
     assert data['@type']=='VideoObject' and data['url']==url

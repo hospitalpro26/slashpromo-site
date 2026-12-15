@@ -2,7 +2,7 @@
 from concurrent.futures import ThreadPoolExecutor
 from urllib.request import urlopen, Request
 import time
-from build import BASE, pages, path, embed, cover
+from build import BASE, pages, path, embed, cover, STYLE, SCRIPT
 
 def probe(task):
     route, checks = task
@@ -20,13 +20,13 @@ def probe(task):
         return task
 
 if __name__=='__main__':
-    pending=[('/', ['href="/videos/"']),('/videos/', ['id="browse"']+[path(p)+'#faq-1' for p in pages]),
+    pending=[('/', ['href="/videos/"']),('/videos/', [STYLE,SCRIPT,'id="browse"']+[path(p)+'#faq-1' for p in pages]),
              ('/robots.txt',[BASE+'/video-sitemap.xml']),
              ('/video-sitemap.xml',[embed(p['videos'][0]) for p in pages]),
              ('/sitemap.xml',[BASE+path(p) for p in pages]),
-             ('/assets/videos/gallery.js',['videoSearch','data-copy']),('/assets/videos/gallery.css',['.shorts','.question-index'])]
+             (SCRIPT,['videoSearch','data-copy']),(STYLE,['.shorts','.question-index'])]
     for p in pages:
-        pending.append((path(p),[BASE+path(p),'VideoObject',embed(p['videos'][0]),p['profile'],'id="faq-2"','acceptedAnswer','lang="ur"']))
+        pending.append((path(p),[BASE+path(p),'VideoObject',embed(p['videos'][0]),p['profile'],STYLE,SCRIPT,'id="faq-2"','acceptedAnswer','lang="ur"']))
         pending.extend((cover(v),[b'\xff\xd8\xff' if v.get('jpeg') else b'ftypavif']) for v in p['videos'])
     total=len(pending)
     for delay in (25,15,20,30,40,50):
