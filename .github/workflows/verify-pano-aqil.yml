@@ -1,4 +1,4 @@
-name: Verify live Pano Aqil city and three doctors
+name: Verify live Pano Aqil city and five doctors
 on:
   push:
     branches: [main]
@@ -41,7 +41,7 @@ jobs:
           grep -q '/pano-aqil/' cities/index.html
           grep -q '/pano-aqil/' doctors/index.html
           grep -q '^/panoaqil/ /pano-aqil/ 301$' _redirects
-          for name in dr-saba-ali-raza-mahesar dr-farooq-illahi dr-parvez-ahmed; do
+          for name in dr-saba-ali-raza-mahesar dr-farooq-illahi dr-parvez-ahmed dr-hina-soomro dr-shahila-simair; do
             grep -q "${name}" pano-aqil/index.html
             test -f "doctors/pano-aqil/${name}/index.html"
             grep -q 'slashcure.com' "doctors/pano-aqil/${name}/index.html"
@@ -56,8 +56,8 @@ jobs:
             saba=$(curl -LsS --max-time 15 -o /tmp/pa-saba.html -w '%{http_code}' 'https://slashpromo.com/doctors/pano-aqil/dr-saba-ali-raza-mahesar/' || true)
             farooq=$(curl -LsS --max-time 15 -o /tmp/pa-farooq.html -w '%{http_code}' 'https://slashpromo.com/doctors/pano-aqil/dr-farooq-illahi/' || true)
             parvez=$(curl -LsS --max-time 15 -o /tmp/pa-parvez.html -w '%{http_code}' 'https://slashpromo.com/doctors/pano-aqil/dr-parvez-ahmed/' || true)
-            if [ "$city" = 200 ] && [[ "$alias" =~ ^(301|302|307|308)$ ]] && [ "$saba" = 200 ] && [ "$farooq" = 200 ] && [ "$parvez" = 200 ] &&                grep -q 'Find Best Doctors in Pano Aqil' /tmp/pano-aqil-city.html &&                grep -q 'Dr. Saba Ali Raza Mahesar' /tmp/pano-aqil-city.html &&                grep -q 'Dr. Farooq Illahi' /tmp/pano-aqil-city.html &&                grep -q 'Dr. Parvez Ahmed' /tmp/pano-aqil-city.html &&                grep -q 'slashcure.com' /tmp/pa-saba.html &&                grep -q 'slashcure.com' /tmp/pa-farooq.html &&                grep -q 'slashcure.com' /tmp/pa-parvez.html; then
-              echo "PASS: Pano Aqil page live; alias redirects; all 3 doctor profiles and Slashcure links available."
+            if [ "$city" = 200 ] && [[ "$alias" =~ ^(301|302|307|308)$ ]] && [ "$saba" = 200 ] && [ "$farooq" = 200 ] && [ "$parvez" = 200 ] &&                grep -Eq 'Find (the )?Best Doctors in Pano Aqil' /tmp/pano-aqil-city.html && grep -q 'Dr. Shahila Simair' /tmp/pano-aqil-city.html && grep -q 'Dr. Hina Soomro' /tmp/pano-aqil-city.html &&                grep -q 'Dr. Saba Ali Raza Mahesar' /tmp/pano-aqil-city.html &&                grep -q 'Dr. Farooq Illahi' /tmp/pano-aqil-city.html &&                grep -q 'Dr. Parvez Ahmed' /tmp/pano-aqil-city.html &&                grep -q 'slashcure.com' /tmp/pa-saba.html &&                grep -q 'slashcure.com' /tmp/pa-farooq.html &&                grep -q 'slashcure.com' /tmp/pa-parvez.html; then
+              echo "PASS: Pano Aqil page live; alias redirects; five doctor cards present and original profile links available."
               exit 0
             fi
             echo "Attempt $attempt: city=$city alias=$alias saba=$saba farooq=$farooq parvez=$parvez"

@@ -3,7 +3,7 @@ import {readFileSync,existsSync} from "node:fs";
 const routes=["doctors/shikarpur/physiotherapists/","shikarpur/health-topics/back-pain-and-sciatica-physiotherapy/","shikarpur/health-topics/frozen-shoulder-physiotherapy/","shikarpur/health-topics/post-injury-rehabilitation/"];
 const base="https://slashpromo.com/";
 const doc="/doctors/shikarpur/dr-ali-ilyas-napar/";
-const slashcure="https://slashcure.com/consultant-physiotherapists/shikarpur/dr-ali-ilyas-napar";
+const slashcure="https://slashcure.com/physiotherapists/shikarpur/dr-ali-ilyas-napar";
 const directory=JSON.parse(readFileSync("assets/directory.json","utf8"));
 const matches=directory.doctors.filter(d=>/napar/i.test(d.name));
 assert.equal(matches.length,1,"Duplicate Napar profile detected");
@@ -21,7 +21,8 @@ assert(html.includes('lang="ur" dir="rtl"'),"Missing Urdu content "+route);
 assert(html.includes('href="'+doc+'"')&&html.includes('href="'+slashcure+'"'),"No doctor cross link "+route);
 assert(html.includes('href="/shikarpur/'),"No city links "+route);
 assert(html.includes("not")&&html.includes("emergency"),"Missing safeguards "+route);
-assert(sitemap.includes("<loc>"+canonical+"</loc><lastmod>2026-11-10</lastmod>"),"Missing sitemap "+route);
+const modified=sitemap.split("<loc>"+canonical+"</loc><lastmod>")[1]?.split("</lastmod>")[0];
+assert(modified && modified >= "2026-11-10","Missing or outdated sitemap entry "+route);
 assert(ai.includes(canonical)&&llms.includes(canonical)&&full.includes(canonical),"Missing AI references "+route);
 const jsons=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
 assert(jsons.length>0,"Missing structured data "+route);
@@ -37,6 +38,13 @@ assert(specialty.includes("<h1>Find the Best Physiotherapist in Shikarpur</h1>")
 assert(specialty.includes("not a clinical ranking")||specialty.includes("not imply that he is the only"),"Unsupported clinical ranking");
 assert(city.includes('id="shk-physio-discovery">Find the Best Physiotherapist in Shikarpur'),"City heading not updated");
 assert(doctor.includes(">Find the Best Physiotherapist in Shikarpur ↗</a>"),"Doctor sidebar not updated");
-assert.equal(directory.doctors.filter(d=>d.city==="Shikarpur").length,3,"Doctor directory mutated");
+const local=directory.doctors.filter(d=>d.city==="Shikarpur");
+const landing=readFileSync("shikarpur/doctors/index.html","utf8");
+for(const slug of ["dr-ali-ilyas-napar","dr-muhammad-ali","dr-rahim-bux-bhutto","dr-fayyaz-ahmed","dr-fazalullah-mahar"]){
+ const url="/doctors/shikarpur/"+slug+"/";
+ assert.equal(local.filter(d=>d.url===url).length,1,"Missing or duplicate doctor "+slug);
+ assert(city.includes('href="'+url+'"') && landing.includes('href="'+url+'"'),"Missing Shikarpur profile "+slug);
+}
+assert(city.includes(local.length+" doctor profiles"),"Shikarpur count differs from directory");
 assert(doctor.includes('"sameAs":["'+slashcure+'"]'),"Doctor schema source profile link missing");
 console.log("PASS: 4 new Shikarpur physiotherapy pages, unique verified clinician, bilingual medical guidance, city and doctor backlinks, canonical/meta/schema/sitemap/AI links.");

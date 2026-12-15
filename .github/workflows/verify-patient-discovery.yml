@@ -37,9 +37,9 @@ jobs:
           for attempt in $(seq 1 12); do
             site=$(curl -sSL --max-time 15 -o /tmp/patient-city.html -w '%{http_code}' "https://slashpromo.com/sukkur/?verify=$GITHUB_SHA" || true)
             js=$(curl -sSL --max-time 15 -o /tmp/patient-guide.js -w '%{http_code}' 'https://slashpromo.com/assets/cross-profile-links.js?v=20261109-patient3' || true)
-            native=$(curl -sSL --max-time 15 -o /tmp/patient-directory.js -w '%{http_code}' 'https://slashpromo.com/assets/native-directory.js?v=20261109-patient3' || true)
+            native=$(curl -sSL --max-time 15 -o /tmp/patient-directory.js -w '%{http_code}' 'https://slashpromo.com/assets/native-directory.js?v=20261215' || true)
             if [ "$site" = 200 ] && [ "$js" = 200 ] && [ "$native" = 200 ] && \
-               grep -q 'site.js?v=20261109-patient3' /tmp/patient-city.html && \
+               grep -q 'site.js?v=20261130-usability1' /tmp/patient-city.html && \
                grep -q 'Planning a visit?' /tmp/patient-guide.js && \
                grep -q 'Check OPD' /tmp/patient-directory.js; then
               echo 'PASS: Sukkur uses fresh patient guidance; directory and profile assets deployed.'

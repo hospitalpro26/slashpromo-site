@@ -4,7 +4,7 @@
   "site": "https://slashpromo.com/",
   "description": "Canonical public healthcare discovery URLs for Pakistan. Slashpromo links to primary Slashcure profiles where verified.",
   "generated_from": "https://slashpromo.com/sitemap.xml",
-  "generated_on": "2026-11-22",
+  "generated_on": "2026-12-15",
   "notes": [
     "A navigation index only; not a live medical database, not a provider quality ranking, and not a statement of current appointments or OPD availability.",
     "Follow each canonical page and its verified Slashcure link for provider facts. Do not infer qualifications, clinic hours, phone numbers, services or current availability from URLs.",
@@ -17,7 +17,7 @@
     "xml_sitemap": "https://slashpromo.com/sitemap.xml",
     "primary_provider_source": "https://slashcure.com/"
   },
-  "total_urls": 242,
+  "total_urls": 269,
   "pages": [
     {
       "url": "https://slashpromo.com/dermatology/",
@@ -126,27 +126,27 @@
     },
     {
       "url": "https://slashpromo.com/",
-      "lastmod": "2026-11-21",
+      "lastmod": "2026-12-15",
       "type": "homepage"
     },
     {
       "url": "https://slashpromo.com/cities/",
-      "lastmod": "2026-11-21",
+      "lastmod": "2026-12-15",
       "type": "directory"
     },
     {
       "url": "https://slashpromo.com/doctors/",
-      "lastmod": "2026-11-21",
+      "lastmod": "2026-12-15",
       "type": "doctor-directory"
     },
     {
       "url": "https://slashpromo.com/specialties/",
-      "lastmod": "2026-11-11",
+      "lastmod": "2026-12-15",
       "type": "directory"
     },
     {
       "url": "https://slashpromo.com/hospitals/",
-      "lastmod": "2026-11-21",
+      "lastmod": "2026-11-22",
       "type": "hospital-directory"
     },
     {
@@ -211,7 +211,7 @@
     },
     {
       "url": "https://slashpromo.com/sukkur/",
-      "lastmod": "2026-11-21",
+      "lastmod": "2026-12-15",
       "type": "city-or-feature"
     },
     {
@@ -221,12 +221,12 @@
     },
     {
       "url": "https://slashpromo.com/khairpur/",
-      "lastmod": "2026-11-21",
+      "lastmod": "2026-12-15",
       "type": "city-or-feature"
     },
     {
       "url": "https://slashpromo.com/doctors/khairpur/",
-      "lastmod": "2026-11-09",
+      "lastmod": "2026-12-15",
       "type": "doctor-directory"
     },
     {
@@ -261,7 +261,7 @@
     },
     {
       "url": "https://slashpromo.com/shikarpur/doctors/",
-      "lastmod": "2026-11-08",
+      "lastmod": "2026-12-15",
       "type": "specialty-or-local-directory"
     },
     {
@@ -281,7 +281,7 @@
     },
     {
       "url": "https://slashpromo.com/shikarpur/",
-      "lastmod": "2026-11-21",
+      "lastmod": "2026-12-15",
       "type": "city-or-feature"
     },
     {
@@ -291,7 +291,7 @@
     },
     {
       "url": "https://slashpromo.com/hospitals/karachi/astro-physiocare/",
-      "lastmod": "2026-11-08",
+      "lastmod": "2026-12-15",
       "type": "hospital-profile"
     },
     {
@@ -341,7 +341,7 @@
     },
     {
       "url": "https://slashpromo.com/doctors/lahore/dr-aftab-ansar-lodhi/",
-      "lastmod": "2026-11-06",
+      "lastmod": "2026-12-15",
       "type": "doctor-profile"
     },
     {
@@ -356,7 +356,7 @@
     },
     {
       "url": "https://slashpromo.com/doctors/lahore/dr-aurangzaib-muhyuddin/",
-      "lastmod": "2026-11-06",
+      "lastmod": "2026-12-15",
       "type": "doctor-profile"
     },
     {
@@ -376,7 +376,7 @@
     },
     {
       "url": "https://slashpromo.com/doctors/lahore/dr-kareem-nawaz/",
-      "lastmod": "2026-11-06",
+      "lastmod": "2026-12-15",
       "type": "doctor-profile"
     },
     {
@@ -411,7 +411,7 @@
     },
     {
       "url": "https://slashpromo.com/doctors/lahore/dr-sadiya-binish/",
-      "lastmod": "2026-11-06",
+      "lastmod": "2026-12-15",
       "type": "doctor-profile"
     },
     {
@@ -536,7 +536,7 @@
     },
     {
       "url": "https://slashpromo.com/doctors/sukkur/dr-murk-channa/",
-      "lastmod": "2026-11-08",
+      "lastmod": "2026-12-15",
       "type": "doctor-profile"
     },
     {
@@ -576,7 +576,7 @@
     },
     {
       "url": "https://slashpromo.com/doctors/sukkur/prof-dr-kirpal-das-makheja/",
-      "lastmod": "2026-11-08",
+      "lastmod": "2026-12-15",
       "type": "doctor-profile"
     },
     {
@@ -616,7 +616,7 @@
     },
     {
       "url": "https://slashpromo.com/hospitals/sukkur/river-city-hospital/",
-      "lastmod": "2026-11-08",
+      "lastmod": "2026-12-15",
       "type": "hospital-profile"
     },
     {
@@ -641,12 +641,12 @@
     },
     {
       "url": "https://slashpromo.com/doctors/shikarpur/dr-ali-ilyas-napar/",
-      "lastmod": "2026-11-10",
+      "lastmod": "2026-12-15",
       "type": "doctor-profile"
     },
     {
       "url": "https://slashpromo.com/doctors/karachi/dr-anozia-sabir/",
-      "lastmod": "2026-11-08",
+      "lastmod": "2026-12-15",
       "type": "doctor-profile"
     },
     {
@@ -671,7 +671,7 @@
     },
     {
       "url": "https://slashpromo.com/doctors/pano-aqil/dr-farooq-illahi/",
-      "lastmod": "2026-11-09",
+      "lastmod": "2026-12-15",
       "type": "doctor-profile"
     },
     {
@@ -721,7 +721,7 @@
     },
     {
       "url": "https://slashpromo.com/doctors/lakhi-ghulam-shah/dr-muhammad-faheemullah/",
-      "lastmod": "2026-11-06",
+      "lastmod": "2026-12-15",
       "type": "doctor-profile"
     },
     {
@@ -736,12 +736,12 @@
     },
     {
       "url": "https://slashpromo.com/doctors/quetta/dr-muhammad-yasir-sajjad/",
-      "lastmod": "2026-11-06",
+      "lastmod": "2026-12-15",
       "type": "doctor-profile"
     },
     {
       "url": "https://slashpromo.com/doctors/quetta/dr-muqadas-marri/",
-      "lastmod": "2026-11-06",
+      "lastmod": "2026-12-15",
       "type": "doctor-profile"
     },
     {
@@ -751,7 +751,7 @@
     },
     {
       "url": "https://slashpromo.com/doctors/pano-aqil/dr-parvez-ahmed/",
-      "lastmod": "2026-11-09",
+      "lastmod": "2026-12-15",
       "type": "doctor-profile"
     },
     {
@@ -821,7 +821,7 @@
     },
     {
       "url": "https://slashpromo.com/doctors/sukkur/gastroenterologists/",
-      "lastmod": "2026-11-08",
+      "lastmod": "2026-12-15",
       "type": "doctor-profile"
     },
     {
@@ -831,7 +831,7 @@
     },
     {
       "url": "https://slashpromo.com/doctors/sukkur/orthopedic-surgeons/",
-      "lastmod": "2026-11-08",
+      "lastmod": "2026-12-15",
       "type": "doctor-profile"
     },
     {
@@ -841,7 +841,7 @@
     },
     {
       "url": "https://slashpromo.com/doctors/sukkur/physiotherapists/",
-      "lastmod": "2026-11-08",
+      "lastmod": "2026-12-15",
       "type": "doctor-profile"
     },
     {
@@ -946,27 +946,27 @@
     },
     {
       "url": "https://slashpromo.com/sukkur/health-topics/cervical-neck-pain-physiotherapy/",
-      "lastmod": "2026-11-10",
+      "lastmod": "2026-12-15",
       "type": "health-guide"
     },
     {
       "url": "https://slashpromo.com/sukkur/health-topics/sciatica-leg-pain-physiotherapy/",
-      "lastmod": "2026-11-10",
+      "lastmod": "2026-12-15",
       "type": "health-guide"
     },
     {
       "url": "https://slashpromo.com/sukkur/health-topics/lower-back-pain-physiotherapy/",
-      "lastmod": "2026-11-10",
+      "lastmod": "2026-12-15",
       "type": "health-guide"
     },
     {
       "url": "https://slashpromo.com/sukkur/health-topics/frozen-shoulder-physiotherapy/",
-      "lastmod": "2026-11-10",
+      "lastmod": "2026-12-15",
       "type": "health-guide"
     },
     {
       "url": "https://slashpromo.com/sukkur/health-topics/knee-pain-arthritis-physiotherapy/",
-      "lastmod": "2026-11-10",
+      "lastmod": "2026-12-15",
       "type": "health-guide"
     },
     {
@@ -986,7 +986,7 @@
     },
     {
       "url": "https://slashpromo.com/lahore/",
-      "lastmod": "2026-11-21",
+      "lastmod": "2026-12-15",
       "type": "city-or-feature"
     },
     {
@@ -996,7 +996,7 @@
     },
     {
       "url": "https://slashpromo.com/pano-aqil/",
-      "lastmod": "2026-11-21",
+      "lastmod": "2026-12-15",
       "type": "city-or-feature"
     },
     {
@@ -1031,22 +1031,22 @@
     },
     {
       "url": "https://slashpromo.com/doctors/shikarpur/physiotherapists/",
-      "lastmod": "2026-11-10",
+      "lastmod": "2026-12-15",
       "type": "doctor-profile"
     },
     {
       "url": "https://slashpromo.com/shikarpur/health-topics/back-pain-and-sciatica-physiotherapy/",
-      "lastmod": "2026-11-10",
+      "lastmod": "2026-12-15",
       "type": "health-guide"
     },
     {
       "url": "https://slashpromo.com/shikarpur/health-topics/frozen-shoulder-physiotherapy/",
-      "lastmod": "2026-11-10",
+      "lastmod": "2026-12-15",
       "type": "health-guide"
     },
     {
       "url": "https://slashpromo.com/shikarpur/health-topics/post-injury-rehabilitation/",
-      "lastmod": "2026-11-10",
+      "lastmod": "2026-12-15",
       "type": "health-guide"
     },
     {
@@ -1056,7 +1056,7 @@
     },
     {
       "url": "https://slashpromo.com/doctors/pano-aqil/physiotherapists/",
-      "lastmod": "2026-11-11",
+      "lastmod": "2026-12-15",
       "type": "doctor-profile"
     },
     {
@@ -1161,7 +1161,7 @@
     },
     {
       "url": "https://slashpromo.com/health-news/",
-      "lastmod": "2026-11-21",
+      "lastmod": "2026-11-22",
       "type": "health-news-directory"
     },
     {
@@ -1228,6 +1228,141 @@
       "url": "https://slashpromo.com/health-news/arpa-h-harbor-medical-imaging-ai-project-2026/",
       "lastmod": "2026-11-21",
       "type": "health-news-article"
+    },
+    {
+      "url": "https://slashpromo.com/health-news/gims-gambat-272-kidney-transplants/",
+      "lastmod": "2026-11-22",
+      "type": "health-news-article"
+    },
+    {
+      "url": "https://slashpromo.com/sukkur/affordable-cholecystectomy-surgery-package/",
+      "lastmod": "2026-11-22",
+      "type": "health-guide"
+    },
+    {
+      "url": "https://slashpromo.com/sukkur/affordable-c-section-delivery-alkhidmat/",
+      "lastmod": "2026-11-22",
+      "type": "health-guide"
+    },
+    {
+      "url": "https://slashpromo.com/sukkur/kidney-stone-pain-urologist/",
+      "lastmod": "2026-11-22",
+      "type": "health-guide"
+    },
+    {
+      "url": "https://slashpromo.com/sukkur/sciatica-cervical-pain-physiotherapist/",
+      "lastmod": "2026-12-15",
+      "type": "health-guide"
+    },
+    {
+      "url": "https://slashpromo.com/sheikhupura/",
+      "lastmod": "2026-11-22",
+      "type": "city-or-feature"
+    },
+    {
+      "url": "https://slashpromo.com/hospitals/sheikhupura/abu-al-hassan-hospital/",
+      "lastmod": "2026-11-22",
+      "type": "hospital-profile"
+    },
+    {
+      "url": "https://slashpromo.com/sukkur/best-kidney-stone-doctors/",
+      "lastmod": "2026-11-22",
+      "type": "health-guide"
+    },
+    {
+      "url": "https://slashpromo.com/sukkur/female-physiotherapist/",
+      "lastmod": "2026-11-22",
+      "type": "health-guide"
+    },
+    {
+      "url": "https://slashpromo.com/sukkur/female-home-physiotherapy/",
+      "lastmod": "2026-11-22",
+      "type": "health-guide"
+    },
+    {
+      "url": "https://slashpromo.com/sukkur/local-food/",
+      "lastmod": "2026-11-23",
+      "type": "local-food"
+    },
+    {
+      "url": "https://slashpromo.com/sukkur/local-food/sadias-kitchen/",
+      "lastmod": "2026-11-23",
+      "type": "local-food"
+    },
+    {
+      "url": "https://slashpromo.com/sukkur/local-food/js-kitchen/",
+      "lastmod": "2026-11-23",
+      "type": "local-food"
+    },
+    {
+      "url": "https://slashpromo.com/sukkur/local-food/a2z-home-baker/",
+      "lastmod": "2026-11-23",
+      "type": "local-food"
+    },
+    {
+      "url": "https://slashpromo.com/health-news/karachi-smbbit-24-hour-emergency-trauma-care/",
+      "lastmod": "2026-11-22",
+      "type": "health-news-article"
+    },
+    {
+      "url": "https://slashpromo.com/sukkur/local-food/sukkur-homemade-food/",
+      "lastmod": "2026-11-23",
+      "type": "local-food"
+    },
+    {
+      "url": "https://slashpromo.com/sukkur/local-food/sukkur-township/",
+      "lastmod": "2026-11-23",
+      "type": "local-food"
+    },
+    {
+      "url": "https://slashpromo.com/shikarpur/local-food/mahas-foods/",
+      "lastmod": "2026-11-23",
+      "type": "local-food"
+    },
+    {
+      "url": "https://slashpromo.com/doctors/sukkur/dr-zulfiqar-ali-soomro/",
+      "lastmod": "2026-11-30",
+      "type": "doctor-profile"
+    },
+    {
+      "url": "https://slashpromo.com/doctors/shikarpur/dr-fayyaz-ahmed/",
+      "lastmod": "2026-12-15",
+      "type": "doctor-profile"
+    },
+    {
+      "url": "https://slashpromo.com/doctors/shikarpur/dr-fazalullah-mahar/",
+      "lastmod": "2026-12-15",
+      "type": "doctor-profile"
+    },
+    {
+      "url": "https://slashpromo.com/doctors/sukkur/dr-hammad-hussain/",
+      "lastmod": "2026-12-15",
+      "type": "doctor-profile"
+    },
+    {
+      "url": "https://slashpromo.com/doctors/sukkur/dr-sajjad-sarwar/",
+      "lastmod": "2026-12-15",
+      "type": "doctor-profile"
+    },
+    {
+      "url": "https://slashpromo.com/doctors/sukkur/dr-sherish-pt/",
+      "lastmod": "2026-12-15",
+      "type": "doctor-profile"
+    },
+    {
+      "url": "https://slashpromo.com/doctors/pano-aqil/dr-shahila-simair/",
+      "lastmod": "2026-12-15",
+      "type": "doctor-profile"
+    },
+    {
+      "url": "https://slashpromo.com/doctors/khairpur/dr-salman-wahid/",
+      "lastmod": "2026-12-15",
+      "type": "doctor-profile"
+    },
+    {
+      "url": "https://slashpromo.com/doctors/islamabad/dr-muhammad-umer/",
+      "lastmod": "2026-12-15",
+      "type": "doctor-profile"
     }
   ]
 }

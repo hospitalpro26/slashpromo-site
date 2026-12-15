@@ -1,7 +1,7 @@
 /* Read-only public launch smoke test, run from GitHub Actions after publish.
    No patient data, private admin keys, GPS requests, or analytics POST events. */
 const ORIGIN="https://slashpromo.com";
-const expectedVersion="20261109-patient3";
+const expectedVersion="20261130-usability1";
 const commit=String(process.env.GITHUB_SHA||"").slice(0,12);
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const assert=(condition,message)=>{if(!condition)throw Error(message)};
