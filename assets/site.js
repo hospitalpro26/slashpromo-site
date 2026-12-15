@@ -402,3 +402,42 @@ import("/assets/cross-profile-links.js?v=20261109-patient3").catch(()=>{});
     document.head.appendChild(script);
   }
 })();
+
+/* SlashPromo video navigation */
+(function () {
+  'use strict';
+  const nav = document.querySelector('header nav[data-nav],header nav[aria-label="Health news navigation"]');
+  if (!nav || nav.querySelector('a[href="/videos/"]') || /^\/(?:api|admin|analytics|qa-admin|control-center|review|automation)(\/|$)/.test(location.pathname)) return;
+  const a = document.createElement('a');
+  a.href = '/videos/';
+  a.textContent = 'Videos';
+  const ref = nav.querySelector('a[href="/health-news/"]') || nav.querySelector('a[href="/doctors/"]');
+  if (ref) ref.after(a);
+  else nav.append(a);
+  if (nav.classList.contains('navlinks')) nav.style.flexWrap = 'wrap';
+  const profiles = {
+  "/doctors/sukkur/dr-murk-channa/": "/videos/dr-murk-channa/",
+  "/hospitals/hyderabad/tabba-heart-institute/": "/videos/tabba-heart-institute-hyderabad/",
+  "/doctors/sukkur/dr-dost-muhammad/": "/videos/dr-dost-muhammad/",
+  "/doctors/pano-aqil/dr-hina-soomro/": "/videos/dr-hina-soomro/",
+  "/doctors/hyderabad/dr-ali-haseeb-qazi/": "/videos/dr-ali-haseeb-qazi/",
+  "/doctors/sukkur/dr-aftab-ahmed-mughal/": "/videos/dr-aftab-ahmed-mughal/",
+  "/doctors/sukkur/dr-naveed-ahmed-mahar/": "/videos/dr-naveed-ahmed-mahar/",
+  "/hospitals/khairpur/ali-medical-center-khairpur/": "/videos/ali-medical-center-khairpur/",
+  "/doctors/sukkur/dr-aisha-aman/": "/videos/dr-aisha-aman/",
+  "/doctors/sukkur/dr-bashir-ahmed-khoso/": "/videos/dr-bashir-ahmed-khoso/",
+  "/doctors/sukkur/dr-aneel-ahmed-ghanghro/": "/videos/dr-aneel-ahmed-ghanghro/",
+  "/doctors/sukkur/dr-sajjad-sarwar/": "/videos/dr-sajjad-sarwar-mahar/"
+};
+  const target = profiles[location.pathname];
+  const title = document.querySelector('main h1');
+  if (target && title && !document.querySelector('a[href="'+target+'"]')) {
+    const link = document.createElement('a');
+    link.href = target;
+    link.textContent = '▶ Watch introduction';
+    link.style.cssText = 'display:inline-flex;align-items:center;min-height:44px;padding:9px 16px;margin-block:10px;background:#fff;color:#075e62;border:1px solid #87bfbd;border-radius:12px;font-size:15px;font-weight:700';
+    title.after(link);
+  }
+})();
+
+/* End video navigation */

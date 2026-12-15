@@ -3,3 +3,4 @@ Allow: /
 Disallow: /qa-admin/
 
 Sitemap: https://slashpromo.com/sitemap.xml
+Sitemap: https://slashpromo.com/video-sitemap.xml
