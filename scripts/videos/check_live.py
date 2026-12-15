@@ -12,7 +12,7 @@ def probe(task):
             data=response.read(2_000_000)
             if response.status!=200 or response.geturl()!=BASE+route:
                 raise ValueError('unexpected response or redirect')
-            if not all(x.encode() in data for x in checks):
+            if not all((x.encode() if isinstance(x,str) else x) in data for x in checks):
                 raise ValueError('expected gallery content missing')
         print('Verified',route)
     except (OSError, ValueError) as error:
@@ -27,7 +27,7 @@ if __name__=='__main__':
              ('/assets/videos/gallery.js',['videoSearch']),('/assets/videos/gallery.css',['.shorts'])]
     for p in pages:
         pending.append((path(p),[BASE+path(p),'VideoObject',embed(p['videos'][0]),p['profile']]))
-        pending.extend((cover(v),['ftypavif']) for v in p['videos'])
+        pending.extend((cover(v),[b'\xff\xd8\xff' if v.get('jpeg') else b'ftypavif']) for v in p['videos'])
     total=len(pending)
     for delay in (25,15,20,30,40,50):
         time.sleep(delay)

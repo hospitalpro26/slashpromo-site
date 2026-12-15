@@ -8,15 +8,21 @@ from xml.etree import ElementTree as ET
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 BASE='https://slashpromo.com'
+SITEMAP_URLS={n.text for n in ET.parse(ROOT/'sitemap.xml').iterfind('.//{*}loc')}
 CHANNEL='https://www.youtube.com/@Slashcure'
 ASSETS=ROOT/'assets/videos'
 pages=json.loads((HERE/'catalog.json').read_text())
 e=html.escape
 def path(p): return '/videos/'+p['slug']+'/'
-def cover(v): return '/assets/videos/'+v['id']+'.avif'
+def cover(v): return '/assets/videos/'+v['id']+('.jpg' if v.get('jpeg') else '.avif')
 def embed(v): return 'https://www.youtube-nocookie.com/embed/'+v['id']
 def youtube(p,v): return 'https://www.youtube.com/'+('shorts/' if p['short'] else 'watch?v=')+v['id']
-def duration(v): return '%d:%02d'%divmod(v['seconds'],60)
+def duration(v):
+    return '%d:%02d'%divmod(v['seconds'],60) if v.get('seconds') else ''
+def time_badge(v):
+    return '<span class="time">'+duration(v)+'</span>' if duration(v) else ''
+def time_text(v):
+    return ' &nbsp; · &nbsp; '+duration(v) if duration(v) else ''
 def heading(p): return p['title']+(' • '+p['topic']+' in '+p['city'] if p['city'] else ' • '+p['topic'])
 def ld(data): return '<script type="application/ld+json">'+json.dumps(data,ensure_ascii=False).replace('<',r'\u003c')+'</script>'
 def write(rel,content):
@@ -37,9 +43,12 @@ def check():
         for v in p['videos']:
             vid=v['id']
             if not re.fullmatch('[a-zA-Z0-9_-]{11}',vid) or vid in seen: raise ValueError(vid)
-            if not 1<=v['seconds']<=28800: raise ValueError('duration')
+            if v.get('seconds') is not None and not 1<=v['seconds']<=28800: raise ValueError('duration')
             date.fromisoformat(v['date'])
-            if b'ftypavif' not in (ROOT/cover(v)[1:]).read_bytes()[:40]: raise ValueError('missing AVIF thumbnail')
+            data=(ROOT/cover(v)[1:]).read_bytes()
+            if v.get('jpeg'):
+                if not data.startswith(b'\xff\xd8\xff') or not data.endswith(b'\xff\xd9'): raise ValueError('invalid JPEG')
+            elif b'ftypavif' not in data[:40]: raise ValueError('missing AVIF thumbnail')
             seen.add(vid)
 
 CATEGORIES=['Doctors','Hospitals','Health awareness','Procedures','Tutorials']
@@ -77,7 +86,7 @@ def card(p,related=False):
     badge='<span class="count">2 clips</span>' if len(p['videos'])>1 else ''
     ur=f'<span lang="ur" dir="rtl">{e(p["headline"])}</span>' if p['headline'] and not related else ''
     return f'''<a class="card {'portrait' if p['short'] else 'wide'}" href="{path(p)}" data-key="{e(tokens)}" data-category="{p['category']}" data-city="{e(p['city'])}" data-total="{len(p['videos'])}">
-<span class="cover"><img src="{cover(v)}" alt="" {'loading="lazy"' if p['short'] else ''}>{badge}<span class="play">{PLAY}</span><span class="time">{duration(v)}</span></span>
+<span class="cover"><img src="{cover(v)}" alt="" {'loading="lazy"' if p['short'] else ''}>{badge}<span class="play">{PLAY}</span>{time_badge(v)}</span>
 <span class="meta">{e(subtitle)}</span><strong>{e(p['title'])}</strong>{ur}</a>'''
 
 def gallery():
@@ -88,7 +97,8 @@ def gallery():
 <select aria-label="Filter by city"><option value="">All cities</option>{options}</select></div></section>
 <div class="filters" role="group" aria-label="Video categories" hidden>{buttons}</div>
 <div class="results" hidden><span role="status" aria-live="polite"></span><button type="button">Clear filters</button></div>'''
-    for short,name in [(False,'Health guides in Urdu'),(True,'YouTube Shorts')]:
+    wide_label='Videos' if any(p.get('auto') and not p['short'] for p in pages) else 'Health guides in Urdu'
+    for short,name in [(False,wide_label),(True,'YouTube Shorts')]:
         items=[p for p in pages if p['short']==short]
         count=sum(len(p['videos']) for p in items)
         top+=f'''<section class="shelf"><h2>{name}<span>{count}</span></h2><div class="{'shorts' if short else 'guides'}">{''.join(card(p) for p in items)}</div></section>'''
@@ -104,9 +114,12 @@ def detail(p):
     if p['profile']:
         action='Appointments on Slashcure' if '/dr-' in p['profile'] else 'Check OPD on Slashcure'
         links+=f'<a class="btn" href="{p["profile"]}">{action} ↗</a>'
-    if p['category']=='Tutorials': links+='<a class="btn" href="https://slashcure.com/register/doctor">Doctor registration ↗</a>'
+    if p.get('tutorial') in ('search','appointment','video','hospital','opd','use','share'):
+        links+='<a class="btn" href="https://slashcure.com/">Open Slashcure ↗</a>'
+    elif p['category']=='Tutorials': links+='<a class="btn" href="https://slashcure.com/register/doctor">Doctor registration ↗</a>'
     if p['local']: links+=f'<a class="secondary" href="{p["local"]}">{e(p["localLabel"])} →</a>'
-    if p['city'] and p['city']!='Quetta':
+    city_path='/'+p['city'].lower().replace(' ','-')+'/'
+    if p['city'] and BASE+city_path in SITEMAP_URLS:
         links+=f'<a class="secondary" href="/{p["city"].lower().replace(" ","-")}/">Explore {e(p["city"])}</a>'
     if p['category']=='Doctors': links+='<a class="secondary" href="/specialties/">Browse specialties</a>'
     alt=''
@@ -119,12 +132,13 @@ def detail(p):
     body=f'''<a href="/videos/" class="back">← All videos</a>
 <article class="watch {'vertical' if p['short'] else ''}">{media}
 <div class="info"><div class="meta">{e(p['category'])} &nbsp; / &nbsp; {e(' · '.join(filter(None,[p['topic'],p['city']])))}</div>
-<h1>{e(p["title"])}</h1><small>Slashcure &nbsp; · &nbsp; <time datetime="{v['date']}">{published}</time> &nbsp; · &nbsp; {duration(v)}</small>
+<h1>{e(p["title"])}</h1><small>Slashcure &nbsp; · &nbsp; <time datetime="{v['date']}">{published}</time>{time_text(v)}</small>
 <p>{e(p['description'])}</p><p lang="ur" dir="rtl">{e(p['urdu'])}</p>
 <div class="actions">{links}</div>
 <div class="share"><a href="{youtube(p,v)}" target="_blank" rel="noopener">{YT} Watch on YouTube ↗</a><a href="https://wa.me/?text={quote(p["title"]+" "+url,safe='')}" target="_blank" rel="noopener noreferrer">Share on WhatsApp ↗</a></div>{alt}</div></article>
 <section class="shelf"><h2>More to watch</h2><div class="related">{''.join(card(q,True) for q in more)}</div></section>'''
     schema={'@context':'https://schema.org','@type':'VideoObject','name':heading(p),'description':p['description'],'thumbnailUrl':[BASE+cover(v)],'uploadDate':v['date'],'duration':f"PT{v['seconds']}S",'embedUrl':embed(v),'url':url,'publisher':{'@type':'Organization','name':'Slashcure','url':'https://slashcure.com/'},'sameAs':youtube(p,v)}
+    if not v.get('seconds'): del schema['duration']
     return document(heading(p),p['description'],path(p),v,body,schema)
 
 def video_map():
@@ -135,11 +149,12 @@ def video_map():
         ET.SubElement(entry,'loc').text=BASE+path(p)
         node=ET.SubElement(entry,'video:video')
         for key,value in [('thumbnail_loc',BASE+cover(v)),('title',heading(p)),('description',p['description']),('player_loc',embed(v)),('duration',str(v['seconds'])),('publication_date',v['date'])]:
+            if key=='duration' and not v.get('seconds'): continue
             ET.SubElement(node,'video:'+key).text=value
     ET.indent(sm)
     return ET.tostring(sm,encoding='unicode',xml_declaration=True)+'\n'
 
-def integrate(stamp):
+def integrate(stamp,changed):
     # Merge into the latest site. Refuse an unexpected structure instead of replacing page content.
     date.fromisoformat(stamp)
     home=(ROOT/'index.html').read_text()
@@ -153,16 +168,21 @@ def integrate(stamp):
     start='/* SlashPromo video navigation */'
     end='/* End video navigation */'
     links={p['local']:path(p) for p in reversed(pages) if p['local'] and p['local'].startswith(('/doctors/','/hospitals/'))}
-    block=start+'\n'+(HERE/'navigation.js').read_text().replace('/*PROFILE_MAP*/',json.dumps(links,indent=2))+'\n'+end
+    block=start+'\n'+(HERE/'navigation.js').read_text().replace('/*PROFILE_MAP*/{}',json.dumps(links,indent=2))+'\n'+end
     if start in js:
         if end not in js: raise ValueError('Incomplete navigation')
         js=js[:js.index(start)]+block+js[js.index(end)+len(end):]
     else: js=js.rstrip()+'\n\n'+block+'\n'
     sm=(ROOT/'sitemap.xml').read_text()
     if sm.count('</urlset>')!=1: raise ValueError('Review main sitemap')
+    old_dates={n.find('{*}loc').text:n.find('{*}lastmod').text for n in ET.fromstring(sm)}
     sm=re.sub(r'(?m)^  <url><loc>https://slashpromo\.com/videos/[^<]*</loc><lastmod>[^<]+</lastmod></url>\n','',sm)
-    sm=re.sub(r'(<loc>https://slashpromo\.com/</loc><lastmod>)[^<]+',r'\g<1>'+stamp,sm)
-    entries=''.join(f'  <url><loc>{BASE}{route}</loc><lastmod>{stamp}</lastmod></url>\n' for route in ['/videos/']+[path(p) for p in pages])
+    if home!=(ROOT/'index.html').read_text():
+        sm=re.sub(r'(<loc>https://slashpromo\.com/</loc><lastmod>)[^<]+',r'\g<1>'+stamp,sm)
+    entries=''
+    for route in ['/videos/']+[path(p) for p in pages]:
+        modified=stamp if route in changed else old_dates.get(BASE+route,stamp)
+        entries+=f'  <url><loc>{BASE}{route}</loc><lastmod>{modified}</lastmod></url>\n'
     sm=sm.replace('</urlset>',entries+'</urlset>')
     doc=ET.fromstring(sm)
     # Preserve the existing order and metadata of non-video records.
@@ -189,10 +209,20 @@ def integrate(stamp):
     if BASE+'/video-sitemap.xml' not in robots: robots=robots.rstrip()+'\nSitemap: '+BASE+'/video-sitemap.xml\n'
     for name,data in [('index.html',home),('assets/site.js',js),('sitemap.xml',sm),('robots.txt',robots)]: write(name,data)
 
-if __name__=='__main__':
+def rebuild(stamp=None):
     check()
-    write('videos/index.html',gallery())
-    for p in pages: write(path(p)[1:]+'index.html',detail(p))
+    changed=set()
+    def render(route,html):
+        file=route[1:]+'index.html'
+        if not (ROOT/file).exists() or (ROOT/file).read_text()!=html:
+            changed.add(route)
+            write(file,html)
+    render('/videos/',gallery())
+    for p in pages: render(path(p),detail(p))
     write('video-sitemap.xml',video_map())
-    if len(sys.argv)>1: integrate(sys.argv[1])
+    if stamp: integrate(stamp,changed)
     print(len(pages),'watch pages,',sum(len(p['videos']) for p in pages),'videos')
+    return changed
+
+if __name__=='__main__':
+    rebuild(sys.argv[1] if len(sys.argv)>1 else None)
