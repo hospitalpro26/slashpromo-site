@@ -1,5 +1,5 @@
 """Rebuild the reviewed static gallery from the repository root. Python 3.10+."""
-import html, json, re, sys
+import hashlib, html, json, re, sys
 import questions
 from pathlib import Path
 from datetime import date
@@ -12,6 +12,11 @@ BASE='https://slashpromo.com'
 SITEMAP_URLS={n.text for n in ET.parse(ROOT/'sitemap.xml').iterfind('.//{*}loc')}
 CHANNEL='https://www.youtube.com/@Slashcure'
 ASSETS=ROOT/'assets/videos'
+def versioned(name):
+    revision=hashlib.sha256((ASSETS/name).read_bytes()).hexdigest()[:12]
+    return '/assets/videos/'+name+'?v='+revision
+STYLE=versioned('gallery.css')
+SCRIPT=versioned('gallery.js')
 pages=json.loads((HERE/'catalog.json').read_text())
 e=html.escape
 def path(p): return '/videos/'+p['slug']+'/'
@@ -76,9 +81,9 @@ def document(title,desc,url,hero,body,schema,webpage=None):
 <meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1"><meta name="theme-color" content="#102e46">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{BASE+url}">
 <meta property="og:type" content="{'website' if url=='/videos/' else 'video.other'}"><meta property="og:image" content="{BASE+cover(hero)}">
-<meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="/assets/videos/gallery.css">
+<meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="{STYLE}">
 {ld(schema)}{ld(breadcrumbs)}{ld(webpage) if webpage else ''}
-</head><body>{HEADER}<main class="wrap" id="main">{body}</main>{FOOTER}<script defer src="/assets/videos/gallery.js"></script><script defer src="/assets/health-guide-referral-analytics.js"></script></body></html>'''
+</head><body>{HEADER}<main class="wrap" id="main">{body}</main>{FOOTER}<script defer src="{SCRIPT}"></script><script defer src="/assets/health-guide-referral-analytics.js"></script></body></html>'''
 
 def card(p,related=False):
     v=p['videos'][0]
