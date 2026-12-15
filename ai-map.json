@@ -15,9 +15,10 @@
     "full_inventory": "https://slashpromo.com/llms-full.txt",
     "ai_guide": "https://slashpromo.com/ai.txt",
     "xml_sitemap": "https://slashpromo.com/sitemap.xml",
-    "primary_provider_source": "https://slashcure.com/"
+    "primary_provider_source": "https://slashcure.com/",
+    "video_sitemap": "https://slashpromo.com/video-sitemap.xml"
   },
-  "total_urls": 269,
+  "total_urls": 288,
   "pages": [
     {
       "url": "https://slashpromo.com/dermatology/",
@@ -1363,6 +1364,101 @@
       "url": "https://slashpromo.com/doctors/islamabad/dr-muhammad-umer/",
       "lastmod": "2026-12-15",
       "type": "doctor-profile"
+    },
+    {
+      "url": "https://slashpromo.com/videos/",
+      "lastmod": "2026-12-15",
+      "type": "video-gallery"
+    },
+    {
+      "url": "https://slashpromo.com/videos/scabies-in-urdu/",
+      "lastmod": "2026-12-15",
+      "type": "video"
+    },
+    {
+      "url": "https://slashpromo.com/videos/endoscopy-in-urdu/",
+      "lastmod": "2026-12-15",
+      "type": "video"
+    },
+    {
+      "url": "https://slashpromo.com/videos/dr-sajjad-sarwar-mahar/",
+      "lastmod": "2026-12-15",
+      "type": "video"
+    },
+    {
+      "url": "https://slashpromo.com/videos/dr-aneel-ahmed-ghanghro/",
+      "lastmod": "2026-12-15",
+      "type": "video"
+    },
+    {
+      "url": "https://slashpromo.com/videos/dr-bashir-ahmed-khoso/",
+      "lastmod": "2026-12-15",
+      "type": "video"
+    },
+    {
+      "url": "https://slashpromo.com/videos/dr-aisha-aman/",
+      "lastmod": "2026-12-15",
+      "type": "video"
+    },
+    {
+      "url": "https://slashpromo.com/videos/ali-medical-center-khairpur/",
+      "lastmod": "2026-12-15",
+      "type": "video"
+    },
+    {
+      "url": "https://slashpromo.com/videos/dr-naveed-ahmed-mahar/",
+      "lastmod": "2026-12-15",
+      "type": "video"
+    },
+    {
+      "url": "https://slashpromo.com/videos/dr-murk-channa/",
+      "lastmod": "2026-12-15",
+      "type": "video"
+    },
+    {
+      "url": "https://slashpromo.com/videos/dr-aftab-ahmed-mughal/",
+      "lastmod": "2026-12-15",
+      "type": "video"
+    },
+    {
+      "url": "https://slashpromo.com/videos/doctors-hospital-quetta/",
+      "lastmod": "2026-12-15",
+      "type": "video"
+    },
+    {
+      "url": "https://slashpromo.com/videos/dr-ali-haseeb-qazi/",
+      "lastmod": "2026-12-15",
+      "type": "video"
+    },
+    {
+      "url": "https://slashpromo.com/videos/dr-hina-soomro/",
+      "lastmod": "2026-12-15",
+      "type": "video"
+    },
+    {
+      "url": "https://slashpromo.com/videos/dr-dost-muhammad/",
+      "lastmod": "2026-12-15",
+      "type": "video"
+    },
+    {
+      "url": "https://slashpromo.com/videos/tabba-heart-institute-hyderabad/",
+      "lastmod": "2026-12-15",
+      "type": "video"
+    },
+    {
+      "url": "https://slashpromo.com/videos/endoscopy-short/",
+      "lastmod": "2026-12-15",
+      "type": "video"
+    },
+    {
+      "url": "https://slashpromo.com/videos/endoscopy-dr-murk-channa/",
+      "lastmod": "2026-12-15",
+      "type": "video"
+    },
+    {
+      "url": "https://slashpromo.com/videos/join-slashcure/",
+      "lastmod": "2026-12-15",
+      "type": "video"
     }
   ]
 }

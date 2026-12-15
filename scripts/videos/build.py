@@ -1,0 +1,198 @@
+"""Rebuild the reviewed static gallery from the repository root. Python 3.10+."""
+import html, json, re, sys
+from pathlib import Path
+from datetime import date
+from urllib.parse import quote
+from xml.etree import ElementTree as ET
+
+HERE=Path(__file__).resolve().parent
+ROOT=HERE.parents[1]
+BASE='https://slashpromo.com'
+CHANNEL='https://www.youtube.com/@Slashcure'
+ASSETS=ROOT/'assets/videos'
+pages=json.loads((HERE/'catalog.json').read_text())
+e=html.escape
+def path(p): return '/videos/'+p['slug']+'/'
+def cover(v): return '/assets/videos/'+v['id']+'.avif'
+def embed(v): return 'https://www.youtube-nocookie.com/embed/'+v['id']
+def youtube(p,v): return 'https://www.youtube.com/'+('shorts/' if p['short'] else 'watch?v=')+v['id']
+def duration(v): return '%d:%02d'%divmod(v['seconds'],60)
+def heading(p): return p['title']+(' • '+p['topic']+' in '+p['city'] if p['city'] else ' • '+p['topic'])
+def ld(data): return '<script type="application/ld+json">'+json.dumps(data,ensure_ascii=False).replace('<',r'\u003c')+'</script>'
+def write(rel,content):
+    out=ROOT/rel
+    out.parent.mkdir(exist_ok=True,parents=True)
+    out.write_text(content)
+def check():
+    seen=set()
+    slugs=set()
+    urls={n.text for n in ET.parse(ROOT/'sitemap.xml').iterfind('.//{*}loc')}
+    for p in pages:
+        slug=p['slug']
+        if not re.fullmatch('[a-z0-9]+(-[a-z0-9]+)*',slug) or slug in slugs: raise ValueError(slug)
+        slugs.add(slug)
+        if p['local'] and BASE+p['local'] not in urls: raise ValueError(p['local'])
+        if p['profile'] and not re.fullmatch(r'https://slashcure\.com/[a-z0-9-]+/[a-z0-9-]+/[a-z0-9-]+',p['profile']): raise ValueError(p['profile'])
+        if p['category'] not in CATEGORIES or not p['urdu'] or not p['description'] or not p['videos']: raise ValueError(slug)
+        for v in p['videos']:
+            vid=v['id']
+            if not re.fullmatch('[a-zA-Z0-9_-]{11}',vid) or vid in seen: raise ValueError(vid)
+            if not 1<=v['seconds']<=28800: raise ValueError('duration')
+            date.fromisoformat(v['date'])
+            if b'ftypavif' not in (ROOT/cover(v)[1:]).read_bytes()[:40]: raise ValueError('missing AVIF thumbnail')
+            seen.add(vid)
+
+CATEGORIES=['Doctors','Hospitals','Health awareness','Procedures','Tutorials']
+PLAY='<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M6 3v18l15-9z"/></svg>'
+YT='<svg aria-hidden="true" viewBox="0 0 28 20" width="24" height="18"><rect width="28" height="20" rx="6" fill="#df1429"/><path fill="white" d="M11 5v10l8-5z"/></svg>'
+SEARCH='<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>'
+HEADER=f'''<a href="#main" class="skip">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="/">Slash<b>Promo</b><small>.com</small></a>
+<nav aria-label="Main"><a href="/doctors/">Find doctors</a><a href="/cities/">Cities</a><a href="/hospitals/">Hospitals</a><a href="/health-news/">Health news</a><a href="/videos/" aria-current="page">Videos</a></nav>
+<a class="channel" href="{CHANNEL}" target="_blank" rel="noopener">{YT} @Slashcure ↗</a>
+</div></header>'''
+FOOTER='''<footer><div class="wrap"><b>SlashPromo</b> · Videos by <a href="https://www.youtube.com/@Slashcure">Slashcure</a>
+<p>These videos provide general information. For personal advice, speak with a qualified clinician. Confirm current OPD hours on Slashcure before visiting.</p>
+<a href="/privacy/">Privacy</a> &nbsp; <a href="/editorial-policy/">Editorial policy</a> &nbsp; <a href="/contact/">Contact</a></div></footer>'''
+def document(title,desc,url,hero,body,schema):
+    title=e(title+' | SlashPromo')
+    trail=[('Home','/'),('Video gallery','/videos/')]
+    if url!='/videos/': trail.append((schema['name'],url))
+    breadcrumbs={'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[
+        {'@type':'ListItem','position':i,'name':label,'item':BASE+u} for i,(label,u) in enumerate(trail,1)]}
+    return f'''<!doctype html>
+<html lang="en-PK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{BASE+url}">
+<meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1"><meta name="theme-color" content="#102e46">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{BASE+url}">
+<meta property="og:type" content="{'website' if url=='/videos/' else 'video.other'}"><meta property="og:image" content="{BASE+cover(hero)}">
+<meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="/assets/videos/gallery.css">
+{ld(schema)}{ld(breadcrumbs)}
+</head><body>{HEADER}<main class="wrap" id="main">{body}</main>{FOOTER}<script defer src="/assets/videos/gallery.js"></script><script defer src="/assets/health-guide-referral-analytics.js"></script></body></html>'''
+
+def card(p,related=False):
+    v=p['videos'][0]
+    subtitle=' · '.join(filter(None,[p['topic'],p['city']]))
+    tokens=' '.join([p['title'],p['category'],subtitle,p['urdu'],p['keywords'],p['description'],p['headline']])
+    badge='<span class="count">2 clips</span>' if len(p['videos'])>1 else ''
+    ur=f'<span lang="ur" dir="rtl">{e(p["headline"])}</span>' if p['headline'] and not related else ''
+    return f'''<a class="card {'portrait' if p['short'] else 'wide'}" href="{path(p)}" data-key="{e(tokens)}" data-category="{p['category']}" data-city="{e(p['city'])}" data-total="{len(p['videos'])}">
+<span class="cover"><img src="{cover(v)}" alt="" {'loading="lazy"' if p['short'] else ''}>{badge}<span class="play">{PLAY}</span><span class="time">{duration(v)}</span></span>
+<span class="meta">{e(subtitle)}</span><strong>{e(p['title'])}</strong>{ur}</a>'''
+
+def gallery():
+    options=''.join(f'<option>{e(c)}</option>' for c in sorted({p['city'] for p in pages if p['city']}))
+    buttons=''.join(f'<button type="button" data-tab="{s}" aria-pressed="{str(s=="All videos").lower()}">{s}</button>' for s in ['All videos',*CATEGORIES,'Shorts'])
+    top=f'''<section class="tools"><div><h1>Video gallery</h1><p lang="ur" dir="rtl">ڈاکٹروں سے ملیے اور صحت کے بارے میں جانیے</p></div>
+<div class="search" hidden><label>{SEARCH}<input type="search" placeholder="Search videos…" aria-label="Search videos" dir="auto"></label>
+<select aria-label="Filter by city"><option value="">All cities</option>{options}</select></div></section>
+<div class="filters" role="group" aria-label="Video categories" hidden>{buttons}</div>
+<div class="results" hidden><span role="status" aria-live="polite"></span><button type="button">Clear filters</button></div>'''
+    for short,name in [(False,'Health guides in Urdu'),(True,'YouTube Shorts')]:
+        items=[p for p in pages if p['short']==short]
+        count=sum(len(p['videos']) for p in items)
+        top+=f'''<section class="shelf"><h2>{name}<span>{count}</span></h2><div class="{'shorts' if short else 'guides'}">{''.join(card(p) for p in items)}</div></section>'''
+    schema={'@context':'https://schema.org','@type':'CollectionPage','url':BASE+'/videos/','name':'SlashPromo video gallery','mainEntity':{'@type':'ItemList','itemListElement':[{'@type':'ListItem','position':i+1,'url':BASE+path(p),'name':p['title']} for i,p in enumerate(pages)]}}
+    return document('Health videos, doctors and hospitals in Pakistan','Browse Slashcure videos by doctor, hospital and city in Pakistan. Watch Urdu health guides, short introductions and tutorials.','/videos/',pages[0]['videos'][0],top,schema)
+
+def detail(p):
+    url=BASE+path(p)
+    v=p['videos'][0]
+    published=date.fromisoformat(v['date']).strftime('%d %b %Y')
+    media=f'''<div class="player"><iframe src="{embed(v)}" title="{e(p['title'])}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>'''
+    links=''
+    if p['profile']:
+        action='Appointments on Slashcure' if '/dr-' in p['profile'] else 'Check OPD on Slashcure'
+        links+=f'<a class="btn" href="{p["profile"]}">{action} ↗</a>'
+    if p['category']=='Tutorials': links+='<a class="btn" href="https://slashcure.com/register/doctor">Doctor registration ↗</a>'
+    if p['local']: links+=f'<a class="secondary" href="{p["local"]}">{e(p["localLabel"])} →</a>'
+    if p['city'] and p['city']!='Quetta':
+        links+=f'<a class="secondary" href="/{p["city"].lower().replace(" ","-")}/">Explore {e(p["city"])}</a>'
+    if p['category']=='Doctors': links+='<a class="secondary" href="/specialties/">Browse specialties</a>'
+    alt=''
+    if len(p['videos'])>1:
+        other=p['videos'][1]
+        alt=f'<div class="alternate"><button hidden data-alt="{embed(other)}" data-main="{embed(v)}" data-date="{other["date"]}">Show earlier clip</button><a href="{youtube(p,other)}" target="_blank" rel="noopener">Earlier clip on YouTube · {duration(other)} ↗</a></div>'
+    def rank(q):
+        return (10*int(bool(p['profile']) and p['profile']==q['profile'])+6*int('endoscopy' in p['slug'] and 'endoscopy' in q['slug'])+3*int(p['topic']==q['topic'])+2*int(p['category']==q['category'])+int(p['city']==q['city']))
+    more=sorted((q for q in pages if q!=p),key=rank,reverse=True)[:4]
+    body=f'''<a href="/videos/" class="back">← All videos</a>
+<article class="watch {'vertical' if p['short'] else ''}">{media}
+<div class="info"><div class="meta">{e(p['category'])} &nbsp; / &nbsp; {e(' · '.join(filter(None,[p['topic'],p['city']])))}</div>
+<h1>{e(p["title"])}</h1><small>Slashcure &nbsp; · &nbsp; <time datetime="{v['date']}">{published}</time> &nbsp; · &nbsp; {duration(v)}</small>
+<p>{e(p['description'])}</p><p lang="ur" dir="rtl">{e(p['urdu'])}</p>
+<div class="actions">{links}</div>
+<div class="share"><a href="{youtube(p,v)}" target="_blank" rel="noopener">{YT} Watch on YouTube ↗</a><a href="https://wa.me/?text={quote(p["title"]+" "+url,safe='')}" target="_blank" rel="noopener noreferrer">Share on WhatsApp ↗</a></div>{alt}</div></article>
+<section class="shelf"><h2>More to watch</h2><div class="related">{''.join(card(q,True) for q in more)}</div></section>'''
+    schema={'@context':'https://schema.org','@type':'VideoObject','name':heading(p),'description':p['description'],'thumbnailUrl':[BASE+cover(v)],'uploadDate':v['date'],'duration':f"PT{v['seconds']}S",'embedUrl':embed(v),'url':url,'publisher':{'@type':'Organization','name':'Slashcure','url':'https://slashcure.com/'},'sameAs':youtube(p,v)}
+    return document(heading(p),p['description'],path(p),v,body,schema)
+
+def video_map():
+    sm=ET.Element('urlset',{'xmlns':'http://www.sitemaps.org/schemas/sitemap/0.9','xmlns:video':'http://www.google.com/schemas/sitemap-video/1.1'})
+    for p in pages:
+        v=p['videos'][0]
+        entry=ET.SubElement(sm,'url')
+        ET.SubElement(entry,'loc').text=BASE+path(p)
+        node=ET.SubElement(entry,'video:video')
+        for key,value in [('thumbnail_loc',BASE+cover(v)),('title',heading(p)),('description',p['description']),('player_loc',embed(v)),('duration',str(v['seconds'])),('publication_date',v['date'])]:
+            ET.SubElement(node,'video:'+key).text=value
+    ET.indent(sm)
+    return ET.tostring(sm,encoding='unicode',xml_declaration=True)+'\n'
+
+def integrate(stamp):
+    # Merge into the latest site. Refuse an unexpected structure instead of replacing page content.
+    date.fromisoformat(stamp)
+    home=(ROOT/'index.html').read_text()
+    anchor='<a href="/health-news/">Health news</a>'
+    if 'href="/videos/"' not in home:
+        if home.count(anchor)!=1: raise ValueError('Review homepage nav')
+        home=home.replace(anchor,anchor+'\n   <a href="/videos/">Videos</a>')
+        home=home.replace('<a href="/health-news/">Health news &amp; updates</a>','<a href="/videos/">Video gallery</a><a href="/health-news/">Health news &amp; updates</a>')
+        home=home.replace('</head>','<style>@media(min-width:761px) and (max-width:1150px){.home-20261118 .nav{gap:10px;font-size:12px;flex-wrap:wrap;justify-content:flex-end;padding-block:8px}}</style>\n</head>')
+    js=(ROOT/'assets/site.js').read_text()
+    start='/* SlashPromo video navigation */'
+    end='/* End video navigation */'
+    links={p['local']:path(p) for p in reversed(pages) if p['local'] and p['local'].startswith(('/doctors/','/hospitals/'))}
+    block=start+'\n'+(HERE/'navigation.js').read_text().replace('/*PROFILE_MAP*/',json.dumps(links,indent=2))+'\n'+end
+    if start in js:
+        if end not in js: raise ValueError('Incomplete navigation')
+        js=js[:js.index(start)]+block+js[js.index(end)+len(end):]
+    else: js=js.rstrip()+'\n\n'+block+'\n'
+    sm=(ROOT/'sitemap.xml').read_text()
+    if sm.count('</urlset>')!=1: raise ValueError('Review main sitemap')
+    sm=re.sub(r'(?m)^  <url><loc>https://slashpromo\.com/videos/[^<]*</loc><lastmod>[^<]+</lastmod></url>\n','',sm)
+    sm=re.sub(r'(<loc>https://slashpromo\.com/</loc><lastmod>)[^<]+',r'\g<1>'+stamp,sm)
+    entries=''.join(f'  <url><loc>{BASE}{route}</loc><lastmod>{stamp}</lastmod></url>\n' for route in ['/videos/']+[path(p) for p in pages])
+    sm=sm.replace('</urlset>',entries+'</urlset>')
+    doc=ET.fromstring(sm)
+    # Preserve the existing order and metadata of non-video records.
+    index=json.loads((ROOT/'ai-map.json').read_text())
+    inventory=(ROOT/'llms-full.txt').read_text()
+    intro=(ROOT/'llms.txt').read_text()
+    records={x['url']:x for x in index['pages']}
+    canonical={n.find('{*}loc').text:n.find('{*}lastmod').text for n in doc}
+    if set(records).difference(canonical): raise ValueError('Unexpected inventory change')
+    for link,modified in canonical.items():
+        if link.startswith(BASE+'/videos/'):
+            records[link]={'url':link,'lastmod':modified,'type':'video-gallery' if link==BASE+'/videos/' else 'video'}
+            if link not in inventory.split(): inventory=inventory.rstrip()+'\n- '+link+'\n'
+        elif link==BASE+'/': records[link]['lastmod']=modified
+        elif records[link]['lastmod']!=modified: raise ValueError('Unrelated metadata mismatch: '+link)
+    index.update(generated_on=stamp,total_urls=len(records),pages=list(records.values()))
+    index['related']['video_sitemap']=BASE+'/video-sitemap.xml'
+    if BASE+'/videos/' not in intro:
+        intro=intro.rstrip()+'\n\n## Slashcure video gallery\n- Health guides in Urdu and doctor and hospital introductions · '+BASE+'/videos/\n'
+    write('ai-map.json',json.dumps(index,ensure_ascii=False,indent=2)+'\n')
+    write('llms-full.txt',inventory)
+    write('llms.txt',intro)
+    robots=(ROOT/'robots.txt').read_text()
+    if BASE+'/video-sitemap.xml' not in robots: robots=robots.rstrip()+'\nSitemap: '+BASE+'/video-sitemap.xml\n'
+    for name,data in [('index.html',home),('assets/site.js',js),('sitemap.xml',sm),('robots.txt',robots)]: write(name,data)
+
+if __name__=='__main__':
+    check()
+    write('videos/index.html',gallery())
+    for p in pages: write(path(p)[1:]+'index.html',detail(p))
+    write('video-sitemap.xml',video_map())
+    if len(sys.argv)>1: integrate(sys.argv[1])
+    print(len(pages),'watch pages,',sum(len(p['videos']) for p in pages),'videos')
