@@ -1,5 +1,4 @@
 """Read public metadata only. Never use a URL from feed text as a request target."""
-import hashlib
 import json
 import re
 import time
@@ -60,8 +59,11 @@ def feed_details(raw):
         link=entry.find('a:link',NS)
         href=link.get('href','') if link is not None else ''
         desc=entry.findtext('{http://search.yahoo.com/mrss/}group/{http://search.yahoo.com/mrss/}description','')
-        info[vid]={'title':entry.findtext('a:title','',NS).strip(),'body':desc,
-                   'short':urlsplit(href).path=='/shorts/'+vid}
+        data={'title':entry.findtext('a:title','',NS).strip(),'body':desc,
+              'short':urlsplit(href).path=='/shorts/'+vid}
+        if vid in info and info[vid]!=data:
+            raise Hold('Conflicting feed entries')
+        info[vid]=data
     if not info:
         raise Hold('No feed entries')
     return info

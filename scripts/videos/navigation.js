@@ -9,7 +9,7 @@
   if (ref) ref.after(a);
   else nav.append(a);
   if (nav.classList.contains('navlinks')) nav.style.flexWrap = 'wrap';
-  const profiles = /*PROFILE_MAP*/;
+  const profiles = /*PROFILE_MAP*/{};
   const target = profiles[location.pathname];
   const title = document.querySelector('main h1');
   if (target && title && !document.querySelector('a[href="'+target+'"]')) {

@@ -1,4 +1,4 @@
-name: Review new Slashcure videos
+name: Publish verified Slashcure videos
 on:
   push:
     branches: [main]
@@ -11,53 +11,101 @@ on:
     paths:
       - '.github/workflows/video-review.yml'
       - 'scripts/videos/**'
+      - 'videos/**'
+      - 'assets/videos/**'
   workflow_dispatch:
   schedule:
     - cron: '23 */6 * * *'
 permissions:
   contents: read
 concurrency:
-  group: video-review
+  group: video-review-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
   cancel-in-progress: false
 jobs:
   test:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - run: python3 -B scripts/videos/test_gallery.py
-      - run: python3 -B scripts/videos/sources.py
-  review:
-    if: github.repository == 'hospitalpro26/slashpromo-site' && github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
         with:
-          persist-credentials: false
-      - name: Validate the gallery and sitemaps
-        run: python3 -B scripts/videos/test_gallery.py
-      - name: Find recent public uploads missing from the approved catalog
+          node-version: 22
+      - name: Check existing pages and simulate publishing three videos in an isolated site
         run: |
-          python3 scripts/videos/discover.py "$RUNNER_TEMP/video-review.json"
-          python3 -c 'import json,sys; print("Video drafts awaiting review:",len(json.load(open(sys.argv[1]))))' "$RUNNER_TEMP/video-review.json" >> "$GITHUB_STEP_SUMMARY"
-      - name: Keep a snapshot of public metadata for review
+          python3 -B scripts/videos/test_gallery.py
+          python3 -B scripts/videos/test_publish.py --audit
+      - name: Test public sources and preview the next sync without writing
+        run: |
+          python3 -B scripts/videos/sources.py
+          python3 -B scripts/videos/publish.py --report "$RUNNER_TEMP/video-review.json"
+          test -z "$(git status --porcelain)"
+  publish:
+    if: github.repository == 'hospitalpro26/slashpromo-site' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate current gallery and publishing rules
+        run: |
+          python3 -B scripts/videos/test_gallery.py
+          python3 -B scripts/videos/test_publish.py
+      - name: Check the official feed and prepare verified additions
+        id: scan
+        run: |
+          set -eo pipefail
+          python3 -B scripts/videos/publish.py --stage --report "$RUNNER_TEMP/video-review.json" | tee -a "$GITHUB_STEP_SUMMARY"
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Save pending public uploads and review reasons outside the website
         uses: actions/upload-artifact@v4
         with:
           name: video-review
           path: ${{ runner.temp }}/video-review.json
-          retention-days: 14
+          retention-days: 30
           if-no-files-found: error
-  publication:
-    if: github.repository == 'hospitalpro26/slashpromo-site' && github.event_name == 'push'
-    runs-on: ubuntu-latest
-    timeout-minutes: 8
-    steps:
-      - uses: actions/checkout@v5
-        with:
-          persist-credentials: false
-      - name: Check the public gallery, watch pages, video covers and sitemaps
+      - name: Validate new pages, links, profiles and search metadata
+        if: steps.scan.outputs.changed == 'true'
+        id: commit
+        run: |
+          python3 -B scripts/videos/test_gallery.py
+          bash scripts/videos/audit.sh
+          git diff --cached --check
+          git diff --quiet
+          test -z "$(git ls-files --others --exclude-standard)"
+          echo "before=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Publish verified Slashcure videos"
+          echo "after=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Publish only the tested commit or check access on an unchanged gallery
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHANGED: ${{ steps.scan.outputs.changed }}
+        run: |
+          if [[ "$CHANGED" == "true" ]]; then
+            git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:refs/heads/main
+          else
+            git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push --dry-run origin HEAD:refs/heads/main
+          fi
+      - name: Verify the gallery, pages, thumbnails and sitemaps on Slashpromo.com
         run: python3 -B scripts/videos/check_live.py
+      - name: Notify IndexNow of published URLs
+        if: steps.scan.outputs.changed == 'true'
+        env:
+          BEFORE_SHA: ${{ steps.commit.outputs.before }}
+          AFTER_SHA: ${{ steps.commit.outputs.after }}
+          FULL_INDEX: 'false'
+        run: node scripts/indexnow.mjs

@@ -41,7 +41,11 @@ for p in pages:
     assert doc.at('iframe','src')==[data['embedUrl']]==[embed(main)]
     assert vmap[url].find('{*}player_loc').text==embed(main)
     assert vmap[url].find('{*}thumbnail_loc').text==data['thumbnailUrl'][0]==BASE+cover(main)
-    assert data['uploadDate']==main['date'] and vmap[url].find('{*}duration').text==str(main['seconds'])
+    assert data['uploadDate']==main['date']
+    if main.get('seconds'):
+        assert vmap[url].find('{*}duration').text==str(main['seconds'])
+    else:
+        assert vmap[url].find('{*}duration') is None and 'duration' not in data
     if p['profile']: assert p['profile'] in doc.at('a','href')
     assert all(BASE+h in urls for h in doc.at('a','href') if h.startswith('/')),p['slug']
     assert any(url in unquote(h) for h in doc.at('a','href') if h.startswith('https://wa.me/'))
