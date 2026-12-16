@@ -39,7 +39,7 @@ document.querySelectorAll("[data-khp-directory]").forEach(root=>{
     });
   }
   function draw(){
-    const matches=cards.filter(card=>(!selected||card.dataset.khpGroup===selected)&&(!keyword||clean([card.dataset.khpName,card.dataset.khpSpecialty,card.dataset.khpHospital].join(" ")).includes(keyword)));
+    const matches=cards.filter(card=>(!selected||card.dataset.khpGroup===selected)&&(!keyword||clean([card.dataset.khpName,card.dataset.khpSpecialty,card.dataset.khpHospital,card.dataset.khpAliases].join(" ")).includes(keyword)));
     let shown=0;
     const matchSet=new Set(matches);
     cards.forEach(card=>{const match=matchSet.has(card);card.hidden=!(match&&shown<limit);if(match)shown++;});

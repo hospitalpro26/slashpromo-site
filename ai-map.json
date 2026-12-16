@@ -4,7 +4,7 @@
   "site": "https://slashpromo.com/",
   "description": "Canonical public healthcare discovery URLs for Pakistan. Slashpromo links to primary Slashcure profiles where verified.",
   "generated_from": "https://slashpromo.com/sitemap.xml",
-  "generated_on": "2026-12-15",
+  "generated_on": "2026-12-16",
   "notes": [
     "A navigation index only; not a live medical database, not a provider quality ranking, and not a statement of current appointments or OPD availability.",
     "Follow each canonical page and its verified Slashcure link for provider facts. Do not infer qualifications, clinic hours, phone numbers, services or current availability from URLs.",
@@ -18,7 +18,7 @@
     "primary_provider_source": "https://slashcure.com/",
     "video_sitemap": "https://slashpromo.com/video-sitemap.xml"
   },
-  "total_urls": 288,
+  "total_urls": 290,
   "pages": [
     {
       "url": "https://slashpromo.com/dermatology/",
@@ -127,7 +127,7 @@
     },
     {
       "url": "https://slashpromo.com/",
-      "lastmod": "2026-12-15",
+      "lastmod": "2026-12-16",
       "type": "homepage"
     },
     {
@@ -137,12 +137,12 @@
     },
     {
       "url": "https://slashpromo.com/doctors/",
-      "lastmod": "2026-12-15",
+      "lastmod": "2026-12-16",
       "type": "doctor-directory"
     },
     {
       "url": "https://slashpromo.com/specialties/",
-      "lastmod": "2026-12-15",
+      "lastmod": "2026-12-16",
       "type": "directory"
     },
     {
@@ -222,12 +222,12 @@
     },
     {
       "url": "https://slashpromo.com/khairpur/",
-      "lastmod": "2026-12-15",
+      "lastmod": "2026-12-16",
       "type": "city-or-feature"
     },
     {
       "url": "https://slashpromo.com/doctors/khairpur/",
-      "lastmod": "2026-12-15",
+      "lastmod": "2026-12-16",
       "type": "doctor-directory"
     },
     {
@@ -1361,18 +1361,23 @@
       "type": "doctor-profile"
     },
     {
+      "url": "https://slashpromo.com/doctors/khairpur/dr-bakhtawar-bilal-soomro/",
+      "lastmod": "2026-12-16",
+      "type": "doctor-profile"
+    },
+    {
       "url": "https://slashpromo.com/doctors/islamabad/dr-muhammad-umer/",
       "lastmod": "2026-12-15",
       "type": "doctor-profile"
     },
     {
       "url": "https://slashpromo.com/videos/",
-      "lastmod": "2026-12-15",
+      "lastmod": "2026-12-16",
       "type": "video-gallery"
     },
     {
       "url": "https://slashpromo.com/videos/scabies-in-urdu/",
-      "lastmod": "2026-12-15",
+      "lastmod": "2026-12-16",
       "type": "video"
     },
     {
@@ -1402,7 +1407,7 @@
     },
     {
       "url": "https://slashpromo.com/videos/ali-medical-center-khairpur/",
-      "lastmod": "2026-12-15",
+      "lastmod": "2026-12-16",
       "type": "video"
     },
     {
@@ -1427,12 +1432,12 @@
     },
     {
       "url": "https://slashpromo.com/videos/dr-ali-haseeb-qazi/",
-      "lastmod": "2026-12-15",
+      "lastmod": "2026-12-16",
       "type": "video"
     },
     {
       "url": "https://slashpromo.com/videos/dr-hina-soomro/",
-      "lastmod": "2026-12-15",
+      "lastmod": "2026-12-16",
       "type": "video"
     },
     {
@@ -1457,7 +1462,12 @@
     },
     {
       "url": "https://slashpromo.com/videos/join-slashcure/",
-      "lastmod": "2026-12-15",
+      "lastmod": "2026-12-16",
+      "type": "video"
+    },
+    {
+      "url": "https://slashpromo.com/videos/dr-bakhtawar-bilal-soomro/",
+      "lastmod": "2026-12-16",
       "type": "video"
     }
   ]
