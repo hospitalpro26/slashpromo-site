@@ -14,6 +14,7 @@ for(const url of pages.keys())assert(inventory.has(url),"Missing URL from invent
 const links=db.doctors.map(d=>d.externalProfile).filter(url=>/\/dr-[a-z-]+$/.test(url));
 assert.equal(new Set(links).size,links.length,"A personal profile was assigned more than once");
 const routes={
+ "dr-bakhtawar-bilal-soomro":["khairpur","consultant-physicians","doctors/khairpur"],
  "dr-fayyaz-ahmed":["shikarpur","general-physicians","shikarpur/doctors"],
  "dr-fazalullah-mahar":["shikarpur","orthopedic-surgeons","shikarpur/doctors"],
  "dr-shahila-simair":["pano-aqil","physiotherapists","doctors/pano-aqil/physiotherapists"],
@@ -47,4 +48,27 @@ for(const [slug,[city,branch,...related]] of Object.entries(routes)){
  assert(pages.has(origin+path));
  assert(html.includes('lang="ur" dir="rtl"'));
 }
-console.log("PASS: 8 profiles, clinic and video labels, city and specialty links, unique destinations and canonical discovery files");
+const profilePath="/doctors/khairpur/dr-bakhtawar-bilal-soomro/";
+const watchPath="/videos/dr-bakhtawar-bilal-soomro/";
+const profile=text(profilePath.slice(1)+"index.html");
+const watch=text(watchPath.slice(1)+"index.html");
+const graph=JSON.parse(profile.match(/<script type="application\/ld\+json">(.+?)<\/script>/s)[1])["@graph"];
+const faq=graph.find(n=>n["@type"]==="FAQPage").mainEntity;
+assert.equal(faq.length,16);
+for(const item of faq){
+ const slug=new URL(item.url).hash.slice(1);
+ assert(profile.includes('id="'+slug+'"'));
+ for(const value of [item.name,item.acceptedAnswer.text])assert(profile.includes(value));
+}
+assert(profile.includes('href="'+watchPath+'"') && watch.includes('href="'+profilePath+'"'));
+assert(watch.includes("youtube-nocookie.com/embed/oxCtfw3Aswc"));
+assert(text("index.html").includes('href="'+profilePath+'"'));
+for(const page of ["khairpur","doctors/khairpur"]){
+ const html=text(page+"/index.html");
+ const graph=JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/s)[1])["@graph"];
+ const list=graph.find(n=>n["@type"]==="ItemList");
+ assert.equal(list.numberOfItems,list.itemListElement.length);
+ assert.equal(list.numberOfItems,(html.match(/data-khp-card /g)||[]).length);
+ assert.equal(list.itemListElement.filter(x=>x.item.url===origin+profilePath).length,1);
+}
+console.log("PASS:",Object.keys(routes).length,"profiles, clinic and video labels, city and specialty links, unique destinations and canonical discovery files");

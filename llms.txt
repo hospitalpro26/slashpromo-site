@@ -1,5 +1,11 @@
 # SlashPromo — Healthcare Directory in Pakistan
 
+## Khairpur physician · 16 December 2026
+- Dr. Bakhtawar Bilal Soomro (ڈاکٹر بختاور بلال سومرو), MBBS, FCPS, Consultant Physician at Red Crescent Medical Complex, GPO Road, Khairpur, Sindh.
+- Profile and patient FAQs in English and Urdu · https://slashpromo.com/doctors/khairpur/dr-bakhtawar-bilal-soomro/
+- Video introduction · https://slashpromo.com/videos/dr-bakhtawar-bilal-soomro/
+- Confirm OPD hours and request an appointment through the primary profile · https://slashcure.com/consultant-physicians/khairpur/dr-bakhtawar-bilal-soomro
+
 ## Doctor directory additions · 15 December 2026
 - Dr. Muhammad Umer — General Physician, Islamabad (video only) · https://slashpromo.com/doctors/islamabad/dr-muhammad-umer/
 - Dr. Salman Wahid — General & Laparoscopic Surgeon, Khairpur · https://slashpromo.com/doctors/khairpur/dr-salman-wahid/
@@ -99,7 +105,7 @@
 - [Chest specialist directory](https://slashpromo.com/doctors/sukkur/pulmonologists/)
 
 ## Khairpur — Doctors and Healthcare Facilities
-- [Find Best Doctors in Khairpur](https://slashpromo.com/doctors/khairpur/) — 18 unique doctor names across Ali Medical Center, Health Care Clinic and Hussain Diagnostic Center; cross-listed clinicians counted once
+- [Find Best Doctors in Khairpur](https://slashpromo.com/doctors/khairpur/) — 20 doctors across Ali Medical Center, Health Care Clinic, Hussain Diagnostic Center, Shifa Medical Center and Red Crescent Medical Complex. Each doctor is counted once.
 - [Khairpur city overview](https://slashpromo.com/khairpur/)
 - [Ali Medical Center Khairpur Mir's](https://slashpromo.com/hospitals/khairpur/ali-medical-center-khairpur/) — public facility-linked listing; source: https://slashcure.com/hospitals/khairpur/ali-medical-center-khairpur
 - [Health Care Clinic Khairpur](https://slashpromo.com/hospitals/khairpur/health-care-clinic-khairpur/) — public facility-linked listing; source: https://slashcure.com/hospitals/khairpur/health-care-clinic-khairpur

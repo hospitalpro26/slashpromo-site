@@ -23,6 +23,17 @@
     </video:video>
   </url>
   <url>
+    <loc>https://slashpromo.com/videos/dr-bakhtawar-bilal-soomro/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://slashpromo.com/assets/videos/oxCtfw3Aswc.jpg</video:thumbnail_loc>
+      <video:title>Dr. Bakhtawar Bilal Soomro, Khairpur Physician | Video</video:title>
+      <video:description>Meet Dr. Bakhtawar Bilal Soomro, a consultant physician at Red Crescent Medical Complex in Khairpur. Her practice includes diabetes, hepatitis and fatty liver.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/oxCtfw3Aswc</video:player_loc>
+      <video:duration>61</video:duration>
+      <video:publication_date>2026-12-16</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://slashpromo.com/videos/dr-sajjad-sarwar-mahar/</loc>
     <video:video>
       <video:thumbnail_loc>https://slashpromo.com/assets/videos/djBAFgLpi6I.avif</video:thumbnail_loc>

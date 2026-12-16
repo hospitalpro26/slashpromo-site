@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15",
+  "updatedAt": "2026-12-16",
   "note": "SlashPromo-owned searchable directory. Publicly supplied/profile data must be reviewed before adding or editing; schedules should be verified at the provider.",
   "doctors": [
     {
@@ -1646,6 +1646,44 @@
         "محمد عمر"
       ],
       "consultationMode": "video-only"
+    },
+    {
+      "id": "khairpur-dr-bakhtawar-bilal-soomro",
+      "name": "Dr. Bakhtawar Bilal Soomro",
+      "gender": "female",
+      "city": "Khairpur",
+      "cities": [
+        "Khairpur"
+      ],
+      "specialty": "Consultant Physician",
+      "qualifications": "MBBS, FCPS",
+      "hospital": "Red Crescent Medical Complex",
+      "url": "/doctors/khairpur/dr-bakhtawar-bilal-soomro/",
+      "externalProfile": "https://slashcure.com/consultant-physicians/khairpur/dr-bakhtawar-bilal-soomro",
+      "hospitalpro": "",
+      "kind": "doctor",
+      "area": "GPO Road, Khairpur",
+      "searchAliases": [
+        "ڈاکٹر بختاور بلال سومرو",
+        "خیرپور",
+        "خاتون فزیشن",
+        "ماہر امراض باطنی",
+        "female consultant physician",
+        "internal medicine",
+        "diabetes",
+        "شوگر",
+        "hypertension",
+        "high blood pressure",
+        "بلڈ پریشر",
+        "hepatitis B and C",
+        "hepatitis C",
+        "ہیپاٹائٹس",
+        "fatty liver",
+        "GERD",
+        "acid reflux",
+        "thyroid disorders",
+        "تھائیرائڈ"
+      ]
     }
   ],
   "hospitals": [

@@ -1,0 +1,45 @@
+.physician .identity {display:flex;align-items:center;gap:clamp(16px,2vw,26px);margin-bottom:24px}
+.physician .identity img {width:clamp(116px,13vw,156px);height:auto;flex:none;border-radius:50%;border:4px solid #ffffffbf}
+.physician .provider-role {margin-bottom:0}
+.physician .provider-cta,.physician .watch-link {font-size:.95rem;text-align:center}
+.physician .watch-link {display:inline-flex;gap:10px;align-items:center;color:white;font-weight:700;padding:14px 0;min-height:46px;margin-left:14px}
+.physician .watch-link span {color:#c8efea;font-variant-numeric:tabular-nums}
+.physician .verification {font-size:.91rem}
+.physician .provider-body a,.physician details a {color:#075e62;text-decoration:underline;text-underline-offset:3px;font-weight:650}
+.physician .answers {border:1px solid #d7e5eb;border-radius:20px;background:white;margin-top:24px;padding:clamp(18px,3vw,36px)}
+.physician .answers h2,.physician summary {display:flex;align-items:center;justify-content:space-between;gap:16px}
+.physician .answers h2 {margin-bottom:22px;font-size:1.42rem}
+.physician .answers [lang=ur] {line-height:1.9;font-size:1.13rem}
+.physician .answers details {border-top:1px solid #d7e5eb;scroll-margin-top:100px}
+.physician summary {position:relative;padding:17px 32px 17px 0;font-weight:700;color:#12364b;line-height:1.5;cursor:pointer;list-style:none}
+.physician summary span {width:50%}
+.physician summary::-webkit-details-marker {display:none}
+.physician summary::after {content:'+';position:absolute;right:0;color:#086863;font-size:1.5rem}
+.physician details[open] summary::after {content:'−'}
+.physician details:target summary,.physician summary:hover {color:#00665e}
+.physician summary:focus-visible {outline:3px solid #bd691a;outline-offset:2px}
+.physician details a {display:inline-block;padding:14px 0 18px;font-size:.9rem}
+@media(max-width:1080px){.physician .watch-link {display:flex;margin:6px 0 0;padding-bottom:0;width:fit-content}}
+@media(max-width:760px){
+ .physician .identity {flex-direction:column;text-align:center}
+ .physician .provider-cta,.physician .watch-link {display:flex;margin-inline:auto;width:fit-content;justify-content:center}
+ .physician .answers h2,.physician summary {display:block}
+ .physician .answers h2 span,.physician summary span {display:block;width:100%}
+ .physician summary::after {top:13px}
+ .physician .answers [lang=ur] {margin-top:6px}
+ .physician .provider-grid {grid-template-columns:minmax(0,1fr)}
+}
+/* The shared wordmark and navigation text use dark ink. */
+body:not(.home-20261118) .site-header,.site-header .navlinks.open {background:#fff}
+.site-header .menu-toggle {background:#f1f7fa;color:#103449;border-color:#c5d5de}
+.physician .provider-hero .provider-cta,.physician aside .provider-source {display:inline-block}
+.physician aside .provider-source {width:100%}
+.physician .provider-hero h1 {text-wrap:balance}
+.physician .provider-path {padding:16px 0}
+@media(max-width:760px){
+ .physician .provider-hero {text-align:center}
+ .physician .identity {margin-bottom:16px;gap:12px}
+ .physician .identity img {width:106px}
+ .physician .provider-hero h1 {margin:10px 0}
+ .physician .provider-hero .provider-cta {padding:13px 12px}
+}
