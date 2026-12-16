@@ -1,4 +1,124 @@
 {
+  "heart-attack-signs-in-urdu": {
+    "title": "Heart attack warning signs in Urdu",
+    "topic": "Heart attack warning signs",
+    "link": "https://www.nhs.uk/conditions/heart-attack/",
+    "label": "NHS patient guide",
+    "items": [
+      [
+        "What can a heart attack feel like?",
+        "Chest pressure or tightness may spread to the arms, neck or jaw. Sweating and breathlessness can occur too.",
+        "دل کے دورے میں کیسا محسوس ہو سکتا ہے؟",
+        "سینے کا دباؤ یا جکڑن بازو، گردن یا جبڑے تک پھیل سکتی ہے۔ پسینہ اور سانس پھولنا بھی ممکن ہے۔"
+      ],
+      [
+        "Should I drive myself to hospital?",
+        "No. Call an ambulance immediately and rest while waiting for help.",
+        "کیا خود گاڑی چلا کر ہسپتال جاؤں؟",
+        "نہیں۔ فوراً ایمبولینس بلائیں اور مدد آنے تک آرام کریں۔"
+      ]
+    ]
+  },
+  "iron-deficiency-anemia-in-urdu": {
+    "title": "Iron deficiency anemia in Urdu",
+    "topic": "Iron deficiency anemia",
+    "link": "https://www.nhs.uk/conditions/iron-deficiency-anaemia/",
+    "label": "NHS patient guide",
+    "items": [
+      [
+        "Does tiredness alone confirm anemia?",
+        "No. A clinician may request a complete blood count to check for anemia.",
+        "کیا صرف تھکن سے خون کی کمی ثابت ہوتی ہے؟",
+        "نہیں۔ ڈاکٹر خون کی کمی جانچنے کے لیے سی بی سی ٹیسٹ تجویز کر سکتے ہیں۔"
+      ],
+      [
+        "Why might iron levels fall?",
+        "Heavy periods and bleeding from the stomach or bowel can lead to iron loss.",
+        "آئرن کی مقدار کیوں کم ہو سکتی ہے؟",
+        "ماہواری میں زیادہ خون آنے یا معدے یا آنت سے خون بہنے سے آئرن کم ہو سکتا ہے۔"
+      ]
+    ]
+  },
+  "hypothyroidism-in-urdu": {
+    "title": "Hypothyroidism and the TSH test in Urdu",
+    "topic": "Hypothyroidism and the TSH test",
+    "link": "https://www.nhs.uk/conditions/underactive-thyroid-hypothyroidism/",
+    "label": "NHS patient guide",
+    "items": [
+      [
+        "Does weight gain mean my thyroid is underactive?",
+        "Weight gain has many causes. Feeling cold and unusually tired can also occur with hypothyroidism.",
+        "کیا وزن بڑھنے کا مطلب تھائرائڈ کی کمزوری ہے؟",
+        "وزن بڑھنے کی کئی وجوہات ہیں۔ تھائرائڈ کی کمزوری میں زیادہ سردی اور تھکن بھی محسوس ہو سکتی ہے۔"
+      ],
+      [
+        "Which tests check thyroid function?",
+        "Doctors commonly measure TSH and thyroxine (T4) in the blood.",
+        "تھائرائڈ کی جانچ کیسے ہوتی ہے؟",
+        "ڈاکٹر عموماً خون میں ٹی ایس ایچ اور تھائروکسین کی سطح چیک کرتے ہیں۔"
+      ]
+    ]
+  },
+  "heartburn-acid-reflux-in-urdu": {
+    "title": "Heartburn and acid reflux (GERD) in Urdu",
+    "topic": "Heartburn and acid reflux (GERD)",
+    "link": "https://www.nhs.uk/conditions/heartburn-and-acid-reflux/",
+    "label": "NHS patient guide",
+    "items": [
+      [
+        "What is acid reflux?",
+        "Stomach acid travels back into the food pipe and can cause burning or a sour taste.",
+        "ایسڈ ریفلکس کیا ہے؟",
+        "معدے کا تیزاب خوراک کی نالی میں واپس آتا ہے جس سے جلن یا منہ میں کھٹاس ہو سکتی ہے۔"
+      ],
+      [
+        "What can help at bedtime?",
+        "Try finishing your evening meal three to four hours before bed.",
+        "رات کو جلن کیسے کم ہو سکتی ہے؟",
+        "سونے سے تین سے چار گھنٹے پہلے رات کا کھانا ختم کرنے کی کوشش کریں۔"
+      ]
+    ]
+  },
+  "fatty-liver-in-urdu": {
+    "title": "Fatty liver and everyday habits in Urdu",
+    "topic": "Fatty liver and everyday habits",
+    "link": "https://www.nhs.uk/conditions/non-alcoholic-fatty-liver-disease/",
+    "label": "NHS patient guide",
+    "items": [
+      [
+        "Can fatty liver occur without symptoms?",
+        "Yes. It often comes to light during tests for another reason.",
+        "کیا جگر پر چربی بغیر علامات کے ہو سکتی ہے؟",
+        "جی ہاں۔ اکثر کسی اور وجہ سے ٹیسٹ کروانے پر اس کا پتا چلتا ہے۔"
+      ],
+      [
+        "What habits can support liver health?",
+        "Regular activity and a balanced diet can help. If you are overweight, discuss gradual weight loss with your clinician.",
+        "جگر کی صحت کے لیے کیا کریں؟",
+        "باقاعدہ ورزش اور متوازن غذا مفید ہیں۔ اگر وزن زیادہ ہے تو ڈاکٹر سے بتدریج وزن کم کرنے پر بات کریں۔"
+      ]
+    ]
+  },
+  "hepatitis-b-pregnancy-in-urdu": {
+    "title": "Hepatitis B in pregnancy and newborn protection in Urdu",
+    "topic": "Hepatitis B in pregnancy and newborn protection",
+    "link": "https://www.cdc.gov/hepatitis-b/hcp/perinatal-provider-overview/index.html",
+    "label": "CDC guidance on hepatitis B at birth",
+    "items": [
+      [
+        "Who should see a positive hepatitis B test result?",
+        "Share the report with the delivery hospital and the baby’s doctor before birth so they can prepare.",
+        "مثبت رپورٹ کس کو دکھائیں؟",
+        "پیدائش سے پہلے رپورٹ زچگی کے ہسپتال اور بچے کے ڈاکٹر کو دکھائیں تاکہ وہ تیاری کر سکیں۔"
+      ],
+      [
+        "What does a baby born to an HBsAg-positive mother need at birth?",
+        "The baby needs hepatitis B vaccine and hepatitis B immune globulin (HBIG) within 12 hours of birth.",
+        "اگر ماں کا ایچ بی ایس اینٹی جن مثبت ہو تو بچے کو کیا چاہیے؟",
+        "پیدائش کے بارہ گھنٹوں کے اندر بچے کو ہیپاٹائٹس بی کی ویکسین اور ہیپاٹائٹس بی امیونوگلوبیولن دونوں لگوانا ضروری ہے۔"
+      ]
+    ]
+  },
   "scabies-in-urdu": {
     "title": "Night-time itching and scabies in Urdu",
     "topic": "Scabies",

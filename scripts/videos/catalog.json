@@ -1,5 +1,143 @@
 [
   {
+    "slug": "heart-attack-signs-in-urdu",
+    "title": "Heart attack warning signs",
+    "category": "Health awareness",
+    "short": false,
+    "topic": "Heart · Urdu",
+    "city": "",
+    "profile": "",
+    "local": "/sukkur/health-topics/heart-and-chest-symptoms/",
+    "localLabel": "Related health guide in Sukkur",
+    "description": "If you suspect a heart attack, call an ambulance immediately. Do not wait to watch this video.",
+    "urdu": "دل کے دورے کا شک ہو تو فوراً ایمبولینس بلائیں۔ ویڈیو دیکھنے کے لیے انتظار نہ کریں۔",
+    "headline": "دل کے دورے کی علامات",
+    "keywords": "dil ka dora alamat",
+    "videos": [
+      {
+        "id": "gWZAutAIoFg",
+        "seconds": 206,
+        "date": "2026-12-17",
+        "jpeg": true
+      }
+    ]
+  },
+  {
+    "slug": "iron-deficiency-anemia-in-urdu",
+    "title": "Iron deficiency anemia",
+    "category": "Health awareness",
+    "short": false,
+    "topic": "Blood · Urdu",
+    "city": "",
+    "profile": "",
+    "local": "/sukkur/health-topics/anemia-fatigue-weakness/",
+    "localLabel": "Related health guide in Sukkur",
+    "description": "Why does low iron cause tiredness? Learn how doctors check for anemia and look for the cause.",
+    "urdu": "تھکن اور خون کی کمی کا کیا تعلق ہے؟ جانیے کہ ڈاکٹر خون کی کمی اور اس کی وجہ کیسے معلوم کرتے ہیں۔",
+    "headline": "آئرن کی کمی سے خون کی کمی",
+    "keywords": "khoon ki kami anaemia",
+    "videos": [
+      {
+        "id": "nWJ6YKhaEQg",
+        "seconds": 199,
+        "date": "2026-12-17",
+        "jpeg": true
+      }
+    ]
+  },
+  {
+    "slug": "hypothyroidism-in-urdu",
+    "title": "Hypothyroidism and the TSH test",
+    "category": "Health awareness",
+    "short": false,
+    "topic": "Thyroid · Urdu",
+    "city": "",
+    "profile": "",
+    "local": "/sukkur/health-topics/thyroid-problems-symptoms/",
+    "localLabel": "Related health guide in Sukkur",
+    "description": "Explore how an underactive thyroid can affect energy and weight and why blood tests matter.",
+    "urdu": "تھائرائڈ کی کمزوری سے تھکن اور وزن میں اضافہ کیسے ہو سکتا ہے اور خون کے ٹیسٹ کیوں ضروری ہیں؟",
+    "headline": "تھائرائڈ کی کمزوری اور ٹی ایس ایچ ٹیسٹ",
+    "keywords": "wazan barhna thakawat",
+    "videos": [
+      {
+        "id": "RMZ5J3pyhpo",
+        "seconds": 192,
+        "date": "2026-12-17",
+        "jpeg": true
+      }
+    ]
+  },
+  {
+    "slug": "heartburn-acid-reflux-in-urdu",
+    "title": "Heartburn and acid reflux (GERD)",
+    "category": "Health awareness",
+    "short": false,
+    "topic": "Digestive health · Urdu",
+    "city": "",
+    "profile": "",
+    "local": "/sukkur/health-topics/digestive-and-liver-symptoms/",
+    "localLabel": "Related health guide in Sukkur",
+    "description": "Learn why heartburn can worsen after meals. For new chest pressure or suspected heart attack, call an ambulance immediately.",
+    "urdu": "کھانے کے بعد جلن کیوں بڑھتی ہے؟ سینے میں نیا دباؤ ہو یا دل کے دورے کا شک ہو تو فوراً ایمبولینس بلائیں۔",
+    "headline": "سینے میں جلن اور تیزابیت",
+    "keywords": "seenay mein jalan badhazmi",
+    "videos": [
+      {
+        "id": "pkt7Q4uD7qk",
+        "seconds": 200,
+        "date": "2026-12-17",
+        "jpeg": true
+      }
+    ]
+  },
+  {
+    "slug": "fatty-liver-in-urdu",
+    "title": "Fatty liver and everyday habits",
+    "category": "Health awareness",
+    "short": false,
+    "topic": "Liver · Urdu",
+    "city": "",
+    "profile": "",
+    "local": "/sukkur/health-topics/digestive-and-liver-symptoms/",
+    "localLabel": "Related health guide in Sukkur",
+    "description": "What does fatty liver on an ultrasound mean? Learn about follow-up, food choices and physical activity.",
+    "urdu": "الٹراساؤنڈ میں جگر پر چربی کا کیا مطلب ہے؟ مزید جانچ، غذا اور چہل قدمی کے بارے میں جانیں۔",
+    "headline": "جگر کی چربی کیسے کم کریں؟",
+    "keywords": "jigar ki charbi",
+    "videos": [
+      {
+        "id": "C8aZqsrWrH8",
+        "seconds": 210,
+        "date": "2026-12-17",
+        "jpeg": true
+      }
+    ]
+  },
+  {
+    "slug": "hepatitis-b-pregnancy-in-urdu",
+    "title": "Hepatitis B in pregnancy and newborn protection",
+    "category": "Health awareness",
+    "short": false,
+    "topic": "Liver · Urdu",
+    "city": "",
+    "profile": "",
+    "local": "/sukkur/health-topics/womens-health-and-pregnancy/",
+    "localLabel": "Related health guide in Sukkur",
+    "description": "Learn what to discuss with your maternity team before delivery if your hepatitis B test is positive.",
+    "urdu": "ہیپاٹائٹس بی کا ٹیسٹ مثبت ہو تو زچگی سے پہلے ڈاکٹر سے بچے کی حفاظت کے بارے میں کیا بات کریں؟",
+    "headline": "حمل میں ہیپاٹائٹس بی اور بچے کی حفاظت",
+    "keywords": "hamal bachay ki hifazat",
+    "videos": [
+      {
+        "id": "mSv-qB6k_Ak",
+        "seconds": 216,
+        "date": "2026-12-16",
+        "jpeg": true
+      }
+    ]
+  },
+  {
     "slug": "scabies-in-urdu",
     "title": "Scabies and night-time itching",
     "category": "Health awareness",

@@ -1,6 +1,72 @@
 <?xml version='1.0' encoding='utf-8'?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
+    <loc>https://slashpromo.com/videos/heart-attack-signs-in-urdu/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://slashpromo.com/assets/videos/gWZAutAIoFg.jpg</video:thumbnail_loc>
+      <video:title>Heart attack warning signs in Urdu</video:title>
+      <video:description>If you suspect a heart attack, call an ambulance immediately. Do not wait to watch this video.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/gWZAutAIoFg</video:player_loc>
+      <video:duration>206</video:duration>
+      <video:publication_date>2026-12-17</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://slashpromo.com/videos/iron-deficiency-anemia-in-urdu/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://slashpromo.com/assets/videos/nWJ6YKhaEQg.jpg</video:thumbnail_loc>
+      <video:title>Iron deficiency anemia in Urdu</video:title>
+      <video:description>Why does low iron cause tiredness? Learn how doctors check for anemia and look for the cause.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/nWJ6YKhaEQg</video:player_loc>
+      <video:duration>199</video:duration>
+      <video:publication_date>2026-12-17</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://slashpromo.com/videos/hypothyroidism-in-urdu/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://slashpromo.com/assets/videos/RMZ5J3pyhpo.jpg</video:thumbnail_loc>
+      <video:title>Hypothyroidism and the TSH test in Urdu</video:title>
+      <video:description>Explore how an underactive thyroid can affect energy and weight and why blood tests matter.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/RMZ5J3pyhpo</video:player_loc>
+      <video:duration>192</video:duration>
+      <video:publication_date>2026-12-17</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://slashpromo.com/videos/heartburn-acid-reflux-in-urdu/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://slashpromo.com/assets/videos/pkt7Q4uD7qk.jpg</video:thumbnail_loc>
+      <video:title>Heartburn and acid reflux (GERD) in Urdu</video:title>
+      <video:description>Learn why heartburn can worsen after meals. For new chest pressure or suspected heart attack, call an ambulance immediately.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/pkt7Q4uD7qk</video:player_loc>
+      <video:duration>200</video:duration>
+      <video:publication_date>2026-12-17</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://slashpromo.com/videos/fatty-liver-in-urdu/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://slashpromo.com/assets/videos/C8aZqsrWrH8.jpg</video:thumbnail_loc>
+      <video:title>Fatty liver and everyday habits in Urdu</video:title>
+      <video:description>What does fatty liver on an ultrasound mean? Learn about follow-up, food choices and physical activity.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/C8aZqsrWrH8</video:player_loc>
+      <video:duration>210</video:duration>
+      <video:publication_date>2026-12-17</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://slashpromo.com/videos/hepatitis-b-pregnancy-in-urdu/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://slashpromo.com/assets/videos/mSv-qB6k_Ak.jpg</video:thumbnail_loc>
+      <video:title>Hepatitis B in pregnancy and newborn protection in Urdu</video:title>
+      <video:description>Learn what to discuss with your maternity team before delivery if your hepatitis B test is positive.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/mSv-qB6k_Ak</video:player_loc>
+      <video:duration>216</video:duration>
+      <video:publication_date>2026-12-16</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://slashpromo.com/videos/scabies-in-urdu/</loc>
     <video:video>
       <video:thumbnail_loc>https://slashpromo.com/assets/videos/-4tX7l32wWE.avif</video:thumbnail_loc>
