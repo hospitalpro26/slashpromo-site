@@ -1,0 +1,62 @@
+/* Featured provider cards share the same verified public profile on home and city pages. */
+.doctor-spotlight{display:grid;grid-template-columns:minmax(0,110px) minmax(0,1fr);align-items:center;gap:14px 18px;padding:18px;background:#f0f8f8;border:1px solid #bbdcd9;border-radius:18px;color:#143448;min-width:0}
+.doctor-spotlight-portrait{min-width:0}
+.doctor-spotlight-portrait a{display:block}
+.doctor-spotlight .doctor-spotlight-photo{display:block;object-fit:cover;aspect-ratio:1;width:100%;height:auto;margin:0;border:1px solid #cfe1e3;border-radius:14px;background:#fff}
+.doctor-spotlight-content{min-width:0;align-self:center}
+.doctor-spotlight .doctor-spotlight-eyebrow{margin:0 0 5px;color:#086567;font-size:.77rem;line-height:1.45;font-weight:750}
+.doctor-spotlight h2{margin:0 0 6px;font-size:clamp(1.08rem,1.65vw,1.5rem);line-height:1.22;font-weight:800;letter-spacing:-.025em;color:#102e46;overflow-wrap:anywhere}
+.doctor-spotlight h2 a{color:inherit;text-decoration:none}
+.doctor-spotlight h2 a:hover{text-decoration:underline;text-underline-offset:3px}
+.doctor-spotlight .doctor-spotlight-role,.doctor-spotlight .doctor-spotlight-location{font-size:.84rem;line-height:1.55;color:#2e5263;margin:0}
+.doctor-spotlight .doctor-spotlight-role{font-weight:650;margin-bottom:3px}
+.doctor-spotlight-actions{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:8px;min-width:0}
+.doctor-spotlight-actions a{display:flex;align-items:center;justify-content:center;gap:5px;text-align:center;min-height:44px;line-height:1.4;border-radius:9px;padding:9px 8px;font-size:.85rem;font-weight:750;text-decoration:none;overflow-wrap:anywhere}
+.doctor-spotlight a.doctor-spotlight-primary{color:#fff;background:#086568;border:1px solid #086568}
+.doctor-spotlight a.doctor-spotlight-primary:hover{background:#064f53}
+.doctor-spotlight a.doctor-spotlight-secondary{color:#085b60;background:#fff;border:1px solid #9bc9c5}
+.doctor-spotlight a.doctor-spotlight-secondary:hover{background:#e7f5f3}
+.doctor-spotlight a.doctor-spotlight-source{grid-column:1/-1;display:block;padding:8px 0 0;min-height:44px;color:#174968;font-size:.8rem;line-height:1.5;text-decoration:none}
+.doctor-spotlight a.doctor-spotlight-source:hover{text-decoration:underline;text-underline-offset:3px}
+.doctor-spotlight-brand{white-space:nowrap}
+.doctor-spotlight-brand>span:first-child{color:#195eb4}
+.doctor-spotlight-brand>span:nth-child(2){color:#b9233b}
+.doctor-spotlight-brand>span:last-child{color:#3c586b}
+.doctor-spotlight a:focus-visible{outline:3px solid #a55c0a;outline-offset:4px}
+.home-20261118 .people .doctor-spotlight{margin:0 0 20px}
+.home-20261118 .people .doctor-spotlight-photo{margin:0;border-radius:14px}
+.home-20261118 .people .doctor-spotlight p{margin:0;font-size:.84rem;line-height:1.55}
+.home-20261118 .people .doctor-spotlight .doctor-spotlight-eyebrow{font-size:.77rem;margin-bottom:5px}
+.home-20261118 .people .doctor-spotlight .doctor-spotlight-role{margin-bottom:3px}
+.home-20261118 .people .doctor-spotlight-actions a.doctor-spotlight-source{font-size:.8rem}
+.doctor-spotlight-city{margin-block:24px 8px}
+.doctor-spotlight-city .doctor-spotlight{grid-template-columns:128px minmax(0,1fr) minmax(220px,320px);padding:22px;gap:18px 24px;background:#f0f8f8}
+.doctor-spotlight-city .doctor-spotlight-actions{grid-column:auto}
+.doctor-spotlight-city .doctor-spotlight h2{font-size:clamp(1.25rem,2.4vw,1.85rem)}
+.doctor-spotlight-city .doctor-spotlight-role,.doctor-spotlight-city .doctor-spotlight-location{font-size:.95rem}
+.sp-khairpur-premium .khp-card-featured{border-color:#9dcac8;background:#f8fcfc}
+.sp-khairpur-premium .khp-card .doctor-spotlight-avatar{object-fit:cover;border:1px solid #cfe1e3}
+@media (min-width:761px) and (max-width:900px){.home-20261118 .people .doctor-spotlight{grid-template-columns:85px minmax(0,1fr);gap:12px;padding:12px}}
+@media(max-width:760px){
+ .home-20261118 .people{display:block;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+ /* The previous mobile hero hid its people panel. Keep its new featured card
+    visible on phones while retaining the existing desktop portraits. */
+ .home-20261118 .people>.overline,.home-20261118 .people>.people-grid,.home-20261118 .people>p{display:none}
+ .home-20261118 .people .doctor-spotlight{margin:0}
+ .home-20261118 .hero-in{gap:20px}
+ .doctor-spotlight-city .doctor-spotlight{grid-template-columns:96px minmax(0,1fr);gap:12px 14px;padding:16px}
+ .doctor-spotlight-city .doctor-spotlight-actions{grid-column:1/-1}
+ .doctor-spotlight-city .doctor-spotlight-role,.doctor-spotlight-city .doctor-spotlight-location{font-size:.84rem}
+ .doctor-spotlight-city{margin-block:18px 6px}
+}
+@media(max-width:390px){
+ .doctor-spotlight{grid-template-columns:82px minmax(0,1fr);padding:13px;gap:12px}
+ .doctor-spotlight-city .doctor-spotlight{grid-template-columns:78px minmax(0,1fr);gap:10px;padding:12px}
+ .doctor-spotlight-city .doctor-spotlight h2{font-size:1.12rem}
+}
+
+.doctor-spotlight-jump{display:none}
+#featured-doctor-name{scroll-margin-top:100px}
+@media(max-width:760px){
+ .home-20261118 .hero-copy .doctor-spotlight-jump,.sp-khairpur-premium .sp-city-premium-hero-inner .doctor-spotlight-jump{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:.88rem;line-height:1.4;font-weight:750;color:#085c64;text-decoration:underline;text-underline-offset:3px;margin-block:0 12px}
+}

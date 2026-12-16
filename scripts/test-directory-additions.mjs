@@ -70,5 +70,18 @@ for(const page of ["khairpur","doctors/khairpur"]){
  assert.equal(list.numberOfItems,list.itemListElement.length);
  assert.equal(list.numberOfItems,(html.match(/data-khp-card /g)||[]).length);
  assert.equal(list.itemListElement.filter(x=>x.item.url===origin+profilePath).length,1);
+ assert.equal(list.itemListElement[0].item.url,origin+profilePath);
+ assert.equal(html.match(/data-khp-card data-khp-name="([^"]+)"/)[1],"Dr. Bakhtawar Bilal Soomro");
+ assert(html.includes('class="khp-card khp-card-featured"'));
+
+}
+for(const page of ["index.html","khairpur/index.html"]){
+ const html=text(page);
+ const spotlight=html.match(/<section class="doctor-spotlight".*?<\/section>/s)[0];
+ for(const href of [profilePath,watchPath,"https://slashcure.com/consultant-physicians/khairpur/dr-bakhtawar-bilal-soomro"]){
+  assert(spotlight.includes('href="'+href+'"'),page+" featured link "+href);
+ }
+ assert(spotlight.includes('src="/assets/dr-bakhtawar-bilal-soomro.jpg"'));
+ assert(html.includes('href="#featured-doctor-name"'));
 }
 console.log("PASS:",Object.keys(routes).length,"profiles, clinic and video labels, city and specialty links, unique destinations and canonical discovery files");
