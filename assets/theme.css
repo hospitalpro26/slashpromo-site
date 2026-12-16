@@ -387,3 +387,27 @@ body:not(.home-20261118) .site-footer h3{font-size:.875rem}
 @media(hover:hover){body:not(.home-20261118) main :is(.category-card,.spot-card):hover{border-color:#80b8b9;box-shadow:0 10px 28px #102e4610;transform:translateY(-2px)}}
 @media(max-width:600px){body:not(.home-20261118) .site-header .nav{min-height:68px}body:not(.home-20261118) main .sp-profile-links a{width:100%}body:not(.home-20261118) main .sp-profile-panel{padding:20px}}
 @media(prefers-reduced-motion:reduce){body:not(.home-20261118) main :is(.category-card,.spot-card,.sp-profile-links a){transition:none;transform:none!important}}
+
+/* Contrast regression repair: dark premium surfaces need explicit light foregrounds. */
+body:not(.home-20261118) .site-header .wordmark{color:#fff!important}
+body:not(.home-20261118) .site-header .wordmark .promo{color:#8ceada!important}
+body:not(.home-20261118) .site-header .wordmark .dotcom{color:#d5e6ed!important}
+body:not(.home-20261118) .site-header .navlinks a:not(.btn){color:#f0f7fa!important}
+body:not(.home-20261118) .site-header .navlinks a:not(.btn):is(:hover,[aria-current="page"]){color:#8ceada!important;text-decoration:underline;text-underline-offset:4px}
+body:not(.home-20261118) .site-header .navlinks .btn{background:#b9eee6!important;border-color:#b9eee6!important;color:#102e46!important}
+body:not(.home-20261118) main :is(.page-hero,.sp-profile-hero){color:#fff}
+body:not(.home-20261118) main :is(.page-hero,.sp-profile-hero) h1{color:#fff}
+body:not(.home-20261118) main :is(.page-hero,.sp-profile-hero) h1 :is(em,span){color:#a5f3e6}
+body:not(.home-20261118) main :is(.page-hero,.sp-profile-hero) :is(p,.sp-subtitle,.breadcrumbs,.sp-crumb){color:#e2f1f5}
+body:not(.home-20261118) main :is(.page-hero,.sp-profile-hero) :is(.breadcrumbs a,.sp-crumb a,.kicker,.sp-kicker,.eyebrow){color:#a5f3e6!important}
+body:not(.home-20261118) .site-footer .wordmark{color:#fff!important}
+body:not(.home-20261118) .site-footer .wordmark .promo{color:#8ceada!important}
+body:not(.home-20261118) .site-footer .wordmark .dotcom{color:#d5e6ed!important}
+.sp-city-directory-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sp-city-directory-grid .city-tile:nth-child(n){grid-column:auto;min-height:270px;color:#fff}
+.sp-city-directory-grid .city-tile:before{background:linear-gradient(180deg,#071b3040,#071b30e8),var(--city-bg)}
+.sp-city-directory-grid .city-tile :is(h3,p,.city-index,.linkhint){color:#fff}
+.sp-city-directory-grid .city-tile .sp-slashcure-wordmark{display:inline-block;background:#fff;padding:0 4px;border-radius:4px}
+@media(max-width:900px){.sp-city-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.sp-city-directory-grid{grid-template-columns:minmax(0,1fr)}.sp-city-directory-grid .city-tile:nth-child(n){min-height:210px}}
+@media(prefers-reduced-motion:reduce){.sp-city-directory-grid .city-tile{transition:none;transform:none!important}}
