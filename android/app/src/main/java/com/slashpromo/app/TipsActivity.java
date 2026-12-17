@@ -26,6 +26,21 @@ public final class TipsActivity extends BookApprovalActivity {
     private String mode = "menu", stationId = "";
     private int question;
     private ToacsCatalog catalog;
+    private final TipsQuiz quiz = new TipsQuiz(this);
+    void quizMode(String value, ToacsCategory selected) {
+        mode=value; category=selected; stationId="";
+    }
+    void openQuizSource(int station, int page) {
+        if (!allowed()) return;
+        try {
+            JSONObject source = stations().getJSONObject(station-1);
+            JSONArray pages = source.getJSONArray("originalPages");
+            for (int i=0;i<pages.length();i++) {
+                if (pages.getInt(i)==page) { original(source.put("originalStartPage",i)); return; }
+            }
+        } catch (Exception unavailable) { /* Original prints download separately. */ }
+        message("Download the original station pack to view this page.");
+    }
     private TipsOriginalReader original;
     private Bitmap scenarioBitmap;
     private final Handler progress = new Handler(Looper.getMainLooper());
@@ -61,7 +76,10 @@ public final class TipsActivity extends BookApprovalActivity {
     @Override void approved(String account, String token) {
         if (!requireExamAccess()) return;
         if (catalog == null) catalog = new ToacsCatalog(this);
-        if (category == null || "menu".equals(mode)) systems();
+        if ("mcqs".equals(mode)) quiz.menu();
+        else if ("quiz".equals(mode) && TipsQuizBank.Set.forCategory(category)!=null)
+            quiz.load(TipsQuizBank.Set.forCategory(category),false);
+        else if (category == null || "menu".equals(mode)) systems();
         else if ("download".equals(mode)) downloads();
         else if ("station".equals(mode)) {
             try {
@@ -87,6 +105,8 @@ public final class TipsActivity extends BookApprovalActivity {
         mode = "menu"; category = null; stationId = "";
         screen(book().title);
         OwnerUi.text(body, "Members need a personal one-time code and owner approval. Approved access covers all systems and is remembered on this device. Download each system for exam practice and original pages offline.", 16, OwnerUi.INK, false);
+        OwnerUi.button(body, "MCQs", true, quiz::menu);
+        OwnerUi.gap(body, 14);
         ToacsPackStore store = new ToacsPackStore(this);
         for (ToacsCategory item : ToacsCategory.values()) {
             if (!item.isTips()) continue;
@@ -120,6 +140,8 @@ public final class TipsActivity extends BookApprovalActivity {
         if (!new ToacsPackStore(this).hasInstalledFiles(category)) { downloads(); return; }
         mode = "system"; stationId = "";
         screen(category.tipsTitle() + " · TOACS at Your Tips");
+        TipsQuizBank.Set set=TipsQuizBank.Set.forCategory(category);
+        if (set!=null) OwnerUi.button(body, "MCQs · " + category.tipsTitle(), true, () -> quiz.select(set));
         OwnerUi.button(body, "Manage this system’s download", false, this::downloads);
         try {
             JSONArray items = stations();
@@ -278,7 +300,8 @@ public final class TipsActivity extends BookApprovalActivity {
 
     @Override void navigateUp() {
         if (approvedSession.isEmpty() || "menu".equals(mode)) { finish(); return; }
-        if ("station".equals(mode)) system(); else systems();
+        if ("quiz".equals(mode)) quiz.menu();
+        else if ("station".equals(mode)) system(); else systems();
     }
     @Override public void onBackPressed() { navigateUp(); }
     @Override void clearContent() {

@@ -39,6 +39,13 @@ final class OxfordClinicalOffline {
         String purpose = alias + ":" + edition.purpose + ":" + client.deviceId() + ":" + account;
         return seal ? MlcCrypto.encrypt(bytes,deviceKey(),purpose) : MlcCrypto.decrypt(bytes,deviceKey(),purpose);
     }
+    byte[] protectTipsQuiz(byte[] bytes, String account, String token, boolean seal, TipsQuizBank.Set edition) throws Exception {
+        if (!alias.equals(BookEdition.TIPS.alias) || !current(token).equals(account)
+                || !new OxfordClinicalOffline(context,client,BookEdition.EXAM).current(token).equals(account))
+            throw new SecurityException();
+        String purpose=alias + ":quiz:" + client.deviceId() + ":" + edition.key(account);
+        return seal ? MlcCrypto.encrypt(bytes,deviceKey(),purpose) : MlcCrypto.decrypt(bytes,deviceKey(),purpose);
+    }
     static OxfordClinicalOffline smartMonitor(Context context,AccountClient client){
         return new OxfordClinicalOffline(context,client,"slashview.smart.monitor.demo.v1","smart-monitor-demo-v1",24L*60*60*1000);
     }
