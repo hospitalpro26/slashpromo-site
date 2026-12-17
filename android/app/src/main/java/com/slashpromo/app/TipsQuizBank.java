@@ -1,0 +1,113 @@
+package com.slashpromo.app;
+
+import android.content.Context;
+import android.util.AtomicFile;
+import java.io.*;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.util.HashSet;
+import javax.net.ssl.HttpsURLConnection;
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+/** Only metadata ships in the APK. The web and Android readers use the same protected bytes. */
+final class TipsQuizBank {
+    enum Set {
+        NEURO(ToacsCategory.TIPS_NEUROLOGY, "neuro", 120, 54961, "c614d3e676e7c7cd7fa630988cdb807b10e36e1399524a01f7571cec2046cfcf"),
+        ID(ToacsCategory.TIPS_INFECTIOUS, "id", 114, 54527, "171c62626c9e3f5302a834e7362aa97edd54b7dc022ab2ea01554c0c2d5bfbb5"),
+        RENAL(ToacsCategory.TIPS_NEPHROLOGY, "renal", 100, 44671, "b9147f31590ae2e63bf862e5d60b5b03141d1c026b7cbd7bfadb7965b1a8a6df"),
+        EMERGENCY(ToacsCategory.TIPS_EMERGENCIES, "emergency", 120, 55685, "fceb94df053d111e7bfdc5ab8598127e58a257724b99c7ce31963f739287eddb");
+        final ToacsCategory category;
+        final String slug, sha;
+        final int count, bytes;
+        Set(ToacsCategory category, String slug, int count, int bytes, String sha) {
+            this.category=category; this.slug=slug; this.count=count; this.bytes=bytes; this.sha=sha;
+        }
+        static Set forCategory(ToacsCategory category) {
+            for (Set item : values()) if (category == item.category) return item;
+            return null;
+        }
+        String key(String account) {
+            if (!account.matches("[a-f0-9]{32}")) throw new SecurityException();
+            return "tips.quiz." + account + "." + slug + "." + sha;
+        }
+        AtomicFile file(Context context, String account) {
+            return new AtomicFile(new File(context.getNoBackupFilesDir(), key(account)));
+        }
+    }
+    private static final Object LOCK = new Object();
+    static final class Item {
+        final String stem, explanation, topic;
+        final String[] options = new String[4];
+        final int station, page, answer;
+        Item(JSONObject row, int stations) throws Exception {
+            stem=row.getString("q"); explanation=row.getString("e"); topic=row.getString("topic");
+            station=row.getInt("s"); page=row.getInt("p"); answer=row.getInt("a");
+            JSONArray optionsJson=row.getJSONArray("o");
+            if (optionsJson.length()!=4 || station<1 || station>stations || page<1 || answer<0 || answer>3
+                    || stem.trim().isEmpty() || explanation.trim().isEmpty() || topic.trim().isEmpty())
+                throw new IOException("Incomplete question");
+            HashSet<String> seen=new HashSet<>();
+            for (int i=0;i<4;i++) {
+                options[i]=optionsJson.getString(i).trim();
+                if (options[i].isEmpty() || !seen.add(options[i])) throw new IOException("Invalid option");
+            }
+        }
+    }
+    final Item[] items;
+    TipsQuizBank(byte[] bytes, Set set) throws Exception {
+        if (bytes.length!=set.bytes || !MlcCrypto.hex(MessageDigest.getInstance("SHA-256").digest(bytes)).equals(set.sha))
+            throw new IOException("Unexpected MCQ download");
+        JSONArray rows=new JSONArray(new String(bytes,StandardCharsets.UTF_8));
+        if (rows.length()!=set.count || set.count<100) throw new IOException("Incomplete system");
+        items=new Item[set.count];
+        for (int i=0;i<items.length;i++) items[i]=new Item(rows.getJSONObject(i),set.category.bundledStationCount);
+    }
+    interface Progress { void percent(int n); }
+    static TipsQuizBank open(Context context, AccountClient client, String account, String token, Set set,
+                             boolean download, Progress progress) throws Exception {
+        OxfordClinicalOffline access=new OxfordClinicalOffline(context,client,BookEdition.TIPS);
+        if (!account.equals(access.current(token)) ||
+                !account.equals(new OxfordClinicalOffline(context,client,BookEdition.EXAM).current(token)))
+            throw new SecurityException();
+        AtomicFile file=set.file(context,account);
+        byte[] plain;
+        if (download) {
+            String device=client.deviceId();
+            if (!token.matches("[a-f0-9]{64}") || !device.matches("[a-f0-9]{64}")) throw new SecurityException();
+            URL url=new URL("https://app.slashview.workers.dev/material/tips-mcqs/"+set.slug);
+            HttpsURLConnection c=(HttpsURLConnection)url.openConnection();
+            try {
+                c.setInstanceFollowRedirects(false); c.setUseCaches(false);
+                c.setConnectTimeout(12000); c.setReadTimeout(30000);
+                c.setRequestProperty("Accept-Encoding","identity");
+                c.setRequestProperty("X-Slashview","web-1");
+                c.setRequestProperty("Cookie","__Host-svsession="+token+"; __Host-svdevice="+device);
+                int status=c.getResponseCode();
+                if (status==401 || status==403) throw new SecurityException();
+                if (status!=200) throw new IOException("Unavailable");
+                try (InputStream in=c.getInputStream(); ByteArrayOutputStream out=new ByteArrayOutputStream(set.bytes)) {
+                    byte[] block=new byte[4096]; int n;
+                    while ((n=in.read(block))!=-1) {
+                        if (out.size()+n>set.bytes || Thread.currentThread().isInterrupted()) throw new IOException();
+                        out.write(block,0,n); progress.percent(out.size()*100/set.bytes);
+                    }
+                    plain=out.toByteArray();
+                }
+            } finally { c.disconnect(); }
+        } else {
+            byte[] ciphertext;
+            synchronized (LOCK) { ciphertext=MlcAuthorization.readBounded(file,set.bytes+1024); }
+            plain=access.protectTipsQuiz(ciphertext,account,token,false,set);
+        }
+        try {
+            TipsQuizBank bank=new TipsQuizBank(plain,set);
+            if (download) {
+                byte[] protectedData=access.protectTipsQuiz(plain,account,token,true,set);
+                synchronized (LOCK) { MlcAuthorization.write(file,protectedData); }
+            }
+            return bank;
+        } finally { MlcCrypto.wipe(plain); }
+    }
+}

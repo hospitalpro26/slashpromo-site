@@ -183,6 +183,57 @@ public class TipsActivityTest {
                 .getString("study.legacy.bookmarks", ""));
     }
 
+    @Test public void quizMenuHasFourDownloadsOnlyWithBothGrants() throws Exception {
+        open(null);
+        assertNull(text(root(),"MCQs"));
+        grant(); activity.refresh(); activity.navigateUp();
+        assertNotNull(text(root(),"MCQs"));
+        text(root(),"MCQs").performClick();
+        assertNotNull(text(root(),"Choose a system"));
+        assertEquals(4,TipsQuizBank.Set.values().length);
+        for (TipsQuizBank.Set set : TipsQuizBank.Set.values()) {
+            assertTrue(set.count>=100);
+            assertTrue(set.sha.matches("[a-f0-9]{64}"));
+            assertNotNull(text(root(),set.category.tipsTitle()));
+            assertThrows(java.io.IOException.class,()->new TipsQuizBank(new byte[1],set));
+        }
+        assertNotNull(text(root(),"Download MCQs"));
+        ExamAccess.revoke(activity);activity.refresh();
+        assertNull(text(root(),"Download MCQs"));
+        assertNull(text(root(),"MCQs"));
+    }
+    @Test public void quizChoicesRevealSourceOnlyAfterAnswerAndRememberMisses() throws Exception {
+        grant();open(null);
+        TipsQuizBank.Set set=TipsQuizBank.Set.RENAL;
+        activity.getSharedPreferences(set.key(BookOfflineAccessTest.ACCOUNT),0).edit().clear().commit();
+        JSONObject row=new JSONObject().put("q","Synthetic quiz question").put("topic","Hidden topic")
+                .put("o",new JSONArray().put("Alpha").put("Beta").put("Gamma").put("Delta"))
+                .put("s",1).put("p",1).put("a",2).put("e","Synthetic reasoning");
+        TipsQuizBank.Item item=new TipsQuizBank.Item(row,6);
+        TipsQuiz quiz=new TipsQuiz(activity);
+        TipsQuiz.Practice practice=quiz.new Practice(set,new TipsQuizBank.Item[]{item});
+        practice.summary();
+        text(root(),"Start practice").performClick();
+        assertNull(text(root(),"Synthetic reasoning"));
+        assertNull(text(root(),"Hidden topic · Station 1 · PDF p. 1"));
+        text(root(),"B    Beta").performClick();
+        assertNotNull(text(root(),"Correct answer · C"));
+        assertNotNull(text(root(),"Synthetic reasoning"));
+        assertNotNull(text(root(),"Hidden topic · Station 1 · PDF p. 1"));
+        text(root(),"Save question").performClick();
+        text(root(),"Results").performClick();
+        assertNotNull(text(root(),"Saved questions · 1"));
+        text(root(),"Review missed · 1").performClick();
+        text(root(),"Try again").performClick();
+        assertNull(text(root(),"Synthetic reasoning"));
+        text(root(),"C    Gamma").performClick();
+        text(root(),"Results").performClick();
+        assertNotNull(text(root(),"1 correct · 0 missed · 1 saved"));
+        assertNull(text(root(),"Review missed · 1"));
+        ExamAccess.revoke(activity);activity.refresh();
+        assertNull(text(root(),"Resume practice"));
+    }
+
     private void fixture() throws Exception { fixture(1); }
 
     private void fixture(int count) throws Exception {
