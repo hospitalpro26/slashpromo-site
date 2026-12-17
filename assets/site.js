@@ -442,3 +442,21 @@ import("/assets/cross-profile-links.js?v=20261109-patient3").catch(()=>{});
 })();
 
 /* End video navigation */
+
+/* Sindh Rescue 1122 */
+;(() => {
+  const city = /(?:^|\/)(?:sukkur|karachi|hyderabad|khairpur|shikarpur|ghotki|pano-aqil|ratodero|larkana|badin|thatta|nawabshah|mirpur-khas|mirpurkhas|jacobabad|dadu|sindh)(?:\/|-|$)/i;
+  const emergency = /\bemergenc(?:y|ies)\b|\bambulance\b|\burgent medical (?:help|attention|care)\b|ایمرجنسی|ہنگامی|ایمبولینس/i;
+  const main = document.querySelector('main, article, #main');
+  if (!main || !city.test(location.pathname) || main.querySelector('a[href="tel:1122"]')) return;
+  const trigger = [...main.querySelectorAll('h1,h2,h3,h4,p,li,summary,td,dd,blockquote,strong,span')]
+    .find(el => !el.closest('footer,nav,template,script,style,[hidden]') && emergency.test(el.textContent));
+  if (!trigger) return;
+  const notice = document.createElement('aside');
+  notice.setAttribute('aria-label','Sindh Emergency Rescue Service');
+  notice.style.cssText='margin:16px auto;padding:14px;max-width:760px;background:#fff4f3;border:1px solid #eeaaa6;border-radius:14px;text-align:center;color:#721812;grid-column:1/-1';
+  notice.innerHTML = '<a href="tel:1122" style="display:inline-block;background:#a51520;color:white;padding:12px 18px;border-radius:9px;font:bold 17px/1.45 system-ui;text-decoration:underline">Call 1122 in case of emergency</a><div lang="ur" dir="rtl" style="font-size:18px;line-height:2;color:#721812">سندھ میں ہنگامی صورتِ حال میں 1122 پر کال کریں۔</div>';
+  const title = main.querySelector('h1');
+  if (title && !title.closest('a,button,details,[hidden]')) title.after(notice);
+  else main.prepend(notice);
+})();
