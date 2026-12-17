@@ -69,7 +69,33 @@ HEADER=f'''<a href="#main" class="skip">Skip to content</a>
 FOOTER='''<footer><div class="wrap"><b>SlashPromo</b> · Videos by <a href="https://www.youtube.com/@Slashcure">Slashcure</a>
 <p>These videos provide general information. For personal advice, speak with a qualified clinician. Confirm current OPD hours on Slashcure before visiting.</p>
 <a href="/privacy/">Privacy</a> &nbsp; <a href="/editorial-policy/">Editorial policy</a> &nbsp; <a href="/contact/">Contact</a></div></footer>'''
+SINDH_EMERGENCY_STYLE = '''<style>
+.sindh-emergency{padding:12px 16px;margin:0 0 16px;background:#fff4f2;border:1px solid #a22120;border-radius:12px;color:#571513}
+.sindh-emergency a{display:inline-flex;align-items:center;min-height:44px;margin:4px 0;padding:6px 14px;border-radius:8px;background:#9f201e;color:#fff;font-weight:700;text-decoration:underline}
+.sindh-emergency p+p{margin-top:4px}
+</style>
+'''
+SINDH_EMERGENCY_INTROS = {
+    'heart-attack-signs-in-urdu': '''<p><strong>Suspect a heart attack? Don’t wait to watch the video.</strong></p>
+<p lang="ur" dir="rtl"><strong>دل کے دورے کا شک ہے؟ ویڈیو دیکھنے کا انتظار نہ کریں۔</strong></p>
+''',
+    'heartburn-acid-reflux-in-urdu': '''<p><strong>New chest pressure or suspected heart attack? Call an ambulance immediately.</strong></p>
+<p lang="ur" dir="rtl"><strong>سینے میں نیا دباؤ ہو یا دل کے دورے کا شک ہو؟ فوراً ایمبولینس بلائیں۔</strong></p>
+''',
+}
+def sindh_emergency_notice(slug):
+    intro = SINDH_EMERGENCY_INTROS.get(slug)
+    if not intro:
+        return ''
+    return '''<aside class="sindh-emergency" aria-label="Emergency ambulance guidance">
+''' + intro + '''<a href="tel:1122">In Sindh, call 1122 <span lang="ur" dir="rtl">&nbsp;|&nbsp; سندھ میں 1122 پر کال کریں</span></a>
+<p>Outside Sindh, call your local emergency service.</p>
+<p lang="ur" dir="rtl">سندھ سے باہر اپنے مقامی ایمرجنسی نمبر پر کال کریں۔</p>
+</aside>
+'''
+
 def document(title,desc,url,hero,body,schema,webpage=None):
+    emergency_style = SINDH_EMERGENCY_STYLE if url.removeprefix('/videos/').rstrip('/') in SINDH_EMERGENCY_INTROS else ''
     title=e(title+' | SlashPromo')
     trail=[('Home','/'),('Video gallery','/videos/')]
     if url!='/videos/': trail.append((schema['name'],url))
@@ -83,7 +109,7 @@ def document(title,desc,url,hero,body,schema,webpage=None):
 <meta property="og:type" content="{'website' if url=='/videos/' else 'video.other'}"><meta property="og:image" content="{BASE+cover(hero)}">
 <meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="{STYLE}">
 {ld(schema)}{ld(breadcrumbs)}{ld(webpage) if webpage else ''}
-</head><body>{HEADER}<main class="wrap" id="main">{body}</main>{FOOTER}<script defer src="{SCRIPT}"></script><script defer src="/assets/health-guide-referral-analytics.js"></script></body></html>'''
+{emergency_style}</head><body>{HEADER}<main class="wrap" id="main">{body}</main>{FOOTER}<script defer src="{SCRIPT}"></script><script defer src="/assets/health-guide-referral-analytics.js"></script></body></html>'''
 
 def card(p,related=False):
     v=p['videos'][0]
@@ -146,7 +172,7 @@ def detail(p):
     more=sorted((q for q in pages if q!=p),key=rank,reverse=True)[:4]
     guide=questions.guide(p)
     body=f'''<div class="watch-nav"><a href="/videos/" class="back">← All videos</a><a href="#questions">Questions and answers ↓</a></div>
-<article class="watch {'vertical' if p['short'] else ''}">{media}
+{sindh_emergency_notice(p['slug'])}<article class="watch {'vertical' if p['short'] else ''}">{media}
 <div class="info"><div class="meta">{e(p['category'])} &nbsp; / &nbsp; {e(' · '.join(filter(None,[p['topic'],p['city']])))}</div>
 <h1>{e(p["title"])}</h1><small>Slashcure &nbsp; · &nbsp; <time datetime="{v['date']}">{published}</time>{time_text(v)}</small>
 <p>{e(p['description'])}</p><p lang="ur" dir="rtl">{e(p['urdu'])}</p>
