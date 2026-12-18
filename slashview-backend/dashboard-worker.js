@@ -4115,7 +4115,11 @@ async function oxfordClinical(req, env, account, isOwner, helpers, slug) {
   if (url.search || !treatmentSystems.includes(system)) return json({error:'Unknown treatment system.'},404);
   const treatment=state.policy.treatment;
   if (!treatment.enabled || !treatment[system]) return json({error:'This treatment system is restricted.'},403);
-  const pack=await db.prepare('SELECT edition,cards FROM treatment_packs WHERE system=?').bind(system).first();
+  // Build 166 can read at most 256 KiB. Negotiate the larger study edition
+  // only after checking the original member and system permissions.
+  const study=req.headers.get('X-Slashview-Study')==='2';
+  const findPack=key=>db.prepare('SELECT edition,cards FROM treatment_packs WHERE system=?').bind(key).first();
+  const pack=(study && await findPack(system+'-study2')) || await findPack(system);
   if(!pack) return json({error:'Study cards are temporarily unavailable.'},503);
   return json({system,edition:pack.edition,cards:JSON.parse(pack.cards)});
  }

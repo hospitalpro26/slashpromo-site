@@ -75,8 +75,8 @@ final class TreatmentSearch {
             for (String alias : aliases) words.append(' ').append(alias);
             headings = words.toString();
             nameWords = headings.split(" ");
-            treatment = fields(row, "first", "immediate", "alternative");
-            reference = fields(row, "compare", "avoid", "overview", "mnemonic", "pearl");
+            treatment = fields(row, "core", "first", "immediate", "alternative", "regimen", "special", "update");
+            reference = fields(row, "compare", "avoid", "overview", "mnemonic", "pearl", "cue", "caution", "viva", "answer");
         }
 
         private static String fields(JSONObject row, String... fields) {

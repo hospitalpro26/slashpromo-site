@@ -16,7 +16,7 @@ final class TreatmentShelf {
         boolean outdated = false;
         for (JSONObject row : cards.values()) {
             if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
-            if ("neurology".equals(slug) && !row.has("category")) outdated = true;
+            if (!row.has("core")) outdated = true;
             entries.add(new TreatmentSearch.Entry(slug, row));
         }
         legacy = outdated;

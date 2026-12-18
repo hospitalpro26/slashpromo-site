@@ -72,6 +72,19 @@ final class TreatmentStore {
                 for (int a = 0; a < aliases.length(); a++)
                     if (!(aliases.opt(a) instanceof String)) throw new IllegalArgumentException();
             }
+            // Keep older, authenticated offline packs readable until they can be updated.
+            if (row.has("core")) {
+                for (String key : new String[]{"core", "cue", "caution", "special", "viva", "answer"})
+                    if (!(row.opt(key) instanceof String) || row.getString(key).trim().isEmpty())
+                        throw new IllegalArgumentException("Incomplete study card");
+            }
+            for (String key : new String[]{"update", "regimen"})
+                if (row.has(key) && !(row.opt(key) instanceof String)) throw new IllegalArgumentException();
+            if (row.has("pairs")) {
+                JSONArray links = row.getJSONArray("pairs");
+                for (int n = 0; n < links.length(); n++)
+                    if (!(links.opt(n) instanceof String)) throw new IllegalArgumentException();
+            }
             row.getJSONArray("related");
             row.getJSONArray("sources");
         }

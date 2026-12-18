@@ -349,6 +349,65 @@ public class ExamAccessTest {
         } finally { controller.pause().stop().destroy(); }
     }
 
+    @Test public void treatmentDailyReviewHidesAnswersStoresGradesAndHonorsRevocation() throws Exception {
+        JSONObject permission = new JSONObject().put("enabled",true).put("neurology",true)
+                .put("cardiology",false).put("originalPdf",false);
+        ExamAccessTestSupport.grant(context,ACCOUNT,SESSION,
+                ExamAccessTestSupport.policy(1,false,false).put("treatment",permission));
+        org.json.JSONArray rows = new org.json.JSONArray();
+        for (int i = 0; i < 3; i++) {
+            JSONObject card = new JSONObject().put("id","trial-"+i).put("name","Trial condition "+i)
+                    .put("page",i+1).put("category","Fixtures")
+                    .put("related",new org.json.JSONArray()).put("sources",new org.json.JSONArray())
+                    .put("pairs",new org.json.JSONArray().put("trial-"+((i+1)%3)).put("trial-"+((i+2)%3)));
+            for (String key : new String[]{"overview","immediate","first","alternative","mnemonic","compare",
+                    "avoid","pearl","core","cue","caution","special","viva","answer","regimen","update"})
+                card.put(key, "Fixture "+key+" "+i);
+            rows.put(card);
+        }
+        TreatmentStore local = new TreatmentStore(context, ACCOUNT, SESSION,"neurology");
+        local.save(new JSONObject().put("edition","CMDT 2026").put("system","neurology").put("cards",rows),false);
+        local.save(new JSONObject().put("note.trial-1","Private example").put("mark.trial-1",true),true);
+        ActivityController<TreatmentActivity> controller = Robolectric.buildActivity(TreatmentActivity.class)
+                .create().start().resume();
+        try {
+            TreatmentActivity reader = controller.get();
+            awaitUi(() -> text(reader.root).contains("3 conditions"));
+            button(reader.root,"Treatment table").performClick();
+            assertTrue(text(reader.root).contains("Fixture core 0"));
+            button(reader.root,"Daily review").performClick();
+            button(reader.root,"Start review").performClick();
+            assertTrue(text(reader.root).contains("Fixture viva"));
+            assertFalse(text(reader.root).contains("Fixture answer"));
+            assertFalse(text(reader.root).contains("Private example"));
+            button(reader.root,"Reveal answer").performClick();
+            assertTrue(text(reader.root).contains("Fixture answer"));
+            button(reader.root,"Good · 7 days").performClick();
+            awaitUi(() -> button(reader.root,"Reveal answer") != null && !reader.busy);
+            JSONObject study = local.read(true);
+            assertTrue(study.getBoolean("mark.trial-1"));
+            assertEquals("Private example", study.getString("note.trial-1"));
+            assertEquals(3,study.length());
+            assertFalse(text(reader.root).contains("Fixture answer"));
+            button(reader.root,"30 sec").performClick();
+            assertTrue(text(reader.root).contains("Fixture caution"));
+            button(reader.root,"Clinical").performClick();
+            assertTrue(text(reader.root).contains("Fixture regimen"));
+            assertTrue(text(reader.root).contains("Fixture update"));
+            assertNull(button(reader.root,"Open original CMDT PDF"));
+            button(reader.root,"Compare").performClick();
+            assertNotNull(button(reader.root,"Suggested group"));
+            for (int i=0;i<3;i++) assertTrue(text(reader.root).contains("Fixture cue "+i));
+            button(reader.root,"Exam").performClick();
+            ExamAccessTestSupport.grant(context,ACCOUNT,SESSION,
+                    ExamAccessTestSupport.policy(2,false,false).put("treatment",permission.put("enabled",false)));
+            button(reader.root,"Reveal answer").performClick();
+            awaitUi(() -> text(reader.root).contains("restricted treatment access"));
+            assertFalse(text(reader.root).contains("Fixture answer"));
+            assertEquals(0,Transport.bookRequests);
+        } finally { controller.pause().stop().destroy(); }
+    }
+
     @Test public void blockedReaderRejectsCachedContentAndHasNoPasswordForm() throws Exception {
         grantBoth(); ExamAccessTestSupport.restrict(context,"davidson-24");
         ActivityController<Reader> controller=openReader();

@@ -134,6 +134,7 @@ final class AccountClient {
   try{
    c.setInstanceFollowRedirects(false);c.setConnectTimeout(10000);c.setReadTimeout(15000);c.setUseCaches(false);
    c.setRequestProperty("Accept","application/json");
+   if(treatmentPath)c.setRequestProperty("X-Slashview-Study","2");
    if(oxfordClinicalPath || shortCasePath || longCasePath){
     c.setRequestProperty("X-Slashview-Exam","2");
     c.setRequestProperty("X-Slashview-Treatment","1");
