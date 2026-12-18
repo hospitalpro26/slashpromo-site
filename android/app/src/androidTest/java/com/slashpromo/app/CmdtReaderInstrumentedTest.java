@@ -37,12 +37,7 @@ public class CmdtReaderInstrumentedTest {
             ShortCaseOfflineInstrumentedTest.shell("cmd connectivity airplane-mode enable");
             ShortCaseOfflineInstrumentedTest.awaitAirplaneNetworkShutdown((ConnectivityManager)context.getSystemService(Context.CONNECTIVITY_SERVICE));
             client.saveSession(TOKEN);
-            new OxfordClinicalOffline(context,client,BookEdition.EXAM).accept(ACCOUNT,1,TOKEN);
-            OxfordClinicalOffline oxford=new OxfordClinicalOffline(context,client);
-            OxfordClinicalOffline cmdt=new OxfordClinicalOffline(context,client,BookEdition.CMDT);
-            cmdt.revoke();oxford.accept(ACCOUNT,1,TOKEN);
-            try{cmdt.current(TOKEN);fail("Oxford must not authorize CMDT");}catch(Exception expected){}
-            cmdt.accept(ACCOUNT,1,TOKEN);
+            ExamDeviceGrant.allow(context,client,ACCOUNT,TOKEN,0);
             assertTrue(dir.mkdirs()||dir.isDirectory());
             createBook(dir);
             try(SQLiteDatabase db=CmdtBook.open(dir)){
@@ -64,6 +59,16 @@ public class CmdtReaderInstrumentedTest {
             for(CmdtMcqBank.Subject subject:added)
                 CmdtMcqBank.install(context,ACCOUNT,subject,quizFixture(subject));
             assertNull(CmdtMcqBank.load(context,"f123456789abcdef0123456789abcdef"));
+            ExamDeviceGrant.allow(context,client,ACCOUNT,TOKEN,1,BookEdition.CMDT.slug);
+            assertTrue(ExamPolicy.allowed(context,BookEdition.OXFORD.slug,ACCOUNT));
+            try(ActivityScenario<CmdtActivity> locked=ActivityScenario.launch(CmdtActivity.class)){
+                await(locked,"Check section access");
+                locked.onActivity(a->{
+                    assertNull(field(a.body));assertNull(find(a.body,"Cardiovascular MCQs"));
+                    assertNull(find(a.body,"Browse by system"));assertFalse(hasPage(a.body));
+                });
+            }
+            ExamDeviceGrant.allow(context,client,ACCOUNT,TOKEN,2);
             try(ActivityScenario<CmdtActivity> app=ActivityScenario.launch(CmdtActivity.class)){
                 app.onActivity(a->a.getPreferences(0).edit().remove("cmdt."+ACCOUNT+".mcq.cardio.v1.answer.0").apply());
                 tap(app,"Cardiovascular MCQs");tap(app,"Synthetic set 1");await(app,"Synthetic item 1");
@@ -135,7 +140,7 @@ public class CmdtReaderInstrumentedTest {
                 assertTrue(StudyTransfer.pending(context,StudyTransfer.Kind.CMDT,ACCOUNT));
             }finally{StudyTransfer.cancel(context,StudyTransfer.Kind.CMDT,ACCOUNT);}
             client.clearSession();
-            try{cmdt.current(TOKEN);fail("Sign-out must invalidate CMDT");}catch(Exception expected){}
+            assertFalse("Sign-out must invalidate CMDT",ExamPolicy.allowed(context,BookEdition.CMDT.slug,ACCOUNT));
         }finally{
             client.clearSession();
             for(File f:dir.listFiles()==null?new File[0]:dir.listFiles())f.delete();
@@ -143,7 +148,7 @@ public class CmdtReaderInstrumentedTest {
             if(airplane==0)ShortCaseOfflineInstrumentedTest.shell("cmd connectivity airplane-mode disable");
         }
     }
-    @Test public void davidsonRequiresItsOwnApprovalBeforeOpeningInstalledPages()throws Exception{
+    @Test public void davidsonBanBlocksInstalledPagesWithoutLockingCmdt()throws Exception{
         Context context=InstrumentationRegistry.getInstrumentation().getTargetContext();
         AccountClient client=new AccountClient(context);
         File dir=DavidsonBook.directory(context,ACCOUNT);
@@ -152,8 +157,7 @@ public class CmdtReaderInstrumentedTest {
             ShortCaseOfflineInstrumentedTest.shell("cmd connectivity airplane-mode enable");
             ShortCaseOfflineInstrumentedTest.awaitAirplaneNetworkShutdown((ConnectivityManager)context.getSystemService(Context.CONNECTIVITY_SERVICE));
             client.saveSession(TOKEN);
-            new OxfordClinicalOffline(context,client,BookEdition.EXAM).accept(ACCOUNT,1,TOKEN);
-            new OxfordClinicalOffline(context,client,BookEdition.CMDT).accept(ACCOUNT,1,TOKEN);
+            ExamDeviceGrant.allow(context,client,ACCOUNT,TOKEN,0);
             assertTrue(dir.mkdirs()||dir.isDirectory());createDavidsonBook(dir);
             assertTrue("Complete synthetic Davidson download passes the real readiness check",DavidsonOfflineState.isInstalled(dir));
             try(android.os.ParcelFileDescriptor fd=android.os.ParcelFileDescriptor.open(new File(dir,"original.pdf"),android.os.ParcelFileDescriptor.MODE_READ_ONLY);
@@ -162,14 +166,13 @@ public class CmdtReaderInstrumentedTest {
             }
             android.content.Intent intent=new android.content.Intent(context,DavidsonActivity.class).putExtra("query","COPD")
                     .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
-            OxfordClinicalOffline grant=new OxfordClinicalOffline(context,client,BookEdition.DAVIDSON);
-            grant.revoke();
+            ExamDeviceGrant.allow(context,client,ACCOUNT,TOKEN,1,BookEdition.DAVIDSON.slug);
             try(ActivityScenario<DavidsonActivity> locked=ActivityScenario.launch(intent)){
                 assertDavidsonOfflineLocked(locked);
             }
-            assertTrue("Missing approval must keep the downloaded files",DavidsonOfflineState.isInstalled(dir));
-            assertEquals(ACCOUNT,new OxfordClinicalOffline(context,client,BookEdition.CMDT).current(TOKEN));
-            grant.accept(ACCOUNT,1,TOKEN);
+            assertTrue("Section bans must keep the downloaded files",DavidsonOfflineState.isInstalled(dir));
+            assertTrue(ExamPolicy.allowed(context,BookEdition.CMDT.slug,ACCOUNT));
+            ExamDeviceGrant.allow(context,client,ACCOUNT,TOKEN,2);
             try(ActivityScenario<DavidsonActivity> app=ActivityScenario.launch(intent)){
                 tap(app,"Chronic obstructive pulmonary disease");
                 await(app,"Right column");tap(app,"Left column");
@@ -182,11 +185,11 @@ public class CmdtReaderInstrumentedTest {
                 tap(app,"Page text");await(app,"Pulmonary Disorders");
                 app.recreate();await(app,"Pulmonary Disorders");
             }
-            grant.revoke();
+            ExamDeviceGrant.allow(context,client,ACCOUNT,TOKEN,3,BookEdition.DAVIDSON.slug);
             try(ActivityScenario<DavidsonActivity> lockedAgain=ActivityScenario.launch(intent)){
                 assertDavidsonOfflineLocked(lockedAgain);
             }
-            assertTrue("Revoking the local grant must not delete the downloaded files",DavidsonOfflineState.isInstalled(dir));
+            assertTrue("A restored ban must keep the downloaded files",DavidsonOfflineState.isInstalled(dir));
         }finally{
             client.clearSession();CmdtBook.discard(dir);
             if(airplane==0)ShortCaseOfflineInstrumentedTest.shell("cmd connectivity airplane-mode disable");
@@ -274,15 +277,15 @@ public class CmdtReaderInstrumentedTest {
         }finally{pdf.close();}
     }
     private static void assertDavidsonOfflineLocked(ActivityScenario<DavidsonActivity> app){
-        await(app,"Check offline access");
+        await(app,"Check section access");
         app.onActivity(a->{
-            assertTrue(a.notice.getText().toString().startsWith("Connect once to confirm or renew offline access"));
+            assertTrue(a.notice.getText().toString().contains("restricted this section"));
             assertEquals("",a.approvedAccount);assertEquals("",a.approvedSession);
-            assertNull("An offline check must not ask for a replacement one-time code",field(a.body));
-            assertNull(find(a.body,"Enter your personal one-time code"));
+            assertNull("A blocked book must not prompt for a code",field(a.body));
+            assertNull(find(a.body,"Unlock Exam Preparation"));
             assertNull(find(a.body,"Search the whole book"));
             assertNull(find(a.body,"Chronic obstructive pulmonary disease"));
-            assertFalse("A separate book's grant must not expose original pages",hasPage(a.body));
+            assertFalse("A blocked section must not expose original pages",hasPage(a.body));
         });
     }
     private static TextView find(View v,String text){

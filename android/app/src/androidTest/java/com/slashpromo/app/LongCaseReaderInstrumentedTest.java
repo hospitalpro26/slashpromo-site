@@ -58,8 +58,7 @@ public class LongCaseReaderInstrumentedTest {
             ShortCaseOfflineInstrumentedTest.awaitAirplaneNetworkShutdown(
                     (ConnectivityManager) context.getSystemService(Context.CONNECTIVITY_SERVICE));
             client.saveSession(TOKEN);
-            new OxfordClinicalOffline(context,client,BookEdition.EXAM).accept(ACCOUNT,1,TOKEN);
-            new LongCaseOffline(context, client).accept(ACCOUNT, 3, TOKEN);
+            ExamDeviceGrant.allow(context, client, ACCOUNT, TOKEN, 0);
             if (imported.exists()) assertTrue(imported.delete());
 
             try (ActivityScenario<LongCaseBookActivity> reader = ActivityScenario.launch(LongCaseBookActivity.class)) {
@@ -165,9 +164,8 @@ public class LongCaseReaderInstrumentedTest {
             ShortCaseOfflineInstrumentedTest.shell("cmd connectivity airplane-mode enable");
             ShortCaseOfflineInstrumentedTest.awaitAirplaneNetworkShutdown((ConnectivityManager)context.getSystemService(Context.CONNECTIVITY_SERVICE));
             client.saveSession(TOKEN);
-            new OxfordClinicalOffline(context,client,BookEdition.EXAM).accept(ACCOUNT,1,TOKEN);
+            ExamDeviceGrant.allow(context, client, ACCOUNT, TOKEN, 0);
             LongCaseOffline offline=new LongCaseOffline(context,client);
-            offline.accept(ACCOUNT,3,TOKEN);
             java.lang.reflect.Field names=LongCaseBookActivity.class.getDeclaredField("CASES");
             names.setAccessible(true);
             String[] titles=(String[])names.get(null);
@@ -266,14 +264,32 @@ public class LongCaseReaderInstrumentedTest {
                 click(reader,"Read case and examiner questions");
                 awaitText(reader,"Synthetic nephrology question?");
             }
-            offline.revoke();
+            ExamDeviceGrant.allow(context,client,ACCOUNT,TOKEN,1,"long-cases");
+            assertTrue(ExamAccess.approved(context));
+            assertTrue(ExamPolicy.allowed(context,"short-cases"));
+            try(ActivityScenario<LongCaseBookActivity> blocked=ActivityScenario.launch(LongCaseBookActivity.class)){
+                awaitText(blocked,"Check section access");
+                blocked.onActivity(a->{
+                    assertNull(findText(a.body,"Respiratory System"));
+                    assertNull(findText(a.body,"Import original Long Cases PDF"));
+                    assertNull(findSearchField(a.body));
+                });
+            }
             for(String id:newSystems){
                 try{offline.readStudy(ACCOUNT,TOKEN,id);fail("Revoked approval opened "+id);}
                 catch(Exception expected){}
             }
             try {offline.readStudy(ACCOUNT,TOKEN,"cardiovascular");fail("Revocation must lock both collections");}
             catch(Exception expected) { }
-            try {offline.readStudy(ACCOUNT,TOKEN);fail("Revoked approval must not open the cache");}
+            try {offline.readStudy(ACCOUNT,TOKEN);fail("Section block must prevent offline reads");}
+            catch(SecurityException expected) { }
+            assertTrue(downloaded.isFile());
+            assertTrue(cardioDownloaded.isFile());
+            ExamDeviceGrant.allow(context,client,ACCOUNT,TOKEN,2);
+            assertEquals("respiratory",offline.readStudy(ACCOUNT,TOKEN).getString("system"));
+            assertEquals("cardiovascular",offline.readStudy(ACCOUNT,TOKEN,"cardiovascular").getString("system"));
+            ExamAccess.revoke(context);
+            try {offline.readStudy(ACCOUNT,TOKEN);fail("Revoking exam access must lock the cache");}
             catch(Exception expected) { }
         }finally{
             client.clearSession();

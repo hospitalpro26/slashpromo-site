@@ -38,13 +38,11 @@ public class DavidsonEndocrinologyInstrumentedTest {
         AccountClient client=new AccountClient(context);
         File directory=DavidsonBook.directory(context,ACCOUNT);
         int airplane=Settings.Global.getInt(context.getContentResolver(),Settings.Global.AIRPLANE_MODE_ON,0);
-        OxfordClinicalOffline grant=new OxfordClinicalOffline(context,client,BookEdition.DAVIDSON);
         try{
             ShortCaseOfflineInstrumentedTest.shell("cmd connectivity airplane-mode enable");
             ShortCaseOfflineInstrumentedTest.awaitAirplaneNetworkShutdown((ConnectivityManager)context.getSystemService(Context.CONNECTIVITY_SERVICE));
             client.saveSession(TOKEN);
-            new OxfordClinicalOffline(context,client,BookEdition.EXAM).accept(ACCOUNT,1,TOKEN);
-            grant.revoke();
+            ExamDeviceGrant.allow(context,client,ACCOUNT,TOKEN,0);
             DavidsonEndocrinology.Catalog catalog=DavidsonEndocrinology.load(context);
             DavidsonEndocrinology.Topic thyrotoxicosis=null;
             for(DavidsonEndocrinology.Topic topic:catalog.search("thyrotoxicosis",""))
@@ -60,11 +58,14 @@ public class DavidsonEndocrinologyInstrumentedTest {
             assertNotNull("Thyrotoxicosis must have readable source text",textSection);
             createFixture(directory,catalog,thyrotoxicosis);
             assertTrue(DavidsonOfflineState.isInstalled(directory));
+            ExamDeviceGrant.allow(context,client,ACCOUNT,TOKEN,1,BookEdition.DAVIDSON.slug);
+            assertTrue(ExamPolicy.allowed(context,BookEdition.OXFORD.slug,ACCOUNT));
             try(ActivityScenario<DavidsonActivity> locked=ActivityScenario.launch(DavidsonActivity.class)){
-                await(locked,"Check offline access");
+                await(locked,"Check section access");
+                locked.onActivity(a->assertNull(field(a.body)));
                 locked.onActivity(a->{assertNull(find(a.body,"Endocrinology"));assertNull(find(a.body,"Thyrotoxicosis"));});
             }
-            grant.accept(ACCOUNT,1,TOKEN);
+            ExamDeviceGrant.allow(context,client,ACCOUNT,TOKEN,2);
             try(ActivityScenario<DavidsonActivity> app=ActivityScenario.launch(DavidsonActivity.class)){
                 tap(app,"Endocrinology");tap(app,"The thyroid gland");tap(app,"Thyrotoxicosis");
                 if(!thyrotoxicosis.sections.get(0).id.equals(textSection.id))tap(app,textSection.title);
@@ -105,13 +106,13 @@ public class DavidsonEndocrinologyInstrumentedTest {
                     assertTrue("Source illustrations retain a renderable original layout",image);
                 }finally{answer.discard();}
             }
-            grant.revoke();
+            ExamDeviceGrant.allow(context,client,ACCOUNT,TOKEN,3,BookEdition.DAVIDSON.slug);
             try(ActivityScenario<DavidsonActivity> lockedAgain=ActivityScenario.launch(DavidsonActivity.class)){
-                await(lockedAgain,"Check offline access");lockedAgain.onActivity(a->assertNull(find(a.body,"Endocrinology")));
+                await(lockedAgain,"Check section access");lockedAgain.onActivity(a->assertNull(find(a.body,"Endocrinology")));
             }
-            assertTrue("Revocation keeps the downloaded source",DavidsonOfflineState.isInstalled(directory));
+            assertTrue("A section ban keeps the downloaded source",DavidsonOfflineState.isInstalled(directory));
         }finally{
-            grant.revoke();client.clearSession();CmdtBook.discard(directory);
+            client.clearSession();CmdtBook.discard(directory);
             if(airplane==0)ShortCaseOfflineInstrumentedTest.shell("cmd connectivity airplane-mode disable");
         }
     }

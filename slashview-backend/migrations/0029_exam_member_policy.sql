@@ -15,12 +15,12 @@ CREATE TABLE IF NOT EXISTS exam_member_policy (
 -- Prior approvals and unredeemed child codes cannot open the new gate.
 CREATE VIEW IF NOT EXISTS exam_legacy_blocks AS
 SELECT a.id AS account_id, (
- SELECT json_group_array(slug) FROM (
-   SELECT 'short-cases' AS slug FROM short_case_access WHERE account_id=a.id AND status='revoked'
-   UNION ALL SELECT 'long-cases' FROM long_case_access WHERE account_id=a.id AND status='revoked'
-   UNION ALL SELECT 'oxford-clinical' FROM oxford_clinical_access WHERE account_id=a.id AND status='revoked'
-   UNION ALL SELECT 'cmdt-2026' FROM cmdt_2026_access WHERE account_id=a.id AND status='revoked'
-   UNION ALL SELECT 'davidson-24' FROM davidson_24_access WHERE account_id=a.id AND status='revoked'
-   UNION ALL SELECT 'toacs-tips' FROM toacs_tips_access WHERE account_id=a.id AND status='revoked'
- )
+ SELECT json_group_array(value) FROM json_each(json_array(
+  CASE WHEN EXISTS(SELECT 1 FROM short_case_access WHERE account_id=a.id AND status='revoked') THEN 'short-cases' END,
+  CASE WHEN EXISTS(SELECT 1 FROM long_case_access WHERE account_id=a.id AND status='revoked') THEN 'long-cases' END,
+  CASE WHEN EXISTS(SELECT 1 FROM oxford_clinical_access WHERE account_id=a.id AND status='revoked') THEN 'oxford-clinical' END,
+  CASE WHEN EXISTS(SELECT 1 FROM cmdt_2026_access WHERE account_id=a.id AND status='revoked') THEN 'cmdt-2026' END,
+  CASE WHEN EXISTS(SELECT 1 FROM davidson_24_access WHERE account_id=a.id AND status='revoked') THEN 'davidson-24' END,
+  CASE WHEN EXISTS(SELECT 1 FROM toacs_tips_access WHERE account_id=a.id AND status='revoked') THEN 'toacs-tips' END
+ )) WHERE value IS NOT NULL
 ) AS blocked FROM accounts a;
