@@ -307,6 +307,48 @@ public class ExamAccessTest {
         assertFalse(ExamPolicy.treatment(context, "neurology"));
     }
 
+    @Test public void delayedTreatmentSearchUsesOnlyPermittedCopiesAndRechecksRevocation() throws Exception {
+        JSONObject t = new JSONObject().put("enabled",true).put("neurology",true)
+                .put("cardiology",false).put("originalPdf",false);
+        ExamAccessTestSupport.grant(context,ACCOUNT,SESSION,ExamAccessTestSupport.policy(1,false,false).put("treatment",t));
+        org.json.JSONArray rows = new org.json.JSONArray();
+        for (int i=0; i<18; i++) {
+            JSONObject item = new JSONObject().put("id","topic-"+i).put("name","Synthetic condition "+i)
+                    .put("aliases",new org.json.JSONArray().put("testalias"+i)).put("page",i+1)
+                    .put("related",new org.json.JSONArray()).put("sources",new org.json.JSONArray());
+            for (String key : new String[]{"overview","immediate","first","alternative","mnemonic","compare","avoid","pearl"})
+                item.put(key, "Synthetic");
+            rows.put(item);
+        }
+        TreatmentStore local=new TreatmentStore(context,ACCOUNT,SESSION,"neurology");
+        local.save(new JSONObject().put("edition","CMDT 2026").put("system","neurology").put("cards",rows),false);
+        ActivityController<TreatmentActivity> controller=Robolectric.buildActivity(TreatmentActivity.class)
+                .create().start().resume();
+        try {
+            TreatmentActivity reader=controller.get();
+            awaitUi(()->text(reader.root).contains("Earlier download"));
+            assertNull(button(reader.root,"Open Cardiology"));
+            assertNotNull(button(reader.root,"Update offline copy"));
+            EditText query=reader.body.findViewWithTag("treatment-search");
+            query.setText("synthetic");
+            query.setText("testalias17");
+            Shadows.shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(200));
+            awaitUi(()->text(reader.root).contains("Synthetic condition 17"));
+            assertFalse(text(reader.root).contains("Synthetic condition 2"));
+            query.setText("synthetic");
+            Shadows.shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(200));
+            awaitUi(()->button(reader.root,"Next results")!=null);
+            assertFalse(text(reader.root).contains("Synthetic condition 9"));
+            query.setText("testalias17");
+            ExamAccessTestSupport.grant(context,ACCOUNT,SESSION,
+                    ExamAccessTestSupport.policy(2,false,false).put("treatment",t.put("enabled",false)));
+            Shadows.shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(200));
+            awaitUi(()->text(reader.root).contains("restricted treatment access"));
+            assertFalse(text(reader.root).contains("Synthetic condition"));
+            assertEquals(0,Transport.bookRequests);
+        } finally { controller.pause().stop().destroy(); }
+    }
+
     @Test public void blockedReaderRejectsCachedContentAndHasNoPasswordForm() throws Exception {
         grantBoth(); ExamAccessTestSupport.restrict(context,"davidson-24");
         ActivityController<Reader> controller=openReader();

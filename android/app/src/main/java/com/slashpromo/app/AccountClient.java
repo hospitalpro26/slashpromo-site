@@ -129,7 +129,7 @@ final class AccountClient {
    throw new IllegalArgumentException("Signed-in treatment request required");
   boolean oxfordClinicalPath=examPolicy||treatmentPath||OxfordClinicalService.isJsonPath(path)||BookEdition.CMDT.allows(path)||BookEdition.DAVIDSON.allows(path)||BookEdition.TIPS.allows(path)||BookEdition.EXAM.allows(path);
   if(!dictionaryPath&&!insightsPath&&!accountPath&&!messagePath&&!mlcPath&&!shortCasePath&&!longCasePath&&!oxfordClinicalPath)throw new IllegalArgumentException("Invalid endpoint");
-  int responseLimit=mlcPath||ShortCaseService.TOPICS.equals(path)?1048576:insightsPath||messagePath||shortCasePath||longCasePath||oxfordClinicalPath?262144:65536;
+  int responseLimit=treatmentPath?768*1024:mlcPath||ShortCaseService.TOPICS.equals(path)?1048576:insightsPath||messagePath||shortCasePath||longCasePath||oxfordClinicalPath?262144:65536;
   HttpsURLConnection c=(HttpsURLConnection)new URL(BASE+path).openConnection();
   try{
    c.setInstanceFollowRedirects(false);c.setConnectTimeout(10000);c.setReadTimeout(15000);c.setUseCaches(false);

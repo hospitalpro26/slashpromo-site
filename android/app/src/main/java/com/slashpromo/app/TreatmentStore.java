@@ -13,7 +13,7 @@ final class TreatmentStore {
     private final String account, token, system;
     private final OxfordClinicalOffline ticket;
     private final File directory;
-    private static final int LIMIT = 512 * 1024;
+    private static final int LIMIT = 768 * 1024;
 
     TreatmentStore(Context context, String account, String token, String system) {
         if (!account.matches("[a-f0-9]{32}") || !system.matches("neurology|cardiology"))
@@ -53,7 +53,7 @@ final class TreatmentStore {
         if (!system.equals(pack.getString("system")) || !"CMDT 2026".equals(pack.getString("edition")))
             throw new IllegalArgumentException("Unexpected treatment edition");
         JSONArray rows = pack.getJSONArray("cards");
-        if (rows.length() < 1 || rows.length() > 200) throw new IllegalArgumentException();
+        if (rows.length() < 1 || rows.length() > 400) throw new IllegalArgumentException();
         LinkedHashMap<String, JSONObject> cards = new LinkedHashMap<>();
         for (int i = 0; i < rows.length(); i++) {
             JSONObject row = rows.getJSONObject(i);
@@ -65,6 +65,13 @@ final class TreatmentStore {
                     "mnemonic", "compare", "avoid", "pearl"})
                 if (!(row.opt(field) instanceof String) || row.getString(field).trim().isEmpty())
                     throw new IllegalArgumentException();
+            if (row.has("category") && (!(row.opt("category") instanceof String)
+                    || row.optString("category").trim().isEmpty())) throw new IllegalArgumentException();
+            if (row.has("aliases")) {
+                JSONArray aliases = row.getJSONArray("aliases");
+                for (int a = 0; a < aliases.length(); a++)
+                    if (!(aliases.opt(a) instanceof String)) throw new IllegalArgumentException();
+            }
             row.getJSONArray("related");
             row.getJSONArray("sources");
         }

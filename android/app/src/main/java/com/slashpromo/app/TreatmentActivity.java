@@ -11,7 +11,19 @@ import android.view.View;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.os.Handler;
+import android.os.Looper;
+import android.widget.HorizontalScrollView;
+import android.widget.Button;
 import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeSet;
+import java.util.Comparator;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 import java.util.LinkedHashMap;
 import java.util.Locale;
 import org.json.JSONArray;
@@ -22,11 +34,22 @@ import static com.slashpromo.app.OwnerUi.*;
 public final class TreatmentActivity extends BookApprovalActivity {
     private static final String TITLE = "Latest Treatment & Guidelines";
     private final ExamAccessMonitor monitor = new ExamAccessMonitor(this, this::showExamLock, this::refresh);
-    private String member = "", system = "", selected = "", query = "";
+    private static final String[] SYSTEMS = {"neurology", "cardiology"};
+    private static final int PAGE = 12;
+    private static final int SYSTEM_LIST = 0, CATEGORIES = 1, ALPHABETICAL = 2, BOOKMARKS = 3;
+    private final Handler main = new Handler(Looper.getMainLooper());
+    private final ExecutorService readers = Executors.newFixedThreadPool(2);
+    private final Map<String, TreatmentShelf> shelves = new LinkedHashMap<>();
+    private final Map<String, Future<?>> pending = new LinkedHashMap<>();
+    private final Map<String, String> errors = new LinkedHashMap<>();
     private final ArrayDeque<String> history = new ArrayDeque<>();
-    private LinkedHashMap<String, JSONObject> cards = new LinkedHashMap<>();
-    private JSONObject study;
-    private boolean savedOnly;
+    private final Runnable redraw = this::results;
+    private String member = "", scope = "", system = "", selected = "", query = "";
+    private String group = "", letter = "";
+    private int tab, offset, visit, request, revision;
+    private LinearLayout output;
+    private Future<?> matching;
+    private boolean consumedQuery;
 
     @Override BookEdition book() { return BookEdition.EXAM; }
     @Override boolean showOfflineNotice() { return false; }
@@ -45,24 +68,49 @@ public final class TreatmentActivity extends BookApprovalActivity {
     }
 
     private void resetIndex() {
-        system = selected = query = "";
-        cards.clear();
+        scope = system = selected = query = group = letter = "";
         history.clear();
-        savedOnly = false;
-        study = null;
+        offset = tab = 0;
+        releaseIndexes();
+    }
+
+    private void cancelSearch() {
+        request++;
+        main.removeCallbacks(redraw);
+        if (matching != null) matching.cancel(true);
+        matching = null;
+    }
+
+    private void releaseIndexes() {
+        visit++;
+        cancelSearch();
+        for (Future<?> work : pending.values()) work.cancel(true);
+        pending.clear();
+        errors.clear();
+        shelves.clear();
+        output = null;
+    }
+
+    @Override void screen(String title) {
+        cancelSearch();
+        output = null;
+        super.screen(title);
     }
 
     @Override protected void onStop() {
         monitor.stop();
-        cards.clear();
-        study = null;
+        releaseIndexes();
         super.onStop();
+    }
+
+    @Override protected void onDestroy() {
+        readers.shutdownNow();
+        super.onDestroy();
     }
 
     @Override void refresh() {
         monitor.stop();
-        cards.clear();
-        study = null;
+        releaseIndexes();
         super.refresh();
     }
 
@@ -72,9 +120,21 @@ public final class TreatmentActivity extends BookApprovalActivity {
         approvedSession = token;
         ExamPolicy policy = verified();
         if (policy == null) { showExamLock(); return; }
+        revision = policy.revision;
         monitor.start();
-        if (!policy.treatmentKnown || !policy.treatmentEnabled || !policy.allowsTreatment(system)) systems();
-        else load(system, false, false);
+        if (!policy.treatmentEnabled || (!scope.isEmpty() && !policy.allowsTreatment(scope))
+                || (!system.isEmpty() && !policy.allowsTreatment(system))) resetIndex();
+        if (!consumedQuery) {
+            consumedQuery = true;
+            String term = getIntent().getStringExtra("query");
+            if (term != null && policy.treatmentEnabled) query = term.substring(0, Math.min(120, term.length()));
+        }
+        if (selected.isEmpty()) browse();
+        else {
+            screen(name(system));
+            message("Opening condition…");
+            load(system, false);
+        }
     }
 
     private ExamPolicy verified() {
@@ -86,7 +146,7 @@ public final class TreatmentActivity extends BookApprovalActivity {
     private boolean allowed() {
         ExamPolicy policy = verified();
         if (policy == null) { showExamLock(); return false; }
-        if (!policy.allowsTreatment(system)) { systems(); return false; }
+        if (policy.revision != revision || !policy.allowsTreatment(system)) { refresh(); return false; }
         return true;
     }
 
@@ -110,145 +170,347 @@ public final class TreatmentActivity extends BookApprovalActivity {
         return hero;
     }
 
-    private void systems() {
-        resetIndex();
-        screen(TITLE);
+    private ExamPolicy access() {
         ExamPolicy policy = verified();
-        if (policy == null) { showExamLock(); return; }
-        if (!policy.treatmentEnabled) {
-            message(policy.treatmentKnown ? "The owner has restricted treatment summaries for this member."
+        if (policy == null) { showExamLock(); return null; }
+        if (policy.revision != revision) { refresh(); return null; }
+        return policy;
+    }
+
+    // At most one read per permitted system. The visit number prevents an earlier
+    // account, permission revision or backgrounded screen from supplying results.
+    private void load(String slug, boolean save) {
+        ExamPolicy policy = access();
+        if (policy == null || !policy.allowsTreatment(slug) || pending.containsKey(slug)) return;
+        TreatmentStore local = store(slug);
+        int version = visit;
+        String token = approvedSession;
+        errors.remove(slug);
+        boolean disk = !save && local.downloaded();
+        pending.put(slug, readers.submit(() -> {
+            boolean denied = false;
+            TreatmentShelf ready = null;
+            try {
+                if (!token.equals(client.session()) || !ExamPolicy.treatment(this, slug)) return;
+                JSONObject pack;
+                if (disk) pack = local.read(false);
+                else {
+                    android.net.ConnectivityManager manager = getSystemService(android.net.ConnectivityManager.class);
+                    if (manager != null && manager.getActiveNetwork() == null) throw new java.io.IOException();
+                    AccountClient.Result result = client.request("/v1/exam-preparation/treatment/" + slug, null, token);
+                    denied = result.status == 401 || result.status == 403;
+                    if (!result.ok()) throw new java.io.IOException();
+                    pack = result.body;
+                }
+                ready = new TreatmentShelf(slug, pack, local, save);
+            } catch (Exception unavailable) { /* Keep any previous validated copy. */ }
+            finally {
+                TreatmentShelf value = ready;
+                boolean lost = denied;
+                runOnUiThread(() -> {
+                    if (version != visit || !foreground || isFinishing() || isDestroyed()) return;
+                    pending.remove(slug);
+                    ExamPolicy active = access();
+                    if (active == null) return;
+                    if (lost || !active.allowsTreatment(slug)) {
+                        clearBook();
+                        screen(TITLE);
+                        message("Access changed. Reconnect and check your permissions.");
+                        button(body, "Check access", true, this::refresh);
+                        return;
+                    }
+                    if (value != null) {
+                        shelves.put(slug, value);
+                        if (save && output != null) message(name(slug) + " saved for offline study.");
+                    } else errors.put(slug, disk ? "Could not verify the offline copy." :
+                            local.downloaded() ? "Update unavailable. Your earlier copy is kept." :
+                            "Not searched. No offline download is available. Connect to load this system.");
+                    if (output != null) results();
+                    else if (slug.equals(system) && !selected.isEmpty()) {
+                        if (value != null) detail(selected);
+                        else browse();
+                    }
+                });
+            }
+        }));
+    }
+
+    private void enter(String slug) {
+        scope = slug;
+        selectTab(scope.isEmpty() ? SYSTEM_LIST : CATEGORIES);
+    }
+
+    private void selectTab(int mode) {
+        tab = mode;
+        group = letter = query = "";
+        offset = 0;
+        browse();
+    }
+
+    private void browse() {
+        selected = system = "";
+        history.clear();
+        screen(scope.isEmpty() ? TITLE : name(scope));
+        ExamPolicy policy = access();
+        if (policy == null) return;
+        if (!policy.treatmentEnabled || (!scope.isEmpty() && !policy.allowsTreatment(scope))) {
+            message(policy.treatmentKnown ? "The owner has restricted treatment access for this member."
                     : "Connect to refresh your treatment permissions.");
             button(body, "Check access", true, this::refresh);
             return;
         }
-        header("CMDT 2026  /  Adult medicine", "Choose a system",
-                "Review first steps, compare similar conditions and practise recall with memory aids.");
-        for (String slug : new String[]{"neurology", "cardiology"}) {
-            LinearLayout panel = card(body);
-            text(panel, name(slug), 19, INK, true);
-            gap(panel, 6);
-            if (!policy.allowsTreatment(slug)) {
-                text(panel, "Locked by the owner", 14, AMBER, true);
-                continue;
-            }
-            boolean local = store(slug).downloaded();
-            text(panel, local ? "Downloaded · Ready offline" : "Online · Optional offline download", 14, TEAL, true);
-            button(panel, "Open " + name(slug), true, () -> load(slug, false, false));
-            button(panel, local ? "Update offline copy" : "Download for offline study", false,
-                    () -> load(slug, true, true));
-        }
-        text(body, "For study only. Check current local protocols, doses and patient factors before prescribing. Offline access requires a valid exam approval.", 14, MUTED, false);
-    }
-
-    private void load(String slug, boolean online, boolean save) {
-        system = slug;
-        if (!allowed()) return;
-        screen(name(slug));
-        TreatmentStore local = store(slug);
-        if (!online && local.downloaded()) {
-            message("Opening encrypted download…");
-            prepare(local, null, false);
-            return;
-        }
-        message(save ? "Downloading " + name(slug) + "…" : "Opening " + name(slug) + "…");
-        call("/v1/exam-preparation/treatment/" + slug, null, response -> {
-            if (!allowed()) return;
-            if (response != null && response.status == 403) {
-                clearBook();
-                screen(TITLE);
-                message("Access changed. Reconnect and check your permissions.");
-                button(body, "Check access", true, this::refresh);
-            } else if (response == null || !response.ok()) {
-                message(failure(response));
-                button(body, "Try again", true, () -> load(slug, true, save));
-                button(body, "All systems", false, this::systems);
-            } else prepare(local, response.body, save);
-        });
-    }
-
-    private void prepare(TreatmentStore local, JSONObject response, boolean save) {
-        int version = generation;
-        String slug = system;
-        worker.execute(() -> {
-            try {
-                JSONObject pack = response == null ? local.read(false) : response;
-                LinkedHashMap<String, JSONObject> items = TreatmentStore.index(pack, slug);
-                if (save) local.save(pack, false);
-                JSONObject progress;
-                try { progress = local.read(true); }
-                catch (Exception invalid) { progress = null; }
-                JSONObject previous = progress;
-                runOnUiThread(() -> {
-                    if (!current(version) || !allowed()) return;
-                    cards = items;
-                    study = previous;
-                    if (cards.containsKey(selected)) detail(selected);
-                    else index();
-                    if (previous == null) message("Personal notes unavailable. Existing data was kept.");
-                    else if (save) message(name(slug) + " saved for offline study.");
-                });
-            } catch (Exception unavailable) {
-                runOnUiThread(() -> {
-                    if (!current(version) || !allowed()) return;
-                    message("Could not verify this copy. Connect and try again.");
-                    button(body, "Download again", true, () -> load(slug, true, true));
-                    button(body, "All systems", false, this::systems);
-                });
-            }
-        });
-    }
-
-    private void index() {
-        if (!allowed()) return;
-        selected = "";
-        history.clear();
-        screen(name(system));
-        header("CMDT 2026  /  " + cards.size() + " topics", "Common conditions",
-                store(system).downloaded() ? "Your offline copy is ready." : "You’re reading online.");
+        boolean all = scope.isEmpty();
+        LinearLayout hero = header("CMDT 2026  /  Adult medicine", all ? "Find a treatment" : name(scope),
+                all ? "Search all permitted systems by condition, abbreviation or medicine."
+                        : "Browse by category or name. Select a topic to review treatment.");
         EditText field = new EditText(this);
-        field.setSaveEnabled(false);
         styleField(field);
+        field.setSaveEnabled(false);
         field.setSingleLine(true);
-        field.setHint("Search conditions or treatments");
+        field.setFilters(new InputFilter[]{new InputFilter.LengthFilter(120)});
+        field.setHint(all ? "Search all permitted systems" : "Search " + name(scope));
         field.setText(query);
-        body.addView(field);
-        button(body, savedOnly ? "Show all conditions" : "Bookmarks only", false,
-                () -> { savedOnly = !savedOnly; index(); });
-        gap(body, 14);
-        LinearLayout results = column(this);
-        body.addView(results, -1, -2);
+        field.setSelection(field.getText().length());
+        field.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH
+                | android.view.inputmethod.EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING);
+        field.setTag("treatment-search");
+        gap(hero, 6);
+        hero.addView(field);
+        output = column(this);
+        body.addView(output, -1, -2);
+        int version = generation;
         field.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
             @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
             @Override public void afterTextChanged(Editable s) {
+                if (!current(version) || output == null) return;
+                cancelSearch();
                 query = s.toString();
-                rows(results);
+                offset = 0;
+                output.removeAllViews();
+                main.postDelayed(redraw, 165);
             }
         });
-        rows(results);
+        results();
     }
 
-    private void rows(LinearLayout results) {
-        results.removeAllViews();
-        String match = query.toLowerCase(Locale.ROOT).trim();
-        for (JSONObject item : cards.values()) {
-            String id = item.optString("id");
-            boolean marked = study != null && study.optBoolean("mark." + id);
-            if (savedOnly && !marked) continue;
-            if (!match.isEmpty()) {
-                boolean found = false;
-                for (String field : new String[]{"name", "overview", "immediate", "first", "alternative", "mnemonic", "compare", "avoid", "pearl"}) {
-                    if (item.optString(field).toLowerCase(Locale.ROOT).contains(match)) { found = true; break; }
-                }
-                if (!found) continue;
-            }
-            LinearLayout row = card(results);
-            text(row, item.optString("name"), 18, INK, true);
-            gap(row, 5);
-            text(row, (marked ? "Bookmarked   ·   " : "") + "Review treatment   ›", 14, TEAL, true);
-            clickable(row, WHITE, 18, BORDER, () -> detail(id));
+    private LinearLayout strip() {
+        HorizontalScrollView scroll = new HorizontalScrollView(this);
+        scroll.setHorizontalScrollBarEnabled(false);
+        LinearLayout items = row(this);
+        scroll.addView(items, -2, -2);
+        output.addView(scroll, -1, -2);
+        return items;
+    }
+
+    private void chip(LinearLayout strip, String title, boolean active, Runnable click) {
+        Button item = button(strip, title, active, click);
+        item.setSingleLine(true);
+        item.setMinWidth(dp(44));
+        item.setMinimumWidth(dp(44));
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-2, -2);
+        params.rightMargin = dp(6);
+        item.setLayoutParams(params);
+        if (active) item.post(() -> {
+            if (strip.getParent() instanceof HorizontalScrollView)
+                ((HorizontalScrollView) strip.getParent()).scrollTo(Math.max(0, item.getLeft() - dp(50)), 0);
+        });
+    }
+
+    private void status(String slug, boolean chooser) {
+        TreatmentShelf shelf = shelves.get(slug);
+        boolean saved = store(slug).downloaded();
+        boolean loading = pending.containsKey(slug);
+        String error = errors.get(slug);
+        boolean old = shelf != null && shelf.legacy && saved;
+        if (!chooser && !loading && error == null && !old && (shelf == null || shelf.study != null)) return;
+        LinearLayout panel = card(output);
+        text(panel, name(slug), 18, INK, true);
+        gap(panel, 4);
+        String count = shelf == null ? "" : shelf.cards.size() + " conditions · ";
+        text(panel, count + (loading ? "Loading…" : saved ? "Downloaded" : "Online"), 14, TEAL, true);
+        if (old) text(panel, "Earlier download. Update your offline copy for the expanded index.", 14, AMBER, true);
+        if (error != null) text(panel, error, 14, AMBER, false);
+        if (shelf != null && shelf.study == null)
+            text(panel, "Personal notes unavailable. Existing data was kept.", 14, AMBER, false);
+        if (chooser) button(panel, "Open " + name(slug), true, () -> enter(slug));
+        if (!loading && (chooser || old || error != null)) {
+            if (!saved && error != null) button(panel, "Retry online", false, () -> {
+                load(slug, false);
+                results();
+            });
+            button(panel, saved ? "Update offline copy" : "Download for offline study", false, () -> {
+                load(slug, true);
+                results();
+            });
         }
-        if (results.getChildCount() == 0) text(results, "No matching conditions.", 16, MUTED, false);
+    }
+
+    private void results() {
+        if (output == null || !foreground) return;
+        cancelSearch();
+        ExamPolicy policy = access();
+        if (policy == null) return;
+        output.removeAllViews();
+        String term = query.trim();
+        boolean search = !term.isEmpty();
+        boolean chooser = !search && tab == SYSTEM_LIST;
+        LinearLayout tabs = strip();
+        if (search) {
+            chip(tabs, "Clear search", false, () -> { query = ""; offset = 0; browse(); });
+            if (!scope.isEmpty()) chip(tabs, "Search all systems", false, () -> {
+                scope = group = letter = "";
+                tab = SYSTEM_LIST;
+                offset = 0;
+                browse();
+            });
+        } else {
+            if (scope.isEmpty()) chip(tabs, "Systems", chooser, () -> selectTab(SYSTEM_LIST));
+            chip(tabs, "Categories", tab == CATEGORIES, () -> selectTab(CATEGORIES));
+            chip(tabs, "A–Z", tab == ALPHABETICAL, () -> selectTab(ALPHABETICAL));
+            chip(tabs, "Bookmarks", tab == BOOKMARKS, () -> selectTab(BOOKMARKS));
+        }
+        gap(output, 12);
+        ArrayList<TreatmentSearch.Entry> items = new ArrayList<>();
+        int available = 0;
+        for (String slug : SYSTEMS) {
+            if (!scope.isEmpty() && !scope.equals(slug)) continue;
+            if (!policy.allowsTreatment(slug)) {
+                if (chooser) text(card(output), name(slug) + " · Locked by the owner", 15, MUTED, true);
+                continue;
+            }
+            available++;
+            TreatmentShelf shelf = shelves.get(slug);
+            if (shelf == null && !pending.containsKey(slug) && !errors.containsKey(slug)
+                    && (!chooser || store(slug).downloaded())) load(slug, false);
+            if (output == null) return;
+            status(slug, chooser);
+            if (shelf != null) items.addAll(shelf.entries);
+        }
+        if (available == 0) {
+            text(output, "No treatment systems are currently enabled for this account.", 15, MUTED, false);
+        } else if (chooser) {
+            text(output, "For study only. Check current local protocols, doses and patient factors before prescribing. Offline access requires a valid exam approval.", 14, MUTED, false);
+        } else if (!items.isEmpty()) {
+            if (search) {
+                int expected = request;
+                text(output, "Ranking results…", 14, MUTED, false);
+                LinearLayout target = output;
+                View progress = output.getChildAt(output.getChildCount() - 1);
+                matching = worker.submit(() -> {
+                    List<TreatmentSearch.Hit> hits = TreatmentSearch.find(items, term);
+                    runOnUiThread(() -> {
+                        if (expected != request || output != target || !foreground) return;
+                        ExamPolicy latest = access();
+                        if (latest == null) return;
+                        for (TreatmentSearch.Entry entry : items)
+                            if (!latest.allowsTreatment(entry.system)) { refresh(); return; }
+                        target.removeView(progress);
+                        rows(hits);
+                        if (!scope.isEmpty()) button(output, "All systems", false, () -> enter(""));
+                    });
+                });
+            } else list(items);
+        }
+        if (!scope.isEmpty() && (!search || items.isEmpty())) button(output, "All systems", false, () -> enter(""));
+    }
+
+    private String categoryKey(TreatmentSearch.Entry e) { return e.system + "/" + e.category; }
+
+    private void list(ArrayList<TreatmentSearch.Entry> items) {
+        if (tab == CATEGORIES) {
+            Map<String, Integer> groups = new LinkedHashMap<>();
+            for (TreatmentSearch.Entry item : items) {
+                String key = categoryKey(item);
+                groups.put(key, groups.getOrDefault(key, 0) + 1);
+            }
+            if (group.isEmpty() || !groups.containsKey(group)) {
+                String previous = "";
+                int i = 0;
+                if (offset >= groups.size()) offset = 0;
+                for (Map.Entry<String, Integer> entry : groups.entrySet()) {
+                    if (i++ < offset) continue;
+                    if (i > offset + PAGE) break;
+                    String key = entry.getKey();
+                    String slug = key.substring(0, key.indexOf('/'));
+                    if (scope.isEmpty() && !previous.equals(slug)) {
+                        text(output, name(slug), 17, INK, true);
+                        gap(output, 8);
+                    }
+                    previous = slug;
+                    int n = entry.getValue();
+                    topic(key.substring(key.indexOf('/') + 1), n + (n == 1 ? " condition" : " conditions"), () -> {
+                        group = key;
+                        offset = 0;
+                        browse();
+                    });
+                }
+                if (offset > 0) button(output, "Previous categories", false, () -> { offset -= PAGE; browse(); });
+                if (offset + PAGE < groups.size())
+                    button(output, "More categories", true, () -> { offset += PAGE; browse(); });
+                return;
+            }
+            items.removeIf(item -> !group.equals(categoryKey(item)));
+            text(output, group.substring(group.indexOf('/') + 1), 18, INK, true);
+        } else {
+            items.sort(Comparator.comparing(item -> item.key));
+            if (tab == ALPHABETICAL) {
+                TreeSet<String> letters = new TreeSet<>();
+                for (TreatmentSearch.Entry e : items) letters.add(e.letter);
+                LinearLayout alphabet = strip();
+                chip(alphabet, "All", letter.isEmpty(), () -> selectTab(ALPHABETICAL));
+                for (String initial : letters) chip(alphabet, initial, letter.equals(initial), () -> {
+                    letter = initial;
+                    offset = 0;
+                    browse();
+                });
+                if (!letter.isEmpty()) items.removeIf(item -> !item.letter.equals(letter));
+            } else if (tab == BOOKMARKS) items.removeIf(item -> !marked(item));
+        }
+        List<TreatmentSearch.Hit> rows = new ArrayList<>();
+        for (TreatmentSearch.Entry entry : items) rows.add(new TreatmentSearch.Hit(entry, 0, ""));
+        rows(rows);
+    }
+
+    private boolean marked(TreatmentSearch.Entry item) {
+        TreatmentShelf shelf = shelves.get(item.system);
+        return shelf != null && shelf.study != null && shelf.study.optBoolean("mark." + item.id);
+    }
+
+    private void rows(List<TreatmentSearch.Hit> hits) {
+        int count = hits.size();
+        if (count == 0) {
+            text(output, query.trim().isEmpty() && tab == BOOKMARKS ? "No bookmarks yet."
+                    : "No matching conditions. Try a different name, abbreviation or medicine.", 15, MUTED, false);
+            return;
+        }
+        if (offset >= count) offset = 0;
+        int end = Math.min(offset + PAGE, count);
+        gap(output, 8);
+        text(output, (offset + 1) + "–" + end + " of " + count + (query.trim().isEmpty() ? " topics" : " matches"), 14, MUTED, true);
+        gap(output, 10);
+        for (int i = offset; i < end; i++) {
+            TreatmentSearch.Hit hit = hits.get(i);
+            TreatmentSearch.Entry item = hit.entry;
+            String sub = hit.reason.isEmpty() ? item.category : hit.reason;
+            if (scope.isEmpty() && !sub.equals(name(item.system))) sub = name(item.system) + " · " + sub;
+            if (!sub.startsWith("PDF page ") && !sub.contains("· PDF page ")) {
+                TreatmentShelf shelf = shelves.get(item.system);
+                sub += " · PDF " + shelf.cards.get(item.id).optInt("page");
+            }
+            if (marked(item)) sub += " · Bookmarked";
+            topic(item.title, sub, () -> { system = item.system; detail(item.id); });
+        }
+        if (offset > 0) button(output, "Previous results", false, () -> { offset -= PAGE; browse(); });
+        if (end < count) button(output, "Next results", true, () -> { offset += PAGE; browse(); });
+    }
+
+    private void topic(String title, String sub, Runnable open) {
+        LinearLayout box = card(output);
+        text(box, title, 17, INK, true);
+        gap(box, 5);
+        text(box, sub + "   ›", 14, TEAL, true);
+        clickable(box, WHITE, 18, BORDER, open);
     }
 
     private void section(String title, String value, int color, int fill, boolean collapsed) {
@@ -270,11 +532,14 @@ public final class TreatmentActivity extends BookApprovalActivity {
 
     private void detail(String id) {
         if (!allowed()) return;
+        TreatmentShelf shelf = shelves.get(system);
+        if (shelf == null || !shelf.cards.containsKey(id)) { browse(); return; }
+        LinkedHashMap<String, JSONObject> cards = shelf.cards;
+        JSONObject study = shelf.study;
         JSONObject item = cards.get(id);
-        if (item == null) { index(); return; }
         selected = id;
         screen(name(system));
-        header("CMDT 2026  /  Adult treatment", item.optString("name"), item.optString("overview"));
+        header("CMDT 2026  /  " + item.optString("category", name(system)), item.optString("name"), item.optString("overview"));
         section("First steps", item.optString("immediate"), AMBER, PALE_AMBER, false);
         section("First-line treatment", item.optString("first"), TEAL, WHITE, false);
         section("Alternatives", item.optString("alternative"), TEAL, WHITE, true);
@@ -340,23 +605,25 @@ public final class TreatmentActivity extends BookApprovalActivity {
                 catch (ActivityNotFoundException unavailable) { message("No browser available."); }
             });
         }
-        button(body, "All " + name(system) + " conditions", false, this::index);
+        button(body, "All " + name(system) + " conditions", false, () -> enter(system));
     }
 
     private void saveProgress(String key, Object value) {
-        if (busy || !allowed() || study == null) return;
+        if (busy || !allowed()) return;
+        TreatmentShelf shelf = shelves.get(system);
+        if (shelf == null || shelf.study == null) return;
         int version = generation;
         TreatmentStore local = store(system);
-        String currentStudy = study.toString();
+        String currentStudy = shelf.study.toString();
         busy = true;
         worker.execute(() -> {
             try {
                 JSONObject update = new JSONObject(currentStudy).put(key, value);
                 local.save(update, true);
                 runOnUiThread(() -> {
+                    shelf.study = update;
                     if (!current(version) || !allowed()) return;
                     busy = false;
-                    study = update;
                     detail(selected);
                     message("Saved on this device.");
                 });
@@ -371,10 +638,14 @@ public final class TreatmentActivity extends BookApprovalActivity {
     }
 
     @Override public void onBackPressed() {
-        if (system.isEmpty() || verified() == null) { finish(); return; }
-        if (!selected.isEmpty() && !cards.isEmpty()) {
-            if (history.isEmpty()) index();
+        if (verified() == null) { finish(); return; }
+        if (!selected.isEmpty()) {
+            if (history.isEmpty() || !shelves.containsKey(system)) browse();
             else detail(history.removeLast());
-        } else systems();
+        } else if (!query.isEmpty()) { query = ""; offset = 0; browse(); }
+        else if (!group.isEmpty() || !letter.isEmpty()) selectTab(tab);
+        else if (!scope.isEmpty()) enter("");
+        else if (tab != SYSTEM_LIST) selectTab(SYSTEM_LIST);
+        else finish();
     }
 }

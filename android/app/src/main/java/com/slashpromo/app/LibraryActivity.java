@@ -231,7 +231,10 @@ public final class LibraryActivity extends Activity {
         if (!AppLock.get(this).open() || isFinishing()) return;
         readingForeground=true;
         if (libraryRoot == null) init();
-        if (homeDashboard != null) homeDashboard.refreshSecurity();
+        if (homeDashboard != null) {
+            homeDashboard.refreshSecurity();
+            updateTreatmentShortcut();
+        }
         if (examAccessOpening && examGateDeparted) {
             examAccessOpening = examGateDeparted = false;
             Runnable destination = pendingExamNavigation;
@@ -250,6 +253,10 @@ public final class LibraryActivity extends Activity {
         startReadingClock();checkUpdateNotice();
     }
     @Override protected void onPause(){
+        if (homeDashboard != null) {
+            EditText search = homeDashboard.root.findViewWithTag("home-treatment-query");
+            if (search != null) { search.setText(""); search.clearFocus(); }
+        }
         if (examAccessOpening) examGateDeparted = true;
         if (examAccessMonitor != null) examAccessMonitor.stop();
         stopReadingClock();readingForeground=false;super.onPause();
@@ -2587,6 +2594,13 @@ public final class LibraryActivity extends Activity {
             ExamPolicy policy = ExamPolicy.current(this);
             if (policy == null || policy.allows("davidson-24"))
                 button("Search Davidson’s Medicine", () -> searchDavidson(term));
+            if (policy != null && (policy.allowsTreatment("neurology") || policy.allowsTreatment("cardiology"))) {
+                button("Search treatment summaries", () -> {
+                    if (ExamPolicy.treatment(this, "neurology") || ExamPolicy.treatment(this, "cardiology"))
+                        startActivity(new Intent(this, TreatmentActivity.class).putExtra("query", term));
+                    else Toast.makeText(this, "Check your treatment permissions.", Toast.LENGTH_SHORT).show();
+                });
+            }
             button("Search Drugs & Dosages",()->startActivity(new Intent(this,DrugsDosagesActivity.class).putExtra("query",term)));
             TextView progress=label("Searching local library…",14);body.addView(progress);
             final LinearLayout results=new LinearLayout(this);results.setOrientation(1);body.addView(results);
@@ -2828,6 +2842,53 @@ public final class LibraryActivity extends Activity {
         startActivity(Intent.createChooser(share, "Share Slashview with friends"));
     }
 
+    private void updateTreatmentShortcut() {
+        View row = homeDashboard.root.findViewWithTag("home-treatment-row");
+        if (row == null) return;
+        ExamPolicy policy = ExamPolicy.current(this);
+        row.setVisibility(policy != null && (policy.allowsTreatment("neurology") ||
+                policy.allowsTreatment("cardiology")) ? View.VISIBLE : View.GONE);
+    }
+
+    private void treatmentShortcut(HomeDashboard dashboard, LinearLayout group) {
+        LinearLayout line = OwnerUi.row(this);
+        line.setTag("home-treatment-row");
+        line.setFocusableInTouchMode(true);
+        dashboard.pad(line, 12, 0, 12, 10);
+        EditText search = new EditText(this);
+        search.setSaveEnabled(false);
+        search.setTag("home-treatment-query");
+        search.setHint("Condition or medicine");
+        search.setSingleLine(true);
+        search.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(120)});
+        search.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH
+                | android.view.inputmethod.EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING);
+        OwnerUi.styleField(search);
+        line.addView(search, dashboard.weighted());
+        View go = dashboard.glyph("search", HomeDashboard.TEAL, 23);
+        dashboard.action(go, "Search treatment summaries", HomeDashboard.MINT, 12, 0, () -> {
+            String term = search.getText().toString().trim();
+            if (term.isEmpty()) { search.setError("Enter a condition or medicine"); return; }
+            ExamPolicy policy = ExamPolicy.current(this);
+            if (policy == null || !(policy.allowsTreatment("neurology") || policy.allowsTreatment("cardiology"))) {
+                updateTreatmentShortcut();
+                return;
+            }
+            startActivity(new Intent(this, TreatmentActivity.class).putExtra("query", term));
+        });
+        go.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
+        LinearLayout.LayoutParams icon = new LinearLayout.LayoutParams(dashboard.dp(50), dashboard.dp(50));
+        icon.leftMargin = dashboard.dp(8);
+        line.addView(go, icon);
+        search.setOnEditorActionListener((view, action, event) -> {
+            if (action != android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH) return false;
+            go.performClick();
+            return true;
+        });
+        group.addView(line, -1, -2);
+        updateTreatmentShortcut();
+    }
+
     private void home(){
         studyBack = null;
         long resumeVersion = prefs().getLong(STUDY_UPDATE_RESUME, 0);
@@ -2873,9 +2934,10 @@ public final class LibraryActivity extends Activity {
                 () -> startActivity(new Intent(this, EnglishDictionaryActivity.class)));
 
         dashboard.section("Clinical reference");
-        dashboard.group();
-        dashboard.row("security", "Latest Treatment & Guidelines", "CMDT 2026 · Neurology and Cardiology",
+        LinearLayout clinical = dashboard.group();
+        dashboard.row("search", "Latest Treatment & Guidelines", "Search all permitted systems · CMDT 2026",
                 () -> startActivity(new Intent(this, TreatmentActivity.class)));
+        treatmentShortcut(dashboard, clinical);
         dashboard.row("medicines", "Drugs & Dosages", "Systems, conditions and A–Z medicines",
                 () -> startActivity(new Intent(this, DrugsDosagesActivity.class)));
 

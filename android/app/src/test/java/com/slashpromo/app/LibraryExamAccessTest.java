@@ -161,6 +161,29 @@ public class LibraryExamAccessTest {
         assertNull(Shadows.shadowOf(activity).getNextStartedActivity());
     }
 
+    @Test public void treatmentHomeSearchOpensOnlyForAllowedMembersAndRechecksBeforeLaunching() throws Exception {
+        call("home");
+        assertEquals(View.GONE, root().findViewWithTag("home-treatment-row").getVisibility());
+        JSONObject treatment = new JSONObject().put("enabled",true).put("neurology",true)
+                .put("cardiology",false).put("originalPdf",false);
+        ExamAccessTestSupport.grant(activity, BookOfflineAccessTest.ACCOUNT, BookOfflineAccessTest.SESSION,
+                ExamAccessTestSupport.policy(1,false,false).put("treatment",treatment));
+        call("home");
+        assertEquals(View.VISIBLE, root().findViewWithTag("home-treatment-row").getVisibility());
+        android.widget.EditText field=root().findViewWithTag("home-treatment-query");
+        assertFalse(field.isSaveEnabled());
+        field.setText("GBS");
+        field.onEditorAction(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
+        Intent result=Shadows.shadowOf(activity).getNextStartedActivity();
+        assertNotNull(result);
+        assertEquals(TreatmentActivity.class.getName(),result.getComponent().getClassName());
+        assertEquals("GBS",result.getStringExtra("query"));
+        approval.revoke();
+        field.onEditorAction(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
+        assertNull(Shadows.shadowOf(activity).getNextStartedActivity());
+        assertEquals(View.GONE, root().findViewWithTag("home-treatment-row").getVisibility());
+    }
+
     @Test public void tipsSavedStationAlsoWaitsForGlobalExamApproval() throws Exception {
         call("resumeStation",new Class<?>[]{ToacsCategory.class,String.class},ToacsCategory.TIPS_INFECTIOUS,"tips-infectious-06");
         assertGate();controller.pause();grant();controller.resume();
