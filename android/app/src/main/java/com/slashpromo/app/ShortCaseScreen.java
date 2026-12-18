@@ -53,7 +53,7 @@ abstract class ShortCaseScreen extends Activity {
     private void examPolicyChanged() {
         if (!hasSectionAccess()) { showExamLock(); return; }
         // Refresh both the MCQ entry and any visible share buttons on a permission change.
-        if (this instanceof TipsActivity) refresh();
+        if (this instanceof TipsActivity || this instanceof CmdtActivity) refresh();
     }
 
     final void showExamLock() {

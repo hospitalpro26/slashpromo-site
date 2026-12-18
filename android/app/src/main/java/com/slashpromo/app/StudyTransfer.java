@@ -72,6 +72,8 @@ public final class StudyTransfer extends JobService {
     }
     static boolean examApprovedFor(Context context,Kind kind,String account){
         if(kind==Kind.UPDATE || kind==Kind.DICTIONARY || kind==Kind.ENGLISH)return true;
+        // Only the full CMDT archive includes original.pdf. Question banks are separate.
+        if(kind==Kind.CMDT)return account!=null&&!account.isEmpty()&&ExamPolicy.originalPdf(context,account);
         String section=kind==Kind.SHORT?"short-cases":kind==Kind.LONG?"long-cases":kind.edition.slug;
         return ExamPolicy.allowed(context,section,account);
     }
@@ -310,6 +312,7 @@ public final class StudyTransfer extends JobService {
     private void approve(AccountClient client,Kind kind,String account,String token)throws Exception{
         approveExam(client,kind,account,token);
         approval(this,client,kind.edition.access,account,token);
+        if(!examApprovedFor(this,kind,account))throw new PrivateBookDownload.AccessChanged();
     }
     static void renewBookOfflineApproval(Context context,AccountClient client,BookEdition edition,String account,String token)throws Exception{
         try{

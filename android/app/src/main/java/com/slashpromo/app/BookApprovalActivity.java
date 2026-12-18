@@ -44,6 +44,7 @@ abstract class BookApprovalActivity extends ShortCaseScreen {
             if(!pending){
                 approval.setVisibility(value.stage==DownloadProgress.Stage.SAVED?View.VISIBLE:View.GONE);
                 retry.setVisibility(ready||value.stage==DownloadProgress.Stage.SAVED?View.GONE:View.VISIBLE);
+                if(ready)transferReady(kind);
                 return;
             }
             downloads.postDelayed(this,500);
@@ -60,6 +61,7 @@ abstract class BookApprovalActivity extends ShortCaseScreen {
     abstract void clearBook();
     abstract boolean showOfflineNotice();
     boolean hasInstalledBook(String account){return false;}
+    void transferReady(StudyTransfer.Kind kind) { }
     void showDownloads(StudyTransfer.Kind kind){showTransfer(kind);}
     void renewOfflineAccess(){refresh();}
     String offlineAccount(){return cachedAccount(client.session());}
@@ -222,7 +224,8 @@ abstract class BookApprovalActivity extends ShortCaseScreen {
         approvedAccount=account;approvedSession=token;
         StudySharing.section(this, book().name().toLowerCase(java.util.Locale.ROOT));
         for(StudyTransfer.Kind kind:StudyTransfer.Kind.values()){
-            if(kind.edition==book()&&StudyTransfer.pending(this,kind,account)&&!hasInstalledBook(account)){showTransfer(kind);return;}
+            if(kind.edition==book()&&StudyTransfer.pending(this,kind,account)&&!hasInstalledBook(account)
+                    &&StudyTransfer.examApprovedFor(this,kind,account)){showTransfer(kind);return;}
         }
         approved(account,token);
     }

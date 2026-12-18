@@ -18,6 +18,7 @@ public final class CmdtActivity extends BookApprovalActivity {
     private final ArrayList<Bundle> history=new ArrayList<>();
     private Bundle state=route("home",0);
     private String owner="", picker="";
+    private boolean pendingLink;
     private Uri pending;
     private SQLiteDatabase db;
     private CmdtMcqBank mcqs;
@@ -32,6 +33,7 @@ public final class CmdtActivity extends BookApprovalActivity {
     @Override boolean showOfflineNotice(){return "home".equals(state.getString("view"));}
     @Override protected void onCreate(Bundle saved){
         super.onCreate(saved);
+        pendingLink=saved==null?getIntent().hasExtra("treatmentPage"):saved.getBoolean("pendingLink");
         if(saved!=null){
             owner=saved.getString("owner","");picker=saved.getString("picker","");
             pending=saved.getParcelable("pending");Bundle restored=saved.getBundle("route");
@@ -42,6 +44,7 @@ public final class CmdtActivity extends BookApprovalActivity {
     }
     @Override protected void onSaveInstanceState(Bundle b){
         super.onSaveInstanceState(b);b.putString("owner",owner);b.putString("picker",picker);
+        b.putBoolean("pendingLink",pendingLink);
         b.putParcelable("pending",pending);b.putBundle("route",state);b.putParcelableArrayList("history",history);
     }
     @Override void screen(String title){
@@ -51,27 +54,51 @@ public final class CmdtActivity extends BookApprovalActivity {
     private void closeDb(){if(db!=null){db.close();db=null;}}
     @Override void clearBook(){
         closeDb();mcqs=null;loadedSubject=null;owner=picker="";pending=null;history.clear();state=route("home",0);
+        pendingLink=false;
     }
     @Override protected void onStop(){queryVersion++;if(pendingSearch!=null)handler.removeCallbacks(pendingSearch);super.onStop();}
     @Override protected void onDestroy(){closeDb();super.onDestroy();}
     private File directory(){return CmdtBook.directory(this,approvedAccount);}
+    // Recheck every entry, including saved navigation, rendering callbacks and full-screen zoom.
+    boolean originalAllowed(){
+        return !approvedSession.isEmpty() && approvedSession.equals(client.session())
+                && ExamPolicy.originalPdf(this,approvedAccount)
+                && (!state.containsKey("treatmentSystem") || ExamPolicy.treatment(this,state.getString("treatmentSystem")));
+    }
+    @Override void transferReady(StudyTransfer.Kind kind){
+        if(kind==StudyTransfer.Kind.CMDT && (pendingLink||state.containsKey("treatmentSystem")))
+            approved(approvedAccount,approvedSession);
+    }
     @Override void approved(String account,String token){
         if (!requireExamAccess()) return;
         if(!account.equals(owner)){
+            if(!owner.isEmpty())pendingLink=false;
             closeDb();mcqs=null;loadedSubject=null;history.clear();state=route("home",0);owner=account;
         }
+        if(pendingLink){
+            pendingLink=false;
+            int page=getIntent().getIntExtra("treatmentPage",0);
+            String system=getIntent().getStringExtra("treatmentSystem");
+            if(page>=1 && page<=CmdtBook.PAGES && ("neurology".equals(system)||"cardiology".equals(system))){
+                state=route("page",page);
+                state.putString("treatmentSystem",system);
+            }
+        }
         if(!picker.equals(account)){pending=null;picker="";}
-        if(pending!=null){importBook(pending);return;}
+        if(pending!=null && originalAllowed()){importBook(pending);return;}
+        pending=null;
         if(directory().isDirectory()&&db==null){
             try{db=CmdtBook.open(directory());}catch(Exception bad){screen("CMDT 2026");message("The private study database could not be opened.");return;}
         }
         render();
     }
     private void downloadEdition(){
+        if(!originalAllowed()){render();return;}
         startTransfer(StudyTransfer.Kind.CMDT);
     }
     private void choose(){
         if (!requireExamAccess()) return;
+        if(!originalAllowed()){render();return;}
         if(approvedSession.isEmpty()||!approvedSession.equals(client.session())){refresh();return;}
         picker=approvedAccount;
         Intent intent=new Intent(Intent.ACTION_OPEN_DOCUMENT);intent.addCategory(Intent.CATEGORY_OPENABLE);
@@ -85,14 +112,14 @@ public final class CmdtActivity extends BookApprovalActivity {
         if(foreground)refresh();
     }
     private void importBook(Uri src){
-        if (!requireExamAccess()) return;
+        if (!requireExamAccess() || !originalAllowed()) return;
         screen("Import CMDT 2026");message("Verifying the book and offline search index…");
         int version=generation;File dest=directory();
         worker.execute(()->{
             try{
                 File stage=CmdtBook.extract(this,src,dest);
                 runOnUiThread(()->{
-                    if(!canRead(version)){CmdtBook.discard(stage);return;}
+                    if(!canRead(version)||!originalAllowed()){CmdtBook.discard(stage);return;}
                     pending=null;picker="";
                     try{
                         CmdtBook.install(stage,dest);db=CmdtBook.open(dest);render();
@@ -140,15 +167,29 @@ public final class CmdtActivity extends BookApprovalActivity {
             if(mcqs==null||"mcqs".equals(view))quizMenu();else quizQuestion();
             return;
         }
+        boolean original=originalAllowed();
+        if("page".equals(view)&&!original){
+            state=route("home",0);
+            history.clear();
+            heading("Original CMDT PDF","Back");
+            OwnerUi.text(body,"This page requires owner permission. Check access to the original PDF and the linked system.",16,OwnerUi.MUTED,false);
+            OwnerUi.button(body,"Back to CMDT",true,this::render);
+            return;
+        }
         if(db==null){
             heading("CMDT 2026","Exam");
             LinearLayout card=OwnerUi.card(body);
             OwnerUi.text(card,"Current Medical Diagnosis & Treatment",21,OwnerUi.INK,true);
             OwnerUi.text(card,"65th edition · 48 chapters, five electronic supplements and the printed index.",15,OwnerUi.MUTED,false);
-            OwnerUi.text(card,"Download the full edition to read the original pages and search all topics offline.",16,OwnerUi.INK,false);
+            if(original){
+                OwnerUi.text(card,state.containsKey("treatmentSystem")
+                        ?"Download the edition to open treatment on PDF page "+state.getInt("id")+"."
+                        :"Download the full edition to read the original pages and search all topics offline.",16,OwnerUi.INK,false);
+                OwnerUi.button(card,"Download CMDT 2026 · 118 MB",true,this::downloadEdition);
+                OwnerUi.button(card,"Import CMDT study file",false,this::choose);
+            }else OwnerUi.text(card,"The full edition contains the original PDF and requires separate owner permission. You can still practise MCQs.",16,OwnerUi.MUTED,false);
             quizEntry(card);
-            OwnerUi.button(card,"Download CMDT 2026 · 118 MB",true,this::downloadEdition);
-            OwnerUi.button(card,"Import CMDT study file",false,this::choose);return;
+            return;
         }
         switch(state.getString("view","home")){
             case "system":system();break;case "chapter":chapter();break;case "topic":topic();break;
@@ -166,7 +207,7 @@ public final class CmdtActivity extends BookApprovalActivity {
                 Bundle b=route("topic",last);b.putInt("section",getPreferences(0).getInt(key("lastSection"),0));go(b);
             });
         }
-        ShortCaseLibraryUi.searchAction(body,"Search all CMDT topics and pages",()->openSearch(-1,-1));
+        ShortCaseLibraryUi.searchAction(body,originalAllowed()?"Search all CMDT topics and pages":"Search all CMDT topics",()->openSearch(-1,-1));
         OwnerUi.button(body,"A–Z topic index",false,()->go(route("index",0)));
         OwnerUi.button(body,"Printed alphabetical index",false,()->go(route("chapter",54)));
         quizEntry(body);
@@ -253,8 +294,8 @@ public final class CmdtActivity extends BookApprovalActivity {
             OwnerUi.text(card,q.optString("why"),16,0xff174f8f,false);
             int page=q.optInt("page");
             OwnerUi.text(card,"Related reading · CMDT 2026, p. "+page,14,OwnerUi.MUTED,false);
-            if(db!=null)OwnerUi.button(card,"Read CMDT p. "+page,false,()->{
-                if(!requireExamAccess())return;
+            if(db!=null&&originalAllowed())OwnerUi.button(card,"Read CMDT p. "+page,false,()->{
+                if(!requireExamAccess()||!originalAllowed())return;
                 String number=val("SELECT id FROM pages WHERE label=? LIMIT 1",String.valueOf(page));
                 if(!number.isEmpty())openPage(num(number));
             });
@@ -281,7 +322,7 @@ public final class CmdtActivity extends BookApprovalActivity {
         String[] ch=rows("SELECT title,first,last FROM chapters WHERE id=?",id()).get(0);
         heading(ch[0],"Collections");int chapter=state.getInt("id");
         ShortCaseLibraryUi.searchAction(body,"Search within this chapter",()->openSearch(-1,chapter));
-        OwnerUi.button(body,"Open original chapter",false,()->openPage(num(ch[1])));
+        if(originalAllowed())OwnerUi.button(body,"Open original chapter",false,()->openPage(num(ch[1])));
         int offset=state.getInt("offset",0);
         LinearLayout list=ShortCaseLibraryUi.rows(body);
         ArrayList<String[]> topics=rows("SELECT t.id,t.title,p.label FROM topics t JOIN pages p ON p.id=t.page WHERE t.chapter=? ORDER BY t.id LIMIT 36 OFFSET ?",id(),""+offset);
@@ -338,7 +379,7 @@ public final class CmdtActivity extends BookApprovalActivity {
                     card.removeView(answer);card.addView(answer);
                 }
                 OwnerUi.button(body,recall?"Read notes":"Practice recall",false,()->{state.putBoolean("recall",!recall);render();});
-            }else OwnerUi.text(card,"Read this section in its original layout.",15,OwnerUi.MUTED,false);
+            }else OwnerUi.text(card,originalAllowed()?"Read this section in its original layout.":"This section requires original PDF permission.",15,OwnerUi.MUTED,false);
             if(parts.size()>1){
                 OwnerUi.button(body,"Choose a section",false,()->{
                     String[] names=new String[parts.size()];for(int i=0;i<names.length;i++)names[i]=(i+1)+". "+parts.get(i)[1];
@@ -347,9 +388,10 @@ public final class CmdtActivity extends BookApprovalActivity {
                 if(at>0)OwnerUi.button(body,"Previous section",false,()->{state.putInt("section",at-1);render();});
                 if(at+1<parts.size())OwnerUi.button(body,"Next section",false,()->{state.putInt("section",at+1);render();});
             }
-            OwnerUi.button(body,"Original print · p. "+pageLabel(num(part[2])),false,()->openPage(num(part[2])));
+            if(originalAllowed())OwnerUi.button(body,"Original print · p. "+pageLabel(num(part[2])),false,()->openPage(num(part[2])));
             body.removeView(card);body.addView(card);
-        }else OwnerUi.button(body,"Open original print · p. "+t[3],true,()->openPage(num(t[1])));
+        }else if(originalAllowed())OwnerUi.button(body,"Open original print · p. "+t[3],true,()->openPage(num(t[1])));
+        else OwnerUi.text(body,"This topic requires original PDF permission.",15,OwnerUi.MUTED,false);
         boolean revised=getPreferences(0).getBoolean(key("revised."+tid),false);
         OwnerUi.button(body,revised?"Mark for revision again":"Mark topic revised",false,()->{
             getPreferences(0).edit().putBoolean(key("revised."+tid),!revised).apply();render();
@@ -380,18 +422,20 @@ public final class CmdtActivity extends BookApprovalActivity {
         message("");
         String[] expressions=CmdtBook.expressions(query);
         if(query.trim().length()<2||expressions.length==0){
-            OwnerUi.text(results,"Enter at least two characters to search topic titles and original pages.",15,OwnerUi.MUTED,false);return;
+            OwnerUi.text(results,"Enter at least two characters to search.",15,OwnerUi.MUTED,false);return;
         }
         int system=state.getInt("system",-1),chapter=state.getInt("chapter",-1),offset=state.getInt("offset");
         String scope=chapter>=0?" AND c.id="+chapter:system>=0?" AND c.system="+system:"";
         File dir=directory();
+        boolean includePages=originalAllowed();
         pendingSearch=()->worker.execute(()->{
             if(ticket!=queryVersion)return;
             try(SQLiteDatabase searchDb=CmdtBook.open(dir)){
                 ArrayList<String[]> titles=CmdtBook.searchTitles(searchDb,expressions,scope,query,offset);
-                ArrayList<String[]> pages=CmdtBook.searchPages(searchDb,expressions,scope,offset);
+                ArrayList<String[]> pages=includePages?CmdtBook.searchPages(searchDb,expressions,scope,offset):new ArrayList<>();
                 runOnUiThread(()->{
                     if(!canRead(version)||ticket!=queryVersion)return;
+                    if(!pages.isEmpty()&&!originalAllowed())pages.clear();
                     results.removeAllViews();
                     if(!titles.isEmpty())OwnerUi.text(results,"Topics",19,OwnerUi.INK,true);
                     for(String[] r:titles.subList(0,Math.min(PAGE_SIZE,titles.size())))
@@ -411,6 +455,7 @@ public final class CmdtActivity extends BookApprovalActivity {
     private String pageLabel(int page){return val("SELECT label FROM pages WHERE id=?",""+page);}
     private void openPage(int number){go(route("page",number));}
     private void page(){
+        if(!originalAllowed()){render();return;}
         int number=state.getInt("id");
         heading("Original print","Back");
         OwnerUi.text(body,"Printed p. "+pageLabel(number)+" · PDF "+number+" / "+CmdtBook.PAGES,16,OwnerUi.TEAL,true);
@@ -429,7 +474,7 @@ public final class CmdtActivity extends BookApprovalActivity {
                 Bitmap image=Bitmap.createBitmap(width,(int)((long)width*p.getHeight()/p.getWidth()),Bitmap.Config.ARGB_8888);
                 image.eraseColor(Color.WHITE);p.render(image,null,null,PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY);
                 runOnUiThread(()->{
-                    if(!canRead(version)){image.recycle();return;}
+                    if(!canRead(version)||!originalAllowed()){image.recycle();return;}
                     ImageView view=new ImageView(this);view.setAdjustViewBounds(true);
                     view.setImageBitmap(image);view.setContentDescription("CMDT page "+pageLabel(number)+" · Open full screen");
                     view.setOnClickListener(v->enlarge.run());body.addView(view,-1,-2);
@@ -441,7 +486,7 @@ public final class CmdtActivity extends BookApprovalActivity {
         Button b=OwnerUi.button(nav,label,false,action);b.setLayoutParams(new LinearLayout.LayoutParams(0,-2,1));
     }
     private void jump(){
-        if (!requireExamAccess()) return;
+        if (!requireExamAccess()||!originalAllowed()) return;
         EditText field=new EditText(this);field.setSingleLine(true);field.setHint("Printed page, e.g. 804 or e2-3");
         showDialog(new AlertDialog.Builder(this).setTitle("Go to page").setView(field)
             .setPositiveButton("Printed page",(d,w)->{

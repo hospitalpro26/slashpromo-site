@@ -268,6 +268,45 @@ public class ExamAccessTest {
         assertFalse(ExamPolicy.copy(context));assertFalse(ExamPolicy.whatsapp(context));
     }
 
+    @Test public void treatmentPacksAndNotesUseIndependentMemberAndSystemPermissions() throws Exception {
+        ExamAccessTestSupport.grant(context, ACCOUNT, SESSION);
+        assertFalse(ExamPolicy.originalPdf(context));
+        assertFalse(ExamPolicy.treatment(context, "neurology"));
+        JSONObject t = new JSONObject().put("enabled", true).put("neurology", true)
+                .put("cardiology", false).put("originalPdf", false);
+        ExamAccessTestSupport.grant(context, ACCOUNT, SESSION,
+                ExamAccessTestSupport.policy(1, false, false).put("treatment", t));
+        assertTrue(ExamPolicy.treatment(context, "neurology"));
+        assertFalse(ExamPolicy.treatment(context, "cardiology"));
+        assertFalse(ExamPolicy.treatment(context, "unknown"));
+        TreatmentStore local = new TreatmentStore(context, ACCOUNT, SESSION, "neurology");
+        local.save(new JSONObject().put("fixture", "cards"), false);
+        local.save(new JSONObject().put("fixture", "notes"), true);
+        assertEquals("notes", local.read(true).getString("fixture"));
+        assertEquals("cards", local.read(false).getString("fixture"));
+        assertThrows(Exception.class, () -> new TreatmentStore(context, ACCOUNT, SESSION, "cardiology")
+                .save(new JSONObject(), false));
+        assertThrows(Exception.class, () -> new TreatmentStore(context, "2".repeat(32), SESSION, "neurology")
+                .save(new JSONObject(), true));
+        t.put("enabled", false).put("originalPdf", true);
+        ExamAccessTestSupport.grant(context, ACCOUNT, SESSION,
+                ExamAccessTestSupport.policy(2, false, false).put("treatment", t));
+        assertTrue(ExamPolicy.originalPdf(context));
+        assertFalse(ExamPolicy.treatment(context, "neurology"));
+        assertThrows(Exception.class, () -> local.read(false));
+        assertThrows(Exception.class, () -> local.read(true));
+        ExamAccessTestSupport.grant(context, ACCOUNT, SESSION,
+                ExamAccessTestSupport.policy(3, false, false, "cmdt-2026").put("treatment", t.put("enabled", true)));
+        assertFalse(ExamPolicy.originalPdf(context));
+        assertTrue(ExamPolicy.treatment(context, "neurology"));
+        assertEquals("notes", local.read(true).getString("fixture"));
+        t.put("originalPdf", "true");
+        ExamAccessTestSupport.grant(context, ACCOUNT, SESSION,
+                ExamAccessTestSupport.policy(4, false, false).put("treatment", t));
+        assertFalse(ExamPolicy.originalPdf(context));
+        assertFalse(ExamPolicy.treatment(context, "neurology"));
+    }
+
     @Test public void blockedReaderRejectsCachedContentAndHasNoPasswordForm() throws Exception {
         grantBoth(); ExamAccessTestSupport.restrict(context,"davidson-24");
         ActivityController<Reader> controller=openReader();

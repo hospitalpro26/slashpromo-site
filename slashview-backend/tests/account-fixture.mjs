@@ -17,7 +17,7 @@ export function setup(){
   db.prepare("INSERT INTO sessions(token_hash,account_id,expires_at,device_hash,persistent) VALUES (?,?,?,?,?)").run(await hash(token),id,Math.floor(Date.now()/1000)+3600,deviceHash,persistent);
   if(email===env.ACCESS_OWNER_EMAIL)db.prepare('INSERT INTO google_identities(subject,account_id) VALUES (?,?)').run(env.OWNER_GOOGLE_SUBJECT,id);
   else if(google)db.prepare('INSERT INTO google_identities(subject,account_id) VALUES (?,?)').run('test-'+id,id);
-  return {id,installation,auth:{Authorization:'Bearer '+token,'X-Slashview-Installation':installation}};
+  return {id,installation,auth:{'X-Slashview-Treatment':'1',Authorization:'Bearer '+token,'X-Slashview-Installation':installation}};
  }
  return {db,env,member};
 }

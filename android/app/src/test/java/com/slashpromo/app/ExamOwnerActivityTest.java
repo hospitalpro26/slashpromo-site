@@ -138,6 +138,36 @@ public class ExamOwnerActivityTest {
         assertNotNull(find(owner.root, "Section and sharing permissions saved."));
     }
 
+    @Test public void separateTreatmentSwitchesPreserveChoicesAndVerifyEverySavedValue() throws Exception {
+        JSONObject saved = new JSONObject().put("enabled", true).put("neurology", true)
+                .put("cardiology", true).put("originalPdf", false);
+        Transport.member.getJSONObject("policy").put("treatment", saved);
+        open();
+        owner.body.findViewWithTag("exam-sections-" + ID).performClick();
+        assertFalse(control("treatment-original").isChecked());
+        assertFalse(control("treatment-original").isEnabled());
+        control("exam-section-cmdt-2026").performClick();
+        assertTrue(control("treatment-original").isEnabled());
+        control("treatment-original").performClick();
+        control("treatment-cardiology").performClick();
+        control("treatment-enabled").performClick();
+        assertFalse(control("treatment-neurology").isEnabled());
+        assertTrue(control("treatment-neurology").isChecked());
+        assertFalse(control("treatment-cardiology").isChecked());
+        control("treatment-enabled").performClick();
+        owner.body.findViewWithTag("exam-save").performClick();
+        settle();
+        settle();
+        JSONObject posted = Transport.posted.getJSONObject("treatment");
+        assertTrue(posted.getBoolean("originalPdf"));
+        assertTrue(posted.getBoolean("neurology"));
+        assertFalse(posted.getBoolean("cardiology"));
+        JSONObject returned = Transport.member.getJSONObject("policy");
+        assertTrue(ExamMemberPolicy.confirmed(Transport.posted, returned));
+        returned.getJSONObject("treatment").put("originalPdf", false);
+        assertFalse(ExamMemberPolicy.confirmed(Transport.posted, returned));
+    }
+
     @Test public void conflictDoesNotRetryOrReportSuccess() throws Exception {
         Transport.conflict = true;
         open();

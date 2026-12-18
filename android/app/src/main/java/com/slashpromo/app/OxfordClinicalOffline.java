@@ -46,6 +46,12 @@ final class OxfordClinicalOffline {
         String purpose=alias + ":quiz:" + client.deviceId() + ":" + edition.key(account);
         return seal ? MlcCrypto.encrypt(bytes,deviceKey(),purpose) : MlcCrypto.decrypt(bytes,deviceKey(),purpose);
     }
+    byte[] protectTreatment(byte[] bytes, String account, String token, String system, boolean study, boolean seal) throws Exception {
+        if (!BookEdition.EXAM.alias.equals(alias) || !account.equals(current(token))
+                || !ExamPolicy.treatment(context, system)) throw new SecurityException();
+        String purpose = alias + ":treatment-v1:" + client.deviceId() + ":" + account + ":" + system + (study ? ":study" : ":cards");
+        return seal ? MlcCrypto.encrypt(bytes, deviceKey(), purpose) : MlcCrypto.decrypt(bytes, deviceKey(), purpose);
+    }
     static OxfordClinicalOffline smartMonitor(Context context,AccountClient client){
         return new OxfordClinicalOffline(context,client,"slashview.smart.monitor.demo.v1","smart-monitor-demo-v1",24L*60*60*1000);
     }
@@ -130,7 +136,10 @@ final class OxfordClinicalOffline {
             if (!current.getString("account").equals(response.getString("accountId")))
                 throw new SecurityException("Exam account changed");
             JSONObject policy = response.getJSONObject("policy");
-            if (new ExamPolicy(policy).revision > current.getJSONObject("policy").getInt("revision"))
+            ExamPolicy existing = new ExamPolicy(current.getJSONObject("policy"));
+            ExamPolicy incoming = new ExamPolicy(policy);
+            if (incoming.revision > existing.revision || (incoming.revision == existing.revision
+                    && !existing.treatmentKnown && incoming.treatmentKnown))
                 write(current.put("policy", policy), token);
         }
     }

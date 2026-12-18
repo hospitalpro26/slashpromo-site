@@ -120,10 +120,10 @@ public class ExamOwnerActivity extends ShortCaseScreen {
         } else {
             gap(card, 8);
             text(card, policy.summary(), 14, MUTED, false);
-            button(card, "Sections and MCQ sharing", false, () -> {
+            button(card, "Sections, treatment and sharing", false, () -> {
                 if (!ready()) return;
                 detail = true;
-                screen("Sections and MCQ sharing");
+                screen("Sections, treatment and sharing");
                 policy.show(this, email, payload -> savePolicy(account.optString("id"), payload));
             }).setTag("exam-sections-" + account.optString("id"));
         }
@@ -156,7 +156,7 @@ public class ExamOwnerActivity extends ShortCaseScreen {
         if (!ready()) return;
         try { payload.put("accountId", id); }
         catch (org.json.JSONException invalid) { message("Could not prepare the change."); return; }
-        screen("Sections and MCQ sharing");
+        screen("Sections, treatment and sharing");
         message("Saving permissions…");
         call(EXAM.owner + "/policy", payload, result -> {
             if (result == null || !result.ok() || !ExamMemberPolicy.confirmed(payload, result.body.optJSONObject("policy"))) {

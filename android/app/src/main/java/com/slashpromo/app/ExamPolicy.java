@@ -19,6 +19,7 @@ final class ExamPolicy {
 
     final int revision;
     final boolean copyMcq, whatsappMcq;
+    final boolean treatmentKnown, treatmentEnabled, neurology, cardiology, originalPdf;
     private final Set<String> blocked = new HashSet<>();
 
     ExamPolicy(JSONObject policy) throws JSONException {
@@ -35,6 +36,15 @@ final class ExamPolicy {
         // A missing flag or a string such as "true" never enables an export.
         copyMcq = Boolean.TRUE.equals(policy.opt("copyMcq"));
         whatsappMcq = Boolean.TRUE.equals(policy.opt("whatsappMcq"));
+        // Older tickets remain valid for their existing sections, never for new permissions.
+        JSONObject t = policy.optJSONObject("treatment");
+        treatmentKnown = t != null && t.opt("enabled") instanceof Boolean
+                && t.opt("neurology") instanceof Boolean && t.opt("cardiology") instanceof Boolean
+                && t.opt("originalPdf") instanceof Boolean;
+        treatmentEnabled = treatmentKnown && t.optBoolean("enabled");
+        neurology = treatmentKnown && t.optBoolean("neurology");
+        cardiology = treatmentKnown && t.optBoolean("cardiology");
+        originalPdf = treatmentKnown && t.optBoolean("originalPdf");
     }
 
     static ExamPolicy current(Context context) { return current(context, null); }
@@ -65,6 +75,23 @@ final class ExamPolicy {
         if (account == null || account.isEmpty()) return false;
         ExamPolicy policy = current(context, account);
         return policy != null && policy.allows(section);
+    }
+
+    boolean allowsTreatment(String system) {
+        return treatmentEnabled && (("neurology".equals(system) && neurology)
+                || ("cardiology".equals(system) && cardiology));
+    }
+
+    static boolean treatment(Context context, String system) {
+        ExamPolicy policy = current(context);
+        return policy != null && policy.allowsTreatment(system);
+    }
+
+    static boolean originalPdf(Context context) { return originalPdf(context, null); }
+
+    static boolean originalPdf(Context context, String account) {
+        ExamPolicy policy = current(context, account);
+        return policy != null && policy.allows("cmdt-2026") && policy.originalPdf;
     }
 
     static boolean copy(Context context) {

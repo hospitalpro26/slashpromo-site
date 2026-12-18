@@ -30,6 +30,12 @@ final class ExamMemberPolicy {
         if (result == null || result.saved.revision != request.optInt("expectedRevision", -1) + 1
                 || result.saved.copyMcq != request.optBoolean("copyMcq")
                 || result.saved.whatsappMcq != request.optBoolean("whatsappMcq")) return false;
+        JSONObject asked = request.optJSONObject("treatment");
+        if (asked != null && (!result.saved.treatmentKnown
+                || !Boolean.valueOf(result.saved.treatmentEnabled).equals(asked.opt("enabled"))
+                || !Boolean.valueOf(result.saved.neurology).equals(asked.opt("neurology"))
+                || !Boolean.valueOf(result.saved.cardiology).equals(asked.opt("cardiology"))
+                || !Boolean.valueOf(result.saved.originalPdf).equals(asked.opt("originalPdf")))) return false;
         JSONArray blocked = request.optJSONArray("blocked");
         if (blocked == null) return false;
         Set<String> expected = new HashSet<>();
@@ -43,7 +49,11 @@ final class ExamMemberPolicy {
         for (String slug : ExamPolicy.SECTIONS) if (saved.allows(slug)) allowed++;
         String sharing = !saved.allows(QUIZ) ? "MCQs blocked"
                 : "Copy " + (saved.copyMcq ? "on" : "off") + " · WhatsApp " + (saved.whatsappMcq ? "on" : "off");
-        return allowed + " of " + ExamPolicy.SECTIONS.size() + " sections allowed\n" + sharing;
+        String treatment = saved.treatmentEnabled
+                ? "Treatment · " + ((saved.neurology ? 1 : 0) + (saved.cardiology ? 1 : 0)) + " of 2 systems"
+                : "Treatment blocked";
+        return allowed + " of " + ExamPolicy.SECTIONS.size() + " exam sections allowed\n" + sharing
+                + "\n" + treatment + " · CMDT PDF " + (saved.originalPdf && saved.allows("cmdt-2026") ? "on" : "off");
     }
 
     private static String title(String slug) {
@@ -90,6 +100,20 @@ final class ExamMemberPolicy {
         for (String slug : ExamPolicy.SECTIONS)
             controls.put(slug, toggle(sections, title(slug), "exam-section-" + slug, !blocked.contains(slug)));
 
+        LinearLayout treatment = card(owner.body);
+        text(treatment, "Latest Treatment & Guidelines", 18, INK, true);
+        gap(treatment, 6);
+        text(treatment, "One exam password also opens the systems you allow on Home. Turning the section off keeps your system choices.", 14, MUTED, false);
+        Switch enabled = toggle(treatment, "Allow treatment summaries", "treatment-enabled", saved.treatmentEnabled);
+        Switch neuro = toggle(treatment, "Neurology", "treatment-neurology", saved.neurology);
+        Switch cardio = toggle(treatment, "Cardiology", "treatment-cardiology", saved.cardiology);
+        gap(treatment, 10);
+        text(treatment, "Original book access", 16, INK, true);
+        text(treatment, "Off by default. Allow CMDT 2026 above and enable this separately to let this member download and read the full original PDF.", 14, MUTED, false);
+        Switch original = toggle(treatment, "Allow original CMDT PDF", "treatment-original", saved.originalPdf);
+        enabled.setEnabled(saved.treatmentKnown);
+        if (!saved.treatmentKnown) text(treatment, "Refresh online to manage treatment permissions.", 14, AMBER, false);
+
         LinearLayout sharing = card(owner.body);
         text(sharing, "TOACS at Your Tips MCQs", 18, INK, true);
         gap(sharing, 6);
@@ -106,10 +130,14 @@ final class ExamMemberPolicy {
                 control.setText(title(slug) + "\n" + (allowed ? "Allowed" : "Blocked"));
                 control.setTextColor(allowed ? TEAL : RED);
             }
+            neuro.setEnabled(enabled.isChecked());
+            cardio.setEnabled(enabled.isChecked());
+            original.setEnabled(saved.treatmentKnown && !blocked.contains("cmdt-2026"));
             hint.setText(blocked.contains(TIPS) || blocked.contains(QUIZ)
                     ? "MCQs are blocked. These sharing settings will apply only if you allow MCQs again."
                     : "Each action needs an internet connection to verify permission. Text can be forwarded once shared.");
         };
+        enabled.setOnCheckedChangeListener((view, value) -> update.run());
         update.run();
         for (String slug : ExamPolicy.SECTIONS) {
             Switch control = controls.get(slug);
@@ -122,8 +150,15 @@ final class ExamMemberPolicy {
         button(owner.body, "Save permissions", true, () -> {
             JSONArray denied = new JSONArray();
             for (String slug : ExamPolicy.SECTIONS) if (blocked.contains(slug)) denied.put(slug);
-            save.accept(OxfordClinicalService.changes("expectedRevision", saved.revision, "blocked", denied,
-                    "copyMcq", copy.isChecked(), "whatsappMcq", whatsapp.isChecked()));
+            JSONObject payload = OxfordClinicalService.changes("expectedRevision", saved.revision, "blocked", denied,
+                    "copyMcq", copy.isChecked(), "whatsappMcq", whatsapp.isChecked());
+            if (saved.treatmentKnown) {
+                try {
+                    payload.put("treatment", OxfordClinicalService.changes("enabled", enabled.isChecked(),
+                            "neurology", neuro.isChecked(), "cardiology", cardio.isChecked(), "originalPdf", original.isChecked()));
+                } catch (JSONException invalid) { owner.message("Could not prepare permissions."); return; }
+            }
+            save.accept(payload);
         }).setTag("exam-save");
         button(owner.body, "Cancel", false, owner::refresh);
     }

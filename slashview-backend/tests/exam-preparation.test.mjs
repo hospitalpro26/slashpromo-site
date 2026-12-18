@@ -15,7 +15,7 @@ const otherEditions=[
 ];
 
 const policyApi=ownerEndpoint+'/policy';
-const defaults={blocked:[],copyMcq:false,whatsappMcq:false,revision:0};
+const defaults={treatment:{enabled:true,neurology:true,cardiology:true,originalPdf:false},blocked:[],copyMcq:false,whatsappMcq:false,revision:0};
 const modern=reader=>({...reader.auth,'X-Slashview-Exam':'2'});
 const slugs=['fcps-toacs','clinical-cases','diagnostic-criteria','tuberculosis','hepatology','tips-mcqs',...otherEditions.map(([slug])=>slug)];
 
@@ -184,14 +184,14 @@ test('Only verified owners may save complete, valid policies, with independent c
   assert.equal((await save(invalid)).status,400,JSON.stringify(invalid));
  const race=await Promise.all([save(),save()]);
  assert.deepEqual(race.map(r=>r.status).sort(),[200,409]);
- const first={blocked:['cmdt-2026'],copyMcq:true,whatsappMcq:false,revision:1};
+ const first={treatment:{...defaults.treatment,enabled:false},blocked:['cmdt-2026'],copyMcq:true,whatsappMcq:false,revision:1};
  assert.deepEqual(race.find(r=>r.status===200).body.policy,first);
  const rows=(await call(env,ownerEndpoint+'?q=reader',undefined,owner.auth)).body.accounts;
  assert.equal(rows.length,1);assert.equal(rows[0].googleLinked,true);assert.equal(rows[0].revision,0);
  assert.deepEqual(rows[0].policy,first);assert.equal(rows[0].self,false);
  const self=(await call(env,ownerEndpoint+'?status=approved',undefined,owner.auth)).body.accounts[0];
  assert.equal(self.self,true);assert.equal(self.status,'approved');
- assert.deepEqual(self.policy,{...defaults,copyMcq:true,whatsappMcq:true});
+ assert.deepEqual(self.policy,{...defaults,treatment:{...defaults.treatment,originalPdf:true},copyMcq:true,whatsappMcq:true});
  assert.equal((await save({expectedRevision:2})).status,409);
  assert.equal((await save({expectedRevision:1,blocked:slugs})).body.policy.revision,2);
  assert.equal((await save({expectedRevision:1})).status,409);
@@ -226,7 +226,7 @@ test('Section bans and copy or WhatsApp settings are independent, scoped to the 
   assert.equal(refused.status,403,path);assert.equal(refused.body.status,'blocked',path);
  }
  const second=await save(1,['toacs-tips'],false,true);
- assert.deepEqual(second.body.policy,{blocked:['toacs-tips'],copyMcq:false,whatsappMcq:true,revision:2});
+ assert.deepEqual(second.body.policy,{treatment:defaults.treatment,blocked:['toacs-tips'],copyMcq:false,whatsappMcq:true,revision:2});
  assert.equal((await access('tips-mcqs')).body.status,'blocked');
  assert.equal((await access('cmdt-2026')).body.status,'approved');
  assert.deepEqual((await access('exam-preparation',other.auth)).body.policy,defaults);

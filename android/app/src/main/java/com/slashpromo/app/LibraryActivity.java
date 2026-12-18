@@ -2874,6 +2874,8 @@ public final class LibraryActivity extends Activity {
 
         dashboard.section("Clinical reference");
         dashboard.group();
+        dashboard.row("security", "Latest Treatment & Guidelines", "CMDT 2026 · Neurology and Cardiology",
+                () -> startActivity(new Intent(this, TreatmentActivity.class)));
         dashboard.row("medicines", "Drugs & Dosages", "Systems, conditions and A–Z medicines",
                 () -> startActivity(new Intent(this, DrugsDosagesActivity.class)));
 

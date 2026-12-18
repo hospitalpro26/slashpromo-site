@@ -3939,7 +3939,7 @@ const idPattern = /^[a-f0-9]{32}$/;
 const accessFields = `COALESCE(b.status,'locked') AS status, COALESCE(b.revision,0) AS revision,
  EXISTS(SELECT 1 FROM google_identities g WHERE g.account_id=a.id) AS google_linked,
  COALESCE(p.blocked,(SELECT l.blocked FROM exam_legacy_blocks l WHERE l.account_id=a.id)) AS blocked,
- p.copy_mcq, p.whatsapp_mcq, p.revision AS policy_revision`;
+ p.copy_mcq, p.whatsapp_mcq, p.treatment, p.revision AS policy_revision`;
 const accessJoins = `LEFT JOIN exam_preparation_access b ON b.account_id=a.id
  LEFT JOIN exam_member_policy p ON p.account_id=a.id`;
 
@@ -3947,13 +3947,26 @@ function validBlocks(blocked) {
  return Array.isArray(blocked) && blocked.length <= sections.size && blocked.every(key=>sections.has(key))
   && new Set(blocked).size === blocked.length;
 }
+const treatmentSystems = ['neurology','cardiology'];
+const treatmentKeys = ['enabled',...treatmentSystems,'originalPdf'];
+function validTreatment(value) {
+ return value && typeof value==='object' && !Array.isArray(value)
+  && Object.keys(value).length===treatmentKeys.length
+  && treatmentKeys.every(key=>typeof value[key]==='boolean');
+}
+function treatmentPolicy(raw, blocked, owner=false) {
+ if (raw==null) return {enabled:owner||!blocked.includes('cmdt-2026'),neurology:true,cardiology:true,originalPdf:owner};
+ const value=JSON.parse(raw);
+ if(!validTreatment(value)) throw Error('Invalid treatment policy');
+ return value;
+}
 function examGrant(row, owner) {
- if (owner) return {status:'approved',revision:1,googleLinked:true,policy:{blocked:[],copyMcq:true,whatsappMcq:true,revision:0}};
+ if (owner) return {status:'approved',revision:1,googleLinked:true,policy:{blocked:[],treatment:treatmentPolicy(null,[],true),copyMcq:true,whatsappMcq:true,revision:0}};
  const blocked = JSON.parse(row.blocked);
  if (!validBlocks(blocked)) throw Error('Invalid exam policy');
  return {
   status:row.status,revision:row.revision,googleLinked:row.google_linked===1,
-  policy:{blocked,copyMcq:row.copy_mcq===1,whatsappMcq:row.whatsapp_mcq===1,revision:row.policy_revision ?? 0}
+  policy:{blocked,treatment:treatmentPolicy(row.treatment,blocked),copyMcq:row.copy_mcq===1,whatsappMcq:row.whatsapp_mcq===1,revision:row.policy_revision ?? 0}
  };
 }
 
@@ -3996,19 +4009,23 @@ async function examOwner(req, db, account, helpers) {
  const eligible = `EXISTS(SELECT 1 FROM membership_accounts a WHERE a.id=? AND a.status='approved' AND a.eligible_for_approval=1
   ${action==='issue'||action==='approve' ? 'AND EXISTS(SELECT 1 FROM google_identities g WHERE g.account_id=a.id)' : ''})`;
  if (action === 'policy') {
-  const {blocked,copyMcq,whatsappMcq} = body;
-  if (!validBlocks(blocked) || typeof copyMcq!=='boolean' || typeof whatsappMcq!=='boolean' || Object.keys(body).length!==5)
+  const {blocked,copyMcq,whatsappMcq,treatment} = body;
+  const hasTreatment = Object.hasOwn(body,'treatment');
+  if(hasTreatment && !validTreatment(treatment)) return json({error:'Choose all treatment permissions.'},400);
+  if (!validBlocks(blocked) || typeof copyMcq!=='boolean' || typeof whatsappMcq!=='boolean' || Object.keys(body).length!==(hasTreatment?6:5))
    return json({error:'Choose valid exam sections and sharing permissions.'},400);
   const values = [JSON.stringify(blocked),Number(copyMcq),Number(whatsappMcq),timestamp,account.id];
+  // Older owner apps cannot grant or clear PDF access by omitting the new object.
+  const settings=hasTreatment ? JSON.stringify(treatment) : null;
   // A stale update must not fall through to an insert, or overwrite a concurrent grant.
   const changed = revision===0
-   ? await db.prepare(`INSERT INTO exam_member_policy(account_id,blocked,copy_mcq,whatsapp_mcq,updated_at,updated_by,revision)
-      SELECT ?,?,?,?,?,?,1 WHERE ${eligible} ON CONFLICT(account_id) DO NOTHING RETURNING revision`)
-      .bind(target,...values,target).first()
-   : await db.prepare(`UPDATE exam_member_policy SET blocked=?,copy_mcq=?,whatsapp_mcq=?,updated_at=?,updated_by=?,revision=revision+1
-      WHERE account_id=? AND revision=? AND ${eligible} RETURNING revision`)
-      .bind(...values,target,revision,target).first();
-  return changed ? json({policy:{blocked,copyMcq,whatsappMcq,revision:changed.revision}}) : unavailable();
+   ? await db.prepare(`INSERT INTO exam_member_policy(account_id,blocked,copy_mcq,whatsapp_mcq,updated_at,updated_by,treatment,revision)
+      SELECT ?,?,?,?,?,?,?,1 WHERE ${eligible} ON CONFLICT(account_id) DO NOTHING RETURNING revision,treatment`)
+      .bind(target,...values,settings,target).first()
+   : await db.prepare(`UPDATE exam_member_policy SET blocked=?,copy_mcq=?,whatsapp_mcq=?,updated_at=?,updated_by=?,treatment=COALESCE(?,treatment),revision=revision+1
+      WHERE account_id=? AND revision=? AND ${eligible} RETURNING revision,treatment`)
+      .bind(...values,settings,target,revision,target).first();
+  return changed ? json({policy:{blocked,copyMcq,whatsappMcq,treatment:treatmentPolicy(changed.treatment,blocked),revision:changed.revision}}) : unavailable();
  }
  if (action === 'issue') {
   const secret = random(16);
@@ -4037,6 +4054,7 @@ async function oxfordClinical(req, env, account, isOwner, helpers, slug) {
  const url = new URL(req.url);
  const path = url.pathname;
  const master = slug === 'exam-preparation';
+ const treatmentAware=req.headers.get('X-Slashview-Treatment')==='1';
  const legacyClient = req.headers.get('X-Slashview-Exam')!=='2';
  const memberPath = '/v1/' + slug;
  const wrongMethod = () => json({error:'Method not allowed'},405);
@@ -4051,6 +4069,11 @@ async function oxfordClinical(req, env, account, isOwner, helpers, slug) {
    FROM membership_accounts a ${accessJoins} WHERE a.id=?`).bind(account.id).first();
   const grant = examGrant(row,isOwner);
   const blocks = grant.policy.blocked;
+  // Older readers cannot distinguish the original PDF from MCQs in a locally saved edition.
+  if (!treatmentAware && !grant.policy.treatment.originalPdf && !blocks.includes('cmdt-2026')
+      && (path===memberPath+'/access'||path===memberPath+'/request')) {
+   if (master || slug==='cmdt-2026') blocks.push('cmdt-2026');
+  }
   if (!grant.googleLinked) grant.status='google_required';
   else if (grant.status==='approved') {
    // Earlier clients did not enforce the section list on bundled materials.
@@ -4086,6 +4109,16 @@ async function oxfordClinical(req, env, account, isOwner, helpers, slug) {
  // Every private read, including all download pieces and question banks, passes this check.
  const state = await current();
  if (state.status!=='approved') return json({status:state.status,error:'Exam access required for this section.'},403);
+ if (master && path.startsWith(memberPath+'/treatment/')) {
+  if (req.method!=='GET') return wrongMethod();
+  const system=path.slice((memberPath+'/treatment/').length);
+  if (url.search || !treatmentSystems.includes(system)) return json({error:'Unknown treatment system.'},404);
+  const treatment=state.policy.treatment;
+  if (!treatment.enabled || !treatment[system]) return json({error:'This treatment system is restricted.'},403);
+  const pack=await db.prepare('SELECT edition,cards FROM treatment_packs WHERE system=?').bind(system).first();
+  if(!pack) return json({error:'Study cards are temporarily unavailable.'},503);
+  return json({system,edition:pack.edition,cards:JSON.parse(pack.cards)});
+ }
  if (slug==='short-cases') return helpers.shortCases(req,env,helpers);
  if (slug==='long-cases') return helpers.longCases(req,env,helpers);
  const {binding, files={}} = editions.get(slug) || {};
@@ -4105,6 +4138,9 @@ async function oxfordClinical(req, env, account, isOwner, helpers, slug) {
   const index = match ? Number(match[2]) : -1;
   const pieceSize = 4 * 1024 * 1024;
   if (!file || index * pieceSize >= file[1] || url.search) return json({error:'Unknown book file'},404);
+  // The entire 2026 study archive contains original.pdf. Never stream even a single part without consent.
+  if (slug==='cmdt-2026' && !state.policy.treatment.originalPdf)
+   return json({error:'The owner must allow the original CMDT PDF.'},403);
   const unavailableFile = () => json({error:'This edition is temporarily unavailable for download.'},503);
   const storage = env[binding];
   if (!storage) return unavailableFile();

@@ -54,7 +54,7 @@ for(const [slug,other,size] of [
   assert.equal((await get(slug,path,r.auth)).status,403);
   const owner=await member('owner@example.test');
   db.prepare("INSERT INTO exam_preparation_access(account_id,status,revision,updated_at,updated_by) VALUES (?,'approved',1,'now',?)").run(r.id,owner.id);
-  const restrict=(expectedRevision,blocked)=>call(env,ownerApi+'/policy',{accountId:r.id,expectedRevision,blocked,copyMcq:false,whatsappMcq:false},owner.auth);
+  const restrict=(expectedRevision,blocked)=>call(env,ownerApi+'/policy',{accountId:r.id,expectedRevision,blocked,treatment:{enabled:true,neurology:true,cardiology:true,originalPdf:true},copyMcq:false,whatsappMcq:false},owner.auth);
   assert.equal((await restrict(0,[other])).status,200);
   assert.equal((await get(slug,path,{Authorization:r.auth.Authorization})).status,401);
   assert.equal((await get(other,'study/0',r.auth)).status,403);

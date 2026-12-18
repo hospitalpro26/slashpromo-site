@@ -94,11 +94,32 @@ public class ExamDownloadAccessTest {
                 entry(ToacsCategory.TIPS_INFECTIOUS))));
     }
 
-    @Test public void sectionBanCoversQueuedWorkAndCmdtBanksWithoutBlockingOtherBooks() throws Exception {
+    private void setPdf(int revision, boolean original, String... blocked)throws Exception {
+        JSONObject policy=ExamAccessTestSupport.policy(revision,false,false,blocked);
+        policy.put("treatment",new JSONObject().put("enabled",true).put("neurology",true)
+                .put("cardiology",true).put("originalPdf",original));
+        ExamAccessTestSupport.grant(context,ACCOUNT,SESSION,policy);
+    }
+
+    @Test public void originalPdfRequiresSpecificPermissionWithoutRevokingQuestionBanks()throws Exception {
         ExamAccessTestSupport.grant(context);
+        assertFalse(StudyTransfer.enqueue(context,StudyTransfer.Kind.CMDT,ACCOUNT,new PersistableBundle()));
+        setPdf(1,true);
         assertTrue(StudyTransfer.enqueue(context,StudyTransfer.Kind.CMDT,ACCOUNT,new PersistableBundle()));
         JobInfo queued=scheduler.getPendingJob(StudyTransfer.Kind.CMDT.id);
-        ExamAccessTestSupport.restrict(context,"cmdt-2026","short-cases","long-cases");
+        setPdf(2,false);
+        StudyTransfer service=Robolectric.buildService(StudyTransfer.class).create().get();
+        assertFalse(service.onStartJob(parameters(queued)));
+        assertFalse(service.onStopJob(parameters(queued)));
+        assertTrue(StudyTransfer.examApprovedFor(context,StudyTransfer.Kind.CARDIO,ACCOUNT));
+        assertTrue(ExamPolicy.treatment(context,"neurology"));
+    }
+
+    @Test public void sectionBanCoversQueuedWorkAndCmdtBanksWithoutBlockingOtherBooks() throws Exception {
+        setPdf(0,true);
+        assertTrue(StudyTransfer.enqueue(context,StudyTransfer.Kind.CMDT,ACCOUNT,new PersistableBundle()));
+        JobInfo queued=scheduler.getPendingJob(StudyTransfer.Kind.CMDT.id);
+        setPdf(1,true,"cmdt-2026","short-cases","long-cases");
         StudyTransfer service=Robolectric.buildService(StudyTransfer.class).create().get();
         assertFalse(service.onStartJob(parameters(queued)));
         assertFalse(service.onStopJob(parameters(queued)));
@@ -140,7 +161,7 @@ public class ExamDownloadAccessTest {
         ExamAccessTestSupport.grant(context);
         LongCaseOffline cache=new LongCaseOffline(context,new AccountClient(context));
         assertEquals(ACCOUNT,cache.current(SESSION));
-        ExamAccessTestSupport.restrict(context,"long-cases");
+        setPdf(1,true,"long-cases");
         assertThrows(SecurityException.class,()->cache.current(SESSION));
         assertTrue(StudyTransfer.examApprovedFor(context,StudyTransfer.Kind.SHORT,ACCOUNT));
         assertTrue(StudyTransfer.examApprovedFor(context,StudyTransfer.Kind.CMDT,ACCOUNT));

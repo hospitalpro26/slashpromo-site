@@ -30,3 +30,9 @@ A policy save uses its own revision to prevent conflicting edits. Blocking CMDT 
 The Android and web clients send `X-Slashview-Exam: 2`. Old clients with section restrictions must update before renewing access. Updated clients need one online check after upgrading and retain the existing offline limits of 30 days for Android and 24 hours for the web. Changes reach disconnected devices when they reconnect or the stored grant expires. An active exam checks for changes about once per minute while online.
 
 Regenerate with `node scripts/build-slashview-backend.mjs` and check with `node scripts/build-slashview-backend.mjs --check`. Run `node --test slashview-backend/tests/*.test.mjs` on Node 24 before release. The private iPhone web Worker must also enforce the rule before handing out materials.
+
+## Latest Treatment & Guidelines
+
+Build 166 and the web reader use the existing Google-linked exam password from a separate home entry. Apply migration `0030_treatment.sql` once. Load each private adult study pack in `treatment_packs` under its system slug with edition `CMDT 2026`. Keep the cards and book out of the public repository and APK. New packs require corresponding Owner Centre switches, server validation and tests on both clients.
+
+An approved member initially has both systems unless CMDT was restricted. The owner may set summary access, Neurology and Cardiology per member, separately from CMDT. Original PDF access starts off even for existing members. It requires the CMDT section and an explicit original PDF grant. This includes every piece of the full study ZIP. Question banks are separately accessible with the CMDT section. Older clients without `X-Slashview-Treatment: 1` lack a separate PDF gate, so the CMDT reader is restricted on those clients until updated or explicitly approved. Offline tickets expire as above. Revocation cannot recover independent copies.

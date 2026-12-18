@@ -26,12 +26,15 @@ final class AccountClient {
   return new URL(BASE + "/v1/short-cases/content/" + chapter.id + ".html");
  }
  HttpsURLConnection bookConnection(PrivateBookDownload.Part part,int piece,String token) throws Exception {
+  if (part.edition == BookEdition.CMDT && (!token.equals(session()) || !ExamPolicy.originalPdf(context)))
+   throw new SecurityException("Original CMDT permission required");
   if (piece < 0 || (long)piece * PrivateBookDownload.PIECE >= part.bytes) throw new IllegalArgumentException("Unknown book segment");
   String path=part.edition.access.substring(0,part.edition.access.lastIndexOf('/'))+"/download/"+part.type+"/"+piece;
   HttpsURLConnection c=(HttpsURLConnection)new URL(BASE+path).openConnection();
   c.setInstanceFollowRedirects(false);c.setUseCaches(false);c.setConnectTimeout(15000);c.setReadTimeout(45000);
   c.setRequestProperty("Accept-Encoding","identity");c.setRequestProperty("Authorization","Bearer "+token);
   c.setRequestProperty("X-Slashview-Exam","2");
+  c.setRequestProperty("X-Slashview-Treatment","1");
   c.setRequestProperty("X-Slashview-Installation",deviceId());return c;
  }
  private static final String ALIAS = "slashview.account.session.v1";
@@ -121,14 +124,20 @@ final class AccountClient {
   boolean examPolicy="/v1/owner/exam-preparation/policy".equals(path);
   if(examPolicy && (payload==null || token==null || token.isEmpty() || !token.equals(session())))
    throw new IllegalArgumentException("Signed-in owner session required");
-  boolean oxfordClinicalPath=examPolicy||OxfordClinicalService.isJsonPath(path)||BookEdition.CMDT.allows(path)||BookEdition.DAVIDSON.allows(path)||BookEdition.TIPS.allows(path)||BookEdition.EXAM.allows(path);
+  boolean treatmentPath=path.matches("/v1/exam-preparation/treatment/(neurology|cardiology)");
+  if(treatmentPath && (payload!=null || token==null || token.isEmpty() || !token.equals(session())))
+   throw new IllegalArgumentException("Signed-in treatment request required");
+  boolean oxfordClinicalPath=examPolicy||treatmentPath||OxfordClinicalService.isJsonPath(path)||BookEdition.CMDT.allows(path)||BookEdition.DAVIDSON.allows(path)||BookEdition.TIPS.allows(path)||BookEdition.EXAM.allows(path);
   if(!dictionaryPath&&!insightsPath&&!accountPath&&!messagePath&&!mlcPath&&!shortCasePath&&!longCasePath&&!oxfordClinicalPath)throw new IllegalArgumentException("Invalid endpoint");
   int responseLimit=mlcPath||ShortCaseService.TOPICS.equals(path)?1048576:insightsPath||messagePath||shortCasePath||longCasePath||oxfordClinicalPath?262144:65536;
   HttpsURLConnection c=(HttpsURLConnection)new URL(BASE+path).openConnection();
   try{
    c.setInstanceFollowRedirects(false);c.setConnectTimeout(10000);c.setReadTimeout(15000);c.setUseCaches(false);
    c.setRequestProperty("Accept","application/json");
-   if(oxfordClinicalPath || shortCasePath || longCasePath)c.setRequestProperty("X-Slashview-Exam","2");
+   if(oxfordClinicalPath || shortCasePath || longCasePath){
+    c.setRequestProperty("X-Slashview-Exam","2");
+    c.setRequestProperty("X-Slashview-Treatment","1");
+   }
    if(token!=null&&!token.isEmpty()){
     c.setRequestProperty("Authorization","Bearer "+token);
    }

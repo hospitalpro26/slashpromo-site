@@ -68,7 +68,34 @@ public class CmdtReaderInstrumentedTest {
                     assertNull(find(a.body,"Browse by system"));assertFalse(hasPage(a.body));
                 });
             }
-            ExamDeviceGrant.allow(context,client,ACCOUNT,TOKEN,2);
+            android.content.Intent treatment=new android.content.Intent(context,CmdtActivity.class)
+                    .putExtra("treatmentSystem","neurology").putExtra("treatmentPage",1)
+                    .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+            ExamDeviceGrant.allowTreatment(context,client,ACCOUNT,TOKEN,2,true,false);
+            try(ActivityScenario<CmdtActivity> denied=ActivityScenario.launch(treatment)){
+                await(denied,"This page requires owner permission");
+                denied.onActivity(a->assertFalse(hasPage(a.body)));
+                tap(denied,"Back to CMDT");
+                await(denied,"Cardiovascular MCQs");
+                tap(denied,"Pulmonology collection");tap(denied,"Pulmonary Disorders");
+                denied.onActivity(a->assertNull(find(a.body,"Open original chapter")));
+                tap(denied,"Asthma");await(denied,"Synthetic asthma note");
+                denied.onActivity(a->assertNull(find(a.body,"Original print")));
+            }
+            ExamDeviceGrant.allowTreatment(context,client,ACCOUNT,TOKEN,3,false,true);
+            try(ActivityScenario<CmdtActivity> denied=ActivityScenario.launch(treatment)){
+                await(denied,"This page requires owner permission");
+                denied.onActivity(a->assertFalse(hasPage(a.body)));
+            }
+            ExamDeviceGrant.allowTreatment(context,client,ACCOUNT,TOKEN,4,true,true);
+            try(ActivityScenario<CmdtActivity> linked=ActivityScenario.launch(treatment)){
+                await(linked,"Printed p. 1");
+                ExamDeviceGrant.allowTreatment(context,client,ACCOUNT,TOKEN,5,true,false);
+                linked.recreate();
+                await(linked,"This page requires owner permission");
+                linked.onActivity(a->assertFalse(hasPage(a.body)));
+            }
+            ExamDeviceGrant.allowTreatment(context,client,ACCOUNT,TOKEN,6,true,true);
             try(ActivityScenario<CmdtActivity> app=ActivityScenario.launch(CmdtActivity.class)){
                 app.onActivity(a->a.getPreferences(0).edit().remove("cmdt."+ACCOUNT+".mcq.cardio.v1.answer.0").apply());
                 tap(app,"Cardiovascular MCQs");tap(app,"Synthetic set 1");await(app,"Synthetic item 1");
