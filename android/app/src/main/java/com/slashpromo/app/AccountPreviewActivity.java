@@ -13,6 +13,7 @@ public class AccountPreviewActivity extends Activity {
  private AccountClient client;
  private final ExecutorService worker=Executors.newFixedThreadPool(2);
  private int generation=0;
+ private boolean examGoogle;
  private Button ownerButton;
  private TextView sharingSummary;
  void updateSharingSummary(){
@@ -43,9 +44,11 @@ public class AccountPreviewActivity extends Activity {
     else if(r.ok()&&path.equals("/v1/me")){JSONObject a=r.body.getJSONObject("account");owner="owner".equals(r.body.optString("membership"));message="Membership: "+r.body.optString("membership")+"\nTrial ends: "+a.optString("trial_until")+"\nPaid until: "+a.optString("paid_until");}
     else{if(authenticated&&r.status==401){
      client.clearSession();message="Your session ended. Sign in again to continue.";
+    }else if(examGoogle && r.status==409 && path.equals("/v1/google/login")){
+     message="This address already belongs to another membership. Contact the owner for help with Google registration.";
     }else message=r.body.optString(r.ok()?"message":"error",r.ok()?"Request completed":"Request failed");}
    }catch(Exception e){message="Account service unavailable. Your library is unchanged.";}
-   final String result=message;final boolean showOwner=owner;final boolean collectProfile=googleProfile, openMembership=signedIn, registrationSubmitted=submitted, reloadRegistration=registrationClosed;runOnUiThread(()->{if(!isFinishing()&&!isDestroyed()&&generation==version){if(collectProfile){googleProfile(b,status,payload.optString("idToken"));return;}if(openMembership){screen("Membership");return;}if(registrationSubmitted){renderScreen("Password sign in",null,payload.optString("email"),result);return;}if(reloadRegistration){screen("Register");return;}status.setText(result);b.setEnabled(AccountClient.ENABLED);if(ownerButton!=null)ownerButton.setVisibility(showOwner?android.view.View.VISIBLE:android.view.View.GONE);}});
+   final String result=message;final boolean showOwner=owner;final boolean collectProfile=googleProfile, openMembership=signedIn, registrationSubmitted=submitted, reloadRegistration=registrationClosed;runOnUiThread(()->{if(!isFinishing()&&!isDestroyed()&&generation==version){if(collectProfile){googleProfile(b,status,payload.optString("idToken"));return;}if(openMembership){if(examGoogle)finish();else screen("Membership");return;}if(registrationSubmitted){renderScreen("Password sign in",null,payload.optString("email"),result);return;}if(reloadRegistration){screen("Register");return;}status.setText(result);b.setEnabled(AccountClient.ENABLED);if(ownerButton!=null)ownerButton.setVisibility(showOwner?android.view.View.VISIBLE:android.view.View.GONE);}});
   });
  }
  private void signOut() {
@@ -106,6 +109,14 @@ public class AccountPreviewActivity extends Activity {
   int emailType=InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS;
   int passType=InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_VARIATION_PASSWORD;
   TextView status=new TextView(this);status.setTextSize(16);status.setPadding(0,dp(12),0,dp(12));body.addView(status);status.setText(notice);status.setAccessibilityLiveRegion(android.view.View.ACCESSIBILITY_LIVE_REGION_POLITE);
+  if(examGoogle){
+   label("Use your Google membership to unlock Exam Preparation with one personal code.",16);
+   if(!client.session().isEmpty())label("Signing in will switch the active Slashview account. Your existing account will stay separate.",14);
+   googleButton(status);
+   button("Help & Support",()->startActivity(new android.content.Intent(this,SupportActivity.class)));
+   button("Back",this::finish);
+   return;
+  }
   boolean ownerNotifications=mode.equals("Owner notifications");
   if(mode.equals("Message Centre")||mode.equals("Notifications")||ownerNotifications){
    if(ownerNotifications)button("Back to Owner Centre",()->screen("Owner Centre"));
@@ -226,6 +237,6 @@ if(!mode.equals("Sign in"))button("Sign in",()->screen("Sign in"));button("Membe
   });
  }
  private java.util.concurrent.Executor getMainExecutorCompat(){return command->runOnUiThread(command);}
- @Override public void onCreate(Bundle b){super.onCreate(b);client=new AccountClient(this);ScreenshotPolicy.protectPrivateWindow(this,getWindow());screen(client.session().isEmpty()?"Sign in":"Membership");}
+ @Override public void onCreate(Bundle b){super.onCreate(b);client=new AccountClient(this);ScreenshotPolicy.protectPrivateWindow(this,getWindow());examGoogle=getIntent().getBooleanExtra("examGoogle",false);screen(examGoogle?"Exam Preparation":client.session().isEmpty()?"Sign in":"Membership");}
  @Override protected void onDestroy(){generation++;if(googleCancel!=null)googleCancel.cancel();worker.shutdown();super.onDestroy();}
 }

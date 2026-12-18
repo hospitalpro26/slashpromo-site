@@ -173,9 +173,9 @@ public class DavidsonCardiologyUiTest {
     }
 
     @Test public void cardiologyDeepLinkStillRequiresOfflineApprovalAndKeepsStoredFiles() throws Exception {
-        grant.revoke();
+        ExamAccessTestSupport.restrict(RuntimeEnvironment.getApplication(),"davidson-24");
         open(new Intent(RuntimeEnvironment.getApplication(),DavidsonActivity.class).putExtra("query","Angina pectoris"));
-        assertNotNull(find(root(),"Check offline access"));
+        assertNotNull(find(root(),"Check section access"));
         assertNull(find(root(),"Angina pectoris"));assertNull(find(root(),"Text form"));
         assertTrue(DavidsonOfflineState.isInstalled(directory));assertEquals(0,BookOfflineAccessTest.Transport.requests);
     }

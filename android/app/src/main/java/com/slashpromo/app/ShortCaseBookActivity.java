@@ -6,8 +6,6 @@ import android.os.Bundle;
 import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
-import android.text.InputFilter;
-import android.text.InputType;
 import android.view.View;
 import android.view.ViewGroup;
 import android.webkit.WebResourceRequest;
@@ -15,7 +13,6 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
-import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -79,18 +76,19 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
         call(ShortCaseService.ACCESS, null, result -> {
             if (result == null || !result.ok()) {
                 if ((result == null || result.status >= 500) && showDownloads(token)) return;
-                if (result != null && result.status == 403) forgetAccess();
+                if (result != null && result.status == 403) { clearExamState(); showExamLock(); return; }
                 retry(failure(result) + " Connect to verify or renew offline access.");
                 return;
             }
             String status = result.body.optString("status");
             String account = result.body.optString("accountId");
-            if ("approved".equals(status)) {
-                try { grant = offline.accept(account, result.body.optInt("revision"), token); }
-                catch (Exception unavailable) { grant = null; }
-            } else forgetAccess();
+            if (!"approved".equals(status) || !ExamPolicy.allowed(this, "short-cases", account)) {
+                clearExamState(); showExamLock(); return;
+            }
+            try { grant = offline.accept(account, result.body.optInt("revision"), token); }
+            catch (Exception unavailable) { grant = null; }
             offlineMenu = false;
-            showAccess(status, account);
+            showAccess(account);
         });
     }
 
@@ -98,7 +96,7 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
         grant = cached(token);
         if (grant == null) return false;
         offlineMenu = true;
-        showAccess("approved", grant.account);
+        showAccess(grant.account);
         return true;
     }
 
@@ -121,69 +119,25 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
         return true;
     }
 
-    private void forgetAccess() {
-        offline.revoke();
-        clearExamState();
-    }
-
-    private void showAccess(String status, String accountId) {
+    private void showAccess(String accountId) {
         if (!requireExamAccess()) return;
+        if (!ExamPolicy.allowed(this, "short-cases", accountId)) { showExamLock(); return; }
         screen(TITLE);
-        if (!"approved".equals(status) || (!approvedAccount.isEmpty() && !approvedAccount.equals(accountId))) resetNavigation();
-        approvedAccount = "approved".equals(status) && accountId.matches("[a-f0-9]{32}") ? accountId : "";
-        approvedSession = approvedAccount.isEmpty() ? "" : client.session();
-        StudySharing.section(this, approvedAccount.isEmpty() ? "" : "short");
-        if (!"approved".equals(status) || !returningSession.equals(client.session())) pausedPlace = null;
-        if (!"approved".equals(status)) {
-            LinearLayout card = OwnerUi.card(body);
-            OwnerUi.text(card, "ABM Abdullah", 21, OwnerUi.INK, true);
-            OwnerUi.text(card, "Sixth Edition", 15, OwnerUi.MUTED, false);
+        if (!approvedAccount.isEmpty() && !approvedAccount.equals(accountId)) resetNavigation();
+        approvedAccount = accountId;
+        approvedSession = client.session();
+        StudySharing.section(this, "short");
+        if (!returningSession.equals(approvedSession)) pausedPlace = null;
+        if (pausedPlace != null) {
+            ReadingPlace returning = pausedPlace;
+            pausedPlace = null;
+            boolean local = pausedOffline || offlineMenu;
+            if (!local || offline.saved(grant, returning.system)) {
+                openChapter(returning, local);
+                return;
+            }
         }
-        switch (status) {
-            case "approved":
-                if (pausedPlace != null) {
-                    ReadingPlace returning = pausedPlace;
-                    pausedPlace = null;
-                    boolean local = pausedOffline || offlineMenu;
-                    if (!local || offline.saved(grant, returning.system)) {
-                        openChapter(returning, local);
-                        return;
-                    }
-                }
-                readingOptions();
-                break;
-            case "pending":
-                OwnerUi.text(body, "Awaiting owner approval", 20, OwnerUi.INK, true);
-                OwnerUi.text(body, "Your personal code was accepted. Access will open here after approval.", 15, OwnerUi.MUTED, false);
-                OwnerUi.button(body, "Check approval", true, this::refresh);
-                break;
-            case "locked": case "issued": case "revoked":
-                OwnerUi.text(body, "Personal book code", 20, OwnerUi.INK, true);
-                OwnerUi.text(body, status.equals("revoked") ? "Your access was revoked. Ask the owner for a new code."
-                        : "Enter the code issued to your Slashview account to request approval.", 15, OwnerUi.MUTED, false);
-                EditText code = new EditText(this);
-                code.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
-                code.setHint("Personal code");
-                code.setSingleLine(true);
-                code.setSaveEnabled(false);
-                if (android.os.Build.VERSION.SDK_INT >= 26) code.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);
-                code.setFilters(new InputFilter[]{new InputFilter.LengthFilter(80)});
-                OwnerUi.styleField(code);
-                body.addView(code);
-                OwnerUi.button(body, "Request access", true, () -> {
-                    String value = code.getText().toString().trim();
-                    if (value.isEmpty()) { code.setError("Enter your personal code."); return; }
-                    message("Submitting request…");
-                    call(ShortCaseService.REQUEST, ShortCaseService.changes("code", value), result -> {
-                        if (result == null || !result.ok()) { message(failure(result)); return; }
-                        code.setText("");
-                        refresh();
-                    });
-                });
-                OwnerUi.button(body, "Check access", false, this::refresh);
-                break;
-            default: retry("The book access status could not be verified.");
-        }
+        readingOptions();
     }
 
     private enum Menu { HOME, GROUP, DOWNLOADS, TOPICS }
@@ -221,7 +175,7 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
     private void switchMenu(Menu next) {
         if (!requireReaderAccess()) return;
         menu = next;
-        showAccess("approved", approvedAccount);
+        showAccess(approvedAccount);
     }
 
     private void home() {
@@ -301,6 +255,7 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
     }
 
     private void directoryRows(LinearLayout results, boolean downloads) {
+        if (!requireReaderAccess()) return;
         results.removeAllViews();
         String query = ShortCaseTopics.normalize(groupQuery);
         if (!downloads && group == ShortCaseChapter.Section.SYSTEM_WISE && query.isEmpty()) {
@@ -463,7 +418,7 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
 
     private boolean validSearchGrant(String token, ShortCaseOffline.Grant origin) {
         ShortCaseOffline.Grant now = cached(token);
-        return origin != null && now != null && origin.scope.equals(now.scope);
+        return origin != null && now != null && origin.revision == now.revision && origin.scope.equals(now.scope);
     }
 
     private void loadTopics(ShortCaseSearchDialog search, ShortCaseChapter scope, boolean preferLocal,
@@ -472,6 +427,7 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
         boolean local = preferLocal;
         int unreadable = 0;
         try {
+            if (!ExamPolicy.allowed(this, "short-cases", account) || !token.equals(client.session())) return;
             if (!local || !disconnected()) {
                 String path = local ? ShortCaseService.ACCESS : ShortCaseService.TOPICS;
                 AccountClient.Result result = null;
@@ -480,6 +436,16 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
                     if (!validSearchGrant(token, origin)) throw unavailable;
                 }
                 if (result != null && result.status < 500) {
+                    if (local && result.ok()) {
+                        try { new OxfordClinicalOffline(this, client, BookEdition.EXAM).updateExamPolicy(result.body, token); }
+                        catch (Exception invalid) {
+                            if (token.equals(client.session())) ExamAccess.revoke(this);
+                        }
+                        if (!ExamPolicy.allowed(this, "short-cases", account)) {
+                            runOnUiThread(() -> { if (foreground && generation == version) showExamLock(); });
+                            return;
+                        }
+                    }
                     if (!result.ok() || (local && (!"approved".equals(result.body.optString("status"))
                             || !account.equals(result.body.optString("accountId"))
                             || origin == null || origin.revision != result.body.optInt("revision")))) {
@@ -487,7 +453,8 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
                         runOnUiThread(() -> {
                             if (!current(version) || !search.showing()) return;
                             if (status == 401) client.clearSession();
-                            if (status == 401 || status == 403 || status == 200) { forgetAccess(); refresh(); }
+                            if (status == 401 || status == 403) { ExamAccess.revoke(this); showExamLock(); }
+                            else if (status == 200) { clearExamState(); refresh(); }
                             else search.status("Could not load the topic index. Close search and try again.");
                         });
                         return;
@@ -542,7 +509,7 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
             } else if (!result.ok() || !"approved".equals(result.body.optString("status"))
                     || !account.equals(result.body.optString("accountId"))
                     || (downloaded && result.body.optInt("revision") != origin.revision)) {
-                forgetAccess();
+                clearExamState();
                 refresh();
                 return;
             }
@@ -559,7 +526,7 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
                     if (!requireReaderAccess()) return;
                     StudyTransfer.cancel(this,StudyTransfer.Kind.SHORT,approvedAccount,system.name());
                     boolean removed = offline.remove(grant, system);
-                    showAccess("approved", approvedAccount);
+                    showAccess(approvedAccount);
                     message(removed ? "Download removed." : "Could not remove the download. Try again.");
                 }));
     }
@@ -568,7 +535,7 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
         if (!requireReaderAccess()) return;
         if (busy || grant == null) return;
         downloadCase(StudyTransfer.Kind.SHORT,system.name(),approvedAccount,()->{
-            showAccess("approved",approvedAccount);message(system.title+" is ready to read offline.");
+            showAccess(approvedAccount);message(system.title+" is ready to read offline.");
         });
     }
 
@@ -681,7 +648,7 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
                 if (!result.ok() || !"approved".equals(result.body.optString("status"))
                         || !grant.account.equals(result.body.optString("accountId"))
                         || grant.revision != result.body.optInt("revision")) {
-                    if (result.ok() || result.status == 403) forgetAccess();
+                    if (result.ok() || result.status == 403) clearExamState();
                     refresh();
                     return;
                 }
@@ -784,15 +751,15 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
                     timer.postDelayed(() -> verifyOpenChapter(active), 60_000);
                     return;
                 }
-                if (result != null && result.status == 403) forgetAccess();
+                if (result != null && result.status == 403) { clearExamState(); showExamLock(); return; }
                 retry(failure(result));
                 return;
             }
             String status = result.body.optString("status");
-            if (!status.equals("approved")) { forgetAccess(); showAccess(status, ""); return; }
+            if (!status.equals("approved")) { clearExamState(); showExamLock(); return; }
             if (!approvedAccount.equals(result.body.optString("accountId"))
                     || (grant != null && grant.revision != result.body.optInt("revision"))) {
-                forgetAccess(); refresh(); return;
+                clearExamState(); refresh(); return;
             }
             timer.postDelayed(() -> verifyOpenChapter(active), 60_000);
         });
@@ -804,7 +771,8 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
         ChapterNavigation(Chapter value) { source = value; }
 
         @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-            if (!request.isForMainFrame() || !source.openedAt.system.contains(request.getUrl())) return true;
+            if (!requireReaderAccess() || source != chapter || !request.isForMainFrame()
+                    || !source.openedAt.system.contains(request.getUrl())) return true;
             if (source == chapter && source.loaded) rememberPlace();
             return false;
         }
@@ -829,7 +797,7 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
         }
 
         @Override public void onPageFinished(WebView view, String url) {
-            if (source == chapter && source.openedAt.system.contains(Uri.parse(url))) {
+            if (source == chapter && requireReaderAccess() && source.openedAt.system.contains(Uri.parse(url))) {
                 message("");
                 source.loaded = true;
                 int offset = source.scrollToRestore;
@@ -844,7 +812,10 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
             if (!foreground || failed != chapter) return;
             if (error instanceof ShortCaseService.ChapterError) {
                 int status = ((ShortCaseService.ChapterError) error).status;
-                if (status == 401 || status == 403) { forgetAccess(); refresh(); return; }
+                if (status == 401 || status == 403) {
+                    if (failed.token.equals(client.session())) ExamAccess.revoke(this);
+                    showExamLock(); return;
+                }
             }
             retry(failed.offline ? "Could not read this download. Connect and update the chapter."
                     : "Could not load the complete chapter. Check your connection and try again.");
@@ -873,17 +844,21 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
         }
 
         boolean stillAuthorized() {
-            if (!ExamAccess.approved(ShortCaseBookActivity.this)) return false;
+            if (!ExamPolicy.allowed(ShortCaseBookActivity.this, "short-cases")) return false;
             ShortCaseOffline.Grant current = cached(token);
-            return current != null && origin != null && origin.scope.equals(current.scope);
+            return current != null && origin != null && origin.revision == current.revision && origin.scope.equals(current.scope);
         }
 
         InputStream open() throws IOException {
-            ExamAccess.requireApproved(ShortCaseBookActivity.this);
+            if (!token.equals(client.session()) || !ExamPolicy.allowed(ShortCaseBookActivity.this, "short-cases"))
+                throw new IOException("Short Cases access required.");
             InputStream remote = offline ? ShortCaseBookActivity.this.offline.open(origin, token, openedAt.system)
                     : ShortCaseService.openChapter(client, token, openedAt.system);
             synchronized (this) {
-                if (closed || this != chapter) { remote.close(); throw new IOException("Reader closed"); }
+                if (closed || this != chapter || !token.equals(client.session())
+                        || !ExamPolicy.allowed(ShortCaseBookActivity.this, "short-cases")) {
+                    remote.close(); throw new IOException("Reader closed");
+                }
                 openStream = remote;
             }
             return new FilterInputStream(remote) {

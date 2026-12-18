@@ -2,7 +2,7 @@ package com.slashpromo.app;
 
 import android.content.Intent;
 
-/** A member must complete registration, a personal code and owner approval. */
+/** Complete Google registration before redeeming the one-time exam password. */
 public final class ExamAccessActivity extends BookApprovalActivity {
     @Override BookEdition book() { return BookEdition.EXAM; }
     @Override boolean showOfflineNotice() { return false; }
@@ -10,10 +10,10 @@ public final class ExamAccessActivity extends BookApprovalActivity {
 
     @Override void signIn() {
         screen("Exam Preparation · Account required");
-        message("Register or sign in to your Slashview account to continue.");
-        OwnerUi.text(body, "After signing in, enter your personal one-time Exam Preparation password and wait for owner approval. Approved access is remembered on this device for offline study.", 16, OwnerUi.INK, false);
-        OwnerUi.button(body, "Register or sign in", true,
-                () -> startActivity(new Intent(this, AccountPreviewActivity.class)));
+        message("Register or sign in with Google to continue.");
+        OwnerUi.text(body, "The owner will give you one personal password for Exam Preparation. Enter it once to open all permitted sections.", 16, OwnerUi.INK, false);
+        OwnerUi.button(body, "Continue with Google", true,
+                () -> startActivity(new Intent(this, AccountPreviewActivity.class).putExtra("examGoogle", true)));
     }
 
     @Override void approved(String account, String token) {

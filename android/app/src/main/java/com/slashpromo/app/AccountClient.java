@@ -31,6 +31,7 @@ final class AccountClient {
   HttpsURLConnection c=(HttpsURLConnection)new URL(BASE+path).openConnection();
   c.setInstanceFollowRedirects(false);c.setUseCaches(false);c.setConnectTimeout(15000);c.setReadTimeout(45000);
   c.setRequestProperty("Accept-Encoding","identity");c.setRequestProperty("Authorization","Bearer "+token);
+  c.setRequestProperty("X-Slashview-Exam","2");
   c.setRequestProperty("X-Slashview-Installation",deviceId());return c;
  }
  private static final String ALIAS = "slashview.account.session.v1";
@@ -117,13 +118,17 @@ final class AccountClient {
   boolean mlcPath=path.matches("/v1/mlc/profile|/v1/owner/mlc(?:/(?:assign|suspend|hospital)|\\?q=[A-Za-z0-9%+_.~*\\-]{1,1200})?");
   boolean shortCasePath=ShortCaseService.isJsonPath(path);
   boolean longCasePath=LongCaseService.isJsonPath(path);
-  boolean oxfordClinicalPath=OxfordClinicalService.isJsonPath(path)||BookEdition.CMDT.allows(path)||BookEdition.DAVIDSON.allows(path)||BookEdition.TIPS.allows(path)||BookEdition.EXAM.allows(path);
+  boolean examPolicy="/v1/owner/exam-preparation/policy".equals(path);
+  if(examPolicy && (payload==null || token==null || token.isEmpty() || !token.equals(session())))
+   throw new IllegalArgumentException("Signed-in owner session required");
+  boolean oxfordClinicalPath=examPolicy||OxfordClinicalService.isJsonPath(path)||BookEdition.CMDT.allows(path)||BookEdition.DAVIDSON.allows(path)||BookEdition.TIPS.allows(path)||BookEdition.EXAM.allows(path);
   if(!dictionaryPath&&!insightsPath&&!accountPath&&!messagePath&&!mlcPath&&!shortCasePath&&!longCasePath&&!oxfordClinicalPath)throw new IllegalArgumentException("Invalid endpoint");
   int responseLimit=mlcPath||ShortCaseService.TOPICS.equals(path)?1048576:insightsPath||messagePath||shortCasePath||longCasePath||oxfordClinicalPath?262144:65536;
   HttpsURLConnection c=(HttpsURLConnection)new URL(BASE+path).openConnection();
   try{
    c.setInstanceFollowRedirects(false);c.setConnectTimeout(10000);c.setReadTimeout(15000);c.setUseCaches(false);
    c.setRequestProperty("Accept","application/json");
+   if(oxfordClinicalPath || shortCasePath || longCasePath)c.setRequestProperty("X-Slashview-Exam","2");
    if(token!=null&&!token.isEmpty()){
     c.setRequestProperty("Authorization","Bearer "+token);
    }

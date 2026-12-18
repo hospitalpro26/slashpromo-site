@@ -74,6 +74,16 @@ public class AccountRegistrationTest {
         }
         fail("Expected account screen was not reached");
     }
+    @Test public void examEntryOffersOnlyGoogleEvenWithManualRegistrationEnabled() {
+        Transport.enabled=true;Transport.policyReads=0;
+        android.content.Intent intent=new android.content.Intent(org.robolectric.RuntimeEnvironment.getApplication(),
+                AccountPreviewActivity.class).putExtra("examGoogle",true);
+        controller=Robolectric.buildActivity(AccountPreviewActivity.class,intent).setup();
+        assertNotNull(text("Continue with Google"));
+        assertNull(text("Sign in with password"));
+        assertNull(text("Register with email"));
+        assertEquals(0,Transport.policyReads);
+    }
     @Test public void googleIsDefaultAndManualFormIsHiddenWhenOff() throws Exception {
         open(false);
         await(()->Transport.policyReads>0 && text("Continue with Google")!=null);

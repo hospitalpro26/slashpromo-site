@@ -33,9 +33,7 @@ final class ToacsInstallCoordinator {
                           long archiveBytes, String archiveSha256,
                           JSONObject trustedManifest) throws Exception {
         synchronized (ToacsDownloadController.class) {
-            ExamAccess.requireApproved(app);
-            if (category.isTips() && !TipsAccess.approved(app))
-                throw new IOException("TOACS at Your Tips owner approval is required");
+            ToacsPackStore.requireSection(app, category);
             if (expectedJobId < 0 || state.jobId(category) != expectedJobId
                     || downloads.progress(category).status != DownloadManager.STATUS_SUCCESSFUL)
                 throw new IOException("Selected download is not ready");
@@ -52,9 +50,7 @@ final class ToacsInstallCoordinator {
                         downloads.openCompleted(category))) {
                     ToacsArchiveVerifier.copyVerified(input, archive, archiveBytes, archiveSha256);
                 }
-                ExamAccess.requireApproved(app);
-                if (category.isTips() && !TipsAccess.approved(app))
-                    throw new IOException("TOACS at Your Tips owner approval is required");
+                ToacsPackStore.requireSection(app, category);
                 installer.install(category, archive, trustedManifest);
             } finally {
                 // Leave the original completed transfer intact unless installation succeeded.

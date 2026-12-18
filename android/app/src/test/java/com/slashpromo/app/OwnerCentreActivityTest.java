@@ -128,6 +128,9 @@ public class OwnerCentreActivityTest {
         launchAndLoad();
         for (String target : new String[]{"members", "messages", "notifications", "mlc", "settings", "dictionary-requests"})
             assertNotNull("Missing owner destination " + target, tagged("owner-" + target));
+        assertNotNull(tagged("owner-exam-preparation"));
+        for (String route : new String[]{"short-cases", "long-cases", "oxford-clinical", "davidson-24", "cmdt-2026", "toacs-tips"})
+            assertNull("Replaced by the unified exam panel", tagged("owner-" + route));
         assertNull("Registration does not belong on the owner dashboard", button("Register"));
         assertFalse("Dashboard must not inline member records", visibleText().contains("Demo Dr Nadia Khan"));
         click("owner-members");

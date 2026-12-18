@@ -89,6 +89,7 @@ public class LongCasePickerTest {
             assertEquals(0, opened.get());
             if (changeAccount) {
                 Transport.account = SECOND;
+                ExamAccessTestSupport.revoke(member);
                 ExamAccessTestSupport.grant(member,SECOND,"a".repeat(64));
             }
             controller.restart().start().resume();
@@ -138,8 +139,7 @@ public class LongCasePickerTest {
         @Implementation protected String session() { return "a".repeat(64); }
         @Implementation protected AccountClient.Result request(String path, JSONObject payload, String token) throws Exception {
             assertTrue(LongCaseService.ACCESS.equals(path)||BookEdition.EXAM.access.equals(path));
-            return new AccountClient.Result(200, new JSONObject().put("status", "approved")
-                    .put("accountId", account).put("revision", 1));
+            return new AccountClient.Result(200, ExamAccessTestSupport.approval(account));
         }
     }
 }

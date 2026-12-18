@@ -58,7 +58,7 @@ public class LibraryExamAccessTest {
     @After public void close() {
         controller.pause().stop().destroy();approval.revoke();
     }
-    private void grant() throws Exception {approval.accept(BookOfflineAccessTest.ACCOUNT,1,BookOfflineAccessTest.SESSION);}
+    private void grant() throws Exception {ExamAccessTestSupport.grant(activity);}
     private void call(String name,Class<?>[] types,Object... args) throws Exception {
         Method method=LibraryActivity.class.getDeclaredMethod(name,types);method.setAccessible(true);method.invoke(activity,args);
     }
@@ -167,5 +167,77 @@ public class LibraryExamAccessTest {
         Intent reader=Shadows.shadowOf(activity).getNextStartedActivity();
         assertEquals(TipsActivity.class.getName(),reader.getComponent().getClassName());
         assertEquals("tips-infectious-06",reader.getStringExtra("tips.station"));
+    }
+
+    private void changePolicy(int revision, String... blocked) throws Exception {
+        ExamAccessTestSupport.grant(activity, BookOfflineAccessTest.ACCOUNT, BookOfflineAccessTest.SESSION,
+                ExamAccessTestSupport.policy(revision, false, false, blocked));
+    }
+
+    private View action(String title) {
+        View view = text(title);
+        assertNotNull(title, view);
+        while (!view.isClickable()) view = (View) view.getParent();
+        return view;
+    }
+
+    @Test public void blockedSectionsHideShortcutsAndCannotBeOpenedThroughResumeOrBulk() throws Exception {
+        fixture();
+        changePolicy(1, "fcps-toacs", "clinical-cases", "diagnostic-criteria", "tuberculosis",
+                "hepatology", "short-cases", "long-cases", "oxford-clinical", "cmdt-2026", "davidson-24");
+        call("home");
+        assertNull(text("Resume station"));
+        call("examMenu");
+        for (String title : new String[]{"FCPS II TOACS", "Oxford Handbook of Clinical Medicine",
+                "CMDT 2026", "Davidson’s Medicine", "Short Cases in Clinical Medicine",
+                "Long Cases in Clinical Medicine", "Diagnostic Criteria", "Tuberculosis", "Hepatology"})
+            assertNull(title, text(title));
+        resume();
+        assertNull(text("Synthetic exam scenario"));
+        for (String name : new String[]{"clinicalMenu","diagnosticCriteria","tuberculosisMenu","hepatologyMenu"})
+            call(name);
+        call("bulkStudyMenu",new Class<?>[]{boolean.class,boolean.class,boolean.class},false,false,false);
+        call("searchDavidson",new Class<?>[]{String.class},"renal");
+        assertNull(Shadows.shadowOf(activity).getNextStartedActivity());
+        assertNull(text("Exam preparation · Locked"));
+        assertFalse(BulkStudyService.selected(activity, ToacsCategory.GASTRO));
+        assertTrue(action("TOACS at Your Tips").performClick());
+        assertEquals(TipsActivity.class.getName(),
+                Shadows.shadowOf(activity).getNextStartedActivity().getComponent().getClassName());
+    }
+
+    @Test public void sectionBanDismissesOpenDialogAndDisarmsStaleActionsWithoutClearingDownloads() throws Exception {
+        fixture(); grant(); resume();
+        TextView reveal = text("Reveal answer");
+        text("View additional questions").performClick();
+        AlertDialog dialog = ShadowAlertDialog.getLatestAlertDialog();
+        assertTrue(dialog.isShowing());
+        changePolicy(1, "fcps-toacs");
+        controller.pause().resume();
+        assertFalse(dialog.isShowing());
+        reveal.performClick();
+        assertNull(text("Synthetic exam answer"));
+        assertNull(text("Resume station"));
+        assertNotNull(text("CMDT 2026"));
+        assertTrue(new File(installed,ToacsCategory.GASTRO.stationFileName()).isFile());
+        assertNull(Shadows.shadowOf(activity).getNextStartedActivity());
+        changePolicy(2);
+        controller.pause().resume();
+        action("Resume station").performClick();
+        assertNotNull(text("Synthetic exam scenario"));
+    }
+
+    @Test public void staleMenuChecksBothBookAndTipsAtTapAndAllowsSiblingWithoutAnotherCode() throws Exception {
+        grant(); call("examMenu");
+        View cmdt = action("CMDT 2026");
+        changePolicy(1, "cmdt-2026", "toacs-tips");
+        cmdt.performClick();
+        assertNull(text("CMDT 2026"));
+        assertNull(text("TOACS at Your Tips"));
+        call("resumeStation",new Class<?>[]{ToacsCategory.class,String.class},ToacsCategory.TIPS_INFECTIOUS,"tips-infectious-06");
+        assertNull(Shadows.shadowOf(activity).getNextStartedActivity());
+        action("Oxford Handbook of Clinical Medicine").performClick();
+        assertEquals(OxfordClinicalActivity.class.getName(),
+                Shadows.shadowOf(activity).getNextStartedActivity().getComponent().getClassName());
     }
 }

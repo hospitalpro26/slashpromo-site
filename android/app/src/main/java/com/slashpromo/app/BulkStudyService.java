@@ -18,8 +18,9 @@ public final class BulkStudyService extends JobService {
         return start(c,plan,false);
     }
     static synchronized boolean start(Context c,Map<ToacsCategory,ToacsCatalog.Entry> plan,boolean repair){
-        if(!ExamAccess.approved(c))return false;
-        for(ToacsCategory category:plan.keySet())if(category.isTips()&&!TipsAccess.approved(c))return false;
+        ExamPolicy policy=ExamPolicy.current(c);
+        if(policy==null)return false;
+        for(ToacsCategory category:plan.keySet())if(!policy.allows(category.examSection()))return false;
         SharedPreferences.Editor edit=records(c).edit();
         for(Map.Entry<ToacsCategory,ToacsCatalog.Entry> item:plan.entrySet()){
             edit.putString(item.getKey().id,item.getValue().metadata.toString());
@@ -57,8 +58,9 @@ public final class BulkStudyService extends JobService {
                     String selection=(String)plan.get(category.id);
                     if(selection==null)continue;
                     try{
-                        if(!ExamAccess.approved(this))break work;
-                        if(category.isTips() && !TipsAccess.approved(this)) { forget(this,category,selection); continue; }
+                        ExamPolicy policy=ExamPolicy.current(this);
+                        if(policy==null)break work;
+                        if(!policy.allows(category.examSection())) { forget(this,category,selection); continue; }
                         JSONObject data=new JSONObject(selection);
                         ToacsCatalog.Entry entry=ToacsCatalog.readEntry(category,data.getString("tag"),data.getJSONObject("pack"));
                         synchronized(ToacsDownloadController.class){

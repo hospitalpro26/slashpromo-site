@@ -17,8 +17,16 @@ final class TipsQuiz {
     private final TipsActivity host;
     TipsQuiz(TipsActivity host) { this.host=host; }
     private boolean allowed() {
-        if (host.canRead(host.generation)) return true;
-        host.refresh(); return false;
+        if (!host.canRead(host.generation)) { host.refresh(); return false; }
+        if (ExamPolicy.allowed(host, "tips-mcqs", host.approvedAccount)) return true;
+        host.quizMode("menu", null);
+        host.screen("TOACS at Your Tips · MCQs");
+        host.message("The owner has restricted access to these MCQs.");
+        button(host.body, "Back to systems", true, host::refresh);
+        return false;
+    }
+    private boolean current(int view) {
+        return host.canRead(view) && ExamPolicy.allowed(host, "tips-mcqs", host.approvedAccount);
     }
     private SharedPreferences log(Set set) {
         return host.getSharedPreferences(set.key(host.approvedAccount),0);
@@ -74,13 +82,13 @@ final class TipsQuiz {
                         bar.setProgress(percent); state.setText(percent<100?"Downloading · "+percent+"%":"Verifying questions…");
                     }));
                 host.runOnUiThread(()->{
-                    if (host.canRead(view) && account.equals(host.approvedAccount)) new Practice(set,data.items).summary();
+                    if (current(view) && account.equals(host.approvedAccount)) new Practice(set,data.items).summary();
                 });
             } catch (Exception failure) {
                 host.runOnUiThread(()->{
-                    if (!host.canRead(view)) return;
+                    if (!current(view)) return;
                     if (failure instanceof SecurityException) {
-                        state.setText("Reconnect to verify your membership and both approvals.");
+                        state.setText("Reconnect to verify your exam and MCQ access.");
                         button(host.body,"Check access",true,host::refresh);
                     } else {
                         state.setText(download?"Download interrupted. Your progress is safe.":"Reconnect to download or repair this question bank.");
@@ -151,15 +159,16 @@ final class TipsQuiz {
             LinearLayout c=card(host.body);
             text(c,filter+"   ·   "+(pos+1)+" / "+order.size(),14,TEAL,true);
             bar(c,order.size(),pos+1); gap(c,14);
-            text(c,item.stem,18,INK,true); gap(c,5);
+            text(c,item.stem,18,INK,true).setTextIsSelectable(false); gap(c,5);
             for (int i=0;i<4;i++) {
                 int option=i;
                 boolean correct=chosen>=0 && option==item.answer, wrong=option==chosen && !correct;
                 String prefix=correct?"✓  ":wrong?"✕  ":"";
                 Button b=button(c,prefix+(char)('A'+i)+"    "+item.options[i],false,()->{
-                    if (chosen>=0 || !host.canRead(view) || selected(id)>=0) return;
+                    if (chosen>=0 || !current(view) || selected(id)>=0) return;
                     prefs.edit().putInt("a"+id,option).apply(); draw(pos);
                 });
+                b.setTextIsSelectable(false);
                 b.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);
                 b.setTextSize(16);
                 if (chosen>=0) {
@@ -171,15 +180,18 @@ final class TipsQuiz {
             if (chosen>=0) {
                 gap(c,16);
                 text(c,chosen==item.answer?"Correct":"Correct answer · "+(char)('A'+item.answer),17,chosen==item.answer?TEAL:RED,true);
-                gap(c,6); text(c,item.explanation,16,INK,false); gap(c,8);
+                gap(c,6); text(c,item.explanation,16,INK,false).setTextIsSelectable(false); gap(c,8);
                 text(c,item.topic+" · Station "+item.station+" · PDF p. "+item.page,14,MUTED,true);
                 if (new ToacsPackStore(host).hasInstalledFiles(set.category))
-                    button(c,"Open original page "+item.page,false,()->host.openQuizSource(item.station,item.page));
+                    button(c,"Open original page "+item.page,false,()->{
+                        if (current(view)) host.openQuizSource(item.station,item.page);
+                    });
                 button(c,"Try again",false,()->{
-                    if (!host.canRead(view)) return;
+                    if (!current(view)) return;
                     prefs.edit().remove("a"+id).apply(); draw(pos);
                 });
             }
+            TipsQuizExport.buttons(host,c,view,set,item,chosen>=0);
             LinearLayout controls=row(host); host.body.addView(controls,-1,-2);
             Button previous=button(controls,"Previous",false,()->{if (pos>0) draw(pos-1);});
             previous.setEnabled(pos>0); previous.setAlpha(pos>0?1f:0.45f);
@@ -189,7 +201,7 @@ final class TipsQuiz {
             Button next=button(controls,last?"Results":"Next",true,()->{if (last) summary(); else draw(pos+1);});
             next.setLayoutParams(new LinearLayout.LayoutParams(0,-2,1));
             button(host.body,marked(id)?"Remove from saved":"Save question",false,()->{
-                if (!host.canRead(view)) return;
+                if (!current(view)) return;
                 prefs.edit().putBoolean("m"+id,!marked(id)).apply(); draw(pos);
             });
             button(host.body,"Score and stations",false,this::summary);

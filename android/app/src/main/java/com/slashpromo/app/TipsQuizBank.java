@@ -68,8 +68,7 @@ final class TipsQuizBank {
     static TipsQuizBank open(Context context, AccountClient client, String account, String token, Set set,
                              boolean download, Progress progress) throws Exception {
         OxfordClinicalOffline access=new OxfordClinicalOffline(context,client,BookEdition.TIPS);
-        if (!account.equals(access.current(token)) ||
-                !account.equals(new OxfordClinicalOffline(context,client,BookEdition.EXAM).current(token)))
+        if (!token.equals(client.session()) || !ExamPolicy.allowed(context,"tips-mcqs",account))
             throw new SecurityException();
         AtomicFile file=set.file(context,account);
         byte[] plain;
@@ -83,6 +82,7 @@ final class TipsQuizBank {
                 c.setConnectTimeout(12000); c.setReadTimeout(30000);
                 c.setRequestProperty("Accept-Encoding","identity");
                 c.setRequestProperty("X-Slashview","web-1");
+                c.setRequestProperty("X-Slashview-Exam","2");
                 c.setRequestProperty("Cookie","__Host-svsession="+token+"; __Host-svdevice="+device);
                 int status=c.getResponseCode();
                 if (status==401 || status==403) throw new SecurityException();
@@ -102,6 +102,7 @@ final class TipsQuizBank {
             plain=access.protectTipsQuiz(ciphertext,account,token,false,set);
         }
         try {
+            if (!token.equals(client.session()) || !ExamPolicy.allowed(context,"tips-mcqs",account)) throw new SecurityException();
             TipsQuizBank bank=new TipsQuizBank(plain,set);
             if (download) {
                 byte[] protectedData=access.protectTipsQuiz(plain,account,token,true,set);

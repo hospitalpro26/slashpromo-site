@@ -55,6 +55,7 @@ final class ShortCaseService {
             connection.setRequestProperty("Accept", "text/html");
             connection.setRequestProperty("Authorization", "Bearer " + token);
             connection.setRequestProperty("X-Slashview-Installation", client.deviceId());
+            connection.setRequestProperty("X-Slashview-Exam", "2");
             int status = connection.getResponseCode();
             if (status != 200) throw new ChapterError(status);
             String mime = connection.getContentType();

@@ -18,3 +18,15 @@ Apply migration `0010_persistent_sessions.sql` before deploying the updated Work
 ## MLC hospital authorization (December 2026)
 
 The Android MLC Centre uses separate, default-deny owner approval. Apply migration `0012_mlc_authorization.sql` before the refreshed Worker bundle. Owner assignment fixes one hospital, supported proforma and issuing identity per doctor, while the Android application handles password-protected records and PDF generation locally. Signature configuration may remain pending. See [MLC-AUTHORIZATION.md](MLC-AUTHORIZATION.md) for endpoints, validation, audit records and the seven-day offline revocation boundary. These routes never store patient certificate data.
+
+## One Exam Preparation password across sections
+
+Apply `migrations/0029_exam_member_policy.sql` before deploying the generated Worker. It creates a per-account permissions table and a read-only view of explicit earlier revocations. It keeps all existing grants and codes in place. The first explicit policy save for each member replaces the fallback list of blocked sections.
+
+Use **Owner Centre → Exam Preparation access** to find a Google-registered member. Set that member’s allowed sections, save, then issue a personal code. Redeeming it consumes the code and immediately opens permitted sections. A second approval applies only to older pending requests. Issuing, replacing or revoking a code has no effect on the permission list. The owner retains access automatically. Email-only members need a Google membership. Accounts are never merged by email.
+
+A policy save uses its own revision to prevent conflicting edits. Blocking CMDT covers its banks. Blocking TOACS at Your Tips covers the separate MCQs section. Copy and WhatsApp start disabled. When enabled, each operation checks the current session, account and permissions online and exports a single question. Answers, explanations and page references appear only after an answer is selected. The controls cover actions inside Slashview. They cannot retract previously shared text or secure copies obtained elsewhere.
+
+The Android and web clients send `X-Slashview-Exam: 2`. Old clients with section restrictions must update before renewing access. Updated clients need one online check after upgrading and retain the existing offline limits of 30 days for Android and 24 hours for the web. Changes reach disconnected devices when they reconnect or the stored grant expires. An active exam checks for changes about once per minute while online.
+
+Regenerate with `node scripts/build-slashview-backend.mjs` and check with `node scripts/build-slashview-backend.mjs --check`. Run `node --test slashview-backend/tests/*.test.mjs` on Node 24 before release. The private iPhone web Worker must also enforce the rule before handing out materials.

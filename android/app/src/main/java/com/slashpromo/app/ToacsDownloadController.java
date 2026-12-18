@@ -35,9 +35,7 @@ final class ToacsDownloadController {
     long enqueueSelected(Context context, ToacsCategory category, ToacsCatalog.Entry entry,
                          boolean wifiOnly) throws IOException {
         synchronized (ToacsDownloadController.class) {
-            ExamAccess.requireApproved(app);
-            if (category.isTips() && !TipsAccess.approved(context))
-                throw new IOException("TOACS at Your Tips owner approval is required");
+            ToacsPackStore.requireSection(app, category);
             Uri archive = entry.url;
             if (archive == null || !"https".equalsIgnoreCase(archive.getScheme())
                     || archive.getHost() == null || archive.getUserInfo() != null)
@@ -76,9 +74,7 @@ final class ToacsDownloadController {
     // Caller must close descriptor and verify the trusted archive size/hash.
     android.os.ParcelFileDescriptor openCompleted(ToacsCategory category) throws IOException {
         synchronized (ToacsDownloadController.class) {
-            ExamAccess.requireApproved(app);
-            if (category.isTips() && !TipsAccess.approved(app))
-                throw new IOException("TOACS at Your Tips owner approval is required");
+            ToacsPackStore.requireSection(app, category);
             long id = state.jobId(category);
             if (id < 0 || progress(category).status != DownloadManager.STATUS_SUCCESSFUL)
                 throw new IOException("Category download is not complete");

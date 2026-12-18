@@ -8,8 +8,6 @@ import android.graphics.pdf.PdfRenderer;
 import android.net.ConnectivityManager;
 import android.net.Uri;
 import android.os.*;
-import android.text.InputFilter;
-import android.text.InputType;
 import android.view.*;
 import android.widget.*;
 import com.tom_roush.pdfbox.pdmodel.PDDocument;
@@ -23,7 +21,7 @@ import com.tom_roush.pdfbox.android.PDFBoxResourceLoader;
 /**
  * First-review collection: ABM Abdullah, Long Cases in Clinical Medicine (First Edition).
  * No copyrighted book bytes or medical answers are bundled in the APK.
- * A separately approved member imports their own PDF to the app-private library.
+ * Members with Long Cases access can import their own PDF into the private library.
  */
 public final class LongCaseBookActivity extends ShortCaseScreen {
     private static final int PICK_PDF=301;
@@ -170,7 +168,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
     private final Handler accessTimer = new Handler(Looper.getMainLooper());
     private final Runnable verifyOpenReader = new Runnable() {
         @Override public void run() {
-            if (!foreground || approvedSession.isEmpty()) return;
+            if (!foreground || approvedSession.isEmpty() || !requireExamAccess()) return;
             accessTimer.postDelayed(this, 60_000L);
             String token = approvedSession;
             if (!token.equals(client.session())) { refresh(); return; }
@@ -185,12 +183,10 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
                 }
                 if (result.ok() && "approved".equals(result.body.optString("status"))
                         && approvedAccount.equals(result.body.optString("accountId"))) {
-                    try { offline.accept(approvedAccount, result.body.optInt("revision"), token); }
-                    catch (Exception unavailable) { /* The online approval is still valid. */ }
                     return;
                 }
-                forgetAccess();
-                showCode(result.ok() ? result.body.optString("status", "locked") : "locked");
+                clearExamState();
+                showExamLock();
             });
         }
     };
@@ -248,27 +244,24 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         approvedAccount = "";
         approvedSession = "";
         String token = client.session();
-        if (token.isEmpty()) { forgetAccess(); signIn(); return; }
+        if (token.isEmpty()) { clearExamState(); signIn(); return; }
         if (disconnected() && useCachedApproval(token)) return;
-        message("Checking your Long Cases approval…");
+        message("Checking Long Cases access…");
         call(LongCaseService.ACCESS, null, result -> {
             if (result == null || !result.ok()) {
                 if ((result == null || result.status >= 500) && useCachedApproval(token)) return;
-                if (result != null && result.status == 403) forgetAccess();
-                message(result != null && result.status == 403 ? "Owner approval is required." :
-                        "Could not verify your approval. Reconnect and try again.");
+                if (result != null && result.status == 403) { clearExamState(); showExamLock(); return; }
+                message("Could not verify exam access. Reconnect and try again.");
                 OwnerUi.button(body, "Retry access check", true, this::refresh);
                 return;
             }
             String status = result.body.optString("status", "locked");
             String account = result.body.optString("accountId");
-            if ("approved".equals(status) && account.matches("[a-f0-9]{32}")) {
-                try { offline.accept(account, result.body.optInt("revision"), token); }
-                catch (Exception unavailable) { /* The current online approval is still valid. */ }
+            if ("approved".equals(status) && ExamPolicy.allowed(this, "long-cases", account)) {
                 accessGranted(account, token);
             } else {
-                forgetAccess();
-                showCode(status);
+                clearExamState();
+                showExamLock();
             }
         });
     }
@@ -301,11 +294,6 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
             refresh(); return false;
         }
         return true;
-    }
-
-    private void forgetAccess() {
-        offline.revoke();
-        clearExamState();
     }
 
     private void accessGranted(String account, String token) {
@@ -350,36 +338,6 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         else if (location == Location.CASES) showCases();
         else showCollections();
     }
-    private void showCode(String status){
-        if (!requireExamAccess()) return;
-        screen("Long Cases · Access");
-        LinearLayout card=OwnerUi.card(body);
-        OwnerUi.text(card,"ABM Abdullah · First Edition",20,OwnerUi.INK,true);
-        OwnerUi.text(card,"Separate owner approval required. Short Cases access does not unlock Long Cases.",14,OwnerUi.MUTED,false);
-        if("pending".equals(status)){
-            OwnerUi.text(body,"Awaiting owner approval",20,OwnerUi.INK,true);
-            OwnerUi.text(body,"Your one-time code was accepted and cannot be used again. The owner must approve your account.",15,OwnerUi.MUTED,false);
-            OwnerUi.button(body,"Check approval",true,this::refresh);return;
-        }
-        OwnerUi.text(body,"Enter your personal one-time code",18,OwnerUi.INK,true);
-        EditText code=new EditText(this);code.setSingleLine(true);
-        code.setSaveEnabled(false);
-        if (Build.VERSION.SDK_INT >= 26) code.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);
-        code.setHint("XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX");
-        code.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_VARIATION_PASSWORD);
-        code.setFilters(new InputFilter[]{new InputFilter.LengthFilter(39)});
-        OwnerUi.styleField(code);body.addView(code);
-        OwnerUi.button(body,"Request owner approval",true,()->{
-            String candidate=code.getText().toString().replaceAll("[ -]","").trim();
-            if(!candidate.matches("(?i)[a-f0-9]{32}")){code.setError("Enter the unique code issued to your account.");return;}
-            call(LongCaseService.REQUEST,LongCaseService.changes("code",candidate),response->{
-                if(response!=null&&response.ok())showCode(response.body.optString("status","pending"));
-                else message(failure(response));
-            });
-        });
-        if("revoked".equals(status))message("Your previous approval was revoked. Request a new code from the owner.");
-    }
-
     private File document(){
         if(!approvedAccount.matches("[a-f0-9]{32}"))throw new IllegalStateException("Approval required");
         File dir=new File(getNoBackupFilesDir(),"long-cases-private-v1");
@@ -436,6 +394,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         LinearLayout results=ShortCaseLibraryUi.rows(body);
         OwnerUi.text(results,"Enter a case name or system. Search within each system for question and answer text.",14,OwnerUi.MUTED,false);
         ShortCaseLibraryUi.filter(body,"Search all 112 case titles","",query->{
+            if (!requireReaderAccess()) return;
             results.removeAllViews();
             String term=searchText(query);
             if(term.isEmpty()){
@@ -556,6 +515,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         LinearLayout list=OwnerUi.column(this);
         final String[] filter={""};
         Runnable render=()->{
+            if (!requireReaderAccess()) return;
             list.removeAllViews();
             LinearLayout rows=ShortCaseLibraryUi.rows(list);
             for(int i=group.first;i<group.end;i++){
@@ -615,7 +575,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         return cases;
     }
     private JSONObject cachedStudy(SystemGroup group){
-        if (!ExamAccess.approved(this)) return null;
+        if (!ExamPolicy.allowed(this, "long-cases", approvedAccount)) return null;
         try{
             JSONObject pack=offline.readStudy(approvedAccount,approvedSession,group.id);
             validateStudy(pack,group);return pack;
@@ -635,7 +595,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         message("Opening protected "+group.label+" collection…");
         call(group.path,null,result->{
             if(!account.equals(approvedAccount)||!token.equals(client.session())){refresh();return;}
-            if(result!=null&&result.status==403){forgetAccess();showCode("locked");return;}
+            if(result!=null&&result.status==403){ExamAccess.revoke(this);showExamLock();return;}
             try{
                 JSONObject pack=result!=null&&result.ok()?result.body:null;
                 if(pack==null&&(result==null||result.status>=500))pack=cachedStudy(group);
@@ -715,6 +675,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
             JSONArray entries=validateStudy(pack,group);
             LinearLayout results=OwnerUi.column(this);
             java.util.function.Consumer<String> render=q->{
+                if (!requireReaderAccess()) return;
                 results.removeAllViews();
                 String term=searchText(q);
                 if(term.length()<2){OwnerUi.text(results,"Enter at least two characters.",14,OwnerUi.MUTED,false);return;}
@@ -848,6 +809,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
                         ans.setVisibility(View.GONE);ans.setTextIsSelectable(true);
                         Button reveal = OwnerUi.button(card,"Reveal answer",false,() -> {});
                         reveal.setOnClickListener(view -> {
+                            if (!requireReaderAccess()) return;
                             boolean hidden = ans.getVisibility() == View.GONE;
                             ans.setVisibility(hidden ? View.VISIBLE : View.GONE);
                             reveal.setText(hidden ? "Hide answer" : "Reveal answer");
@@ -872,6 +834,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         EditText query=new EditText(this);query.setSingleLine(true);query.setHint("Search a word or medical phrase");
         OwnerUi.styleField(query);body.addView(query);
         OwnerUi.button(body,"Search original pages",true,()->{
+            if (!requireReaderAccess()) return;
             String term = searchText(query.getText().toString());
             if(term.length()<2){query.setError("Enter at least two characters");return;}
             location = Location.RESULTS;

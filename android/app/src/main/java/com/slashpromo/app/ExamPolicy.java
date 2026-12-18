@@ -1,0 +1,79 @@
+package com.slashpromo.app;
+
+import android.content.Context;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+/** The member permissions stored inside a single account- and session-bound exam ticket. */
+final class ExamPolicy {
+    static final List<String> SECTIONS = Collections.unmodifiableList(Arrays.asList(
+            "fcps-toacs", "clinical-cases", "diagnostic-criteria", "tuberculosis",
+            "hepatology", "short-cases", "long-cases", "oxford-clinical",
+            "cmdt-2026", "davidson-24", "toacs-tips", "tips-mcqs"));
+
+    final int revision;
+    final boolean copyMcq, whatsappMcq;
+    private final Set<String> blocked = new HashSet<>();
+
+    ExamPolicy(JSONObject policy) throws JSONException {
+        Object version = policy.get("revision");
+        revision = policy.getInt("revision");
+        if (!(version instanceof Number) || revision < 0 || ((Number) version).doubleValue() != revision)
+            throw new JSONException("Invalid permission revision");
+        JSONArray denied = policy.getJSONArray("blocked");
+        for (int i = 0; i < denied.length(); i++) {
+            String section = denied.getString(i);
+            if (!SECTIONS.contains(section)) throw new JSONException("Unknown exam section");
+            blocked.add(section);
+        }
+        // A missing flag or a string such as "true" never enables an export.
+        copyMcq = Boolean.TRUE.equals(policy.opt("copyMcq"));
+        whatsappMcq = Boolean.TRUE.equals(policy.opt("whatsappMcq"));
+    }
+
+    static ExamPolicy current(Context context) { return current(context, null); }
+
+    private static ExamPolicy current(Context context, String account) {
+        try {
+            AccountClient client = new AccountClient(context);
+            JSONObject ticket = new OxfordClinicalOffline(context, client, BookEdition.EXAM)
+                    .approval(client.session());
+            if (account != null && !account.equals(ticket.getString("account"))) return null;
+            return new ExamPolicy(ticket.getJSONObject("policy"));
+        } catch (Exception unavailable) { return null; }
+    }
+
+    boolean blocked(String section) { return blocked.contains(section); }
+
+    boolean allows(String section) {
+        return SECTIONS.contains(section) && !blocked.contains(section)
+                && (!"tips-mcqs".equals(section) || !blocked.contains("toacs-tips"));
+    }
+
+    static boolean allowed(Context context, String section) {
+        ExamPolicy policy = current(context);
+        return policy != null && policy.allows(section);
+    }
+
+    static boolean allowed(Context context, String section, String account) {
+        if (account == null || account.isEmpty()) return false;
+        ExamPolicy policy = current(context, account);
+        return policy != null && policy.allows(section);
+    }
+
+    static boolean copy(Context context) {
+        ExamPolicy policy = current(context);
+        return policy != null && policy.copyMcq && policy.allows("tips-mcqs");
+    }
+
+    static boolean whatsapp(Context context) {
+        ExamPolicy policy = current(context);
+        return policy != null && policy.whatsappMcq && policy.allows("tips-mcqs");
+    }
+}

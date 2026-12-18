@@ -72,9 +72,8 @@ public final class StudyTransfer extends JobService {
     }
     static boolean examApprovedFor(Context context,Kind kind,String account){
         if(kind==Kind.UPDATE || kind==Kind.DICTIONARY || kind==Kind.ENGLISH)return true;
-        AccountClient client=new AccountClient(context);
-        try{return account!=null && account.equals(new OxfordClinicalOffline(context,client,BookEdition.EXAM).current(client.session()));}
-        catch(Exception denied){return false;}
+        String section=kind==Kind.SHORT?"short-cases":kind==Kind.LONG?"long-cases":kind.edition.slug;
+        return ExamPolicy.allowed(context,section,account);
     }
     static boolean enqueue(Context c,Kind k,String account,PersistableBundle info){
         if(k!=Kind.UPDATE&&k!=Kind.DICTIONARY&&k!=Kind.ENGLISH&&(account==null||!account.matches("[a-f0-9]{32}")||!examApprovedFor(c,k,account)))return false;
@@ -152,7 +151,7 @@ public final class StudyTransfer extends JobService {
         PersistableBundle info=job.getExtras();
         if(!valid(info))return false;
         if(!authorized(info)){
-            stage(job,DownloadProgress.Stage.PAUSED,"Open Exam Preparation and confirm your account approval to resume.");
+            stage(job,DownloadProgress.Stage.PAUSED,"Open Exam Preparation to check access to this section.");
             return false;
         }
         stage(job,DownloadProgress.Stage.CONNECTING,"Connecting…");
@@ -182,11 +181,11 @@ public final class StudyTransfer extends JobService {
                 downloadCases(job,k,account);
             } else {
                 AccountClient client=new AccountClient(this);String token=client.session();
-                approve(client,k.edition,account,token);
+                approve(client,k,account,token);
                 if(k.subject!=null){
                     CmdtMcqBank.Subject bank=k.subject;
                     AccountClient.Result data=client.request(bank.path,null,token);
-                    checkResponse(data);approve(client,k.edition,account,token);
+                    checkResponse(data);approve(client,k,account,token);
                     if(self.isInterrupted()||!active(info))throw new InterruptedIOException();
                     CmdtMcqBank.install(this,account,bank,data.body);
                 }else{
@@ -209,12 +208,12 @@ public final class StudyTransfer extends JobService {
                                 public void installing(){stage(job,DownloadProgress.Stage.INSTALLING,"Installing original pages and search index…");}
                             },
                             (item,file)->{
-                                approveExam(client,account,token);
+                                approveExam(client,k,account,token);
                                 if(!active(info))throw new PrivateBookDownload.AccessChanged();
                                 if(k==Kind.CMDT||k==Kind.DAVIDSON){
                                     try(InputStream in=new FileInputStream(file)){
                                         File stage=k==Kind.DAVIDSON?DavidsonBook.extract(in,dest):CmdtBook.extract(in,dest);
-                                        try{approve(client,k.edition,account,token);
+                                        try{approve(client,k,account,token);
                                             if(self.isInterrupted()||!active(info))throw new InterruptedIOException();
                                             if(k==Kind.DAVIDSON)DavidsonBook.install(stage,dest);
                                             else CmdtBook.install(stage,dest);
@@ -233,7 +232,7 @@ public final class StudyTransfer extends JobService {
                 stage(job,DownloadProgress.Stage.VERIFYING,"Files saved · Confirming offline approval…");
                 renewBookOfflineApproval(this,client,k.edition,account,token);
             }
-        }catch(PrivateBookDownload.AccessChanged denied){result="Download stopped. Recheck Exam Preparation and book approval.";resultStage=DownloadProgress.Stage.ERROR;}
+        }catch(PrivateBookDownload.AccessChanged denied){result="Download stopped. Check section access in Exam Preparation.";resultStage=DownloadProgress.Stage.ERROR;}
         catch(OfflineApprovalUnavailable unavailable){result="Download saved. Open the book online to enable offline reading.";resultStage=DownloadProgress.Stage.SAVED;}
         catch(Exception failure){
             int count=prefs(this).getInt(key+".failures",0)+1;
@@ -261,14 +260,14 @@ public final class StudyTransfer extends JobService {
     private void downloadCases(JobParameters job,Kind kind,String account)throws Exception{
         AccountClient client=new AccountClient(this);String token=client.session(),unit=job.getExtras().getString("unit");
         String path=kind==Kind.SHORT?ShortCaseService.ACCESS:LongCaseService.ACCESS;
-        approveExam(client,account,token);
-        AccountClient.Result access=approval(client,path,account,token);
+        approveExam(client,kind,account,token);
+        AccountClient.Result access=approval(this,client,path,account,token);
         if(kind==Kind.LONG){
             LongCaseBookActivity.SystemGroup group=LongCaseBookActivity.SystemGroup.valueOf(unit);
             AccountClient.Result r=client.request(group.path,null,token);checkResponse(r);
             LongCaseBookActivity.validateStudy(r.body,group);
-            approval(client,path,account,token);
-            approveExam(client,account,token);
+            approval(this,client,path,account,token);
+            approveExam(client,kind,account,token);
             if(Thread.currentThread().isInterrupted()||!active(job.getExtras()))throw new InterruptedIOException();
             new LongCaseOffline(this,client).saveStudy(account,token,r.body);
             return;
@@ -280,7 +279,7 @@ public final class StudyTransfer extends JobService {
             int[] last={-1};
             cache.save(grant,token,chapter,stream,stream.expected,stream.digest,(n,total)->{
                 if(!active(job.getExtras()))throw new SecurityException("Exam Preparation approval changed");
-                if(n==total)try{approveExam(client,account,token);}
+                if(n==total)try{approveExam(client,kind,account,token);}
                     catch(Exception denied){throw new SecurityException("Exam Preparation approval could not be confirmed",denied);}
                 int percent=(int)(n*100/total);
                 if(percent!=last[0]){last[0]=percent;
@@ -296,32 +295,48 @@ public final class StudyTransfer extends JobService {
         if(r.status==401||r.status==403)throw new PrivateBookDownload.AccessChanged();
         if(!r.ok())throw new IOException("Download unavailable.");
     }
-    private void approveExam(AccountClient client,String account,String token)throws Exception{
-        if(!examApprovedFor(this,Kind.SHORT,account))throw new PrivateBookDownload.AccessChanged();
+    private void approveExam(AccountClient client,Kind kind,String account,String token)throws Exception{
+        if(!examApprovedFor(this,kind,account))throw new PrivateBookDownload.AccessChanged();
         try{
-            AccountClient.Result access=approval(client,BookEdition.EXAM.access,account,token);
-            new OxfordClinicalOffline(this,client,BookEdition.EXAM).accept(account,access.body.getInt("revision"),token);
-        }catch(PrivateBookDownload.AccessChanged denied){ExamAccess.revoke(this);throw denied;}
+            AccountClient.Result access=approval(this,client,BookEdition.EXAM.access,account,token);
+            new OxfordClinicalOffline(this,client,BookEdition.EXAM).renewExam(access.body,token);
+        }catch(PrivateBookDownload.AccessChanged denied){
+            if(token.equals(client.session()))ExamAccess.revoke(this);
+            throw denied;
+        }
+        // A single section block must not discard the ticket for unrelated downloads.
+        if(!examApprovedFor(this,kind,account))throw new PrivateBookDownload.AccessChanged();
     }
-    private void approve(AccountClient client,BookEdition edition,String account,String token)throws Exception{
-        approveExam(client,account,token);
-        approval(client,edition.access,account,token);
+    private void approve(AccountClient client,Kind kind,String account,String token)throws Exception{
+        approveExam(client,kind,account,token);
+        approval(this,client,kind.edition.access,account,token);
     }
     static void renewBookOfflineApproval(Context context,AccountClient client,BookEdition edition,String account,String token)throws Exception{
         try{
-            if(!examApprovedFor(context,Kind.SHORT,account))throw new PrivateBookDownload.AccessChanged();
-            AccountClient.Result access=approval(client,edition.access,account,token);
-            if(!examApprovedFor(context,Kind.SHORT,account))throw new PrivateBookDownload.AccessChanged();
+            if(!ExamPolicy.allowed(context,edition.slug,account))throw new PrivateBookDownload.AccessChanged();
+            AccountClient.Result access=approval(context,client,edition.access,account,token);
+            if(!ExamPolicy.allowed(context,edition.slug,account))throw new PrivateBookDownload.AccessChanged();
             new OxfordClinicalOffline(context,client,edition).accept(account,access.body.getInt("revision"),token);
         }catch(PrivateBookDownload.AccessChanged denied){throw denied;}
         catch(Exception unavailable){throw new OfflineApprovalUnavailable();}
     }
     static final class OfflineApprovalUnavailable extends Exception{}
-    private static AccountClient.Result approval(AccountClient client,String path,String account,String token)throws Exception{
+    private static AccountClient.Result approval(Context context,AccountClient client,String path,String account,String token)throws Exception{
         if(token.isEmpty()||!token.equals(client.session()))throw new PrivateBookDownload.AccessChanged();
         AccountClient.Result r=client.request(path,null,token);checkResponse(r);
-        if(!"approved".equals(r.body.optString("status"))||!account.equals(r.body.optString("accountId"))||
-                !token.equals(client.session()))throw new PrivateBookDownload.AccessChanged();
+        if(!token.equals(client.session()))throw new PrivateBookDownload.AccessChanged();
+        String status=r.body.optString("status");
+        if(!path.equals(BookEdition.EXAM.access)){
+            try{
+                if(!"approved".equals(status)&&!"blocked".equals(status))throw new SecurityException();
+                new OxfordClinicalOffline(context,client,BookEdition.EXAM).updateExamPolicy(r.body,token);
+            }catch(Exception invalid){
+                if(token.equals(client.session()))ExamAccess.revoke(context);
+                throw new PrivateBookDownload.AccessChanged();
+            }
+        }
+        if(!"approved".equals(status)||!account.equals(r.body.optString("accountId")))
+            throw new PrivateBookDownload.AccessChanged();
         return r;
     }
     @Override public boolean onStopJob(JobParameters job){

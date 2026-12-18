@@ -38,12 +38,12 @@ public class TipsActivityTest {
         @org.robolectric.annotation.Implementation protected String session(){return session;}
         @org.robolectric.annotation.Implementation protected String deviceId(){return "b".repeat(64);}
         @org.robolectric.annotation.Implementation protected AccountClient.Result request(String path,JSONObject body,String token)throws Exception {
-            if(BookEdition.EXAM.access.equals(path)) return new AccountClient.Result(200,new JSONObject()
-                .put("status","approved").put("accountId",BookOfflineAccessTest.ACCOUNT).put("revision",1));
+            if(BookEdition.EXAM.access.equals(path)) return new AccountClient.Result(200,
+                    ExamAccessTestSupport.approval(BookOfflineAccessTest.ACCOUNT).put("status",status));
             assertEquals(BookEdition.TIPS.access,path);assertEquals(BookOfflineAccessTest.SESSION,token);requests++;
             if(fail)throw new java.io.IOException("Synthetic offline connection");
-            return new AccountClient.Result(200,new JSONObject().put("status",status)
-                .put("accountId",BookOfflineAccessTest.ACCOUNT).put("revision",revision));
+            return new AccountClient.Result(200,ExamAccessTestSupport.approval(BookOfflineAccessTest.ACCOUNT)
+                    .put("status",status).put("revision",revision));
         }
     }
     private ActivityController<TipsActivity> controller;
@@ -71,7 +71,10 @@ public class TipsActivityTest {
         new ToacsPackInstaller(new ToacsPackStore(RuntimeEnvironment.getApplication())).remove(ToacsCategory.TIPS_EMERGENCIES);
         cache.revoke();
     }
-    private void grant() throws Exception {cache.accept(BookOfflineAccessTest.ACCOUNT,3,BookOfflineAccessTest.SESSION);}
+    private void grant() throws Exception {
+        ExamAccessTestSupport.grant(RuntimeEnvironment.getApplication(),BookOfflineAccessTest.ACCOUNT,
+                BookOfflineAccessTest.SESSION,ExamAccessTestSupport.policy(2,false,false));
+    }
     private void open(Bundle state) {
         Intent intent=new Intent(RuntimeEnvironment.getApplication(),TipsActivity.class)
             .putExtra("tips.section",selected.id).putExtra("tips.mode","system");
@@ -85,16 +88,15 @@ public class TipsActivityTest {
         var method=TipsActivity.class.getDeclaredMethod("system");method.setAccessible(true);method.invoke(activity);
     }
     private View root(){return activity.root;}
-    @Test public void lockedAndPendingAccountsCannotOpenDownloadedStationsOrQueuePacks() throws Exception {
+    @Test public void sectionBanClosesDownloadedStationsWithoutRemovingPacks() throws Exception {
         open(null);fixture(6);system();
-        assertNotNull(text(root(),"Connect once to confirm or renew offline access. Your downloaded book is kept on this device."));
+        assertNotNull(text(root(),"Exam practice"));
+        ExamAccessTestSupport.restrict(activity,"toacs-tips");activity.refresh();
+        assertNotNull(text(root(),"Check section access"));
         assertNull(text(root(),"Exam practice"));
-        assertFalse(TipsAccess.approved(activity));
+        assertFalse(TipsAccess.approved(activity));assertTrue(ExamAccess.approved(activity));
         assertThrows(java.io.IOException.class,()->new ToacsDownloadController(activity).enqueueSelected(activity,
             ToacsCategory.TIPS_NEPHROLOGY,new ToacsCatalog(activity).entry(ToacsCategory.TIPS_NEPHROLOGY),false));
-        BookOfflineAccessTest.Connection.connected=BookOfflineAccessTest.Connection.validated=true;
-        TipsActivityTest.Transport.status="pending"; activity.refresh();settle();
-        assertNotNull(text(root(),"Awaiting owner approval"));assertNull(text(root(),"Exam practice"));
         assertTrue(new ToacsPackStore(activity).hasInstalledFiles(ToacsCategory.TIPS_NEPHROLOGY));
     }
     @Test public void approvedOfflineNavigationHidesAnswersAndRestoresQuestionWithoutAnotherCode() throws Exception {
@@ -125,12 +127,13 @@ public class TipsActivityTest {
         assertTrue(new ToacsPackStore(activity).hasInstalledFiles(ToacsCategory.TIPS_NEPHROLOGY));
         grant();BookOfflineAccessTest.Connection.connected=false;
         TipsActivityTest.Transport.session="c".repeat(64);
-        ExamAccessTestSupport.grant(activity,BookOfflineAccessTest.ACCOUNT,Transport.session);activity.refresh();
+        activity.refresh();
         assertNull(text(root(),"Exam practice"));assertFalse(TipsAccess.approved(activity));
     }
     @Test public void infectiousDownloadsRequireApprovalAndShareStationNavigation() throws Exception {
         selected = ToacsCategory.TIPS_INFECTIOUS;
         open(null); fixture(6); system();
+        ExamAccessTestSupport.restrict(activity,"toacs-tips");activity.refresh();
         assertNull(text(root(),"Exam practice"));
         assertThrows(java.io.IOException.class,()->new ToacsDownloadController(activity).enqueueSelected(activity,
             selected,new ToacsCatalog(activity).entry(selected),false));
@@ -149,6 +152,7 @@ public class TipsActivityTest {
     @Test public void emergencyStationsKeepApprovalHiddenAnswersAndAllOriginalPagesOffline() throws Exception {
         selected = ToacsCategory.TIPS_EMERGENCIES;
         open(null); fixture(12); system();
+        ExamAccessTestSupport.restrict(activity,"toacs-tips");activity.refresh();
         assertNull(text(root(), "Exam practice"));
         assertThrows(java.io.IOException.class, () -> new ToacsDownloadController(activity)
                 .enqueueSelected(activity, selected, new ToacsCatalog(activity).entry(selected), false));
@@ -183,10 +187,13 @@ public class TipsActivityTest {
                 .getString("study.legacy.bookmarks", ""));
     }
 
-    @Test public void quizMenuHasFourDownloadsOnlyWithBothGrants() throws Exception {
-        open(null);
+    @Test public void mcqBanCanBeLiftedWithoutAnotherCodeOrChangingStationAccess() throws Exception {
+        ExamAccessTestSupport.restrict(RuntimeEnvironment.getApplication(),"tips-mcqs");
+        open(null);activity.navigateUp();
         assertNull(text(root(),"MCQs"));
-        grant(); activity.refresh(); activity.navigateUp();
+        assertNotNull(text(root(),"MCQs are restricted for this account."));
+        assertTrue(TipsAccess.approved(activity));
+        grant(); activity.refresh();
         assertNotNull(text(root(),"MCQs"));
         text(root(),"MCQs").performClick();
         assertNotNull(text(root(),"Choose a system"));
