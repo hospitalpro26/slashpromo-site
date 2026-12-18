@@ -1,5 +1,4 @@
 package com.slashpromo.app;
 
-public final class CmdtOwnerActivity extends OxfordClinicalOwnerActivity {
-    @Override BookEdition book() { return BookEdition.CMDT; }
-}
+/** Restored tasks from earlier releases use the unified exam controls. */
+public final class CmdtOwnerActivity extends ExamOwnerActivity { }

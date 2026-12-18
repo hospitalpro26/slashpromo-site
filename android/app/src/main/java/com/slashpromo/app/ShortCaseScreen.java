@@ -24,28 +24,71 @@ abstract class ShortCaseScreen extends Activity {
     boolean foreground, busy;
     private ExamAccessMonitor examMonitor;
 
-    private boolean requiresExamAccess() {
-        return this instanceof ShortCaseBookActivity || this instanceof LongCaseBookActivity
-                || (this instanceof BookApprovalActivity && ((BookApprovalActivity) this).book() != BookEdition.EXAM);
+    private String examSection() {
+        if (this instanceof ShortCaseBookActivity) return "short-cases";
+        if (this instanceof LongCaseBookActivity) return "long-cases";
+        if (this instanceof BookApprovalActivity) {
+            BookEdition edition = ((BookApprovalActivity) this).book();
+            if (edition != BookEdition.EXAM) return edition.slug;
+        }
+        return null;
+    }
+
+    private boolean hasSectionAccess() {
+        String section = examSection();
+        return section == null || ExamPolicy.allowed(this, section);
     }
 
     final boolean requireExamAccess() {
-        if (!requiresExamAccess()) return true;
-        if (!ExamAccess.approved(this)) { showExamLock(); return false; }
+        if (examSection() == null) return true;
+        if (!hasSectionAccess()) { showExamLock(); return false; }
         if (foreground) {
-            if (examMonitor == null) examMonitor = new ExamAccessMonitor(this, this::showExamLock);
+            if (examMonitor == null) examMonitor = new ExamAccessMonitor(this, this::showExamLock,
+                    this::examPolicyChanged);
             examMonitor.start();
         }
         return true;
     }
 
-    private void showExamLock() {
+    private void examPolicyChanged() {
+        if (!hasSectionAccess()) { showExamLock(); return; }
+        // Refresh both the MCQ entry and any visible share buttons on a permission change.
+        if (this instanceof TipsActivity) refresh();
+    }
+
+    final void showExamLock() {
         if (examMonitor != null) examMonitor.stop();
         clearExamState();
-        screen("Exam Preparation · Access required");
-        message("Register or sign in, enter your one-time exam password, and receive owner approval before studying.");
-        OwnerUi.button(body, "Unlock Exam Preparation", true, () -> ExamAccess.open(this));
+        if (ExamAccess.approved(this)) {
+            screen("Exam Preparation · Section restricted");
+            message("The owner has restricted this section for your account. Your downloads are kept.");
+            OwnerUi.button(body, "Check section access", true, () -> ExamAccess.open(this));
+        } else {
+            screen("Exam Preparation · Access required");
+            message("Sign in with Google and enter your one-time exam password to open all permitted sections.");
+            OwnerUi.button(body, "Unlock Exam Preparation", true, () -> ExamAccess.open(this));
+        }
         OwnerUi.button(body, "Back", false, this::finish);
+    }
+
+    /** Child endpoints inherit exam access. Never route a denial to another password form. */
+    private boolean checkSectionResponse(String path, String token, AccountClient.Result result) {
+        String section = examSection();
+        if (section == null || !path.equals("/v1/" + section + "/access")
+                || result == null || result.status >= 500 || result.status == 429) return true;
+        String status = result.body.optString("status");
+        if (result.ok() && ("approved".equals(status) || "blocked".equals(status))) {
+            try {
+                new OxfordClinicalOffline(this, client, BookEdition.EXAM).updateExamPolicy(result.body, token);
+                if ("approved".equals(status) && hasSectionAccess()) return true;
+                showExamLock();
+                return false;
+            } catch (Exception invalid) { /* Require a fresh master check below. */ }
+        }
+        // A missing policy, mismatched account or explicit exam denial invalidates the old ticket.
+        ExamAccess.revoke(this);
+        showExamLock();
+        return false;
     }
 
     @Override protected void onCreate(Bundle saved) {
@@ -81,7 +124,7 @@ abstract class ShortCaseScreen extends Activity {
     void clearExamState() { }
 
     @Override public void onBackPressed() {
-        if (requiresExamAccess() && !ExamAccess.approved(this)) {
+        if (!hasSectionAccess()) {
             showExamLock();
             finish();
             return;
@@ -140,7 +183,7 @@ abstract class ShortCaseScreen extends Activity {
 
     boolean current(int version) {
         return foreground && !isFinishing() && !isDestroyed() && version == generation
-                && (!requiresExamAccess() || ExamAccess.approved(this));
+                && hasSectionAccess();
     }
 
     void downloadCase(StudyTransfer.Kind kind,String unit,String account,Runnable ready){
@@ -184,8 +227,12 @@ abstract class ShortCaseScreen extends Activity {
                 if (!current(version)) return;
                 busy = false;
                 if (!token.equals(client.session())) { refresh(); return; }
-                if (result != null && result.status == 401) { client.clearSession(); signIn(); return; }
-                completed.receive(result);
+                if (result != null && result.status == 401) {
+                    client.clearSession();
+                    if (examSection() == null) signIn(); else showExamLock();
+                    return;
+                }
+                if (checkSectionResponse(path, token, result)) completed.receive(result);
             });
         });
     }

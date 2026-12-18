@@ -269,13 +269,7 @@ public final class OwnerCentreActivity extends Activity {
         else if (destination.equals("dictionary-requests")) startActivity(new Intent(this, OwnerDictionaryActivity.class));
         else if (destination.equals("insights") || destination.equals("directory"))
             startActivity(new Intent(this, OwnerInsightsActivity.class).putExtra("directory", destination.equals("directory")));
-        else if (destination.equals("short-cases")) startActivity(new Intent(this, ShortCaseOwnerActivity.class));
-        else if (destination.equals("long-cases")) startActivity(new Intent(this, LongCaseOwnerActivity.class));
         else if (destination.equals("exam-preparation")) startActivity(new Intent(this, ExamOwnerActivity.class));
-        else if (destination.equals("toacs-tips")) startActivity(new Intent(this, TipsOwnerActivity.class));
-        else if (destination.equals("davidson-24")) startActivity(new Intent(this, DavidsonOwnerActivity.class));
-        else if (destination.equals("cmdt-2026")) startActivity(new Intent(this, CmdtOwnerActivity.class));
-        else if (destination.equals("oxford-clinical")) startActivity(new Intent(this, OxfordClinicalOwnerActivity.class));
         else showPage(destination);
     }
 
@@ -333,13 +327,7 @@ public final class OwnerCentreActivity extends Activity {
             body.addView(second, new LinearLayout.LayoutParams(-1, -2));
         }
         destination(body, "registration", "Registration", "Email and Google sign-up options", "members", OwnerUi.TEAL, OwnerUi.MINT, "registration_options", false);
-        destination(body, "exam-preparation", "Exam Preparation access", "Mandatory registration, one-time passwords and approvals", "shield", OwnerUi.TEAL, OwnerUi.MINT, null, false);
-        destination(body, "toacs-tips", "TOACS at Your Tips", "One-time codes and approvals for all systems", "book", OwnerUi.TEAL, OwnerUi.MINT, null, false);
-        destination(body, "short-cases", "Short Cases", "Book codes and approvals", "book", OwnerUi.TEAL, OwnerUi.MINT, "short_cases_book", false);
-        destination(body, "long-cases", "Long Cases", "Separate book codes and approvals", "book", OwnerUi.TEAL, OwnerUi.MINT, "long_cases_book", false);
-        destination(body, "davidson-24", "Davidson’s Medicine", "Personal codes and book approvals", "book", OwnerUi.TEAL, OwnerUi.MINT, "davidson_24_book", false);
-        destination(body, "cmdt-2026", "CMDT 2026", "Personal codes and book approvals", "book", OwnerUi.TEAL, OwnerUi.MINT, "cmdt_2026_book", false);
-        destination(body, "oxford-clinical", "Oxford Clinical Medicine", "Personal codes and book approvals", "book", OwnerUi.TEAL, OwnerUi.MINT, "oxford_clinical_book", false);
+        destination(body, "exam-preparation", "Exam Preparation access", "Google registration, one-time passwords, sections and MCQ sharing", "shield", OwnerUi.TEAL, OwnerUi.MINT, null, false);
         destination(body, "smart-monitor", "Smart Monitor (Beta)", "Enable the offline research demo", "shield", OwnerUi.TEAL, OwnerUi.MINT, "smart_monitor_beta", false);
         destination(body, "settings", "App privacy", "Screenshots · Defaults & member exceptions", "shield", OwnerUi.TEAL, OwnerUi.MINT, "screenshot_members", false);
         OwnerUi.gap(body, 8);

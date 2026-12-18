@@ -72,36 +72,9 @@ abstract class BookApprovalActivity extends ShortCaseScreen {
     }
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
-        offline=new OxfordClinicalOffline(this,client,book());
+        offline=new OxfordClinicalOffline(this,client,BookEdition.EXAM);
     }
-    private final Handler accessTimer = new Handler(Looper.getMainLooper());
-    private final Runnable verifyOpenReader = new Runnable() {
-        @Override public void run() {
-            if (!foreground || approvedSession.isEmpty()) return;
-            accessTimer.postDelayed(this, 60_000L);
-            String token = approvedSession;
-            if (!token.equals(client.session())) { refresh(); return; }
-            if (disconnected()) {
-                if (!approvedAccount.equals(cachedAccount(token))) refresh();
-                return;
-            }
-            call(book().access, null, result -> {
-                if (result == null || result.status >= 500) {
-                    if (!approvedAccount.equals(cachedAccount(token))) refresh();
-                    return;
-                }
-                if (result.ok() && "approved".equals(result.body.optString("status"))
-                        && approvedAccount.equals(result.body.optString("accountId"))) {
-                    try { offline.accept(approvedAccount, result.body.optInt("revision"), token); }
-                    catch (Exception unavailable) { /* The online approval is still valid. */ }
-                    return;
-                }
-                forgetAccess();
-                showCode(result.ok() ? result.body.optString("status", "locked") : "locked");
-            });
-        }
-    };
-
+    // The screen's ExamAccessMonitor revalidates the same ticket for every book.
     private String cachedAccount(String token) {
         try { return offline.current(token); }
         catch (Exception expired) { return ""; }
@@ -122,7 +95,6 @@ abstract class BookApprovalActivity extends ShortCaseScreen {
 
     @Override void refresh() {
         if (!requireExamAccess()) return;
-        accessTimer.removeCallbacks(verifyOpenReader);
         screen(book().title);
         approvedAccount = "";
         approvedSession = "";
@@ -130,36 +102,34 @@ abstract class BookApprovalActivity extends ShortCaseScreen {
         if (token.isEmpty()) { forgetAccess(); signIn(); return; }
         if (disconnected()) {
             if (useCachedApproval(token)) return;
-            if ((book()==BookEdition.DAVIDSON || book()==BookEdition.TIPS || book()==BookEdition.EXAM) && noNetwork()) {
+            if (noNetwork()) {
                 // No network is not a revocation. Keep downloaded files and the existing ticket.
                 clearBook();
                 screen(book().title+" · Offline access");
-                message("Connect once to confirm or renew offline access. Your downloaded book is kept on this device.");
+                message("Connect once to verify your Google registration and exam access. Your downloads are kept.");
                 OwnerUi.button(body,"Check offline access",true,this::refresh);
                 return;
             }
         }
-        message("Checking "+book().title+" approval…");
+        message("Checking "+book().title+" access…");
         call(book().access, null, result -> {
             if (result == null || !result.ok()) {
-                if ((result == null || result.status >= 500) && useCachedApproval(token)) return;
+                if ((result == null || result.status == 429 || result.status >= 500) && useCachedApproval(token)) return;
                 if (result != null && (result.status == 401 || result.status == 403)) forgetAccess();
-                message(result != null && result.status == 403 ? "Owner approval is required." :
-                        "Could not verify your approval. Reconnect and try again.");
+                message("Could not verify your exam access. Reconnect and try again.");
                 OwnerUi.button(body, "Retry access check", true, this::refresh);
+                return;
+            }
+            if (book() == BookEdition.EXAM) {
+                handleExamResponse(result.body, token);
                 return;
             }
             String status = result.body.optString("status", "locked");
             String account = result.body.optString("accountId");
             if ("approved".equals(status) && account.matches("[a-f0-9]{32}")) {
-                try { offline.accept(account, result.body.optInt("revision"), token); }
-                catch (Exception unavailable) { /* The current online approval is still valid. */ }
                 accessGranted(account, token);
-                if(!account.equals(cachedAccount(token)))
-                    message("Online reading is available, but offline access could not be saved. Reconnect and check offline access before travelling.");
             } else {
-                forgetAccess();
-                showCode(status);
+                showExamLock();
             }
         });
     }
@@ -174,57 +144,83 @@ abstract class BookApprovalActivity extends ShortCaseScreen {
     }
 
 
-    private void showCode(String status){
-        screen(book().title+" · Access");
-        LinearLayout card=OwnerUi.card(body);
-        OwnerUi.text(card,book().title+" · "+book().subtitle,20,OwnerUi.INK,true);
-        OwnerUi.text(card,book()==BookEdition.EXAM ? "Use your personal Exam Preparation password issued in Owner Centre. An account and owner approval are required." : "Use the personal code issued for this book in Owner Centre.",14,OwnerUi.MUTED,false);
-        if("pending".equals(status)){
-            OwnerUi.text(body,"Awaiting owner approval",20,OwnerUi.INK,true);
-            OwnerUi.text(body,"Your one-time code was accepted and cannot be used again. The owner must approve your account.",15,OwnerUi.MUTED,false);
-            OwnerUi.button(body,"Check approval",true,this::refresh);return;
+    private void handleExamResponse(org.json.JSONObject response, String token) {
+        String status = response.optString("status");
+        if ("approved".equals(status)) {
+            try {
+                offline.acceptExam(response, token);
+            } catch (Exception invalid) {
+                forgetAccess();
+                screen("Exam Preparation · Access");
+                message("Could not verify and save your exam permissions. Reconnect and check access again.");
+                OwnerUi.button(body, "Retry access check", true, this::refresh);
+                return;
+            }
+            approved(response.optString("accountId"), token);
+            return;
         }
-        OwnerUi.text(body,book()==BookEdition.EXAM ? "Enter your one-time exam password" : "Enter your personal one-time code",18,OwnerUi.INK,true);
-        EditText code=new EditText(this);code.setSingleLine(true);
+        forgetAccess();
+        if ("google_required".equals(status) || !Boolean.TRUE.equals(response.opt("googleLinked"))) {
+            signIn();
+            return;
+        }
+        screen("Exam Preparation · Access");
+        if ("blocked".equals(status)) {
+            message("The owner has restricted your access to Exam Preparation.");
+            OwnerUi.button(body, "Check access", true, this::refresh);
+            return;
+        }
+        if ("pending".equals(status)) {
+            message("Your earlier request is awaiting owner approval. No new password is needed.");
+            OwnerUi.button(body, "Check access", true, this::refresh);
+            return;
+        }
+        OwnerUi.text(body, "Enter your one-time exam password", 20, OwnerUi.INK, true);
+        OwnerUi.text(body, "Use the personal password issued by the owner. It unlocks all permitted sections for this Google account.", 16, OwnerUi.MUTED, false);
+        EditText code = new EditText(this);
+        code.setSingleLine(true);
         code.setSaveEnabled(false);
         if (Build.VERSION.SDK_INT >= 26) code.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);
         code.setHint("XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX");
-        code.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        code.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
         code.setFilters(new InputFilter[]{new InputFilter.LengthFilter(39)});
-        OwnerUi.styleField(code);body.addView(code);
-        OwnerUi.button(body,"Request owner approval",true,()->{
-            String candidate=code.getText().toString().replaceAll("[ -]","").trim();
-            if(!candidate.matches("(?i)[a-f0-9]{32}")){code.setError("Enter the unique code issued to your account.");return;}
-            call(book().request,OxfordClinicalService.changes("code",candidate),response->{
-                if(response!=null&&response.ok()){
-                    if("approved".equals(response.body.optString("status")))refresh();
-                    else showCode(response.body.optString("status","pending"));
-                }
-                else message(failure(response));
+        OwnerUi.styleField(code);
+        body.addView(code);
+        OwnerUi.button(body, "Unlock Exam Preparation", true, () -> {
+            String candidate = code.getText().toString().replaceAll("[ -]", "").trim();
+            if (!candidate.matches("(?i)[a-f0-9]{32}")) {
+                code.setError("Enter the password issued to your account.");
+                return;
+            }
+            if (!token.equals(client.session())) { refresh(); return; }
+            call(BookEdition.EXAM.request, OxfordClinicalService.changes("code", candidate), result -> {
+                code.setText("");
+                if (result != null && (result.ok() || "google_required".equals(result.body.optString("status"))))
+                    handleExamResponse(result.body, token);
+                else message(failure(result));
             });
         });
-        if("revoked".equals(status))message("Your previous approval was revoked. Request a new code from the owner.");
+        OwnerUi.button(body, "Check access", false, this::refresh);
+        if ("revoked".equals(status)) message("Your previous access was revoked. Request a new password from the owner.");
     }
-
 
     @Override void clearExamState(){
         StudySharing.section(this, "");
         downloads.removeCallbacksAndMessages(null);
-        accessTimer.removeCallbacks(verifyOpenReader);
         approvedAccount=approvedSession="";
         clearBook();
     }
 
     private void forgetAccess(){
         StudySharing.section(this, "");
-        accessTimer.removeCallbacks(verifyOpenReader);offline.revoke();
+        offline.revoke();
         approvedAccount=approvedSession="";clearBook();
     }
     private void accessGranted(String account,String token){
         if (!requireExamAccess()) return;
+        if (book() == BookEdition.EXAM) { approved(account, token); return; }
         approvedAccount=account;approvedSession=token;
         StudySharing.section(this, book().name().toLowerCase(java.util.Locale.ROOT));
-        accessTimer.removeCallbacks(verifyOpenReader);accessTimer.postDelayed(verifyOpenReader,60_000L);
         for(StudyTransfer.Kind kind:StudyTransfer.Kind.values()){
             if(kind.edition==book()&&StudyTransfer.pending(this,kind,account)&&!hasInstalledBook(account)){showTransfer(kind);return;}
         }
@@ -232,6 +228,6 @@ abstract class BookApprovalActivity extends ShortCaseScreen {
     }
     boolean canRead(int version){return current(version)&&!approvedSession.isEmpty()&&approvedSession.equals(client.session());}
     @Override protected void onStop(){
-        downloads.removeCallbacksAndMessages(null);accessTimer.removeCallbacks(verifyOpenReader);approvedAccount=approvedSession="";super.onStop();
+        downloads.removeCallbacksAndMessages(null);approvedAccount=approvedSession="";super.onStop();
     }
 }

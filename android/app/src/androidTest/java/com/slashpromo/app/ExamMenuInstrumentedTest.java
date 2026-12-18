@@ -21,7 +21,7 @@ import static org.junit.Assert.*;
 @RunWith(AndroidJUnit4.class)
 public class ExamMenuInstrumentedTest {
     // Keep the assertions in the same order as the callbacks in ExamMenuView.sections.
-    private static final String[] DESTINATIONS = {"FCPS II TOACS", "Short Cases in Clinical Medicine",
+    private static final String[] DESTINATIONS = {"FCPS II TOACS", "TOACS at Your Tips", "Short Cases in Clinical Medicine",
             "Long Cases in Clinical Medicine", "Diagnostic Criteria", "Tuberculosis", "Hepatology", "Oxford Handbook of Clinical Medicine", "CMDT 2026", "Davidson’s Medicine"};
 
     @Test public void illustratedMenuRendersAndRoutesAtRegularAndCompactWidths() {
@@ -31,7 +31,7 @@ public class ExamMenuInstrumentedTest {
                 ExamMenuView menu = new ExamMenuView(activity, () -> opened.set(10));
                 activity.setContentView(menu);
                 menu.sections(() -> opened.set(0), () -> opened.set(1), () -> opened.set(2),
-                        () -> opened.set(3), () -> opened.set(4), () -> opened.set(5), () -> opened.set(6), () -> opened.set(7), () -> opened.set(8));
+                        () -> opened.set(3), () -> opened.set(4), () -> opened.set(5), () -> opened.set(6), () -> opened.set(7), () -> opened.set(8), () -> opened.set(9));
                 assertNull(control(menu, "Resume station"));
                 for (int i = 0; i < DESTINATIONS.length; i++) {
                     View destination = control(menu, DESTINATIONS[i]);
@@ -41,17 +41,33 @@ public class ExamMenuInstrumentedTest {
                 }
                 assertTrue(control(menu, "Library menu").performClick());
                 assertEquals(10, opened.get());
-                menu.resume("Gastroenterology · Question 5", () -> opened.set(9));
+                menu.resume("Gastroenterology · Question 5", () -> opened.set(11));
                 View resume = control(menu, "Resume station");
                 assertEquals("Resume station, Gastroenterology · Question 5", resume.getContentDescription());
                 assertTrue(resume.performClick());
-                assertEquals(9, opened.get());
+                assertEquals(11, opened.get());
 
                 File output = new File(activity.getExternalFilesDir(null), "exam-menu-test-artifacts");
                 assertTrue(output.isDirectory() || output.mkdirs());
                 render(menu, 390, 844, new File(output, "exam-menu.png"));
                 enlargeText(menu);
                 render(menu, 320, 735, new File(output, "exam-menu-compact.png"));
+            });
+        }
+    }
+
+    @Test public void allowedTipsCanOpenWhenOtherSectionsAreUnavailable() {
+        try (ActivityScenario<SupportActivity> host = ActivityScenario.launch(SupportActivity.class)) {
+            host.onActivity(activity -> {
+                AtomicInteger opened = new AtomicInteger();
+                ExamMenuView menu = new ExamMenuView(activity, () -> { });
+                activity.setContentView(menu);
+                menu.sections(null, opened::incrementAndGet, null, null, null, null, null, null, null, null);
+                assertNull(control(menu, "FCPS II TOACS"));
+                assertNull(control(menu, "CMDT 2026"));
+                assertNull(control(menu, "Oxford Handbook of Clinical Medicine"));
+                assertTrue(control(menu, "TOACS at Your Tips").performClick());
+                assertEquals(1, opened.get());
             });
         }
     }

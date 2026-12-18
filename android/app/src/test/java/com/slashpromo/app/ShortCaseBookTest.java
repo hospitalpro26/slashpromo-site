@@ -63,7 +63,8 @@ public class ShortCaseBookTest {
         ShortCaseBookActivity member = controller.create().start().resume().get();
         try {
             finishRequest(member);
-            assertTrue(contains(member.root, "Awaiting owner approval"));
+            assertTrue(contains(member.root, "Unlock Exam Preparation"));
+            assertFalse(contains(member.root, "Personal book code"));
             assertFalse(contains(member.root, "Browse system-wise short cases"));
             assertFalse(contains(member.root, "Search the whole book"));
             for (ShortCaseChapter chapter : ShortCaseChapter.values()) {
@@ -72,6 +73,7 @@ public class ShortCaseBookTest {
             controller.pause().stop();
             assertEquals(0, member.root.getChildCount());
             Transport.status = "approved";
+            ExamAccessTestSupport.grant(member,Transport.ACCOUNT,"a".repeat(64));
             controller.restart().start().resume();
             finishRequest(member);
             assertTrue(contains(member.root, "Clinical chapters"));
@@ -108,7 +110,8 @@ public class ShortCaseBookTest {
             controller.restart().start().resume();
             finishRequest(member);
             assertFalse(contains(member.root, "Cardiovascular System"));
-            assertTrue(contains(member.root, "Request access"));
+            assertTrue(contains(member.root, "Unlock Exam Preparation"));
+            assertFalse(contains(member.root, "Request access"));
             assertFalse(contains(member.root, "Respiratory System"));
             assertFalse(contains(member.root, "Browse system-wise short cases"));
             assertFalse(contains(member.root, "Search the whole book"));
@@ -277,8 +280,7 @@ public class ShortCaseBookTest {
         @Implementation protected String session() { return "a".repeat(64); }
 
         @Implementation protected AccountClient.Result request(String path, JSONObject payload, String token) throws Exception {
-            if (BookEdition.EXAM.access.equals(path)) return new AccountClient.Result(200,new JSONObject()
-                    .put("status","approved").put("accountId",ACCOUNT).put("revision",1));
+            if (BookEdition.EXAM.access.equals(path)) return new AccountClient.Result(200, ExamAccessTestSupport.approval(ACCOUNT));
             if (ShortCaseService.TOPICS.equals(path)) {
                 if (!"approved".equals(status)) return new AccountClient.Result(403, new JSONObject());
                 return new AccountClient.Result(200, new JSONObject("{\"chapters\":[{\"id\":\"system-pleural\",\"topics\":["
@@ -286,7 +288,7 @@ public class ShortCaseBookTest {
                         + "{\"id\":\"abdomen\",\"topics\":[{\"anchor\":\"topic-4\",\"title\":\"Another case\"}]}]}"));
             }
             assertEquals(ShortCaseService.ACCESS, path);
-            return new AccountClient.Result(200, new JSONObject().put("status", status).put("accountId", ACCOUNT).put("revision", 3));
+            return new AccountClient.Result(200, ExamAccessTestSupport.approval(ACCOUNT).put("status", status).put("revision", 3));
         }
     }
 }

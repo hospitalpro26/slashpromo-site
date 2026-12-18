@@ -221,9 +221,9 @@ public class DavidsonEndocrinologyUiTest {
     }
 
     @Test public void offlineApprovalIsStillRequiredForAnEndocrineSearchDeepLink() throws Exception {
-        grant.revoke();
+        ExamAccessTestSupport.restrict(RuntimeEnvironment.getApplication(),"davidson-24");
         open(new Intent(RuntimeEnvironment.getApplication(),DavidsonActivity.class).putExtra("query","Thyrotoxicosis"));
-        assertNotNull(find(controller.get().root,"Check offline access"));
+        assertNotNull(find(controller.get().root,"Check section access"));
         assertNull(find(controller.get().root,"Thyrotoxicosis"));
         assertNull(find(controller.get().root,"Text form"));
         assertTrue(DavidsonOfflineState.isInstalled(directory));

@@ -5,7 +5,7 @@ import android.content.Context;
 import android.content.Intent;
 import java.io.IOException;
 
-/** Exam-wide approval is independent of every book's own approval. */
+/** A single Google-linked exam ticket covers each permitted section. */
 final class ExamAccess {
     static boolean approved(Context context) {
         AccountClient client = new AccountClient(context);
@@ -16,7 +16,7 @@ final class ExamAccess {
     }
 
     static void requireApproved(Context context) throws IOException {
-        if (!approved(context)) throw new IOException("Register or sign in and obtain Exam Preparation approval first.");
+        if (!approved(context)) throw new IOException("Sign in with Google and unlock Exam Preparation first.");
     }
 
     static void revoke(Context context) {

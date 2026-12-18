@@ -24,8 +24,7 @@ public class TipsLibraryNavigationTest {
         BookOfflineAccessTest.DeviceKey.fail=false;
         BookOfflineAccessTest.Connection.connected=BookOfflineAccessTest.Connection.validated=false;
         var context=org.robolectric.RuntimeEnvironment.getApplication();
-        new OxfordClinicalOffline(context,new AccountClient(context),BookEdition.EXAM)
-            .accept(BookOfflineAccessTest.ACCOUNT,1,BookOfflineAccessTest.SESSION);
+        ExamAccessTestSupport.grant(context);
         var controller=Robolectric.buildActivity(LibraryActivity.class).create().start().resume();
         LibraryActivity activity=controller.get();
         try {

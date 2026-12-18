@@ -30,7 +30,7 @@ final class ToacsPackInstaller {
     }
 
     synchronized void install(ToacsCategory category, File archive, JSONObject trustedManifest) throws Exception {
-        store.requireInstallAccess();
+        store.requireInstallAccess(category);
         recover(category);
         if (store.hasInstalledFiles(category)
                 && trustedManifest.optLong("version") < store.installedRevision(category))
@@ -47,7 +47,7 @@ final class ToacsPackInstaller {
                 out.write(trustedManifest.toString().getBytes(StandardCharsets.UTF_8));
                 out.getFD().sync();
             }
-            store.requireInstallAccess();
+            store.requireInstallAccess(category);
             deleteTree(previous);
             if (installed.exists() && !installed.renameTo(previous))
                 throw new IOException("Cannot retain previous pack");

@@ -2,7 +2,6 @@ package com.slashpromo.app;
 
 import android.content.Context;
 import android.os.SystemClock;
-import android.provider.Settings;
 import android.security.keystore.KeyGenParameterSpec;
 import android.security.keystore.KeyProperties;
 import android.util.AtomicFile;
@@ -13,12 +12,11 @@ import java.security.MessageDigest;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.UUID;
 import javax.crypto.KeyGenerator;
 import javax.crypto.SecretKey;
 import org.json.JSONObject;
 
-/** Device-private chapters and the most recent online book approval. */
+/** Device-private chapter files. The encrypted index only locates files, the exam ticket grants access. */
 final class ShortCaseOffline {
     static final long VALIDITY = 30L * 24 * 60 * 60 * 1000;
     private static final String ALIAS = "slashview.shortcases.offline.v1";
@@ -27,7 +25,6 @@ final class ShortCaseOffline {
     private static final Map<File, File> TRANSFERS = new HashMap<>();
     private static final int BLOCK = 128 * 1024;
     private static final int ENVELOPE_OVERHEAD = 29; // Version byte, 12-byte IV and 16-byte GCM tag.
-    private static final String PROCESS = UUID.randomUUID().toString();
     private final Context context;
     private final AccountClient client;
     private final File folder;
@@ -45,10 +42,10 @@ final class ShortCaseOffline {
         final int revision;
         final long expires;
 
-        Grant(String account, int revision, String sessionHash, long verified) {
+        Grant(String account, int revision, int fileRevision, String sessionHash, long verified) {
             this.account = account;
             this.revision = revision;
-            this.scope = account + "-" + revision + "-" + sessionHash;
+            this.scope = account + "-" + fileRevision + "-" + sessionHash;
             this.expires = verified + VALIDITY;
         }
     }
@@ -67,11 +64,6 @@ final class ShortCaseOffline {
         }
     }
 
-    private String boot() {
-        int count = Settings.Global.getInt(context.getContentResolver(), Settings.Global.BOOT_COUNT, -1);
-        return count >= 0 ? "boot-" + count : PROCESS;
-    }
-
     private static String hash(String value) throws Exception {
         return MlcCrypto.hex(MessageDigest.getInstance("SHA-256").digest(value.getBytes(StandardCharsets.US_ASCII)));
     }
@@ -81,14 +73,37 @@ final class ShortCaseOffline {
         return ALIAS + ":" + client.deviceId() + ":" + hash(token);
     }
 
+    private JSONObject readReceipt(String binding) throws Exception {
+        byte[] record = MlcCrypto.decrypt(MlcAuthorization.readBounded(ticket, 2048), deviceKey(), binding);
+        try { return new JSONObject(new String(record, StandardCharsets.UTF_8)); }
+        finally { MlcCrypto.wipe(record); }
+    }
+
+    private JSONObject exam(String token) throws Exception {
+        JSONObject master = new OxfordClinicalOffline(context, client, BookEdition.EXAM).approval(token);
+        if (!new ExamPolicy(master.getJSONObject("policy")).allows("short-cases"))
+            throw new IOException("Short Cases access required");
+        return master;
+    }
+
     Grant accept(String account, int revision, String requestToken) throws Exception {
-        if (!account.matches("[a-f0-9]{32}") || revision < 1) throw new IOException("Invalid approval");
         synchronized (LOCK) {
             String binding = purpose(requestToken);
-            long now = System.currentTimeMillis();
-            Grant grant = new Grant(account, revision, hash(requestToken), now);
+            JSONObject master = exam(requestToken);
+            if (revision < 1 || !master.getString("account").equals(account))
+                throw new IOException("Short Cases access required");
+            long verified = master.getLong("wall");
+            // Old chapter encryption uses the book revision. Keep that file key when
+            // the server switches to the shared exam revision on this same session.
+            int fileRevision = revision;
+            try {
+                JSONObject prior = readReceipt(binding);
+                if (account.equals(prior.getString("account")))
+                    fileRevision = prior.optInt("fileRevision", prior.getInt("revision"));
+            } catch (Exception unavailable) { /* First authorization for this session. */ }
+            Grant grant = new Grant(account, revision, fileRevision, hash(requestToken), verified);
             JSONObject record = new JSONObject().put("account", account).put("revision", revision)
-                    .put("wall", now).put("elapsed", SystemClock.elapsedRealtime()).put("boot", boot());
+                    .put("fileRevision", fileRevision);
             MlcAuthorization.write(ticket, MlcCrypto.encrypt(record.toString().getBytes(StandardCharsets.UTF_8), deviceKey(), binding));
             // Only one signed-in account and approval revision may have chapter copies here.
             File[] old = folder.listFiles(file ->
@@ -101,17 +116,18 @@ final class ShortCaseOffline {
 
     Grant current(String token) throws Exception {
         synchronized (LOCK) {
-            String binding = purpose(token);
-            byte[] record = MlcCrypto.decrypt(MlcAuthorization.readBounded(ticket, 2048), deviceKey(), binding);
-            JSONObject state;
-            try { state = new JSONObject(new String(record, StandardCharsets.UTF_8)); }
-            finally { MlcCrypto.wipe(record); }
-            long verified = state.getLong("wall");
-            long elapsed = SystemClock.elapsedRealtime();
-            long wall = System.currentTimeMillis();
-            if (!validTime(verified, wall, state.getLong("elapsed"), elapsed, boot().equals(state.getString("boot"))))
-                throw new IOException("Reconnect to renew offline book access");
-            return new Grant(state.getString("account"), state.getInt("revision"), hash(token), verified);
+            JSONObject master = exam(token);
+            JSONObject state = readReceipt(purpose(token));
+            String account = state.getString("account");
+            if (!master.getString("account").equals(account)) throw new IOException("Account changed");
+            long verified = master.getLong("wall");
+            int boot = android.provider.Settings.Global.getInt(context.getContentResolver(),
+                    android.provider.Settings.Global.BOOT_COUNT, -1);
+            if (!validTime(verified, System.currentTimeMillis(), master.getLong("elapsed"),
+                    SystemClock.elapsedRealtime(), boot == master.getInt("boot")))
+                throw new IOException("Reconnect to renew exam access");
+            int revision = state.getInt("revision");
+            return new Grant(account, revision, state.optInt("fileRevision", revision), hash(token), verified);
         }
     }
 
@@ -146,7 +162,9 @@ final class ShortCaseOffline {
     }
 
     private void require(Grant expected, String token) throws Exception {
-        if (expected == null || !current(token).scope.equals(expected.scope)) throw new IOException("Book approval changed");
+        Grant active = current(token);
+        if (expected == null || active.revision != expected.revision || !active.scope.equals(expected.scope))
+            throw new IOException("Book approval changed");
     }
 
     interface Progress { void transferred(long read, long total); }

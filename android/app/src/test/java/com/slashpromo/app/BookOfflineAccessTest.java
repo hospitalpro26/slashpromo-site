@@ -73,7 +73,8 @@ public class BookOfflineAccessTest {
             assertTrue(text(reader.root).contains("Downloaded content"));
             assertEquals(0,Transport.requests);
             assertEquals(ACCOUNT,reader.offlineAccount());
-            assertEquals(cache.approval(SESSION).getLong("wall")+OxfordClinicalOffline.VALIDITY,reader.offlineValidUntil());
+            assertEquals(new OxfordClinicalOffline(context,new AccountClient(context),BookEdition.EXAM)
+                    .approval(SESSION).getLong("wall")+OxfordClinicalOffline.VALIDITY,reader.offlineValidUntil());
             controller.pause().stop();assertEquals(0,reader.root.getChildCount());
             controller.restart().start().resume();
             assertTrue(text(reader.root).contains("Downloaded content"));
@@ -86,12 +87,12 @@ public class BookOfflineAccessTest {
         try{assertTrue(text(controller.get().root).contains("Downloaded content"));assertEquals(0,Transport.requests);}
         finally{controller.pause().stop().destroy();}
     }
-    @Test public void unvalidatedWifiCanStillRenewWhenTheApprovalServiceIsReachable() throws Exception {
+    @Test public void unvalidatedWifiUsesTheCurrentMasterTicketWithoutAnotherGrant() throws Exception {
         Connection.connected=true;
         ActivityController<Reader> controller=open();Reader reader=controller.get();
         try{
             settle(reader);assertTrue(text(reader.root).contains("Downloaded content"));
-            assertEquals(1,Transport.requests);assertEquals(ACCOUNT,reader.offlineAccount());
+            assertEquals(0,Transport.requests);assertEquals(ACCOUNT,reader.offlineAccount());
         }finally{controller.pause().stop().destroy();}
     }
     @Test public void queuedTransferDoesNotHideAnAlreadyDownloadedBook() throws Exception {
@@ -111,42 +112,41 @@ public class BookOfflineAccessTest {
         try{assertTrue(text(controller.get().root).contains("Pause download"));assertFalse(text(controller.get().root).contains("Downloaded content"));}
         finally{controller.pause().stop().destroy();}
     }
-    @Test public void missingGrantAsksToReconnectWithoutRequestingAnotherOneTimeCode() {
+    @Test public void masterTicketIsSufficientWithoutAnOldBookReceipt() {
         ActivityController<Reader> controller=open();
         try{
             String shown=text(controller.get().root);
-            assertTrue(shown.contains("Connect once"));assertFalse(shown.contains("personal one-time code"));
-            assertFalse(shown.contains("Downloaded content"));assertEquals(0,Transport.requests);
+            assertFalse(shown.contains("Connect once"));assertFalse(shown.contains("personal one-time code"));
+            assertTrue(shown.contains("Downloaded content"));assertEquals(0,Transport.requests);
         }finally{controller.pause().stop().destroy();}
     }
     @Test public void thirtyDayExpiryStillRequiresRenewal() throws Exception {
         grant();ShadowSystemClock.advanceBy(Duration.ofDays(30));
-        ExamAccessTestSupport.grant(context);
         ActivityController<Reader> controller=open();
-        try{assertTrue(text(controller.get().root).contains("Connect once"));assertEquals(0,controller.get().offlineValidUntil());}
+        try{assertTrue(text(controller.get().root).contains("Unlock Exam Preparation"));assertEquals(0,controller.get().offlineValidUntil());}
         finally{controller.pause().stop().destroy();}
     }
     @Test public void anotherSessionCannotReuseAnOfflineGrant() throws Exception {
         grant();Transport.session="c".repeat(64);
-        ExamAccessTestSupport.grant(context,ACCOUNT,Transport.session);
         ActivityController<Reader> controller=open();
-        try{assertTrue(text(controller.get().root).contains("Connect once"));assertEquals("",controller.get().offlineAccount());}
+        try{assertTrue(text(controller.get().root).contains("Unlock Exam Preparation"));assertEquals("",controller.get().offlineAccount());}
         finally{controller.pause().stop().destroy();}
     }
-    @Test public void onlineRevocationStillLocksAndRemovesOfflineGrant() throws Exception {
+    @Test public void onlineRevocationLocksMasterAndPreservesDownloadedBook() throws Exception {
         grant();Connection.connected=Connection.validated=true;Transport.status="revoked";
         ActivityController<Reader> controller=open();Reader reader=controller.get();
         try{
-            settle(reader);assertTrue(text(reader.root).contains("previous approval was revoked"));
-            assertFalse(text(reader.root).contains("Downloaded content"));assertEquals("",reader.offlineAccount());
+            settle(reader);assertTrue(text(reader.root).contains("Unlock Exam Preparation"));
+            assertFalse(ExamAccess.approved(context));
+            assertFalse(text(reader.root).contains("Downloaded content"));assertEquals(ACCOUNT,cache.current(SESSION));
         }finally{controller.pause().stop().destroy();}
     }
-    @Test public void onlineKeyFailureIsVisibleInsteadOfClaimingOfflineReady() throws Exception {
+    @Test public void unavailableLegacyBookKeyDoesNotInvalidateTheMasterGrant() throws Exception {
         Connection.connected=Connection.validated=true;DeviceKey.fail=true;
         ActivityController<Reader> controller=open();Reader reader=controller.get();
         try{
-            settle(reader);assertTrue(text(reader.root).contains("offline access could not be saved"));
-            assertTrue(text(reader.root).contains("Downloaded content"));assertEquals("",reader.offlineAccount());
+            settle(reader);assertFalse(text(reader.root).contains("offline access could not be saved"));
+            assertTrue(text(reader.root).contains("Downloaded content"));assertEquals(ACCOUNT,reader.offlineAccount());
         }finally{controller.pause().stop().destroy();}
     }
     @Test public void backgroundCompletionPersistsGrantWithoutOpeningReader() throws Exception {
@@ -205,11 +205,10 @@ public class BookOfflineAccessTest {
         @Implementation protected String session(){return session;}
         @Implementation protected String deviceId(){return "b".repeat(64);}
         @Implementation protected AccountClient.Result request(String path,JSONObject body,String token)throws Exception {
-            if(BookEdition.EXAM.access.equals(path)) return new AccountClient.Result(200,new JSONObject()
-                .put("status","approved").put("accountId",ACCOUNT).put("revision",1));
+            if(BookEdition.EXAM.access.equals(path)) return new AccountClient.Result(200,ExamAccessTestSupport.approval(ACCOUNT));
             assertEquals(BookEdition.DAVIDSON.access,path);assertEquals(SESSION,token);requests++;
             if(fail)throw new java.io.IOException("Synthetic offline connection");
-            return new AccountClient.Result(200,new JSONObject().put("status",status).put("accountId",ACCOUNT).put("revision",revision));
+            return new AccountClient.Result(200,ExamAccessTestSupport.approval(ACCOUNT).put("status",status).put("revision",revision));
         }
     }
     @Implements(value=OxfordClinicalOffline.class,isInAndroidSdk=false)

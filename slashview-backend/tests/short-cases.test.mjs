@@ -8,7 +8,7 @@ import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {setup,call,worker} from './account-fixture.mjs';
 
-const ownerApi='/v1/owner/short-cases', readerApi='/v1/short-cases';
+const ownerApi='/v1/owner/exam-preparation', readerApi='/v1/short-cases', request='/v1/exam-preparation/request';
 const chapter=readerApi+'/content/cardiovascular.html';
 const others=['general-examination','respiratory','abdomen','haematology','endocrinology','nephrology','neurology','rheumatology',
  'eye','dermatology','miscellaneous','data-interpretation','imaging','ecg-foundations','ecg-tracings','pictures','instruments',
@@ -26,17 +26,17 @@ const others=['general-examination','respiratory','abdomen','haematology','endoc
  'system-bedside-instruments'];
 const pathFor=id=>readerApi+'/content/'+id+'.html';
 
-test('an account-bound code must be redeemed and separately approved before any private bytes are returned',async t=>{
+test('an account-bound exam code must be redeemed before any short-case bytes are returned',async t=>{
  const {db,env,member}=setup();
  t.after(()=>db.close());
  const owner=await member('owner@example.test');
- const first=await member('first@example.test');
- const second=await member('second@example.test');
+ const first=await member('first@example.test',{google:true});
+ const second=await member('second@example.test',{google:true});
  const change=(action,revision,auth=owner.auth)=>call(env,ownerApi+'/'+action,{accountId:first.id,expectedRevision:revision},auth);
- const redeem=(code,auth)=>call(env,readerApi+'/request',{code},auth);
+ const redeem=(code,auth)=>call(env,request,{code},auth);
  assert.equal((await call(env,chapter)).status,401);
  for (const id of others) assert.equal((await call(env,pathFor(id))).status,401);
- assert.equal((await call(env,chapter,undefined,owner.auth)).status,403);
+ assert.equal((await call(env,chapter,undefined,owner.auth)).status,503);
  assert.equal((await call(env,readerApi+'/access',undefined,first.auth)).body.status,'locked');
  assert.equal((await call(env,ownerApi,undefined,first.auth)).status,403);
  assert.equal((await change('issue',0,first.auth)).status,403);
@@ -48,14 +48,10 @@ test('an account-bound code must be redeemed and separately approved before any 
  assert.equal((await change('approve',1)).status,409);
  assert.equal((await redeem(issued.code,second.auth)).status,403);
  assert.equal((await call(env,chapter,undefined,first.auth)).status,403);
- assert.equal((await redeem(issued.code,first.auth)).body.status,'pending');
- assert.equal((await redeem(issued.code,first.auth)).body.revision,2);
- assert.equal(db.prepare('SELECT code_hash FROM short_case_access WHERE account_id=?').get(first.id).code_hash,null);
- const listed=await call(env,ownerApi+'?status=pending',undefined,owner.auth);
- assert.deepEqual(listed.body.accounts.map(a=>a.id),[first.id]);
- assert.equal((await call(env,chapter,undefined,first.auth)).status,403);
  for (const id of others) assert.equal((await call(env,pathFor(id),undefined,first.auth)).status,403);
- assert.equal((await change('approve',2)).body.status,'approved');
+ assert.equal((await redeem(issued.code,first.auth)).body.status,'approved');
+ assert.equal((await redeem(issued.code,first.auth)).status,403);
+ assert.equal(db.prepare('SELECT count(*) n FROM short_case_access').get().n,0);
  const granted=(await call(env,readerApi+'/access',undefined,first.auth)).body;
  assert.equal(granted.status,'approved');
  assert.equal(granted.accountId,first.id);
@@ -91,14 +87,14 @@ test('an account-bound code must be redeemed and separately approved before any 
  assert.deepEqual(Buffer.from(await payload.arrayBuffer()),bytes);
  assert.equal((await call(env,chapter,undefined,second.auth)).status,403);
  for (const id of others) assert.equal((await call(env,pathFor(id),undefined,second.auth)).status,403);
- assert.equal((await change('revoke',3)).body.status,'revoked');
+ assert.equal((await change('revoke',2)).body.status,'revoked');
  for (const id of others) assert.equal((await call(env,pathFor(id),undefined,first.auth)).status,403);
  assert.equal((await call(env,chapter,undefined,first.auth)).status,403);
  assert.equal((await redeem(issued.code,first.auth)).status,403);
- const replacement=await change('issue',4);
+ const replacement=await change('issue',3);
  assert.notEqual(replacement.body.code,issued.code);
  assert.equal((await redeem(issued.code,first.auth)).status,403);
- assert.equal((await redeem(replacement.body.code,first.auth)).body.status,'pending');
+ assert.equal((await redeem(replacement.body.code,first.auth)).body.status,'approved');
 });
 
 test('private routes reuse verified installations, membership and owner settings',async t=>{
@@ -111,10 +107,10 @@ test('private routes reuse verified installations, membership and owner settings
  assert.equal((await call(env,ownerApi,undefined,owner.auth)).status,403);
 });
 
-test('the complete private topic index uses the book grant and returns only the staged JSON',async t=>{
+test('the complete private topic index uses the exam grant and returns only the staged JSON',async t=>{
  const {db,env,member}=setup();t.after(()=>db.close());
  const owner=await member('owner@example.test');
- const reader=await member('reader@example.test');
+ const reader=await member('reader@example.test',{google:true});
  const other=await member('other@example.test');
  const route=readerApi+'/topics';
  const ownerChange=(action,expectedRevision)=>call(env,ownerApi+'/'+action,{accountId:reader.id,expectedRevision},owner.auth);
@@ -122,10 +118,8 @@ test('the complete private topic index uses the book grant and returns only the 
  assert.equal((await get()).status,401);
  assert.equal((await get(reader.auth)).status,403);
  const issued=await ownerChange('issue',0);
- const pending=await call(env,readerApi+'/request',{code:issued.body.code},reader.auth);
- assert.equal(pending.body.status,'pending');
  assert.equal((await get(reader.auth)).status,403);
- assert.equal((await ownerChange('approve',pending.body.revision)).body.status,'approved');
+ assert.equal((await call(env,request,{code:issued.body.code},reader.auth)).body.status,'approved');
  assert.equal((await get(reader.auth)).status,503);
 
  const dir=mkdtempSync(join(tmpdir(),'slashview-topic-index-'));
@@ -155,6 +149,6 @@ test('the complete private topic index uses the book grant and returns only the 
  assert.equal((await get({Authorization:reader.auth.Authorization})).status,401);
  assert.equal((await call(env,readerApi+'/content/short-case-topics.json',undefined,reader.auth)).status,404);
  assert.equal((await call(env,route,{},reader.auth)).status,405);
- assert.equal((await ownerChange('revoke',3)).body.status,'revoked');
+ assert.equal((await ownerChange('revoke',2)).body.status,'revoked');
  assert.equal((await get(reader.auth)).status,403);
 });

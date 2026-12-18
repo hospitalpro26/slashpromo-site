@@ -19,7 +19,7 @@ import java.util.Collections;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-/** One independently approved section, with separate, explicit system downloads. */
+/** The exam grant covers all systems. MCQ access can be restricted separately. */
 public final class TipsActivity extends BookApprovalActivity {
     static final String RESUME = "offlineStudy.toacsResume.";
     private ToacsCategory category;
@@ -31,7 +31,7 @@ public final class TipsActivity extends BookApprovalActivity {
         mode=value; category=selected; stationId="";
     }
     void openQuizSource(int station, int page) {
-        if (!allowed()) return;
+        if (!allowed() || !ExamPolicy.allowed(this,"tips-mcqs")) return;
         try {
             JSONObject source = stations().getJSONObject(station-1);
             JSONArray pages = source.getJSONArray("originalPages");
@@ -76,6 +76,11 @@ public final class TipsActivity extends BookApprovalActivity {
     @Override void approved(String account, String token) {
         if (!requireExamAccess()) return;
         if (catalog == null) catalog = new ToacsCatalog(this);
+        if (("mcqs".equals(mode) || "quiz".equals(mode)) && !ExamPolicy.allowed(this,"tips-mcqs")) {
+            systems();
+            message("The owner has restricted MCQs for this account.");
+            return;
+        }
         if ("mcqs".equals(mode)) quiz.menu();
         else if ("quiz".equals(mode) && TipsQuizBank.Set.forCategory(category)!=null)
             quiz.load(TipsQuizBank.Set.forCategory(category),false);
@@ -104,8 +109,9 @@ public final class TipsActivity extends BookApprovalActivity {
         if (!allowed()) return;
         mode = "menu"; category = null; stationId = "";
         screen(book().title);
-        OwnerUi.text(body, "Members need a personal one-time code and owner approval. Approved access covers all systems and is remembered on this device. Download each system for exam practice and original pages offline.", 16, OwnerUi.INK, false);
-        OwnerUi.button(body, "MCQs", true, quiz::menu);
+        OwnerUi.text(body, "Download each system for offline exam practice and original pages.", 16, OwnerUi.INK, false);
+        if (ExamPolicy.allowed(this,"tips-mcqs")) OwnerUi.button(body, "MCQs", true, quiz::menu);
+        else OwnerUi.text(body, "MCQs are restricted for this account.", 15, OwnerUi.MUTED, false);
         OwnerUi.gap(body, 14);
         ToacsPackStore store = new ToacsPackStore(this);
         for (ToacsCategory item : ToacsCategory.values()) {
@@ -141,7 +147,7 @@ public final class TipsActivity extends BookApprovalActivity {
         mode = "system"; stationId = "";
         screen(category.tipsTitle() + " · TOACS at Your Tips");
         TipsQuizBank.Set set=TipsQuizBank.Set.forCategory(category);
-        if (set!=null) OwnerUi.button(body, "MCQs · " + category.tipsTitle(), true, () -> quiz.select(set));
+        if (set!=null && ExamPolicy.allowed(this,"tips-mcqs")) OwnerUi.button(body, "MCQs · " + category.tipsTitle(), true, () -> quiz.select(set));
         OwnerUi.button(body, "Manage this system’s download", false, this::downloads);
         try {
             JSONArray items = stations();
@@ -300,7 +306,7 @@ public final class TipsActivity extends BookApprovalActivity {
 
     @Override void navigateUp() {
         if (approvedSession.isEmpty() || "menu".equals(mode)) { finish(); return; }
-        if ("quiz".equals(mode)) quiz.menu();
+        if ("quiz".equals(mode) && ExamPolicy.allowed(this,"tips-mcqs")) quiz.menu();
         else if ("station".equals(mode)) system(); else systems();
     }
     @Override public void onBackPressed() { navigateUp(); }

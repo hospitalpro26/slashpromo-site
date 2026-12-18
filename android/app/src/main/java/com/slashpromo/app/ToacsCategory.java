@@ -84,6 +84,15 @@ enum ToacsCategory {
 
     boolean isTips() { return name().startsWith("TIPS_"); }
 
+    /** Shared by navigation, background transfers and offline content access. */
+    String examSection() {
+        if (isTips()) return "toacs-tips";
+        if (isTuberculosis()) return "tuberculosis";
+        if (isHepatology()) return "hepatology";
+        if (this == CRITERIA) return "diagnostic-criteria";
+        return isLongCase() ? "clinical-cases" : "fcps-toacs";
+    }
+
     String tipsTitle() { return title.replace("TOACS at Your Tips · ", ""); }
 
     boolean acceptsScenarioImage(String path) {

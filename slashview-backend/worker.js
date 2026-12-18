@@ -792,16 +792,14 @@ export default {
   const ownerMonitor=path==="/v1/owner/smart-monitor";
   const ownerAction=ownerMonitor||["/v1/owner/approve","/v1/owner/devices/reset","/v1/owner/registration-policy"].includes(path);
   const mlcRoute=path==="/v1/mlc/profile"||path==="/v1/owner/mlc"||path.startsWith("/v1/owner/mlc/");
-  const shortCaseRoute=path.startsWith("/v1/short-cases/")||path==="/v1/owner/short-cases"||path.startsWith("/v1/owner/short-cases/");
-  const longCaseRoute=path.startsWith("/v1/long-cases/")||path==="/v1/owner/long-cases"||path.startsWith("/v1/owner/long-cases/");
-  const bookRoute=/^\/v1\/(?:owner\/)?(oxford-clinical|cmdt-2026|davidson-24|toacs-tips|exam-preparation)(?:\/|$)/.exec(path);
+  const bookRoute=/^\/v1\/(?:owner\/)?(exam-preparation|fcps-toacs|clinical-cases|diagnostic-criteria|tuberculosis|hepatology|short-cases|long-cases|oxford-clinical|cmdt-2026|davidson-24|toacs-tips|tips-mcqs)(?:\/|$)/.exec(path);
   const insightsMember=["/v1/insights","/v1/insights/consent","/v1/insights/sync"].includes(path);
   const insightsOwner=["/v1/owner/insights","/v1/owner/insights/members","/v1/owner/insights/member"].includes(path);
   const memberCapture=path==="/v1/me/screenshot-policy";
   const ownerCapture=path==="/v1/owner/screenshot-members"||path==="/v1/owner/screenshot-member";
   const dictionaryOwner=path==="/v1/owner/dictionary/list" || path==="/v1/owner/dictionary/status";
   const dictionaryRoute=dictionaryOwner||path==="/v1/dictionary/misses";
-  if(memberCapture || ownerCapture || dictionaryRoute || insightsMember || insightsOwner || mrcp || monitorAccess || messageRoute || ownerAction || mlcRoute || shortCaseRoute || longCaseRoute || bookRoute || ["/v1/me","/v1/logout","/v1/owner/summary","/v1/owner/screenshot-policy"].includes(path)){
+  if(memberCapture || ownerCapture || dictionaryRoute || insightsMember || insightsOwner || mrcp || monitorAccess || messageRoute || ownerAction || mlcRoute || bookRoute || ["/v1/me","/v1/logout","/v1/owner/summary","/v1/owner/screenshot-policy"].includes(path)){
    const auth=req.headers.get("Authorization")||"";
    if(!/^Bearer [a-f0-9]{64}$/.test(auth))return json({error:"Unauthorized"},401);
    const hash=await digest(auth.slice(7));
@@ -811,7 +809,7 @@ export default {
     const result=await env.DB.prepare("DELETE FROM sessions WHERE token_hash=? AND (persistent=0 OR device_hash=?)").bind(hash,deviceHash).run();
     return result.meta.changes===1?json({message:"Signed out"}):json({error:"Unauthorized"},401);
    }
-   if(!memberCapture && !ownerCapture && !dictionaryRoute && !insightsMember && !insightsOwner && !mrcp && !monitorAccess && !messageRoute && !ownerAction && !mlcRoute && !shortCaseRoute && !longCaseRoute && !bookRoute && path!=="/v1/owner/screenshot-policy" && (!["/v1/me","/v1/owner/summary"].includes(path)||req.method!=="GET"))return json({error:"Not found"},404);
+   if(!memberCapture && !ownerCapture && !dictionaryRoute && !insightsMember && !insightsOwner && !mrcp && !monitorAccess && !messageRoute && !ownerAction && !mlcRoute && !bookRoute && path!=="/v1/owner/screenshot-policy" && (!["/v1/me","/v1/owner/summary"].includes(path)||req.method!=="GET"))return json({error:"Not found"},404);
    const now=Math.floor(Date.now()/1000);
    const account=await env.DB.prepare("SELECT a.id,a.name,a.email,a.status,a.email_verified_at,a.manual_request,a.trial_until,a.paid_until,s.device_hash,s.persistent FROM membership_accounts a JOIN sessions s ON s.account_id=a.id WHERE s.token_hash=? AND ((s.persistent=0 AND s.expires_at>?) OR (s.persistent=1 AND s.device_hash=?)) AND EXISTS(SELECT 1 FROM devices d WHERE d.account_id=a.id AND d.device_hash=s.device_hash)").bind(hash,now,deviceHash).first();
    if(!account||account.status!=="approved"||(!account.manual_request&&!account.email_verified_at))return json({error:"Unauthorized"},401);
@@ -903,18 +901,10 @@ export default {
     const policy=await smartMonitorPolicy(env.DB);
     return json({enabled:policy.enabled,labEnabled:policy.enabled && policy.labEnabled,accountId:account.id});
    }
-   if(shortCaseRoute){
-    if(!verifiedDevice)return json({error:"Verified installation required"},403);
-    return await shortCases(req,env,account,membership==="owner"&&env.REVIEW_ADMIN_ENABLED==="true",{json,readJson,limited,random,digest});
-   }
    if(bookRoute){
-     if(!verifiedDevice)return json({error:"Verified installation required"},403);
-     return await oxfordClinical(req,env,account,membership==="owner"&&env.REVIEW_ADMIN_ENABLED==="true",{json,readJson,limited,random,digest},bookRoute[1]);
-    }
-   if(longCaseRoute){
-     if(!verifiedDevice)return json({error:"Verified installation required"},403);
-     return await longCases(req,env,account,membership==="owner"&&env.REVIEW_ADMIN_ENABLED==="true",{json,readJson,limited,random,digest});
-    }
+    if(!verifiedDevice)return json({error:"Verified installation required"},403);
+    return await oxfordClinical(req,env,account,membership==="owner"&&env.REVIEW_ADMIN_ENABLED==="true",{json,readJson,limited,random,digest,shortCases,longCases},bookRoute[1]);
+   }
    if(mlcRoute){
     if(!verifiedDevice)return json({error:"Verified installation required"},403);
     if(path==="/v1/mlc/profile")return await mlcProfile(req,env,account,membership,device);

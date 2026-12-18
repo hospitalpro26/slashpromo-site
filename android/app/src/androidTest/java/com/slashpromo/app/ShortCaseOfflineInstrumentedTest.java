@@ -40,7 +40,7 @@ public class ShortCaseOfflineInstrumentedTest {
         client = new AccountClient(context);
         client.clearSession();
         client.saveSession(TOKEN);
-        new OxfordClinicalOffline(context,client,BookEdition.EXAM).accept(ACCOUNT,1,TOKEN);
+        ExamDeviceGrant.allow(context, client, ACCOUNT, TOKEN, 0);
         store = new ShortCaseOffline(context, client);
         grant = store.accept(ACCOUNT, 3, TOKEN);
     }
@@ -112,12 +112,22 @@ public class ShortCaseOfflineInstrumentedTest {
         try { store.current(client.session()); fail(); } catch (Exception expected) { }
         try { read(); fail(); } catch (IOException expected) { }
         client.saveSession(TOKEN);
-        new OxfordClinicalOffline(context,client,BookEdition.EXAM).accept(ACCOUNT,1,TOKEN);
-        ShortCaseOffline.Grant changed = store.accept(ACCOUNT, 6, TOKEN);
-        assertFalse(store.saved(changed, SYSTEM));
-        try { read(); fail(); } catch (IOException expected) { }
+        ExamDeviceGrant.allow(context, client, ACCOUNT, TOKEN, 0);
+        ShortCaseOffline.Grant changed = store.accept(ACCOUNT, 1, TOKEN);
+        assertTrue(store.saved(changed, SYSTEM));
+        assertEquals(grant.scope, changed.scope);
+        try { read(); fail("Old reader grant must expire on revision change"); } catch (IOException expected) { }
         grant = changed;
-        save(bytes, digest(bytes));
+        assertArrayEquals(bytes, read());
+        ExamDeviceGrant.allow(context, client, ACCOUNT, TOKEN, 1, "short-cases");
+        assertTrue(ExamAccess.approved(context));
+        assertTrue(ExamPolicy.allowed(context, "long-cases"));
+        try { read(); fail("Section block must prevent offline reads"); } catch (IOException expected) { }
+        assertTrue(store.saved(grant, SYSTEM));
+        ExamDeviceGrant.allow(context, client, ACCOUNT, TOKEN, 2);
+        assertArrayEquals(bytes, read());
+        ExamAccess.revoke(context);
+        try { read(); fail("Revoking exam access must lock saved chapters"); } catch (IOException expected) { }
         store.revoke();
         try { read(); fail(); } catch (IOException expected) { }
         assertFalse(store.saved(grant, SYSTEM));
@@ -226,7 +236,7 @@ public class ShortCaseOfflineInstrumentedTest {
             }
             try (ActivityScenario<ExamAccessActivity> exam = ActivityScenario.launch(ExamAccessActivity.class)) {
                 exam.onActivity(activity -> {
-                    assertNotNull(find(activity.root, "Register or sign in"));
+                    assertNotNull(find(activity.root, "Continue with Google"));
                     assertNull(findInput(activity.body));
                     assertFalse(activity.isFinishing());
                 });

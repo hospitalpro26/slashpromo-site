@@ -148,6 +148,21 @@ public class TipsPackTest {
         assertStillInstalled(store, good);
     }
 
+    @Test public void ownerCanBlockAndRestoreSavedTipsWithoutASecondCode() throws Exception {
+        android.content.Context context = RuntimeEnvironment.getApplication();
+        Map<String, byte[]> good = files(pdf(2));
+        ToacsPackStore store = installed(good);
+        ExamAccessTestSupport.restrict(context, "toacs-tips");
+        assertTrue(ExamAccess.approved(context));
+        assertThrows(IOException.class, () -> store.openStations(category));
+        assertThrows(IOException.class, () -> store.originalPdfFile(category, PDF_PATH));
+        assertTrue(store.hasInstalledFiles(category));
+        ExamAccessTestSupport.grant(context, BookOfflineAccessTest.ACCOUNT, BookOfflineAccessTest.SESSION,
+                ExamAccessTestSupport.policy(2, false, false, "tips-mcqs"));
+        assertStillInstalled(store, good);
+        assertFalse(ExamPolicy.allowed(context, "tips-mcqs"));
+    }
+
     @Test public void logoutOrAnotherSessionCannotReadTheSavedPack() throws Exception {
         Map<String, byte[]> good = files(pdf(2));
         ToacsPackStore store = installed(good);

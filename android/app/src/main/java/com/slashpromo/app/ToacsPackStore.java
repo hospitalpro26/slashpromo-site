@@ -26,13 +26,13 @@ final class ToacsPackStore {
         this.root = root;
     }
 
-    private void requireReadAccess() throws IOException {
-        if (context == null) throw new IOException("Exam Preparation account approval is required");
-        ExamAccess.requireApproved(context);
+    static void requireSection(Context context, ToacsCategory category) throws IOException {
+        if (context == null || category == null || !ExamPolicy.allowed(context, category.examSection()))
+            throw new IOException("Exam Preparation access is required for this section.");
     }
 
-    void requireInstallAccess() throws IOException {
-        if (context != null) ExamAccess.requireApproved(context);
+    void requireInstallAccess(ToacsCategory category) throws IOException {
+        if (context != null) requireSection(context, category);
     }
 
     org.json.JSONObject readInstalledManifest(ToacsCategory category) {
@@ -155,13 +155,13 @@ final class ToacsPackStore {
     }
 
     File originalPdfFile(ToacsCategory category, String relativePath) throws IOException {
-        requireReadAccess();
+        requireSection(context, category);
         if (!category.acceptsOriginalPdf(relativePath)) throw new IOException("Invalid original PDF path");
         return installedFile(category, relativePath);
     }
 
     private InputStream openInstalledFile(ToacsCategory category, String relativePath) throws IOException {
-        requireReadAccess();
+        requireSection(context, category);
         return new FileInputStream(installedFile(category, relativePath));
     }
 

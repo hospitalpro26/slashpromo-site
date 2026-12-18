@@ -39,7 +39,7 @@ public class OxfordClinicalReaderInstrumentedTest {
     private static final String ACCOUNT="01112222333344445555666677778888";
     private static final String TOKEN="1999888877776666555544443333222211112222333344445555666677778888";
     private static final String MARKER="Synthetic Oxford asthma reference marker";
-    @Test public void privateSourcePageAndRecallWorkOfflineWithSeparateApproval()throws Exception{
+    @Test public void privateSourceAndRecallUseExamAccessAndRespectTheOxfordBan()throws Exception{
         Context context=InstrumentationRegistry.getInstrumentation().getTargetContext();
         PDFBoxResourceLoader.init(context);
         AccountClient client=new AccountClient(context);
@@ -48,15 +48,11 @@ public class OxfordClinicalReaderInstrumentedTest {
         File file=new File(directory,ACCOUNT+"-eleventh-edition.pdf");
         File deck=new File(directory,ACCOUNT+"-topic-study.zip");
         int airplane=Settings.Global.getInt(context.getContentResolver(),Settings.Global.AIRPLANE_MODE_ON,0);
-        OxfordClinicalOffline offline=new OxfordClinicalOffline(context,client);
         try{
             ShortCaseOfflineInstrumentedTest.shell("cmd connectivity airplane-mode enable");
             ShortCaseOfflineInstrumentedTest.awaitAirplaneNetworkShutdown((ConnectivityManager)context.getSystemService(Context.CONNECTIVITY_SERVICE));
             client.saveSession(TOKEN);
-            new OxfordClinicalOffline(context,client,BookEdition.EXAM).accept(ACCOUNT,1,TOKEN);
-            new LongCaseOffline(context,client).accept(ACCOUNT,3,TOKEN);
-            try{offline.current(TOKEN);fail("Long Cases approval must not unlock Oxford");}catch(Exception expected){}
-            offline.accept(ACCOUNT,3,TOKEN);
+            ExamDeviceGrant.allow(context,client,ACCOUNT,TOKEN,0);
             createDeck(context,deck);
             if (file.exists()) assertTrue(file.delete());
             try(ActivityScenario<OxfordClinicalActivity> onlyDeck=ActivityScenario.launch(OxfordClinicalActivity.class)){
@@ -80,6 +76,17 @@ public class OxfordClinicalReaderInstrumentedTest {
             assertTrue(OxfordClinicalPdf.readPage(file,160).contains(MARKER));
             OxfordClinicalPdf.SearchResult matches=OxfordClinicalPdf.search(file,152,195,OxfordClinicalIndex.normal(MARKER),()->false);
             assertEquals(1,matches.total);assertEquals(Integer.valueOf(160),matches.pages.get(0));
+            ExamDeviceGrant.allow(context,client,ACCOUNT,TOKEN,1,BookEdition.OXFORD.slug);
+            assertTrue(ExamPolicy.allowed(context,"long-cases",ACCOUNT));
+            try(ActivityScenario<OxfordClinicalActivity> locked=ActivityScenario.launch(OxfordClinicalActivity.class)){
+                await(locked,"Check section access");
+                locked.onActivity(a->{
+                    assertNull(findField(a.body));assertNull(find(a.body,"Chest medicine"));
+                    assertNull(find(a.body,"Search topics or the entire book"));assertFalse(hasImage(a.body));
+                });
+            }
+            assertTrue(file.isFile());assertTrue(deck.isFile());
+            ExamDeviceGrant.allow(context,client,ACCOUNT,TOKEN,2);
             try(ActivityScenario<OxfordClinicalActivity> reader=ActivityScenario.launch(OxfordClinicalActivity.class)){
                 await(reader,"Chest medicine");
                 tap(reader,"Chest medicine");
@@ -104,8 +111,9 @@ public class OxfordClinicalReaderInstrumentedTest {
                 tap(reader,"Enlarged print");
                 await(reader,"Synthetic Oxford coeliac reference marker");
             }
-            offline.revoke();
-            try{offline.current(TOKEN);fail("Revoked book approval must not open");}catch(Exception expected){}
+            ExamDeviceGrant.allow(context,client,ACCOUNT,TOKEN,3,BookEdition.OXFORD.slug);
+            assertFalse(ExamPolicy.allowed(context,BookEdition.OXFORD.slug,ACCOUNT));
+            assertTrue(file.isFile());assertTrue(deck.isFile());
         }finally{
             client.clearSession();if(deck.exists())assertTrue(deck.delete());if(file.exists())assertTrue(file.delete());
             if(airplane==0)ShortCaseOfflineInstrumentedTest.shell("cmd connectivity airplane-mode disable");

@@ -14,9 +14,37 @@ const otherEditions=[
  ['long-cases','long_case_access']
 ];
 
-test('Exam Preparation requires a personal code followed by owner approval and consumes the code',async t=>{
+const policyApi=ownerEndpoint+'/policy';
+const defaults={blocked:[],copyMcq:false,whatsappMcq:false,revision:0};
+const modern=reader=>({...reader.auth,'X-Slashview-Exam':'2'});
+const slugs=['fcps-toacs','clinical-cases','diagnostic-criteria','tuberculosis','hepatology','tips-mcqs',...otherEditions.map(([slug])=>slug)];
+
+test('Google registration is required before an owner can issue or approve an exam code',async t=>{
  const {db,env,member}=setup();t.after(()=>db.close());
- const owner=await member('owner@example.test'),reader=await member('reader@example.test'),other=await member('other@example.test');
+ const owner=await member('owner@example.test'),reader=await member('reader@example.test');
+ const action=(op,expectedRevision)=>call(env,ownerEndpoint+'/'+op,{accountId:reader.id,expectedRevision},owner.auth);
+ const access=()=>call(env,endpoint+'/access',undefined,modern(reader));
+ assert.equal((await access()).body.status,'google_required');
+ assert.equal((await action('issue',0)).status,409);
+ db.prepare("INSERT INTO exam_preparation_access(account_id,status,revision,updated_at,updated_by) VALUES (?,'pending',2,'now',?)").run(reader.id,owner.id);
+ assert.equal((await action('approve',2)).status,409);
+ assert.equal((await call(env,endpoint+'/request',{code:'a'.repeat(32)},modern(reader))).body.status,'google_required');
+ const rows=(await call(env,ownerEndpoint+'?status=pending',undefined,owner.auth)).body.accounts;
+ assert.equal(rows.length,1);assert.equal(rows[0].id,reader.id);
+ assert.equal(rows[0].googleLinked,false);assert.deepEqual(rows[0].policy,defaults);
+ db.prepare('INSERT INTO google_identities(subject,account_id) VALUES (?,?)').run('registered',reader.id);
+ assert.equal((await access()).body.status,'pending');
+ assert.equal((await action('approve',2)).body.status,'approved');
+ assert.equal((await access()).body.status,'approved');
+ db.prepare('DELETE FROM google_identities WHERE account_id=?').run(reader.id);
+ assert.equal((await access()).body.status,'google_required');
+ assert.equal((await call(env,'/v1/long-cases/study/respiratory',undefined,reader.auth)).status,403);
+ assert.equal((await action('revoke',3)).body.status,'revoked');
+});
+
+test('One account-bound code opens all exam sections once, with no secondary code or approval',async t=>{
+ const {db,env,member}=setup();t.after(()=>db.close());
+ const owner=await member('owner@example.test'),reader=await member('reader@example.test',{google:true}),other=await member('other@example.test',{google:true});
  const access=auth=>call(env,endpoint+'/access',undefined,auth);
  const action=(op,expectedRevision,auth=owner.auth)=>call(env,ownerEndpoint+'/'+op,{accountId:reader.id,expectedRevision},auth);
  const redeem=(code,auth=reader.auth)=>call(env,endpoint+'/request',{code},auth);
@@ -33,43 +61,42 @@ test('Exam Preparation requires a personal code followed by owner approval and c
  assert.equal((await access(reader.auth)).body.status,'issued');
  assert.equal((await action('approve',1)).status,409);
  assert.equal((await redeem(code,other.auth)).status,403);
- assert.equal((await redeem(code)).body.status,'pending');
+ assert.equal((await redeem('invalid')).status,400);
+ const race=await Promise.all([redeem(code),redeem(code)]);
+ assert.deepEqual(race.map(r=>r.status).sort(),[200,403]);
  assert.equal(db.prepare('SELECT code_hash FROM exam_preparation_access WHERE account_id=?').get(reader.id).code_hash,null);
- assert.equal((await access(reader.auth)).body.status,'pending');
- assert.equal((await redeem(code)).body.revision,2);
- assert.equal((await call(env,ownerEndpoint+'?status=pending',undefined,owner.auth)).body.accounts[0].id,reader.id);
- assert.equal((await action('approve',1)).status,409);
- assert.equal((await action('approve',2)).body.status,'approved');
  const approved=await access(reader.auth);
- assert.equal(approved.body.accountId,reader.id);
- assert.equal(approved.body.revision,3);
+ assert.deepEqual(approved.body,{accountId:reader.id,status:'approved',googleLinked:true,revision:2,policy:defaults});
+ assert.deepEqual(race.find(r=>r.status===200).body,approved.body);
  assert.equal((await access(other.auth)).body.status,'locked');
- assert.equal((await action('revoke',2)).status,409);
- assert.equal((await action('revoke',3)).body.status,'revoked');
+ for(const slug of slugs)assert.deepEqual((await call(env,'/v1/'+slug+'/access',undefined,reader.auth)).body,approved.body,slug);
+ assert.equal((await action('revoke',1)).status,409);
+ assert.equal((await action('revoke',2)).body.status,'revoked');
  assert.equal((await access(reader.auth)).body.status,'revoked');
  assert.equal((await redeem(code)).status,403);
- const replacement=(await action('issue',4)).body.code;
+ const replacement=(await action('issue',3)).body.code;
  assert.notEqual(replacement,code);
  assert.equal((await redeem(code)).status,403);
- assert.equal((await redeem(replacement)).body.status,'pending');
+ assert.equal((await redeem(replacement)).body.status,'approved');
 });
 
-test('Exam codes and every existing book code remain independent in both directions',async t=>{
+test('Old book grants and code endpoints cannot bypass the exam gate or mutate it',async t=>{
  const {db,env,member}=setup();t.after(()=>db.close());
- const owner=await member('owner@example.test'),reader=await member('reader@example.test');
- const issue=slug=>call(env,'/v1/owner/'+slug+'/issue',{accountId:reader.id,expectedRevision:0},owner.auth);
- const examCode=(await issue('exam-preparation')).body.code;
- for(const [slug] of otherEditions){
-  const response=await issue(slug);
-  assert.equal(response.status,200,slug);
-  assert.equal((await call(env,endpoint+'/request',{code:response.body.code},reader.auth)).status,403,slug);
-  assert.equal((await call(env,'/v1/'+slug+'/request',{code:examCode},reader.auth)).status,403,slug);
-  assert.equal((await call(env,'/v1/'+slug+'/access',undefined,reader.auth)).body.status,'issued',slug);
+ const owner=await member('owner@example.test'),reader=await member('reader@example.test',{google:true});
+ const target={accountId:reader.id,expectedRevision:0};
+ for(const [slug,table] of otherEditions){
+  db.prepare('INSERT INTO '+table+"(account_id,status,revision,updated_at,updated_by) VALUES (?,'approved',1,'now',?)").run(reader.id,owner.id);
+  assert.equal((await call(env,'/v1/'+slug+'/access',undefined,reader.auth)).body.status,'locked',slug);
+  for(const op of ['issue','approve','revoke']){
+   assert.equal((await call(env,'/v1/owner/'+slug+'/'+op,target,owner.auth)).status,410,slug);
+   assert.equal((await call(env,'/v1/owner/'+slug+'/'+op,target,reader.auth)).status,403,slug);
+  }
+  assert.equal((await call(env,'/v1/'+slug+'/request',{code:'a'.repeat(32)},reader.auth)).status,410,slug);
+  assert.equal(db.prepare('SELECT status FROM '+table+' WHERE account_id=?').get(reader.id).status,'approved');
  }
- assert.equal((await call(env,endpoint+'/request',{code:examCode},reader.auth)).body.status,'pending');
- assert.equal((await call(env,ownerEndpoint+'/approve',{accountId:reader.id,expectedRevision:2},owner.auth)).body.status,'approved');
- for(const [slug] of otherEditions)
-  assert.equal((await call(env,'/v1/'+slug+'/access',undefined,reader.auth)).body.status,'issued',slug);
+ for(const path of ['long-cases/study/respiratory','short-cases/topics','cmdt-2026/mcqs/cardiovascular/v1','oxford-clinical/download/study/0'])
+  assert.equal((await call(env,'/v1/'+path,undefined,reader.auth)).status,403,path);
+ assert.equal(db.prepare('SELECT count(*) AS n FROM exam_preparation_access').get().n,0);
 });
 
 test('Exam access and requests require an active approved account and its registered installation',async t=>{
@@ -115,18 +142,100 @@ test('Exam owner bypass requires the verified owner identity and preserves exist
  assert.equal((await call(env,endpoint+'/access',undefined,owner.auth)).status,403);
 });
 
-test('Exam migration is additive and existing book approvals work without an Exam grant',async t=>{
+test('Migration preserves existing approvals and explicit section bans until the owner restores them',async t=>{
  const {db,env,member}=setup();t.after(()=>db.close());
- const owner=await member('owner@example.test'),reader=await member('reader@example.test');
- for(const [slug] of otherEditions){
-  const api='/v1/owner/'+slug;
-  const code=(await call(env,api+'/issue',{accountId:reader.id,expectedRevision:0},owner.auth)).body.code;
-  assert.equal((await call(env,'/v1/'+slug+'/request',{code},reader.auth)).body.status,'pending');
-  assert.equal((await call(env,api+'/approve',{accountId:reader.id,expectedRevision:2},owner.auth)).body.status,'approved');
+ const owner=await member('owner@example.test'),reader=await member('reader@example.test',{google:true});
+ db.prepare("INSERT INTO exam_preparation_access(account_id,status,revision,updated_at,updated_by) VALUES (?,'approved',7,'now',?)").run(reader.id,owner.id);
+ for(const [,table] of otherEditions)
+  db.prepare('INSERT INTO '+table+"(account_id,status,revision,updated_at,updated_by) VALUES (?,'revoked',4,'now',?)").run(reader.id,owner.id);
+ const migration=readFileSync(new URL('migrations/0029_exam_member_policy.sql',root),'utf8');
+ db.exec(migration);
+ const read=(slug,auth=modern(reader))=>call(env,'/v1/'+slug+'/access',undefined,auth);
+ const original=await read('exam-preparation');
+ assert.equal(original.body.revision,7);assert.equal(original.body.status,'approved');
+ assert.deepEqual(original.body.policy.blocked.sort(),otherEditions.map(([slug])=>slug).sort());
+ for(const [slug] of otherEditions)assert.equal((await read(slug)).body.status,'blocked',slug);
+ assert.equal((await read('tips-mcqs')).body.status,'blocked');
+ assert.equal((await read('clinical-cases')).body.status,'approved');
+ assert.equal((await read('exam-preparation',reader.auth)).body.status,'blocked');
+ const restore=await call(env,policyApi,{accountId:reader.id,expectedRevision:0,blocked:[],copyMcq:false,whatsappMcq:false},owner.auth);
+ assert.deepEqual(restore.body.policy,{...defaults,revision:1});
+ db.exec(migration);
+ for(const [slug,table] of otherEditions){
+  assert.equal((await read(slug)).body.status,'approved',slug);
+  assert.equal(db.prepare('SELECT status FROM '+table+' WHERE account_id=?').get(reader.id).status,'revoked');
  }
- db.exec(readFileSync(new URL('migrations/0024_exam_preparation_access.sql',root),'utf8'));
- assert.equal((await call(env,endpoint+'/access',undefined,reader.auth)).body.status,'locked');
- assert.equal(db.prepare('SELECT count(*) AS n FROM exam_preparation_access').get().n,0);
- for(const [slug] of otherEditions)
-  assert.equal((await call(env,'/v1/'+slug+'/access',undefined,reader.auth)).body.status,'approved',slug);
+ assert.equal((await read('exam-preparation',reader.auth)).body.status,'approved');
+});
+
+test('Only verified owners may save complete, valid policies, with independent conflict detection',async t=>{
+ const {db,env,member}=setup();t.after(()=>db.close());
+ const owner=await member('owner@example.test'),reader=await member('reader@example.test',{google:true});
+ const target={accountId:reader.id,expectedRevision:0,blocked:['cmdt-2026'],copyMcq:true,whatsappMcq:false};
+ const save=(partial={},auth=owner.auth)=>call(env,policyApi,{...target,...partial},auth);
+ assert.equal((await save({},{})).status,401);
+ assert.equal((await save({},{Authorization:owner.auth.Authorization})).status,401);
+ assert.equal((await save({},reader.auth)).status,403);
+ assert.equal((await save({accountId:owner.id})).status,403);
+ env.REVIEW_ADMIN_ENABLED='false';assert.equal((await save()).status,403);env.REVIEW_ADMIN_ENABLED='true';
+ assert.equal((await save({accountId:'a'.repeat(32)})).status,409);
+ for(const invalid of [{blocked:'all'},{blocked:['cmdt-2026','cmdt-2026']},{blocked:['exam-preparation']},
+    {blocked:['constructor']},{copyMcq:1},{whatsappMcq:null},{expectedRevision:-1},{expectedRevision:'0'},{unexpected:true}])
+  assert.equal((await save(invalid)).status,400,JSON.stringify(invalid));
+ const race=await Promise.all([save(),save()]);
+ assert.deepEqual(race.map(r=>r.status).sort(),[200,409]);
+ const first={blocked:['cmdt-2026'],copyMcq:true,whatsappMcq:false,revision:1};
+ assert.deepEqual(race.find(r=>r.status===200).body.policy,first);
+ const rows=(await call(env,ownerEndpoint+'?q=reader',undefined,owner.auth)).body.accounts;
+ assert.equal(rows.length,1);assert.equal(rows[0].googleLinked,true);assert.equal(rows[0].revision,0);
+ assert.deepEqual(rows[0].policy,first);assert.equal(rows[0].self,false);
+ const self=(await call(env,ownerEndpoint+'?status=approved',undefined,owner.auth)).body.accounts[0];
+ assert.equal(self.self,true);assert.equal(self.status,'approved');
+ assert.deepEqual(self.policy,{...defaults,copyMcq:true,whatsappMcq:true});
+ assert.equal((await save({expectedRevision:2})).status,409);
+ assert.equal((await save({expectedRevision:1,blocked:slugs})).body.policy.revision,2);
+ assert.equal((await save({expectedRevision:1})).status,409);
+ assert.deepEqual((await call(env,endpoint+'/access',undefined,modern(reader))).body.policy.blocked,slugs);
+});
+
+test('Section bans and copy or WhatsApp settings are independent, scoped to the member and survive code rotation',async t=>{
+ const {db,env,member}=setup();t.after(()=>db.close());
+ const owner=await member('owner@example.test'),reader=await member('reader@example.test',{google:true}),other=await member('other@example.test',{google:true});
+ const save=(expectedRevision,blocked,copyMcq,whatsappMcq)=>call(env,policyApi,{accountId:reader.id,expectedRevision,blocked,copyMcq,whatsappMcq},owner.auth);
+ const action=(op,expectedRevision)=>call(env,ownerEndpoint+'/'+op,{accountId:reader.id,expectedRevision},owner.auth);
+ const access=(slug,auth=modern(reader))=>call(env,'/v1/'+slug+'/access',undefined,auth);
+ const initial=await save(0,['tips-mcqs','long-cases','cmdt-2026','short-cases'],true,false);
+ const issue=await action('issue',0);
+ const redeem=auth=>call(env,endpoint+'/request',{code:issue.body.code},auth);
+ assert.equal((await redeem(reader.auth)).status,403);
+ assert.equal((await access('exam-preparation')).body.status,'issued');
+ assert.deepEqual((await redeem(modern(reader))).body.policy,initial.body.policy);
+ for(const version of [undefined,'1','3']){
+  const auth=version?{...reader.auth,'X-Slashview-Exam':version}:reader.auth;
+  const result=await access('exam-preparation',auth);
+  assert.equal(result.body.status,'blocked');assert.equal(result.body.accountId,undefined);
+ }
+ assert.equal((await access('exam-preparation')).body.status,'approved');
+ assert.equal((await access('tips-mcqs')).body.status,'blocked');
+ assert.equal((await access('toacs-tips')).body.status,'approved');
+ assert.equal((await access('toacs-tips',reader.auth)).body.status,'blocked');
+ assert.equal((await access('oxford-clinical')).body.status,'approved');
+ for(const path of ['long-cases/study/respiratory','short-cases/topics','short-cases/content/cardiovascular.html',
+    'cmdt-2026/mcqs/cardiovascular/v1','cmdt-2026/download/study/0']){
+  const refused=await call(env,'/v1/'+path,undefined,modern(reader));
+  assert.equal(refused.status,403,path);assert.equal(refused.body.status,'blocked',path);
+ }
+ const second=await save(1,['toacs-tips'],false,true);
+ assert.deepEqual(second.body.policy,{blocked:['toacs-tips'],copyMcq:false,whatsappMcq:true,revision:2});
+ assert.equal((await access('tips-mcqs')).body.status,'blocked');
+ assert.equal((await access('cmdt-2026')).body.status,'approved');
+ assert.deepEqual((await access('exam-preparation',other.auth)).body.policy,defaults);
+ assert.equal((await access('exam-preparation')).body.revision,2);
+ assert.equal((await action('revoke',2)).body.status,'revoked');
+ const replacement=await action('issue',3);
+ const restored=await call(env,endpoint+'/request',{code:replacement.body.code},modern(reader));
+ assert.deepEqual(restored.body.policy,second.body.policy);
+ assert.equal((await save(2,[],false,false)).status,200);
+ assert.deepEqual((await access('tips-mcqs')).body.policy,{...defaults,revision:3});
+ assert.equal((await access('exam-preparation',reader.auth)).body.status,'approved');
 });
