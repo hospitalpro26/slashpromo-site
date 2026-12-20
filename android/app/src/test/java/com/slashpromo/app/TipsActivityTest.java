@@ -312,7 +312,12 @@ public class TipsActivityTest {
         text(root(),"Continue next station").performClick();
         assertNotNull(text(root(),"Synthetic quiz question 2"));
         View staleStar=text(root(),"☆ Mark important");
-        ExamAccessTestSupport.restrict(activity,"tips-mcqs");
+        // grant() installed policy revision 2. A later owner restriction must have a newer revision.
+        ExamAccessTestSupport.grant(activity,BookOfflineAccessTest.ACCOUNT,BookOfflineAccessTest.SESSION,
+                ExamAccessTestSupport.policy(3,false,false,"tips-mcqs"));
+        assertTrue(ExamAccess.approved(activity));
+        assertFalse("The synthetic MCQ restriction must be effective before testing the stale callback",
+                ExamPolicy.allowed(activity,"tips-mcqs",BookOfflineAccessTest.ACCOUNT));
         staleStar.performClick();
         assertFalse(activity.getSharedPreferences(set.key(BookOfflineAccessTest.ACCOUNT),0).getBoolean("m1",false));
         practice.summary();assertNull(text(root(),"Synthetic quiz question 2"));
