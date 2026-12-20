@@ -12,7 +12,8 @@ import java.net.URI;
 import java.nio.charset.StandardCharsets;
 import java.util.HashSet;
 
-final class CmdtMcqBank {
+final class CmdtMcqBank implements McqReviewState.Bank {
+    static final int SET_SIZE=25;
     static final String PATH="/v1/cmdt-2026/mcqs/cardiovascular/v1";
     enum Subject {
         CARDIO("cardiovascular","Cardiovascular medicine","Cardiovascular","cardio",3,313,482),
@@ -81,6 +82,11 @@ final class CmdtMcqBank {
     }
     JSONObject set(int which){return sets.optJSONObject(which);}
     JSONObject question(int at){return set(at/25).optJSONArray("items").optJSONObject(at%25);}
+    @Override public int count(){return sets.length()*SET_SIZE;}
+    @Override public int groupCount(){return sets.length();}
+    @Override public int group(int question){return question/SET_SIZE;}
+    @Override public int answer(int question){return question(question).optInt("answer",-1);}
+    @Override public int optionCount(int question){return question(question).optJSONArray("options").length();}
     private static AtomicFile file(Context c,String account,Subject subject) throws IOException {
         if(!account.matches("[a-f0-9]{32}"))throw new IOException("Account required");
         File dir=new File(c.getNoBackupFilesDir(),"cmdt-question-banks");
