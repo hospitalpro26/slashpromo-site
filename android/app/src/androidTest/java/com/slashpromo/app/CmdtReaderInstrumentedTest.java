@@ -97,46 +97,51 @@ public class CmdtReaderInstrumentedTest {
             }
             ExamDeviceGrant.allowTreatment(context,client,ACCOUNT,TOKEN,6,true,true);
             try(ActivityScenario<CmdtActivity> app=ActivityScenario.launch(CmdtActivity.class)){
-                app.onActivity(a->a.getPreferences(0).edit().remove("cmdt."+ACCOUNT+".mcq.cardio.v1.answer.0").apply());
-                tap(app,"Cardiovascular MCQs");tap(app,"Synthetic set 1");await(app,"Synthetic item 1");
+                app.onActivity(a->{
+                    android.content.SharedPreferences.Editor reset=a.getPreferences(0).edit();
+                    for(String key:a.getPreferences(0).getAll().keySet())
+                        if(key.startsWith("cmdt."+ACCOUNT+".mcq."))reset.remove(key);
+                    reset.apply();
+                });
+                tap(app,"Cardiovascular MCQs");tap(app,"Synthetic set 1");tap(app,"Start all questions");await(app,"Synthetic item 1");
                 app.onActivity(a->assertNull(find(a.body,"Synthetic explanation")));
                 tap(app,"B. Two");await(app,"Correct · B. Two");await(app,"Synthetic explanation");
                 tap(app,"Next question");await(app,"Synthetic item 2");app.onActivity(CmdtActivity::onBackPressed);
-                await(app,"1 of 25 answered · 1 correct");tap(app,"Resume · Question 2");tap(app,"Previous question");
-                await(app,"Correct · B. Two");app.onActivity(CmdtActivity::onBackPressed);app.onActivity(CmdtActivity::onBackPressed);
-                tap(app,"Pulmonology MCQs");tap(app,"Synthetic set 1");await(app,"Respiratory item 1");
+                await(app,"1 of 25 answered");await(app,"1 correct");tap(app,"Continue all questions");tap(app,"Previous question");
+                await(app,"Correct · B. Two");app.onActivity(CmdtActivity::onBackPressed);app.onActivity(CmdtActivity::onBackPressed);app.onActivity(CmdtActivity::onBackPressed);
+                tap(app,"Pulmonology MCQs");tap(app,"Synthetic set 1");tap(app,"Start all questions");await(app,"Respiratory item 1");
                 app.onActivity(a->assertNull(find(a.body,"Synthetic explanation")));
                 app.recreate();await(app,"Respiratory item 1");
-                app.onActivity(CmdtActivity::onBackPressed);app.onActivity(CmdtActivity::onBackPressed);
-                tap(app,"Hematology MCQs");tap(app,"Synthetic set 1");await(app,"Hematology item 1");
+                app.onActivity(CmdtActivity::onBackPressed);app.onActivity(CmdtActivity::onBackPressed);app.onActivity(CmdtActivity::onBackPressed);
+                tap(app,"Hematology MCQs");tap(app,"Synthetic set 1");tap(app,"Start all questions");await(app,"Hematology item 1");
                 app.onActivity(a->assertNull(find(a.body,"Synthetic explanation")));
                 tap(app,"B. Two");await(app,"Correct · B. Two");app.recreate();await(app,"Correct · B. Two");
-                app.onActivity(CmdtActivity::onBackPressed);app.onActivity(CmdtActivity::onBackPressed);
-                tap(app,"Gastroenterology & Hepatology MCQs");tap(app,"Synthetic set 1");await(app,"Gastroenterology & Hepatology item 1");
+                app.onActivity(CmdtActivity::onBackPressed);app.onActivity(CmdtActivity::onBackPressed);app.onActivity(CmdtActivity::onBackPressed);
+                tap(app,"Gastroenterology & Hepatology MCQs");tap(app,"Synthetic set 1");tap(app,"Start all questions");await(app,"Gastroenterology & Hepatology item 1");
                 app.onActivity(a->assertNull(find(a.body,"Synthetic explanation")));
                 tap(app,"B. Two");app.recreate();await(app,"Correct · B. Two");
-                app.onActivity(CmdtActivity::onBackPressed);app.onActivity(CmdtActivity::onBackPressed);
-                tap(app,"Breast, Gynecology & Obstetrics MCQs");tap(app,"Synthetic set 1");await(app,"Breast, Gynecology & Obstetrics item 1");
+                app.onActivity(CmdtActivity::onBackPressed);app.onActivity(CmdtActivity::onBackPressed);app.onActivity(CmdtActivity::onBackPressed);
+                tap(app,"Breast, Gynecology & Obstetrics MCQs");tap(app,"Synthetic set 1");tap(app,"Start all questions");await(app,"Breast, Gynecology & Obstetrics item 1");
                 app.onActivity(a->assertNull(find(a.body,"Synthetic explanation")));
                 tap(app,"B. Two");app.recreate();await(app,"Correct · B. Two");
-                app.onActivity(CmdtActivity::onBackPressed);app.onActivity(CmdtActivity::onBackPressed);
-                tap(app,"Rheumatology, Immunology & Allergy MCQs");tap(app,"Synthetic set 1");await(app,"Rheumatology, Immunology & Allergy item 1");
+                app.onActivity(CmdtActivity::onBackPressed);app.onActivity(CmdtActivity::onBackPressed);app.onActivity(CmdtActivity::onBackPressed);
+                tap(app,"Rheumatology, Immunology & Allergy MCQs");tap(app,"Synthetic set 1");tap(app,"Start all questions");await(app,"Rheumatology, Immunology & Allergy item 1");
                 app.onActivity(a->assertNull(find(a.body,"Synthetic explanation")));
                 tap(app,"B. Two");app.recreate();await(app,"Correct · B. Two");
-                app.onActivity(CmdtActivity::onBackPressed);app.onActivity(CmdtActivity::onBackPressed);
-                tap(app,"Nephrology & Urology MCQs");tap(app,"Synthetic set 1");await(app,"Nephrology & Urology item 1");
+                app.onActivity(CmdtActivity::onBackPressed);app.onActivity(CmdtActivity::onBackPressed);app.onActivity(CmdtActivity::onBackPressed);
+                tap(app,"Nephrology & Urology MCQs");tap(app,"Synthetic set 1");tap(app,"Start all questions");await(app,"Nephrology & Urology item 1");
                 app.onActivity(a->assertNull(find(a.body,"Synthetic explanation")));
                 tap(app,"B. Two");app.recreate();await(app,"Correct · B. Two");
-                app.onActivity(CmdtActivity::onBackPressed);app.onActivity(CmdtActivity::onBackPressed);
-                tap(app,"Neurology & Psychiatry MCQs");tap(app,"Synthetic set 1");await(app,"Neurology & Psychiatry item 1");
+                app.onActivity(CmdtActivity::onBackPressed);app.onActivity(CmdtActivity::onBackPressed);app.onActivity(CmdtActivity::onBackPressed);
+                tap(app,"Neurology & Psychiatry MCQs");tap(app,"Synthetic set 1");tap(app,"Start all questions");await(app,"Neurology & Psychiatry item 1");
                 app.onActivity(a->assertNull(find(a.body,"Synthetic explanation")));
                 tap(app,"B. Two");app.recreate();await(app,"Correct · B. Two");
-                app.onActivity(CmdtActivity::onBackPressed);app.onActivity(CmdtActivity::onBackPressed);
+                app.onActivity(CmdtActivity::onBackPressed);app.onActivity(CmdtActivity::onBackPressed);app.onActivity(CmdtActivity::onBackPressed);
                 for(CmdtMcqBank.Subject subject:added){
-                    tap(app,subject.label+" MCQs");tap(app,"Synthetic set 1");await(app,subject.label+" item 1");
+                    tap(app,subject.label+" MCQs");tap(app,"Synthetic set 1");tap(app,"Start all questions");await(app,subject.label+" item 1");
                     app.onActivity(a->assertNull(find(a.body,"Synthetic explanation")));
                     tap(app,"B. Two");app.recreate();await(app,"Correct · B. Two");
-                    app.onActivity(CmdtActivity::onBackPressed);app.onActivity(CmdtActivity::onBackPressed);
+                    app.onActivity(CmdtActivity::onBackPressed);app.onActivity(CmdtActivity::onBackPressed);app.onActivity(CmdtActivity::onBackPressed);
                 }
                 tap(app,"Pulmonology collection");tap(app,"Pulmonary Disorders");tap(app,"Asthma");
                 await(app,"Synthetic asthma note");
