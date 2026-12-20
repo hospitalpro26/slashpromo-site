@@ -14,14 +14,4 @@ Existing account, exam, section, export and offline access rules remain in force
 
 Android tests cover legacy answer/marker preservation, fixed queues, cancelled retries, Important toggles, account and bank separation, unanswered questions, malformed session data and every existing station scope. UI tests cover station results, linked explanations, offline reopening, stale controls and revoked MCQ access. The normal signed-release workflow runs the complete Android unit suite before publishing the APK.
 
-The paired web change is maintained in the private `hospitalpro26/slashview-ios` repository. Its automated tests cover the four actual banks and all 33 station boundaries, with mobile browser checks against synthetic local accounts. Public shell caching remains separate from protected question packs; existing bank bytes and catalog are preserved.
-
-## Recommended follow-up, not included in this release
-
-1. **CMDT 2026 MCQs:** add the complete wrong-question, Important and completion workflow. The Android runner currently lacks wrong-only practice and per-question bookmarks.
-2. **MRCP Part 2:** add a clear end-of-session wrong-question list and align the iPhone web app. Android already has incorrect-only and bookmarked practice.
-3. **Tuberculosis and Hepatology MCQs:** align completion summaries and next-visit choices with the existing incorrect/bookmarked filters. Storing the chosen answer needs a compatible extension to their existing boolean result records.
-4. **Diagnostic Criteria challenges and recall games:** preserve unsuccessful challenge IDs and add focused revision.
-5. **Reveal-answer TOACS, ABM short/long cases and Oxford recall:** use Important and a manual Needs revision/Recalled correctly choice. These activities cannot automatically grade an answer that the learner does not submit.
-
-Latest Treatment & Guidelines already has Saved, To revise and Again/Hard/Good/Easy revision controls. A future weak-topic filter should extend those controls. Original PDF readers retain their page bookmarks.
+The paired iPhone web update has automated coverage of the four actual banks and all 33 station boundaries, with mobile browser checks against synthetic local accounts. Public shell caching remains separate from protected question packs; existing bank bytes and catalog are preserved.
