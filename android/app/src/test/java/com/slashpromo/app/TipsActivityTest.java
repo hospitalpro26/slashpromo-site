@@ -220,25 +220,108 @@ public class TipsActivityTest {
         TipsQuiz quiz=new TipsQuiz(activity);
         TipsQuiz.Practice practice=quiz.new Practice(set,new TipsQuizBank.Item[]{item});
         practice.summary();
-        text(root(),"Start practice").performClick();
+        text(root(),"Start all questions").performClick();
         assertNull(text(root(),"Synthetic reasoning"));
         assertNull(text(root(),"Hidden topic · Station 1 · PDF p. 1"));
         text(root(),"B    Beta").performClick();
         assertNotNull(text(root(),"Correct answer · C"));
         assertNotNull(text(root(),"Synthetic reasoning"));
         assertNotNull(text(root(),"Hidden topic · Station 1 · PDF p. 1"));
-        text(root(),"Save question").performClick();
+        text(root(),"☆ Mark important").performClick();
         text(root(),"Results").performClick();
-        assertNotNull(text(root(),"Saved questions · 1"));
-        text(root(),"Review missed · 1").performClick();
-        text(root(),"Try again").performClick();
+        assertNotNull(text(root(),"1 important"));
+        assertNotNull(text(root(),"Wrong questions from your latest answers"));
+        text(root(),"Practise previous wrong questions · 1").performClick();
         assertNull(text(root(),"Synthetic reasoning"));
         text(root(),"C    Gamma").performClick();
         text(root(),"Results").performClick();
-        assertNotNull(text(root(),"1 correct · 0 missed · 1 saved"));
-        assertNull(text(root(),"Review missed · 1"));
+        assertNotNull(text(root(),"1 correct · 0 wrong · 0 unanswered"));
+        assertNotNull(text(root(),"No recorded wrong answers in this selection."));
+        assertNull(text(root(),"Practise previous wrong questions · 1"));
         ExamAccess.revoke(activity);activity.refresh();
-        assertNull(text(root(),"Resume practice"));
+        assertNull(text(root(),"Continue all questions"));
+    }
+
+    private TipsQuizBank.Item[] quizItems(int... stations) throws Exception {
+        TipsQuizBank.Item[] items=new TipsQuizBank.Item[stations.length];
+        for(int i=0;i<stations.length;i++) items[i]=new TipsQuizBank.Item(new JSONObject()
+                .put("q","Synthetic quiz question "+(i+1)).put("topic","Hidden topic "+(i+1))
+                .put("o",new JSONArray().put("Alpha").put("Beta").put("Gamma").put("Delta"))
+                .put("s",stations[i]).put("p",1).put("a",2).put("e","Synthetic reasoning "+(i+1)),6);
+        return items;
+    }
+    @Test public void stationResultsListOnlyWrongQuestionsAndKeepUnansweredDistinct() throws Exception {
+        grant();open(null);
+        TipsQuizBank.Set set=TipsQuizBank.Set.RENAL;
+        var prefs=activity.getSharedPreferences(set.key(BookOfflineAccessTest.ACCOUNT),0);
+        prefs.edit().clear().commit();
+        TipsQuiz.Practice practice=new TipsQuiz(activity).new Practice(set,quizItems(1,1,2));
+        practice.summary();
+        text(root(),"Station 1 · 0/2 answered · 0 wrong · 0 important").performClick();
+        text(root(),"Start all questions").performClick();
+        text(root(),"B    Beta").performClick();text(root(),"Next").performClick();
+        text(root(),"Results").performClick();
+        assertNotNull(text(root(),"0 correct · 1 wrong · 1 unanswered"));
+        assertNotNull(text(root(),"Continue unanswered · 1"));
+        assertNotNull(text(root(),"Synthetic quiz question 1"));assertNull(text(root(),"Synthetic quiz question 2"));
+        text(root(),"Synthetic quiz question 1").performClick();
+        assertNotNull(text(root(),"Your answer · B  Beta"));
+        assertNotNull(text(root(),"Correct answer · C  Gamma"));
+        assertNotNull(text(root(),"Synthetic reasoning 1"));
+        text(root(),"Back to wrong questions").performClick();
+        text(root(),"Continue unanswered · 1").performClick();
+        assertNotNull(text(root(),"Synthetic quiz question 2"));
+        text(root(),"C    Gamma").performClick();text(root(),"Results").performClick();
+        assertNotNull(text(root(),"1 correct · 1 wrong · 0 unanswered"));
+        assertEquals(1,prefs.getInt("a0",-1));assertEquals(2,prefs.getInt("a1",-1));
+        assertFalse(prefs.contains("a2"));
+    }
+    @Test public void wrongOnlySessionResumesItsFixedQueueOfflineWithImportantMarksIntact() throws Exception {
+        grant();open(null);
+        TipsQuizBank.Set set=TipsQuizBank.Set.RENAL;
+        var prefs=activity.getSharedPreferences(set.key(BookOfflineAccessTest.ACCOUNT),0);
+        prefs.edit().clear().putInt("a0",0).putInt("a1",1).putBoolean("m0",true)
+                .putBoolean("m1",true).putInt("last",2).commit();
+        TipsQuizBank.Item[] items=quizItems(1,1,2);
+        TipsQuiz.Practice practice=new TipsQuiz(activity).new Practice(set,items);
+        practice.choices(1);text(root(),"Previous wrong questions · 2").performClick();
+        assertNull(text(root(),"Synthetic reasoning 1"));assertEquals(0,prefs.getInt("a0",-1));
+        text(root(),"C    Gamma").performClick();text(root(),"Next").performClick();
+        assertNotNull(text(root(),"Synthetic quiz question 2"));assertNull(text(root(),"Synthetic reasoning 2"));
+        text(root(),"★ Important · tap to remove").performClick();
+        View staleAnswer=text(root(),"A    Alpha");
+        TipsQuiz.Practice reopened=new TipsQuiz(activity).new Practice(set,items);reopened.summary();
+        text(root(),"Resume session · Station 1 · Previous wrong · 2/2").performClick();
+        assertNotNull(text(root(),"Synthetic quiz question 2"));assertNull(text(root(),"Synthetic reasoning 2"));
+        assertEquals(1,prefs.getInt("a1",-1));assertEquals(2,prefs.getInt("last",-1));
+        staleAnswer.performClick();assertEquals(1,prefs.getInt("a1",-1));
+        text(root(),"C    Gamma").performClick();text(root(),"Results").performClick();
+        assertNotNull(text(root(),"2 correct · 0 wrong · 0 unanswered"));
+        assertNotNull(text(root(),"No recorded wrong answers in this selection."));
+        assertTrue(prefs.getBoolean("m0",false));assertFalse(prefs.getBoolean("m1",true));
+        assertEquals(0,Transport.requests);
+    }
+    @Test public void allQuestionPracticeShowsStationResultsBeforeTheNextStation() throws Exception {
+        grant();open(null);
+        TipsQuizBank.Set set=TipsQuizBank.Set.RENAL;
+        activity.getSharedPreferences(set.key(BookOfflineAccessTest.ACCOUNT),0).edit().clear().commit();
+        TipsQuiz.Practice practice=new TipsQuiz(activity).new Practice(set,quizItems(1,2));
+        practice.start("All",0);
+        text(root(),"B    Beta").performClick();text(root(),"Station results").performClick();
+        assertNotNull(text(root(),"Station 1 · Results"));assertNotNull(text(root(),"Synthetic quiz question 1"));
+        text(root(),"Continue next station").performClick();
+        assertNotNull(text(root(),"Synthetic quiz question 2"));
+        View staleStar=text(root(),"☆ Mark important");
+        // grant() installed policy revision 2. A later owner restriction must have a newer revision.
+        ExamAccessTestSupport.grant(activity,BookOfflineAccessTest.ACCOUNT,BookOfflineAccessTest.SESSION,
+                ExamAccessTestSupport.policy(3,false,false,"tips-mcqs"));
+        assertTrue(ExamAccess.approved(activity));
+        assertFalse("The synthetic MCQ restriction must be effective before testing the stale callback",
+                ExamPolicy.allowed(activity,"tips-mcqs",BookOfflineAccessTest.ACCOUNT));
+        staleStar.performClick();
+        assertFalse(activity.getSharedPreferences(set.key(BookOfflineAccessTest.ACCOUNT),0).getBoolean("m1",false));
+        practice.summary();assertNull(text(root(),"Synthetic quiz question 2"));
+        assertNotNull(text(root(),"The owner has restricted access to these MCQs."));
     }
 
     private void fixture() throws Exception { fixture(1); }
