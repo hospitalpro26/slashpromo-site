@@ -326,6 +326,42 @@ public class ExamAccessTest {
         assertThrows(Exception.class, () -> local.read(true));
     }
 
+    @Test public void poisoningNeedsAnExplicitGrantAndRevocationLocksDownloadedData() throws Exception {
+        JSONObject flags = new JSONObject().put("enabled", true).put("neurology", true)
+                .put("cardiology", true).put("gastroenterology", true)
+                .put("pulmonary", true).put("originalPdf", false);
+        JSONObject policy = ExamAccessTestSupport.policy(1, false, false).put("treatment", flags);
+        ExamAccessTestSupport.grant(context, ACCOUNT, SESSION, policy);
+        TreatmentStore local = new TreatmentStore(context, ACCOUNT, SESSION, "poisoning");
+        assertFalse(ExamPolicy.treatment(context, "poisoning"));
+        assertTrue(ExamPolicy.treatment(context, "pulmonary"));
+        assertThrows(Exception.class, () -> local.save(new JSONObject(), false));
+        flags.put("poisoning", "true");
+        assertFalse(new ExamPolicy(policy).allowsTreatment("poisoning"));
+
+        // The owner can receive a new system without a policy revision bump.
+        OxfordClinicalOffline ticket = new OxfordClinicalOffline(context, new AccountClient(context), BookEdition.EXAM);
+        flags.put("poisoning", true);
+        JSONObject response = new JSONObject().put("accountId", ACCOUNT).put("status", "approved")
+                .put("googleLinked", true).put("policy", policy);
+        ticket.updateExamPolicy(response, SESSION);
+        assertTrue(ExamPolicy.treatment(context, "poisoning"));
+        assertFalse(ExamPolicy.originalPdf(context));
+        local.save(new JSONObject().put("fixture", "pack"), false);
+        local.save(new JSONObject().put("fixture", "notes"), true);
+        assertEquals("pack", local.read(false).getString("fixture"));
+        assertEquals("notes", local.read(true).getString("fixture"));
+
+        JSONObject revoked = ExamAccessTestSupport.policy(2, false, false)
+                .put("treatment", flags.put("poisoning", false).put("originalPdf", true));
+        ticket.updateExamPolicy(response.put("policy", revoked), SESSION);
+        assertFalse(ExamPolicy.treatment(context, "poisoning"));
+        assertTrue(ExamPolicy.treatment(context, "pulmonary"));
+        assertTrue(ExamPolicy.originalPdf(context));
+        assertThrows(Exception.class, () -> local.read(false));
+        assertThrows(Exception.class, () -> local.read(true));
+    }
+
     @Test public void treatmentPacksAndNotesUseIndependentMemberAndSystemPermissions() throws Exception {
         ExamAccessTestSupport.grant(context, ACCOUNT, SESSION);
         assertFalse(ExamPolicy.originalPdf(context));

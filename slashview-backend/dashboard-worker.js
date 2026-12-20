@@ -3947,22 +3947,21 @@ function validBlocks(blocked) {
  return Array.isArray(blocked) && blocked.length <= sections.size && blocked.every(key=>sections.has(key))
   && new Set(blocked).size === blocked.length;
 }
-const treatmentSystems = ['neurology','cardiology','gastroenterology','pulmonary'];
-const treatmentKeys = ['enabled',...treatmentSystems,'originalPdf'];
-// Each reader generation sends the complete set of switches it supports.
-// Accept only those exact shapes, with no gaps or implicit true values.
+// Append new systems to preserve the exact switch sets used by older readers.
+const treatmentSystems = ['neurology','cardiology','gastroenterology','pulmonary','poisoning'];
+const treatmentKeys = ['enabled','originalPdf',...treatmentSystems];
 function validTreatment(value) {
  if (!value || typeof value!=='object' || Array.isArray(value)) return false;
- const keys = Object.hasOwn(value,'pulmonary') ? treatmentKeys
-  : treatmentKeys.filter(k=>k!=='pulmonary' && (k!=='gastroenterology'||Object.hasOwn(value,k)));
- return Object.keys(value).length===keys.length
-  && keys.every(key=>Object.hasOwn(value,key)&&typeof value[key]==='boolean');
+ const count=Object.keys(value).length;
+ // The oldest supported policy has two system flags plus summaries and PDF.
+ return count>=4 && count<=treatmentKeys.length
+  && treatmentKeys.slice(0,count).every(k=>Object.hasOwn(value,k)&&typeof value[k]==='boolean');
 }
 function treatmentPolicy(raw, blocked, owner=false) {
- if (raw==null) return {enabled:owner||!blocked.includes('cmdt-2026'),neurology:true,cardiology:true,gastroenterology:owner,pulmonary:owner,originalPdf:owner};
+ if (raw==null) return {enabled:owner||!blocked.includes('cmdt-2026'),neurology:true,cardiology:true,gastroenterology:owner,pulmonary:owner,poisoning:owner,originalPdf:owner};
  const value=JSON.parse(raw);
  if(!validTreatment(value)) throw Error('Invalid treatment policy');
- return {gastroenterology:false,pulmonary:false,...value};
+ return {gastroenterology:false,pulmonary:false,poisoning:false,...value};
 }
 function examGrant(row, owner) {
  if (owner) return {status:'approved',revision:1,googleLinked:true,policy:{blocked:[],treatment:treatmentPolicy(null,[],true),copyMcq:true,whatsappMcq:true,revision:0}};
@@ -4022,7 +4021,7 @@ async function examOwner(req, db, account, helpers) {
   // Older owner apps cannot grant or clear PDF access by omitting the new object.
   // Preserve a member’s choices for systems unknown to an older owner app.
   // The revision check on the write rejects any change made after this read.
-  if(hasTreatment && !Object.hasOwn(treatment,'pulmonary')){
+  if(hasTreatment && Object.keys(treatment).length<treatmentKeys.length){
    const prior=revision ? await db.prepare('SELECT treatment FROM exam_member_policy WHERE account_id=? AND revision=?')
     .bind(target,revision).first() : null;
    if(revision && !prior) return unavailable();

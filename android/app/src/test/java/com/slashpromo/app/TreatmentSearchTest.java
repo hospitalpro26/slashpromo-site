@@ -65,6 +65,25 @@ public class TreatmentSearchTest {
         }
     }
 
+    @Test public void poisoningInGlobalSearchMatchesConditionsAndAntidotes() throws Exception {
+        assertEquals("Poisoning", TreatmentSearch.systemTitle("poisoning"));
+        assertTrue(TreatmentSearch.SYSTEMS.contains("poisoning"));
+        assertFalse(TreatmentSearch.SYSTEMS.contains("poisoning-study2"));
+        assertFalse(TreatmentSearch.SYSTEMS.contains("poisoning?x=1"));
+        List<TreatmentSearch.Entry> topics = Arrays.asList(
+                entry("headache", "Headache", "sample", "", ""),
+                new TreatmentSearch.Entry("poisoning", new JSONObject().put("id", "opioids")
+                        .put("name", "Opioid toxicity").put("category", "Analgesics")
+                        .put("aliases", new JSONArray().put("opiate"))
+                        .put("first", "naloxone")));
+        for (String query : new String[]{"poisoning", "toxicology naloxone", "opiate overdose",
+                "opioid antidote", "toxidrome"}) {
+            List<TreatmentSearch.Hit> hits = TreatmentSearch.find(topics, query);
+            assertEquals(query, 1, hits.size());
+            assertEquals("opioids", hits.get(0).entry.id);
+        }
+    }
+
     @Test public void pageAndSourceAreSearchableWithoutReadingProtectedPdf() throws Exception {
         List<TreatmentSearch.Entry> topics = Arrays.asList(
                 new TreatmentSearch.Entry("neurology", new JSONObject().put("id", "example")

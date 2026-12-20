@@ -38,6 +38,8 @@ final class ExamMemberPolicy {
                     || !Boolean.valueOf(result.saved.gastroenterology).equals(asked.opt("gastroenterology"))))
                 || (asked.has("pulmonary") && (!result.saved.pulmonaryKnown
                     || !Boolean.valueOf(result.saved.pulmonary).equals(asked.opt("pulmonary"))))
+                || (asked.has("poisoning") && (!result.saved.poisoningKnown
+                    || !Boolean.valueOf(result.saved.poisoning).equals(asked.opt("poisoning"))))
                 || !Boolean.valueOf(result.saved.cardiology).equals(asked.opt("cardiology"))
                 || !Boolean.valueOf(result.saved.originalPdf).equals(asked.opt("originalPdf")))) return false;
         JSONArray blocked = request.optJSONArray("blocked");
@@ -115,6 +117,7 @@ final class ExamMemberPolicy {
         Switch cardio = toggle(treatment, "Cardiology", "treatment-cardiology", saved.cardiology);
         Switch gastro = toggle(treatment, "Gastroenterology", "treatment-gastroenterology", saved.gastroenterology);
         Switch pulmonary = toggle(treatment, TreatmentSearch.systemTitle("pulmonary"), "treatment-pulmonary", saved.pulmonary);
+        Switch poisoning = toggle(treatment, TreatmentSearch.systemTitle("poisoning"), "treatment-poisoning", saved.poisoning);
         gap(treatment, 10);
         text(treatment, "Original book access", 16, INK, true);
         text(treatment, "Off by default. Allow CMDT 2026 above and enable this separately to let this member download and read the full original PDF.", 14, MUTED, false);
@@ -142,6 +145,7 @@ final class ExamMemberPolicy {
             cardio.setEnabled(enabled.isChecked());
             gastro.setEnabled(saved.gastroKnown && enabled.isChecked());
             pulmonary.setEnabled(saved.pulmonaryKnown && enabled.isChecked());
+            poisoning.setEnabled(saved.poisoningKnown && enabled.isChecked());
             original.setEnabled(saved.treatmentKnown && !blocked.contains("cmdt-2026"));
             hint.setText(blocked.contains(TIPS) || blocked.contains(QUIZ)
                     ? "MCQs are blocked. These sharing settings will apply only if you allow MCQs again."
@@ -170,6 +174,8 @@ final class ExamMemberPolicy {
                         payload.getJSONObject("treatment").put("gastroenterology", gastro.isChecked());
                     if (saved.pulmonaryKnown)
                         payload.getJSONObject("treatment").put("pulmonary", pulmonary.isChecked());
+                    if (saved.poisoningKnown)
+                        payload.getJSONObject("treatment").put("poisoning", poisoning.isChecked());
                 } catch (JSONException invalid) { owner.message("Could not prepare permissions."); return; }
             }
             save.accept(payload);

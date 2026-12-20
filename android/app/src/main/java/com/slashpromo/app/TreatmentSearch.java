@@ -14,9 +14,10 @@ import org.json.JSONObject;
 /** In-memory index for the currently permitted packs. Never store queries or send them to the API. */
 final class TreatmentSearch {
     static final List<String> SYSTEMS = Collections.unmodifiableList(Arrays.asList(
-            "neurology", "cardiology", "gastroenterology", "pulmonary"));
+            "neurology", "cardiology", "gastroenterology", "pulmonary", "poisoning"));
 
     static String systemTitle(String system) {
+        if ("poisoning".equals(system)) return "Poisoning";
         if ("pulmonary".equals(system)) return "Pulmonary Disorders";
         if ("gastroenterology".equals(system)) return "Gastroenterology";
         if ("cardiology".equals(system)) return "Cardiology";
@@ -72,8 +73,10 @@ final class TreatmentSearch {
             letter = key.isEmpty() ? "#" : key.substring(0, 1).toUpperCase(Locale.ROOT);
             category = row.optString("category", "").trim().isEmpty()
                     ? systemTitle(system) : row.optString("category").trim();
-            heading = normalize(category + " " + system + ("pulmonary".equals(system)
-                    ? " disorders pulmonology respiratory lung chest" : ""));
+            String systemTerms = "";
+            if ("pulmonary".equals(system)) systemTerms = " disorders pulmonology respiratory lung chest";
+            if ("poisoning".equals(system)) systemTerms = " toxicology overdose antidote toxidrome";
+            heading = normalize(category + " " + system + systemTerms);
             page = Integer.toString(row.optInt("page"));
             JSONArray sources = row.optJSONArray("sources");
             StringBuilder labels = new StringBuilder();

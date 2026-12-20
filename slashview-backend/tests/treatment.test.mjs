@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {setup,call,worker} from './account-fixture.mjs';
 const exam='/v1/exam-preparation',admin='/v1/owner/exam-preparation';
-const initial={enabled:true,neurology:true,cardiology:true,gastroenterology:false,pulmonary:false,originalPdf:false};
+const initial={enabled:true,neurology:true,cardiology:true,gastroenterology:false,pulmonary:false,poisoning:false,originalPdf:false};
 test('personal treatment permission, system isolation, legacy saves, PDF and full exam revocation',async t=>{
  const {db,env,member}=setup();t.after(()=>db.close());
  const owner=await member('owner@example.test');
@@ -32,6 +32,11 @@ test('personal treatment permission, system isolation, legacy saves, PDF and ful
   assert.deepEqual(current.body.cards,cards);
   assert.deepEqual((await read(a,s)).body.cards,[{id:s}]);
  }
+ const tox='poisoning';
+ db.prepare('INSERT INTO treatment_packs VALUES (?,?,?)').run(tox+'-study2','CMDT 2026',JSON.stringify([{id:'poisoning-example'}]));
+ assert.equal((await study(owner,tox)).status,200);
+ assert.equal((await study(a,tox)).status,403);
+ assert.equal((await study(a,tox+'-study2')).status,404);
  const lung='pulmonary';
  db.prepare('INSERT INTO treatment_packs VALUES (?,?,?)').run(lung+'-study2','CMDT 2026',JSON.stringify([{id:'pulmonary-example'}]));
  assert.equal((await study(owner,lung)).status,200);
@@ -80,7 +85,8 @@ test('personal treatment permission, system isolation, legacy saves, PDF and ful
  assert.equal((await study(a,gi)).status,200);
  assert.equal((await study(b,gi)).status,403);
  assert.equal((await pdf(a)).status,403);
- const {pulmonary,...v169}=initial;
+ const {poisoning,...v170}=initial;
+ const {pulmonary,...v169}=v170;
  const {gastroenterology,...older}=v169;
  assert.equal((await save(5,older)).body.policy.treatment.gastroenterology,true);
  assert.equal((await study(a,gi)).status,200);
@@ -102,8 +108,25 @@ test('personal treatment permission, system isolation, legacy saves, PDF and ful
  assert.equal((await save(12,initial)).status,200);
  assert.equal((await save(13,v169)).body.policy.treatment.pulmonary,false);
  assert.equal((await study(a,lung)).status,403);
- assert.equal((await save(14,{...initial,pulmonary:true})).status,200);
+ assert.equal((await save(14,{...initial,poisoning:'true'})).status,400);
+ assert.equal((await save(14,{...v169,poisoning:true})).status,400);
+ assert.equal((await save(14,{...initial,poisoning:true})).status,200);
+ assert.equal((await study(a,tox)).body.cards[0].id,'poisoning-example');
+ assert.equal((await study(b,tox)).status,403);
+ assert.equal((await study(a,lung)).status,403);
+ assert.equal((await pdf(a)).status,403);
+ assert.equal((await save(15,{...v170,pulmonary:true})).body.policy.treatment.poisoning,true);
+ assert.equal((await save(16,v169)).body.policy.treatment.poisoning,true);
+ assert.deepEqual((await save(17,older)).body.policy.treatment,{...initial,pulmonary:true,poisoning:true});
+ assert.equal((await save(18,{...initial,enabled:false,poisoning:true})).status,200);
+ assert.equal((await study(a,tox)).status,403);
+ assert.equal((await save(19,initial)).status,200);
+ assert.equal((await save(20,v170)).body.policy.treatment.poisoning,false);
+ assert.equal((await study(a,tox)).status,403);
+ assert.equal((await save(21,{...initial,poisoning:true,pulmonary:true})).status,200);
  assert.equal((await call(env,admin+'/revoke',{accountId:a.id,expectedRevision:2},auth(owner))).status,200);
+ assert.equal((await study(a,tox)).status,403);
+ assert.equal((await study(a,lung)).status,403);
  assert.equal((await study(a,'neurology')).status,403);
  assert.equal((await read(a,'neurology')).status,403);
  assert.equal((await read(b,'neurology')).status,200);

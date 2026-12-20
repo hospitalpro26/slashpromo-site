@@ -141,7 +141,8 @@ final class OxfordClinicalOffline {
             if (incoming.revision > existing.revision || (incoming.revision == existing.revision
                     && ((!existing.treatmentKnown && incoming.treatmentKnown)
                         || (!existing.gastroKnown && incoming.gastroKnown)
-                        || (!existing.pulmonaryKnown && incoming.pulmonaryKnown))))
+                        || (!existing.pulmonaryKnown && incoming.pulmonaryKnown)
+                        || (!existing.poisoningKnown && incoming.poisoningKnown))))
                 write(current.put("policy", policy), token);
         }
     }
