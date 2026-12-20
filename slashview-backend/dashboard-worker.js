@@ -3947,18 +3947,20 @@ function validBlocks(blocked) {
  return Array.isArray(blocked) && blocked.length <= sections.size && blocked.every(key=>sections.has(key))
   && new Set(blocked).size === blocked.length;
 }
-const treatmentSystems = ['neurology','cardiology'];
+const treatmentSystems = ['neurology','cardiology','gastroenterology'];
 const treatmentKeys = ['enabled',...treatmentSystems,'originalPdf'];
+// Existing tickets and older owner apps have only the first two systems.
 function validTreatment(value) {
+ const keys=value && Object.hasOwn(value,'gastroenterology') ? treatmentKeys : treatmentKeys.filter(k=>k!=='gastroenterology');
  return value && typeof value==='object' && !Array.isArray(value)
-  && Object.keys(value).length===treatmentKeys.length
-  && treatmentKeys.every(key=>typeof value[key]==='boolean');
+  && Object.keys(value).length===keys.length
+  && keys.every(key=>typeof value[key]==='boolean');
 }
 function treatmentPolicy(raw, blocked, owner=false) {
- if (raw==null) return {enabled:owner||!blocked.includes('cmdt-2026'),neurology:true,cardiology:true,originalPdf:owner};
+ if (raw==null) return {enabled:owner||!blocked.includes('cmdt-2026'),neurology:true,cardiology:true,gastroenterology:owner,originalPdf:owner};
  const value=JSON.parse(raw);
  if(!validTreatment(value)) throw Error('Invalid treatment policy');
- return value;
+ return {gastroenterology:false,...value};
 }
 function examGrant(row, owner) {
  if (owner) return {status:'approved',revision:1,googleLinked:true,policy:{blocked:[],treatment:treatmentPolicy(null,[],true),copyMcq:true,whatsappMcq:true,revision:0}};
@@ -4016,6 +4018,14 @@ async function examOwner(req, db, account, helpers) {
    return json({error:'Choose valid exam sections and sharing permissions.'},400);
   const values = [JSON.stringify(blocked),Number(copyMcq),Number(whatsappMcq),timestamp,account.id];
   // Older owner apps cannot grant or clear PDF access by omitting the new object.
+  // Preserve a member's GI choice when an older owner app saves the other switches.
+  // The revision check on the write rejects any change made after this read.
+  if(hasTreatment && !Object.hasOwn(treatment,'gastroenterology')){
+   const prior=revision ? await db.prepare('SELECT treatment FROM exam_member_policy WHERE account_id=? AND revision=?')
+    .bind(target,revision).first() : null;
+   if(revision && !prior) return unavailable();
+   treatment.gastroenterology=treatmentPolicy(prior?.treatment,blocked).gastroenterology;
+  }
   const settings=hasTreatment ? JSON.stringify(treatment) : null;
   // A stale update must not fall through to an insert, or overwrite a concurrent grant.
   const changed = revision===0

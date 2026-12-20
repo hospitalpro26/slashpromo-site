@@ -79,7 +79,7 @@ public final class CmdtActivity extends BookApprovalActivity {
             pendingLink=false;
             int page=getIntent().getIntExtra("treatmentPage",0);
             String system=getIntent().getStringExtra("treatmentSystem");
-            if(page>=1 && page<=CmdtBook.PAGES && ("neurology".equals(system)||"cardiology".equals(system))){
+            if(page>=1 && page<=CmdtBook.PAGES && ("neurology".equals(system)||"cardiology".equals(system)||"gastroenterology".equals(system))){
                 state=route("page",page);
                 state.putString("treatmentSystem",system);
             }

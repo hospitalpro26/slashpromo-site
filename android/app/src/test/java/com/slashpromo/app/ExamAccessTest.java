@@ -268,6 +268,31 @@ public class ExamAccessTest {
         assertFalse(ExamPolicy.copy(context));assertFalse(ExamPolicy.whatsapp(context));
     }
 
+    @Test public void gastroGrantIsSeparateFromLegacySystemsAndOriginalBook() throws Exception {
+        JSONObject t = new JSONObject().put("enabled", true).put("neurology", false)
+                .put("cardiology", false).put("originalPdf", false);
+        ExamAccessTestSupport.grant(context, ACCOUNT, SESSION,
+                ExamAccessTestSupport.policy(1, false, false).put("treatment", t));
+        String gi = "gastroenterology";
+        assertFalse(ExamPolicy.treatment(context, gi));
+        assertEquals("Gastroenterology", TreatmentSearch.systemTitle(gi));
+        TreatmentStore local = new TreatmentStore(context, ACCOUNT, SESSION, gi);
+        assertThrows(Exception.class, () -> local.save(new JSONObject(), false));
+        ExamAccessTestSupport.grant(context, ACCOUNT, SESSION,
+                ExamAccessTestSupport.policy(2, false, false).put("treatment", t.put(gi, true)));
+        assertTrue(ExamPolicy.treatment(context, gi));
+        assertFalse(ExamPolicy.treatment(context, "neurology"));
+        assertFalse(ExamPolicy.originalPdf(context));
+        local.save(new JSONObject().put("fixture", "GI"), false);
+        assertEquals("GI",local.read(false).getString("fixture"));
+        ExamAccessTestSupport.grant(context, ACCOUNT, SESSION,
+                ExamAccessTestSupport.policy(3, false, false).put("treatment", t.put(gi, false)));
+        assertFalse(ExamPolicy.treatment(context, gi));
+        assertThrows(Exception.class, () -> local.read(false));
+        assertFalse(new ExamPolicy(ExamAccessTestSupport.policy(4, false, false)
+                .put("treatment", t.put(gi, "true"))).allowsTreatment(gi));
+    }
+
     @Test public void treatmentPacksAndNotesUseIndependentMemberAndSystemPermissions() throws Exception {
         ExamAccessTestSupport.grant(context, ACCOUNT, SESSION);
         assertFalse(ExamPolicy.originalPdf(context));

@@ -34,7 +34,7 @@ import static com.slashpromo.app.OwnerUi.*;
 public final class TreatmentActivity extends BookApprovalActivity {
     private static final String TITLE = "Latest Treatment & Guidelines";
     private final ExamAccessMonitor monitor = new ExamAccessMonitor(this, this::showExamLock, this::refresh);
-    private static final String[] SYSTEMS = {"neurology", "cardiology"};
+    private static final String[] SYSTEMS = {"neurology", "cardiology", "gastroenterology"};
     private static final int PAGE = 12;
     private static final int SYSTEM_LIST = 0, CATEGORIES = 1, ALPHABETICAL = 2, BOOKMARKS = 3,
             TABLE = 4, DAILY = 5;
@@ -158,7 +158,7 @@ public final class TreatmentActivity extends BookApprovalActivity {
     }
 
     private static String name(String slug) {
-        return "neurology".equals(slug) ? "Neurology" : "Cardiology";
+        return TreatmentSearch.systemTitle(slug);
     }
 
     private TreatmentStore store(String slug) {

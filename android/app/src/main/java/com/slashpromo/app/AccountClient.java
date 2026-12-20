@@ -124,7 +124,7 @@ final class AccountClient {
   boolean examPolicy="/v1/owner/exam-preparation/policy".equals(path);
   if(examPolicy && (payload==null || token==null || token.isEmpty() || !token.equals(session())))
    throw new IllegalArgumentException("Signed-in owner session required");
-  boolean treatmentPath=path.matches("/v1/exam-preparation/treatment/(neurology|cardiology)");
+  boolean treatmentPath=path.matches("/v1/exam-preparation/treatment/(neurology|cardiology|gastroenterology)");
   if(treatmentPath && (payload!=null || token==null || token.isEmpty() || !token.equals(session())))
    throw new IllegalArgumentException("Signed-in treatment request required");
   boolean oxfordClinicalPath=examPolicy||treatmentPath||OxfordClinicalService.isJsonPath(path)||BookEdition.CMDT.allows(path)||BookEdition.DAVIDSON.allows(path)||BookEdition.TIPS.allows(path)||BookEdition.EXAM.allows(path);

@@ -35,7 +35,7 @@ Regenerate with `node scripts/build-slashview-backend.mjs` and check with `node 
 
 Build 166 and the web reader use the existing Google-linked exam password from a separate home entry. Apply migration `0030_treatment.sql` once. Load each private adult study pack in `treatment_packs` under its system slug with edition `CMDT 2026`. Keep the cards and book out of the public repository and APK. New packs require corresponding Owner Centre switches, server validation and tests on both clients.
 
-An approved member initially has both systems unless CMDT was restricted. The owner may set summary access, Neurology and Cardiology per member, separately from CMDT. Original PDF access starts off even for existing members. It requires the CMDT section and an explicit original PDF grant. This includes every piece of the full study ZIP. Question banks are separately accessible with the CMDT section. Older clients without `X-Slashview-Treatment: 1` lack a separate PDF gate, so the CMDT reader is restricted on those clients until updated or explicitly approved. Offline tickets expire as above. Revocation cannot recover independent copies.
+Approved members initially have Neurology and Cardiology unless CMDT was restricted. Gastroenterology requires an explicit per-member grant. The owner can change each system independently in the treatment settings. Original PDF access starts off even for existing members. It requires the CMDT section and an explicit original PDF grant. This includes every piece of the full study ZIP. Question banks are separately accessible with the CMDT section. Older clients without `X-Slashview-Treatment: 1` lack a separate PDF gate, so the CMDT reader is restricted on those clients until updated or explicitly approved. Offline tickets expire as above. Revocation cannot recover independent copies.
 
 ## Treatment study edition
 
@@ -46,3 +46,12 @@ legacy clients. A missing study edition falls back to that system's original pac
 Both versions use the same per-member controls, route names and bookmark IDs.
 Validate both the current and legacy packs before making future content changes.
 Keep study data out of public source files, tests and installation packages.
+
+
+## Gastroenterology
+
+Build 169 and the web reader use the same study header for Gastroenterology.
+Store its private study array under `gastroenterology-study2`. Old tickets
+without a Gastroenterology flag retain their other systems. When an older owner
+app saves the original four settings, the API retains the Gastroenterology choice
+for the expected policy revision. Access to the original book remains separate.

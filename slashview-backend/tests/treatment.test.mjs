@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {setup,call,worker} from './account-fixture.mjs';
 const exam='/v1/exam-preparation',admin='/v1/owner/exam-preparation';
-const initial={enabled:true,neurology:true,cardiology:true,originalPdf:false};
+const initial={enabled:true,neurology:true,cardiology:true,gastroenterology:false,originalPdf:false};
 test('personal treatment permission, system isolation, legacy saves, PDF and full exam revocation',async t=>{
  const {db,env,member}=setup();t.after(()=>db.close());
  const owner=await member('owner@example.test');
@@ -32,6 +32,12 @@ test('personal treatment permission, system isolation, legacy saves, PDF and ful
   assert.deepEqual(current.body.cards,cards);
   assert.deepEqual((await read(a,s)).body.cards,[{id:s}]);
  }
+ const gi='gastroenterology';
+ db.prepare('INSERT INTO treatment_packs VALUES (?,?,?)').run(gi+'-study2','CMDT 2026',JSON.stringify([{id:'example'}]));
+ assert.equal((await study(owner,gi)).status,200);
+ assert.equal((await study(a,gi)).status,403);
+ assert.equal((await study(b,gi)).status,403);
+ assert.equal((await study(a,gi+'-study2')).status,404);
  assert.equal((await read(a,'constructor')).status,404);
  assert.equal((await read(a,'neurology?accountId='+b.id)).status,404);
  assert.equal((await call(env,exam+'/treatment/neurology',{},auth(a))).status,405);
@@ -64,6 +70,18 @@ test('personal treatment permission, system isolation, legacy saves, PDF and ful
  assert.equal((await read(b,'cardiology')).status,200);
  assert.equal((await save(3,{...initial,cardiology:false})).status,200);
  assert.equal((await read(a,'neurology')).status,200);assert.equal((await read(a,'cardiology')).status,403);
+ assert.equal((await save(4,{...initial,gastroenterology:"true"})).status,400);
+ assert.equal((await save(4,{...initial,gastroenterology:true})).status,200);
+ assert.equal((await study(a,gi)).status,200);
+ assert.equal((await study(b,gi)).status,403);
+ assert.equal((await pdf(a)).status,403);
+ const {gastroenterology,...older}=initial;
+ assert.equal((await save(5,older)).body.policy.treatment.gastroenterology,true);
+ assert.equal((await study(a,gi)).status,200);
+ assert.equal((await save(5,initial)).status,409);
+ assert.equal((await save(6,initial)).status,200);
+ assert.equal((await study(a,gi)).status,403);
+ assert.equal((await save(7,older)).body.policy.treatment.gastroenterology,false);
  assert.equal((await call(env,admin+'/revoke',{accountId:a.id,expectedRevision:2},auth(owner))).status,200);
  assert.equal((await study(a,'neurology')).status,403);
  assert.equal((await read(a,'neurology')).status,403);

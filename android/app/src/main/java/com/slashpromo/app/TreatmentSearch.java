@@ -11,6 +11,13 @@ import org.json.JSONObject;
 
 /** In-memory index for the currently permitted packs. Never store queries or send them to the API. */
 final class TreatmentSearch {
+    static String systemTitle(String system) {
+        if ("gastroenterology".equals(system)) return "Gastroenterology";
+        if ("cardiology".equals(system)) return "Cardiology";
+        if ("neurology".equals(system)) return "Neurology";
+        return "";
+    }
+
     private static final Pattern MARKS = Pattern.compile("\\p{M}+");
     private static final Pattern SEPARATORS = Pattern.compile("[^\\p{L}\\p{N}]+");
     private static final Pattern POSSESSIVE = Pattern.compile("['’]s\\b");
@@ -22,7 +29,9 @@ final class TreatmentSearch {
         folded = POSSESSIVE.matcher(folded).replaceAll("");
         if (INITIALS.matcher(folded).find()) folded = SINGLE_INITIAL.matcher(folded).replaceAll("");
         return SEPARATORS.matcher(folded).replaceAll(" ").trim()
-                .replace("haem", "hem").replace("ischaem", "ischem").replace("oedema", "edema");
+                .replace("haem", "hem").replace("ischaem", "ischem").replace("oedema", "edema")
+                .replace("diarrhoe", "diarrhe").replace("oesophag", "esophag")
+                .replace("coeliac", "celiac").replace("faec", "fec");
     }
 
     // Earlier offline files and the initial cardiology collection have no aliases.
@@ -56,7 +65,7 @@ final class TreatmentSearch {
             key = normalize(title);
             letter = key.isEmpty() ? "#" : key.substring(0, 1).toUpperCase(Locale.ROOT);
             category = row.optString("category", "").trim().isEmpty()
-                    ? ("neurology".equals(system) ? "Neurology" : "Cardiology") : row.optString("category").trim();
+                    ? systemTitle(system) : row.optString("category").trim();
             heading = normalize(category + " " + system);
             page = Integer.toString(row.optInt("page"));
             JSONArray sources = row.optJSONArray("sources");

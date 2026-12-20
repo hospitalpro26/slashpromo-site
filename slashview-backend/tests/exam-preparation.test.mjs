@@ -15,7 +15,7 @@ const otherEditions=[
 ];
 
 const policyApi=ownerEndpoint+'/policy';
-const defaults={treatment:{enabled:true,neurology:true,cardiology:true,originalPdf:false},blocked:[],copyMcq:false,whatsappMcq:false,revision:0};
+const defaults={treatment:{enabled:true,neurology:true,cardiology:true,gastroenterology:false,originalPdf:false},blocked:[],copyMcq:false,whatsappMcq:false,revision:0};
 const modern=reader=>({...reader.auth,'X-Slashview-Exam':'2'});
 const slugs=['fcps-toacs','clinical-cases','diagnostic-criteria','tuberculosis','hepatology','tips-mcqs',...otherEditions.map(([slug])=>slug)];
 
@@ -191,7 +191,7 @@ test('Only verified owners may save complete, valid policies, with independent c
  assert.deepEqual(rows[0].policy,first);assert.equal(rows[0].self,false);
  const self=(await call(env,ownerEndpoint+'?status=approved',undefined,owner.auth)).body.accounts[0];
  assert.equal(self.self,true);assert.equal(self.status,'approved');
- assert.deepEqual(self.policy,{...defaults,treatment:{...defaults.treatment,originalPdf:true},copyMcq:true,whatsappMcq:true});
+ assert.deepEqual(self.policy,{...defaults,treatment:{...defaults.treatment,gastroenterology:true,originalPdf:true},copyMcq:true,whatsappMcq:true});
  assert.equal((await save({expectedRevision:2})).status,409);
  assert.equal((await save({expectedRevision:1,blocked:slugs})).body.policy.revision,2);
  assert.equal((await save({expectedRevision:1})).status,409);

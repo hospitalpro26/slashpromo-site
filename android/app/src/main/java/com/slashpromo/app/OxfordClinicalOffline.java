@@ -139,7 +139,8 @@ final class OxfordClinicalOffline {
             ExamPolicy existing = new ExamPolicy(current.getJSONObject("policy"));
             ExamPolicy incoming = new ExamPolicy(policy);
             if (incoming.revision > existing.revision || (incoming.revision == existing.revision
-                    && !existing.treatmentKnown && incoming.treatmentKnown))
+                    && ((!existing.treatmentKnown && incoming.treatmentKnown)
+                        || (!existing.gastroKnown && incoming.gastroKnown))))
                 write(current.put("policy", policy), token);
         }
     }

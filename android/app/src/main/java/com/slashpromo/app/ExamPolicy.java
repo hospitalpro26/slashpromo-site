@@ -19,7 +19,7 @@ final class ExamPolicy {
 
     final int revision;
     final boolean copyMcq, whatsappMcq;
-    final boolean treatmentKnown, treatmentEnabled, neurology, cardiology, originalPdf;
+    final boolean treatmentKnown, treatmentEnabled, neurology, cardiology, gastroKnown, gastroenterology, originalPdf;
     private final Set<String> blocked = new HashSet<>();
 
     ExamPolicy(JSONObject policy) throws JSONException {
@@ -44,6 +44,8 @@ final class ExamPolicy {
         treatmentEnabled = treatmentKnown && t.optBoolean("enabled");
         neurology = treatmentKnown && t.optBoolean("neurology");
         cardiology = treatmentKnown && t.optBoolean("cardiology");
+        gastroKnown = treatmentKnown && t.opt("gastroenterology") instanceof Boolean;
+        gastroenterology = gastroKnown && t.optBoolean("gastroenterology");
         originalPdf = treatmentKnown && t.optBoolean("originalPdf");
     }
 
@@ -79,7 +81,8 @@ final class ExamPolicy {
 
     boolean allowsTreatment(String system) {
         return treatmentEnabled && (("neurology".equals(system) && neurology)
-                || ("cardiology".equals(system) && cardiology));
+                || ("cardiology".equals(system) && cardiology)
+                || ("gastroenterology".equals(system) && gastroenterology));
     }
 
     static boolean treatment(Context context, String system) {

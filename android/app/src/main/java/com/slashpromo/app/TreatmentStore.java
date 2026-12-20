@@ -16,7 +16,7 @@ final class TreatmentStore {
     private static final int LIMIT = 768 * 1024;
 
     TreatmentStore(Context context, String account, String token, String system) {
-        if (!account.matches("[a-f0-9]{32}") || !system.matches("neurology|cardiology"))
+        if (!account.matches("[a-f0-9]{32}") || !system.matches("neurology|cardiology|gastroenterology"))
             throw new IllegalArgumentException();
         this.account = account;
         this.token = token;
