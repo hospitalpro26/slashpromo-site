@@ -2,6 +2,8 @@ package com.slashpromo.app;
 
 import java.text.Normalizer;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
@@ -11,7 +13,11 @@ import org.json.JSONObject;
 
 /** In-memory index for the currently permitted packs. Never store queries or send them to the API. */
 final class TreatmentSearch {
+    static final List<String> SYSTEMS = Collections.unmodifiableList(Arrays.asList(
+            "neurology", "cardiology", "gastroenterology", "pulmonary"));
+
     static String systemTitle(String system) {
+        if ("pulmonary".equals(system)) return "Pulmonary Disorders";
         if ("gastroenterology".equals(system)) return "Gastroenterology";
         if ("cardiology".equals(system)) return "Cardiology";
         if ("neurology".equals(system)) return "Neurology";
@@ -66,7 +72,8 @@ final class TreatmentSearch {
             letter = key.isEmpty() ? "#" : key.substring(0, 1).toUpperCase(Locale.ROOT);
             category = row.optString("category", "").trim().isEmpty()
                     ? systemTitle(system) : row.optString("category").trim();
-            heading = normalize(category + " " + system);
+            heading = normalize(category + " " + system + ("pulmonary".equals(system)
+                    ? " disorders pulmonology respiratory lung chest" : ""));
             page = Integer.toString(row.optInt("page"));
             JSONArray sources = row.optJSONArray("sources");
             StringBuilder labels = new StringBuilder();

@@ -47,6 +47,24 @@ public class TreatmentSearchTest {
         assertEquals("Cardiology", topics.get(3).category);
     }
 
+    @Test public void pulmonaryInTheGlobalIndexSupportsSystemAliasAndDrugSearch() throws Exception {
+        assertEquals("Pulmonary Disorders", TreatmentSearch.systemTitle("pulmonary"));
+        assertTrue(TreatmentSearch.SYSTEMS.contains("pulmonary"));
+        assertFalse(TreatmentSearch.SYSTEMS.contains("pulmonary-study2"));
+        assertFalse(TreatmentSearch.SYSTEMS.contains("pulmonary?x=1"));
+        List<TreatmentSearch.Entry> topics = Arrays.asList(
+                entry("headache", "Headache", "sample", "", ""),
+                new TreatmentSearch.Entry("pulmonary", new JSONObject().put("id", "asthma")
+                        .put("name", "Asthma").put("category", "Airways")
+                        .put("aliases", new JSONArray().put("bronchial asthma"))
+                        .put("first", "budesonide")));
+        for (String query : new String[]{"pulmonary disorders", "bronchial asthma", "respiratory budesonide", "pulmonology"}) {
+            List<TreatmentSearch.Hit> hits = TreatmentSearch.find(topics, query);
+            assertEquals(query, 1, hits.size());
+            assertEquals("asthma", hits.get(0).entry.id);
+        }
+    }
+
     @Test public void pageAndSourceAreSearchableWithoutReadingProtectedPdf() throws Exception {
         List<TreatmentSearch.Entry> topics = Arrays.asList(
                 new TreatmentSearch.Entry("neurology", new JSONObject().put("id", "example")

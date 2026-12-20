@@ -36,6 +36,8 @@ final class ExamMemberPolicy {
                 || !Boolean.valueOf(result.saved.neurology).equals(asked.opt("neurology"))
                 || (asked.has("gastroenterology") && (!result.saved.gastroKnown
                     || !Boolean.valueOf(result.saved.gastroenterology).equals(asked.opt("gastroenterology"))))
+                || (asked.has("pulmonary") && (!result.saved.pulmonaryKnown
+                    || !Boolean.valueOf(result.saved.pulmonary).equals(asked.opt("pulmonary"))))
                 || !Boolean.valueOf(result.saved.cardiology).equals(asked.opt("cardiology"))
                 || !Boolean.valueOf(result.saved.originalPdf).equals(asked.opt("originalPdf")))) return false;
         JSONArray blocked = request.optJSONArray("blocked");
@@ -51,9 +53,10 @@ final class ExamMemberPolicy {
         for (String slug : ExamPolicy.SECTIONS) if (saved.allows(slug)) allowed++;
         String sharing = !saved.allows(QUIZ) ? "MCQs blocked"
                 : "Copy " + (saved.copyMcq ? "on" : "off") + " · WhatsApp " + (saved.whatsappMcq ? "on" : "off");
+        int systems = 0;
+        for (String slug : TreatmentSearch.SYSTEMS) if (saved.allowsTreatment(slug)) systems++;
         String treatment = saved.treatmentEnabled
-                ? "Treatment · " + ((saved.neurology ? 1 : 0) + (saved.cardiology ? 1 : 0)
-                    + (saved.gastroenterology ? 1 : 0)) + " of 3 systems"
+                ? "Treatment · " + systems + " of " + TreatmentSearch.SYSTEMS.size() + " systems"
                 : "Treatment blocked";
         return allowed + " of " + ExamPolicy.SECTIONS.size() + " exam sections allowed\n" + sharing
                 + "\n" + treatment + " · CMDT PDF " + (saved.originalPdf && saved.allows("cmdt-2026") ? "on" : "off");
@@ -111,6 +114,7 @@ final class ExamMemberPolicy {
         Switch neuro = toggle(treatment, "Neurology", "treatment-neurology", saved.neurology);
         Switch cardio = toggle(treatment, "Cardiology", "treatment-cardiology", saved.cardiology);
         Switch gastro = toggle(treatment, "Gastroenterology", "treatment-gastroenterology", saved.gastroenterology);
+        Switch pulmonary = toggle(treatment, TreatmentSearch.systemTitle("pulmonary"), "treatment-pulmonary", saved.pulmonary);
         gap(treatment, 10);
         text(treatment, "Original book access", 16, INK, true);
         text(treatment, "Off by default. Allow CMDT 2026 above and enable this separately to let this member download and read the full original PDF.", 14, MUTED, false);
@@ -137,6 +141,7 @@ final class ExamMemberPolicy {
             neuro.setEnabled(enabled.isChecked());
             cardio.setEnabled(enabled.isChecked());
             gastro.setEnabled(saved.gastroKnown && enabled.isChecked());
+            pulmonary.setEnabled(saved.pulmonaryKnown && enabled.isChecked());
             original.setEnabled(saved.treatmentKnown && !blocked.contains("cmdt-2026"));
             hint.setText(blocked.contains(TIPS) || blocked.contains(QUIZ)
                     ? "MCQs are blocked. These sharing settings will apply only if you allow MCQs again."
@@ -163,6 +168,8 @@ final class ExamMemberPolicy {
                             "neurology", neuro.isChecked(), "cardiology", cardio.isChecked(), "originalPdf", original.isChecked()));
                     if (saved.gastroKnown)
                         payload.getJSONObject("treatment").put("gastroenterology", gastro.isChecked());
+                    if (saved.pulmonaryKnown)
+                        payload.getJSONObject("treatment").put("pulmonary", pulmonary.isChecked());
                 } catch (JSONException invalid) { owner.message("Could not prepare permissions."); return; }
             }
             save.accept(payload);

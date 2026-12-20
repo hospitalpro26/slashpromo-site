@@ -140,7 +140,8 @@ final class OxfordClinicalOffline {
             ExamPolicy incoming = new ExamPolicy(policy);
             if (incoming.revision > existing.revision || (incoming.revision == existing.revision
                     && ((!existing.treatmentKnown && incoming.treatmentKnown)
-                        || (!existing.gastroKnown && incoming.gastroKnown))))
+                        || (!existing.gastroKnown && incoming.gastroKnown)
+                        || (!existing.pulmonaryKnown && incoming.pulmonaryKnown))))
                 write(current.put("policy", policy), token);
         }
     }
