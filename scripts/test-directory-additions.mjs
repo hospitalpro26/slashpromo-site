@@ -52,6 +52,8 @@ for(const [slug,[city,branch,...related]] of Object.entries(routes)){
 const karachiProfile="/doctors/karachi/dr-muhammad-ali/";
 const karachiSpecialty="/doctors/karachi/pulmonologists/";
 const aliHtml=text(karachiProfile.slice(1)+"index.html");
+assert(aliHtml.includes('src="/assets/dr-muhammad-ali-karachi.jpg"'));
+assert(readFileSync("assets/dr-muhammad-ali-karachi.jpg").length>0);
 const aliGraph=JSON.parse(aliHtml.match(/<script type="application\/ld\+json">(.+?)<\/script>/s)[1])["@graph"];
 const aliFaq=aliGraph.find(n=>n["@type"]==="FAQPage").mainEntity;
 assert.equal(aliFaq.length,12);
