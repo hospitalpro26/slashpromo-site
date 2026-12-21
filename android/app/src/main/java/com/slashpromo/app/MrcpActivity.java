@@ -20,16 +20,16 @@ public final class MrcpActivity extends Activity {
     private String token="", account="";
     private SharedPreferences prefs;
     private AtomicFile file;
-    private MrcpBank bank;
+    private MrcpReview bank;
     private Dialog scanDialog;
     private MrcpBank.Edition edition;
     static final String BANK="mrcp.bank";
     private LinearLayout body;
     private ScrollView scroll;
-    private boolean working, offline, reviewing, inCase;
-    private List<Integer> queue=new ArrayList<>();
-    private int position, pending=-1;
-    private final Set<String> retried=new HashSet<>();
+    private boolean working, offline, inCase;
+    private MrcpReview.Session practice;
+    private Runnable backAction;
+    private int screen, pending=-1;
     private final Handler handler=new Handler(Looper.getMainLooper());
     private final Runnable monitor=new Runnable(){
         public void run(){
@@ -61,7 +61,7 @@ public final class MrcpActivity extends Activity {
     }
     protected void onPause(){closeScan();handler.removeCallbacks(monitor);super.onPause();}
     protected void onDestroy(){io.shutdownNow();super.onDestroy();}
-    public void onBackPressed(){if(inCase && allowed())dashboard();else finish();}
+    public void onBackPressed(){if(!inCase){finish();return;}if(allowed())backAction.run();}
     private int d(int n){return dp(this,n);}
     private TextView line(LinearLayout parent,String value,int size,int colour,boolean strong){
         TextView view=text(this,value,size,colour,strong);
@@ -70,15 +70,20 @@ public final class MrcpActivity extends Activity {
     private TextView action(LinearLayout parent,String name,int bg,int fg,Runnable tap){
         TextView v=text(this,name,16,fg,true); v.setMinHeight(d(49));
         v.setGravity(Gravity.CENTER_VERTICAL); v.setPadding(d(14),d(11),d(12),d(11));
-        clickable(v,bg,12,bg==WHITE?BORDER:0,()->{if(account.isEmpty() || allowed())tap.run();});
+        int view=screen;
+        clickable(v,bg,12,bg==WHITE?BORDER:0,()->{
+            if(view==screen&&!isFinishing()&&!isDestroyed()&&(account.isEmpty()||allowed()))tap.run();
+        });
         LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);lp.bottomMargin=d(9);
         parent.addView(v,lp);return v;
     }
-    private void page(boolean question){
-        inCase=question;body.removeAllViews();
-        String back=question?"Bank overview":edition==null?"Slashview home":"MRCP Part 2";
+    private void topPage(){
+        page(edition==null?"Slashview home":"MRCP Part 2",null);
+    }
+    private void page(String back,Runnable goBack){
+        screen++;inCase=goBack!=null;backAction=goBack;body.removeAllViews();
         action(body,"‹   "+back,BACKGROUND,BLUE,this::onBackPressed);
-        if(edition!=null)line(body,question?"MRCP PART 2    /    "+edition.title:"MRCP PART 2",13,TEAL,true);
+        if(edition!=null)line(body,inCase?"MRCP PART 2    /    "+edition.title:"MRCP PART 2",13,TEAL,true);
         scroll.scrollTo(0,0);
     }
     private boolean allowed(){
@@ -89,8 +94,8 @@ public final class MrcpActivity extends Activity {
     private void locked(String message){
         StudySharing.section(this, "");
         closeScan();
-        account="";token="";bank=null;prefs=null;file=null;queue.clear();offline=false;working=false;
-        page(false);
+        account="";token="";bank=null;prefs=null;file=null;practice=null;pending=-1;offline=false;working=false;
+        topPage();
         line(body,"Registration required",25,NAVY,true);
         line(body,message,16,INK,false);
         action(body,"Register or sign in",NAVY,WHITE,()->startActivity(new Intent(this,AccountPreviewActivity.class)));
@@ -100,7 +105,7 @@ public final class MrcpActivity extends Activity {
         if(working)return;
         token=client.session();
         if(token.isEmpty()){locked("Use your Slashview account to open the questions and download them for offline practice.");return;}
-        working=true;page(false);
+        working=true;topPage();
         line(body,"Checking your account…",18,NAVY,true);
         final String session=token;
         io.execute(()->{
@@ -134,7 +139,7 @@ public final class MrcpActivity extends Activity {
                     working=false; account=current;
                     if(!allowed())return;
                     prefs=getSharedPreferences(edition.preferences(account),MODE_PRIVATE);
-                    bank=local;offline=local!=null;file=storage;dashboard();
+                    bank=local==null?null:new MrcpReview(prefs,local);offline=local!=null;file=storage;dashboard();
                     if(damaged)line(body,"Could not verify the saved copy. Download again to repair it.",15,RED,true);
                 });
             }catch(SecurityException denied){ui(()->locked("Your account needs to be active. Please check your membership."));}
@@ -144,7 +149,7 @@ public final class MrcpActivity extends Activity {
     private void ui(Runnable task){runOnUiThread(()->{if(!isDestroyed()&&!isFinishing())task.run();});}
     private void load(boolean save){
         if(working||!allowed())return;
-        working=true;page(false);
+        working=true;topPage();
         String label=save?"Downloading":"Opening online";
         TextView status=line(body,label+" · 0%",21,NAVY,true);
         ProgressBar bar=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);
@@ -158,7 +163,7 @@ public final class MrcpActivity extends Activity {
                 }),edition);
                 ui(()->{
                     working=false;if(!who.equals(account)||!allowed())return;
-                    bank=loaded;offline=save;dashboard();
+                    bank=new MrcpReview(prefs,loaded);offline=save;dashboard();
                     if(save) StudySharing.download(this, "mrcp-" + edition.id, true);
                     if(save)Toast.makeText(this,"100% · Available offline",Toast.LENGTH_SHORT).show();
                 });
@@ -171,11 +176,9 @@ public final class MrcpActivity extends Activity {
             }
         });
     }
-    private int chosen(int i){return prefs.getInt("pick."+i,-1);}
-    private boolean saved(int i){return prefs.getBoolean("flag."+i,false);}
     private void chooseBank(){
         StudySharing.section(this, "mrcp");
-        page(false);
+        topPage();
         line(body,"MRCP Part 2",28,NAVY,true);
         int banks=MrcpBank.Edition.values().length;
         line(body,java.text.NumberFormat.getIntegerInstance(java.util.Locale.UK).format(banks*MrcpBank.COUNT)+" best-of-five cases  ·  "+banks+" banks",16,TEAL,true);
@@ -200,11 +203,11 @@ public final class MrcpActivity extends Activity {
             action(section,history.contains("last")?"Continue practice  ›":"Open question bank  ›",TEAL,WHITE,
                     ()->startActivity(new Intent(this,MrcpActivity.class).putExtra(BANK,item.id)));
         }
-        line(body,"Open a bank to practise online or download it separately. Your answers and bookmarks stay with each bank.",15,MUTED,false);
+        line(body,"Open a bank to practise online or download it separately. Your answers and Important marks stay with each bank.",15,MUTED,false);
     }
     private void dashboard(){
         StudySharing.section(this, "mrcp-" + edition.id);
-        page(false);
+        topPage();
         LinearLayout hero=card(body);
         line(hero,edition.title,25,NAVY,true);
         line(hero,"300 clinical scenarios  ·  Best of five",16,INK,false);
@@ -222,41 +225,37 @@ public final class MrcpActivity extends Activity {
         if(bank==null){
             action(body,"Download for offline practice",NAVY,WHITE,()->load(true));
             action(body,"Practise online",WHITE,BLUE,()->load(false));
-            line(body,"Choose one answer, then check the reasoning for all five options. Bookmark cases or revisit mistakes.",16,INK,false);
+            line(body,"Choose one answer, then check the reasoning for all five options. Mark cases Important or revisit mistakes.",16,INK,false);
         }else{
-            int done=0,right=0,marks=0;
-            Map<String,Integer> topics=new LinkedHashMap<>();
-            for(int i=0;i<MrcpBank.COUNT;i++){
-                MrcpBank.Question q=bank.questions.get(i);
-                if(saved(i))marks++;
-                if(chosen(i)>=0){done++;if(chosen(i)==q.answer)right++;}
-                topics.put(q.topic,topics.getOrDefault(q.topic,0)+(chosen(i)>=0?1:0));
-            }
-            ProgressBar bar=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);
-            bar.setMax(300);bar.setProgress(done);hero.addView(bar);
-            line(hero,done+" / 300 attempted     ·     "+right+" correct",15,INK,true);
+            choices(hero,0);
             if(!offline)action(body,"Download for offline practice",MINT,TEAL,()->load(true));
-            if(prefs.contains("last"))action(body,"Resume question "+(1+prefs.getInt("last",0)),NAVY,WHITE,()->start("resume",""));
-            if(done<300)action(body,"Mixed practice  ·  "+(300-done)+" unseen",TEAL,WHITE,()->start("new",""));
-            if(bank.imageCount>0)
-                action(body,edition==MrcpBank.Edition.ENDO?"Graph practice  ·  "+bank.imageCount+" charts":"Image practice  ·  "+bank.imageCount+" scans",PALE_BLUE,BLUE,()->start("images",""));
-            action(body,"Browse all 300 questions",WHITE,BLUE,()->start("all",""));
+            action(body,"Choose a 10-question set",WHITE,BLUE,this::sets);
             action(body,"Go to question number",WHITE,BLUE,this::jump);
-            if(done>right)action(body,"Retry incorrect  ·  "+(done-right),PALE_RED,RED,()->start("wrong",""));
-            if(marks>0)action(body,"Bookmarks  ·  "+marks,PALE_BLUE,BLUE,()->start("saved",""));
+            int unseen=bank.select(MrcpReview.NEW,0,"").size();
+            if(unseen>0)action(body,"Mixed practice  ·  "+unseen+" unseen",TEAL,WHITE,()->start(MrcpReview.NEW,0,""));
+            if(bank.imageCount>0)
+                action(body,edition==MrcpBank.Edition.ENDO?"Graph practice  ·  "+bank.imageCount+" charts":"Image practice  ·  "+bank.imageCount+" scans",PALE_BLUE,BLUE,()->start(MrcpReview.IMAGES,0,""));
+            Map<String,Integer> topics=new LinkedHashMap<>(),totals=new LinkedHashMap<>();
+            for(int i=0;i<bank.questions.size();i++){
+                String topic=bank.questions.get(i).topic;
+                topics.put(topic,topics.getOrDefault(topic,0)+(bank.chosen(i)>=0?1:0));
+                totals.put(topic,totals.getOrDefault(topic,0)+1);
+            }
             line(body,"Practice by topic",20,NAVY,true);
             for(String topic:topics.keySet())
-                action(body,topic+"   ·   "+topics.get(topic)+"/30",WHITE,INK,()->start("topic",topic));
+                action(body,topic+"   ·   "+topics.get(topic)+"/"+totals.get(topic),WHITE,INK,()->start(MrcpReview.TOPIC,0,topic));
+            int view=screen;
             if(offline)action(body,"Remove offline copy",WHITE,RED,()->new AlertDialog.Builder(this)
-                .setMessage("Remove the downloaded questions? Your answers and bookmarks will stay.")
+                .setMessage("Remove the downloaded questions? Your answers and Important marks will stay.")
                 .setNegativeButton("Cancel",null).setPositiveButton("Remove",(dialog,w)->{
-                    if(allowed()){MrcpBank.remove(file);offline=false;bank=null;dashboard();}
+                    if(view==screen&&allowed()){MrcpBank.remove(file);offline=false;bank=null;practice=null;dashboard();}
                 }).show());
         }
         line(body,"Offline access is tied to this account and device. Reconnect every 30 days. Sign-out locks the bank.",14,MUTED,false);
         line(body,"Independent revision material. For study only. Check current local guidance before clinical use.",14,MUTED,false);
     }
     private void jump(){
+        int view=screen;
         EditText field=new EditText(this);
         field.setHint("1–300");
         field.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
@@ -264,55 +263,152 @@ public final class MrcpActivity extends Activity {
                 .setPositiveButton("Open",null).setNegativeButton("Cancel",null).create();
         dialog.show();
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->{
-            if(account.isEmpty() || !allowed()){dialog.dismiss();return;}
+            if(view!=screen||account.isEmpty()||!allowed()){dialog.dismiss();return;}
             int n=0;
             try{n=Integer.parseInt(field.getText().toString());}catch(NumberFormatException ignored){}
             if(n<1 || n>MrcpBank.COUNT){field.setError("Choose 1 to 300");return;}
-            dialog.dismiss();start("all","");visit(n-1);
+            dialog.dismiss();practice=bank.begin(MrcpReview.ALL,0,"");visit(n-1);
         });
     }
-    private void start(String mode,String topic){
-        queue.clear();retried.clear();position=0;reviewing=mode.equals("wrong");
-        if(mode.equals("resume")){
-            try{
-                JSONArray a=new JSONArray(prefs.getString("queue","[]"));
-                for(int i=0;i<a.length();i++)queue.add(a.getInt(i));
-                position=queue.indexOf(prefs.getInt("last",0));
-                reviewing=prefs.getBoolean("review",false);
-                retried.addAll(prefs.getStringSet("retried",Collections.emptySet()));
-                if(position<0)throw new JSONException("Missing queue");
-            }catch(JSONException e){start("all","");return;}
-        }else{
-            for(int i=0;i<300;i++){
-                MrcpBank.Question q=bank.questions.get(i);
-                if(mode.equals("all") || mode.equals("images")&&q.figure!=null
-                        || mode.equals("topic")&&topic.equals(q.topic)
-                        || mode.equals("new")&&chosen(i)<0 || mode.equals("saved")&&saved(i)
-                        || reviewing&&chosen(i)>=0&&chosen(i)!=q.answer)queue.add(i);
-            }
-            if(mode.equals("new")||reviewing)Collections.shuffle(queue);
-            if(queue.isEmpty()){dashboard();return;}
-            prefs.edit().putString("queue",new JSONArray(queue).toString()).putBoolean("review",reviewing).remove("retried").apply();
+    private String scope(int set){return set==0?"All sets":"Set "+set;}
+    private void sets(){
+        page("Bank overview",this::dashboard);
+        line(body,"Choose a set",24,NAVY,true);
+        for(int n=1;n<=MrcpReview.SETS;n++) {
+            int set=n;
+            int wrong=bank.select(MrcpReview.WRONG,set,"").size();
+            int marked=bank.select(MrcpReview.IMPORTANT,set,"").size();
+            int done=MrcpReview.PER_SET-bank.select(MrcpReview.NEW,set,"").size();
+            action(body,scope(set)+"  ·  "+done+"/10 answered  ·  "+wrong+" wrong  ·  "+marked+" important",WHITE,INK,()->options(set));
         }
-        visit(position);
     }
-    private void visit(int pos){
-        position=pos;pending=-1;
-        int i=queue.get(pos);prefs.edit().putInt("last",i).apply();
-        showQuestion((!reviewing || retried.contains(String.valueOf(i))) && chosen(i)>=0,false);
+    private void options(int set){
+        if(set==0){dashboard();return;}
+        page("All sets",this::sets);
+        LinearLayout hero=card(body);
+        line(hero,scope(set),24,NAVY,true);
+        choices(hero,set);
+        action(body,"Bank overview",WHITE,BLUE,this::dashboard);
     }
-    private void showQuestion(boolean revealed,boolean focus){
+    private void choices(LinearLayout hero,int set){
+        int count=set==0?MrcpBank.COUNT:MrcpReview.PER_SET;
+        int unseen=bank.select(MrcpReview.NEW,set,"").size();
+        List<Integer> wrong=bank.select(MrcpReview.WRONG,set,""),important=bank.select(MrcpReview.IMPORTANT,set,"");
+        ProgressBar bar=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);
+        bar.setMax(count);bar.setProgress(count-unseen);hero.addView(bar);
+        line(hero,(count-unseen)+" / "+count+" answered  ·  "+(count-unseen-wrong.size())+" correct  ·  "+wrong.size()+" wrong",15,INK,true);
+        MrcpReview.Session saved=bank.restore();
+        if(saved!=null&&(set==0||set==saved.set)){
+            String title=saved.summary!=0?"View saved results":"Resume question "+(1+saved.id());
+            if(MrcpReview.WRONG.equals(saved.mode))title+="  ·  Previous wrong";
+            if(MrcpReview.IMPORTANT.equals(saved.mode))title+="  ·  Important";
+            action(body,title+"  ·  "+(saved.position+1)+"/"+saved.queue.size(),NAVY,WHITE,()->{
+                practice=saved;
+                if(saved.summary!=0)results();else visit(saved.position);
+            });
+        }
+        line(body,"Choose how to practise",19,NAVY,true);
+        action(body,unseen==count?"Start all questions":"Continue all questions",TEAL,WHITE,()->start(MrcpReview.ALL,set,""));
+        action(body,"Previous wrong questions  ·  "+wrong.size(),PALE_RED,RED,()->start(MrcpReview.WRONG,set,"")).setEnabled(!wrong.isEmpty());
+        action(body,"Important questions  ·  "+important.size(),PALE_BLUE,BLUE,()->start(MrcpReview.IMPORTANT,set,"")).setEnabled(!important.isEmpty());
+        if(!wrong.isEmpty())action(body,"View wrong questions",WHITE,RED,()->questionList(MrcpReview.WRONG,set));
+        if(!important.isEmpty())action(body,"View Important questions",WHITE,BLUE,()->questionList(MrcpReview.IMPORTANT,set));
+        if(unseen==0)action(body,"Practise all again",WHITE,BLUE,()->start(MrcpReview.REPLAY,set,""));
+        line(body,"A correct retry clears a mistake. Important marks stay until you remove them. Your previous bookmarks are included.",14,MUTED,false);
+    }
+    private void start(String mode,int set,String topic){
+        practice=bank.begin(mode,set,topic);
+        if(practice==null){options(set);return;}
+        visit(practice.position);
+    }
+    private void visit(int position){
+        bank.visit(practice,position);pending=-1;
+        showQuestion(practice.id(),bank.visible(practice,practice.id())>=0,false,null);
+    }
+    private void questionList(String mode,int set){
+        boolean wrong=MrcpReview.WRONG.equals(mode);
+        page("Practice choices",()->options(set));
+        line(body,wrong?"Previous wrong questions":"Important questions",23,NAVY,true);
+        List<Integer> ids=bank.select(mode,set,"");
+        line(body,scope(set)+"  ·  "+ids.size()+" questions",15,TEAL,true);
+        if(ids.isEmpty()){line(body,"No questions here yet.",16,MUTED,false);return;}
+        action(body,"Practise these questions",TEAL,WHITE,()->start(mode,set,""));
+        rows(ids,()->questionList(mode,set),wrong);
+    }
+    private void results(){
+        int set=practice.summary>0?practice.summary:practice.set;
+        page("Practice choices",()->options(set));
+        List<Integer> ids=bank.results(practice),wrong=new ArrayList<>(),skipped=new ArrayList<>();
+        for(int id:ids){
+            int answer=bank.visible(practice,id);
+            if(answer<0)skipped.add(id);
+            else if(answer!=bank.questions.get(id).answer)wrong.add(id);
+        }
+        line(body,scope(set)+"  ·  Results",23,NAVY,true);
+        LinearLayout summary=card(body);
+        int done=ids.size()-skipped.size();
+        line(summary,done+" of "+ids.size()+" answered",19,NAVY,true);
+        line(summary,(done-wrong.size())+" correct  ·  "+wrong.size()+" wrong  ·  "+skipped.size()+" unanswered",16,TEAL,true);
+        if(!skipped.isEmpty()){
+            line(summary,"Unanswered questions are not counted as wrong.",14,MUTED,false);
+            action(summary,"Continue unanswered questions",TEAL,WHITE,()->visit(practice.queue.indexOf(skipped.get(0))));
+        }
+        if(practice.summary>0)
+            action(summary,"Continue to the next set",TEAL,WHITE,()->visit(practice.position+1));
+        else if(practice.set>0&&practice.set<MrcpReview.SETS)
+            action(summary,"Continue to Set "+(practice.set+1),TEAL,WHITE,()->options(practice.set+1));
+        if(!wrong.isEmpty())action(body,"Retry these mistakes  ·  "+wrong.size(),PALE_RED,RED,()->{
+            practice=bank.retryMistakes(practice);
+            if(practice==null)options(set);else visit(0);
+        });
+        int important=bank.select(MrcpReview.IMPORTANT,set,"").size();
+        if(important>0)action(body,"Practise Important questions  ·  "+important,PALE_BLUE,BLUE,()->start(MrcpReview.IMPORTANT,set,""));
+        action(body,"Practice choices",WHITE,BLUE,()->options(set));
+        line(body,"Wrong questions in this practice",20,NAVY,true);
+        if(wrong.isEmpty())line(body,"No wrong answers in this practice.",16,TEAL,true);
+        else rows(wrong,this::results,true);
+    }
+    private void rows(List<Integer> ids,Runnable back,boolean wrong){
+        for(int id:ids) {
+            MrcpBank.Question q=bank.questions.get(id);
+            LinearLayout row=card(body);
+            line(row,"Set "+MrcpReview.setOf(id)+"  ·  Question "+(id+1)+(bank.marked(id)?"  ·  ★ Important":""),14,TEAL,true);
+            line(row,q.stem,16,INK,false);
+            line(row,q.ask,16,NAVY,true);
+            int a=bank.chosen(id);
+            if(wrong&&a>=0){
+                line(row,"Your answer: "+(char)('A'+a)+". "+q.labels[a],15,RED,true);
+                line(row,"Correct answer: "+(char)('A'+q.answer)+". "+q.labels[q.answer],15,TEAL,true);
+            }
+            action(row,a<0?"View question":"Review question and explanation",PALE_BLUE,BLUE,()->{
+                pending=-1;showQuestion(id,a>=0,false,back);
+            });
+        }
+    }
+    private void marker(LinearLayout parent,int id){
+        int view=screen;
+        TextView mark=action(parent,bank.marked(id)?"★  Important":"☆  Mark important",BACKGROUND,BLUE,()->{});
+        mark.setOnClickListener(v->{
+            if(view!=screen||isDestroyed()||isFinishing()||!allowed())return;
+            bank.toggle(id);
+            mark.setText(bank.marked(id)?"★  Important":"☆  Mark important");
+        });
+    }
+    private void showQuestion(int i,boolean revealed,boolean focus,Runnable returnTo){
         if(!allowed())return;
-        int i=queue.get(position);MrcpBank.Question q=bank.questions.get(i);
-        page(true);
-        line(body,"Question "+(i+1)+"     ·     "+(position+1)+" of "+queue.size()+" in this set",15,MUTED,true);
+        MrcpBank.Question q=bank.questions.get(i);
+        boolean detail=returnTo!=null;
+        if(detail)page("Back to review",returnTo);else page("Practice choices",()->options(practice.set));
+        int view=screen;
+        line(body,"Set "+MrcpReview.setOf(i)+"  ·  Question "+(i+1)+(detail?"":"  ·  "+(practice.position+1)+" of "+practice.queue.size()+" in this practice"),15,MUTED,true);
+        marker(body,i);
         LinearLayout caseCard=card(body);
         line(caseCard,q.stem,17,INK,false);
         if(q.figure!=null)figure(caseCard,q.figure);
         line(caseCard,q.ask,17,NAVY,true);
         TextView[] options=new TextView[5];
         TextView submit=text(this,"Check answer",16,WHITE,true);
-        int pick=revealed?chosen(i):pending;
+        int pick=revealed?bank.chosen(i):pending;
         for(int k=0;k<5;k++){
             int key=k;
             String name=(char)('A'+k)+"    "+q.labels[k];
@@ -321,6 +417,8 @@ public final class MrcpActivity extends Activity {
                 TextView a=line(body,name+(correct?"   ✓":"")+(k==pick?"  ·  Your answer":""),16,
                         correct?TEAL:k==pick?RED:MUTED,correct||k==pick);
                 a.setPadding(d(12),d(12),d(12),d(12));a.setBackgroundColor(correct?MINT:k==pick?PALE_RED:WHITE);
+            }else if(detail){
+                line(body,name,16,INK,false);
             }else{
                 options[k]=action(body,name,WHITE,INK,()->{
                     pending=key;
@@ -330,14 +428,14 @@ public final class MrcpActivity extends Activity {
                 highlight(options[k],k==pending);
             }
         }
-        if(!revealed){
+        if(!revealed&&detail){
+            line(body,"Start Important practice to answer this question.",15,MUTED,false);
+        }else if(!revealed){
             submit.setGravity(Gravity.CENTER);submit.setMinHeight(d(50));
             clickable(submit,NAVY,12,0,()->{
-                if(!allowed()||pending<0)return;
-                if(reviewing)retried.add(String.valueOf(i));
+                if(view!=screen||isFinishing()||isDestroyed()||!allowed()||pending<0||!bank.submit(practice,pending))return;
                 StudySharing.answer(this, "mrcp-" + edition.id, pending == q.answer);
-                prefs.edit().putInt("pick."+i,pending).putStringSet("retried",new HashSet<>(retried)).apply();
-                showQuestion(true,true);
+                showQuestion(i,true,true,null);
             });
             submit.setEnabled(pending>=0);submit.setAlpha(pending<0?.5f:1f);body.addView(submit);
         }else{
@@ -364,17 +462,19 @@ public final class MrcpActivity extends Activity {
                 }
             }
             action(body,"Reading for this topic",WHITE,BLUE,()->references(q));
-            action(body,"Try again",WHITE,BLUE,()->{pending=-1;showQuestion(false,false);});
-            if(focus)scroll.post(()->scroll.scrollTo(0,Math.max(0,result.getTop()-d(32))));
+            if(!detail)action(body,"Try again",WHITE,BLUE,()->{bank.retry(practice);visit(practice.position);});
+            if(focus)scroll.post(()->{if(view==screen)scroll.scrollTo(0,Math.max(0,result.getTop()-d(32)));});
         }
-        TextView flag=action(body,saved(i)?"★  Bookmarked":"☆  Bookmark",BACKGROUND,BLUE,()->{});
-        flag.setOnClickListener(v->{if(allowed()){
-            boolean yes=!saved(i);prefs.edit().putBoolean("flag."+i,yes).apply();
-            flag.setText(yes?"★  Bookmarked":"☆  Bookmark");
-        }});
-        if(position+1<queue.size())action(body,"Next question  ›",TEAL,WHITE,()->visit(position+1));
-        else action(body,"Finish set",TEAL,WHITE,this::dashboard);
-        if(position>0)action(body,"‹  Previous question",WHITE,BLUE,()->visit(position-1));
+        if(detail){action(body,"Back to review",WHITE,BLUE,returnTo);return;}
+        if(practice.position+1==practice.queue.size())
+            action(body,"Finish set",TEAL,WHITE,()->{bank.finish(practice,false);results();});
+        else {
+            if(practice.boundary())action(body,"Set results",TEAL,WHITE,()->{bank.finish(practice,true);results();});
+            else action(body,"Next question  ›",TEAL,WHITE,()->visit(practice.position+1));
+            action(body,"Review this practice",WHITE,BLUE,()->{bank.finish(practice,false);results();});
+        }
+        if(practice.position>0)action(body,"‹  Previous question",WHITE,BLUE,()->visit(practice.position-1));
+        action(body,"Practice choices",WHITE,BLUE,()->options(practice.set));
     }
     private void highlight(TextView view,boolean yes){
         view.setSelected(yes);
@@ -430,10 +530,11 @@ public final class MrcpActivity extends Activity {
         catch(ActivityNotFoundException ignored){Toast.makeText(this,"Browser unavailable",Toast.LENGTH_SHORT).show();}
     }
     private void references(MrcpBank.Question q){
+        int view=screen;
         String[] keys=q.refs.split(" "),labels=new String[keys.length];
         for(int i=0;i<keys.length;i++)labels[i]=bank.sources.optJSONArray(keys[i]).optString(0);
         new AlertDialog.Builder(this).setTitle(q.section+" · online reading").setItems(labels,(dlg,index)->{
-            openWeb(bank.sources.optJSONArray(keys[index]).optString(1));
+            if(view==screen&&allowed())openWeb(bank.sources.optJSONArray(keys[index]).optString(1));
         }).show();
     }
 }
