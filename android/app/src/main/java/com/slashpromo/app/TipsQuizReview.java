@@ -119,6 +119,7 @@ final class TipsQuizReview {
     void finish(Session session) { session.finished=true;save(session); }
     void save(Session session) { write(session,prefs.edit()); }
     private void write(Session session,SharedPreferences.Editor edit) {
+        if(QuizRevisionSource.MODE.equals(session.mode)){edit.apply();return;}
         try {
             JSONObject data=new JSONObject().put("version",1).put("mode",session.mode).put("station",session.station)
                 .put("order",new JSONArray(session.order)).put("position",session.position).put("replay",session.replay)

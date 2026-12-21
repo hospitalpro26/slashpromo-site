@@ -17,14 +17,17 @@ final class ExamReview {
     private final boolean legacy;
     private final String prefix;
 
-    ExamReview(SharedPreferences prefs,String account) {
+    ExamReview(SharedPreferences prefs,String account) {this(prefs,account,true);}
+
+    // A cross-section scan must not assign legacy device history to an account.
+    ExamReview(SharedPreferences prefs,String account,boolean claimLegacy) {
         if (account==null || account.isEmpty()) throw new IllegalArgumentException();
         this.prefs=prefs;
         this.account=account;
         prefix=ROOT+account+".";
         // Old builds stored the entire library locally without a member key.
         // Keep legacy flags available to the first member using this library.
-        if (!prefs.contains(OWNER)) prefs.edit().putString(OWNER,account).apply();
+        if (claimLegacy && !prefs.contains(OWNER)) prefs.edit().putString(OWNER,account).apply();
         legacy=account.equals(prefs.getString(OWNER,""));
     }
 
@@ -46,6 +49,26 @@ final class ExamReview {
     }
 
     void toggle(String id) {prefs.edit().putBoolean(prefix+"mark."+id,!marked(id)).apply();}
+
+    // Unscored TB card self-assessments are separate from challenge results.
+    int recall(ToacsCategory category,String id) {
+        int rating=prefs.getInt(prefix+"recall."+category.id+"."+id,RevisionItem.UNANSWERED);
+        return rating==RevisionItem.REVISE || rating==RevisionItem.RECALLED ? rating : RevisionItem.UNANSWERED;
+    }
+
+    void assess(android.content.Context context,ToacsCategory category,String id,int rating) {
+        if(!QuizRevisionSource.revealCard(category) || id.isEmpty())return;
+        String pref=prefix+"recall."+category.id+"."+id;
+        String key=QuizRevisionSource.exam(category,id);
+        if(rating==RevisionItem.UNANSWERED){
+            prefs.edit().remove(pref).apply();
+            RevisionSchedule.clear(context,account,key);
+        }else if(rating==RevisionItem.REVISE || rating==RevisionItem.RECALLED){
+            RevisionSchedule.record(context,account,key,rating==RevisionItem.RECALLED,
+                    recall(category,id)==RevisionItem.REVISE);
+            prefs.edit().putInt(pref,rating).apply();
+        }
+    }
 
     int result(ToacsCategory category,String id) {
         String key="offlineStudy."+(category.isHepatology()?"hep":"tb")+".result."+id;
@@ -94,6 +117,7 @@ final class ExamReview {
             Session(String mode,List<String> queue){this.mode=mode;this.queue=queue;}
             String id(){return queue.get(index);}
             void save(){
+                if(QuizRevisionSource.MODE.equals(mode))return;
                 JSONObject state=new JSONObject();
                 try {
                     state.put("ids",new JSONArray(queue)).put("index",index).put("finished",finished)

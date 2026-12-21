@@ -207,7 +207,19 @@ public final class MrcpActivity extends Activity {
     }
     private void dashboard(){
         StudySharing.section(this, "mrcp-" + edition.id);
-        topPage();
+        boolean revision=getIntent().hasExtra(QuizRevisionSource.INDEX);
+        if(revision&&!account.equals(getIntent().getStringExtra(RevisionItem.ACCOUNT))){finish();return;}
+        if(bank!=null){
+            // Also reconcile answers made online in earlier app versions.
+            QuizRevisionSource.indexMrcp(prefs,bank.questions,edition);
+            if(revision){
+                int id=getIntent().getIntExtra(QuizRevisionSource.INDEX,-1);
+                if(id<0||id>=bank.questions.size()){finish();return;}
+                practice=new MrcpReview.Session(QuizRevisionSource.MODE,MrcpReview.setOf(id),Collections.singletonList(id));
+                visit(0);return;
+            }
+        }
+        if(revision)page("My Revision",this::finish);else topPage();
         LinearLayout hero=card(body);
         line(hero,edition.title,25,NAVY,true);
         line(hero,"300 clinical scenarios  ·  Best of five",16,INK,false);
@@ -391,6 +403,7 @@ public final class MrcpActivity extends Activity {
         mark.setOnClickListener(v->{
             if(view!=screen||isDestroyed()||isFinishing()||!allowed())return;
             bank.toggle(id);
+            RevisionSchedule.mark(this,account,QuizRevisionSource.mrcp(edition,id),bank.marked(id));
             mark.setText(bank.marked(id)?"★  Important":"☆  Mark important");
         });
     }
@@ -398,7 +411,9 @@ public final class MrcpActivity extends Activity {
         if(!allowed())return;
         MrcpBank.Question q=bank.questions.get(i);
         boolean detail=returnTo!=null;
-        if(detail)page("Back to review",returnTo);else page("Practice choices",()->options(practice.set));
+        boolean revision=!detail&&QuizRevisionSource.MODE.equals(practice.mode);
+        if(revision)page("My Revision",this::finish);
+        else if(detail)page("Back to review",returnTo);else page("Practice choices",()->options(practice.set));
         int view=screen;
         line(body,"Set "+MrcpReview.setOf(i)+"  ·  Question "+(i+1)+(detail?"":"  ·  "+(practice.position+1)+" of "+practice.queue.size()+" in this practice"),15,MUTED,true);
         marker(body,i);
@@ -433,7 +448,12 @@ public final class MrcpActivity extends Activity {
         }else if(!revealed){
             submit.setGravity(Gravity.CENTER);submit.setMinHeight(d(50));
             clickable(submit,NAVY,12,0,()->{
-                if(view!=screen||isFinishing()||isDestroyed()||!allowed()||pending<0||!bank.submit(practice,pending))return;
+                if(view!=screen||isFinishing()||isDestroyed()||!allowed()||pending<0)return;
+                boolean previouslyWrong=bank.wrong(i);
+                if(!bank.submit(practice,pending))return;
+                SharedPreferences.Editor edit=prefs.edit();
+                QuizRevisionSource.remember(edit,edition,i,pending,pending==q.answer);edit.apply();
+                RevisionSchedule.record(this,account,QuizRevisionSource.mrcp(edition,i),pending==q.answer,previouslyWrong);
                 StudySharing.answer(this, "mrcp-" + edition.id, pending == q.answer);
                 showQuestion(i,true,true,null);
             });
@@ -465,6 +485,7 @@ public final class MrcpActivity extends Activity {
             if(!detail)action(body,"Try again",WHITE,BLUE,()->{bank.retry(practice);visit(practice.position);});
             if(focus)scroll.post(()->{if(view==screen)scroll.scrollTo(0,Math.max(0,result.getTop()-d(32)));});
         }
+        if(revision){action(body,"Back to My Revision",TEAL,WHITE,this::finish);return;}
         if(detail){action(body,"Back to review",WHITE,BLUE,returnTo);return;}
         if(practice.position+1==practice.queue.size())
             action(body,"Finish set",TEAL,WHITE,()->{bank.finish(practice,false);results();});

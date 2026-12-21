@@ -27,7 +27,7 @@ final class MrcpReview {
             this.mode=mode;this.set=set;this.queue=Collections.unmodifiableList(new ArrayList<>(queue));
         }
         int id(){return queue.get(position);}
-        boolean fresh(){return WRONG.equals(mode)||IMPORTANT.equals(mode)||REPLAY.equals(mode);}
+        boolean fresh(){return QuizRevisionSource.MODE.equals(mode)||WRONG.equals(mode)||IMPORTANT.equals(mode)||REPLAY.equals(mode);}
         boolean boundary(){
             return set==0&&(ALL.equals(mode)||REPLAY.equals(mode))&&position+1<queue.size()
                     &&setOf(id())!=setOf(queue.get(position+1));
@@ -150,6 +150,7 @@ final class MrcpReview {
         return ids;
     }
     private void persist(Session s, SharedPreferences.Editor edit) {
+        if(QuizRevisionSource.MODE.equals(s.mode)){edit.apply();return;}
         if(ALL.equals(s.mode)) {
             if(s.set==0)edit.putInt(BANK_LAST,s.id());
             edit.putInt(SET_LAST+setOf(s.id()),s.id());

@@ -76,6 +76,17 @@ public final class CmdtActivity extends BookApprovalActivity {
             if(!owner.isEmpty())pendingLink=false;
             closeDb();mcqs=null;quiz=null;loadedSubject=null;history.clear();state=route("home",0);owner=account;
         }
+        if(getIntent().hasExtra(QuizRevisionSource.INDEX)){
+            String slug=getIntent().getStringExtra(QuizRevisionSource.CATEGORY);
+            int id=getIntent().getIntExtra(QuizRevisionSource.INDEX,-1);
+            if(!account.equals(getIntent().getStringExtra(RevisionItem.ACCOUNT)) ||
+                    !CmdtMcqBank.Subject.fromRoute(slug).slug.equals(slug) || id<0 || id>=300){
+                finish();return;
+            }
+            if("home".equals(state.getString("view"))){
+                state=route("mcq-dashboard",id);state.putString("bank",slug);
+            }
+        }
         if(pendingLink){
             pendingLink=false;
             int page=getIntent().getIntExtra("treatmentPage",0);
@@ -249,7 +260,10 @@ public final class CmdtActivity extends BookApprovalActivity {
         OwnerUi.text(body,"300 treatment questions in 12 sets. Download once to practise offline.",16,OwnerUi.INK,false);
         OwnerUi.button(body,"Download 300 MCQs",true,()->startTransfer(StudyTransfer.Kind.forBank(subject())));
     }
-    void quizHeading(String title){heading(title,"mcqs".equals(state.getString("view"))?"CMDT":"MCQ sets");}
+    void quizHeading(String title){
+        String view=state.getString("view");
+        heading(title,"mcq-dashboard".equals(view)?"My Revision":"mcqs".equals(view)?"CMDT":"MCQ sets");
+    }
     void showQuizRoute(Bundle next){
         if(!requireExamAccess())return;
         state=new Bundle(next);render();

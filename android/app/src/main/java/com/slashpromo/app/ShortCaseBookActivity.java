@@ -127,6 +127,12 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
         approvedAccount = accountId;
         approvedSession = client.session();
         StudySharing.section(this, "short");
+        if(ClinicalRevisionSource.launched(this)){
+            RecallReview.Focus focus=ClinicalRevisionSource.target(getIntent(),approvedAccount,"short-cases");
+            if(focus==null || ReadingPlace.recallPlace(focus.id())==null){finish();return;}
+            reviewPlace(focus);
+            return;
+        }
         if (!returningSession.equals(approvedSession)) pausedPlace = null;
         if (pausedPlace != null) {
             ReadingPlace returning = pausedPlace;
@@ -586,6 +592,7 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
     @Override public void onBackPressed() {
         if (!requireExamAccess()) { super.onBackPressed(); return; }
         if(fullScreen){leaveFullScreen();return;}
+        if(ClinicalRevisionSource.launched(this)){finish();return;}
         if (reader != null && reader.canGoBack()) {
             rememberPlace();
             reader.goBack();
@@ -595,6 +602,7 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
     }
 
     @Override void navigateUp() {
+        if(ClinicalRevisionSource.launched(this)){finish();return;}
         if (!requireExamAccess()) { super.onBackPressed(); return; }
         if (reader != null) { rememberPlace(); refresh(); return; }
         if (approvedAccount.isEmpty() || menu == Menu.HOME) { super.onBackPressed(); return; }
