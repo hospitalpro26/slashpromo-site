@@ -356,6 +356,29 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         getPreferences(MODE_PRIVATE).edit().putInt(studyKey("case"),index)
                 .putInt(studyKey("case."+group.id),index).apply();
     }
+    private RecallReview review() {
+        return RecallReview.book(this,approvedAccount,"long-cases");
+    }
+
+    private int[] reviewEntry(String id){
+        try{
+            String[] parts=id.split("\\.");
+            if(parts.length!=3)return null;
+            boolean source="pdf".equals(parts[0]);
+            if(source?!document().isFile():!"case".equals(parts[0]))return null;
+            int c=Integer.parseInt(parts[1]), q=Integer.parseInt(parts[2]);
+            if(c>=0&&c<CASES.length&&q>=0&&(source||q<MAX_QUESTIONS))return new int[]{c,q,source?1:0};
+        }catch(NumberFormatException invalid){ /* Invalid stored identifier. */ }
+        return null;
+    }
+
+    private void reviewQuestion(RecallReview.Focus focus){
+        int[] entry=reviewEntry(focus.id());
+        if(entry==null)return;
+        if(entry[2]==1)questionSeries(entry[0],focus);
+        else preparedCase(entry[0],false,entry[1],focus);
+    }
+
     private void showCollections(){
         if (!requireReaderAccess()) return;
         location=Location.HOME;activeCase=-1;
@@ -368,6 +391,10 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
             ShortCaseLibraryUi.resume(body,CASES[index],()->preparedCase(index,false,getPreferences(MODE_PRIVATE).getInt(studyKey("question."+index),0)));
             OwnerUi.gap(body,12);
         }
+        review().menu(body,id->{
+            int[] entry=reviewEntry(id);
+            return entry==null?null:CASES[entry[0]]+(entry[2]==1?" · Original":"")+" · Q"+(entry[1]+1);
+        },this::reviewQuestion,this::showDialog);
         ShortCaseLibraryUi.searchAction(body,"Search all case titles",this::searchCollectionIndex);
         OwnerUi.gap(body,14);
         ShortCaseLibraryUi.title(body,"System collections",23);
@@ -622,13 +649,17 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         OwnerUi.text(body,"Offline access requires a valid device-bound approval. Reconnect within 30 days to renew.",14,OwnerUi.MUTED,false);
     }
     private void preparedCase(int index,boolean large,int resume){
+        preparedCase(index,large,resume,null);
+    }
+
+    private void preparedCase(int index,boolean large,int resume,RecallReview.Focus focus){
         if (!requireReaderAccess()) return;
         if(index<0||index>=CASES.length)return;
         final SystemGroup group=SystemGroup.of(index);system=group;
         location=Location.STUDY;activeCase=index;largeStudy=large;studyQuestion=resume;
         styledScreen(CASES[index],"Case");
-        rememberStudyCase(index);
-        OwnerUi.button(body,large?"Standard text":"Enlarge text",false,()->preparedCase(index,!large,studyQuestion));
+        if(focus==null)rememberStudyCase(index);
+        OwnerUi.button(body,large?"Standard text":"Enlarge text",false,()->preparedCase(index,!large,studyQuestion,focus));
         loadStudy(group,pack->{
             JSONObject item=validateStudy(pack,group).getJSONObject(index-group.first);
             OwnerUi.text(body,"Original Slashview practice · not a textbook reproduction",13,OwnerUi.MUTED,true);
@@ -638,7 +669,10 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
             ShortCaseLibraryUi.title(body,"Examiner question series",22);
             JSONArray qs=item.getJSONArray("questions");
             LinearLayout resumeCard=null;
+            RecallReview review=review();
+            if(focus!=null && resume>=qs.length())message("This question is no longer available.");
             for(int i=0;i<qs.length();i++){
+                if(focus!=null && i!=resume)continue;
                 int number=i;JSONObject qa=qs.getJSONObject(i);
                 LinearLayout card=OwnerUi.card(body);
                 if(i==resume)resumeCard=card;
@@ -647,20 +681,22 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
                 TextView answer=OwnerUi.text(card,qa.getString("answer"),large?21:16,OwnerUi.BLUE,false);
                 answer.setVisibility(View.GONE);answer.setTextIsSelectable(true);
                 Button reveal=OwnerUi.button(card,"Reveal answer",false,()->{});
+                review.controls(card,"case."+index+"."+number);
                 reveal.setOnClickListener(v->{
                     if(!requireReaderAccess())return;
                     boolean hidden=answer.getVisibility()==View.GONE;
                     answer.setVisibility(hidden?View.VISIBLE:View.GONE);
                     reveal.setText(hidden?"Hide answer":"Reveal answer");
                     studyQuestion=number;
-                    getPreferences(MODE_PRIVATE).edit().putInt(studyKey("question."+index),number).apply();
+                    if(focus==null)getPreferences(MODE_PRIVATE).edit().putInt(studyKey("question."+index),number).apply();
                 });
             }
             OwnerUi.text(body,"Clinical reference for further review: "+item.optString("reference"),13,OwnerUi.MUTED,false).setTextIsSelectable(true);
             OwnerUi.text(body,"Educational practice only. Verify treatment and local protocols before patient care.",13,OwnerUi.MUTED,false);
-            if(index+1<group.end)OwnerUi.button(body,"Next case",true,()->preparedCase(index+1,large,0));
+            if(focus!=null)review.navigation(body,focus,this::reviewQuestion,this::showCollections);
+            else if(index+1<group.end)OwnerUi.button(body,"Next case",true,()->preparedCase(index+1,large,0));
             OwnerUi.button(body,"Back to case",false,()->caseMenu(index));
-            if(resume>0&&resumeCard!=null&&body.getParent() instanceof ScrollView){
+            if(focus==null&&resume>0&&resumeCard!=null&&body.getParent() instanceof ScrollView){
                 ScrollView scroll=(ScrollView)body.getParent();
                 final View target=resumeCard;scroll.post(()->scroll.smoothScrollTo(0,target.getTop()));
             }
@@ -786,11 +822,15 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         OwnerUi.button(body,"Back to case",false,()->caseMenu(index));
     }
     private void questionSeries(int index){
+        questionSeries(index,null);
+    }
+
+    private void questionSeries(int index,RecallReview.Focus focus){
         if (!requireReaderAccess()) return;
         system=SystemGroup.of(index);
         activeCase = index;
         location = Location.QUESTIONS;
-        savePlace(index,savedPage(index));
+        if(focus==null)savePlace(index,savedPage(index));
         screen("Question series · "+CASES[index]);
         message("Extracting printed Q&A from your personal copy…");
         int version=generation;
@@ -801,9 +841,12 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
                 runOnUiThread(()->{if(!current(version))return;message("");
                     OwnerUi.text(body,questions.size()+" source questions · tap Reveal Answer",14,OwnerUi.TEAL,true);
                     if(questions.isEmpty())OwnerUi.text(body,"No printed Q&A found. Use Original print instead.",15,OwnerUi.MUTED,false);
+                    RecallReview review=review();
                     int n=0;for(LongCaseQuestions.Entry qa:questions){
+                        String id="pdf."+index+"."+(n++);
+                        if(focus!=null && !focus.id().equals(id))continue;
                         LinearLayout card=OwnerUi.card(body);
-                        OwnerUi.text(card,"Q"+(++n)+" · Original p. "+qa.page,13,OwnerUi.TEAL,true);
+                        OwnerUi.text(card,"Q"+n+" · Original p. "+qa.page,13,OwnerUi.TEAL,true);
                         OwnerUi.text(card,qa.question,17,OwnerUi.RED,true);
                         TextView ans=OwnerUi.text(card,qa.answer,16,OwnerUi.BLUE,false);
                         ans.setVisibility(View.GONE);ans.setTextIsSelectable(true);
@@ -814,8 +857,10 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
                             ans.setVisibility(hidden ? View.VISIBLE : View.GONE);
                             reveal.setText(hidden ? "Hide answer" : "Reveal answer");
                         });
+                        review.controls(card,id);
                         OwnerUi.button(card,"See original page",false,()->originalPage(index,qa.page));
                     }
+                    if(focus!=null)review.navigation(body,focus,this::reviewQuestion,this::showCollections);
                     OwnerUi.button(body,"Back to case",false,()->caseMenu(index));
                 });
             }catch(Exception e){runOnUiThread(()->{if(current(version))message("Could not extract questions. Open the original printed page instead.");});}

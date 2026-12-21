@@ -31,7 +31,7 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
     private static final String TITLE = "Short Cases in Clinical Medicine";
     private final Handler timer = new Handler(Looper.getMainLooper());
     private WebView reader;
-    private LinearLayout readingControls;
+    private LinearLayout readingControls, reviewControls;
     private boolean fullScreen;
     private int savedSystemUi, readingTextSize=150;
     private volatile Chapter chapter;
@@ -178,6 +178,19 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
         showAccess(approvedAccount);
     }
 
+    private RecallReview review() {
+        return RecallReview.book(this,approvedAccount,"short-cases");
+    }
+
+    private void reviewPlace(RecallReview.Focus focus) {
+        if(!requireReaderAccess())return;
+        ReadingPlace place=ReadingPlace.recallPlace(focus.id());
+        if(place==null)return;
+        boolean local=offline.saved(grant,place.system);
+        if(offlineMenu&&!local){message("Download this chapter to revise it offline.");return;}
+        openChapter(place,local,focus);
+    }
+
     private void home() {
         ShortCaseLibraryUi.toolbar(this, "Exam", "Downloads", R.drawable.sc_download, () -> {
             groupQuery = ""; groupScroll = 0; switchMenu(Menu.DOWNLOADS);
@@ -190,6 +203,11 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
         ShortCaseLibraryUi.searchAction(body, "Search the whole book", () -> {
             selected = null; topicQuery = ""; topicIndex = topicOffset = 0; switchMenu(Menu.TOPICS);
         });
+        review().menu(body,id->{
+            ReadingPlace place=ReadingPlace.recallPlace(id);
+            if(place==null || (offlineMenu&&!offline.saved(grant,place.system)))return null;
+            return place.label();
+        },this::reviewPlace,this::showDialog);
         ReadingPlace saved = ReadingPlace.load(bookmarks(), approvedAccount);
         if (saved != null && (!offlineMenu || offline.saved(grant, saved.system))) {
             OwnerUi.gap(body, compact ? 10 : 18);
@@ -547,7 +565,7 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
 
     @Override void clearContent() {
         if(fullScreen) leaveFullScreen();
-        readingControls=null;
+        readingControls=reviewControls=null;
         if (topicPanel != null) {
             topicPanel.closePanel();
             topicPanel = null;
@@ -595,7 +613,7 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
             Uri uri = Uri.parse(url);
             if (place.system.contains(uri)) {
                 place = new ReadingPlace(place.system, uri.getEncodedFragment(), reader.getScrollY());
-                place.save(bookmarks(), approvedAccount);
+                if(!chapter.reviewing)place.save(bookmarks(), approvedAccount);
             }
         }
         return place;
@@ -611,6 +629,28 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
             this.system = system;
             this.anchor = anchor != null && anchor.matches("[A-Za-z0-9_-]{1,100}") ? anchor : "";
             this.offset = Math.max(0, offset);
+        }
+
+        // Use an allowlisted topic fragment when available, otherwise a scroll position.
+        String recallId() {
+            boolean topic=!anchor.isEmpty()&&!"contents".equals(anchor);
+            return system.id+"."+(topic?anchor:"")+"."+(topic?0:offset/128*128);
+        }
+
+        static ReadingPlace recallPlace(String id) {
+            String[] parts=id.split("\\.",-1);
+            if(parts.length!=3)return null;
+            ShortCaseChapter unit=ShortCaseChapter.byId(parts[0]);
+            if(unit==null)return null;
+            try{
+                ReadingPlace place=new ReadingPlace(unit,parts[1],Integer.parseInt(parts[2]));
+                return place.recallId().equals(id)?place:null;
+            }catch(NumberFormatException invalid){return null;}
+        }
+
+        String label(){
+            return system.title+" · "+(!anchor.isEmpty()&&!"contents".equals(anchor)
+                    ?anchor.replace('-',' '):offset<128?"Start":"Position "+(offset/128+1));
         }
 
         String location() { return anchor.isEmpty() ? system.page : system.page + "#" + anchor; }
@@ -632,6 +672,10 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
     }
 
     private void openChapter(ReadingPlace place, boolean local) {
+        openChapter(place,local,null);
+    }
+
+    private void openChapter(ReadingPlace place, boolean local, RecallReview.Focus focus) {
         if (!requireReaderAccess()) return;
         if (busy) return;
         String token = client.session();
@@ -641,7 +685,7 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
             message("Checking offline reading access…");
             call(ShortCaseService.ACCESS, null, result -> {
                 if (result == null || result.status >= 500) {
-                    if (cached(token) != null) renderChapter(place, true, token);
+                    if (cached(token) != null) renderChapter(place, true, token, focus);
                     else retry("Connect to renew offline book access.");
                     return;
                 }
@@ -652,14 +696,14 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
                     refresh();
                     return;
                 }
-                renderChapter(place, true, token);
+                renderChapter(place, true, token, focus);
             });
             return;
         }
-        renderChapter(place, local, token);
+        renderChapter(place, local, token, focus);
     }
 
-    private void renderChapter(ReadingPlace place, boolean local, String token) {
+    private void renderChapter(ReadingPlace place, boolean local, String token, RecallReview.Focus focus) {
         if (!requireReaderAccess()) return;
         screen(place.system.title);
         message("Opening the chapter…");
@@ -691,9 +735,19 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
         settings.setBuiltInZoomControls(true);
         settings.setDisplayZoomControls(false);
         Chapter active = new Chapter(token, place, local, grant);
+        active.reviewing=focus!=null;
         returningSession = "";
         chapter = active;
         reader.setWebViewClient(new ChapterNavigation(active));
+        RecallReview review=review();
+        reviewControls=OwnerUi.column(this);
+        root.addView(reviewControls,-1,-2);
+        OwnerUi.button(reviewControls,"★ Important · Assess recall",false,()->{
+            if(active!=chapter||!requireReaderAccess()||!active.loaded)return;
+            ReadingPlace current=focus==null?rememberPlace():place;
+            review.assess(current.recallId(),current.label(),this::showDialog);
+        });
+        review.navigation(reviewControls,focus,this::reviewPlace,this::refresh);
         root.addView(reader, new LinearLayout.LayoutParams(-1, 0, 1));
         reader.loadUrl(place.location());
         timer.postDelayed(() -> verifyOpenChapter(active), 60_000);
@@ -703,6 +757,7 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
         if (!requireReaderAccess()) return;
         if (fullScreen || reader==null) return;
         fullScreen=true;
+        if(reviewControls!=null)reviewControls.setVisibility(View.GONE);
         savedSystemUi=getWindow().getDecorView().getSystemUiVisibility();
         root.getChildAt(0).setVisibility(View.GONE);
         BookPageZoom.immersive(getWindow());
@@ -729,6 +784,7 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
     private void leaveFullScreen() {
         if (!fullScreen) return;
         fullScreen=false;
+        if(reviewControls!=null)reviewControls.setVisibility(View.VISIBLE);
         getWindow().getDecorView().setSystemUiVisibility(savedSystemUi);
         if (readingControls!=null) root.removeView(readingControls);
         readingControls=null;root.getChildAt(0).setVisibility(View.VISIBLE);
@@ -829,6 +885,7 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
         private boolean closed;
 
         final ReadingPlace openedAt;
+        boolean reviewing;
         boolean loaded;
         int scrollToRestore;
 
