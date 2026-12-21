@@ -47,6 +47,12 @@
     if(/physician|internal medicine|postgraduate trainee/.test(s))return "physician";
     return "other";
   };
+  // Keep one card per doctor when a published title covers both specialties.
+  const doctorFacets = record => {
+    const primary=sukDoctorFacet(record);
+    return primary==="family" && /pulmonolog|chest specialist/.test(normal(title(record))) ? [primary,"pulmo"] : [primary];
+  };
+  const practices = record => [record,...(record.otherPractices||[])];
   const searchable = record => normal([record.name,record.city,...(record.cities||[]),title(record),record.hospital,record.area,record.qualifications,...(record.searchAliases||[])].join(" "));
   /* Search aliases point to published medical specialties, not diagnoses or inferred credentials. */
   const specialtyAliases = new Map([
@@ -66,7 +72,7 @@
   const matchesTextSearch = (record,query) => {
     if(!query)return true;
     const specialty=specialtyAliases.get(query);
-    return specialty ? sukDoctorFacet(record)===specialty : searchable(record).includes(query);
+    return specialty ? doctorFacets(record).includes(specialty) : searchable(record).includes(query);
   };
   const filterByCity = (records,cityName) => {
     const selected=normal(cityName);
@@ -143,10 +149,10 @@
     if(r.name)search.searchParams.set("q",r.name);
     return {url:search.href,label:"Search Slashcure (direct doctor link unavailable) ↗",direct:false};
   };
-  const sukkurPortraits = {"/doctors/sukkur/dr-aftab-ahmed-mughal/": "/assets/home/dr-aftab-ahmed-mughal-photo.svg", "/doctors/sukkur/dr-rizwana-qureshi/": "/assets/home/dr-rizwana-qureshi.webp", "/doctors/sukkur/dr-aneel-ahmed-ghanghro/": "/assets/home/dr-aneel-ahmed-ghanghro.webp", "/doctors/sukkur/dr-bashir-ahmed-khoso/": "/assets/home/dr-bashir-ahmed-khoso.webp", "/doctors/sukkur/dr-salma-lakho/": "/assets/home/dr-salma-lakho.webp", "/doctors/sukkur/dr-komal-kandhir/": "/assets/home/dr-komal-kandhir-photo.svg", "/doctors/sukkur/prof-dr-kirpal-das-makheja/": "/assets/home/prof-dr-kirpal-das-makheja-photo.svg", "/doctors/sukkur/dr-aisha-aman/": "/assets/home/dr-aisha-aman.webp", "/doctors/sukkur/dr-murk-channa/": "/assets/home/dr-murk-channa-photo.svg"};
+  const doctorPortraits = {"/doctors/karachi/dr-muhammad-ali/": "/assets/dr-muhammad-ali-karachi.jpg", "/doctors/sukkur/dr-aftab-ahmed-mughal/": "/assets/home/dr-aftab-ahmed-mughal-photo.svg", "/doctors/sukkur/dr-rizwana-qureshi/": "/assets/home/dr-rizwana-qureshi.webp", "/doctors/sukkur/dr-aneel-ahmed-ghanghro/": "/assets/home/dr-aneel-ahmed-ghanghro.webp", "/doctors/sukkur/dr-bashir-ahmed-khoso/": "/assets/home/dr-bashir-ahmed-khoso.webp", "/doctors/sukkur/dr-salma-lakho/": "/assets/home/dr-salma-lakho.webp", "/doctors/sukkur/dr-komal-kandhir/": "/assets/home/dr-komal-kandhir-photo.svg", "/doctors/sukkur/prof-dr-kirpal-das-makheja/": "/assets/home/prof-dr-kirpal-das-makheja-photo.svg", "/doctors/sukkur/dr-aisha-aman/": "/assets/home/dr-aisha-aman.webp", "/doctors/sukkur/dr-murk-channa/": "/assets/home/dr-murk-channa-photo.svg"};
   const card = (r, sukDoctorIcons=false) => {
     const type=sukDoctorIcons ? specialtyIconType(r) : "";
-    const portrait=sukDoctorIcons && sukkurPortraits[r.url];
+    const portrait=sukDoctorIcons && doctorPortraits[r.url];
     const icon=portrait ? '<div class="sp-directory-icon sp-doctor-portrait"><img src="'+esc(portrait)+'" width="88" height="88" loading="lazy" decoding="async" alt="'+esc(r.name)+'"></div>' : sukDoctorIcons ? '<div class="sp-directory-icon sp-specialty-icon sp-specialty-'+type+'" aria-hidden="true">'+specialtyIcon(type)+'</div>'
       : '<div class="sp-directory-icon" aria-hidden="true">'+esc(symbol(r))+'</div>';
     const external=slashcureLink(r);
@@ -156,8 +162,8 @@
         '<span class="sp-card-type">'+(r.kind==="hospital"?"HEALTHCARE FACILITY":"DOCTOR PROFILE")+' · '+esc(r.city)+'</span>'+
         '<h3><a href="'+esc(r.url)+'">'+esc(r.name)+'</a></h3>'+
         '<p class="sp-card-specialty">'+esc(title(r))+'</p>'+
-        (r.consultationMode==="video-only"?'<p class="sp-card-clinic">Video consultations only</p>':r.hospital?'<p class="sp-card-clinic">⌖ '+esc(r.hospital)+'</p>':"")+
-        (r.area?'<p class="sp-card-patient-detail"><strong>Listed area:</strong> '+esc(r.area)+'</p>':"")+
+        (r.consultationMode==="video-only"?'<p class="sp-card-clinic">Video consultations only</p>':r.hospital?'<p class="sp-card-clinic">⌖ '+esc(practices(r).map(p=>p.hospital).join(" · "))+'</p>':"")+
+        (r.area?'<p class="sp-card-patient-detail"><strong>Listed area:</strong> '+esc([...new Set(practices(r).map(p=>p.area))].join(" · "))+'</p>':"")+
         (r.kind==="hospital"&&r.address?'<p class="sp-card-patient-detail"><strong>Address:</strong> '+esc(r.address)+'</p>':"")+
         '<div class="sp-cross-profile-actions" aria-label="SlashPromo and Slashcure navigation">'+
           '<a class="sp-cross-link sp-cross-link-local" href="'+esc(r.url)+'">View SlashPromo Profile ↗</a>'+
@@ -238,7 +244,7 @@
       specs.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join("");
     /* Hospital and area choices reflect only fields actually published for the chosen city. */
     const refreshDependentFilters = () => {
-      const scoped=filterByCity(items,city?.value);
+      const scoped=filterByCity(items,city?.value).flatMap(practices);
       if(area){
         const selected=area.value;
         const areas=[...new Set(scoped.map(r=>r.area||"").filter(Boolean))].sort();
@@ -276,8 +282,7 @@
     if(facetTabs){
       const counts=new Map();
       items.forEach(item=>{
-        const key=sukDoctorFacet(item);
-        counts.set(key,(counts.get(key)||0)+1);
+        for(const key of doctorFacets(item))counts.set(key,(counts.get(key)||0)+1);
       });
       facetTabs.replaceChildren();
       [["","All doctors"],...sukDoctorFacetDefinitions.filter(([key])=>counts.has(key))].forEach(([key,label])=>{
@@ -311,8 +316,9 @@
       const av=normal(area?.value);
       const hv=normal(hospital?.value);
       const matches=filterByCity(items,city?.value).filter(r=>matchesTextSearch(r,q) &&
-        (!sv||normal(title(r)) === sv) && (!av||normal(r.area)===av) && (!hv||hospitalKey(r.hospital)===hv) &&
-        (!activeFacet||sukDoctorFacet(r)===activeFacet)).sort((a,b)=>{
+        (!sv||normal(title(r)) === sv) && (!av&&!hv || practices(r).some(p=>
+          (!av||normal(p.area)===av) && (!hv||hospitalKey(p.hospital)===hv))) &&
+        (!activeFacet||doctorFacets(r).includes(activeFacet))).sort((a,b)=>{
         if(!cv&&!initialCity&&preferredCity){
           const local=normal(preferredCity);
           const aLocal=(a.cities||[a.city]).some(c=>normal(c)===local)?1:0;
@@ -324,7 +330,8 @@
       const current=matches.slice(0,showing);
       const sukDoctorIcons=(scope === "sukkur" || scope === "karachi") && type === "doctor";
       output.innerHTML=current.map(r=>card(r,sukDoctorIcons)).join("");
-      const state=matches.length===0?"No matching profiles yet. Try a different name, city or specialty.":`${matches.length} ${type === "hospital"?"healthcare facilities":"doctor profiles"} found`;
+      const unit=type==="hospital" ? (matches.length===1?"healthcare facility":"healthcare facilities") : (matches.length===1?"doctor profile":"doctor profiles");
+      const state=matches.length===0?"No matching profiles yet. Try a different name, city or specialty.":`${matches.length} ${unit} found`;
       if(label)label.textContent=state;
       const hasPreferred=!initialCity&&Boolean(preferredCity)&&items.some(r=>(r.cities||[r.city]).some(c=>normal(c)===normal(preferredCity)));
       preferenceNote.hidden=!hasPreferred;

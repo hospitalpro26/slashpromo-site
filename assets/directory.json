@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-16",
+  "updatedAt": "2026-12-21",
   "note": "SlashPromo-owned searchable directory. Publicly supplied/profile data must be reviewed before adding or editing; schedules should be verified at the provider.",
   "doctors": [
     {
@@ -256,6 +256,58 @@
       "hospital": "Memon Medical Institute Hospital",
       "url": "/doctors/karachi/dr-mariya-saleem/",
       "externalProfile": "https://slashcure.com/thoracic-surgeons/karachi/dr-mariya-saleem",
+      "hospitalpro": "",
+      "kind": "doctor"
+    },
+    {
+      "id": "karachi-dr-muhammad-ali",
+      "name": "Dr. Muhammad Ali",
+      "city": "Karachi",
+      "cities": [
+        "Karachi"
+      ],
+      "specialty": "Consultant Pulmonologist & Family Physician",
+      "qualifications": "MBBS, RMP, DTCD (Pulmonology)",
+      "hospital": "Medicenter General Hospital",
+      "area": "P.E.C.H.S. Block 2",
+      "otherPractices": [
+        {
+          "hospital": "Family Care Hospital",
+          "area": "P.E.C.H.S. Block 2"
+        },
+        {
+          "hospital": "MAKS Medical Center",
+          "area": "Khudadad Colony"
+        }
+      ],
+      "searchAliases": [
+        "Dr M Ali",
+        "Dr. M Ali",
+        "Dr Muhammad Ali",
+        "Pulmonology",
+        "Chest physician",
+        "Chest specialist Karachi",
+        "Muhammad Ali Karachi",
+        "Doctor Muhammad Ali",
+        "ڈاکٹر محمد علی",
+        "کراچی",
+        "Chest specialist",
+        "Lung specialist",
+        "Family doctor",
+        "Family medicine",
+        "سانس کا ڈاکٹر",
+        "سینے کے امراض",
+        "فیملی فزیشن",
+        "PECHS",
+        "Ghazali Road",
+        "Khalid Bin Waleed Road",
+        "Family Care Hospital",
+        "MAKS Medical Center",
+        "MAKS Medical Centre",
+        "Khudadad Colony"
+      ],
+      "url": "/doctors/karachi/dr-muhammad-ali/",
+      "externalProfile": "https://slashcure.com/pulmonologists/karachi/dr-muhammad-ali",
       "hospitalpro": "",
       "kind": "doctor"
     },

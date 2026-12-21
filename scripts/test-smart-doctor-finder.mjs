@@ -9,7 +9,7 @@ assert.ok(source.includes("if (!roots.length) return;"),"Original script guard c
 assert.ok(source.trimEnd().endsWith("})();"),"Unexpected script format");
 const instrumented=source
   .replace("if (!roots.length) return;","/* test harness allows pure helper evaluation */")
-  .replace(/}\)\(\);\s*$/,"globalThis.__finder={normal,matchesTextSearch,filterByCity,hospitalKey,slashcureLink};})();");
+  .replace(/}\)\(\);\s*$/,"globalThis.__finder={doctorFacets,practices,normal,matchesTextSearch,filterByCity,hospitalKey,slashcureLink};})();");
 const sandbox={
   document:{querySelectorAll:()=>[]},
   fetch:async()=>({ok:true,json:async()=>({doctors:[],hospitals:[]})}),
@@ -42,6 +42,16 @@ for(const city of ["Sukkur","Karachi","Lahore","Khairpur","Hyderabad","Pano Aqil
   assert.ok(subset.every(d=>(d.cities||[d.city]).some(c=>normal(c)===normal(city))),city+" filtering");
 }
 assert.equal(hospitalKey("Hira Medical Centre, Sukkur"),hospitalKey("Hira Medical Centre Sukkur"),"Existing hospital alias retained");
+
+const ali=doctors.find(d=>d.url==="/doctors/karachi/dr-muhammad-ali/");
+assert(ali);
+assert.deepEqual([...sandbox.__finder.doctorFacets(ali)].sort(),["family","pulmo"]);
+for(const keyword of ["ڈاکٹر محمد علی","پھیپھڑوں کا ڈاکٹر","family physician","chest specialist","pulmonologist"]){
+ assert(matchesTextSearch(ali,normal(keyword)),keyword);
+}
+const clinics=sandbox.__finder.practices(ali);
+assert.equal(clinics.length,3);
+for(const clinic of clinics)assert(matchesTextSearch(ali,normal(clinic.hospital)),clinic.hospital);
 
 const direct=doctors.find(d=>/^https:\/\/(?:www\.)?slashcure\.com\/[^/]+\/[^/]+\/dr-/i.test(d.externalProfile||""));
 assert.ok(direct,"A verified-format Slashcure doctor URL must exist");

@@ -14,6 +14,7 @@ for(const url of pages.keys())assert(inventory.has(url),"Missing URL from invent
 const links=db.doctors.map(d=>d.externalProfile).filter(url=>/\/dr-[a-z-]+$/.test(url));
 assert.equal(new Set(links).size,links.length,"A personal profile was assigned more than once");
 const routes={
+ "dr-muhammad-ali":["karachi","pulmonologists","doctors/karachi/pulmonologists"],
  "dr-bakhtawar-bilal-soomro":["khairpur","consultant-physicians","doctors/khairpur"],
  "dr-fayyaz-ahmed":["shikarpur","general-physicians","shikarpur/doctors"],
  "dr-fazalullah-mahar":["shikarpur","orthopedic-surgeons","shikarpur/doctors"],
@@ -47,6 +48,29 @@ for(const [slug,[city,branch,...related]] of Object.entries(routes)){
  }
  assert(pages.has(origin+path));
  assert(html.includes('lang="ur" dir="rtl"'));
+}
+const karachiProfile="/doctors/karachi/dr-muhammad-ali/";
+const karachiSpecialty="/doctors/karachi/pulmonologists/";
+const aliHtml=text(karachiProfile.slice(1)+"index.html");
+assert(aliHtml.includes('src="/assets/dr-muhammad-ali-karachi.jpg"'));
+assert(readFileSync("assets/dr-muhammad-ali-karachi.jpg").length>0);
+const aliGraph=JSON.parse(aliHtml.match(/<script type="application\/ld\+json">(.+?)<\/script>/s)[1])["@graph"];
+const aliFaq=aliGraph.find(n=>n["@type"]==="FAQPage").mainEntity;
+assert.equal(aliFaq.length,12);
+for(const q of aliFaq){
+ assert(aliHtml.includes('id="'+new URL(q.url).hash.slice(1)+'"'));
+ for(const value of [q.name,q.acceptedAnswer.text])assert(aliHtml.split("</head>")[1].includes(value));
+}
+const karachi=text("karachi/index.html");
+const list=JSON.parse(karachi.match(/<script type="application\/ld\+json">(.+?)<\/script>/s)[1])["@graph"].find(n=>n["@type"]==="ItemList");
+const localDoctors=db.doctors.filter(d=>d.city==="Karachi");
+assert.equal(list.numberOfItems,localDoctors.length);
+assert.deepEqual(list.itemListElement.map(x=>x.item.url).sort(),localDoctors.map(d=>origin+d.url).sort());
+assert(text("index.html").includes('href="'+karachiProfile+'"'));
+assert(text("hospitals/index.html").includes('href="'+karachiProfile+'#clinics"'));
+assert(pages.has(origin+karachiSpecialty));
+for(const page of ["karachi","specialties","doctors/karachi/dr-muhammad-ali"]){
+ assert(text(page+"/index.html").includes('href="'+karachiSpecialty+'"'));
 }
 const profilePath="/doctors/khairpur/dr-bakhtawar-bilal-soomro/";
 const watchPath="/videos/dr-bakhtawar-bilal-soomro/";
