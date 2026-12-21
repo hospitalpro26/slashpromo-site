@@ -4,7 +4,7 @@
   "site": "https://slashpromo.com/",
   "description": "Canonical public healthcare discovery URLs for Pakistan. Slashpromo links to primary Slashcure profiles where verified.",
   "generated_from": "https://slashpromo.com/sitemap.xml",
-  "generated_on": "2026-12-17",
+  "generated_on": "2026-12-21",
   "notes": [
     "A navigation index only; not a live medical database, not a provider quality ranking, and not a statement of current appointments or OPD availability.",
     "Follow each canonical page and its verified Slashcure link for provider facts. Do not infer qualifications, clinic hours, phone numbers, services or current availability from URLs.",
@@ -18,7 +18,7 @@
     "primary_provider_source": "https://slashcure.com/",
     "video_sitemap": "https://slashpromo.com/video-sitemap.xml"
   },
-  "total_urls": 296,
+  "total_urls": 298,
   "pages": [
     {
       "url": "https://slashpromo.com/dermatology/",
@@ -127,27 +127,27 @@
     },
     {
       "url": "https://slashpromo.com/",
-      "lastmod": "2026-12-16",
+      "lastmod": "2026-12-21",
       "type": "homepage"
     },
     {
       "url": "https://slashpromo.com/cities/",
-      "lastmod": "2026-12-15",
+      "lastmod": "2026-12-21",
       "type": "directory"
     },
     {
       "url": "https://slashpromo.com/doctors/",
-      "lastmod": "2026-12-16",
+      "lastmod": "2026-12-21",
       "type": "doctor-directory"
     },
     {
       "url": "https://slashpromo.com/specialties/",
-      "lastmod": "2026-12-16",
+      "lastmod": "2026-12-21",
       "type": "directory"
     },
     {
       "url": "https://slashpromo.com/hospitals/",
-      "lastmod": "2026-11-22",
+      "lastmod": "2026-12-21",
       "type": "hospital-directory"
     },
     {
@@ -312,13 +312,18 @@
     },
     {
       "url": "https://slashpromo.com/karachi/",
-      "lastmod": "2026-11-21",
+      "lastmod": "2026-12-21",
       "type": "city-or-feature"
     },
     {
       "url": "https://slashpromo.com/doctors/karachi/physiotherapists/",
       "lastmod": "2026-11-08",
       "type": "doctor-profile"
+    },
+    {
+      "url": "https://slashpromo.com/doctors/karachi/pulmonologists/",
+      "lastmod": "2026-12-21",
+      "type": "specialty"
     },
     {
       "url": "https://slashpromo.com/doctors/ghotki/dr-imran-ali-kalwar/",
@@ -713,6 +718,11 @@
     {
       "url": "https://slashpromo.com/doctors/karachi/dr-mariya-saleem/",
       "lastmod": "2026-11-08",
+      "type": "doctor-profile"
+    },
+    {
+      "url": "https://slashpromo.com/doctors/karachi/dr-muhammad-ali/",
+      "lastmod": "2026-12-21",
       "type": "doctor-profile"
     },
     {

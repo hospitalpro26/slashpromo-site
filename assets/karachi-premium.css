@@ -139,3 +139,16 @@
   .sp-karachi-premium .band-cta{padding:25px}
   .sp-karachi-premium #listed-doctors .sp-search-panel{padding:15px}
 }
+
+/* City editorial styles and the paired links use different button surfaces. */
+.sp-karachi-premium #listed-doctors .sp-cross-profile-actions a.sp-cross-link-external,
+.sp-karachi-premium #listed-doctors [data-native-reset] {
+  background:#fff!important;
+  color:#0e5190!important;
+  column-gap:4px;
+}
+.sp-karachi-premium #listed-doctors .sp-cross-profile-actions a.sp-cross-link-external:hover,
+.sp-karachi-premium #listed-doctors [data-native-reset]:hover {
+  background:#edf5ff!important;
+}
+.sp-karachi-premium #listed-doctors .sp-directory-card p.sp-card-clinic {color:#425875}

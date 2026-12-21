@@ -42,6 +42,7 @@ All canonical public URLs in the XML sitemap. This is an AI-readable navigation 
 - https://slashpromo.com/hospitals/hyderabad/tabba-heart-institute/
 - https://slashpromo.com/karachi/
 - https://slashpromo.com/doctors/karachi/physiotherapists/
+- https://slashpromo.com/doctors/karachi/pulmonologists/
 - https://slashpromo.com/doctors/ghotki/dr-imran-ali-kalwar/
 - https://slashpromo.com/doctors/hyderabad/dr-ali-haseeb-qazi/
 - https://slashpromo.com/doctors/khairpur/dr-ashfaque-ali-baloch/
@@ -121,6 +122,7 @@ All canonical public URLs in the XML sitemap. This is an AI-readable navigation 
 - https://slashpromo.com/doctors/wari/dr-mahboob-ali/
 - https://slashpromo.com/doctors/karachi/dr-mahum-jamil/
 - https://slashpromo.com/doctors/karachi/dr-mariya-saleem/
+- https://slashpromo.com/doctors/karachi/dr-muhammad-ali/
 - https://slashpromo.com/doctors/shikarpur/dr-muhammad-ali/
 - https://slashpromo.com/doctors/lakhi-ghulam-shah/dr-muhammad-faheemullah/
 - https://slashpromo.com/doctors/karachi/dr-muhammad-nawaz-chachar/
