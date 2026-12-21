@@ -75,7 +75,7 @@ final class QuizRevisionSource {
         ExamReview history=new ExamReview(context.getSharedPreferences("LibraryActivity",0),account,false);
         for(ToacsCategory category:ToacsCategory.values()){
             if(Thread.currentThread().isInterrupted())return;
-            if(!graded(category)||!policy.allows(category.examSection())||!store.hasInstalledFiles(category))continue;
+            if(!supported(category)||!policy.allows(category.examSection())||!store.hasInstalledFiles(category))continue;
             if(!ExamPolicy.allowed(context,category.examSection(),account))continue;
             try(InputStream in=store.openStations(category); ByteArrayOutputStream bytes=new ByteArrayOutputStream()){
                 byte[] buffer=new byte[8192];int count;
@@ -111,6 +111,12 @@ final class QuizRevisionSource {
                 ctx->new Intent(ctx,CmdtActivity.class).putExtra(CATEGORY,subject.slug).putExtra(INDEX,id)));
         }
     }
+    static boolean revealCard(ToacsCategory c){
+        return c==ToacsCategory.TB_GUIDES || c==ToacsCategory.TB_RADIOLOGY;
+    }
+    static boolean supported(ToacsCategory c){
+        return revealCard(c) || graded(c);
+    }
     static boolean graded(ToacsCategory c){
         return c.isHepatology()||c==ToacsCategory.TB_MCQS||c==ToacsCategory.TB_TOPICS
                 ||c==ToacsCategory.TB_EXTRA||c==ToacsCategory.CRITERIA;
@@ -119,14 +125,15 @@ final class QuizRevisionSource {
         String subject=c.isHepatology()?"Hepatology Exam":c.isTuberculosis()?"Tuberculosis":"Diagnostic Criteria";
         for(int i=0;i<cards.length();i++){
             JSONObject q=cards.optJSONObject(i);
-            if(q==null||!q.has("options")&&!q.has("challenge"))continue;
+            boolean manual=revealCard(c);
+            if(q==null || (manual ? q.optJSONArray("questions")==null : !q.has("options")&&!q.has("challenge")))continue;
             String id=q.optString("id");
             if(id.isEmpty())continue;
-            int grade=history.result(c,id);
-            if(grade<0&&!history.marked(id))continue;
+            int rating=manual ? history.recall(c,id) : state(history.result(c,id),1);
+            if(rating==RevisionItem.UNANSWERED&&!history.marked(id))continue;
             String topic=c==ToacsCategory.CRITERIA?q.optString("system",c.title):c.title;
             String label=q.has("options")?q.optString("scenario"):q.optString("title",q.optString("scenario"));
-            out.add(new RevisionItem(exam(c,id),c.examSection(),subject,topic,label,state(grade,1),history.marked(id),
+            out.add(new RevisionItem(exam(c,id),c.examSection(),subject,topic,label,rating,history.marked(id),
                 ctx->new Intent(ctx,LibraryActivity.class).putExtra(CATEGORY,c.id).putExtra(CARD,id)));
         }
     }

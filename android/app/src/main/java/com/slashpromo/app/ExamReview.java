@@ -50,6 +50,26 @@ final class ExamReview {
 
     void toggle(String id) {prefs.edit().putBoolean(prefix+"mark."+id,!marked(id)).apply();}
 
+    // Unscored TB card self-assessments are separate from challenge results.
+    int recall(ToacsCategory category,String id) {
+        int rating=prefs.getInt(prefix+"recall."+category.id+"."+id,RevisionItem.UNANSWERED);
+        return rating==RevisionItem.REVISE || rating==RevisionItem.RECALLED ? rating : RevisionItem.UNANSWERED;
+    }
+
+    void assess(android.content.Context context,ToacsCategory category,String id,int rating) {
+        if(!QuizRevisionSource.revealCard(category) || id.isEmpty())return;
+        String pref=prefix+"recall."+category.id+"."+id;
+        String key=QuizRevisionSource.exam(category,id);
+        if(rating==RevisionItem.UNANSWERED){
+            prefs.edit().remove(pref).apply();
+            RevisionSchedule.clear(context,account,key);
+        }else if(rating==RevisionItem.REVISE || rating==RevisionItem.RECALLED){
+            RevisionSchedule.record(context,account,key,rating==RevisionItem.RECALLED,
+                    recall(category,id)==RevisionItem.REVISE);
+            prefs.edit().putInt(pref,rating).apply();
+        }
+    }
+
     int result(ToacsCategory category,String id) {
         String key="offlineStudy."+(category.isHepatology()?"hep":"tb")+".result."+id;
         int score=prefs.getInt(prefix+"result."+category.id+"."+id,legacy?prefs.getInt(key,-1):-1);

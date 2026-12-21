@@ -78,6 +78,32 @@ public class QuizRevisionSourceTest {
         assertEquals(0,state.restore().station);
     }
 
+    @Test public void tbRevealCardsPreserveMarksWithoutChangingGradesOrResume()throws Exception{
+        ExamReview progress=new ExamReview(prefs,"alice");
+        progress.remember(ToacsCategory.TB_MCQS,"regular","all");
+        for(ToacsCategory c:new ToacsCategory[]{ToacsCategory.TB_GUIDES,ToacsCategory.TB_RADIOLOGY}){
+            String id="sample-"+c.id;
+            JSONObject card=new JSONObject().put("id",id).put("title","Study").put("questions",new JSONArray().put(new JSONObject()));
+            JSONArray cards=new JSONArray().put(card);
+            assertTrue(QuizRevisionSource.supported(c));
+            progress.toggle(id);
+            rows.clear();QuizRevisionSource.examRows(progress,c,cards,rows);
+            assertEquals(1,rows.size());assertTrue(rows.get(0).important);assertFalse(rows.get(0).graded());
+            assertEquals(id,rows.get(0).target.open(app).getStringExtra(QuizRevisionSource.CARD));
+            progress.assess(app,c,id,RevisionItem.REVISE);
+            rows.clear();QuizRevisionSource.examRows(progress,c,cards,rows);
+            assertTrue(rows.get(0).missed());assertFalse(rows.get(0).graded());
+            progress.assess(app,c,id,RevisionItem.RECALLED);
+            rows.clear();QuizRevisionSource.examRows(progress,c,cards,rows);
+            assertEquals(RevisionItem.RECALLED,rows.get(0).state);assertTrue(rows.get(0).important);
+            assertEquals(-1,progress.result(c,id));assertEquals("regular",progress.resume("tb","id",""));
+            rows.clear();QuizRevisionSource.examRows(new ExamReview(prefs,"bob",false),c,cards,rows);
+            assertTrue(rows.isEmpty());
+            progress.assess(app,c,id,RevisionItem.UNANSWERED);progress.toggle(id);
+            QuizRevisionSource.examRows(progress,c,cards,rows);assertTrue(rows.isEmpty());
+        }
+    }
+
     @Test public void scanDoesNotClaimUnownedHistoryAndChallengeRetryKeepsProgress()throws Exception{
         ToacsCategory category=ToacsCategory.CRITERIA;
         JSONObject correct=new JSONObject().put("correct",true);

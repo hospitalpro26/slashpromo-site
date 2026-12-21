@@ -1791,13 +1791,19 @@ public final class LibraryActivity extends Activity {
         if (!requireExam(category.examSection(), () -> tbItem(category, cards, index, mode))) return;
         ExamReview progress=practiceProgress();if(progress==null)return;
         org.json.JSONObject card = cards.get(index); String id = card.optString("id");
-        progress.remember(category,id,mode);
-        examScreen(card.optString("title", "Study practice"), "Back to " + category.title, () -> learningList(category, mode));
+        boolean dashboard=QuizRevisionSource.MODE.equals(mode);
+        if(dashboard){
+            if(!progress.account.equals(getIntent().getStringExtra(RevisionItem.ACCOUNT))){finish();return;}
+            examScreen(card.optString("title","Study practice"),"My Revision",this::finish);
+        }else{
+            progress.remember(category,id,mode);
+            examScreen(card.optString("title", "Study practice"), "Back to " + category.title, () -> learningList(category, mode));
+        }
         StudySharing.section(this, analyticsSection(category));
         body.addView(label((index + 1) + " of " + cards.size() + " · " + card.optString("system"), 15));
         if (index > 0) button("Previous", () -> tbItem(category, cards, index - 1, mode));
         if (index + 1 < cards.size()) button("Next", () -> tbItem(category, cards, index + 1, mode));
-        else button("Finish review", () -> learningList(category, mode));
+        else if(!dashboard)button("Finish review", () -> learningList(category, mode));
         importantButton(progress,category,id);
         if (category.hasImages()) {
             body.addView(label(card.optString("scenario"), 17));
@@ -1810,6 +1816,24 @@ public final class LibraryActivity extends Activity {
             TextView answer = label(qa.optString("answer"), 17); answer.setTextColor(0xff1744b6); applyVivaHighlights(answer); answer.setVisibility(View.GONE);
             Button reveal = new Button(this); reveal.setAllCaps(false); reveal.setText("Reveal answer"); body.addView(reveal); body.addView(answer);
             examClick(reveal, v -> { boolean show = answer.getVisibility() != View.VISIBLE; answer.setVisibility(show ? View.VISIBLE : View.GONE); reveal.setText(show ? "Hide answer" : "Reveal answer"); });
+        }
+        if (QuizRevisionSource.revealCard(category)) {
+            TextView status=label("",16);body.addView(status);
+            Runnable repaint=()->{
+                int rating=progress.recall(category,id);
+                status.setText(rating==RevisionItem.REVISE?"Needs revision":
+                        rating==RevisionItem.RECALLED?"Recalled correctly":"Rate this card after checking your answers");
+            };
+            repaint.run();
+            java.util.function.IntConsumer rate=rating->{
+                if(!ExamPolicy.allowed(this,category.examSection(),progress.account)){examAccessLost();return;}
+                progress.assess(this,category,id,rating);
+                repaint.run();
+            };
+            button("Needs revision",()->rate.accept(RevisionItem.REVISE));
+            button("Recalled correctly",()->rate.accept(RevisionItem.RECALLED));
+            button("Clear self-assessment",()->rate.accept(RevisionItem.UNANSWERED));
+            if(dashboard)button("Back to My Revision",this::finish);
         }
         if (card.has("challenge")) button("Play recall challenge", () -> {
             try {
@@ -1921,7 +1945,7 @@ public final class LibraryActivity extends Activity {
         try {
             ToacsCategory category=ToacsCategory.fromId(intent.getStringExtra(QuizRevisionSource.CATEGORY));
             String section=category.examSection();
-            if (!QuizRevisionSource.graded(category) || !ExamPolicy.allowed(this,section,account)) {
+            if (!QuizRevisionSource.supported(category) || !ExamPolicy.allowed(this,section,account)) {
                 finish();return true;
             }
             if (!requireExam(section,this::finish))return true;
@@ -1929,6 +1953,10 @@ public final class LibraryActivity extends Activity {
             if (progress==null || !account.equals(progress.account)){finish();return true;}
             java.util.List<org.json.JSONObject> cards=tbCards(category);
             for (org.json.JSONObject card:cards) if (card.optString("id").equals(id)) {
+                if(QuizRevisionSource.revealCard(category)){
+                    tbItem(category,java.util.Collections.singletonList(card),0,QuizRevisionSource.MODE);
+                    return true;
+                }
                 GradedPractice practice=new GradedPractice(category,cards,card.has("challenge"),"",this::finish,progress);
                 if(!practice.bank.byId.containsKey(id))break;
                 practice.open(practice.bank.new Session(QuizRevisionSource.MODE,java.util.Collections.singletonList(id)));
