@@ -1460,8 +1460,9 @@ public final class LibraryActivity extends Activity {
         hepatologyHero("Understand. Recall. Apply.", "25 core areas · 175 study cards & recall games · 725 unique MCQs");
         body.addView(label("Study by topic, practise with explanations, or test yourself across the whole subject.", 16));
         button("Manage downloads", this::hepatologyDownloads);
-        String last = prefs().getString("offlineStudy.hep.resume.category", "");
-        String id = prefs().getString("offlineStudy.hep.resume.id", "");
+        ExamReview progress=practiceProgress();if(progress==null)return;
+        String last = progress.resume("hep","category", "");
+        String id = progress.resume("hep","id", "");
         for (ToacsCategory category : hepatologyCategories()) if (category.id.equals(last) && !id.isEmpty())
             menuCard("Continue learning", category.title + " · Return to your last item", () -> hepatologyResume(category, id), true);
         menuCard("Mixed hepatology exam", "100 questions selected across all 25 banks", () -> hepatologyCategory(ToacsCategory.HEPMIXED), true);
@@ -1519,6 +1520,7 @@ public final class LibraryActivity extends Activity {
         if (!requireExam(category.examSection(), () -> hepatologyCategory(category))) return;
         examScreen(category.title, "Back to Hepatology", this::hepatologyMenu);
         StudySharing.section(this, analyticsSection(category));
+        ExamReview progress=practiceProgress();if(progress==null)return;
         boolean mixed = category == ToacsCategory.HEPMIXED;
         hepatologyHero(category.title, mixed ? "100-question mixed revision · Drawn from the topic banks"
                 : "Read the approach. Recall the facts. Apply them in MCQs.");
@@ -1533,7 +1535,7 @@ public final class LibraryActivity extends Activity {
             int total = 0, answered = 0, correct = 0;
             for (org.json.JSONObject card : cards) if ("mcq".equals(card.optString("kind"))) {
                 total++;
-                int score = prefs().getInt("offlineStudy.hep.result." + card.optString("id"), -1);
+                int score = progress.result(category,card.optString("id"));
                 if (score >= 0) { answered++; if (score == 1) correct++; }
             }
             body.addView(label(answered + " / " + total + " answered · " + correct + " correct on latest attempts", 16));
@@ -1546,11 +1548,12 @@ public final class LibraryActivity extends Activity {
                 menuCard("Pregnancy", "Maternal care · Drug safety · Infant prevention", () -> hepatologyList(category, "pregnancy"), true);
         }
         menuCard("MCQ practice", "Four options · Shuffled choices · Explanations · Saved progress", () -> hepatologyList(category, "mcq"), true);
-        button("Retry incorrect MCQs", () -> hepatologyList(category, "wrong"));
+        button("Previous wrong questions", () -> hepatologyList(category, "wrong"));
+        button("Important questions", () -> hepatologyList(category, "important"));
         button("Unanswered MCQs", () -> hepatologyList(category, "unanswered"));
         button("Manage downloads", this::hepatologyDownloads);
-        String last = prefs().getString("offlineStudy.hep.resume.category", "");
-        String id = prefs().getString("offlineStudy.hep.resume.id", "");
+        String last = progress.resume("hep","category", "");
+        String id = progress.resume("hep","id", "");
         if (category.id.equals(last) && !id.isEmpty()) button("Resume last item", () -> hepatologyResume(category, id));
     }
 
@@ -1558,15 +1561,10 @@ public final class LibraryActivity extends Activity {
         java.util.List<org.json.JSONObject> result = new java.util.ArrayList<>();
         for (org.json.JSONObject card : tbCards(category)) {
             boolean mcq = "mcq".equals(card.optString("kind"));
-            int score = prefs().getInt("offlineStudy.hep.result." + card.optString("id"), -1);
             boolean include;
             switch (mode) {
-                case "mcq": include = mcq; break;
-                case "wrong": include = mcq && score == 0; break;
-                case "unanswered": include = mcq && score < 0; break;
                 case "guidelines": include = "guidelines".equals(card.optString("section")); break;
                 case "pregnancy": include = "pregnancy".equals(card.optString("section")); break;
-                case "games": include = !mcq && card.has("challenge"); break;
                 default: include = !mcq;
             }
             if (include) result.add(card);
@@ -1578,11 +1576,14 @@ public final class LibraryActivity extends Activity {
         if (!requireExam(category.examSection(), () -> hepatologyResume(category, id))) return;
         if (!new ToacsPackStore(this).hasInstalledFiles(category)) { toacsCategory(category); return; }
         try {
-            // A previously incorrect/unanswered question may now be correct. Resume by
-            // identity in the full relevant bank instead of losing it from a filter.
-            String mode = prefs().getString("offlineStudy.hep.resume.mode", "topic");
+            ExamReview progress=practiceProgress();if(progress==null)return;
+            String mode = progress.resume("hep","mode", "topic");
             for (org.json.JSONObject card : tbCards(category)) if (id.equals(card.optString("id"))) {
-                if ("mcq".equals(card.optString("kind"))) mode = "mcq";
+                if (card.has("options") || "games".equals(mode)) {
+                    new GradedPractice(category,tbCards(category),"games".equals(mode),"",
+                            ()->hepatologyCategory(category),progress).resume(id);
+                    return;
+                }
                 java.util.List<org.json.JSONObject> cards = hepatologyCards(category, mode);
                 for (int i = 0; i < cards.size(); i++) if (id.equals(cards.get(i).optString("id"))) {
                     tbItem(category, cards, i, mode); return;
@@ -1597,9 +1598,17 @@ public final class LibraryActivity extends Activity {
         if (!new ToacsPackStore(this).hasInstalledFiles(category)) { toacsCategory(category); return; }
         examScreen(category.title, "Back to topic hub", () -> hepatologyCategory(category));
         StudySharing.section(this, analyticsSection(category));
-        String caption = "games".equals(mode) ? "Recall games" : "wrong".equals(mode) ? "Incorrect answers"
-                : "unanswered".equals(mode) ? "Unanswered MCQs" : "mcq".equals(mode) ? "MCQ practice"
-                : "guidelines".equals(mode) ? "Guidelines" : "pregnancy".equals(mode) ? "Pregnancy" : "Study topics";
+        ExamReview progress=practiceProgress();if(progress==null)return;
+        if (Arrays.asList("games","mcq","wrong","important","unanswered").contains(mode)) {
+            try {
+                GradedPractice practice=new GradedPractice(category,tbCards(category),"games".equals(mode),"",
+                        ()->hepatologyCategory(category),progress);
+                if ("games".equals(mode) || "mcq".equals(mode) || practice.bank.select(mode).isEmpty()) practice.options();
+                else practice.start(mode,null);
+            } catch (Exception error) {toacsCategory(category);}
+            return;
+        }
+        String caption = "guidelines".equals(mode) ? "Guidelines" : "pregnancy".equals(mode) ? "Pregnancy" : "Study topics";
         TextView heading = label(caption, 20); heading.setTextColor(0xff087d88); body.addView(heading);
         try {
             java.util.List<org.json.JSONObject> cards = hepatologyCards(category, mode);
@@ -1610,20 +1619,19 @@ public final class LibraryActivity extends Activity {
                 java.util.Collections.shuffle(shuffled); tbItem(category, shuffled, 0, mode);
             });
             EditText search = new EditText(this); search.setHint("Search this section"); body.addView(search);
-            CheckBox savedOnly = new CheckBox(this); savedOnly.setText("Bookmarked only"); body.addView(savedOnly);
+            CheckBox savedOnly = new CheckBox(this); savedOnly.setText("Important only"); body.addView(savedOnly);
             LinearLayout results = new LinearLayout(this); results.setOrientation(LinearLayout.VERTICAL); body.addView(results);
             Runnable render = () -> {
                 if (!examActionAllowed()) return;
                 results.removeAllViews(); String query = search.getText().toString().trim().toLowerCase(java.util.Locale.ROOT);
-                java.util.Set<String> saved = prefs().getStringSet(TOACS_SAVED, java.util.Collections.emptySet());
                 for (int i = 0; i < cards.size(); i++) {
                     final int index = i; org.json.JSONObject card = cards.get(i);
                     String title = card.optString("title"); String id = card.optString("id");
                     if (!(title + " " + card.optString("system")).toLowerCase(java.util.Locale.ROOT).contains(query)) continue;
-                    if (savedOnly.isChecked() && !saved.contains(id)) continue;
+                    if (savedOnly.isChecked() && !progress.marked(id)) continue;
                     Button row = new Button(this); row.setAllCaps(false); row.setMinHeight(dp(56));
-                    int score = prefs().getInt("offlineStudy.hep.result." + id, -1);
-                    row.setText((i + 1) + ". " + title + (saved.contains(id) ? " · Saved" : "")
+                    int score = progress.result(category,id);
+                    row.setText((i + 1) + ". " + title + (progress.marked(id) ? " · ★ Important" : "")
                             + (score == 1 ? " · Correct" : score == 0 ? " · Review" : ""));
                     examClick(row, v -> tbItem(category, cards, index, mode)); results.addView(row);
                 }
@@ -1653,8 +1661,9 @@ public final class LibraryActivity extends Activity {
         body.addView(label("Learn · Recall · Practise", 18));
         body.addView(label("Download each section when you need it. Study material stays separate from app updates.", 16));
         button("Manage TB downloads", this::tbDownloads);
-        String resumeCategory = prefs().getString("offlineStudy.tb.resume.category", "");
-        String resumeId = prefs().getString("offlineStudy.tb.resume.id", "");
+        ExamReview progress=practiceProgress();if(progress==null)return;
+        String resumeCategory = progress.resume("tb","category", "");
+        String resumeId = progress.resume("tb","id", "");
         ToacsCategory[] categories = tbCategories();
         if (!resumeId.isEmpty()) {
             for (ToacsCategory category : categories) {
@@ -1690,7 +1699,12 @@ public final class LibraryActivity extends Activity {
         try {
             java.util.List<org.json.JSONObject> cards = tbCards(category);
             for (int i = 0; i < cards.size(); i++) if (id.equals(cards.get(i).optString("id"))) {
-                tbItem(category, cards, i); return;
+                ExamReview progress=practiceProgress();if(progress==null)return;
+                boolean games="games".equals(progress.resume("tb","mode",""));
+                if(category==ToacsCategory.TB_MCQS || games) {
+                    new GradedPractice(category,cards,games,"",this::tuberculosisMenu,progress).resume(id);
+                } else tbItem(category, cards, i);
+                return;
             }
             tbSection(category);
         } catch (Exception error) { toacsCategory(category); }
@@ -1699,45 +1713,41 @@ public final class LibraryActivity extends Activity {
     private void tbSection(ToacsCategory category) {
         if (!requireExam(category.examSection(), () -> tbSection(category))) return;
         if (!new ToacsPackStore(this).hasInstalledFiles(category)) { toacsCategory(category); return; }
+        ExamReview progress=practiceProgress();if(progress==null)return;
         examScreen(category.title, "Back to Tuberculosis", this::tuberculosisMenu);
         StudySharing.section(this, analyticsSection(category));
         button("Manage download / check updates", () -> toacsCategory(category));
         try {
             java.util.List<org.json.JSONObject> cards = tbCards(category);
-            int answered = 0, correct = 0;
-            for (org.json.JSONObject card : cards) {
-                int result = prefs().getInt("offlineStudy.tb.result." + card.optString("id"), -1);
-                if (result >= 0) { answered++; if (result == 1) correct++; }
+            if (category==ToacsCategory.TB_MCQS) {
+                new GradedPractice(category,cards,false,"",this::tuberculosisMenu,progress).options();
+                return;
             }
-            body.addView(label(cards.size() + " items" + (category == ToacsCategory.TB_MCQS
-                    ? " · " + answered + " answered · " + correct + " correct (latest attempts)" : " · Offline revision"), 16));
+            if (category==ToacsCategory.TB_TOPICS || category==ToacsCategory.TB_EXTRA) {
+                button("Recall games · Review mistakes and Important questions",()->
+                        new GradedPractice(category,cards,true,"",()->tbSection(category),progress).options());
+            }
+            body.addView(label(cards.size() + " items · Offline revision", 16));
             button("Shuffle practice", () -> {
                 java.util.List<org.json.JSONObject> shuffled = new java.util.ArrayList<>(cards);
                 java.util.Collections.shuffle(shuffled); tbItem(category, shuffled, 0);
             });
-            if (category == ToacsCategory.TB_MCQS) button("Retry incorrect answers", () -> {
-                java.util.List<org.json.JSONObject> wrong = new java.util.ArrayList<>();
-                for (org.json.JSONObject card : cards) if (prefs().getInt("offlineStudy.tb.result." + card.optString("id"), -1) == 0) wrong.add(card);
-                if (wrong.isEmpty()) Toast.makeText(this, "No incorrect answers to retry yet.", Toast.LENGTH_SHORT).show();
-                else tbItem(category, wrong, 0);
-            });
             EditText search = new EditText(this);
             search.setHint("Search titles or topics");
             search.setTextSize(16); body.addView(search);
-            CheckBox bookmarked = new CheckBox(this); bookmarked.setText("Bookmarked only"); body.addView(bookmarked);
+            CheckBox bookmarked = new CheckBox(this); bookmarked.setText("Important only"); body.addView(bookmarked);
             LinearLayout results = new LinearLayout(this); results.setOrientation(LinearLayout.VERTICAL); body.addView(results);
             Runnable render = () -> {
                 if (!examActionAllowed()) return;
                 results.removeAllViews();
                 String query = search.getText().toString().toLowerCase(java.util.Locale.ROOT).trim();
-                java.util.Set<String> saved = prefs().getStringSet(TOACS_SAVED, java.util.Collections.emptySet());
                 for (int i = 0; i < cards.size(); i++) {
                     final int index = i; org.json.JSONObject card = cards.get(i);
                     String title = card.optString("title", card.optString("scenario"));
                     if (!(title + " " + card.optString("system")).toLowerCase(java.util.Locale.ROOT).contains(query)) continue;
-                    if (bookmarked.isChecked() && !saved.contains(card.optString("id"))) continue;
+                    if (bookmarked.isChecked() && !progress.marked(card.optString("id"))) continue;
                     Button row = new Button(this); row.setAllCaps(false);
-                    row.setText((i + 1) + ". " + title + (saved.contains(card.optString("id")) ? " · Saved" : ""));
+                    row.setText((i + 1) + ". " + title + (progress.marked(card.optString("id")) ? " · ★ Important" : ""));
                     examClick(row, v -> tbItem(category, cards, index)); results.addView(row);
                 }
                 if (results.getChildCount() == 0) results.addView(label("No matching items.", 16));
@@ -1761,80 +1771,36 @@ public final class LibraryActivity extends Activity {
         if (category.isHepatology()) hepatologyList(category, mode); else tbSection(category);
     }
 
-    private String learningPrefix(ToacsCategory category) {
-        return category.isHepatology() ? "offlineStudy.hep." : "offlineStudy.tb.";
-    }
-
     private void tbItem(ToacsCategory category, java.util.List<org.json.JSONObject> cards, int index, String mode) {
         if (!requireExam(category.examSection(), () -> tbItem(category, cards, index, mode))) return;
+        ExamReview progress=practiceProgress();if(progress==null)return;
         org.json.JSONObject card = cards.get(index); String id = card.optString("id");
-        prefs().edit().putString(learningPrefix(category) + "resume.category", category.id).putString(learningPrefix(category) + "resume.id", id).putString(learningPrefix(category) + "resume.mode", mode).apply();
+        progress.remember(category,id,mode);
         examScreen(card.optString("title", "Study practice"), "Back to " + category.title, () -> learningList(category, mode));
         StudySharing.section(this, analyticsSection(category));
         body.addView(label((index + 1) + " of " + cards.size() + " · " + card.optString("system"), 15));
         if (index > 0) button("Previous", () -> tbItem(category, cards, index - 1, mode));
         if (index + 1 < cards.size()) button("Next", () -> tbItem(category, cards, index + 1, mode));
         else button("Finish review", () -> learningList(category, mode));
-        Button save = new Button(this); save.setAllCaps(false);
-        save.setText(prefs().getStringSet(TOACS_SAVED, java.util.Collections.emptySet()).contains(id) ? "Remove bookmark" : "Bookmark");
-        examClick(save, v -> {
-            java.util.Set<String> saved = new java.util.HashSet<>(prefs().getStringSet(TOACS_SAVED, java.util.Collections.emptySet()));
-            if (!saved.add(id)) saved.remove(id);
-            prefs().edit().putStringSet(TOACS_SAVED, saved).apply();
-            save.setText(saved.contains(id) ? "Remove bookmark" : "Bookmark");
-        }); body.addView(save);
-        if ("games".equals(mode) && card.has("challenge")) {
-            showCriteriaChallenge(card.optJSONArray("challenge"), card, () -> tbItem(category, cards, index, mode));
-            button("Read this topic", () -> tbItem(category, cards, index, "topic"));
-            TextView source = label(card.optString("guideline"), 14);
-            android.text.util.Linkify.addLinks(source, android.text.util.Linkify.WEB_URLS); body.addView(source);
-            return;
-        }
+        importantButton(progress,category,id);
         if (category.hasImages()) {
             body.addView(label(card.optString("scenario"), 17));
             button("Open clinical image · pinch to zoom", () -> openClinicalImage(category, card, "TB radiology"));
         }
-        if (card.has("options")) {
-            TextView question = label(card.optString("scenario"), 19); question.setTextColor(0xffb42318); body.addView(question);
-            android.widget.RadioGroup choices = new android.widget.RadioGroup(this);
-            java.util.List<org.json.JSONObject> options = new java.util.ArrayList<>();
-            org.json.JSONArray array = card.optJSONArray("options");
-            for (int i = 0; i < array.length(); i++) options.add(array.optJSONObject(i));
-            java.util.Collections.shuffle(options);
-            for (int i = 0; i < options.size(); i++) {
-                android.widget.RadioButton option = new android.widget.RadioButton(this);
-                option.setId(View.generateViewId()); option.setTag(i); option.setText(options.get(i).optString("text"));
-                option.setTextSize(16); option.setMinHeight(dp(52)); choices.addView(option);
-            }
-            body.addView(choices); Button submit = new Button(this); submit.setText("Submit answer"); body.addView(submit);
-            TextView feedback = label("", 17); feedback.setTextColor(0xff1744b6);
-            feedback.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE); body.addView(feedback);
-            examClick(submit, v -> {
-                View selected = choices.findViewById(choices.getCheckedRadioButtonId());
-                if (selected == null) { feedback.setText("Select one answer first."); return; }
-                boolean right = options.get((Integer) selected.getTag()).optBoolean("correct");
-                StudySharing.answer(this, analyticsSection(category), right);
-                String answer = ""; for (org.json.JSONObject option : options) if (option.optBoolean("correct")) answer = option.optString("text");
-                feedback.setText((right ? "Correct. " : "Not quite. ") + "Answer: " + answer + "\n\n" + card.optString("explanation"));
-                prefs().edit().putInt(learningPrefix(category) + "result." + id, right ? 1 : 0).apply();
-                submit.setEnabled(false); for (int i = 0; i < choices.getChildCount(); i++) choices.getChildAt(i).setEnabled(false);
-            });
-            button("Try again", () -> tbItem(category, cards, index, mode));
-        } else {
-            org.json.JSONArray questions = card.optJSONArray("questions");
-            for (int i = 0; i < questions.length(); i++) {
-                org.json.JSONObject qa = questions.optJSONObject(i);
-                TextView prompt = label(qa.optString("question"), 18); prompt.setTextColor(0xffb42318); body.addView(prompt);
-                TextView answer = label(qa.optString("answer"), 17); answer.setTextColor(0xff1744b6); applyVivaHighlights(answer); answer.setVisibility(View.GONE);
-                Button reveal = new Button(this); reveal.setAllCaps(false); reveal.setText("Reveal answer"); body.addView(reveal); body.addView(answer);
-                examClick(reveal, v -> { boolean show = answer.getVisibility() != View.VISIBLE; answer.setVisibility(show ? View.VISIBLE : View.GONE); reveal.setText(show ? "Hide answer" : "Reveal answer"); });
-            }
-            if (card.has("challenge")) button("Play recall challenge", () -> {
-                examScreen(card.optString("title"), "Back to topic", () -> tbItem(category, cards, index, mode));
-                StudySharing.section(this, analyticsSection(category));
-                showCriteriaChallenge(card.optJSONArray("challenge"), card, () -> tbItem(category, cards, index, mode));
-            });
+        org.json.JSONArray questions = card.optJSONArray("questions");
+        for (int i = 0; i < questions.length(); i++) {
+            org.json.JSONObject qa = questions.optJSONObject(i);
+            TextView prompt = label(qa.optString("question"), 18); prompt.setTextColor(0xffb42318); body.addView(prompt);
+            TextView answer = label(qa.optString("answer"), 17); answer.setTextColor(0xff1744b6); applyVivaHighlights(answer); answer.setVisibility(View.GONE);
+            Button reveal = new Button(this); reveal.setAllCaps(false); reveal.setText("Reveal answer"); body.addView(reveal); body.addView(answer);
+            examClick(reveal, v -> { boolean show = answer.getVisibility() != View.VISIBLE; answer.setVisibility(show ? View.VISIBLE : View.GONE); reveal.setText(show ? "Hide answer" : "Reveal answer"); });
         }
+        if (card.has("challenge")) button("Play recall challenge", () -> {
+            try {
+                new GradedPractice(category,tbCards(category),true,"",()->learningList(category,mode),progress)
+                        .start(ExamReview.ALL,id);
+            } catch (Exception unavailable) {toacsCategory(category);}
+        });
         TextView reference = label("Reviewed 1 December 2026 · Educational revision\n" + card.optString("guideline"), 14);
         android.text.util.Linkify.addLinks(reference, android.text.util.Linkify.WEB_URLS); body.addView(reference);
     }
@@ -1857,6 +1823,11 @@ public final class LibraryActivity extends Activity {
                 org.json.JSONObject card = cards.getJSONObject(i);
                 systems.computeIfAbsent(card.getString("system"), key -> new java.util.ArrayList<>()).add(card);
             }
+            ExamReview progress=practiceProgress();if(progress==null)return;
+            java.util.List<org.json.JSONObject> all=new ArrayList<>();
+            for(java.util.List<org.json.JSONObject> set:systems.values())all.addAll(set);
+            button("All challenges · Review mistakes and Important questions",()->
+                    new GradedPractice(category,all,true,"",this::diagnosticCriteria,progress).options());
             for (java.util.Map.Entry<String, java.util.List<org.json.JSONObject>> system : systems.entrySet()) {
                 String title = system.getKey();
                 java.util.List<org.json.JSONObject> items = system.getValue();
@@ -1871,6 +1842,9 @@ public final class LibraryActivity extends Activity {
         if (!requireExam("diagnostic-criteria", () -> showCriteriaSystem(title, cards))) return;
         examScreen(title, "Back to Diagnostic Criteria", this::diagnosticCriteria);
         StudySharing.section(this, "criteria");
+        ExamReview progress=practiceProgress();if(progress==null)return;
+        button("Practise challenges · Previous wrong · Important",()->
+                new GradedPractice(ToacsCategory.CRITERIA,cards,true,title,()->showCriteriaSystem(title,cards),progress).options());
         for (org.json.JSONObject card : cards) {
             menuCard(card.optString("scenario"), card.optString("basis"),
                     () -> showCriteriaCard(title, cards, card), true);
@@ -1878,25 +1852,14 @@ public final class LibraryActivity extends Activity {
     }
 
     private void showCriteriaCard(String system, java.util.List<org.json.JSONObject> cards, org.json.JSONObject card) {
-        showCriteriaCard(system, cards, card, false);
-    }
-
-    private void showCriteriaCard(String system, java.util.List<org.json.JSONObject> cards,
-                                  org.json.JSONObject card, boolean playing) {
         if (!requireExam("diagnostic-criteria", this::diagnosticCriteria)) return;
         examScreen(card.optString("scenario"), "Back to " + system, () -> showCriteriaSystem(system, cards));
         StudySharing.section(this, "criteria");
-        org.json.JSONArray options = card.optJSONArray("challenge");
-        if (options != null && options.length() > 0) {
-            LinearLayout modes = new LinearLayout(this);
-            body.addView(modes);
-            addCriteriaMode(modes, "Read criteria", !playing, () -> showCriteriaCard(system, cards, card));
-            addCriteriaMode(modes, "Play challenge", playing, () -> showCriteriaCard(system, cards, card, true));
-            if (playing) {
-                showCriteriaChallenge(options, card, () -> showCriteriaCard(system, cards, card, true));
-                return;
-            }
-        }
+        ExamReview progress=practiceProgress();if(progress==null)return;
+        importantButton(progress,ToacsCategory.CRITERIA,card.optString("id"));
+        if(card.optJSONArray("challenge")!=null && card.optJSONArray("challenge").length()>0)
+            button("Play challenge",()->new GradedPractice(ToacsCategory.CRITERIA,cards,true,system,
+                    ()->showCriteriaSystem(system,cards),progress).start(ExamReview.ALL,card.optString("id")));
         body.addView(label(card.optString("basis"), 15));
         TextView prompt = label("Recall the criteria", 18);
         prompt.setTextColor(0xffb42318);
@@ -1933,92 +1896,258 @@ public final class LibraryActivity extends Activity {
         });
     }
 
-    private void addCriteriaMode(LinearLayout modes, String title, boolean selected, Runnable action) {
-        Button mode = new Button(this);
-        mode.setAllCaps(false);
-        mode.setText(title);
-        mode.setSelected(selected);
-        mode.setTextColor(selected ? Color.WHITE : 0xff1744b6);
-        mode.setBackground(dashboardShape(selected ? 0xff1744b6 : 0xffedf4ff, 10));
-        examClick(mode, view -> { if (!selected) action.run(); });
-        LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(0, -2, 1);
-        size.setMargins(dp(3), dp(4), dp(3), dp(12));
-        modes.addView(mode, size);
+    private ExamReview practiceProgress() {
+        try {
+            AccountClient client=new AccountClient(this);
+            String account=new OxfordClinicalOffline(this,client,BookEdition.EXAM).current(client.session());
+            return new ExamReview(prefs(),account);
+        } catch (Exception locked) { examAccessLost(); return null; }
     }
 
-    private void showCriteriaChallenge(org.json.JSONArray options, org.json.JSONObject card, Runnable retry) {
-        // Challenges belong to either Diagnostic Criteria or Hepatology.
-        if (!examActionAllowed()) return;
-        TextView instruction = label(card.optString("challengePrompt", "Select every statement that belongs to this framework."), 17);
-        instruction.setTextColor(0xffb42318);
-        body.addView(instruction);
-        java.util.List<org.json.JSONObject> shuffled = new java.util.ArrayList<>();
-        for (int i = 0; i < options.length(); i++) shuffled.add(options.optJSONObject(i));
-        java.util.Collections.shuffle(shuffled);
-
-        LinearLayout choices = new LinearLayout(this);
-        choices.setOrientation(LinearLayout.VERTICAL);
-        body.addView(choices);
-        java.util.List<CheckBox> selected = new java.util.ArrayList<>();
-        for (org.json.JSONObject option : shuffled) {
-            CheckBox choice = new CheckBox(this);
-            choice.setText(option.optString("text"));
-            choice.setTextSize(16);
-            choice.setMinHeight(dp(52));
-            selected.add(choice);
-            choices.addView(choice);
-        }
-        Button submit = new Button(this);
-        submit.setAllCaps(false);
-        submit.setText("Submit answer");
-        body.addView(submit);
-        TextView feedback = label("", 16);
-        feedback.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
-        body.addView(feedback);
-        examClick(submit, view -> {
-            int correct = 0;
-            int missed = 0;
-            int incorrect = 0;
-            choices.removeAllViews();
-            for (int i = 0; i < shuffled.size(); i++) {
-                org.json.JSONObject option = shuffled.get(i);
-                boolean belongs = option.optBoolean("correct");
-                boolean picked = selected.get(i).isChecked();
-                String status;
-                int color;
-                if (belongs && picked) {
-                    correct++;
-                    status = "Correct";
-                    color = 0xffe6f5ea;
-                } else if (belongs) {
-                    missed++;
-                    status = "Missed";
-                    color = 0xffffefcc;
-                } else if (picked) {
-                    incorrect++;
-                    status = "Incorrect";
-                    color = 0xffffe7e7;
-                } else {
-                    status = "Excluded";
-                    color = 0xfff2f4f8;
-                }
-                TextView row = label(status + " · " + option.optString("text")
-                        + (option.has("explanation") ? "\n" + option.optString("explanation") : ""), 16);
-                row.setPadding(dp(12), dp(10), dp(12), dp(10));
-                row.setBackground(dashboardShape(color, 8));
-                LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(-1, -2);
-                size.bottomMargin = dp(6);
-                choices.addView(row, size);
-            }
-            feedback.setText(missed == 0 && incorrect == 0 ? "All choices correct"
-                    : correct + " correct · " + missed + " missed · " + incorrect + " incorrect");
-            TextView explanation = label(card.optJSONArray("questions").optJSONObject(0).optString("answer"), 16);
-            explanation.setTextColor(0xff1744b6);
-            applyVivaHighlights(explanation);
-            body.addView(explanation);
-            submit.setVisibility(View.GONE);
-            button("Try again", retry);
+    private void importantButton(ExamReview progress, ToacsCategory category, String id) {
+        Button mark=new Button(this);
+        mark.setAllCaps(false);
+        Runnable update=()->mark.setText(progress.marked(id) ? "★ Important · Remove mark" : "☆ Mark important");
+        update.run();
+        examClick(mark,v->{
+            if(!ExamPolicy.allowed(this,category.examSection(),progress.account)){examAccessLost();return;}
+            progress.toggle(id);update.run();
         });
+        body.addView(mark);
+    }
+
+    /** One renderer for graded items, including direct challenges from a study card. */
+    private final class GradedPractice {
+        final ToacsCategory category;
+        final ExamReview progress;
+        final ExamReview.Bank bank;
+        final String title;
+        final Runnable back;
+        final java.util.List<org.json.JSONObject> source;
+
+        GradedPractice(ToacsCategory category,java.util.List<org.json.JSONObject> source,
+                       boolean games,String scope,Runnable back,ExamReview progress) {
+            this.progress=progress;this.category=category;this.back=back;this.source=source;
+            bank=progress.new Bank(category,source,games,scope);
+            title=(scope.isEmpty()?category.title:scope)+(games?" · Recall games":category==ToacsCategory.TB_MCQS?"":" · MCQs");
+        }
+
+        boolean allowed(){
+            if(!examActionAllowed())return false;
+            if(!ExamPolicy.allowed(LibraryActivity.this,category.examSection(),progress.account)){
+                examAccessLost();return false;
+            }
+            return true;
+        }
+        void screen(String heading,Runnable parent){
+            examScreen(heading,parent==back?"Back":"Back to practice",parent);
+            StudySharing.section(LibraryActivity.this,analyticsSection(category));
+        }
+        String modeTitle(String mode){
+            if(ExamReview.WRONG.equals(mode))return "Previous wrong questions";
+            if(ExamReview.IMPORTANT.equals(mode))return "Important questions";
+            if(ExamReview.NEW.equals(mode))return "Unanswered questions";
+            if(ExamReview.MIX.equals(mode))return "Shuffled practice";
+            if(ExamReview.ONE.equals(mode))return "Single question";
+            return "All questions";
+        }
+        String titleOf(org.json.JSONObject card){return card.optString("title",card.optString("scenario"));}
+        String details(String id){
+            org.json.JSONObject card=bank.byId.get(id);
+            String explanation=bank.games?card.optJSONArray("questions").optJSONObject(0).optString("answer"):card.optString("explanation");
+            return "Your answer\n"+bank.selection(id,false)+"\n\nCorrect answer\n"+bank.selection(id,true)+"\n\n"+explanation;
+        }
+        void options(){
+            if(!allowed())return;
+            screen(title,back);
+            if(category==ToacsCategory.TB_MCQS)button("Manage download / check updates",()->toacsCategory(category));
+            int total=bank.cards.size(),unseen=bank.select(ExamReview.NEW).size();
+            int wrong=bank.select(ExamReview.WRONG).size(),marked=bank.select(ExamReview.IMPORTANT).size();
+            body.addView(label((total-unseen)+" / "+total+" answered · "+(total-unseen-wrong)+" correct · "+wrong+" wrong",16));
+            if(total==0){body.addView(label("No questions in this pack.",16));return;}
+            ExamReview.Bank.Session saved=bank.restore(bank.latest());
+            if(saved!=null)button((saved.finished?"View results":"Resume "+(saved.index+1)+" / "+saved.queue.size())+" · "+modeTitle(saved.mode),
+                    ()->open(saved));
+            button("Continue all questions",()->start(ExamReview.ALL,null));
+            menuCard("Previous wrong questions · "+wrong,"Retry mistakes only",()->start(ExamReview.WRONG,null),wrong>0);
+            menuCard("Important questions · "+marked,"Practise your marked questions",()->start(ExamReview.IMPORTANT,null),marked>0);
+            if(wrong>0)button("View wrong questions",()->list(true));
+            if(marked>0)button("View Important questions",()->list(false));
+            for(String mode:Arrays.asList(ExamReview.WRONG,ExamReview.IMPORTANT)){
+                if(mode.equals(bank.latest()))continue;
+                ExamReview.Bank.Session pending=bank.restore(mode);
+                if(pending!=null&&!pending.finished&&pending.answered.size()<pending.queue.size())
+                    button("Resume "+modeTitle(mode)+" · "+(pending.index+1)+" / "+pending.queue.size(),
+                            ()->{if(allowed()){pending.save();open(pending);}});
+            }
+            if(unseen>0)button("Unanswered questions · "+unseen,()->start(ExamReview.NEW,null));
+            button("Shuffle practice",()->start(ExamReview.MIX,null));
+            body.addView(label("A correct retry clears a mistake. Your previous bookmarks are included in Important.",15));
+            EditText search=new EditText(LibraryActivity.this);
+            search.setHint("Search titles or topics");body.addView(search);
+            CheckBox savedOnly=new CheckBox(LibraryActivity.this);savedOnly.setText("Important only");body.addView(savedOnly);
+            LinearLayout results=new LinearLayout(LibraryActivity.this);results.setOrientation(LinearLayout.VERTICAL);body.addView(results);
+            Runnable render=()->{
+                if(!allowed())return;
+                results.removeAllViews();
+                String query=search.getText().toString().trim().toLowerCase(java.util.Locale.ROOT);
+                for(int i=0;i<bank.cards.size();i++){
+                    org.json.JSONObject card=bank.cards.get(i);
+                    String id=card.optString("id");
+                    boolean important=progress.marked(id);
+                    if(savedOnly.isChecked()&&!important)continue;
+                    if(!(titleOf(card)+" "+card.optString("system")+" "+card.optString("scenario"))
+                            .toLowerCase(java.util.Locale.ROOT).contains(query))continue;
+                    int score=progress.result(category,id);
+                    Button row=new Button(LibraryActivity.this);row.setAllCaps(false);
+                    row.setText((i+1)+". "+titleOf(card)+(important?" · ★ Important":"")
+                            +(score==1?" · Correct":score==0?" · Review":""));
+                    examClick(row,v->start(savedOnly.isChecked()?ExamReview.IMPORTANT:ExamReview.ALL,id));
+                    results.addView(row);
+                }
+                if(results.getChildCount()==0)results.addView(label("No matching questions.",16));
+            };
+            search.addTextChangedListener(new android.text.TextWatcher(){
+                public void beforeTextChanged(CharSequence s,int start,int count,int after){}
+                public void onTextChanged(CharSequence s,int start,int before,int count){render.run();}
+                public void afterTextChanged(android.text.Editable s){}
+            });
+            savedOnly.setOnCheckedChangeListener((v,checked)->render.run());render.run();
+        }
+
+        void start(String mode,String target){
+            if(!allowed())return;
+            ExamReview.Bank.Session s=ExamReview.ALL.equals(mode)?bank.restore(mode):null;
+            if(s==null && target==null && ExamReview.ALL.equals(mode) && category!=ToacsCategory.CRITERIA){
+                String section=category.isHepatology()?"hep":"tb";
+                if(progress.resume(section,"category","").equals(category.id))
+                    target=progress.resume(section,"id","");
+            }
+            if(s==null||s.finished)s=bank.begin(mode,target);
+            else if(target!=null && s.queue.contains(target))s.index=s.queue.indexOf(target);
+            if(s==null){Toast.makeText(LibraryActivity.this,"No questions in this view yet.",Toast.LENGTH_SHORT).show();return;}
+            s.save();open(s);
+        }
+        void resume(String id){
+            if(!allowed())return;
+            ExamReview.Bank.Session s=bank.restore(bank.latest());
+            if(s!=null&&s.id().equals(id))open(s);else start(ExamReview.ALL,id);
+        }
+
+        void open(ExamReview.Bank.Session s){
+            if(!allowed())return;
+            if(s.finished){summary(s);return;}
+            String id=s.id();
+            org.json.JSONObject card=bank.byId.get(id);
+            progress.remember(category,id,bank.games?"games":"mcq");
+            screen(title,this::options);
+            body.addView(label(modeTitle(s.mode)+" · "+(s.index+1)+" / "+s.queue.size(),15));
+            importantButton(progress,category,id);
+            TextView question=label(bank.games?titleOf(card):card.optString("scenario"),19);
+            question.setTextColor(0xffb42318);body.addView(question);
+            if(s.answered.contains(id)){
+                body.addView(label((progress.result(category,id)==1?"Correct":"Review this question")+"\n\n"+details(id),17));
+                button("Try again",()->{if(allowed()){s.retry();open(s);}});
+            }else{
+                if(bank.games)body.addView(label(card.optString("challengePrompt","Select every statement that belongs to this framework."),17));
+                answers(s,card);
+            }
+            if(s.index>0)button("Previous",()->move(s,-1));
+            if(s.index+1<s.queue.size())button("Next",()->move(s,1));
+            button("Finish review",()->{if(allowed()){s.finished=true;s.save();summary(s);}});
+            if(bank.games)button(category==ToacsCategory.CRITERIA?"Read criteria":"Read this topic",()->{
+                if(!allowed())return;
+                if(category==ToacsCategory.CRITERIA){
+                    java.util.List<org.json.JSONObject> system=new java.util.ArrayList<>();
+                    for(org.json.JSONObject item:source)if(item.optString("system").equals(card.optString("system")))system.add(item);
+                    showCriteriaCard(card.optString("system"),system,card);
+                }else tbItem(category,bank.cards,bank.cards.indexOf(card),"topic");
+            });
+            TextView sourceLink=label(card.optString("guideline"),14);
+            android.text.util.Linkify.addLinks(sourceLink,android.text.util.Linkify.WEB_URLS);body.addView(sourceLink);
+        }
+
+        void move(ExamReview.Bank.Session s,int change){
+            if(!allowed())return;
+            s.index+=change;s.save();open(s);
+        }
+        void answers(ExamReview.Bank.Session s,org.json.JSONObject card){
+            org.json.JSONArray authored=bank.options(card);
+            java.util.List<org.json.JSONObject> choices=new ArrayList<>();
+            for(int i=0;i<authored.length();i++)choices.add(authored.optJSONObject(i));
+            java.util.Collections.shuffle(choices);
+            LinearLayout group=bank.games?new LinearLayout(LibraryActivity.this):new RadioGroup(LibraryActivity.this);
+            group.setOrientation(LinearLayout.VERTICAL);body.addView(group);
+            java.util.List<CompoundButton> rows=new ArrayList<>();
+            for(org.json.JSONObject choice:choices){
+                CompoundButton row=bank.games?new CheckBox(LibraryActivity.this):new RadioButton(LibraryActivity.this);
+                row.setId(View.generateViewId());row.setText(choice.optString("text"));row.setTextSize(16);row.setMinHeight(dp(52));
+                rows.add(row);group.addView(row);
+            }
+            Button submit=new Button(LibraryActivity.this);submit.setAllCaps(false);submit.setText("Submit answer");body.addView(submit);
+            TextView feedback=label("",16);feedback.setTextColor(0xff1744b6);
+            feedback.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);body.addView(feedback);
+            examClick(submit,v->{
+                if(!allowed())return;
+                java.util.List<org.json.JSONObject> picked=new ArrayList<>();
+                for(int i=0;i<rows.size();i++)if(rows.get(i).isChecked())picked.add(choices.get(i));
+                if(picked.isEmpty()){feedback.setText("Select an answer first.");return;}
+                s.submit(picked);
+                boolean right=progress.result(category,s.id())==1;
+                StudySharing.answer(LibraryActivity.this,analyticsSection(category),right);
+                submit.setText("Try again");
+                examClick(submit,retry->{if(allowed()){s.retry();open(s);}});
+                for(int i=0;i<rows.size();i++){
+                    CompoundButton row=rows.get(i);
+                    org.json.JSONObject choice=choices.get(i);
+                    boolean correct=choice.optBoolean("correct");
+                    String state=row.isChecked()?(correct?"Correct":"Incorrect"):(correct?"Missed":"Excluded");
+                    row.setEnabled(false);row.setTextColor(0xff183654);
+                    row.setText(state+" · "+choice.optString("text")+(choice.has("explanation")?"\n"+choice.optString("explanation"):""));
+                    row.setBackground(dashboardShape(row.isChecked()==correct?(correct?0xffe6f5ea:0xfff2f4f8)
+                            :(correct?0xffffefcc:0xffffe7e7),8));
+                }
+                feedback.setText((right?"Correct":"Review this question")+"\n\n"+details(s.id()));
+                applyVivaHighlights(feedback);
+            });
+        }
+
+        void reviewRow(String id,boolean wrong){
+            org.json.JSONObject card=bank.byId.get(id);
+            body.addView(label(titleOf(card),18));
+            if(!bank.games)body.addView(label(card.optString("scenario"),16));
+            if(wrong)body.addView(label(details(id),16));
+            importantButton(progress,category,id);
+            button(wrong?"Retry this question":"Open question",()->start(ExamReview.ONE,id));
+        }
+        void list(boolean wrong){
+            if(!allowed())return;
+            String mode=wrong?ExamReview.WRONG:ExamReview.IMPORTANT;
+            screen(modeTitle(mode),this::options);
+            java.util.List<String> ids=bank.select(mode);
+            if(!ids.isEmpty())button("Practise these questions · "+ids.size(),()->start(mode,null));
+            for(String id:ids)reviewRow(id,wrong);
+        }
+        void summary(ExamReview.Bank.Session s){
+            if(!allowed())return;
+            screen("Practice results",this::options);
+            java.util.List<String> missed=new ArrayList<>();
+            for(String id:s.queue)if(s.answered.contains(id)&&progress.result(category,id)==0)missed.add(id);
+            int pending=s.queue.size()-s.answered.size();
+            body.addView(label((s.answered.size()-missed.size())+" correct · "+missed.size()+" wrong · "+pending+" unanswered",18));
+            if(pending>0)button("Continue unanswered",()->{
+                if(!allowed())return;
+                for(int i=0;i<s.queue.size();i++)if(!s.answered.contains(s.queue.get(i))){
+                    s.finished=false;s.index=i;s.save();open(s);return;
+                }
+            });
+            int wrong=bank.select(ExamReview.WRONG).size(),marks=bank.select(ExamReview.IMPORTANT).size();
+            if(wrong>0)button("Practise previous wrong questions · "+wrong,()->start(ExamReview.WRONG,null));
+            if(marks>0)button("Practise Important questions · "+marks,()->start(ExamReview.IMPORTANT,null));
+            button("Continue all questions",()->start(ExamReview.ALL,null));
+            body.addView(label(missed.isEmpty()?"No mistakes in the questions answered this time.":"Wrong questions in this practice",18));
+            for(String id:missed)reviewRow(id,true);
+        }
     }
 
     private static final String TOACS_RESUME = "offlineStudy.toacsResume.";
@@ -2073,6 +2202,23 @@ public final class LibraryActivity extends Activity {
         }
     }
 
+    private RecallReview stationReview(ToacsCategory category) {
+        int version=generation;
+        AccountClient client=new AccountClient(this);
+        try {
+            String account=new OxfordClinicalOffline(this,client,BookEdition.EXAM)
+                    .approval(client.session()).getString("account");
+            return new RecallReview(this,account,"station."+category.id,()->generation==version
+                    && examActionAllowed() && category.examSection().equals(activeExamSection)
+                    && ExamPolicy.allowed(this,category.examSection(),account));
+        } catch (Exception unavailable) { return null; }
+    }
+
+    private void openRecall(String section, RecallReview.Focus focus) {
+        int[] target=RecallReview.find(stationPacks.get(section),focus.id());
+        if(target!=null)openStation(section,target[0],target[1],focus);
+    }
+
     private void examPractice(String section) {
         ToacsCategory category = ToacsCategory.fromId(section);
         if (!requireExam(category.examSection(), () -> examPractice(section))) return;
@@ -2093,6 +2239,15 @@ public final class LibraryActivity extends Activity {
                 + " Answer each prompt before tapping Reveal.", 16));
         if (category != ToacsCategory.MIXED && category != ToacsCategory.INSTRUMENTS && !category.isCt() && !category.isMri() && (!category.isRadiograph() || category == ToacsCategory.XRAY))
             body.addView(label("Draft stations for clinical review.", 15));
+        RecallReview review=stationReview(category);
+        if(review!=null)review.menu(body,id->RecallReview.describe(stations,id),
+                focus->openRecall(section,focus),builder->{
+                    AlertDialog dialog=builder.create();
+                    examDialogs.add(dialog);
+                    dialog.setOnDismissListener(d->examDialogs.remove(dialog));
+                    dialog.show();
+                    ScreenshotPolicy.apply(this,dialog.getWindow());
+                });
         java.util.Set<String> saved = prefs().getStringSet(TOACS_SAVED, java.util.Collections.emptySet());
         for (int i = 0; i < stations.length(); i++) {
             final int number = i;
@@ -2110,6 +2265,10 @@ public final class LibraryActivity extends Activity {
     }
 
     private void openStation(String section, int number, int stage) {
+        openStation(section,number,stage,null);
+    }
+
+    private void openStation(String section, int number, int stage, RecallReview.Focus focus) {
         ToacsCategory category = ToacsCategory.fromId(section);
         if (!requireExam(category.examSection(), () -> examPractice(section))) return;
         org.json.JSONArray stations = stationPacks.get(section);
@@ -2126,9 +2285,11 @@ public final class LibraryActivity extends Activity {
             if (management != null) button("Management", () -> showStationManagement(management));
         }
         button("All stations", () -> examPractice(section));
-        if (number > 0) button("Previous station", () -> openStation(section, number - 1));
-        if (number + 1 < stations.length()) button("Next station", () -> openStation(section, number + 1));
-        else button("Finish review", () -> examPractice(section));
+        RecallReview review=stationReview(category);
+        if(focus!=null && review!=null)review.navigation(body,focus,next->openRecall(section,next),()->examPractice(section));
+        if (focus==null && number > 0) button("Previous station", () -> openStation(section, number - 1));
+        if (focus==null && number + 1 < stations.length()) button("Next station", () -> openStation(section, number + 1));
+        else if(focus==null) button("Finish review", () -> examPractice(section));
         String id = station.optString("id");
         Button bookmark = new Button(this);
         bookmark.setAllCaps(false);
@@ -2161,8 +2322,8 @@ public final class LibraryActivity extends Activity {
             }
         }
         if (stage > 0) button("Restart station", () -> openStation(section, number));
-        TextView prompt = stationPrompt(section, number, station, stage);
-        if (stage > 0 && body.getParent() instanceof ScrollView) {
+        TextView prompt = stationPrompt(section, number, station, stage, review,focus);
+        if (focus==null && stage > 0 && body.getParent() instanceof ScrollView) {
             ScrollView scroll = (ScrollView) body.getParent();
             scroll.post(() -> scroll.scrollTo(0, prompt.getTop()));
         }
@@ -2473,7 +2634,8 @@ public final class LibraryActivity extends Activity {
         }
     }
 
-    private TextView stationPrompt(String section, int number, org.json.JSONObject station, int stage) {
+    private TextView stationPrompt(String section, int number, org.json.JSONObject station, int stage,
+                                   RecallReview review, RecallReview.Focus focus) {
         String[] prompts = {"What is the most likely diagnosis and why?",
                 "Which investigations would you request?",
                 "How would you manage this patient?"};
@@ -2482,7 +2644,7 @@ public final class LibraryActivity extends Activity {
         org.json.JSONObject question = !section.equals("mixed") ? questions.optJSONObject(stage) : null;
         int stageCount = !section.equals("mixed") ? questions.length() : keys.length;
         ToacsCategory category = ToacsCategory.fromId(section);
-        if (!category.isLongCase()) {
+        if (focus==null && !category.isLongCase()) {
             prefs().edit().putString(TOACS_RESUME + "section", section)
                     .putString(TOACS_RESUME + "id", station.optString("id"))
                     .putInt(TOACS_RESUME + "question", stage)
@@ -2512,6 +2674,7 @@ public final class LibraryActivity extends Activity {
             reveal.setText(!section.equals("mixed") ? "Reveal answer" : "Reveal " + keys[stage]);
         }
         body.addView(reveal);
+        if(review!=null)review.controls(body,RecallReview.prompt(station,stage));
         LinearLayout answerContainer = new LinearLayout(this);
         answerContainer.setOrientation(LinearLayout.VERTICAL);
         answerContainer.setVisibility(View.GONE);
@@ -2529,8 +2692,10 @@ public final class LibraryActivity extends Activity {
             reveal.setText("Hide answer");
             addCaseAnswer(answerContainer, !section.equals("mixed") ? question.optString("answer") : station.optString(keys[stage]),
                     category.isLongCase());
-            if (stage + 1 < stageCount) {
-                stationPrompt(section, number, station, stage + 1);
+            if(focus!=null) {
+                if(review!=null)review.navigation(body,focus,next->openRecall(section,next),()->examPractice(section));
+            } else if (stage + 1 < stageCount) {
+                stationPrompt(section, number, station, stage + 1, review,null);
             } else {
                 StudySharing.complete(this, analyticsSection(category));
                 if (!section.equals("mixed")) {

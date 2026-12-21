@@ -141,6 +141,15 @@ public final class TipsActivity extends BookApprovalActivity {
         }
     }
 
+    private RecallReview review() {
+        return RecallReview.book(this,approvedAccount,"toacs-tips."+category.id, "toacs-tips");
+    }
+
+    private void reviewStation(JSONArray items, RecallReview.Focus focus) {
+        int[] target=RecallReview.find(items,focus.id());
+        if(target!=null)station(target[0],target[1],focus);
+    }
+
     private void system() {
         if (!allowed()) return;
         if (!new ToacsPackStore(this).hasInstalledFiles(category)) { downloads(); return; }
@@ -152,6 +161,7 @@ public final class TipsActivity extends BookApprovalActivity {
         try {
             JSONArray items = stations();
             OwnerUi.text(body, items.length() + " stations · Answers stay hidden until revealed", 16, OwnerUi.INK, false);
+            review().menu(body,id->RecallReview.describe(items,id),focus->reviewStation(items,focus),this::showDialog);
             JSONObject first = items.getJSONObject(0);
             if (first.has("originalIndexPdf")) {
                 JSONObject index = new JSONObject().put("originalPdf", first.getString("originalIndexPdf"))
@@ -184,6 +194,10 @@ public final class TipsActivity extends BookApprovalActivity {
     }
 
     private void station(int number, int start) {
+        station(number,start,null);
+    }
+
+    private void station(int number, int start, RecallReview.Focus focus) {
         if (!allowed()) return;
         try {
             JSONArray items = stations();
@@ -199,8 +213,12 @@ public final class TipsActivity extends BookApprovalActivity {
                     if (scenarioBitmap == null) throw new java.io.IOException("Scenario image unavailable");
                 }
             }
+            RecallReview review=review();
+            if(focus!=null && (item.optJSONArray("questions").optJSONObject(start)==null
+                    || !focus.id().equals(RecallReview.prompt(item,start)))){system();return;}
             body.addView(new TipsStationView(this, item, start, position -> {
                 question = position;
+                if(focus!=null)return;
                 JSONObject prompt = item.optJSONArray("questions").optJSONObject(position);
                 study().edit().putString(RESUME + "section", category.id).putString(RESUME + "id", stationId)
                         .putInt(RESUME + "question", position)
@@ -210,7 +228,7 @@ public final class TipsActivity extends BookApprovalActivity {
             },
                     number > 0 ? () -> station(number - 1, 0) : null,
                     number + 1 < items.length() ? () -> station(number + 1, 0) : null,
-                    scenarioBitmap));
+                    scenarioBitmap,review,focus,next->reviewStation(items,next),this::system));
         } catch (Exception corrupt) {
             mode = "system"; screen(category.tipsTitle());
             message("This station could not be opened. Your saved progress is kept.");

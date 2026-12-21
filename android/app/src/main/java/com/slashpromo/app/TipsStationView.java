@@ -24,6 +24,10 @@ final class TipsStationView extends LinearLayout {
     private boolean opened;
     private final Runnable previousStation, nextStation;
     private final android.graphics.Bitmap scenarioImage;
+    private final RecallReview review;
+    private final RecallReview.Focus focus;
+    private final java.util.function.Consumer<RecallReview.Focus> open;
+    private final Runnable exit;
 
     TipsStationView(Context context, JSONObject station, int initial,
                     IntConsumer savePosition, Runnable original, Runnable finish) {
@@ -33,7 +37,16 @@ final class TipsStationView extends LinearLayout {
     TipsStationView(Context context, JSONObject station, int initial,
                     IntConsumer savePosition, Runnable original, Runnable finish,
                     Runnable previousStation, Runnable nextStation, android.graphics.Bitmap scenarioImage) {
+        this(context,station,initial,savePosition,original,finish,previousStation,nextStation,scenarioImage,null,null,null,null);
+    }
+
+    TipsStationView(Context context, JSONObject station, int initial,
+                    IntConsumer savePosition, Runnable original, Runnable finish,
+                    Runnable previousStation, Runnable nextStation, android.graphics.Bitmap scenarioImage,
+                    RecallReview review, RecallReview.Focus focus,
+                    java.util.function.Consumer<RecallReview.Focus> open, Runnable exit) {
         super(context);
+        this.review=review;this.focus=focus;this.open=open;this.exit=exit;
         this.previousStation = previousStation; this.nextStation = nextStation;
         this.scenarioImage = scenarioImage;
         this.station = station;
@@ -61,7 +74,7 @@ final class TipsStationView extends LinearLayout {
     int position() { return position; }
 
     private void show(int requested) {
-        boolean scrollToPrompt = opened || requested > 0;
+        boolean scrollToPrompt = opened || (focus==null && requested > 0);
         opened = true;
         questionArea.removeAllViews();
         if (questions == null || questions.length() == 0) {
@@ -91,10 +104,15 @@ final class TipsStationView extends LinearLayout {
         answer.setOrientation(VERTICAL);
         answer.setVisibility(GONE);
         Button reveal = action(questionArea, "Reveal answer", () -> {});
+        if(review!=null)review.controls(questionArea,RecallReview.prompt(station,position));
         questionArea.addView(answer, new LayoutParams(-1, -2));
         Button next = action(questionArea, position + 1 == questions.length() ? "Finish station" : "Next question", () -> {
             if (position + 1 == questions.length()) finish.run(); else show(position + 1);
         });
+        if(focus!=null){
+            questionArea.removeView(next);
+            review.navigation(questionArea,focus,open,exit);
+        }
         next.setEnabled(false);
         boolean[] built = {false};
         reveal.setOnClickListener(view -> {
@@ -123,13 +141,14 @@ final class TipsStationView extends LinearLayout {
             reveal.setText(visible ? "Hide answer" : "Reveal answer");
             next.setEnabled(true);
         });
+        if(focus!=null)return;
         if (position > 0) action(questionArea, "Previous question", () -> show(position - 1));
         action(questionArea, "Restart station", () -> show(0));
         stationNavigation(questionArea);
     }
 
     private void stationNavigation(LinearLayout parent) {
-        if (previousStation == null && nextStation == null) return;
+        if (focus!=null || (previousStation == null && nextStation == null)) return;
         LinearLayout row = new LinearLayout(getContext());
         Button previous = action(row, "Previous station", () -> { if (previousStation != null) previousStation.run(); });
         Button next = action(row, "Next station", () -> { if (nextStation != null) nextStation.run(); });

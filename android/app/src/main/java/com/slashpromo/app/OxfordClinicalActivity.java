@@ -194,6 +194,25 @@ public final class OxfordClinicalActivity extends BookApprovalActivity {
     private int icon(int c){return validChapter(c)?CHAPTERS[c].icon:R.drawable.sc_collections;}
     private String chapterName(int c){return validChapter(c)?CHAPTERS[c].title:"Front matter";}
     private String activeTitle(){return validTopic(chapter,topic)?CHAPTERS[chapter].topics.get(topic).title:chapterName(chapter);}
+    private RecallReview review() {
+        return RecallReview.book(this,approvedAccount,"oxford-clinical");
+    }
+
+    private int[] reviewEntry(String id){
+        try{
+            String[] parts=id.split("-");
+            if(parts.length!=3)return null;
+            int c=Integer.parseInt(parts[0]),t=Integer.parseInt(parts[1]),q=Integer.parseInt(parts[2]);
+            if(validTopic(c,t)&&q>=0&&q<study.sections(this,c+"-"+t).size())return new int[]{c,t,q};
+        }catch(Exception unavailable){ /* Damaged key or missing topic. */ }
+        return null;
+    }
+
+    private void reviewQuestion(RecallReview.Focus focus){
+        int[] entry=reviewEntry(focus.id());
+        if(entry!=null)showStudy(entry[0],entry[1],entry[2],true,focus);
+    }
+
     private void showCollections(){
         if (!requireExamAccess()) return;
         location=Location.HOME;topic=-1;
@@ -204,6 +223,10 @@ public final class OxfordClinicalActivity extends BookApprovalActivity {
         boolean pdf = document().isFile(), deck = studyFile().isFile();
         if (pdf || deck) {
             OwnerUi.text(body, deck ? "Your topic study file is ready offline." : "Topic study is available from your private PDF.",14,OwnerUi.TEAL,true);
+            review().menu(body,id->{
+                int[] entry=reviewEntry(id);
+                return entry==null?null:CHAPTERS[entry[0]].topics.get(entry[1]).title+" · Question "+(entry[2]+1);
+            },this::reviewQuestion,this::showDialog);
             if (prefs().contains(key("page"))) {
                 int last = prefs().getInt(key("page"),0);
                 int c = OxfordClinicalIndex.chapterAt(last), t = prefs().getInt(key("topic"),-1);
@@ -272,6 +295,10 @@ public final class OxfordClinicalActivity extends BookApprovalActivity {
     }
 
     private void showStudy(int c, int t, int index, boolean questions) {
+        showStudy(c,t,index,questions,null);
+    }
+
+    private void showStudy(int c,int t,int index,boolean questions,RecallReview.Focus focus) {
         if (!requireExamAccess()) return;
         if (!validTopic(c,t)) { showChapter(c); return; }
         chapter = c; topic = t; location = Location.TOPIC;
@@ -281,7 +308,7 @@ public final class OxfordClinicalActivity extends BookApprovalActivity {
         printedPage = item.page;
         styledScreen(item.title,"Topics");
         OwnerUi.text(body,group.title+" · "+OxfordClinicalIndex.pageLabel(item.page),14,OwnerUi.MUTED,false);
-        prefs().edit().putInt(key("page"),item.page).putInt(key("topic"),t)
+        if(focus==null)prefs().edit().putInt(key("page"),item.page).putInt(key("topic"),t)
                 .putInt(key("studyCard"),index).putString(key("mode"),questions?"QUESTIONS":"NOTES").apply();
         if (item.title.equals("Medicine and...") || item.title.equals("Special populations")) {
             int children = item.title.equals("Special populations") ? 2 : 5;
@@ -294,7 +321,7 @@ public final class OxfordClinicalActivity extends BookApprovalActivity {
             OwnerUi.text(body,"Find an indexed topic by name or open the alphabetical pages in Original print.",15,OwnerUi.INK,false);
             OwnerUi.button(body,"Find a topic",true,this::search);
         } else if (studyFile().isFile() || document().isFile()) {
-            showStudyCards(c,t,index,questions);
+            showStudyCards(c,t,index,questions,focus);
         } else {
             OwnerUi.text(body,"Download this edition to open the topic notes and questions offline.",15,OwnerUi.INK,false);
             OwnerUi.button(body,"Download Oxford Handbook",true,this::downloadEdition);
@@ -308,11 +335,12 @@ public final class OxfordClinicalActivity extends BookApprovalActivity {
         OwnerUi.button(body,revised?"Mark for revision again":"Mark topic revised",false,()->{
             prefs().edit().putBoolean(topicKey(c,t),!revised).apply();showStudy(c,t,studyCard,studyQuestions);
         });
+        if(focus!=null)return;
         if(t>0)OwnerUi.button(body,"← Previous topic",false,()->topicMenu(c,t-1));
         if(t+1<group.topics.size())OwnerUi.button(body,"Next topic →",false,()->topicMenu(c,t+1));
     }
 
-    private void showStudyCards(int c,int t,int requested,boolean questions) {
+    private void showStudyCards(int c,int t,int requested,boolean questions,RecallReview.Focus focus) {
         if (!requireExamAccess()) return;
         String id=c+"-"+t, title=CHAPTERS[c].topics.get(t).title;
         List<OxfordTopicStudy.Section> sections;
@@ -344,7 +372,9 @@ public final class OxfordClinicalActivity extends BookApprovalActivity {
         }
         card.addView(answer);
         if(!questions)load.run();
-        if(sections.size()>1){
+        if(questions)review().controls(card,id+"-"+at);
+        if(focus!=null)review().navigation(body,focus,this::reviewQuestion,this::showCollections);
+        else if(sections.size()>1){
             LinearLayout nav=OwnerUi.row(this);body.addView(nav);
             if(at>0)rowButton(nav,"← Previous",false,()->showStudy(c,t,at-1,questions));
             if(at+1<sections.size())rowButton(nav,"Next →",true,()->showStudy(c,t,at+1,questions));
