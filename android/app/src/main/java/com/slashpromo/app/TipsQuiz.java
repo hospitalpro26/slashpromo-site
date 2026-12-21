@@ -82,7 +82,16 @@ final class TipsQuiz {
                         bar.setProgress(percent); state.setText(percent<100?"Downloading · "+percent+"%":"Verifying questions…");
                     }));
                 host.runOnUiThread(()->{
-                    if (current(view) && account.equals(host.approvedAccount)) new Practice(set,data.items).summary();
+                    if(!current(view)||!account.equals(host.approvedAccount))return;
+                    Practice practice=new Practice(set,data.items);
+                    if(host.getIntent().hasExtra(QuizRevisionSource.INDEX)){
+                        int id=host.getIntent().getIntExtra(QuizRevisionSource.INDEX,-1);
+                        if(id<0||id>=data.items.length){host.finish();return;}
+                        practice.session=new TipsQuizReview.Session(QuizRevisionSource.MODE,data.items[id].station,
+                                java.util.Collections.singletonList(id),true);
+                        practice.draw(0);return;
+                    }
+                    practice.summary();
                 });
             } catch (Exception failure) {
                 host.runOnUiThread(()->{
@@ -205,7 +214,10 @@ final class TipsQuiz {
                 String prefix=correct?"✓  ":wrong?"✕  ":"";
                 Button b=action(c,prefix+(char)('A'+i)+"    "+item.options[i],false,view,()->{
                     if(chosen>=0||review.visibleAnswer(session,id)>=0) return;
-                    review.answer(session,id,option);draw(pos);
+                    boolean previouslyWrong=review.wrong(id);
+                    review.answer(session,id,option);
+                    RevisionSchedule.record(host,account,QuizRevisionSource.tips(set,id),option==item.answer,previouslyWrong);
+                    draw(pos);
                 });
                 b.setTextIsSelectable(false);b.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);b.setTextSize(16);
                 if(chosen>=0) {
@@ -221,6 +233,9 @@ final class TipsQuiz {
                 action(c,"Try again",false,view,()->{review.retry(session,id);draw(pos);});
             }
             TipsQuizExport.buttons(host,c,view,set,item,chosen>=0);
+            if(QuizRevisionSource.MODE.equals(session.mode)){
+                action(host.body,"Back to My Revision",true,view,host::finish);return;
+            }
             LinearLayout controls=row(host);host.body.addView(controls,-1,-2);
             Button previous=action(controls,"Previous",false,view,()->draw(pos-1));
             previous.setEnabled(pos>0);previous.setAlpha(pos>0?1f:0.45f);
@@ -239,7 +254,9 @@ final class TipsQuiz {
         }
         private void importantButton(LinearLayout parent,int id,int view,Runnable redraw) {
             Button mark=action(parent,marked(id)?"★ Important · tap to remove":"☆ Mark important",false,view,()->{
-                review.toggleImportant(id);redraw.run();
+                review.toggleImportant(id);
+                RevisionSchedule.mark(host,account,QuizRevisionSource.tips(set,id),marked(id));
+                redraw.run();
             });
             mark.setContentDescription(marked(id)?"Remove question from Important":"Mark question important");
         }

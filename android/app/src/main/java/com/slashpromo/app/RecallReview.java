@@ -1,6 +1,7 @@
 package com.slashpromo.app;
 
 import android.app.AlertDialog;
+import android.app.Activity;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.view.View;
@@ -19,15 +20,20 @@ import org.json.JSONObject;
 /** Manual recall is separate from grades, bookmarks and edition-specific reading positions.
  * Persist only local identifiers and flags, never prompts, case text or answers. */
 final class RecallReview {
-    static final int IMPORTANT=1, AGAIN=2, KNOWN=4;
+    static final int DASHBOARD=0, IMPORTANT=1, AGAIN=2, KNOWN=4;
+    private final String account,collection;
     private final SharedPreferences prefs;
     private final BooleanSupplier allowed;
     private final Context context;
 
     RecallReview(Context context, String account, String collection, BooleanSupplier allowed) {
-        this.context=context;
+        this.context=context;this.account=account;this.collection=collection;
         this.allowed=()->account!=null && !account.isEmpty() && allowed.getAsBoolean();
-        prefs=context.getSharedPreferences("recall.v1."+account+"."+collection, Context.MODE_PRIVATE);
+        prefs=preferences(context,account,collection);
+    }
+
+    static SharedPreferences preferences(Context context,String account,String collection) {
+        return context.getSharedPreferences("recall.v1."+account+"."+collection,Context.MODE_PRIVATE);
     }
 
     static RecallReview book(ShortCaseScreen host,String account,String section) {
@@ -54,6 +60,10 @@ final class RecallReview {
         SharedPreferences.Editor edit=prefs.edit();
         if(after==0)edit.remove("item."+id);else edit.putInt("item."+id,after);
         edit.apply();
+        String key=ClinicalRevisionSource.key(collection,id);
+        if(flag==IMPORTANT)RevisionSchedule.mark(context,account,key,(after&IMPORTANT)!=0);
+        else if((after&(AGAIN|KNOWN))==0)RevisionSchedule.clear(context,account,key);
+        else RevisionSchedule.record(context,account,key,flag==KNOWN,(before&AGAIN)!=0);
     }
 
     private static String label(int mode) {
@@ -64,16 +74,33 @@ final class RecallReview {
     void controls(LinearLayout parent,String id) {
         LinearLayout row=OwnerUi.row(context);
         parent.addView(row,-1,-2);
+        Activity host=context instanceof Activity?(Activity)context:null;
+        boolean dashboard=host!=null && ClinicalRevisionSource.launched(host)
+                && id.equals(host.getIntent().getStringExtra(ClinicalRevisionSource.ID))
+                && collection.equals(host.getIntent().getStringExtra(ClinicalRevisionSource.SCOPE));
         for(int flag:new int[]{IMPORTANT,AGAIN,KNOWN}) {
             Button b=OwnerUi.button(row,label(flag),false,()->{});
             b.setLayoutParams(new LinearLayout.LayoutParams(0,-2,1));
             b.setTextSize(13);
             int pad=OwnerUi.dp(context,4);
             b.setPadding(pad,pad,pad,pad);
-            b.setOnClickListener(v->{toggle(id,flag);paint(row,id);});
+            b.setOnClickListener(v->{
+                if(!allowed.getAsBoolean())return;
+                if(dashboard && flag!=IMPORTANT && (flags(id)&flag)!=0){
+                    // A repeated rating in a scheduled review is a new observation.
+                    RevisionSchedule.record(context,account,ClinicalRevisionSource.key(collection,id),
+                            flag==KNOWN,flag==AGAIN);
+                    android.widget.Toast.makeText(context,"Review recorded",android.widget.Toast.LENGTH_SHORT).show();
+                }else toggle(id,flag);
+                paint(row,id);
+            });
             b.setTag(flag);
         }
         paint(row,id);
+        if(dashboard)OwnerUi.button(parent,"Clear self-assessment",false,()->{
+            int flag=flags(id)&(AGAIN|KNOWN);
+            if(flag!=0){toggle(id,flag);paint(row,id);}
+        });
     }
 
     private void paint(LinearLayout row,String id) {
@@ -158,6 +185,10 @@ final class RecallReview {
     /** Keep the current session stable even if a learner clears the flag being reviewed. */
     void navigation(LinearLayout parent,Focus focus,Consumer<Focus> open,Runnable exit) {
         if(focus==null)return;
+        if(focus.mode==DASHBOARD){
+            OwnerUi.button(parent,"Back to My Revision",false,()->((Activity)context).finish());
+            return;
+        }
         OwnerUi.text(parent,label(focus.mode)+" · "+(focus.at+1)+" of "+focus.ids.size(),14,OwnerUi.TEAL,true);
         LinearLayout row=OwnerUi.row(context);
         parent.addView(row,-1,-2);

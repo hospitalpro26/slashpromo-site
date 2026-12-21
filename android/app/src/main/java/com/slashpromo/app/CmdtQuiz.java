@@ -57,6 +57,14 @@ final class CmdtQuiz {
         if(!access())return;
         route=new Bundle(state);
         String screen=route.getString("view","mcqs");
+        if("mcq-dashboard".equals(screen)){
+            int id=route.getInt("id",-1);
+            if(id<0||id>=bank.count()){host.finish();return;}
+            if(session==null||!QuizRevisionSource.MODE.equals(session.mode)||session.order.get(0)!=id)
+                session=new McqReviewState.Session("dashboard",QuizRevisionSource.MODE,bank.group(id),
+                        java.util.Collections.singletonList(id),true);
+            question(0);return;
+        }
         if("mcqs".equals(screen)){choices(-1);return;}
         if("mcq-options".equals(screen)){choices(group(route));return;}
         if("mcq-wrong".equals(screen)){wrongList(group(route));return;}
@@ -77,6 +85,7 @@ final class CmdtQuiz {
         if(route==null||"mcqs".equals(route.getString("view")))return false;
         if(!access())return true;
         switch(route.getString("view","")) {
+            case "mcq-dashboard":host.finish();break;
             case "mcq-review":
                 Bundle parent=route.getBundle("returnRoute");
                 if(parent!=null)host.showQuizRoute(new Bundle(parent));else showChoices(group(route));
@@ -98,6 +107,7 @@ final class CmdtQuiz {
     private void resume(McqReviewState.Session saved){session=saved;showQuestion(saved.position);}
     private void showQuestion(int position) {
         if(session==null||position<0||position>=session.order.size())return;
+        if(QuizRevisionSource.MODE.equals(session.mode)){question(position);return;}
         Bundle next=page("mcq",session.order.get(position));next.putInt("position",position);
         next.putInt("group",session.group);next.putString("review",session.id);host.showQuizRoute(next);
     }
@@ -144,7 +154,9 @@ final class CmdtQuiz {
     }
     private void importantButton(LinearLayout parent,int id,int view) {
         Button mark=action(parent,review.important(id)?"★ Important · tap to remove":"☆ Mark important",false,view,()->{
-            review.toggleImportant(id);host.showQuizRoute(new Bundle(route));
+            review.toggleImportant(id);
+            RevisionSchedule.mark(host,account,QuizRevisionSource.cmdt(subject,id),review.important(id));
+            host.showQuizRoute(new Bundle(route));
         });
         mark.setContentDescription(review.important(id)?"Remove question from Important":"Mark question important");
     }
@@ -162,7 +174,12 @@ final class CmdtQuiz {
             int selected=n;String label=(char)('A'+n)+". "+options.optString(n);
             if(chosen<0) {
                 Button option=action(card,label,false,view,()->{
-                    if(review.answer(active,id,selected))StudySharing.answer(host,"cmdt",selected==bank.answer(id));
+                    boolean previouslyWrong=review.wrong(id);
+                    if(review.answer(active,id,selected)){
+                        boolean right=selected==bank.answer(id);
+                        StudySharing.answer(host,"cmdt",right);
+                        RevisionSchedule.record(host,account,QuizRevisionSource.cmdt(subject,id),right,previouslyWrong);
+                    }
                     showQuestion(position);
                 });
                 option.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);
@@ -172,6 +189,9 @@ final class CmdtQuiz {
             gap(card,10);text(card,(chosen==bank.answer(id)?"Correct · ":"Correct answer · ")+(char)('A'+bank.answer(id))+". "+options.optString(bank.answer(id)),17,0xff174f8f,true);
             explanation(card,id,view);
             action(card,"Try again",false,view,()->{review.retry(active,id);showQuestion(position);});
+        }
+        if(QuizRevisionSource.MODE.equals(active.mode)){
+            action(host.body,"Back to My Revision",true,view,host::finish);return;
         }
         boolean last=position+1==active.order.size(),setEnd=!last&&bank.group(active.order.get(position+1))!=set;
         action(host.body,last?"Results":setEnd?"Set results":"Next question",true,view,()->{

@@ -321,6 +321,16 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         }
         if (pendingSource != null) { importSource(pendingSource); return; }
         boolean personal=document().isFile();
+        if(ClinicalRevisionSource.launched(this)){
+            RecallReview.Focus focus=ClinicalRevisionSource.target(getIntent(),account,"long-cases");
+            int[] entry=focus==null?null:recallEntry(focus.id());
+            if(entry==null){finish();return;}
+            if(entry[2]==1&&!personal){
+                showCollections();
+                message("Import your original PDF to review this question.");
+            }else reviewQuestion(focus);
+            return;
+        }
         if (activeCase >= 0 && activeCase < CASES.length) {
             switch (location) {
                 case STUDY: preparedCase(activeCase,largeStudy,studyQuestion); return;
@@ -360,16 +370,26 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         return RecallReview.book(this,approvedAccount,"long-cases");
     }
 
-    private int[] reviewEntry(String id){
+    static int[] recallEntry(String id){
         try{
             String[] parts=id.split("\\.");
             if(parts.length!=3)return null;
             boolean source="pdf".equals(parts[0]);
-            if(source?!document().isFile():!"case".equals(parts[0]))return null;
+            if(!source&&!"case".equals(parts[0]))return null;
             int c=Integer.parseInt(parts[1]), q=Integer.parseInt(parts[2]);
-            if(c>=0&&c<CASES.length&&q>=0&&(source||q<MAX_QUESTIONS))return new int[]{c,q,source?1:0};
+            if(c>=0&&c<CASES.length&&q>=0&&(source?q<10000:q<MAX_QUESTIONS)
+                    && id.equals(parts[0]+"."+c+"."+q))return new int[]{c,q,source?1:0};
         }catch(NumberFormatException invalid){ /* Invalid stored identifier. */ }
         return null;
+    }
+
+    private int[] reviewEntry(String id){
+        int[] entry=recallEntry(id);
+        return entry!=null&&entry[2]==1&&!document().isFile()?null:entry;
+    }
+
+    static String recallTitle(int[] entry){
+        return CASES[entry[0]]+(entry[2]==1?" · Original":"")+" · Q"+(entry[1]+1);
     }
 
     private void reviewQuestion(RecallReview.Focus focus){
@@ -393,7 +413,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         }
         review().menu(body,id->{
             int[] entry=reviewEntry(id);
-            return entry==null?null:CASES[entry[0]]+(entry[2]==1?" · Original":"")+" · Q"+(entry[1]+1);
+            return entry==null?null:recallTitle(entry);
         },this::reviewQuestion,this::showDialog);
         ShortCaseLibraryUi.searchAction(body,"Search all case titles",this::searchCollectionIndex);
         OwnerUi.gap(body,14);
@@ -912,6 +932,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
         });
     }
     @Override public void onBackPressed() {
+        if(ClinicalRevisionSource.launched(this)){finish();return;}
         if (!requireExamAccess()) { super.onBackPressed(); return; }
         if (approvedSession.isEmpty() || !approvedSession.equals(client.session())) {
             super.onBackPressed();

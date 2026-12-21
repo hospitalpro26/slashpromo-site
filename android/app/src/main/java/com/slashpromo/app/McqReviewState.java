@@ -142,6 +142,7 @@ final class McqReviewState {
     void finish(Session session){session.finished=true;save(session);}
     void save(Session session){write(session,prefs.edit());}
     private void write(Session session,SharedPreferences.Editor edit) {
+        if(QuizRevisionSource.MODE.equals(session.mode)){edit.apply();return;}
         try {
             JSONObject json=new JSONObject().put("version",1).put("id",session.id).put("mode",session.mode)
                     .put("group",session.group).put("order",new JSONArray(session.order)).put("replay",session.replay)

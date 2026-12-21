@@ -75,6 +75,12 @@ public final class OxfordClinicalActivity extends BookApprovalActivity {
             if(discarded){showCollections();message("Account changed while selecting the PDF. Please select it again.");return;}
         }
         if(pendingSource!=null){importSource(pendingSource);return;}
+        if(ClinicalRevisionSource.launched(this)){
+            RecallReview.Focus focus=ClinicalRevisionSource.target(getIntent(),account,"oxford-clinical");
+            if(focus==null||reviewEntry(focus.id())==null){finish();return;}
+            reviewQuestion(focus);
+            return;
+        }
         if(!validChapter(chapter))chapter=0;
         switch(location){
             case CHAPTER:showChapter(chapter);return;
@@ -199,11 +205,17 @@ public final class OxfordClinicalActivity extends BookApprovalActivity {
     }
 
     private int[] reviewEntry(String id){
+        return recallEntry(this,study,id);
+    }
+
+    static int[] recallEntry(Context context,OxfordTopicStudy study,String id){
         try{
             String[] parts=id.split("-");
             if(parts.length!=3)return null;
             int c=Integer.parseInt(parts[0]),t=Integer.parseInt(parts[1]),q=Integer.parseInt(parts[2]);
-            if(validTopic(c,t)&&q>=0&&q<study.sections(this,c+"-"+t).size())return new int[]{c,t,q};
+            if(c>=0&&c<CHAPTERS.length&&t>=0&&t<CHAPTERS[c].topics.size()&&q>=0
+                    && id.equals(c+"-"+t+"-"+q)&&q<study.sections(context,c+"-"+t).size())
+                return new int[]{c,t,q};
         }catch(Exception unavailable){ /* Damaged key or missing topic. */ }
         return null;
     }
@@ -594,6 +606,7 @@ public final class OxfordClinicalActivity extends BookApprovalActivity {
         if(saved==0)OwnerUi.text(rows,"No bookmarked pages yet.",15,OwnerUi.MUTED,false);
     }
     @Override public void onBackPressed(){
+        if(ClinicalRevisionSource.launched(this)){finish();return;}
         if (!ExamAccess.approved(this)) { super.onBackPressed(); return; }
         if(approvedSession.isEmpty()||!approvedSession.equals(client.session())){super.onBackPressed();return;}
         switch(location){

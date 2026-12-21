@@ -74,8 +74,26 @@ public final class TipsActivity extends BookApprovalActivity {
     }
 
     @Override void approved(String account, String token) {
+        if(getIntent().hasExtra(QuizRevisionSource.INDEX)&&!account.equals(getIntent().getStringExtra(RevisionItem.ACCOUNT))){
+            finish();return;
+        }
         if (!requireExamAccess()) return;
         if (catalog == null) catalog = new ToacsCatalog(this);
+        if (ClinicalRevisionSource.launched(this)) {
+            String scope=getIntent().getStringExtra(ClinicalRevisionSource.SCOPE);
+            category=ClinicalRevisionSource.stationCategory(scope,true);
+            RecallReview.Focus focus=ClinicalRevisionSource.target(getIntent(),account,scope);
+            if(category==null || focus==null || !ExamPolicy.allowed(this,"toacs-tips",account)){
+                finish();return;
+            }
+            try {
+                int[] target=RecallReview.find(stations(),focus.id());
+                if(target!=null){station(target[0],target[1],focus);return;}
+            } catch(Exception missing) { /* Keep the saved ID for a re-download. */ }
+            downloads();
+            message("Download or repair this system, then return to My Revision.");
+            return;
+        }
         if (("mcqs".equals(mode) || "quiz".equals(mode)) && !ExamPolicy.allowed(this,"tips-mcqs")) {
             systems();
             message("The owner has restricted MCQs for this account.");
@@ -323,6 +341,8 @@ public final class TipsActivity extends BookApprovalActivity {
     }
 
     @Override void navigateUp() {
+        if(getIntent().hasExtra(QuizRevisionSource.INDEX)){finish();return;}
+        if(ClinicalRevisionSource.launched(this)){finish();return;}
         if (approvedSession.isEmpty() || "menu".equals(mode)) { finish(); return; }
         if ("quiz".equals(mode) && ExamPolicy.allowed(this,"tips-mcqs")) quiz.menu();
         else if ("station".equals(mode)) system(); else systems();

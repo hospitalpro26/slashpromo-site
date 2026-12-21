@@ -231,6 +231,7 @@ public final class LibraryActivity extends Activity {
         if (!AppLock.get(this).open() || isFinishing()) return;
         readingForeground=true;
         if (libraryRoot == null) init();
+        if (isFinishing()) return;
         if (homeDashboard != null) {
             homeDashboard.refreshSecurity();
             updateTreatmentShortcut();
@@ -708,10 +709,20 @@ public final class LibraryActivity extends Activity {
             prefs().edit().putString(id.equals("legacy")?"bookTitle":"study."+id+".title",title).apply();dialog.dismiss();booksMenu();
         }));dialog.show();
     }
+    // This launcher is exported. Only the private dashboard may send study targets.
+    private boolean fromRevision(){
+        return new ComponentName(this,RevisionActivity.class).equals(getCallingActivity())
+                && getIntent()!=null && getIntent().hasExtra(RevisionItem.ACCOUNT);
+    }
     private void init(){
         PDFBoxResourceLoader.init(getApplicationContext());
         File dir=new File(getNoBackupFilesDir(),"medical-library");dir.mkdirs();
         libraryRoot=dir;String selected=prefs().getString("selectedBook","legacy");if(!selected.equals("legacy")&&(!selected.matches("volume-[a-f0-9-]+")||!new File(new File(dir,selected),"book.pdf").isFile()))selected="legacy";java.util.ArrayList<String> ids=availableBooks();if(!ids.contains(selected)&&!ids.isEmpty())selected=ids.get(0);selectBook(selected);night=prefs().getBoolean("study.night",false);
+        if(fromRevision()){
+            Intent request=getIntent();
+            if(!openQuizRevision(request)&&!openClinicalRevision(request))finish();
+            return;
+        }
         home();
         if (restoreTipsSection != null && restoreTipsStation != null) {
             String section = restoreTipsSection, station = restoreTipsStation;
@@ -828,8 +839,13 @@ public final class LibraryActivity extends Activity {
         endReading();
         generation++;
         layout();
-        studyBack = parent;
-        button("← " + backLabel, parent);
+        if(fromRevision()){
+            studyBack=this::finish;
+            button("← My Revision",this::finish);
+        }else{
+            studyBack = parent;
+            button("← " + backLabel, parent);
+        }
         TextView heading = label(title, 26);
         heading.setTypeface(null, android.graphics.Typeface.BOLD);
         heading.setPadding(0, dp(16), 0, dp(10));
@@ -1896,6 +1912,33 @@ public final class LibraryActivity extends Activity {
         });
     }
 
+    // Only the authenticated My Revision router calls this entry point. A
+    // single-item attempt must not replace the bank's own unfinished queue.
+    boolean openQuizRevision(Intent intent) {
+        if (!intent.hasExtra(QuizRevisionSource.CARD)) return false;
+        String account=intent.getStringExtra(RevisionItem.ACCOUNT);
+        String id=intent.getStringExtra(QuizRevisionSource.CARD);
+        try {
+            ToacsCategory category=ToacsCategory.fromId(intent.getStringExtra(QuizRevisionSource.CATEGORY));
+            String section=category.examSection();
+            if (!QuizRevisionSource.graded(category) || !ExamPolicy.allowed(this,section,account)) {
+                finish();return true;
+            }
+            if (!requireExam(section,this::finish))return true;
+            ExamReview progress=practiceProgress();
+            if (progress==null || !account.equals(progress.account)){finish();return true;}
+            java.util.List<org.json.JSONObject> cards=tbCards(category);
+            for (org.json.JSONObject card:cards) if (card.optString("id").equals(id)) {
+                GradedPractice practice=new GradedPractice(category,cards,card.has("challenge"),"",this::finish,progress);
+                if(!practice.bank.byId.containsKey(id))break;
+                practice.open(practice.bank.new Session(QuizRevisionSource.MODE,java.util.Collections.singletonList(id)));
+                return true;
+            }
+        } catch (Exception unavailable) { /* Pack removed or replaced. */ }
+        Toast.makeText(this,"Open the collection to refresh its downloaded questions.",Toast.LENGTH_SHORT).show();
+        finish();return true;
+    }
+
     private ExamReview practiceProgress() {
         try {
             AccountClient client=new AccountClient(this);
@@ -1911,7 +1954,9 @@ public final class LibraryActivity extends Activity {
         update.run();
         examClick(mark,v->{
             if(!ExamPolicy.allowed(this,category.examSection(),progress.account)){examAccessLost();return;}
-            progress.toggle(id);update.run();
+            progress.toggle(id);
+            RevisionSchedule.mark(this,progress.account,QuizRevisionSource.exam(category,id),progress.marked(id));
+            update.run();
         });
         body.addView(mark);
     }
@@ -1944,6 +1989,7 @@ public final class LibraryActivity extends Activity {
             StudySharing.section(LibraryActivity.this,analyticsSection(category));
         }
         String modeTitle(String mode){
+            if(QuizRevisionSource.MODE.equals(mode))return QuizRevisionSource.MODE;
             if(ExamReview.WRONG.equals(mode))return "Previous wrong questions";
             if(ExamReview.IMPORTANT.equals(mode))return "Important questions";
             if(ExamReview.NEW.equals(mode))return "Unanswered questions";
@@ -2039,8 +2085,14 @@ public final class LibraryActivity extends Activity {
             if(s.finished){summary(s);return;}
             String id=s.id();
             org.json.JSONObject card=bank.byId.get(id);
-            progress.remember(category,id,bank.games?"games":"mcq");
-            screen(title,this::options);
+            boolean dashboard=QuizRevisionSource.MODE.equals(s.mode);
+            if(dashboard){
+                examScreen(title,"My Revision",LibraryActivity.this::finish);
+                StudySharing.section(LibraryActivity.this,analyticsSection(category));
+            }else{
+                progress.remember(category,id,bank.games?"games":"mcq");
+                screen(title,this::options);
+            }
             body.addView(label(modeTitle(s.mode)+" · "+(s.index+1)+" / "+s.queue.size(),15));
             importantButton(progress,category,id);
             TextView question=label(bank.games?titleOf(card):card.optString("scenario"),19);
@@ -2052,6 +2104,7 @@ public final class LibraryActivity extends Activity {
                 if(bank.games)body.addView(label(card.optString("challengePrompt","Select every statement that belongs to this framework."),17));
                 answers(s,card);
             }
+            if(dashboard){button("Back to My Revision",LibraryActivity.this::finish);return;}
             if(s.index>0)button("Previous",()->move(s,-1));
             if(s.index+1<s.queue.size())button("Next",()->move(s,1));
             button("Finish review",()->{if(allowed()){s.finished=true;s.save();summary(s);}});
@@ -2092,8 +2145,10 @@ public final class LibraryActivity extends Activity {
                 java.util.List<org.json.JSONObject> picked=new ArrayList<>();
                 for(int i=0;i<rows.size();i++)if(rows.get(i).isChecked())picked.add(choices.get(i));
                 if(picked.isEmpty()){feedback.setText("Select an answer first.");return;}
+                boolean previouslyWrong=progress.result(category,s.id())==0;
                 s.submit(picked);
                 boolean right=progress.result(category,s.id())==1;
+                RevisionSchedule.record(LibraryActivity.this,progress.account,QuizRevisionSource.exam(category,s.id()),right,previouslyWrong);
                 StudySharing.answer(LibraryActivity.this,analyticsSection(category),right);
                 submit.setText("Try again");
                 examClick(submit,retry->{if(allowed()){s.retry();open(s);}});
@@ -2202,6 +2257,30 @@ public final class LibraryActivity extends Activity {
         }
     }
 
+    boolean openClinicalRevision(Intent intent) {
+        if(intent==null || !intent.hasExtra(ClinicalRevisionSource.ID))return false;
+        String account=intent.getStringExtra(RevisionItem.ACCOUNT);
+        String scope=intent.getStringExtra(ClinicalRevisionSource.SCOPE);
+        ToacsCategory category=ClinicalRevisionSource.stationCategory(scope,false);
+        RecallReview.Focus focus=ClinicalRevisionSource.target(intent,account,scope);
+        if(category==null || focus==null || !ExamPolicy.allowed(this,category.examSection(),account)){
+            finish();return true;
+        }
+        if(!requireExam(category.examSection(),this::finish))return true;
+        try {
+            org.json.JSONArray stations=loadStudyCards(category);
+            int[] target=RecallReview.find(stations,focus.id());
+            if(target!=null){
+                stationPacks.put(category.id,stations);
+                openStation(category.id,target[0],target[1],focus);
+                return true;
+            }
+        } catch(IOException|org.json.JSONException missing) { /* Keep the saved ID for a re-download. */ }
+        Toast.makeText(this,"Download or repair this pack, then return to My Revision.",Toast.LENGTH_LONG).show();
+        toacsCategory(category);
+        return true;
+    }
+
     private RecallReview stationReview(ToacsCategory category) {
         int version=generation;
         AccountClient client=new AccountClient(this);
@@ -2275,8 +2354,9 @@ public final class LibraryActivity extends Activity {
         org.json.JSONObject station = stations == null ? null : stations.optJSONObject(number);
         if (station == null) { examPractice(section); return; }
         if (category.isTips()) { openTipsStation(category, number, station, stage); return; }
+        boolean dashboard=focus!=null && focus.mode==RecallReview.DASHBOARD;
         examScreen((category.isLongCase() ? "Case " : "Station ") + (number + 1) + " of " + stations.length(),
-                packSectionLabel(category), () -> backToPackSection(category));
+                dashboard?"My Revision":packSectionLabel(category), dashboard?this::finish:() -> backToPackSection(category));
         StudySharing.section(this, analyticsSection(category));
         if (!category.isLongCase()) {
             button("View additional questions", () -> showAdditionalQuestions(station));
@@ -3091,6 +3171,8 @@ public final class LibraryActivity extends Activity {
         dashboard.exam(this::examMenu);
         addResumeStation(dashboard::resumeStation);
         dashboard.group();
+        dashboard.row("revision", "My Revision", "Due today · Mistakes · Important · Final exam",
+                () -> startActivity(new Intent(this, RevisionActivity.class)));
         dashboard.row("exam", "MRCP Part 2", "3,000 questions · 10 separate specialty banks",
                 () -> startActivity(new Intent(this, MrcpActivity.class)));
         dashboard.row("volume", "Medical Dictionary", "500 Internal Medicine profiles · Offline search",
@@ -3523,6 +3605,6 @@ public final class LibraryActivity extends Activity {
             });
         }catch(Exception e){runOnUiThread(()->{if(!isDestroyed()&&generation==token)body.addView(label("Unable to open page",16));});}});
     }
-    @Override public void onBackPressed(){if(fullscreen){setFullscreen(false);page(currentPage);return;}if(studyBack!=null){studyBack.run();return;}if(!busy&&book!=null)home();else super.onBackPressed();}
+    @Override public void onBackPressed(){if(fromRevision()){finish();return;}if(fullscreen){setFullscreen(false);page(currentPage);return;}if(studyBack!=null){studyBack.run();return;}if(!busy&&book!=null)home();else super.onBackPressed();}
     @Override protected void onDestroy(){leaveExam();pendingExamNavigation=null;if(tipsOriginalReader!=null)tipsOriginalReader.dismiss();toacsHandler.removeCallbacksAndMessages(null);endReading();generation++;releaseBitmap();worker.shutdown();super.onDestroy();}
 }
