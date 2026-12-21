@@ -153,6 +153,6 @@
 }
 .sp-karachi-premium #listed-doctors .sp-directory-card p.sp-card-clinic {color:#425875}
 .sp-karachi-premium #listed-doctors [data-native-results] .sp-doctor-portrait {
-  width:80px;height:80px;padding:0;overflow:hidden;border-radius:50%;
+  width:80px;height:80px;flex:none;padding:0;overflow:hidden;border-radius:50%;
 }
 .sp-karachi-premium #listed-doctors .sp-doctor-portrait img {width:100%;height:100%;object-fit:cover}
