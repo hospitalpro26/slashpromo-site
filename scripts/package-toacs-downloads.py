@@ -24,6 +24,9 @@ def sha256(data):
 revisions = json.loads((assets / "toacs-revisions.json").read_text())
 catalog = {}
 for category, count in re.findall(r'\("([a-z]+)", "[^"]+", (\d+)\)', category_source.read_text()):
+    # ECG is served by the authenticated exam service, outside public releases.
+    if category == "tipsecg":
+        continue
     station_path = "toacs.json" if category == "mixed" else f"toacs-{category}.json"
     stations_data = (assets / station_path).read_bytes()
     stations = json.loads(stations_data)

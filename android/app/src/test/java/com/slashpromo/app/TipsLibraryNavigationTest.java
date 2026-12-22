@@ -64,6 +64,17 @@ public class TipsLibraryNavigationTest {
             assertEquals("tipsmiscellaneous",opened.getStringExtra("tips.section"));
             assertEquals("toacs-tips",ToacsCategory.TIPS_MISCELLANEOUS.examSection());
             assertEquals(5,ToacsCategory.TIPS_MISCELLANEOUS.bundledStationCount);
+            system.invoke(activity,ToacsCategory.TIPS_ECG);
+            opened=Shadows.shadowOf(activity).getNextStartedActivity();
+            assertEquals(TipsActivity.class.getName(),opened.getComponent().getClassName());
+            assertEquals("tipsecg",opened.getStringExtra("tips.section"));
+            assertEquals("toacs-tips",ToacsCategory.TIPS_ECG.examSection());
+            assertEquals(29,ToacsCategory.TIPS_ECG.bundledStationCount);
+            assertNull(new ToacsCatalog(activity).entry(ToacsCategory.TIPS_ECG));
+            var ecg=TipsEcgPack.metadata(activity).getJSONObject("manifest");
+            assertEquals("tipsecg",ecg.getString("category"));
+            assertEquals(29,ecg.getInt("stationCount"));
+            assertEquals(58,ecg.getJSONObject("sha256").length());
             assertEquals("7,12",preferences.getString("study.legacy.bookmarks",""));
         } finally {controller.pause().stop().destroy();}
     }

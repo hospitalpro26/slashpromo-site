@@ -24,6 +24,7 @@ enum ToacsCategory {
     TIPS_NEPHROLOGY("tipsnephrology", "TOACS at Your Tips · Nephrology", 6),
     TIPS_EMERGENCIES("tipsemergencies", "TOACS at Your Tips · Clinical Emergencies & Poisoning", 12),
     TIPS_MISCELLANEOUS("tipsmiscellaneous", "TOACS at Your Tips · Miscellaneous", 5),
+    TIPS_ECG("tipsecg", "TOACS at Your Tips · ECG", 29),
     NEPHRO("nephrology", "Nephrology", 6),
     TOX("toxicology", "Toxicology", 13),
     INFECTIOUS("infectious", "Infectious Diseases", 6),
