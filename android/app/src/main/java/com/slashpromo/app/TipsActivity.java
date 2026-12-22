@@ -191,7 +191,8 @@ public final class TipsActivity extends BookApprovalActivity {
                 int number = i; JSONObject item = items.getJSONObject(i);
                 android.widget.LinearLayout card = OwnerUi.card(body);
                 OwnerUi.text(card, "Station " + (i + 1), 21, OwnerUi.INK, true);
-                OwnerUi.text(card, item.getJSONArray("questions").length() + " questions · Available offline", 14, OwnerUi.MUTED, false);
+                OwnerUi.text(card, "image_pending".equals(item.optString("status")) ? "Pending clearer tracing" :
+                        item.getJSONArray("questions").length() + " questions · Available offline", 14, OwnerUi.MUTED, false);
                 if (category.id.equals(study().getString(RESUME + "section", ""))
                         && item.optString("id").equals(study().getString(RESUME + "id", "")))
                     OwnerUi.button(card, "Resume exam practice", true, () -> station(number, savedQuestion(item)));
@@ -268,12 +269,56 @@ public final class TipsActivity extends BookApprovalActivity {
         } catch (Exception missing) { message("Repair this system’s download to restore the original pages."); }
     }
 
+    private void ecgDownload(int view) {
+        boolean installed = new ToacsPackStore(this).hasInstalledFiles(ToacsCategory.TIPS_ECG);
+        OwnerUi.text(body, "28 ECG cases with original pages · Station 28 awaits a clearer tracing.",
+                16, OwnerUi.INK, false);
+        OwnerUi.text(body, "Keep this screen open while downloading. Exam approval is required to read offline.",
+                15, OwnerUi.MUTED, false);
+        TextView state = OwnerUi.text(body, installed ? "Available offline" : "Download size · 7.8 MB",
+                16, OwnerUi.TEAL, true);
+        ProgressBar bar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+        bar.setMax(100);
+        bar.setVisibility(View.GONE);
+        body.addView(bar);
+        if (installed) OwnerUi.button(body, "Open stations", true, this::system);
+        Button action = OwnerUi.button(body, installed ? "Repair download" : "Download and install", true, () -> {});
+        action.setOnClickListener(v -> {
+            if (!canRead(view) || !TipsAccess.approved(this)) { refresh(); return; }
+            final String token = approvedSession, account = approvedAccount;
+            action.setEnabled(false);
+            bar.setProgress(0);
+            bar.setVisibility(View.VISIBLE);
+            state.setText("Checking access…");
+            worker.execute(() -> {
+                try {
+                    TipsEcgPack.install(getApplicationContext(), token, client.deviceId(), percent ->
+                        runOnUiThread(() -> {
+                            if (!canRead(view)) return;
+                            bar.setProgress(percent);
+                            state.setText(percent == 100 ? "Verifying and installing…" : "Downloading · " + percent + "%");
+                        }), () -> token.equals(client.session()) && ExamPolicy.allowed(this, "toacs-tips", account));
+                    runOnUiThread(() -> { if (canRead(view)) system(); });
+                } catch (Exception unavailable) {
+                    runOnUiThread(() -> {
+                        if (!canRead(view)) return;
+                        if (unavailable instanceof SecurityException) { refresh(); return; }
+                        action.setEnabled(true);
+                        bar.setVisibility(View.GONE);
+                        state.setText("Could not install ECG. Check your connection and retry.");
+                    });
+                }
+            });
+        });
+    }
+
     private void downloads() {
         if (!allowed()) return;
         mode = "download";
         screen(category.tipsTitle() + " · Download");
         final int view = generation;
         ToacsCategory selected = category;
+        if (selected == ToacsCategory.TIPS_ECG) { ecgDownload(view); return; }
         ToacsCatalog.Entry entry = catalog.entry(selected);
         ToacsPackStore store = new ToacsPackStore(this);
         ToacsDownloadController transfers = new ToacsDownloadController(this);
