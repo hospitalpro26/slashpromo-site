@@ -1,0 +1,185 @@
+[
+  {
+    "id": "tips-miscellaneous-01",
+    "title": "Miscellaneous — Station 1",
+    "system": "Miscellaneous",
+    "scenario": "A woman aged 30 develops marked hypotension and delayed recovery after anaesthesia for D&C. Five years after a complicated delivery, she has persistent amenorrhoea and inability to breastfeed. BP 74/45 mmHg, pulse 105/min, pallor, puffy eyes and reduced body hair.",
+    "findings": [],
+    "sourceNote": "Original supplied photographs in Original Print. Interactive answers are an educational synthesis, not verbatim transcription.",
+    "questions": [
+      {
+        "question": "What is your diagnosis?",
+        "answer": "Postpartum hypopituitarism (Sheehan syndrome) with likely secondary adrenal crisis."
+      },
+      {
+        "question": "How will you investigate?",
+        "answer": "Check point-of-care glucose, electrolytes, renal function, cortisol and ACTH if this does not delay urgent therapy. Assess FT4/TSH, prolactin, LH/FSH and estradiol. After stabilization consider cosyntropin testing; pituitary MRI may show empty or partially empty sella."
+      },
+      {
+        "question": "How will you treat?",
+        "answer": "Emergency ABC care, IV hydrocortisone 100 mg immediately, then 200 mg over 24 h or 50 mg every 6 h until recovery; isotonic saline and correct hypoglycaemia. Taper to individualized oral replacement after stability. Provide steroid coverage before levothyroxine; assess other hormone deficits and counsel on sick-day dosing and emergency injection."
+      }
+    ],
+    "originalPdf": "tipsmiscellaneous/station-01.pdf",
+    "originalPages": [
+      1,
+      2
+    ],
+    "clinicalUpdate": "Secondary adrenal insufficiency usually preserves aldosterone; hyperkalaemia is not typical. TSH can be normal or mildly elevated despite low FT4. IV thyroid hormone loading is not routine unless myxoedema coma is suspected.",
+    "references": [
+      "https://www.endocrinology.org/clinical-practice/clinical-guidance/adrenal-crisis/",
+      "https://www.endocrine.org/clinical-practice-guidelines/hormone-replacement-in-hypopituitarism"
+    ],
+    "examTips": [
+      "Steroid first, thyroid second.",
+      "Never delay emergency steroids for testing."
+    ],
+    "mnemonic": "ACTH before T4",
+    "reviewedDate": "2026-12-23"
+  },
+  {
+    "id": "tips-miscellaneous-02",
+    "title": "Miscellaneous — Station 2",
+    "system": "Miscellaneous",
+    "scenario": "A 60-year-old man has progressive swallowing difficulty, fatigue, facial violaceous rash and difficulty rising from a chair.",
+    "findings": [],
+    "sourceNote": "Original supplied photographs in Original Print. Interactive answers are an educational synthesis, not verbatim transcription.",
+    "questions": [
+      {
+        "question": "What is your diagnosis?",
+        "answer": "Dermatomyositis with proximal weakness and dysphagia. Consider associated malignancy and evaluate structural oesophageal disease urgently."
+      },
+      {
+        "question": "How will you investigate?",
+        "answer": "Measure CK and other muscle enzymes, CBC, inflammatory markers, renal/liver function, myositis-specific antibodies; consider EMG, muscle MRI and biopsy. Evaluate swallowing and respiratory status, screen for ILD and malignancy according to risk; progressive dysphagia warrants targeted GI investigation."
+      },
+      {
+        "question": "How will you treat?",
+        "answer": "Specialist-led glucocorticoid induction plus a steroid-sparing immunosuppressant as appropriate; consider IVIG in severe or refractory disease, especially dysphagia. Assess aspiration risk, rehabilitation and nutritional support. Treat associated cancer if found."
+      }
+    ],
+    "originalPdf": "tipsmiscellaneous/station-02.pdf",
+    "originalPages": [
+      3,
+      4
+    ],
+    "clinicalUpdate": "Anti-Jo-1 suggests antisynthetase syndrome, not a specific marker of dermatomyositis. Older male patients with dysphagia merit malignancy assessment; avoid asserting oesophageal cancer without confirmation.",
+    "references": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC9398208/"
+    ],
+    "examTips": [
+      "Screen for dysphagia, aspiration and ILD.",
+      "Cancer risk assessment is essential."
+    ],
+    "mnemonic": "Skin, strength, swallow, screen",
+    "reviewedDate": "2026-12-23"
+  },
+  {
+    "id": "tips-miscellaneous-03",
+    "title": "Miscellaneous — Station 3",
+    "system": "Miscellaneous",
+    "scenario": "A 52-year-old man with diabetes for 20 years and HbA1c 8.9% reports palpitations and dizziness on standing, with postprandial bloating, sweating and early satiety.",
+    "findings": [],
+    "sourceNote": "Original supplied photographs in Original Print. Interactive answers are an educational synthesis, not verbatim transcription.",
+    "questions": [
+      {
+        "question": "What is the diagnosis?",
+        "answer": "Diabetic autonomic neuropathy with suspected cardiovascular and gastrointestinal involvement."
+      },
+      {
+        "question": "How will you investigate?",
+        "answer": "Measure supine and standing BP and heart rate, ECG, glucose, HbA1c, electrolytes and renal function. Exclude alternative causes of orthostasis; evaluate thyroid or adrenal disease as indicated. For suspected gastroparesis exclude obstruction and consider four-hour gastric emptying testing."
+      },
+      {
+        "question": "How will you manage?",
+        "answer": "Individualize glycaemic and cardiovascular risk control. Review drugs, hydration, gradual standing and compression garments; consider specialist-directed midodrine or fludrocortisone if persistent, with supine BP and electrolyte monitoring. For gastroparesis use small-particle meals and selective short-term prokinetics; assess bowel, bladder and sexual symptoms individually."
+      }
+    ],
+    "originalPdf": "tipsmiscellaneous/station-03.pdf",
+    "originalPages": [
+      5,
+      6
+    ],
+    "clinicalUpdate": "Metoclopramide has serious movement-disorder risks; routine use beyond 12 weeks is discouraged. Avoid empirical antibiotics for every episode of diarrhoea. Address urinary retention and exclude alternative causes.",
+    "references": [
+      "https://diabetesjournals.org/care/article/49/Supplement_1/S261/163919/12-Retinopathy-Neuropathy-and-Foot-Care-Standards"
+    ],
+    "examTips": [
+      "Orthostatic hypotension with inadequate heart-rate response suggests autonomic dysfunction.",
+      "Exclude drug effects and mechanical obstruction."
+    ],
+    "mnemonic": "Cardiovascular, GI, GU, sweat",
+    "reviewedDate": "2026-12-23"
+  },
+  {
+    "id": "tips-miscellaneous-04",
+    "title": "Miscellaneous — Station 4",
+    "system": "Miscellaneous",
+    "scenario": "A 73-year-old man has repeated early falls, dysphagia and choking, a masked face, axial postural changes, bilateral tremor and cogwheel rigidity. Downward gaze is impaired.",
+    "findings": [],
+    "sourceNote": "Original supplied photographs in Original Print. Interactive answers are an educational synthesis, not verbatim transcription.",
+    "questions": [
+      {
+        "question": "What is your diagnosis?",
+        "answer": "Progressive supranuclear palsy, an atypical parkinsonian syndrome."
+      },
+      {
+        "question": "How will you investigate?",
+        "answer": "Clinical movement-disorder assessment, eye movements, gait and falls, cognition and swallowing. Brain MRI may support the diagnosis and exclude mimics; evaluate aspiration risk."
+      },
+      {
+        "question": "How will you treat?",
+        "answer": "Multidisciplinary supportive care: fall prevention, physiotherapy, occupational therapy, speech and swallowing assessment, nutritional support and advance care planning. A specialist-supervised levodopa trial may help selected motor symptoms, but benefits are often limited."
+      }
+    ],
+    "originalPdf": "tipsmiscellaneous/station-04.pdf",
+    "originalPages": [
+      7,
+      8
+    ],
+    "clinicalUpdate": "Do not apply the book’s generic Parkinson disease escalation pathway to PSP. Deep brain stimulation is not established treatment for PSP; levodopa response is usually limited, especially for falls and gait freezing.",
+    "references": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC8284317/"
+    ],
+    "examTips": [
+      "Early falls and vertical gaze palsy distinguish PSP from typical Parkinson disease.",
+      "Prioritize swallowing safety."
+    ],
+    "mnemonic": "Early falls + vertical gaze",
+    "reviewedDate": "2026-12-23"
+  },
+  {
+    "id": "tips-miscellaneous-05",
+    "title": "Miscellaneous — Station 5",
+    "system": "Miscellaneous",
+    "scenario": "A 32-year-old farmer is bitten by a snake while working in the field.",
+    "findings": [],
+    "sourceNote": "Original supplied photographs in Original Print. Interactive answers are an educational synthesis, not verbatim transcription.",
+    "questions": [
+      {
+        "question": "How will you investigate?",
+        "answer": "Assess serial vital signs, local swelling, bleeding and neurological signs. CBC/platelets, renal function/electrolytes, coagulation studies and fibrinogen where available; urinalysis, CK, blood group and crossmatch as indicated. Use a properly performed 20-minute whole blood clotting test where appropriate, supplemented by laboratory tests when available."
+      },
+      {
+        "question": "What is the management plan?",
+        "answer": "Treat as an emergency. Immobilize and transport promptly; avoid incision, suction, ice and tight tourniquets. ABC resuscitation, airway/ventilation support when needed, IV access, appropriate fluids and close monitoring. Give effective locally appropriate antivenom when clinical or laboratory criteria indicate envenomation, following the exact product and local protocol. Be ready to treat anaphylaxis."
+      }
+    ],
+    "originalPdf": "tipsmiscellaneous/station-05.pdf",
+    "originalPages": [
+      9,
+      10
+    ],
+    "clinicalUpdate": "Do not use North American rattlesnake antivenom doses as a protocol for Pakistani snakebite. Product selection and dose depend on regional species, neutralizing capacity and local guidance. Repeat assessment is important even if initial tests are normal.",
+    "references": [
+      "https://www.who.int/publications/i/item/9789290225300",
+      "https://www.who.int/teams/control-of-neglected-tropical-diseases/snakebite-envenoming/treatment"
+    ],
+    "examTips": [
+      "Look for neurotoxicity, coagulopathy and renal injury.",
+      "Never wait for species identification before providing urgent supportive care."
+    ],
+    "mnemonic": "ABC + bleeding + paralysis",
+    "reviewedDate": "2026-12-23"
+  }
+]

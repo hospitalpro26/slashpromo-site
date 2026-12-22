@@ -58,6 +58,12 @@ public class TipsLibraryNavigationTest {
             assertEquals(TipsActivity.class.getName(),opened.getComponent().getClassName());
             assertEquals("tips-emergencies-05",opened.getStringExtra("tips.station"));
             assertEquals(-1,opened.getIntExtra("tips.question",99));
+            system.invoke(activity,ToacsCategory.TIPS_MISCELLANEOUS);
+            opened=Shadows.shadowOf(activity).getNextStartedActivity();
+            assertEquals(TipsActivity.class.getName(),opened.getComponent().getClassName());
+            assertEquals("tipsmiscellaneous",opened.getStringExtra("tips.section"));
+            assertEquals("toacs-tips",ToacsCategory.TIPS_MISCELLANEOUS.examSection());
+            assertEquals(5,ToacsCategory.TIPS_MISCELLANEOUS.bundledStationCount);
             assertEquals("7,12",preferences.getString("study.legacy.bookmarks",""));
         } finally {controller.pause().stop().destroy();}
     }
