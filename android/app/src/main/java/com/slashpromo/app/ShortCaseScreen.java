@@ -26,7 +26,7 @@ abstract class ShortCaseScreen extends Activity {
 
     private String examSection() {
         if (this instanceof ShortCaseBookActivity) return "short-cases";
-        if (this instanceof LongCaseBookActivity) return "long-cases";
+        if (this instanceof LongCaseBookActivity || this instanceof DrsClinicalActivity) return "long-cases";
         if (this instanceof BookApprovalActivity) {
             BookEdition edition = ((BookApprovalActivity) this).book();
             if (edition != BookEdition.EXAM) return edition.slug;

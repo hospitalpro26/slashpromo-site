@@ -73,6 +73,33 @@ final class LongCaseOffline {
         try{return new JSONObject(new String(bytes,StandardCharsets.UTF_8));}
         finally{MlcCrypto.wipe(bytes);}
     }
+    // A distinct encrypted file and authenticated purpose keep this separate from ABM packs.
+    private AtomicFile drsFile(String account) {
+        if (!account.matches("[a-f0-9]{32}")) throw new SecurityException();
+        return new AtomicFile(new File(context.getNoBackupFilesDir(),
+                "long-cases-private-v1/" + account + "-drs-respiratory-v1.enc"));
+    }
+    private String drsBinding(String account, String token) throws Exception {
+        if (!account.equals(current(token))) throw new SecurityException();
+        return binding(token) + ":drs-respiratory-v1:" + account;
+    }
+    boolean hasDrs(String account) { return drsFile(account).getBaseFile().isFile(); }
+    void saveDrs(String account, String token, byte[] bytes) throws Exception {
+        DrsClinicalPack.validate(bytes);
+        byte[] sealed = MlcCrypto.encrypt(bytes, deviceKey(), drsBinding(account, token));
+        synchronized (LongCaseOffline.class) {
+            MlcAuthorization.write(drsFile(account), sealed);
+        }
+    }
+    byte[] readDrs(String account, String token) throws Exception {
+        String purpose = drsBinding(account, token);
+        byte[] sealed;
+        synchronized (LongCaseOffline.class) {
+            sealed = MlcAuthorization.readBounded(drsFile(account), DrsClinicalPack.LIMIT + 64);
+        }
+        return MlcCrypto.decrypt(sealed, deviceKey(), purpose);
+    }
+
     // Remove the pre-upgrade book ticket on logout. It is never used to authorize a read.
     void revoke(){ticket.delete();}
 }
