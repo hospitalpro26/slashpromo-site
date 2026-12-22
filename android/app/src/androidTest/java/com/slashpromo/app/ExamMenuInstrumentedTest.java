@@ -33,6 +33,7 @@ public class ExamMenuInstrumentedTest {
                 menu.sections(() -> opened.set(0), () -> opened.set(1), () -> opened.set(2),
                         () -> opened.set(3), () -> opened.set(4), () -> opened.set(5), () -> opened.set(6), () -> opened.set(7), () -> opened.set(8), () -> opened.set(9));
                 assertNull(control(menu, "Resume station"));
+                assertNotNull(control(menu, "DRs Clinical"));
                 for (int i = 0; i < DESTINATIONS.length; i++) {
                     View destination = control(menu, DESTINATIONS[i]);
                     assertNotNull(DESTINATIONS[i], destination);
@@ -64,6 +65,7 @@ public class ExamMenuInstrumentedTest {
                 activity.setContentView(menu);
                 menu.sections(null, opened::incrementAndGet, null, null, null, null, null, null, null, null);
                 assertNull(control(menu, "FCPS II TOACS"));
+                assertNull(control(menu, "DRs Clinical"));
                 assertNull(control(menu, "CMDT 2026"));
                 assertNull(control(menu, "Oxford Handbook of Clinical Medicine"));
                 assertTrue(control(menu, "TOACS at Your Tips").performClick());

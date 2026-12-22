@@ -1,0 +1,162 @@
+package com.slashpromo.app;
+
+import android.net.ConnectivityManager;
+import android.os.Bundle;
+import android.view.ViewGroup;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.LinearLayout;
+
+/** DRs Clinical uses the same master exam monitor and Long Cases grant as the native case reader. */
+public final class DrsClinicalActivity extends ShortCaseScreen {
+    private LongCaseOffline offline;
+    private WebView reader;
+
+    @Override protected void onCreate(Bundle saved) {
+        super.onCreate(saved);
+        offline = new LongCaseOffline(this, client);
+    }
+
+    @Override void refresh() {
+        if (!requireExamAccess()) return;
+        screen("DRs Clinical");
+        String token = client.session();
+        String account;
+        try { account = offline.current(token); }
+        catch (Exception invalid) { showExamLock(); return; }
+        ConnectivityManager network = (ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
+        if (network != null && network.getActiveNetwork() == null) {
+            index(account, token);
+            return;
+        }
+        message("Checking Long Cases access…");
+        call(LongCaseService.ACCESS, null, result -> {
+            if (result == null || result.status >= 500 || result.status == 429) {
+                index(account, token);
+            } else if (result.ok() && "approved".equals(result.body.optString("status"))
+                    && account.equals(result.body.optString("accountId"))) {
+                index(account, token);
+            } else showExamLock();
+        });
+    }
+
+    private boolean allowed(String account, String token) {
+        return foreground && !isFinishing() && !isDestroyed() && !token.isEmpty()
+                && token.equals(client.session()) && ExamPolicy.allowed(this, "long-cases", account);
+    }
+
+    private void index(String account, String token) {
+        if (!allowed(account, token)) { showExamLock(); return; }
+        screen("DRs Clinical");
+        StudySharing.section(this, "long");
+        boolean saved = offline.hasDrs(account);
+        OwnerUi.label(body, "FCPS-II  /  LONG CASES");
+        OwnerUi.gap(body, 12);
+        LinearLayout card = OwnerUi.card(body);
+        OwnerUi.text(card, "Respiratory Systems", 23, OwnerUi.NAVY, true);
+        OwnerUi.gap(card, 6);
+        OwnerUi.text(card, "Shortness of breath", 18, OwnerUi.TEAL, true);
+        OwnerUi.gap(card, 6);
+        OwnerUi.text(card, "8 steps · Study, exam and original print · Pages 10–17",
+                15, OwnerUi.MUTED, false);
+        OwnerUi.gap(card, 12);
+        OwnerUi.button(card, saved ? "Open saved case" : "Open case", true,
+                () -> load(account, token, saved, false));
+        OwnerUi.button(card, saved ? "Refresh offline copy" : "Download for offline study", false,
+                () -> load(account, token, false, true));
+        OwnerUi.text(body, "Offline copies are encrypted on this device and require valid exam access.",
+                14, OwnerUi.MUTED, false);
+    }
+
+    private void load(String account, String token, boolean cached, boolean save) {
+        if (busy) return;
+        if (!allowed(account, token)) { showExamLock(); return; }
+        int version = generation;
+        busy = true;
+        message(cached ? "Opening saved case…" : "Downloading case…");
+        worker.execute(() -> {
+            byte[] bytes = null;
+            try {
+                if (!account.equals(offline.current(token))) throw new SecurityException();
+                bytes = cached ? offline.readDrs(account, token)
+                        : DrsClinicalPack.fetch(token, client.deviceId(), progress ->
+                            runOnUiThread(() -> {
+                                if (foreground && generation == version && busy)
+                                    message("Downloading case · " + progress + "%");
+                            }));
+                String html = DrsClinicalPack.validate(bytes);
+                String origin = DrsClinicalPack.origin(account);
+                if (save) offline.saveDrs(account, token, bytes);
+                runOnUiThread(() -> {
+                    if (!foreground || generation != version) return;
+                    busy = false;
+                    if (!allowed(account, token)) { showExamLock(); return; }
+                    if (save) {
+                        index(account, token);
+                        message("100% · Saved for offline study");
+                    } else open(html, origin);
+                });
+            } catch (Exception error) {
+                runOnUiThread(() -> {
+                    if (!foreground || generation != version) return;
+                    busy = false;
+                    if (error instanceof SecurityException || !allowed(account, token)) {
+                        showExamLock();
+                        return;
+                    }
+                    message(cached ? "This copy could not be opened. Refresh it online."
+                            : "Unable to load this case. Check your connection and try again.");
+                });
+            } finally {
+                MlcCrypto.wipe(bytes);
+            }
+        });
+    }
+
+    private void open(String html, String origin) {
+        screen("DRs Clinical · Respiratory Systems");
+        // Keep the native toolbar and insets. The document handles its own scrolling.
+        root.removeView((ViewGroup) body.getParent());
+        reader = new WebView(this);
+        reader.setSaveEnabled(false);
+        reader.setSaveFromParentEnabled(false);
+        reader.setLongClickable(false);
+        reader.setOnLongClickListener(v -> true);
+        WebSettings settings = reader.getSettings();
+        settings.setAllowFileAccess(false);
+        settings.setAllowContentAccess(false);
+        settings.setBlockNetworkLoads(true);
+        settings.setCacheMode(WebSettings.LOAD_NO_CACHE);
+        settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+        settings.setGeolocationEnabled(false);
+        settings.setJavaScriptCanOpenWindowsAutomatically(false);
+        settings.setSupportMultipleWindows(true);
+        // Only local review marks and reading position, isolated by a per-member synthetic origin.
+        settings.setDomStorageEnabled(true);
+        settings.setJavaScriptEnabled(true);
+        reader.setWebViewClient(new WebViewClient() {
+            @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) { return true; }
+            @Override public boolean shouldOverrideUrlLoading(WebView view, String url) { return true; }
+        });
+        reader.setDownloadListener((url, agent, disposition, type, length) -> { });
+        root.addView(reader, new LinearLayout.LayoutParams(-1, 0, 1));
+        reader.loadDataWithBaseURL(origin, html, "text/html", "UTF-8", null);
+    }
+
+    @Override void clearContent() {
+        if (reader != null) {
+            root.removeView(reader);
+            reader.stopLoading();
+            reader.destroy();
+            reader = null;
+        }
+        super.clearContent();
+    }
+
+    @Override public void onBackPressed() {
+        if (reader != null || busy) refresh();
+        else super.onBackPressed();
+    }
+}
