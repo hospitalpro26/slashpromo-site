@@ -131,7 +131,7 @@ public final class TipsActivity extends BookApprovalActivity {
         if (!allowed()) return;
         mode = "menu"; category = null; stationId = "";
         screen(book().title);
-        OwnerUi.text(body, "Download each system for offline exam practice and original pages.", 16, OwnerUi.INK, false);
+        OwnerUi.text(body, "Download each system for offline exam practice and study pages.", 16, OwnerUi.INK, false);
         if (ExamPolicy.allowed(this,"tips-mcqs")) OwnerUi.button(body, "MCQs", true, quiz::menu);
         else OwnerUi.text(body, "MCQs are restricted for this account.", 15, OwnerUi.MUTED, false);
         OwnerUi.gap(body, 14);
@@ -195,7 +195,7 @@ public final class TipsActivity extends BookApprovalActivity {
             OwnerUi.text(body, stationCount(items.length()) + " · Answers stay hidden until revealed", 16, OwnerUi.INK, false);
             review().menu(body,id->RecallReview.describe(items,id),focus->reviewStation(items,focus),this::showDialog);
             JSONObject first = items.getJSONObject(0);
-            if (first.has("originalIndexPdf")) {
+            if (!TipsProtectedPack.illustrated(category) && first.has("originalIndexPdf")) {
                 JSONObject index = new JSONObject().put("originalPdf", first.getString("originalIndexPdf"))
                         .put("originalPages", first.getJSONArray("originalIndexPages"))
                         .put("originalStartPage", first.optInt("originalIndexStartPage", 0));
@@ -211,9 +211,12 @@ public final class TipsActivity extends BookApprovalActivity {
                         && item.optString("id").equals(study().getString(RESUME + "id", "")))
                     OwnerUi.button(card, "Resume exam practice", true, () -> station(number, savedQuestion(item)));
                 OwnerUi.button(card, "Exam practice", true, () -> station(number, 0));
-                if (category == ToacsCategory.TIPS_INSTRUMENTS && item.has("studyPdf"))
-                    OwnerUi.button(card, "Study pages · illustrated answers", false, () -> studyPages(item));
-                OwnerUi.button(card, "Original print · includes answers", false, () -> original(item));
+                if (TipsProtectedPack.illustrated(category)) {
+                    if (item.has("studyPdf"))
+                        OwnerUi.button(card, "Study pages · illustrated answers", false, () -> studyPages(item));
+                } else {
+                    OwnerUi.button(card, "Original print · includes answers", false, () -> original(item));
+                }
             }
         } catch (Exception corrupt) {
             message("This system could not be read. Use Manage this system’s download to repair it.");
@@ -241,7 +244,12 @@ public final class TipsActivity extends BookApprovalActivity {
             mode = "station"; stationId = item.getString("id"); question = start;
             screen(category.tipsTitle() + " · Station " + (number + 1) + " of " + items.length());
             OwnerUi.button(body, "All stations", false, this::system);
-            if (item.has("scenarioImage")) {
+            boolean illustrated = TipsProtectedPack.illustrated(category);
+            boolean legacyPhotos = illustrated && !item.has("studyPdf")
+                    && (category == ToacsCategory.TIPS_INSTRUMENTS || category == ToacsCategory.TIPS_MISCELLANEOUS);
+            if (illustrated && !item.has("studyPdf"))
+                OwnerUi.button(body, "Update station content", false, this::downloads);
+            if (!legacyPhotos && item.has("scenarioImage")) {
                 try (InputStream in = new ToacsPackStore(this).openScenarioImage(category, item.getString("scenarioImage"))) {
                     BitmapFactory.Options options = new BitmapFactory.Options(); options.inSampleSize = 1;
                     scenarioBitmap = BitmapFactory.decodeStream(in, null, options);
@@ -258,20 +266,21 @@ public final class TipsActivity extends BookApprovalActivity {
                 study().edit().putString(RESUME + "section", category.id).putString(RESUME + "id", stationId)
                         .putInt(RESUME + "question", position)
                         .putString(RESUME + "prompt", prompt == null ? "" : prompt.optString("question")).apply();
-            }, () -> original(item), () -> {
+            }, illustrated ? null : () -> original(item), () -> {
                 if (allowed()) { StudySharing.complete(this, "tips"); system(); }
             },
                     number > 0 ? () -> station(number - 1, 0) : null,
                     number + 1 < items.length() ? () -> station(number + 1, 0) : null,
                     scenarioBitmap,review,focus,next->reviewStation(items,next),this::system);
-            if (category == ToacsCategory.TIPS_INSTRUMENTS) {
-                if (item.has("studyPdf")) reader.addStudyPages(() -> studyPages(item));
+            if (illustrated && item.has("studyPdf")) {
+                reader.addStudyPages(() -> studyPages(item));
                 int view = generation;
+                ToacsCategory selected = category;
                 reader.setAnswerImageLoader(() -> {
-                    if (!canRead(view) || !ExamPolicy.allowed(this, "toacs-tips")) return null;
+                    if (!canRead(view) || selected != category || !ExamPolicy.allowed(this, "toacs-tips")) return null;
                     if (answerBitmap == null) {
                         try (InputStream in = new ToacsPackStore(this).openScenarioImage(
-                                ToacsCategory.TIPS_INSTRUMENTS, item.getString("answerImage"))) {
+                                selected, item.getString("answerImage"))) {
                             answerBitmap = BitmapFactory.decodeStream(in);
                         } catch (Exception unavailable) { return null; }
                     }
@@ -287,7 +296,7 @@ public final class TipsActivity extends BookApprovalActivity {
     }
 
     private void studyPages(JSONObject item) {
-        if (!allowed() || category != ToacsCategory.TIPS_INSTRUMENTS
+        if (!allowed() || !TipsProtectedPack.illustrated(category)
                 || !ExamPolicy.allowed(this, "toacs-tips")) return;
         try {
             int count = item.getInt("studyPageCount");
@@ -299,11 +308,11 @@ public final class TipsActivity extends BookApprovalActivity {
                     new ToacsPackStore(this).originalPdfFile(category, item.getString("studyPdf")),
                     pages, 0, true);
             original.show();
-        } catch (Exception missing) { message("Repair the Instruments download to restore study pages."); }
+        } catch (Exception missing) { message("Repair this system’s download to restore study pages."); }
     }
 
     private void original(JSONObject item) {
-        if (!allowed()) return;
+        if (!allowed() || TipsProtectedPack.illustrated(category)) return;
         try {
             JSONArray source = item.getJSONArray("originalPages");
             int[] pages = new int[source.length()];
@@ -322,9 +331,8 @@ public final class TipsActivity extends BookApprovalActivity {
         boolean update = installed && pack.updateAvailable(store.installedRevision(pack.category));
         OwnerUi.text(body, pack.category == ToacsCategory.TIPS_ECG
                 ? "28 ECG cases with original pages · Station 28 awaits a clearer tracing."
-                : pack.category == ToacsCategory.TIPS_INSTRUMENTS
-                ? "12 stations with illustrations, labelled answers, study pages and original print."
-                : stationCount(pack.category.bundledStationCount) + " with original pages and model answers.",
+                : stationCount(pack.category.bundledStationCount)
+                        + " with zoomable images, illustrated answers and study pages.",
                 16, OwnerUi.INK, false);
         OwnerUi.text(body, "Keep this screen open while downloading. Exam approval is required to read offline.",
                 15, OwnerUi.MUTED, false);

@@ -46,7 +46,7 @@ public class TipsLibraryNavigationTest {
         reader.addStudyPages(()->opened[0]++);
         find(reader,"Study pages · illustrated answers").performClick();
         assertEquals(1,opened[0]);
-        assertNotNull(find(reader,"Original print · includes answers"));
+        assertNull(find(reader,"Original print · includes answers"));
         int[] loads={0};
         reader.setAnswerImageLoader(()->{
             loads[0]++;
@@ -82,6 +82,39 @@ public class TipsLibraryNavigationTest {
         find(reader,"Previous question").performClick();
         assertNull(find(reader,"Diagram"));
         assertEquals(1,loads[0]);
+    }
+
+    @Test public void scanOverlayFollowsRevealAndLegacyPhotosAreNotOffered() throws Exception {
+        var context = org.robolectric.RuntimeEnvironment.getApplication();
+        for (String system : new String[]{"Chest X-rays", "Skull X-rays", "Spine X-rays", "Hand X-rays",
+                "CT Scan", "Miscellaneous", "Instruments"}) {
+            var station = new org.json.JSONObject().put("system", system)
+                    .put("questions", new org.json.JSONArray().put(new org.json.JSONObject()
+                            .put("question", "Q1").put("answer", "A1")))
+                    .put("originalPdf", "legacy.pdf");
+            var legacy = new TipsStationView(context, station, 0, n->{}, ()->{}, ()->{});
+            assertNull(find(legacy, "Original print · includes answers"));
+            if (system.equals("Instruments")) continue;
+            station.remove("originalPdf");
+            station.put("studyPdf", "study-01.pdf").put("answerImageQuestion", 1)
+                    .put("answerImageCaption", "Diagram").put("scenarioImageCaption", "Case image");
+            var image = android.graphics.Bitmap.createBitmap(32, 40, android.graphics.Bitmap.Config.ARGB_8888);
+            var reader = new TipsStationView(context, station, 0, n->{}, null, ()->{}, null, null, image);
+            assertNull(find(reader, "Original print · includes answers"));
+            View scenario = find(reader, "Case image");
+            assertNotNull(scenario);
+            scenario.performClick();
+            assertTrue(scenario.isSelected());
+            int[] loads = {0};
+            reader.setAnswerImageLoader(() -> {loads[0]++; return image;});
+            assertEquals(0, loads[0]);
+            assertNull(find(reader, "Diagram"));
+            find(reader, "Reveal answer").performClick();
+            assertEquals(1, loads[0]);
+            assertNotNull(find(reader, "Diagram"));
+            find(reader, "Hide answer").performClick();
+            assertNull(find(reader, "Diagram"));
+        }
     }
 
     @Test public void sectionAndSavedResumeAlwaysRouteThroughApprovalActivity() throws Exception {
@@ -144,11 +177,12 @@ public class TipsLibraryNavigationTest {
             assertNull(TipsProtectedPack.forCategory(ToacsCategory.XRAY));
             assertNull(TipsProtectedPack.forCategory(ToacsCategory.TIPS_NEPHROLOGY));
             var films=new ToacsCategory[]{ToacsCategory.TIPS_CHEST,ToacsCategory.TIPS_SKULL,
-                    ToacsCategory.TIPS_SPINE,ToacsCategory.TIPS_HAND,ToacsCategory.TIPS_SCAN,ToacsCategory.TIPS_INSTRUMENTS};
-            String[] ids={"tipschest","tipsskull","tipsspine","tipshand","tipsscan","tipsinstruments"};
-            String[] labels={"Chest X-rays","Skull X-rays","Spine X-rays","Hand X-rays","CT Scan","Instruments"};
-            int[] counts={10,5,2,4,13,12};
-            int[] revisions={3,2,2,2,1,2};
+                    ToacsCategory.TIPS_SPINE,ToacsCategory.TIPS_HAND,ToacsCategory.TIPS_SCAN,ToacsCategory.TIPS_INSTRUMENTS,
+                    ToacsCategory.TIPS_MISCELLANEOUS};
+            String[] ids={"tipschest","tipsskull","tipsspine","tipshand","tipsscan","tipsinstruments","tipsmiscellaneous"};
+            String[] labels={"Chest X-rays","Skull X-rays","Spine X-rays","Hand X-rays","CT Scan","Instruments","Miscellaneous"};
+            int[] counts={10,5,2,4,13,12,5};
+            int[] revisions={4,3,3,3,2,3,2};
             for (int i=0;i<films.length;i++) {
                 var film=films[i];
                 system.invoke(activity,film);
@@ -169,12 +203,15 @@ public class TipsLibraryNavigationTest {
                 assertEquals(counts[i],manifest.getInt("stationCount"));
                 assertEquals(revisions[i],manifest.getInt("version"));
                 assertTrue(manifest.getJSONObject("sha256").has(film.stationFileName()));
-                if (film == ToacsCategory.TIPS_INSTRUMENTS) {
-                    for (int station = 1; station <= counts[i]; station++) {
-                        String suffix = String.format(java.util.Locale.ROOT, "%02d.pdf", station);
-                        assertTrue(manifest.getJSONObject("sha256").has(film.id + "/study-" + suffix));
-                        assertTrue(manifest.getJSONObject("sha256").has(film.id + "/station-" + suffix));
-                    }
+                assertTrue(TipsProtectedPack.illustrated(film));
+                var hashes=manifest.getJSONObject("sha256");
+                assertEquals(1 + counts[i]*3, hashes.length());
+                for (int station = 1; station <= counts[i]; station++) {
+                    String suffix = String.format(java.util.Locale.ROOT, "%02d", station);
+                    assertTrue(hashes.has(film.id + "/study-" + suffix + ".pdf"));
+                    assertTrue(hashes.has(film.id + "/film-" + suffix + ".jpg"));
+                    assertTrue(hashes.has(film.id + "/parts-" + suffix + ".jpg"));
+                    assertFalse(hashes.has(film.id + "/station-" + suffix + ".pdf"));
                 }
                 assertFalse(download.updateAvailable(0));
                 assertEquals(revisions[i]>1,download.updateAvailable(1));
@@ -182,7 +219,7 @@ public class TipsLibraryNavigationTest {
                 if (film==ToacsCategory.TIPS_CHEST)
                     assertEquals("Update to 10 stations",download.updateLabel(8));
                 assertEquals(revisions[i]>2,download.updateAvailable(2));
-                assertFalse(download.updateAvailable(3));
+                assertEquals(revisions[i]>3,download.updateAvailable(3));
                 assertFalse(download.updateAvailable(4));
             }
             assertNull(TipsProtectedPack.forCategory(ToacsCategory.INSTRUMENTS));

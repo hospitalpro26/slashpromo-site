@@ -1,21 +1,25 @@
 {
-  "archiveBytes": 1526230,
-  "archiveSha256": "4002f28a49e50cbef3ed106112e74624c69b311090fccd63d0059d3c7bb08468",
+  "archiveBytes": 1421783,
+  "archiveSha256": "3af7265f5c7255e4eae0c62d563e720b859e43f70c124298b1453c5ca4b659b6",
   "manifest": {
     "schemaVersion": 1,
     "category": "tipshand",
-    "version": 2,
+    "version": 3,
     "stationCount": 4,
     "sha256": {
-      "toacs-tipshand.json": "45faa03e9b130276c98200044bb8ffc5942f1cfeae22e6775fe322f7356e37de",
-      "tipshand/film-01.jpg": "371d1a282689823c4270323a31adc44be7e52573a82da752ea74b6a6a590a05c",
-      "tipshand/film-02.jpg": "45f05138b7a7627475966fc2c86a9d8d2cfb79d93b10f10d9ce7a83d3665d86d",
-      "tipshand/film-03.jpg": "f06c0d2f493db194d3b087514924d4c8d39aeeaee36e4b7536940c224eb1f559",
-      "tipshand/film-04.jpg": "2d0c688ba811bd156e26d07c736626cb2575636a7e693a84a4dee8e513380b2e",
-      "tipshand/station-01.pdf": "461515de07688c12266f41f72cd123ba1fc8786e328017c48c742c9e19102168",
-      "tipshand/station-02.pdf": "70267588a839606f84b3e1cd3dbae51cc1871ee20d889dfe6a8414ad58dda14e",
-      "tipshand/station-03.pdf": "1a661bed5f650ed5307a21326567696ae6f3a8ac388f1783369a1233b12d1c30",
-      "tipshand/station-04.pdf": "ebc58357a5203793b16d7e1bb4f15e3113ca53e394be108989a508e00d7956b3"
+      "toacs-tipshand.json": "5847d2ca14548c6211d7235f7cbd2ff75f02ce8185fe84fdafdb6d2be7d99de0",
+      "tipshand/film-01.jpg": "ec259a1c4e8ba7d8e5d715a4532c894676bb998f6cdc35d7fbfa556477c731a0",
+      "tipshand/film-02.jpg": "5f371f285c99c85d9c665ca7081f76903522102183df188470c20ce03f1bd7e1",
+      "tipshand/film-03.jpg": "e10f6b4bc28aab3725419e087c26540754250ee2c143461d91a7ac0eae1c3166",
+      "tipshand/film-04.jpg": "535ce2e70ded3e77106031b021fc7d1fcd89fcd8bdb3b22dc70bbc03326f180b",
+      "tipshand/parts-01.jpg": "4b821d6f456d0ac361ed65c5916390dc00c0b702dcf949c5af5cdfe958db45d6",
+      "tipshand/parts-02.jpg": "301fc2d148a6611c8f8e61f8455223edc1f3eac03f39209465e2f6fd4acd744d",
+      "tipshand/parts-03.jpg": "82a2ef6a0a1822b9b57108135872c19619e0b481049cc0d25eb56bab6d2cf8d8",
+      "tipshand/parts-04.jpg": "0101c3fc3a441bc8918b18706dd2dad863e980a89d1a554d203352d3823876e2",
+      "tipshand/study-01.pdf": "99b731612d86aca91eeaa46a2ad51aa3515fd914e780063baa7fa8983f4675d4",
+      "tipshand/study-02.pdf": "d2629cab76798a1cec26b3435eb4f05ba5306fe42ce608f6a01ec3118dfbde69",
+      "tipshand/study-03.pdf": "997952ef1111e33945adbc6005abd72669cf970ca9f26a02e67f784742891d86",
+      "tipshand/study-04.pdf": "dce1930e6f34a0e47f66f088c62a5943acd1c5738d340c22852e2efe23cdf01e"
     }
   }
 }

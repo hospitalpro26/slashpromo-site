@@ -29,7 +29,6 @@ final class TipsStationView extends LinearLayout {
     private final Runnable previousStation, nextStation;
     private final android.graphics.Bitmap scenarioImage;
     private Supplier<Bitmap> answerImageLoader;
-    private final Button originalButton;
     private final RecallReview review;
     private final RecallReview.Focus focus;
     private final java.util.function.Consumer<RecallReview.Focus> open;
@@ -73,7 +72,8 @@ final class TipsStationView extends LinearLayout {
         scenarioArea.setBackground(paper);
         addView(scenarioArea, new LayoutParams(-1, -2));
         stationNavigation(this);
-        originalButton = action(this, "Original print · includes answers", original);
+        if (original != null && !illustrated && !TipsProtectedPack.usesModelAnswers(station.optString("system")))
+            action(this, "Original print · includes answers", original);
         questionArea = new LinearLayout(context);
         questionArea.setOrientation(VERTICAL);
         addView(questionArea, new LayoutParams(-1, -2));
@@ -83,7 +83,7 @@ final class TipsStationView extends LinearLayout {
     void addStudyPages(Runnable showStudy) {
         Button button = action(this, "Study pages · illustrated answers", showStudy);
         removeView(button);
-        addView(button, indexOfChild(originalButton));
+        addView(button, indexOfChild(questionArea));
     }
 
     void setAnswerImageLoader(Supplier<Bitmap> loader) { answerImageLoader = loader; }
@@ -107,8 +107,10 @@ final class TipsStationView extends LinearLayout {
                 station.has("studyPdf") ? 0xff511791 : INK, true);
         String scenario = question.optString("scenario").trim();
         text(scenarioArea, scenario.isEmpty() ? station.optString("scenario") : scenario, 18, INK, false);
-        if (scenarioImage != null && instrument) {
-            zoomImage(scenarioArea, scenarioImage, station.optString("scenarioImageCaption"), "Tap the picture to enlarge.");
+        if (scenarioImage != null && (instrument || station.has("studyPdf"))) {
+            String caption = station.optString("scenarioImageCaption");
+            zoomImage(scenarioArea, scenarioImage, caption, "Tap the picture to enlarge.");
+            if (!caption.isEmpty()) text(scenarioArea, caption, 13, INK, false);
         } else if (scenarioImage != null) {
             android.widget.ImageView scan = new android.widget.ImageView(getContext());
             scan.setImageBitmap(scenarioImage); scan.setAdjustViewBounds(true);
@@ -150,7 +152,7 @@ final class TipsStationView extends LinearLayout {
                     text(answer, label, 14, BLUE, true);
                     text(answer, question.optString("answer"), 18, BLUE, false);
                 }
-                if (answerImageLoader != null && position == 1
+                if (answerImageLoader != null
                         && Integer.valueOf(position + 1).equals(station.opt("answerImageQuestion"))) {
                     showAnswerImage(answer);
                 }
@@ -236,9 +238,11 @@ final class TipsStationView extends LinearLayout {
         String notes = station.optString("sourceNotes").trim();
         if (notes.isEmpty()) return;
         LinearLayout content = card(0xffedf3fb);
-        text(content, "Additional notes from the PDF", 15, BLUE, true);
+        boolean illustrated = station.has("studyPdf");
+        text(content, illustrated ? "Source notes" : "Additional notes from the PDF", 15, BLUE, true);
         text(content, notes, 17, BLUE, false);
-        expandable(answer, "More from the original PDF", "Hide original notes", content);
+        expandable(answer, illustrated ? "Show source notes" : "More from the original PDF",
+                illustrated ? "Hide source notes" : "Hide original notes", content);
     }
 
     private void learningNotes(LinearLayout answer) {
