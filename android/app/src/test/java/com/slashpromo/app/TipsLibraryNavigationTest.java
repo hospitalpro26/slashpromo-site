@@ -83,7 +83,7 @@ public class TipsLibraryNavigationTest {
             String[] ids={"tipschest","tipsskull","tipsspine","tipshand"};
             String[] labels={"Chest X-rays","Skull X-rays","Spine X-rays","Hand X-rays"};
             int[] counts={10,5,2,4};
-            int[] revisions={3,2,1,2};
+            int[] revisions={3,2,2,2};
             for (int i=0;i<films.length;i++) {
                 var film=films[i];
                 system.invoke(activity,film);
