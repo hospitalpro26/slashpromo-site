@@ -24,6 +24,8 @@ final class TipsProtectedPack {
             ToacsCategory.TIPS_SPINE, R.raw.tipsspine_metadata, "android-spine-2", 2);
     private static final TipsProtectedPack HAND = new TipsProtectedPack(
             ToacsCategory.TIPS_HAND, R.raw.tipshand_metadata, "android-hand-2", 2);
+    private static final TipsProtectedPack SCAN = new TipsProtectedPack(
+            ToacsCategory.TIPS_SCAN, R.raw.tipsscan_metadata, "android-scan-1", 1);
 
     final ToacsCategory category;
     private final int resource;
@@ -51,9 +53,10 @@ final class TipsProtectedPack {
                 : "Update station content";
     }
 
-    static boolean isXraySystem(String title) {
+    static boolean usesModelAnswers(String title) {
         return CHEST.category.tipsTitle().equals(title) || SKULL.category.tipsTitle().equals(title)
-                || SPINE.category.tipsTitle().equals(title) || HAND.category.tipsTitle().equals(title);
+                || SPINE.category.tipsTitle().equals(title) || HAND.category.tipsTitle().equals(title)
+                || SCAN.category.tipsTitle().equals(title);
     }
 
     static TipsProtectedPack forCategory(ToacsCategory category) {
@@ -62,6 +65,7 @@ final class TipsProtectedPack {
         if (category == ToacsCategory.TIPS_SKULL) return SKULL;
         if (category == ToacsCategory.TIPS_SPINE) return SPINE;
         if (category == ToacsCategory.TIPS_HAND) return HAND;
+        if (category == ToacsCategory.TIPS_SCAN) return SCAN;
         return null;
     }
 

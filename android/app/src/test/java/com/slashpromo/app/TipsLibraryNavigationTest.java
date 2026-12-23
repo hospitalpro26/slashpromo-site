@@ -79,11 +79,11 @@ public class TipsLibraryNavigationTest {
             assertNull(TipsProtectedPack.forCategory(ToacsCategory.XRAY));
             assertNull(TipsProtectedPack.forCategory(ToacsCategory.TIPS_NEPHROLOGY));
             var films=new ToacsCategory[]{ToacsCategory.TIPS_CHEST,ToacsCategory.TIPS_SKULL,
-                    ToacsCategory.TIPS_SPINE,ToacsCategory.TIPS_HAND};
-            String[] ids={"tipschest","tipsskull","tipsspine","tipshand"};
-            String[] labels={"Chest X-rays","Skull X-rays","Spine X-rays","Hand X-rays"};
-            int[] counts={10,5,2,4};
-            int[] revisions={3,2,2,2};
+                    ToacsCategory.TIPS_SPINE,ToacsCategory.TIPS_HAND,ToacsCategory.TIPS_SCAN};
+            String[] ids={"tipschest","tipsskull","tipsspine","tipshand","tipsscan"};
+            String[] labels={"Chest X-rays","Skull X-rays","Spine X-rays","Hand X-rays","CT Scan"};
+            int[] counts={10,5,2,4,13};
+            int[] revisions={3,2,2,2,1};
             for (int i=0;i<films.length;i++) {
                 var film=films[i];
                 system.invoke(activity,film);
@@ -92,7 +92,7 @@ public class TipsLibraryNavigationTest {
                 assertEquals(ids[i],opened.getStringExtra("tips.section"));
                 assertEquals("toacs-tips",film.examSection());
                 assertEquals(labels[i],film.tipsTitle());
-                assertTrue(TipsProtectedPack.isXraySystem(labels[i]));
+                assertTrue(TipsProtectedPack.usesModelAnswers(labels[i]));
                 assertEquals(counts[i],film.bundledStationCount);
                 assertNull(new ToacsCatalog(activity).entry(film));
                 assertFalse(film.acceptsScenarioImage("tipsecg/trace-01.jpg"));
@@ -113,7 +113,16 @@ public class TipsLibraryNavigationTest {
                 assertFalse(download.updateAvailable(3));
                 assertFalse(download.updateAvailable(4));
             }
-            assertFalse(TipsProtectedPack.isXraySystem("ECG"));
+            assertFalse(TipsProtectedPack.usesModelAnswers("ECG"));
+            assertEquals("toacs-tipsscan.json",ToacsCategory.TIPS_SCAN.stationFileName());
+            assertTrue(ToacsCategory.TIPS_SCAN.acceptsOriginalPdf("tipsscan/station-01.pdf"));
+            assertTrue(ToacsCategory.TIPS_SCAN.acceptsScenarioImage("tipsscan/film-01.jpg"));
+            resume.invoke(activity,ToacsCategory.TIPS_SCAN,"tipsscan-01");
+            opened=Shadows.shadowOf(activity).getNextStartedActivity();
+            assertEquals(TipsActivity.class.getName(),opened.getComponent().getClassName());
+            assertEquals("tipsscan",opened.getStringExtra("tips.section"));
+            assertEquals("tipsscan-01",opened.getStringExtra("tips.station"));
+            assertEquals(-1,opened.getIntExtra("tips.question",99));
             assertEquals("7,12",preferences.getString("study.legacy.bookmarks",""));
         } finally {controller.pause().stop().destroy();}
     }

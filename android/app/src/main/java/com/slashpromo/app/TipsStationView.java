@@ -118,7 +118,7 @@ final class TipsStationView extends LinearLayout {
         reveal.setOnClickListener(view -> {
             if (!built[0]) {
                 built[0] = true;
-                String label = TipsProtectedPack.isXraySystem(station.optString("system"))
+                String label = TipsProtectedPack.usesModelAnswers(station.optString("system"))
                         ? "Model answer" : "Answer from the PDF";
                 text(answer, label, 14, BLUE, true);
                 text(answer, question.optString("answer"), 18, BLUE, false);
