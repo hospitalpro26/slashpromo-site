@@ -131,7 +131,7 @@ public final class TipsActivity extends BookApprovalActivity {
         if (!allowed()) return;
         mode = "menu"; category = null; stationId = "";
         screen(book().title);
-        OwnerUi.text(body, "Download each system for offline exam practice and study pages.", 16, OwnerUi.INK, false);
+        OwnerUi.text(body, "Download each system for offline exam practice and original pages.", 16, OwnerUi.INK, false);
         if (ExamPolicy.allowed(this,"tips-mcqs")) OwnerUi.button(body, "MCQs", true, quiz::menu);
         else OwnerUi.text(body, "MCQs are restricted for this account.", 15, OwnerUi.MUTED, false);
         OwnerUi.gap(body, 14);
@@ -142,7 +142,7 @@ public final class TipsActivity extends BookApprovalActivity {
             boolean installed = store.hasInstalledFiles(item);
             int count = installed ? store.installedStationCount(item) : entry == null ? item.bundledStationCount : entry.manifest.optInt("stationCount");
             TipsProtectedPack pack = TipsProtectedPack.forCategory(item);
-            boolean update = installed && pack != null && pack.updateAvailable(store.installedRevision(item));
+            boolean update = installed && TipsProtectedPack.illustrated(item) && pack.updateAvailable(store.installedRevision(item));
             String status = update ? "Offline · update available"
                     : installed ? "Downloaded · available offline" : "Not downloaded";
             android.widget.LinearLayout card = OwnerUi.card(body);
@@ -187,7 +187,7 @@ public final class TipsActivity extends BookApprovalActivity {
         TipsQuizBank.Set set=TipsQuizBank.Set.forCategory(category);
         if (set!=null && ExamPolicy.allowed(this,"tips-mcqs")) OwnerUi.button(body, "MCQs · " + category.tipsTitle(), true, () -> quiz.select(set));
         TipsProtectedPack pack = TipsProtectedPack.forCategory(category);
-        boolean update = pack != null && pack.updateAvailable(store.installedRevision(category));
+        boolean update = TipsProtectedPack.illustrated(category) && pack.updateAvailable(store.installedRevision(category));
         OwnerUi.button(body, update ? pack.updateLabel(store.installedStationCount(category))
                 : "Manage this system’s download", update, this::downloads);
         try {
@@ -245,9 +245,8 @@ public final class TipsActivity extends BookApprovalActivity {
             screen(category.tipsTitle() + " · Station " + (number + 1) + " of " + items.length());
             OwnerUi.button(body, "All stations", false, this::system);
             boolean illustrated = TipsProtectedPack.illustrated(category);
-            boolean legacyPhotos = illustrated && !item.has("studyPdf")
-                    && (category == ToacsCategory.TIPS_INSTRUMENTS || category == ToacsCategory.TIPS_MISCELLANEOUS);
-            if (illustrated && !item.has("studyPdf"))
+            boolean legacyPhotos = illustrated && !item.has("studyPdf");
+            if (legacyPhotos)
                 OwnerUi.button(body, "Update station content", false, this::downloads);
             if (!legacyPhotos && item.has("scenarioImage")) {
                 try (InputStream in = new ToacsPackStore(this).openScenarioImage(category, item.getString("scenarioImage"))) {

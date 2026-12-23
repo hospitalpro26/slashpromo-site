@@ -16,19 +16,6 @@ import org.json.JSONObject;
 /** Only the integrity manifest ships with the app. Keep credentials out of DownloadManager. */
 final class TipsProtectedPack {
     private static final String ROOT = "https://app.slashview.workers.dev/material/stations/";
-    private static final TipsProtectedPack CHEST = new TipsProtectedPack(
-            ToacsCategory.TIPS_CHEST, R.raw.tipschest_metadata, "android-chest-4", 4);
-    private static final TipsProtectedPack SKULL = new TipsProtectedPack(
-            ToacsCategory.TIPS_SKULL, R.raw.tipsskull_metadata, "android-skull-3", 3);
-    private static final TipsProtectedPack SPINE = new TipsProtectedPack(
-            ToacsCategory.TIPS_SPINE, R.raw.tipsspine_metadata, "android-spine-3", 3);
-    private static final TipsProtectedPack HAND = new TipsProtectedPack(
-            ToacsCategory.TIPS_HAND, R.raw.tipshand_metadata, "android-hand-3", 3);
-    private static final TipsProtectedPack SCAN = new TipsProtectedPack(
-            ToacsCategory.TIPS_SCAN, R.raw.tipsscan_metadata, "android-scan-2", 2);
-    private static final TipsProtectedPack INSTRUMENTS = new TipsProtectedPack(
-            ToacsCategory.TIPS_INSTRUMENTS, R.raw.tipsinstruments_metadata, "android-instruments-3", 3);
-
     private static final TipsProtectedPack MISCELLANEOUS = new TipsProtectedPack(
             ToacsCategory.TIPS_MISCELLANEOUS, R.raw.tipsmiscellaneous_metadata, "android-miscellaneous-2", 2);
 
@@ -59,24 +46,11 @@ final class TipsProtectedPack {
     }
 
     static boolean illustrated(ToacsCategory category) {
-        return category != ToacsCategory.TIPS_ECG && forCategory(category) != null;
-    }
-
-    static boolean usesModelAnswers(String title) {
-        return CHEST.category.tipsTitle().equals(title) || SKULL.category.tipsTitle().equals(title)
-                || SPINE.category.tipsTitle().equals(title) || HAND.category.tipsTitle().equals(title)
-                || SCAN.category.tipsTitle().equals(title) || INSTRUMENTS.category.tipsTitle().equals(title)
-                || MISCELLANEOUS.category.tipsTitle().equals(title);
+        return category == ToacsCategory.TIPS_MISCELLANEOUS;
     }
 
     static TipsProtectedPack forCategory(ToacsCategory category) {
         if (category == ToacsCategory.TIPS_ECG) return TipsEcgPack.DOWNLOAD;
-        if (category == ToacsCategory.TIPS_CHEST) return CHEST;
-        if (category == ToacsCategory.TIPS_SKULL) return SKULL;
-        if (category == ToacsCategory.TIPS_SPINE) return SPINE;
-        if (category == ToacsCategory.TIPS_HAND) return HAND;
-        if (category == ToacsCategory.TIPS_SCAN) return SCAN;
-        if (category == ToacsCategory.TIPS_INSTRUMENTS) return INSTRUMENTS;
         if (category == ToacsCategory.TIPS_MISCELLANEOUS) return MISCELLANEOUS;
         return null;
     }

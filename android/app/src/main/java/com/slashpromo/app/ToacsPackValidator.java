@@ -60,7 +60,7 @@ final class ToacsPackValidator {
                 if (station.has("scenarioImage")) {
                     String image = station.getString("scenarioImage");
                     if (!category.acceptsScenarioImage(image)) throw new IOException("Invalid scenario image");
-                    validateTipsImage(verifiedFile(directory, image, hashes), category);
+                    validateTipsImage(verifiedFile(directory, image, hashes));
                     required.add(image);
                     if (station.optString("scenarioImageCaption").trim().isEmpty())
                         throw new IOException("Missing scenario image caption");
@@ -71,29 +71,6 @@ final class ToacsPackValidator {
                         && !pack.updateAvailable(trustedManifest.getLong("version"));
                 if (illustrated) {
                     validateIllustratedStation(directory, category, station, i, hashes, required);
-                } else if (category == ToacsCategory.TIPS_INSTRUMENTS) {
-                    String diagram = station.getString("answerImage");
-                    if (!category.acceptsScenarioImage(diagram)
-                            || !diagram.matches("tipsinstruments/parts-[0-9]+[.]jpg")
-                            || diagram.equals(station.getString("scenarioImage"))
-                            || !(station.opt("answerImageCaption") instanceof String)
-                            || station.getString("answerImageCaption").trim().isEmpty()
-                            || !Integer.valueOf(2).equals(station.opt("answerImageQuestion"))
-                            || questions.length() < 2)
-                        throw new IOException("Invalid instrument diagram");
-                    validateTipsImage(verifiedFile(directory, diagram, hashes), category);
-                    required.add(diagram);
-                    // A previously installed revision may only have the photographed original.
-                    if (trustedManifest.getLong("version") >= 2 || station.has("studyPdf")) {
-                        String study = station.getString("studyPdf");
-                        String suffix = String.format(java.util.Locale.ROOT, "%02d.pdf", i + 1);
-                        int pageCount = station.getInt("studyPageCount");
-                        if (!study.equals("tipsinstruments/study-" + suffix)
-                                || !category.acceptsOriginalPdf(study) || pageCount < 1 || pageCount > 20)
-                            throw new IOException("Invalid station study pages");
-                        validateOriginalPdf(verifiedFile(directory, study, hashes), pageCount);
-                        required.add(study);
-                    }
                 } else if (station.has("answerImage") || station.has("answerImageCaption")
                         || station.has("answerImageQuestion")) {
                     throw new IOException("Unexpected answer image");
@@ -222,16 +199,15 @@ final class ToacsPackValidator {
                 || !diagram.equals(category.id + "/parts-" + suffix + ".jpg")
                 || !(station.opt("answerImageCaption") instanceof String)
                 || station.getString("answerImageCaption").trim().isEmpty()
-                || !(question instanceof Integer) || (int) question < 1
-                || (int) question > station.getJSONArray("questions").length()
-                || (category == ToacsCategory.TIPS_INSTRUMENTS && (int) question != 2))
+                || !Integer.valueOf(2).equals(question)
+                || station.getJSONArray("questions").length() < 2)
             throw new IOException("Invalid station diagram");
         int count = station.getInt("studyPageCount");
         if (!study.equals(category.id + "/study-" + suffix + ".pdf") || count < 1 || count > 20
                 || station.has("originalPdf") || station.has("originalPages")
                 || station.has("originalIndexPdf") || station.has("originalIndexPages"))
             throw new IOException("Invalid illustrated study pages");
-        validateTipsImage(verifiedFile(directory, diagram, hashes), category);
+        validateTipsImage(verifiedFile(directory, diagram, hashes));
         validateOriginalPdf(verifiedFile(directory, study, hashes), count);
         required.add(diagram);
         required.add(study);
@@ -273,14 +249,12 @@ final class ToacsPackValidator {
         }
     }
 
-    private static void validateTipsImage(File file, ToacsCategory category) throws IOException {
+    private static void validateTipsImage(File file) throws IOException {
         BitmapFactory.Options options = new BitmapFactory.Options();
         options.inJustDecodeBounds = true;
         BitmapFactory.decodeFile(file.getPath(), options);
         if (options.outWidth <= 0 || options.outHeight <= 0
-                || (long) options.outWidth * options.outHeight > 16_000_000L
-                || (category == ToacsCategory.TIPS_INSTRUMENTS
-                    && (options.outWidth > 1600 || options.outHeight > 1900)))
+                || (long) options.outWidth * options.outHeight > 16_000_000L)
             throw new IOException("Invalid or oversized station image");
     }
 
