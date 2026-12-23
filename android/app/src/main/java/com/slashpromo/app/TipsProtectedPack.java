@@ -17,13 +17,13 @@ import org.json.JSONObject;
 final class TipsProtectedPack {
     private static final String ROOT = "https://app.slashview.workers.dev/material/stations/";
     private static final TipsProtectedPack CHEST = new TipsProtectedPack(
-            ToacsCategory.TIPS_CHEST, R.raw.tipschest_metadata, "android-chest-2", 2);
+            ToacsCategory.TIPS_CHEST, R.raw.tipschest_metadata, "android-chest-3", 3);
     private static final TipsProtectedPack SKULL = new TipsProtectedPack(
-            ToacsCategory.TIPS_SKULL, R.raw.tipsskull_metadata, "android-skull-1");
+            ToacsCategory.TIPS_SKULL, R.raw.tipsskull_metadata, "android-skull-2", 2);
     private static final TipsProtectedPack SPINE = new TipsProtectedPack(
             ToacsCategory.TIPS_SPINE, R.raw.tipsspine_metadata, "android-spine-1");
     private static final TipsProtectedPack HAND = new TipsProtectedPack(
-            ToacsCategory.TIPS_HAND, R.raw.tipshand_metadata, "android-hand-1");
+            ToacsCategory.TIPS_HAND, R.raw.tipshand_metadata, "android-hand-2", 2);
 
     final ToacsCategory category;
     private final int resource;
@@ -43,6 +43,12 @@ final class TipsProtectedPack {
 
     boolean updateAvailable(long installedRevision) {
         return installedRevision > 0 && installedRevision < revision;
+    }
+
+    String updateLabel(int installedCount) {
+        return category.bundledStationCount > installedCount
+                ? "Update to " + category.bundledStationCount + " stations"
+                : "Update station content";
     }
 
     static boolean isXraySystem(String title) {

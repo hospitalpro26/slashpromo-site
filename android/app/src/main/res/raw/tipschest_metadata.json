@@ -1,10 +1,10 @@
 {
-  "archiveBytes": 3385899,
-  "archiveSha256": "d86d3e600fa0c5b98e121fdfbcb6f900721fe9ebf183533d09bc76e2088451d8",
+  "archiveBytes": 3427386,
+  "archiveSha256": "fb9cba2796b9929f74d5070a95efbb200da0fd7eb1d3bc325b79ba259dca0d0c",
   "manifest": {
     "schemaVersion": 1,
     "category": "tipschest",
-    "version": 2,
+    "version": 3,
     "stationCount": 10,
     "sha256": {
       "toacs-tipschest.json": "7bd3a5af88c16db2650cbcbbd2ad41e132b916468276dbc1fa4f1367d82eb20b",
@@ -27,7 +27,7 @@
       "tipschest/station-07.pdf": "ab7ef19e76e00adaa7fb5bd0213dcd440686224628cb18b4c086b81cf59cd636",
       "tipschest/station-08.pdf": "157b2f0113baaebed5e42800fd66d69d5c4d1c9f7eff2198899de688b0abcf17",
       "tipschest/station-09.pdf": "4dd6686ea69cb8d691d8d9cb55555eeaa93a289fd464214a1019a423a2e13916",
-      "tipschest/station-10.pdf": "1ac7922def50c04f00341336ec4cd8510db9c81acdd2832d8e0c2f2d41f067c1"
+      "tipschest/station-10.pdf": "9804950b6caf3ff37ad852047b600765e68c797943b5bb13f4de5aabb8c6a42a"
     }
   }
 }

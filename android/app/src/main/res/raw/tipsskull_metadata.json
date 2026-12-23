@@ -1,21 +1,21 @@
 {
-  "archiveBytes": 1626178,
-  "archiveSha256": "a1ab3a343b3e7a12c19189f2a7504227587c5f30e8904a86b075e99e2ea192fb",
+  "archiveBytes": 1878011,
+  "archiveSha256": "2f610a74c37d903a9231b99699b3f8f0161c8d581e424868ece27ca4d492d029",
   "manifest": {
     "schemaVersion": 1,
     "category": "tipsskull",
-    "version": 1,
+    "version": 2,
     "stationCount": 5,
     "sha256": {
-      "toacs-tipsskull.json": "896a53c76dd619ec6ddb08765ae2c42fa84b1564ab3b5e3c0f992046086db399",
+      "toacs-tipsskull.json": "d222643c14278951ce0255445200f97deee3c15e105f5e105894c08719b8e2b7",
       "tipsskull/film-01.jpg": "c6c97f3c2cc5b98c45c2048829c271c7bc789b9ff742e7529fdeb0cbc2f96794",
       "tipsskull/film-02.jpg": "29655fea20021c20b498016a216a2c3c8b53ba972df5e4b952bf03ed42d835b3",
       "tipsskull/film-03.jpg": "3ad5fe4b5baeb03840ecbb468ff89cb38f475fedc8ca79a1fc5342d17c6cf443",
       "tipsskull/film-04.jpg": "2f381ff02869b787dda3059d3b158e0b8bb7694f36be76f02d289a280ab1d639",
       "tipsskull/film-05.jpg": "c6b2e8101006aad87b7d257f29a957513aa2eee7663df9a426b454c37e9e5554",
       "tipsskull/station-01.pdf": "67cc8b9e6948fb7301e43cd5ad65b925dd6ddac1529f0857af3556aa6c9976d4",
-      "tipsskull/station-02.pdf": "8918a2c26069fbb032e215a102734f53ce69e9061df69baf3c5e9c53f7ecea48",
-      "tipsskull/station-03.pdf": "a30ad6c609e56af21912fc85bfe6c0dacd1a0319e63b953502a8949eeec55442",
+      "tipsskull/station-02.pdf": "c16b6e995c3d9f832918e2718dd5abe994138609c3aba2d0af1702178159af6b",
+      "tipsskull/station-03.pdf": "06a12ac26903b73d79437f0374297e711d5b86b0086f1d4c3c4f33a952318764",
       "tipsskull/station-04.pdf": "4c8fa748698f83755d97de4985d02bf2e7e9058b5288ba7e52b505259a161ed6",
       "tipsskull/station-05.pdf": "213e7a487d2a7e03d34d9728a7e8919c4e06204cf8ff10bbf1eaea06edc08605"
     }
