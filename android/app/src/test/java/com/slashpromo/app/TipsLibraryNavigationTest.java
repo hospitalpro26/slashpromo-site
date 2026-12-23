@@ -20,17 +20,70 @@ import static org.junit.Assert.*;
 @LooperMode(LooperMode.Mode.PAUSED)
 public class TipsLibraryNavigationTest {
     private static View find(View v, String value) {
+        return find(v, value, false);
+    }
+
+    private static View find(View v, String value, boolean includeText) {
         if (v.getVisibility() != View.VISIBLE) return null;
-        if (v instanceof android.widget.Button && value.contentEquals(((android.widget.Button)v).getText()))
+        if ((includeText || v instanceof android.widget.Button)
+                && v instanceof android.widget.TextView && value.contentEquals(((android.widget.TextView)v).getText()))
             return v;
         if (v instanceof android.widget.ImageView && value.equals(v.getContentDescription())) return v;
         if (v instanceof ViewGroup group) {
             for (int i=0; i<group.getChildCount(); i++) {
-                View found = find(group.getChildAt(i), value);
+                View found = find(group.getChildAt(i), value, includeText);
                 if (found != null) return found;
             }
         }
         return null;
+    }
+
+    @Test public void fullStationShowsEveryAnswerAndContinuationWithoutRevealingOrAdvancing() throws Exception {
+        var context = org.robolectric.RuntimeEnvironment.getApplication();
+        String treatment = "Management\n" + "Follow-up instructions on the first page.\n".repeat(45)
+                + "Pharmacological treatment\nContinuation from the second page.\nLast treatment line.";
+        var questions = new org.json.JSONArray()
+                .put(new org.json.JSONObject().put("question","Diagnosis?").put("answer","Diagnostic answer"))
+                .put(new org.json.JSONObject().put("question","Investigations?").put("answer","All investigations"))
+                .put(new org.json.JSONObject().put("question","Treatment?").put("answer",treatment)
+                        .put("clinicalUpdate","Separate treatment update")
+                        .put("references",new org.json.JSONArray().put("https://example.org/clinical")));
+        for (var category : ToacsCategory.values()) {
+            boolean supported = java.util.Arrays.asList("tipsneurology","tipsinfectious",
+                    "tipsnephrology","tipsemergencies").contains(category.id);
+            assertEquals(supported, TipsStationView.supportsFullStation(category));
+            if (!supported) continue;
+            var item = new org.json.JSONObject().put("system",category.tipsTitle())
+                    .put("scenario","Full patient history").put("questions",questions)
+                    .put("sourceNotes","Additional notes from page two")
+                    .put("scenarioImageCaption","Case illustration")
+                    .put("clinicalUpdate","Separate station update")
+                    .put("examTips",new org.json.JSONArray().put("Learning point"))
+                    .put("mnemonic","Memory prompt")
+                    .put("references",new org.json.JSONArray().put("https://example.org/source"));
+            int[] events = {0,0,0};
+            var bitmap = android.graphics.Bitmap.createBitmap(32,40,android.graphics.Bitmap.Config.ARGB_8888);
+            var page = TipsStationView.fullStation(context, item, bitmap, ()->events[0]++,
+                    ()->events[1]++, ()->events[2]++);
+            page.measure(View.MeasureSpec.makeMeasureSpec(320,View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(0,View.MeasureSpec.UNSPECIFIED));
+            for (String expected : new String[]{"Full patient history","Case illustration","Diagnosis?",
+                    "Diagnostic answer","Investigations?","All investigations","Treatment?",treatment,
+                    "Additional notes from page two","Separate treatment update","Separate station update",
+                    "• Learning point","Memory prompt","https://example.org/clinical","https://example.org/source"})
+                assertNotNull(category.id + " missing " + expected,find(page,expected,true));
+            assertNotNull(find(page,"Case illustration"));
+            var answer = (android.widget.TextView)find(page,treatment,true);
+            assertNull(answer.getEllipsize());
+            assertTrue(answer.getMaxLines() < 0 || answer.getMaxLines() == Integer.MAX_VALUE);
+            assertNull(find(page,"Reveal answer"));
+            assertNull(find(page,"Finish station"));
+            assertArrayEquals(new int[]{0,0,0}, events);
+            find(page,"Original print · includes answers").performClick();
+            find(page,"Previous station").performClick();
+            find(page,"Next station").performClick();
+            assertArrayEquals(new int[]{1,1,1},events);
+        }
     }
 
     @Test public void miscellaneousDiagramLoadsOnlyOnRevealingQuestionTwo() throws Exception {

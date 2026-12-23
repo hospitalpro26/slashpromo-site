@@ -11,7 +11,9 @@ import android.os.Handler;
 import android.os.Looper;
 import android.view.View;
 import android.widget.Button;
+import android.widget.LinearLayout;
 import android.widget.ProgressBar;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
@@ -25,6 +27,8 @@ public final class TipsActivity extends BookApprovalActivity {
     private ToacsCategory category;
     private String mode = "menu", stationId = "";
     private int question;
+    private int readingY;
+    private Runnable returnToExam;
     private ToacsCatalog catalog;
     private final TipsQuiz quiz = new TipsQuiz(this);
     void quizMode(String value, ToacsCategory selected) {
@@ -61,7 +65,9 @@ public final class TipsActivity extends BookApprovalActivity {
             } catch (IllegalArgumentException ignored) { }
             stationId = input.getString("tips.station", "");
             question = input.getInt("tips.question", -1);
-            mode = input.getString("tips.mode", category == null ? "menu" : stationId.isEmpty() ? "system" : "station");
+            mode = input.getString("tips.mode", category == null ? "menu" : stationId.isEmpty() ? "system"
+                    : TipsStationView.supportsFullStation(category) ? "full" : "station");
+            if (saved != null) readingY = saved.getInt("tips.readingY", 0);
         }
     }
 
@@ -71,6 +77,7 @@ public final class TipsActivity extends BookApprovalActivity {
         state.putString("tips.station", stationId);
         state.putString("tips.mode", mode);
         state.putInt("tips.question", question);
+        if ("full".equals(mode)) state.putInt("tips.readingY", readingY);
     }
 
     @Override void approved(String account, String token) {
@@ -87,7 +94,16 @@ public final class TipsActivity extends BookApprovalActivity {
                 finish();return;
             }
             try {
-                int[] target=RecallReview.find(stations(),focus.id());
+                JSONArray items = stations();
+                if ("full".equals(mode) && TipsStationView.supportsFullStation(category)) {
+                    for (int i = 0; i < items.length(); i++) {
+                        if (stationId.equals(items.getJSONObject(i).optString("id"))) {
+                            fullStation(items, i, readingY, null);
+                            return;
+                        }
+                    }
+                }
+                int[] target=RecallReview.find(items,focus.id());
                 if(target!=null){station(target[0],target[1],focus);return;}
             } catch(Exception missing) { /* Keep the saved ID for a re-download. */ }
             downloads();
@@ -104,12 +120,13 @@ public final class TipsActivity extends BookApprovalActivity {
             quiz.load(TipsQuizBank.Set.forCategory(category),false);
         else if (category == null || "menu".equals(mode)) systems();
         else if ("download".equals(mode)) downloads();
-        else if ("station".equals(mode)) {
+        else if ("station".equals(mode) || ("full".equals(mode) && TipsStationView.supportsFullStation(category))) {
             try {
                 JSONArray stations = stations();
                 for (int i = 0; i < stations.length(); i++) {
                     if (stationId.equals(stations.getJSONObject(i).optString("id"))) {
-                        station(i, question < 0 ? savedQuestion(stations.getJSONObject(i)) : question);
+                        if ("full".equals(mode)) fullStation(stations, i, readingY, null);
+                        else station(i, question < 0 ? savedQuestion(stations.getJSONObject(i)) : question);
                         return;
                     }
                 }
@@ -192,7 +209,10 @@ public final class TipsActivity extends BookApprovalActivity {
                 : "Manage this system’s download", update, this::downloads);
         try {
             JSONArray items = stations();
-            OwnerUi.text(body, stationCount(items.length()) + " · Answers stay hidden until revealed", 16, OwnerUi.INK, false);
+            boolean full = TipsStationView.supportsFullStation(category);
+            OwnerUi.text(body, stationCount(items.length()) + (full
+                    ? " · Open a station to read all questions and answers. Exam practice hides answers."
+                    : " · Answers stay hidden until revealed"), 16, OwnerUi.INK, false);
             review().menu(body,id->RecallReview.describe(items,id),focus->reviewStation(items,focus),this::showDialog);
             JSONObject first = items.getJSONObject(0);
             if (!TipsProtectedPack.illustrated(category) && first.has("originalIndexPdf")) {
@@ -207,10 +227,15 @@ public final class TipsActivity extends BookApprovalActivity {
                 OwnerUi.text(card, "Station " + (i + 1), 21, OwnerUi.INK, true);
                 OwnerUi.text(card, "image_pending".equals(item.optString("status")) ? "Pending clearer tracing" :
                         item.getJSONArray("questions").length() + " questions · Available offline", 14, OwnerUi.MUTED, false);
+                if (full) {
+                    Runnable read = () -> fullStation(items, number, 0, null);
+                    card.setOnClickListener(v -> read.run());
+                    OwnerUi.button(card, TipsStationView.FULL_STATION, true, read).setSingleLine(false);
+                }
                 if (category.id.equals(study().getString(RESUME + "section", ""))
                         && item.optString("id").equals(study().getString(RESUME + "id", "")))
-                    OwnerUi.button(card, "Resume exam practice", true, () -> station(number, savedQuestion(item)));
-                OwnerUi.button(card, "Exam practice", true, () -> station(number, 0));
+                    OwnerUi.button(card, "Resume exam practice", !full, () -> station(number, savedQuestion(item)));
+                OwnerUi.button(card, "Exam practice", !full, () -> station(number, 0));
                 if (TipsProtectedPack.illustrated(category)) {
                     if (item.has("studyPdf"))
                         OwnerUi.button(card, "Study pages · illustrated answers", false, () -> studyPages(item));
@@ -235,6 +260,61 @@ public final class TipsActivity extends BookApprovalActivity {
         station(number,start,null);
     }
 
+    private void loadScenario(JSONObject item) throws Exception {
+        if (!item.has("scenarioImage")) return;
+        try (InputStream in = new ToacsPackStore(this).openScenarioImage(category, item.getString("scenarioImage"))) {
+            scenarioBitmap = BitmapFactory.decodeStream(in);
+            if (scenarioBitmap == null) throw new java.io.IOException("Scenario image unavailable");
+        }
+    }
+
+    // Reading shares the approved screen and its private assets, never the exam save/finish callbacks.
+    private void fullStation(JSONArray items, int number, int offset, LinearLayout exam) {
+        if (!allowed() || !TipsStationView.supportsFullStation(category)) return;
+        JSONObject item = items.optJSONObject(number);
+        if (item == null) return;
+        mode = "full";
+        stationId = item.optString("id");
+        if (exam == null) {
+            screen(category.tipsTitle() + " · Station " + (number + 1) + " of " + items.length());
+            OwnerUi.button(body, "All stations", false, this::system);
+            try { loadScenario(item); }
+            catch (Exception missing) { message("Image unavailable. Open the original print or repair the download."); }
+        }
+        ScrollView scroll = (ScrollView) body.getParent();
+        int examY = scroll.getScrollY();
+        LinearLayout page = OwnerUi.column(this);
+        if (exam != null) {
+            exam.setVisibility(View.GONE);
+            returnToExam = () -> {
+                if (!allowed()) return;
+                mode = "station";
+                scroll.setOnScrollChangeListener(null);
+                body.removeView(page);
+                exam.setVisibility(View.VISIBLE);
+                returnToExam = null;
+                scroll.post(() -> scroll.scrollTo(0, examY));
+            };
+        }
+        Runnable practice = exam != null ? returnToExam : () -> station(number, savedQuestion(item));
+        String practiceLabel = exam != null ? "Return to exam practice" : "Exam practice";
+        OwnerUi.button(page, practiceLabel, false, practice);
+        page.addView(TipsStationView.fullStation(this, item, scenarioBitmap, () -> original(item),
+                number > 0 ? () -> fullStation(items, number - 1, 0, null) : null,
+                number + 1 < items.length() ? () -> fullStation(items, number + 1, 0, null) : null), -1, -2);
+        OwnerUi.button(page, practiceLabel, false, practice);
+        OwnerUi.button(page, "All stations", false, this::system);
+        body.addView(page, -1, -2);
+        readingY = offset;
+        int view = generation;
+        scroll.setOnScrollChangeListener((v, x, y, oldX, oldY) -> {
+            if (view == generation && "full".equals(mode)) readingY = y;
+        });
+        page.post(() -> {
+            if (view == generation && "full".equals(mode)) scroll.scrollTo(0, offset);
+        });
+    }
+
     private void station(int number, int start, RecallReview.Focus focus) {
         if (!allowed()) return;
         try {
@@ -248,13 +328,7 @@ public final class TipsActivity extends BookApprovalActivity {
             boolean legacyPhotos = illustrated && !item.has("studyPdf");
             if (legacyPhotos)
                 OwnerUi.button(body, "Update station content", false, this::downloads);
-            if (!legacyPhotos && item.has("scenarioImage")) {
-                try (InputStream in = new ToacsPackStore(this).openScenarioImage(category, item.getString("scenarioImage"))) {
-                    BitmapFactory.Options options = new BitmapFactory.Options(); options.inSampleSize = 1;
-                    scenarioBitmap = BitmapFactory.decodeStream(in, null, options);
-                    if (scenarioBitmap == null) throw new java.io.IOException("Scenario image unavailable");
-                }
-            }
+            if (!legacyPhotos) loadScenario(item);
             RecallReview review=review();
             if(focus!=null && (item.optJSONArray("questions").optJSONObject(start)==null
                     || !focus.id().equals(RecallReview.prompt(item,start)))){system();return;}
@@ -286,7 +360,13 @@ public final class TipsActivity extends BookApprovalActivity {
                     return answerBitmap;
                 });
             }
-            body.addView(reader);
+            if (TipsStationView.supportsFullStation(category)) {
+                LinearLayout exam = OwnerUi.column(this);
+                OwnerUi.button(exam, TipsStationView.FULL_STATION, true,
+                        () -> fullStation(items, number, 0, exam)).setSingleLine(false);
+                exam.addView(reader, -1, -2);
+                body.addView(exam, -1, -2);
+            } else body.addView(reader);
         } catch (Exception corrupt) {
             mode = "system"; screen(category.tipsTitle());
             message("This station could not be opened. Your saved progress is kept.");
@@ -459,14 +539,16 @@ public final class TipsActivity extends BookApprovalActivity {
     }
 
     @Override void navigateUp() {
+        if ("full".equals(mode) && returnToExam != null) { returnToExam.run(); return; }
         if(getIntent().hasExtra(QuizRevisionSource.INDEX)){finish();return;}
         if(ClinicalRevisionSource.launched(this)){finish();return;}
         if (approvedSession.isEmpty() || "menu".equals(mode)) { finish(); return; }
         if ("quiz".equals(mode) && ExamPolicy.allowed(this,"tips-mcqs")) quiz.menu();
-        else if ("station".equals(mode)) system(); else systems();
+        else if ("station".equals(mode) || "full".equals(mode)) system(); else systems();
     }
     @Override public void onBackPressed() { navigateUp(); }
     @Override void clearContent() {
+        returnToExam = null;
         progress.removeCallbacksAndMessages(null);
         if (original != null) { original.dismiss(); original = null; }
         super.clearContent();
