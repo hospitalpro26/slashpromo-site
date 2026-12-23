@@ -269,13 +269,23 @@ public final class TipsActivity extends BookApprovalActivity {
         } catch (Exception missing) { message("Repair this system’s download to restore the original pages."); }
     }
 
-    private void ecgDownload(int view) {
-        boolean installed = new ToacsPackStore(this).hasInstalledFiles(ToacsCategory.TIPS_ECG);
-        OwnerUi.text(body, "28 ECG cases with original pages · Station 28 awaits a clearer tracing.",
+    private void protectedDownload(int view, TipsProtectedPack pack) {
+        boolean installed = new ToacsPackStore(this).hasInstalledFiles(pack.category);
+        OwnerUi.text(body, pack.category == ToacsCategory.TIPS_ECG
+                ? "28 ECG cases with original pages · Station 28 awaits a clearer tracing."
+                : "8 chest X-ray cases with original pages · Station 3 has a blurred source image.",
                 16, OwnerUi.INK, false);
         OwnerUi.text(body, "Keep this screen open while downloading. Exam approval is required to read offline.",
                 15, OwnerUi.MUTED, false);
-        TextView state = OwnerUi.text(body, installed ? "Available offline" : "Download size · 7.8 MB",
+        String size;
+        try {
+            size = android.text.format.Formatter.formatShortFileSize(this, pack.metadata(this).getLong("archiveBytes"));
+        } catch (Exception invalid) {
+            if (installed) OwnerUi.button(body, "Open stations", true, this::system);
+            message("Download information unavailable. Please check for an app update.");
+            return;
+        }
+        TextView state = OwnerUi.text(body, installed ? "Available offline" : "Download size · " + size,
                 16, OwnerUi.TEAL, true);
         ProgressBar bar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
         bar.setMax(100);
@@ -292,7 +302,7 @@ public final class TipsActivity extends BookApprovalActivity {
             state.setText("Checking access…");
             worker.execute(() -> {
                 try {
-                    TipsEcgPack.install(getApplicationContext(), token, client.deviceId(), percent ->
+                    pack.install(getApplicationContext(), token, client.deviceId(), percent ->
                         runOnUiThread(() -> {
                             if (!canRead(view)) return;
                             bar.setProgress(percent);
@@ -305,7 +315,7 @@ public final class TipsActivity extends BookApprovalActivity {
                         if (unavailable instanceof SecurityException) { refresh(); return; }
                         action.setEnabled(true);
                         bar.setVisibility(View.GONE);
-                        state.setText("Could not install ECG. Check your connection and retry.");
+                        state.setText("Could not install " + pack.category.tipsTitle() + ". Check your connection and retry.");
                     });
                 }
             });
@@ -318,7 +328,8 @@ public final class TipsActivity extends BookApprovalActivity {
         screen(category.tipsTitle() + " · Download");
         final int view = generation;
         ToacsCategory selected = category;
-        if (selected == ToacsCategory.TIPS_ECG) { ecgDownload(view); return; }
+        TipsProtectedPack protectedPack = TipsProtectedPack.forCategory(selected);
+        if (protectedPack != null) { protectedDownload(view, protectedPack); return; }
         ToacsCatalog.Entry entry = catalog.entry(selected);
         ToacsPackStore store = new ToacsPackStore(this);
         ToacsDownloadController transfers = new ToacsDownloadController(this);

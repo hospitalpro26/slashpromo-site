@@ -118,7 +118,9 @@ final class TipsStationView extends LinearLayout {
         reveal.setOnClickListener(view -> {
             if (!built[0]) {
                 built[0] = true;
-                text(answer, "Answer from the PDF", 14, BLUE, true);
+                String label = ToacsCategory.TIPS_CHEST.tipsTitle().equals(station.optString("system"))
+                        ? "Model answer" : "Answer from the PDF";
+                text(answer, label, 14, BLUE, true);
                 text(answer, question.optString("answer"), 18, BLUE, false);
                 String update = question.optString("clinicalUpdate").trim();
                 if (!update.isEmpty()) {

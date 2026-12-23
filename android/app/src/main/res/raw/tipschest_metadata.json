@@ -1,0 +1,29 @@
+{
+  "archiveBytes": 2729503,
+  "archiveSha256": "0a8173ff2f1e32d756378355d0a2571f78b22ab8190408dbe859a4d9a6d150f6",
+  "manifest": {
+    "schemaVersion": 1,
+    "category": "tipschest",
+    "version": 1,
+    "stationCount": 8,
+    "sha256": {
+      "toacs-tipschest.json": "f40359fe9037682f5c0a968ebdff2933e9481e0181d43021de59c57ac57084d3",
+      "tipschest/film-01.jpg": "9d1f745ec01e955dae46fd39230bd7ce0790fcdb59c342f9f0bce5f406e12543",
+      "tipschest/film-02.jpg": "c3a002d0f450f89b99959266516645bc77f8f6d4a5f7ce236efe598cbafd6200",
+      "tipschest/film-03.jpg": "0536a62ba4f28c4568476ac803707d345ca6bf4fc93286248369404a109bb5b0",
+      "tipschest/film-04.jpg": "c4dc3079abcb859dfc26eb48675f23d409db5718e960c34751369f63f6d0c4c7",
+      "tipschest/film-05.jpg": "583a8da41eed65f57144495deffb6c43f6b3a6b93477da22f003d8deb9cd6ec6",
+      "tipschest/film-06.jpg": "4ef3f769b99a5b92e9bef326e07042b5204959a8490d1751d1ab9c3b11e4747a",
+      "tipschest/film-07.jpg": "82a271d5097df86694790b1378e815bc75e6e9020fb93933dc5cfa52661957c7",
+      "tipschest/film-08.jpg": "857568ac462bdf17e61d948a329a169cae00dd0d295bd3ff81c82586d151050f",
+      "tipschest/station-01.pdf": "30a9f19b33bd1a0970411471514e2269b3460bd0f101d8ba04da17c4f8486ff0",
+      "tipschest/station-02.pdf": "5151f65562d84df88f36d9779bed03d801e00d2a905b6300b96c09ca8da3d48c",
+      "tipschest/station-03.pdf": "9f046d405da5fd5c36305b1b76990e00151539bfc05476a31b6fdef541aaa41e",
+      "tipschest/station-04.pdf": "f01c95c22bc6a3475364e03a38dc393aed7d499db6554fdaf7f6c54bdbd56ffb",
+      "tipschest/station-05.pdf": "74b3002058a27bb37902c64d063ae8afcc6d3a0a56c516bf07124c41ce3f948a",
+      "tipschest/station-06.pdf": "42a4a7ee28af3532208afd93e46f3963b4576eec337170b599c21d51edc79a8a",
+      "tipschest/station-07.pdf": "ab7ef19e76e00adaa7fb5bd0213dcd440686224628cb18b4c086b81cf59cd636",
+      "tipschest/station-08.pdf": "157b2f0113baaebed5e42800fd66d69d5c4d1c9f7eff2198899de688b0abcf17"
+    }
+  }
+}
