@@ -19,6 +19,65 @@ import static org.junit.Assert.*;
     BookOfflineAccessTest.Transport.class,BookOfflineAccessTest.DeviceKey.class,BookOfflineAccessTest.Connection.class})
 @LooperMode(LooperMode.Mode.PAUSED)
 public class TipsLibraryNavigationTest {
+    private static View find(View v, String value) {
+        if (v.getVisibility() != View.VISIBLE) return null;
+        if (v instanceof android.widget.Button && value.contentEquals(((android.widget.Button)v).getText()))
+            return v;
+        if (v instanceof android.widget.ImageView && value.equals(v.getContentDescription())) return v;
+        if (v instanceof ViewGroup group) {
+            for (int i=0; i<group.getChildCount(); i++) {
+                View found = find(group.getChildAt(i), value);
+                if (found != null) return found;
+            }
+        }
+        return null;
+    }
+
+    @Test public void diagramLoadsOnlyOnRevealingQuestionTwo() throws Exception {
+        var questions = new org.json.JSONArray();
+        for (int i=1; i<=3; i++)
+            questions.put(new org.json.JSONObject().put("question","Q"+i).put("answer","A"+i));
+        var station = new org.json.JSONObject().put("system","Instruments").put("questions",questions)
+                .put("answerImageQuestion",2).put("answerImageCaption","Diagram");
+        var reader = new TipsStationView(org.robolectric.RuntimeEnvironment.getApplication(),
+                station,0,n->{},()->{},()->{});
+        int[] loads={0};
+        reader.setAnswerImageLoader(()->{
+            loads[0]++;
+            return android.graphics.Bitmap.createBitmap(32,40,android.graphics.Bitmap.Config.ARGB_8888);
+        });
+        find(reader,"Reveal answer").performClick();
+        assertNull(find(reader,"Diagram"));
+        find(reader,"Next question").performClick();
+        assertEquals(0,loads[0]);
+        assertNull(find(reader,"Diagram"));
+        find(reader,"Reveal answer").performClick();
+        assertEquals(1,loads[0]);
+        View diagram = find(reader,"Diagram");
+        assertNotNull(diagram);
+        View pan = (View) diagram.getParent();
+        int width = View.MeasureSpec.makeMeasureSpec(320, View.MeasureSpec.EXACTLY);
+        int height = View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED);
+        pan.measure(width,height);
+        assertEquals(320,diagram.getMeasuredWidth());
+        diagram.performClick();
+        pan.measure(width,height);
+        assertEquals(640,diagram.getMeasuredWidth());
+        diagram.performClick();
+        pan.measure(width,height);
+        assertEquals(320,diagram.getMeasuredWidth());
+        find(reader,"Hide answer").performClick();
+        assertNull(find(reader,"Diagram"));
+        find(reader,"Reveal answer").performClick();
+        assertEquals(1,loads[0]);
+        find(reader,"Next question").performClick();
+        find(reader,"Reveal answer").performClick();
+        assertNull(find(reader,"Diagram"));
+        find(reader,"Previous question").performClick();
+        assertNull(find(reader,"Diagram"));
+        assertEquals(1,loads[0]);
+    }
+
     @Test public void sectionAndSavedResumeAlwaysRouteThroughApprovalActivity() throws Exception {
         BookOfflineAccessTest.Transport.session=BookOfflineAccessTest.SESSION;
         BookOfflineAccessTest.DeviceKey.fail=false;
@@ -79,11 +138,11 @@ public class TipsLibraryNavigationTest {
             assertNull(TipsProtectedPack.forCategory(ToacsCategory.XRAY));
             assertNull(TipsProtectedPack.forCategory(ToacsCategory.TIPS_NEPHROLOGY));
             var films=new ToacsCategory[]{ToacsCategory.TIPS_CHEST,ToacsCategory.TIPS_SKULL,
-                    ToacsCategory.TIPS_SPINE,ToacsCategory.TIPS_HAND};
-            String[] ids={"tipschest","tipsskull","tipsspine","tipshand"};
-            String[] labels={"Chest X-rays","Skull X-rays","Spine X-rays","Hand X-rays"};
-            int[] counts={10,5,2,4};
-            int[] revisions={3,2,2,2};
+                    ToacsCategory.TIPS_SPINE,ToacsCategory.TIPS_HAND,ToacsCategory.TIPS_SCAN,ToacsCategory.TIPS_INSTRUMENTS};
+            String[] ids={"tipschest","tipsskull","tipsspine","tipshand","tipsscan","tipsinstruments"};
+            String[] labels={"Chest X-rays","Skull X-rays","Spine X-rays","Hand X-rays","CT Scan","Instruments"};
+            int[] counts={10,5,2,4,13,12};
+            int[] revisions={3,2,2,2,1,1};
             for (int i=0;i<films.length;i++) {
                 var film=films[i];
                 system.invoke(activity,film);
@@ -92,7 +151,7 @@ public class TipsLibraryNavigationTest {
                 assertEquals(ids[i],opened.getStringExtra("tips.section"));
                 assertEquals("toacs-tips",film.examSection());
                 assertEquals(labels[i],film.tipsTitle());
-                assertTrue(TipsProtectedPack.isXraySystem(labels[i]));
+                assertTrue(TipsProtectedPack.usesModelAnswers(labels[i]));
                 assertEquals(counts[i],film.bundledStationCount);
                 assertNull(new ToacsCatalog(activity).entry(film));
                 assertFalse(film.acceptsScenarioImage("tipsecg/trace-01.jpg"));
@@ -113,7 +172,19 @@ public class TipsLibraryNavigationTest {
                 assertFalse(download.updateAvailable(3));
                 assertFalse(download.updateAvailable(4));
             }
-            assertFalse(TipsProtectedPack.isXraySystem("ECG"));
+            assertNull(TipsProtectedPack.forCategory(ToacsCategory.INSTRUMENTS));
+            assertEquals("toacs-tipsinstruments.json",ToacsCategory.TIPS_INSTRUMENTS.stationFileName());
+            assertFalse(ToacsCategory.TIPS_INSTRUMENTS.acceptsScenarioImage("instruments/parts-01.jpg"));
+            assertFalse(TipsProtectedPack.usesModelAnswers("ECG"));
+            assertEquals("toacs-tipsscan.json",ToacsCategory.TIPS_SCAN.stationFileName());
+            assertTrue(ToacsCategory.TIPS_SCAN.acceptsOriginalPdf("tipsscan/station-01.pdf"));
+            assertTrue(ToacsCategory.TIPS_SCAN.acceptsScenarioImage("tipsscan/film-01.jpg"));
+            resume.invoke(activity,ToacsCategory.TIPS_SCAN,"tipsscan-01");
+            opened=Shadows.shadowOf(activity).getNextStartedActivity();
+            assertEquals(TipsActivity.class.getName(),opened.getComponent().getClassName());
+            assertEquals("tipsscan",opened.getStringExtra("tips.section"));
+            assertEquals("tipsscan-01",opened.getStringExtra("tips.station"));
+            assertEquals(-1,opened.getIntExtra("tips.question",99));
             assertEquals("7,12",preferences.getString("study.legacy.bookmarks",""));
         } finally {controller.pause().stop().destroy();}
     }

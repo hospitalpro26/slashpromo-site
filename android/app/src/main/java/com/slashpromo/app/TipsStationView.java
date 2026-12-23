@@ -1,15 +1,19 @@
 package com.slashpromo.app;
 
 import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.view.View;
 import android.widget.Button;
+import android.widget.HorizontalScrollView;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import java.util.function.IntConsumer;
+import java.util.function.Supplier;
 
 /** One prompt at a time. Source answers and clinical updates stay hidden until requested. */
 final class TipsStationView extends LinearLayout {
@@ -24,6 +28,7 @@ final class TipsStationView extends LinearLayout {
     private boolean opened;
     private final Runnable previousStation, nextStation;
     private final android.graphics.Bitmap scenarioImage;
+    private Supplier<Bitmap> answerImageLoader;
     private final RecallReview review;
     private final RecallReview.Focus focus;
     private final java.util.function.Consumer<RecallReview.Focus> open;
@@ -55,7 +60,8 @@ final class TipsStationView extends LinearLayout {
         this.finish = finish;
         setOrientation(VERTICAL);
         text(this, "EXAM PRACTICE", 13, 0xff104c4d, true);
-        text(this, "Read the scenario, give your answer, then tap Reveal answer.", 15, INK, false);
+        if (!"Instruments".equals(station.optString("system")))
+            text(this, "Read the scenario, give your answer, then tap Reveal answer.", 15, INK, false);
         scenarioArea = new LinearLayout(context);
         scenarioArea.setOrientation(VERTICAL);
         scenarioArea.setPadding(dp(14), dp(12), dp(14), dp(12));
@@ -71,6 +77,8 @@ final class TipsStationView extends LinearLayout {
         show(initial);
     }
 
+    void setAnswerImageLoader(Supplier<Bitmap> loader) { answerImageLoader = loader; }
+
     int position() { return position; }
 
     private void show(int requested) {
@@ -85,10 +93,13 @@ final class TipsStationView extends LinearLayout {
         savePosition.accept(position);
         JSONObject question = questions.optJSONObject(position);
         scenarioArea.removeAllViews();
-        text(scenarioArea, "Clinical scenario", 17, INK, true);
+        boolean instrument = "Instruments".equals(station.optString("system"));
+        text(scenarioArea, instrument ? "Instrument station" : "Clinical scenario", 17, INK, true);
         String scenario = question.optString("scenario").trim();
         text(scenarioArea, scenario.isEmpty() ? station.optString("scenario") : scenario, 18, INK, false);
-        if (scenarioImage != null) {
+        if (scenarioImage != null && instrument) {
+            zoomImage(scenarioArea, scenarioImage, station.optString("scenarioImageCaption"), "Tap the picture to enlarge.");
+        } else if (scenarioImage != null) {
             android.widget.ImageView scan = new android.widget.ImageView(getContext());
             scan.setImageBitmap(scenarioImage); scan.setAdjustViewBounds(true);
             scan.setContentDescription(station.optString("scenarioImageCaption", "Clinical image from the original PDF"));
@@ -118,10 +129,14 @@ final class TipsStationView extends LinearLayout {
         reveal.setOnClickListener(view -> {
             if (!built[0]) {
                 built[0] = true;
-                String label = TipsProtectedPack.isXraySystem(station.optString("system"))
+                String label = TipsProtectedPack.usesModelAnswers(station.optString("system"))
                         ? "Model answer" : "Answer from the PDF";
                 text(answer, label, 14, BLUE, true);
                 text(answer, question.optString("answer"), 18, BLUE, false);
+                if (answerImageLoader != null && position == 1
+                        && Integer.valueOf(position + 1).equals(station.opt("answerImageQuestion"))) {
+                    showAnswerImage(answer);
+                }
                 String update = question.optString("clinicalUpdate").trim();
                 if (!update.isEmpty()) {
                     LinearLayout note = new LinearLayout(getContext());
@@ -147,6 +162,46 @@ final class TipsStationView extends LinearLayout {
         if (position > 0) action(questionArea, "Previous question", () -> show(position - 1));
         action(questionArea, "Restart station", () -> show(0));
         stationNavigation(questionArea);
+    }
+
+    // Zoom in the protected activity, without creating a separate window or exporting a file.
+    private void showAnswerImage(LinearLayout answer) {
+        Bitmap image = answerImageLoader.get();
+        if (image == null) {
+            text(answer, "Diagram unavailable. Check your access or repair the download.", 15, RED, false);
+            return;
+        }
+        String caption = station.optString("answerImageCaption");
+        text(answer, caption, 15, INK, true);
+        zoomImage(answer, image, caption, "Tap the diagram to enlarge.");
+    }
+
+    private void zoomImage(LinearLayout answer, Bitmap image, String caption, String instruction) {
+        TextView hint = text(answer, instruction, 14, BLUE, false);
+        ImageView diagram = new ImageView(getContext());
+        diagram.setImageBitmap(image);
+        diagram.setContentDescription(caption);
+        diagram.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        HorizontalScrollView pan = new HorizontalScrollView(getContext()) {
+            @Override protected void measureChildWithMargins(View child, int widthSpec, int widthUsed,
+                                                              int heightSpec, int heightUsed) {
+                int viewport = MeasureSpec.getSize(widthSpec);
+                if (viewport == 0) viewport = image.getWidth();
+                int width = child.isSelected() ? 2 * viewport : viewport;
+                int height = Math.max(1, Math.round(width * (float) image.getHeight() / image.getWidth()));
+                child.measure(MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY),
+                        MeasureSpec.makeMeasureSpec(height, MeasureSpec.EXACTLY));
+            }
+        };
+        pan.addView(diagram, new android.widget.FrameLayout.LayoutParams(-2, -2));
+        answer.addView(pan, new LayoutParams(-1, -2));
+        diagram.setOnClickListener(v -> {
+            boolean zoomed = !diagram.isSelected();
+            diagram.setSelected(zoomed);
+            hint.setText(zoomed ? "Swipe to pan. Tap to fit." : instruction);
+            pan.requestLayout();
+            if (!zoomed) pan.scrollTo(0, 0);
+        });
     }
 
     private void stationNavigation(LinearLayout parent) {
