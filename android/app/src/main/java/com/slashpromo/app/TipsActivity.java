@@ -211,6 +211,8 @@ public final class TipsActivity extends BookApprovalActivity {
                         && item.optString("id").equals(study().getString(RESUME + "id", "")))
                     OwnerUi.button(card, "Resume exam practice", true, () -> station(number, savedQuestion(item)));
                 OwnerUi.button(card, "Exam practice", true, () -> station(number, 0));
+                if (category == ToacsCategory.TIPS_INSTRUMENTS && item.has("studyPdf"))
+                    OwnerUi.button(card, "Study pages · illustrated answers", false, () -> studyPages(item));
                 OwnerUi.button(card, "Original print · includes answers", false, () -> original(item));
             }
         } catch (Exception corrupt) {
@@ -263,6 +265,7 @@ public final class TipsActivity extends BookApprovalActivity {
                     number + 1 < items.length() ? () -> station(number + 1, 0) : null,
                     scenarioBitmap,review,focus,next->reviewStation(items,next),this::system);
             if (category == ToacsCategory.TIPS_INSTRUMENTS) {
+                if (item.has("studyPdf")) reader.addStudyPages(() -> studyPages(item));
                 int view = generation;
                 reader.setAnswerImageLoader(() -> {
                     if (!canRead(view) || !ExamPolicy.allowed(this, "toacs-tips")) return null;
@@ -281,6 +284,22 @@ public final class TipsActivity extends BookApprovalActivity {
             message("This station could not be opened. Your saved progress is kept.");
             OwnerUi.button(body, "Manage this system’s download", true, this::downloads);
         }
+    }
+
+    private void studyPages(JSONObject item) {
+        if (!allowed() || category != ToacsCategory.TIPS_INSTRUMENTS
+                || !ExamPolicy.allowed(this, "toacs-tips")) return;
+        try {
+            int count = item.getInt("studyPageCount");
+            if (count < 1 || count > 20) throw new java.io.IOException("Invalid study page count");
+            int[] pages = new int[count];
+            for (int i = 0; i < count; i++) pages[i] = i + 1;
+            if (original != null) original.dismiss();
+            original = new TipsOriginalReader(this,
+                    new ToacsPackStore(this).originalPdfFile(category, item.getString("studyPdf")),
+                    pages, 0, true);
+            original.show();
+        } catch (Exception missing) { message("Repair the Instruments download to restore study pages."); }
     }
 
     private void original(JSONObject item) {
@@ -303,6 +322,8 @@ public final class TipsActivity extends BookApprovalActivity {
         boolean update = installed && pack.updateAvailable(store.installedRevision(pack.category));
         OwnerUi.text(body, pack.category == ToacsCategory.TIPS_ECG
                 ? "28 ECG cases with original pages · Station 28 awaits a clearer tracing."
+                : pack.category == ToacsCategory.TIPS_INSTRUMENTS
+                ? "12 stations with illustrations, labelled answers, study pages and original print."
                 : stationCount(pack.category.bundledStationCount) + " with original pages and model answers.",
                 16, OwnerUi.INK, false);
         OwnerUi.text(body, "Keep this screen open while downloading. Exam approval is required to read offline.",

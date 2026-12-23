@@ -10,8 +10,8 @@ android {
         applicationId 'com.slashpromo.app'
         minSdk 24
         targetSdk 35
-        versionCode 184
-        versionName '0.76.3'
+        versionCode 185
+        versionName '0.76.4'
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
     }
 

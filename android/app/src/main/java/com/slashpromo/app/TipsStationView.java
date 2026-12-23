@@ -29,6 +29,7 @@ final class TipsStationView extends LinearLayout {
     private final Runnable previousStation, nextStation;
     private final android.graphics.Bitmap scenarioImage;
     private Supplier<Bitmap> answerImageLoader;
+    private final Button originalButton;
     private final RecallReview review;
     private final RecallReview.Focus focus;
     private final java.util.function.Consumer<RecallReview.Focus> open;
@@ -66,15 +67,23 @@ final class TipsStationView extends LinearLayout {
         scenarioArea.setOrientation(VERTICAL);
         scenarioArea.setPadding(dp(14), dp(12), dp(14), dp(12));
         GradientDrawable paper = new GradientDrawable();
-        paper.setColor(0xfff8f1e6); paper.setCornerRadius(dp(12));
+        boolean illustrated = station.has("studyPdf");
+        if (illustrated) paper.setStroke(dp(1), 0xffc7b3e8);
+        paper.setColor(illustrated ? 0xfff7f3ff : 0xfff8f1e6); paper.setCornerRadius(dp(12));
         scenarioArea.setBackground(paper);
         addView(scenarioArea, new LayoutParams(-1, -2));
         stationNavigation(this);
-        action(this, "Original print · includes answers", original);
+        originalButton = action(this, "Original print · includes answers", original);
         questionArea = new LinearLayout(context);
         questionArea.setOrientation(VERTICAL);
         addView(questionArea, new LayoutParams(-1, -2));
         show(initial);
+    }
+
+    void addStudyPages(Runnable showStudy) {
+        Button button = action(this, "Study pages · illustrated answers", showStudy);
+        removeView(button);
+        addView(button, indexOfChild(originalButton));
     }
 
     void setAnswerImageLoader(Supplier<Bitmap> loader) { answerImageLoader = loader; }
@@ -94,7 +103,8 @@ final class TipsStationView extends LinearLayout {
         JSONObject question = questions.optJSONObject(position);
         scenarioArea.removeAllViews();
         boolean instrument = "Instruments".equals(station.optString("system"));
-        text(scenarioArea, instrument ? "Instrument station" : "Clinical scenario", 17, INK, true);
+        text(scenarioArea, instrument ? "Instrument station" : "Clinical scenario", 17,
+                station.has("studyPdf") ? 0xff511791 : INK, true);
         String scenario = question.optString("scenario").trim();
         text(scenarioArea, scenario.isEmpty() ? station.optString("scenario") : scenario, 18, INK, false);
         if (scenarioImage != null && instrument) {
@@ -107,7 +117,7 @@ final class TipsStationView extends LinearLayout {
             text(scenarioArea, station.optString("scenarioImageCaption"), 13, INK, false);
         }
         text(questionArea, "Question " + (position + 1) + " of " + questions.length(), 14, 0xff52656c, false);
-        TextView prompt = text(questionArea, question.optString("question"), 20, RED, true);
+        TextView prompt = text(questionArea, question.optString("question"), 20, station.has("studyPdf") ? 0xff511791 : RED, true);
         prompt.setContentDescription("Question " + (position + 1) + ". " + question.optString("question"));
         if (scrollToPrompt) prompt.post(() -> prompt.requestRectangleOnScreen(
                 new android.graphics.Rect(0, 0, prompt.getWidth(), prompt.getHeight()), true));
@@ -131,8 +141,15 @@ final class TipsStationView extends LinearLayout {
                 built[0] = true;
                 String label = TipsProtectedPack.usesModelAnswers(station.optString("system"))
                         ? "Model answer" : "Answer from the PDF";
-                text(answer, label, 14, BLUE, true);
-                text(answer, question.optString("answer"), 18, BLUE, false);
+                if (station.has("studyPdf")) {
+                    LinearLayout solution = card(0xfff5f2ff);
+                    text(solution, label, 15, 0xff511791, true);
+                    text(solution, question.optString("answer"), 18, INK, false);
+                    answer.addView(solution, new LayoutParams(-1, -2));
+                } else {
+                    text(answer, label, 14, BLUE, true);
+                    text(answer, question.optString("answer"), 18, BLUE, false);
+                }
                 if (answerImageLoader != null && position == 1
                         && Integer.valueOf(position + 1).equals(station.opt("answerImageQuestion"))) {
                     showAnswerImage(answer);

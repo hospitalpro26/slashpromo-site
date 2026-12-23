@@ -38,9 +38,15 @@ public class TipsLibraryNavigationTest {
         for (int i=1; i<=3; i++)
             questions.put(new org.json.JSONObject().put("question","Q"+i).put("answer","A"+i));
         var station = new org.json.JSONObject().put("system","Instruments").put("questions",questions)
+                .put("studyPdf","tipsinstruments/study-01.pdf")
                 .put("answerImageQuestion",2).put("answerImageCaption","Diagram");
         var reader = new TipsStationView(org.robolectric.RuntimeEnvironment.getApplication(),
                 station,0,n->{},()->{},()->{});
+        int[] opened={0};
+        reader.addStudyPages(()->opened[0]++);
+        find(reader,"Study pages · illustrated answers").performClick();
+        assertEquals(1,opened[0]);
+        assertNotNull(find(reader,"Original print · includes answers"));
         int[] loads={0};
         reader.setAnswerImageLoader(()->{
             loads[0]++;
@@ -142,7 +148,7 @@ public class TipsLibraryNavigationTest {
             String[] ids={"tipschest","tipsskull","tipsspine","tipshand","tipsscan","tipsinstruments"};
             String[] labels={"Chest X-rays","Skull X-rays","Spine X-rays","Hand X-rays","CT Scan","Instruments"};
             int[] counts={10,5,2,4,13,12};
-            int[] revisions={3,2,2,2,1,1};
+            int[] revisions={3,2,2,2,1,2};
             for (int i=0;i<films.length;i++) {
                 var film=films[i];
                 system.invoke(activity,film);
@@ -163,6 +169,13 @@ public class TipsLibraryNavigationTest {
                 assertEquals(counts[i],manifest.getInt("stationCount"));
                 assertEquals(revisions[i],manifest.getInt("version"));
                 assertTrue(manifest.getJSONObject("sha256").has(film.stationFileName()));
+                if (film == ToacsCategory.TIPS_INSTRUMENTS) {
+                    for (int station = 1; station <= counts[i]; station++) {
+                        String suffix = String.format(java.util.Locale.ROOT, "%02d.pdf", station);
+                        assertTrue(manifest.getJSONObject("sha256").has(film.id + "/study-" + suffix));
+                        assertTrue(manifest.getJSONObject("sha256").has(film.id + "/station-" + suffix));
+                    }
+                }
                 assertFalse(download.updateAvailable(0));
                 assertEquals(revisions[i]>1,download.updateAvailable(1));
                 assertEquals("Update station content",download.updateLabel(counts[i]));
