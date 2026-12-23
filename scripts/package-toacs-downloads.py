@@ -25,7 +25,8 @@ revisions = json.loads((assets / "toacs-revisions.json").read_text())
 catalog = {}
 for category, count in re.findall(r'\("([a-z]+)", "[^"]+", (\d+)\)', category_source.read_text()):
     # Protected packs stay on the authenticated exam service, outside public releases.
-    if category in {"tipsecg", "tipsmiscellaneous", "tipsinstruments"}:
+    if category in {"tipsecg", "tipsmiscellaneous", "tipsinstruments",
+                    "tipsscan", "tipschest", "tipsspine", "tipshand", "tipsskull"}:
         continue
     station_path = "toacs.json" if category == "mixed" else f"toacs-{category}.json"
     stations_data = (assets / station_path).read_bytes()

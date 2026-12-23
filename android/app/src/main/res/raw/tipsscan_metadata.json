@@ -1,13 +1,13 @@
 {
-  "archiveBytes": 5217428,
-  "archiveSha256": "48f9408433b9ae9991382078fd3a8127f66cbbd59a9591b334e2fbf1ccef62f2",
+  "archiveBytes": 5737435,
+  "archiveSha256": "37fd87a947446de021fc341fd982c54550350fdee290627f41ce3a3f43c6f306",
   "manifest": {
     "schemaVersion": 1,
     "category": "tipsscan",
-    "version": 2,
+    "version": 5,
     "stationCount": 13,
     "sha256": {
-      "toacs-tipsscan.json": "efe43ad30d03afe6d07911d4dcca347bdc331f3250e3e05e9ee3f8397db27eb5",
+      "toacs-tipsscan.json": "386708224fe4923c1bd672411351ea9be20ed3124a440f00c49171c85736cd48",
       "tipsscan/film-01.jpg": "efc801cd82a6e99b45d006c95077adec84f9eb2d7b503e426ed835a20869a5af",
       "tipsscan/film-02.jpg": "714eff90b3f33600caac573ed16ffc261c8e596ccbbe5be6ff6bd5c1f0194eb8",
       "tipsscan/film-03.jpg": "6aeed3b6a61d8045d7735e65f6db28fe6ed058a5333669e52641c1d60a3329dd",
@@ -21,6 +21,7 @@
       "tipsscan/film-11.jpg": "4157a35e94362495fc97baa841b844f4fc60adf9958a8a7a93a25a32208f2ce9",
       "tipsscan/film-12.jpg": "73c28775e41a55c7066b03e90e0d70883d5812e94599fa5a67a3b61cd2b3dfb8",
       "tipsscan/film-13.jpg": "71490a8f5fecdbbc363348193a50c403069a954c6dcd0f1191090b229698099a",
+      "tipsscan/index.pdf": "72a2362759a53ff0de0a7d70256a5043b08211f4d1563bc1a14ea747ef869f76",
       "tipsscan/parts-01.jpg": "39940943e5b3dd424d384302399c0aedb3b1e45a30ead5a109f6b9a8dc2df8e2",
       "tipsscan/parts-02.jpg": "20a0c11911ae3fc5fbe79135e2f4f9db62032cdab44f2bba66f6a7854b33e20e",
       "tipsscan/parts-03.jpg": "196193c2773409cabffa93bae36ceb68af905de3ff236111ab5c5e5f09a7c497",
@@ -34,19 +35,19 @@
       "tipsscan/parts-11.jpg": "322e9f6523118b3cb65e41b69ed37f5af0fad58a235b342fcc48a5e70aabdfb2",
       "tipsscan/parts-12.jpg": "8a9ba149aa1e2e27259acdc00f3485bf6b05e5740d9a53af6e9f278138cf2351",
       "tipsscan/parts-13.jpg": "6ff4c9a02ad4980c9754463fd7a7b268072be550247018835dde4735310532df",
-      "tipsscan/study-01.pdf": "dce8ee39dffb1600f309be01068d02031d873d9700b84158830287da62243844",
-      "tipsscan/study-02.pdf": "e529687a29525ad0d8588529b6498867610d1e37bb32ead0590ea36d3a6f2471",
-      "tipsscan/study-03.pdf": "b0ec561b561080742b8927ab1b7d1555bb28bc565d2156ae69346235f2134c01",
-      "tipsscan/study-04.pdf": "33dee058cef7c21d63f52b32e3da8b38b05603cdba36d32e8c32282365e04d61",
-      "tipsscan/study-05.pdf": "06c4fed35ca8643ecb6cfcbad613dcb4c5ec258fd997378718f74d554290cca0",
-      "tipsscan/study-06.pdf": "8396a2fa0ab682cc105d4125ada19a336780cf95986c26f6b3e568273460b6d4",
-      "tipsscan/study-07.pdf": "65a44ce4c2989d01eea04fc6affb3278fe5b7aecb0b5c1e680dec132a59fbad3",
-      "tipsscan/study-08.pdf": "2efc846fe47081ec67dec681b0f0b5122fac8b8c21e9614ec0d7ac68d2155ee5",
-      "tipsscan/study-09.pdf": "7c6bde51394e70521360dcc3da87fab3f15c7ff32cfd5c3e770799ae3380f050",
-      "tipsscan/study-10.pdf": "71fa032e77d2f159f1cdf3af52603505edbe3d80b8894dbac824277427f59d16",
-      "tipsscan/study-11.pdf": "e4426bd1619be4fa32442d4d091cb2a6515b95b4c528d03643fd7cea6a039c7a",
-      "tipsscan/study-12.pdf": "0a274458d906efe7c8d0d030e78d22f30b65afb8ae69630fcc560fa486c36b95",
-      "tipsscan/study-13.pdf": "4db039d928244a8d34b84773eb180c94f4bec3d4acb3880e1b57acffff43e387"
+      "tipsscan/station-01.pdf": "27ad71249b22e7a5a1aaad78ac0bf89f44395af57a336f499e0326345d7a0137",
+      "tipsscan/station-02.pdf": "9f31371c9e9f015c81a66a22bdb1c967f11c9c9b2f336cdefb0c95420e543320",
+      "tipsscan/station-03.pdf": "4328b4a6019727d8e4087da6e05ad7055d89b7bb35eb6ba787685c2f936c3d70",
+      "tipsscan/station-04.pdf": "fd820f51712017756c38cca84757bf684fe036675fe55a87b4b35dbb254def06",
+      "tipsscan/station-05.pdf": "8a1b8272a7fd8e40dafef49f1016523fd0847ea131e2db32a4a1ee341013a77d",
+      "tipsscan/station-06.pdf": "aedb6cd6e21d68454e18ea33b0b24c20037bc52255c168e395710de3f3e244d5",
+      "tipsscan/station-07.pdf": "c39ec0b29006474382a6da11c1a621f885ffaecafe19e1ad75aa54287a021fca",
+      "tipsscan/station-08.pdf": "14454ee05b9b30a03b4c7ab3fe2987852d695704167a8e2d76f555ae61274e70",
+      "tipsscan/station-09.pdf": "458ca89f0744975af4f0da51134ec09d95515b16bc37ac24058792b47f869b9c",
+      "tipsscan/station-10.pdf": "2823b1180b015336aefaba500999bc1823e80f0312fc2601fc4cb16d26a29ed7",
+      "tipsscan/station-11.pdf": "31cb4a2c11b8bb7c7d42057f1f713ee3b5a45bf5216c4851bbd6894c80c36d3a",
+      "tipsscan/station-12.pdf": "6d60afa196860e283d0ef036b2e33d831db92f7fe13bef7b233191bb3a3da4f0",
+      "tipsscan/station-13.pdf": "d40f0c30c9caa9ec09c1d5eadf33780469b1b1c78603267660d8e28a00cc2f0c"
     }
   }
 }

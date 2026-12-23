@@ -310,7 +310,7 @@ public final class TipsActivity extends BookApprovalActivity {
         TipsStationView reader = TipsStationView.fullStation(this, item, scenarioBitmap, () -> original(item),
                 number > 0 ? () -> fullStation(items, number - 1, 0, null) : null,
                 number + 1 < items.length() ? () -> fullStation(items, number + 1, 0, null) : null);
-        if (category == ToacsCategory.TIPS_INSTRUMENTS) bindDiagram(reader, item);
+        if (category.hasBookDiagram()) bindDiagram(reader, item);
         page.addView(reader, -1, -2);
         OwnerUi.button(page, practiceLabel, false, practice);
         OwnerUi.button(page, "All stations", false, this::system);
@@ -358,7 +358,7 @@ public final class TipsActivity extends BookApprovalActivity {
             if (illustrated && item.has("studyPdf")) {
                 reader.addStudyPages(() -> studyPages(item));
                 bindDiagram(reader, item);
-            } else if (category == ToacsCategory.TIPS_INSTRUMENTS) bindDiagram(reader, item);
+            } else if (category.hasBookDiagram()) bindDiagram(reader, item);
             if (TipsStationView.supportsFullStation(category)) {
                 LinearLayout exam = OwnerUi.column(this);
                 OwnerUi.button(exam, TipsStationView.FULL_STATION, true,
@@ -424,6 +424,9 @@ public final class TipsActivity extends BookApprovalActivity {
         boolean update = installed && pack.updateAvailable(store.installedRevision(pack.category));
         OwnerUi.text(body, pack.category == ToacsCategory.TIPS_ECG
                 ? "28 ECG cases with original pages · Station 28 awaits a clearer tracing."
+                : pack.category.isImagingBook()
+                ? "One download saves all " + stationCount(pack.category.bundledStationCount)
+                        + ", zoomable images, questions, answers and printable pages for offline use."
                 : pack.category == ToacsCategory.TIPS_INSTRUMENTS
                 ? "One download saves all 12 stations, questions, answers, zoomable diagrams and 35 PDF pages for offline use."
                 : stationCount(pack.category.bundledStationCount)
@@ -450,9 +453,9 @@ public final class TipsActivity extends BookApprovalActivity {
         body.addView(bar);
         if (installed) OwnerUi.button(body, "Open stations", true, this::system);
         Button action = OwnerUi.button(body, update ? "Download update"
-                : installed ? "Repair download" : pack.category == ToacsCategory.TIPS_INSTRUMENTS
+                : installed ? "Repair download" : pack.category.hasBookDiagram()
                 ? "Download entire system for offline use" : "Download and install", true, () -> {});
-        if (pack.category == ToacsCategory.TIPS_INSTRUMENTS) action.setSingleLine(false);
+        if (pack.category.hasBookDiagram()) action.setSingleLine(false);
         action.setOnClickListener(v -> {
             if (!canRead(view) || !TipsAccess.approved(this)) { refresh(); return; }
             final String token = approvedSession, account = approvedAccount;

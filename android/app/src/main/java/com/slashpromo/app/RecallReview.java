@@ -205,7 +205,10 @@ final class RecallReview {
 
     static String prompt(JSONObject station,int index) {
         String id=station.optString("id");
-        // Preserve retired Instrument flags without attaching them to reordered questions.
+        // Preserve flags from retired editions without attaching them to reordered questions.
+        if (id.startsWith("tipsscan-") || id.startsWith("tipschest-") || id.startsWith("tipsspine-")
+                || id.startsWith("tipshand-") || id.startsWith("tipsskull-"))
+            return id + ".book" + ToacsCategory.IMAGING_BOOK_REVISION + "." + index;
         return id+(id.startsWith("tipsinstruments-")?".book4.":".")+index;
     }
 
