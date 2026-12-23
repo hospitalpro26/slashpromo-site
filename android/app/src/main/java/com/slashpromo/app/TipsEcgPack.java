@@ -1,86 +1,16 @@
 package com.slashpromo.app;
 
 import android.content.Context;
-import java.io.ByteArrayOutputStream;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.InputStream;
-import java.net.URL;
-import java.security.MessageDigest;
-import java.util.function.BooleanSupplier;
-import java.util.function.IntConsumer;
-import javax.net.ssl.HttpsURLConnection;
 import org.json.JSONObject;
 
-/** Only the integrity manifest ships with the app. Keep credentials out of DownloadManager. */
+/** The protected ECG pack retains its original endpoint and trusted manifest. */
 final class TipsEcgPack {
-    private static final String ENDPOINT = "https://app.slashview.workers.dev/material/stations/tipsecg";
-    private static final ToacsCategory SYSTEM = ToacsCategory.TIPS_ECG;
     private TipsEcgPack() {}
 
-    static JSONObject metadata(Context context) throws Exception {
-        try (InputStream in = context.getResources().openRawResource(R.raw.tipsecg_metadata);
-             ByteArrayOutputStream out = new ByteArrayOutputStream()) {
-            byte[] buffer = new byte[8192];
-            int n;
-            while ((n = in.read(buffer)) != -1) out.write(buffer, 0, n);
-            return new JSONObject(out.toString("UTF-8"));
-        }
-    }
+    static final TipsProtectedPack DOWNLOAD = new TipsProtectedPack(
+            ToacsCategory.TIPS_ECG, R.raw.tipsecg_metadata, "android-ecg-1");
 
-    static synchronized void install(Context context, String token, String installation,
-            IntConsumer progress, BooleanSupplier approved) throws Exception {
-        if (token == null || !token.matches("[a-f0-9]{64}") || installation == null
-                || !installation.matches("[a-f0-9]{64}") || !approved.getAsBoolean())
-            throw new SecurityException();
-        ToacsPackStore.requireSection(context, SYSTEM);
-        JSONObject meta = metadata(context);
-        long length = meta.getLong("archiveBytes");
-        MessageDigest digest = MessageDigest.getInstance("SHA-256");
-        HttpsURLConnection conn = (HttpsURLConnection) new URL(ENDPOINT).openConnection();
-        File file = File.createTempFile("tipsecg-", ".part", context.getCacheDir());
-        try {
-            conn.setUseCaches(false);
-            conn.setInstanceFollowRedirects(false);
-            conn.setConnectTimeout(15000);
-            conn.setReadTimeout(45000);
-            conn.setRequestProperty("Accept", "application/zip");
-            conn.setRequestProperty("Accept-Encoding", "identity");
-            conn.setRequestProperty("Authorization", "Bearer " + token);
-            conn.setRequestProperty("X-Slashview-Installation", installation);
-            conn.setRequestProperty("X-Slashview-Exam", "2");
-            conn.setRequestProperty("X-Slashview-Treatment", "1");
-            conn.setRequestProperty("X-Slashview", "android-ecg-1");
-            int code = conn.getResponseCode();
-            if (code == 401 || code == 403) throw new SecurityException();
-            if (code != 200 || conn.getContentType() == null
-                    || !conn.getContentType().startsWith("application/zip"))
-                throw new IOException("ECG download unavailable");
-            long bytes = 0;
-            try (InputStream in = conn.getInputStream(); FileOutputStream out = new FileOutputStream(file)) {
-                byte[] buffer = new byte[32768];
-                int n, last = -1;
-                while ((n = in.read(buffer)) != -1) {
-                    bytes += n;
-                    if (bytes > length || Thread.currentThread().isInterrupted())
-                        throw new IOException("ECG download interrupted");
-                    digest.update(buffer, 0, n);
-                    out.write(buffer, 0, n);
-                    int percent = (int) (100 * bytes / length);
-                    if (percent != last) progress.accept(last = percent);
-                }
-            }
-            if (bytes != length || !meta.getString("archiveSha256").equals(MlcCrypto.hex(digest.digest())))
-                throw new IOException("ECG verification failed");
-            if (!approved.getAsBoolean()) throw new SecurityException();
-            synchronized (ToacsDownloadController.class) {
-                new ToacsPackInstaller(new ToacsPackStore(context))
-                        .install(SYSTEM, file, meta.getJSONObject("manifest"));
-            }
-        } finally {
-            conn.disconnect();
-            file.delete();
-        }
+    static JSONObject metadata(Context context) throws Exception {
+        return DOWNLOAD.metadata(context);
     }
 }

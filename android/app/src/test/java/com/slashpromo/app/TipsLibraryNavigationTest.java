@@ -75,6 +75,26 @@ public class TipsLibraryNavigationTest {
             assertEquals("tipsecg",ecg.getString("category"));
             assertEquals(29,ecg.getInt("stationCount"));
             assertEquals(58,ecg.getJSONObject("sha256").length());
+            assertSame(TipsEcgPack.DOWNLOAD,TipsProtectedPack.forCategory(ToacsCategory.TIPS_ECG));
+            assertNull(TipsProtectedPack.forCategory(ToacsCategory.XRAY));
+            assertNull(TipsProtectedPack.forCategory(ToacsCategory.TIPS_NEPHROLOGY));
+            var chest=ToacsCategory.TIPS_CHEST;
+            system.invoke(activity,chest);
+            opened=Shadows.shadowOf(activity).getNextStartedActivity();
+            assertEquals(TipsActivity.class.getName(),opened.getComponent().getClassName());
+            assertEquals("tipschest",opened.getStringExtra("tips.section"));
+            assertEquals("toacs-tips",chest.examSection());
+            assertEquals("Chest X-rays",chest.tipsTitle());
+            assertEquals(8,chest.bundledStationCount);
+            assertNull(new ToacsCatalog(activity).entry(chest));
+            assertFalse(chest.acceptsScenarioImage("tipsecg/trace-01.jpg"));
+            assertFalse(chest.acceptsOriginalPdf("tipschest/../station-01.pdf"));
+            var download=TipsProtectedPack.forCategory(chest);
+            assertSame(chest,download.category);
+            var chestManifest=download.metadata(activity).getJSONObject("manifest");
+            assertEquals("tipschest",chestManifest.getString("category"));
+            assertEquals(8,chestManifest.getInt("stationCount"));
+            assertTrue(chestManifest.getJSONObject("sha256").has(chest.stationFileName()));
             assertEquals("7,12",preferences.getString("study.legacy.bookmarks",""));
         } finally {controller.pause().stop().destroy();}
     }
