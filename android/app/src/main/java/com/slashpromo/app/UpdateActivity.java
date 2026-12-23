@@ -16,15 +16,70 @@ public final class UpdateActivity extends Activity {
     static final class InvalidUpdate extends IOException { InvalidUpdate(String message){super(message);} }
     private static final String PREFIX="https://github.com/hospitalpro26/slashpromo-site/releases/download/";
     private static final java.util.concurrent.atomic.AtomicBoolean downloading=new java.util.concurrent.atomic.AtomicBoolean();
+    // Main-thread ownership. A screen recreation reattaches without starting another request.
+    private static volatile VisibleUpdate visible;
+
+    private static boolean visibleRunning() {
+        VisibleUpdate session = visible;
+        return session != null && !session.finished;
+    }
     private final Handler refresh=new Handler(Looper.getMainLooper());
     private boolean activeScreen;
-    private final Runnable refreshDownload=new Runnable(){public void run(){
-        if(!activeScreen||isDestroyed()||isFinishing())return;
-        if(StudyTransfer.pending(UpdateActivity.this,StudyTransfer.Kind.UPDATE,"")||downloading.get()){
-            status.setText(StudyTransfer.status(UpdateActivity.this,StudyTransfer.Kind.UPDATE,""));
-            download.setEnabled(false);refresh.postDelayed(this,1000);
-        }else{busy=false;check();}
-    }};
+    private boolean watching;
+
+    private boolean transferExists() {
+        return visible != null || downloading.get() || StudyTransfer.pending(this, StudyTransfer.Kind.UPDATE, "");
+    }
+
+    private void watchDownload() {
+        watching = true;
+        busy = true;
+        download.setText("Download in progress");
+        download.setEnabled(false);
+        refresh.removeCallbacks(refreshDownload);
+        refresh.post(refreshDownload);
+    }
+
+    private final Runnable refreshDownload = new Runnable() {
+        @Override public void run() {
+            if (!activeScreen || isDestroyed() || isFinishing()) return;
+            VisibleUpdate session = visible;
+            if (session != null) {
+                if (session.finished) {
+                    visible = null;
+                    watching = false;
+                    busy = false;
+                    if (session.verified && savedApk(UpdateActivity.this).isFile()) {
+                        ready(savedApk(UpdateActivity.this));
+                    } else {
+                        digest = session.digest;
+                        remoteCode = session.version;
+                        url = PREFIX + "android-" + remoteCode + "/slashpromo-release.apk";
+                        boolean partial = partFile(UpdateActivity.this, remoteCode, digest).length() > 0;
+                        download.setText(partial ? "Resume download" : "Retry download");
+                        String problem = session.failure == null ? "Download unavailable" : safeError(session.failure);
+                        show(problem + (partial ? ". Download progress saved." : "."), true);
+                    }
+                    return;
+                }
+                status.setText(session.message);
+            } else if (transferExists()) {
+                String detail = StudyTransfer.status(UpdateActivity.this, StudyTransfer.Kind.UPDATE, "");
+                status.setText(detail.startsWith("Paused") ? "Finishing the previous transfer…" : detail);
+            } else {
+                watching = false;
+                busy = false;
+                check();
+                return;
+            }
+            refresh.postDelayed(this, 500);
+        }
+    };
+
+    private static File partFile(Context context, long version, String digest) {
+        return new File(context.getFilesDir(), "updates/" + version + "-"
+                + digest.toLowerCase(java.util.Locale.ROOT) + ".part");
+    }
     static File savedApk(Context context){return new File(context.getFilesDir(),"updates/slashpromo-release.apk");}
     static SharedPreferences saved(Context context){return context.getSharedPreferences("verified_update",MODE_PRIVATE);}
     static void verify(Context context,File apk,String expected,long version)throws Exception{
@@ -54,7 +109,10 @@ public final class UpdateActivity extends Activity {
             c.setUseCaches(false);c.setRequestProperty("Cache-Control","no-cache");
             c.setRequestProperty("Accept-Encoding","identity");
             if(offset>0)c.setRequestProperty("Range","bytes="+offset+"-");
-            int rc=c.getResponseCode();if(rc>=300&&rc<400){String next=c.getHeaderField("Location");c.disconnect();if(next==null)throw new IOException("Missing redirect");address=new URL(u,next).toString();continue;}
+            int rc;
+            try { rc=c.getResponseCode(); }
+            catch (IOException unavailable) { c.disconnect(); throw unavailable; }
+            if(rc>=300&&rc<400){String next=c.getHeaderField("Location");c.disconnect();if(next==null)throw new IOException("Missing redirect");address=new URL(u,next).toString();continue;}
             if(rc!=200 && !(offset>0&&(rc==206||rc==416))){c.disconnect();throw new IOException("HTTP "+rc);}return c;
         }throw new IOException("Too many redirects");
     }
@@ -103,7 +161,7 @@ public final class UpdateActivity extends Activity {
         layout.addView(automatic);
     }
 
-    private void check(){if(StudyTransfer.pending(this,StudyTransfer.Kind.UPDATE,"")||downloading.get()){refresh.removeCallbacks(refreshDownload);refresh.post(refreshDownload);return;}if(busy||awaitingPermission)return;pendingInstall=null;awaitingPermission=false;busy=true;download.setEnabled(false);status.setText("Checking official release…");new Thread(()->{try{
+    private void check(){if(transferExists()){watchDownload();return;}if(busy||awaitingPermission)return;pendingInstall=null;awaitingPermission=false;busy=true;download.setEnabled(false);status.setText("Checking official release…");new Thread(()->{try{
         File retained=savedApk(this);if(retained.isFile()){
             try{verify(this,retained,saved(this).getString("digest",""),saved(this).getLong("code",0));runOnUiThread(()->{if(!isDestroyed())ready(retained);});return;}
             catch(Exception invalid){retained.delete();saved(this).edit().clear().commit();}
@@ -117,7 +175,10 @@ public final class UpdateActivity extends Activity {
             String link=a.getString("browser_download_url"),hash=a.optString("digest");if(!link.equals(PREFIX+j.getString("tag_name")+"/slashpromo-release.apk")||!hash.matches("sha256:[a-fA-F0-9]{64}"))throw new IOException("Release integrity information unavailable");
             url=link;digest=hash.substring(7);remoteCode=version;
             String prior=StudyTransfer.status(this,StudyTransfer.Kind.UPDATE,"");
-            String hint=prior.startsWith("Download could not")||prior.equals("Paused")?"\n"+prior:"";
+            boolean partial=partFile(this,version,digest).length()>0;
+            if(partial)runOnUiThread(()->download.setText("Resume download"));
+            String hint=partial?"\nPartially downloaded. Resume from the saved file.":
+                    prior.startsWith("Download could not")?"\n"+prior:"";
             show(installedText+hint+"\nAvailable: "+j.optString("name",j.getString("tag_name"))+"\n"+j.optString("body",""),true);return;}
         throw new IOException("No verified APK in release");
     }catch(Exception e){show("Update check failed: "+safeError(e)+". Your library is unchanged.",false);}}).start();}
@@ -126,13 +187,15 @@ public final class UpdateActivity extends Activity {
     private static boolean storeDownload(Context context, String url, String digest, long version,
                                          boolean automatic, java.util.function.IntConsumer progress) throws Exception {
         if (!downloading.compareAndSet(false, true)) return false;
-        File part = new File(context.getFilesDir(), "updates/"+version+"-"+digest.toLowerCase(java.util.Locale.ROOT)+".part");
+        File part = partFile(context, version, digest);
         try {
-            if (automatic && savedApk(context).isFile()) {
+            if (savedApk(context).isFile() && (automatic || (version == saved(context).getLong("code", 0)
+                    && digest.equalsIgnoreCase(saved(context).getString("digest", ""))))) {
                 try {
                     verify(context, savedApk(context), saved(context).getString("digest", ""),
                             saved(context).getLong("code", 0));
-                    return false;
+                    // The visible worker can finish just as a background handoff is scheduled.
+                    return !automatic;
                 } catch (Exception invalid) {
                     // A verified replacement is written below.
                 }
@@ -204,7 +267,7 @@ public final class UpdateActivity extends Activity {
     }
 
     static boolean downloadAutomatically(Context context) throws Exception {
-        if (!"com.slashpromo.app".equals(context.getPackageName())||StudyTransfer.pending(context,StudyTransfer.Kind.UPDATE,"")) return false;
+        if (!"com.slashpromo.app".equals(context.getPackageName())||visibleRunning()||StudyTransfer.pending(context,StudyTransfer.Kind.UPDATE,"")) return false;
         PackageInfo installed = context.getPackageManager().getPackageInfo(context.getPackageName(), flags());
         JSONObject release = latest();
         long version = releaseCode(release);
@@ -226,20 +289,38 @@ public final class UpdateActivity extends Activity {
 
     private void fetch() {
         if (busy || awaitingPermission || url == null) return;
+        if (transferExists()) { watchDownload(); return; }
         pendingInstall = null;
-        busy = true;
-        download.setEnabled(false);
-        status.setText("Downloading and verifying update…");
-        String expectedDigest = digest;
+        Context app = getApplicationContext();
         long version = remoteCode;
-        PersistableBundle metadata=new PersistableBundle();
-        metadata.putLong("version",version);metadata.putString("digest",expectedDigest);
-        if(!StudyTransfer.enqueue(this,StudyTransfer.Kind.UPDATE,"",metadata)){
-            show("Android could not queue the update. Please retry.",true);return;
-        }
-        refresh.removeCallbacks(refreshDownload);refresh.post(refreshDownload);
+        String expected = digest;
+        visible = new VisibleUpdate(version, expected,
+                progress -> manualDownload(app, version, expected, progress), Thread::sleep);
+        visible.start();
+        watchDownload();
     }
-    static boolean manualDownload(Context context,long version,String digest,java.util.function.IntConsumer progress)throws Exception{
+
+    // While this screen is open a manual update does not depend on a background job.
+    // Only give up the current connection once Android has accepted the handoff.
+    private void continueInBackground() {
+        VisibleUpdate session = visible;
+        if (session == null || session.finished || session.verifying || isChangingConfigurations()) return;
+        PersistableBundle metadata = new PersistableBundle();
+        metadata.putLong("version", session.version);
+        metadata.putString("digest", session.digest);
+        try {
+            if (StudyTransfer.enqueue(this, StudyTransfer.Kind.UPDATE, "", metadata)) {
+                session.handOff();
+                visible = null;
+            }
+        } catch (IllegalStateException | SecurityException unavailable) {
+            // If Android declines a background job, keep the in-process download alive.
+        }
+    }
+
+    // The old reader may still be closing a socket when Android starts the job.
+    static synchronized boolean manualDownload(Context context,long version,String digest,java.util.function.IntConsumer progress)throws Exception{
+        if (Thread.currentThread().isInterrupted()) throw new InterruptedIOException();
         if(!"com.slashpromo.app".equals(context.getPackageName())||version<=0||digest==null||
                 !digest.matches("[a-fA-F0-9]{64}"))throw new InvalidUpdate("Invalid release information");
         return storeDownload(context,PREFIX+"android-"+version+"/slashpromo-release.apk",digest,version,false,progress);
@@ -250,7 +331,7 @@ public final class UpdateActivity extends Activity {
     }catch(Exception e){pendingInstall=apk;awaitingPermission=false;show("Android installer unavailable. Use the official browser download if needed.",true);}}
     @Override protected void onResume(){super.onResume();activeScreen=true;
         if(awaitingPermission){awaitingPermission=false;File apk=pendingInstall;if(apk!=null&&apk.isFile()){if(Build.VERSION.SDK_INT<26||getPackageManager().canRequestPackageInstalls())install(apk);else ready(apk);}return;}
-        if(StudyTransfer.pending(this,StudyTransfer.Kind.UPDATE,"")||downloading.get()||busy&&url!=null){refresh.removeCallbacks(refreshDownload);refresh.post(refreshDownload);}else if(!busy)check();
+        if(watching || transferExists()) watchDownload(); else if(!busy)check();
     }
-    @Override protected void onPause(){activeScreen=false;refresh.removeCallbacks(refreshDownload);super.onPause();}
+    @Override protected void onPause(){activeScreen=false;refresh.removeCallbacks(refreshDownload);continueInBackground();super.onPause();}
 }
