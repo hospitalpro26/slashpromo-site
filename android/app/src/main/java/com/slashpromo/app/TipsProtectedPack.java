@@ -21,7 +21,7 @@ final class TipsProtectedPack {
     private static final TipsProtectedPack SKULL = new TipsProtectedPack(
             ToacsCategory.TIPS_SKULL, R.raw.tipsskull_metadata, "android-skull-2", 2);
     private static final TipsProtectedPack SPINE = new TipsProtectedPack(
-            ToacsCategory.TIPS_SPINE, R.raw.tipsspine_metadata, "android-spine-1");
+            ToacsCategory.TIPS_SPINE, R.raw.tipsspine_metadata, "android-spine-2", 2);
     private static final TipsProtectedPack HAND = new TipsProtectedPack(
             ToacsCategory.TIPS_HAND, R.raw.tipshand_metadata, "android-hand-2", 2);
 

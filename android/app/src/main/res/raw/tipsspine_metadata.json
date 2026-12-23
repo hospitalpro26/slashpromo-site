@@ -1,16 +1,16 @@
 {
-  "archiveBytes": 685422,
-  "archiveSha256": "d39aa8d071a428bb304e2e5b497664228237b8006921daedcaf5d78ad51c5a07",
+  "archiveBytes": 786382,
+  "archiveSha256": "3e07e047315b2c48db5546dfb82641e5f0f4ed789600bf0f6985f9e082524180",
   "manifest": {
     "schemaVersion": 1,
     "category": "tipsspine",
-    "version": 1,
+    "version": 2,
     "stationCount": 2,
     "sha256": {
-      "toacs-tipsspine.json": "97f8be533c4ccd57994b52f4ae8c17ccf03ce9b97567a64277440021627ce4fc",
-      "tipsspine/film-01.jpg": "3dc38e8a74fac57ee248706a3ec1bf8c024e2517e2b7a657e5fc0c202e720004",
+      "toacs-tipsspine.json": "170e950abb8e1e67a5e2880ebefc46a04b7181c43d7251a4e969addc95f6ac21",
+      "tipsspine/film-01.jpg": "f410b045f9d5cca00a68db6bab162c966a28fa5d5988e572d222f81d4553a9c5",
       "tipsspine/film-02.jpg": "84d232487ec1958f38cedd3a29cad5a99181e9b681884d953bb4236caa0f074a",
-      "tipsspine/station-01.pdf": "57bf758f68cfccf5c38efa7d86310be55d63559b2888a06fc5dd1f7f23d2acef",
+      "tipsspine/station-01.pdf": "3c43416c29b37de88c7225b0e3d80f9f303ca62f48e46b7ea589cb3169d57803",
       "tipsspine/station-02.pdf": "6739d500f6f972a72ef7817e0d768e19114082f1e657f0f9183f2b39a8dffca1"
     }
   }
