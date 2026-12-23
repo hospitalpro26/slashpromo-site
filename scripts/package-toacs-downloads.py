@@ -25,7 +25,7 @@ revisions = json.loads((assets / "toacs-revisions.json").read_text())
 catalog = {}
 for category, count in re.findall(r'\("([a-z]+)", "[^"]+", (\d+)\)', category_source.read_text()):
     # Protected packs stay on the authenticated exam service, outside public releases.
-    if category in {"tipsecg", "tipschest", "tipsskull", "tipsspine", "tipshand", "tipsscan", "tipsinstruments"}:
+    if category in {"tipsecg", "tipschest", "tipsskull", "tipsspine", "tipshand", "tipsscan", "tipsinstruments", "tipsmiscellaneous"}:
         continue
     station_path = "toacs.json" if category == "mixed" else f"toacs-{category}.json"
     stations_data = (assets / station_path).read_bytes()
@@ -129,7 +129,7 @@ for category, count in re.findall(r'\("([a-z]+)", "[^"]+", (\d+)\)', category_so
             "sha256": {name: sha256(data) for name, data in sorted(files.items())},
         },
     }
-assert len(catalog) == 62
+assert len(catalog) == 61
 catalog_json = json.dumps(catalog, sort_keys=True, separators=(",", ":"))
 tag = "study-packs-" + sha256(catalog_json.encode())[:24]
 catalog_path.parent.mkdir(parents=True, exist_ok=True)

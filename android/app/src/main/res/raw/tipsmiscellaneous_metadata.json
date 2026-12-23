@@ -1,0 +1,28 @@
+{
+  "archiveBytes": 1347619,
+  "archiveSha256": "907e8ef0179a6f874d55dda5c1ddf4c8b06f41089efe544cad4d2c4ade796212",
+  "manifest": {
+    "schemaVersion": 1,
+    "category": "tipsmiscellaneous",
+    "version": 2,
+    "stationCount": 5,
+    "sha256": {
+      "toacs-tipsmiscellaneous.json": "313d1d2bfcfdd9b140b6e05e9376cc122ab7aea9a4d7e20d70c64c040779250a",
+      "tipsmiscellaneous/film-01.jpg": "bd078c661790c3a0ddbd651b9fec8d39e8b158968664805ecd527f197a567081",
+      "tipsmiscellaneous/film-02.jpg": "f72d2aede4afed71d2da6dfa3271175032eb9aaf81e1f2a4576e44b3d2bfcae7",
+      "tipsmiscellaneous/film-03.jpg": "4c70eb11d24ef8736e0cbf437e6f0ddaba7c9b858e6aa2639b04de9f0aea8f08",
+      "tipsmiscellaneous/film-04.jpg": "9f0affae6875feef0224ae2ebed0951137528c68308abc7ec1b7ad006e0e83c9",
+      "tipsmiscellaneous/film-05.jpg": "3d9fdd406953a07bd9386cd34ea4391fc8686639590f9871893216944ad74bd6",
+      "tipsmiscellaneous/parts-01.jpg": "ca7b52698c0a39e41bce6c21ab5576f5da280a722971dd5e000fb90f904506b0",
+      "tipsmiscellaneous/parts-02.jpg": "399e7396c73094d64d177a4a6e2f972844f4b487c3f52231702c7465bae3b206",
+      "tipsmiscellaneous/parts-03.jpg": "113e6e2b9a9b522b1ab025482eb36edc66ddf5c1abbb559527e109fd9e84a06e",
+      "tipsmiscellaneous/parts-04.jpg": "b30f8c4ddd634f6f321bed694e982e72cfb3fb392407cd4e053b3d88a4451163",
+      "tipsmiscellaneous/parts-05.jpg": "8e3a03f2a5c918b9c561a09c16da8f7095d7018b1f27a7f8dfcb58b31d5c5976",
+      "tipsmiscellaneous/study-01.pdf": "f93e4708f1ab5cf66e66de98dd48e30f1f1c1f77d41c0c3d91d823ba1ae70d24",
+      "tipsmiscellaneous/study-02.pdf": "ac0d34d0322a73a42ec447270924ad4deda08f1654d18986267df788d4ad11df",
+      "tipsmiscellaneous/study-03.pdf": "486771e3ce4e26304699fed853ed4f0c75c16bf4401d78584aed1996e9015930",
+      "tipsmiscellaneous/study-04.pdf": "597ce4a61cd3c4a3b439abd5e1337a1e7197ad6cffb7716f04fade0037406888",
+      "tipsmiscellaneous/study-05.pdf": "84086e4c1947b4be63c3c4fba9224588b46f32e9ca9ac5b8c200ece814b13bde"
+    }
+  }
+}

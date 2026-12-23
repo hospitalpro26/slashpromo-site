@@ -66,7 +66,12 @@ final class ToacsPackValidator {
                         throw new IOException("Missing scenario image caption");
                 }
                 JSONArray questions = station.getJSONArray("questions");
-                if (category == ToacsCategory.TIPS_INSTRUMENTS) {
+                TipsProtectedPack pack = TipsProtectedPack.forCategory(category);
+                boolean illustrated = TipsProtectedPack.illustrated(category)
+                        && !pack.updateAvailable(trustedManifest.getLong("version"));
+                if (illustrated) {
+                    validateIllustratedStation(directory, category, station, i, hashes, required);
+                } else if (category == ToacsCategory.TIPS_INSTRUMENTS) {
                     String diagram = station.getString("answerImage");
                     if (!category.acceptsScenarioImage(diagram)
                             || !diagram.matches("tipsinstruments/parts-[0-9]+[.]jpg")
@@ -113,38 +118,7 @@ final class ToacsPackValidator {
                         }
                     }
                 }
-                String original = station.getString("originalPdf");
-                if (!category.acceptsOriginalPdf(original)) throw new IOException("Invalid original PDF path");
-                JSONArray pages = station.getJSONArray("originalPages");
-                if (pages.length() < 1 || pages.length() > 1000) throw new IOException("Invalid original pages");
-                int previous = 0;
-                for (int p = 0; p < pages.length(); p++) {
-                    int page = pages.getInt(p);
-                    if (page <= previous || page > 10000) throw new IOException("Invalid original page order");
-                    previous = page;
-                }
-                File originalFile = verifiedFile(directory, original, hashes);
-                required.add(original);
-                validateOriginalPdf(originalFile, pages.length());
-                if (station.has("originalIndexPdf")) {
-                    String index = station.getString("originalIndexPdf");
-                    if (!category.acceptsOriginalPdf(index)) throw new IOException("Invalid PDF index path");
-                    JSONArray indexPages = station.getJSONArray("originalIndexPages");
-                    if (indexPages.length() == 0 || indexPages.length() > 1000)
-                        throw new IOException("Invalid PDF index pages");
-                    int start = station.optInt("originalIndexStartPage", 0);
-                    if (start < 0 || start >= indexPages.length()) throw new IOException("Invalid PDF index start");
-                    int previousIndex = 0;
-                    for (int p = 0; p < indexPages.length(); p++) {
-                        int page = indexPages.getInt(p);
-                        if (page <= previousIndex || page > 10000) throw new IOException("Invalid PDF index page order");
-                        previousIndex = page;
-                    }
-                    validateOriginalPdf(verifiedFile(directory, index, hashes), indexPages.length());
-                    required.add(index);
-                } else if (station.has("originalIndexPages")) {
-                    throw new IOException("Missing PDF index file");
-                }
+                if (!illustrated) validateSourcePages(directory, category, station, hashes, required);
             }
             if (category == ToacsCategory.CRITERIA
                     && (station.getString("system").trim().isEmpty()
@@ -236,6 +210,67 @@ final class ToacsPackValidator {
             }
         }
         if (hashes.length() != required.size()) throw new IOException("Unexpected manifest entries");
+    }
+
+    private static void validateIllustratedStation(File directory, ToacsCategory category,
+            JSONObject station, int index, JSONObject hashes, Set<String> required) throws Exception {
+        String suffix = String.format(java.util.Locale.ROOT, "%02d", index + 1);
+        String diagram = station.getString("answerImage");
+        String study = station.getString("studyPdf");
+        Object question = station.opt("answerImageQuestion");
+        if (!station.getString("scenarioImage").equals(category.id + "/film-" + suffix + ".jpg")
+                || !diagram.equals(category.id + "/parts-" + suffix + ".jpg")
+                || !(station.opt("answerImageCaption") instanceof String)
+                || station.getString("answerImageCaption").trim().isEmpty()
+                || !(question instanceof Integer) || (int) question < 1
+                || (int) question > station.getJSONArray("questions").length()
+                || (category == ToacsCategory.TIPS_INSTRUMENTS && (int) question != 2))
+            throw new IOException("Invalid station diagram");
+        int count = station.getInt("studyPageCount");
+        if (!study.equals(category.id + "/study-" + suffix + ".pdf") || count < 1 || count > 20
+                || station.has("originalPdf") || station.has("originalPages")
+                || station.has("originalIndexPdf") || station.has("originalIndexPages"))
+            throw new IOException("Invalid illustrated study pages");
+        validateTipsImage(verifiedFile(directory, diagram, hashes), category);
+        validateOriginalPdf(verifiedFile(directory, study, hashes), count);
+        required.add(diagram);
+        required.add(study);
+    }
+
+    private static void validateSourcePages(File directory, ToacsCategory category,
+            JSONObject station, JSONObject hashes, Set<String> required) throws Exception {
+        String original = station.getString("originalPdf");
+        if (!category.acceptsOriginalPdf(original)) throw new IOException("Invalid original PDF path");
+        JSONArray pages = station.getJSONArray("originalPages");
+        if (pages.length() < 1 || pages.length() > 1000) throw new IOException("Invalid original pages");
+        int previous = 0;
+        for (int p = 0; p < pages.length(); p++) {
+            int page = pages.getInt(p);
+            if (page <= previous || page > 10000) throw new IOException("Invalid original page order");
+            previous = page;
+        }
+        File originalFile = verifiedFile(directory, original, hashes);
+        required.add(original);
+        validateOriginalPdf(originalFile, pages.length());
+        if (station.has("originalIndexPdf")) {
+            String index = station.getString("originalIndexPdf");
+            if (!category.acceptsOriginalPdf(index)) throw new IOException("Invalid PDF index path");
+            JSONArray indexPages = station.getJSONArray("originalIndexPages");
+            if (indexPages.length() == 0 || indexPages.length() > 1000)
+                throw new IOException("Invalid PDF index pages");
+            int start = station.optInt("originalIndexStartPage", 0);
+            if (start < 0 || start >= indexPages.length()) throw new IOException("Invalid PDF index start");
+            int previousIndex = 0;
+            for (int p = 0; p < indexPages.length(); p++) {
+                int page = indexPages.getInt(p);
+                if (page <= previousIndex || page > 10000) throw new IOException("Invalid PDF index page order");
+                previousIndex = page;
+            }
+            validateOriginalPdf(verifiedFile(directory, index, hashes), indexPages.length());
+            required.add(index);
+        } else if (station.has("originalIndexPages")) {
+            throw new IOException("Missing PDF index file");
+        }
     }
 
     private static void validateTipsImage(File file, ToacsCategory category) throws IOException {
