@@ -26,6 +26,11 @@ enum ToacsCategory {
     TIPS_MISCELLANEOUS("tipsmiscellaneous", "TOACS at Your Tips · Miscellaneous", 5),
     TIPS_ECG("tipsecg", "TOACS at Your Tips · ECG", 29),
     TIPS_INSTRUMENTS("tipsinstruments", "TOACS at Your Tips · Instruments", 12),
+    TIPS_SCAN("tipsscan", "TOACS at Your Tips · CT Scan", 13),
+    TIPS_CHEST("tipschest", "TOACS at Your Tips · Chest X-rays", 10),
+    TIPS_SPINE("tipsspine", "TOACS at Your Tips · Spine X-rays", 2),
+    TIPS_HAND("tipshand", "TOACS at Your Tips · Hand X-rays", 4),
+    TIPS_SKULL("tipsskull", "TOACS at Your Tips · Skull X-rays", 5),
     NEPHRO("nephrology", "Nephrology", 6),
     TOX("toxicology", "Toxicology", 13),
     INFECTIOUS("infectious", "Infectious Diseases", 6),
@@ -87,8 +92,19 @@ enum ToacsCategory {
 
     // Earlier Instrument editions used a different question order and source photographs.
     static final int INSTRUMENTS_BOOK_REVISION = 4;
+    static final int IMAGING_BOOK_REVISION = 5;
+
+    boolean isImagingBook() {
+        return this == TIPS_SCAN || this == TIPS_CHEST || this == TIPS_SPINE
+                || this == TIPS_HAND || this == TIPS_SKULL;
+    }
+
+    boolean hasBookDiagram() {
+        return this == TIPS_INSTRUMENTS || isImagingBook();
+    }
 
     boolean acceptsRevision(long version) {
+        if (isImagingBook()) return version == IMAGING_BOOK_REVISION;
         return this != TIPS_INSTRUMENTS || version >= INSTRUMENTS_BOOK_REVISION;
     }
 

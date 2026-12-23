@@ -51,7 +51,8 @@ public class TipsLibraryNavigationTest {
                         .put("references",new org.json.JSONArray().put("https://example.org/clinical")));
         for (var category : ToacsCategory.values()) {
             boolean supported = java.util.Arrays.asList("tipsneurology","tipsinfectious",
-                    "tipsnephrology","tipsemergencies","tipsinstruments").contains(category.id);
+                    "tipsnephrology","tipsemergencies","tipsinstruments",
+                    "tipsscan", "tipschest", "tipsspine", "tipshand", "tipsskull").contains(category.id);
             assertEquals(supported, TipsStationView.supportsFullStation(category));
             if (!supported) continue;
             var item = new org.json.JSONObject().put("system",category.tipsTitle())
@@ -151,6 +152,42 @@ public class TipsLibraryNavigationTest {
         }
     }
 
+    @Test public void imagingRevealsTheAnnotatedFilmWithOnlyTheFirstAnswer() throws Exception {
+        var context = org.robolectric.RuntimeEnvironment.getApplication();
+        var questions = new org.json.JSONArray();
+        for (int i=1; i<=3; i++)
+            questions.put(new org.json.JSONObject().put("question","Q"+i).put("answer","A"+i));
+        var image = android.graphics.Bitmap.createBitmap(32,40,android.graphics.Bitmap.Config.ARGB_8888);
+        for (var category : ToacsCategory.values()) if (category.isImagingBook()) {
+            var item = new org.json.JSONObject().put("id",category.id+"-01").put("system",category.tipsTitle())
+                    .put("originalPdf",category.id+"/station-01.pdf").put("questions",questions)
+                    .put("scenario","Read the image.").put("scenarioImageCaption","Study image")
+                    .put("answerImage",category.id+"/parts-01.jpg")
+                    .put("answerImageQuestion",1).put("answerImageCaption","Annotated image");
+            var stations = new org.json.JSONArray().put(item);
+            assertNull(RecallReview.find(stations,category.id+"-01.0"));
+            assertArrayEquals(new int[]{0,0},RecallReview.find(stations,RecallReview.prompt(item,0)));
+            for (boolean full : new boolean[]{true,false}) {
+                int[] calls={0};
+                var reader = full ? TipsStationView.fullStation(context,item,image,()->{},null,null)
+                        : new TipsStationView(context,item,0,n->{},()->{},()->{},null,null,image);
+                reader.setAnswerImageLoader(()->{calls[0]++; return image;});
+                assertNotNull(find(reader,"Study image"));
+                assertNotNull(find(reader,"Original print · includes answers"));
+                assertNull(find(reader,"Annotated image"));
+                assertEquals(0,calls[0]);
+                find(reader,full ? "Reveal answer for question 1" : "Reveal answer").performClick();
+                assertNotNull(find(reader,"Annotated image"));
+                assertNull(find(reader,"A2",true));
+                find(reader,full ? "Hide answer for question 1" : "Hide answer").performClick();
+                if (!full) find(reader,"Next question").performClick();
+                find(reader,full ? "Reveal answer for question 2" : "Reveal answer").performClick();
+                assertNull(find(reader,"Annotated image"));
+                assertEquals(1,calls[0]);
+            }
+        }
+    }
+
     @Test public void miscellaneousDiagramLoadsOnlyOnRevealingQuestionTwo() throws Exception {
         var questions = new org.json.JSONArray();
         for (int i=1; i<=3; i++)
@@ -231,15 +268,36 @@ public class TipsLibraryNavigationTest {
         }
     }
 
-    @Test public void tipsCatalogAddsOnlyTheIllustratedInstrumentsBook() {
+    @Test public void tipsCatalogKeepsOriginalSystemsAndAddsProtectedImagingBooks() throws Exception {
         var ids = new java.util.ArrayList<String>();
         for (var item : ToacsCategory.values()) if (item.isTips()) ids.add(item.id);
         assertEquals(java.util.Arrays.asList("tipsneurology","tipsinfectious","tipsnephrology",
-                "tipsemergencies","tipsmiscellaneous","tipsecg","tipsinstruments"), ids);
-        for (String removed : new String[]{"tipschest","tipsskull","tipsspine","tipshand","tipsscan"}) {
-            try { ToacsCategory.fromId(removed); fail(removed); }
-            catch (IllegalArgumentException expected) { /* Stale saved IDs cannot open retired stations. */ }
+                "tipsemergencies","tipsmiscellaneous","tipsecg","tipsinstruments",
+                "tipsscan","tipschest","tipsspine","tipshand","tipsskull"), ids);
+        var context = org.robolectric.RuntimeEnvironment.getApplication();
+        int[] counts = {13,10,2,4,5};
+        int index = 0;
+        for (var category : ToacsCategory.values()) if (category.isImagingBook()) {
+            assertEquals("toacs-tips", category.examSection());
+            assertNull(new ToacsCatalog(context).entry(category));
+            for (int revision=1; revision<5; revision++) assertFalse(category.acceptsRevision(revision));
+            assertTrue(category.acceptsRevision(5));
+            var book = TipsProtectedPack.forCategory(category).metadata(context).getJSONObject("manifest");
+            assertEquals(5,book.getInt("version"));
+            int count = counts[index++];
+            assertEquals(count,book.getInt("stationCount"));
+            var files = book.getJSONObject("sha256");
+            assertEquals(count * 3 + 2,files.length());
+            assertTrue(files.has(category.stationFileName()));
+            assertTrue(files.has(category.id + "/index.pdf"));
+            for (int number=1; number<=count; number++) {
+                String suffix=String.format(java.util.Locale.ROOT,"%02d",number);
+                assertTrue(files.has(category.id + "/film-"+suffix+".jpg"));
+                assertTrue(files.has(category.id + "/parts-"+suffix+".jpg"));
+                assertTrue(files.has(category.id + "/station-"+suffix+".pdf"));
+            }
         }
+        assertEquals(counts.length,index);
     }
 
     @Test public void sectionAndSavedResumeAlwaysRouteThroughApprovalActivity() throws Exception {

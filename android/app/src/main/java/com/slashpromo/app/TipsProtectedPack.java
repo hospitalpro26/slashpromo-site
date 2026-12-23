@@ -22,6 +22,21 @@ final class TipsProtectedPack {
     private static final TipsProtectedPack INSTRUMENTS = new TipsProtectedPack(
             ToacsCategory.TIPS_INSTRUMENTS, R.raw.tipsinstruments_metadata, "android-instruments-4",
             ToacsCategory.INSTRUMENTS_BOOK_REVISION);
+    private static final TipsProtectedPack SCAN = new TipsProtectedPack(
+            ToacsCategory.TIPS_SCAN, R.raw.tipsscan_metadata, "android-scan-5",
+            ToacsCategory.IMAGING_BOOK_REVISION);
+    private static final TipsProtectedPack CHEST = new TipsProtectedPack(
+            ToacsCategory.TIPS_CHEST, R.raw.tipschest_metadata, "android-chest-5",
+            ToacsCategory.IMAGING_BOOK_REVISION);
+    private static final TipsProtectedPack SPINE = new TipsProtectedPack(
+            ToacsCategory.TIPS_SPINE, R.raw.tipsspine_metadata, "android-spine-5",
+            ToacsCategory.IMAGING_BOOK_REVISION);
+    private static final TipsProtectedPack HAND = new TipsProtectedPack(
+            ToacsCategory.TIPS_HAND, R.raw.tipshand_metadata, "android-hand-5",
+            ToacsCategory.IMAGING_BOOK_REVISION);
+    private static final TipsProtectedPack SKULL = new TipsProtectedPack(
+            ToacsCategory.TIPS_SKULL, R.raw.tipsskull_metadata, "android-skull-5",
+            ToacsCategory.IMAGING_BOOK_REVISION);
 
     final ToacsCategory category;
     private final int resource;
@@ -56,6 +71,11 @@ final class TipsProtectedPack {
 
     static TipsProtectedPack forCategory(ToacsCategory category) {
         if (category == ToacsCategory.TIPS_INSTRUMENTS) return INSTRUMENTS;
+        if (category == ToacsCategory.TIPS_SCAN) return SCAN;
+        if (category == ToacsCategory.TIPS_CHEST) return CHEST;
+        if (category == ToacsCategory.TIPS_SPINE) return SPINE;
+        if (category == ToacsCategory.TIPS_HAND) return HAND;
+        if (category == ToacsCategory.TIPS_SKULL) return SKULL;
         if (category == ToacsCategory.TIPS_ECG) return TipsEcgPack.DOWNLOAD;
         if (category == ToacsCategory.TIPS_MISCELLANEOUS) return MISCELLANEOUS;
         return null;

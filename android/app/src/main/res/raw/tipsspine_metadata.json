@@ -1,19 +1,20 @@
 {
-  "archiveBytes": 749300,
-  "archiveSha256": "0aa75385e995b84787e73003134d7f7742b9b8d0965a43a4000ccc13750ab0cd",
+  "archiveBytes": 866594,
+  "archiveSha256": "5e8cd9f8fe12770c717624de3a97fe00e7cbe15e35ddc20b796b488c1e1c251f",
   "manifest": {
     "schemaVersion": 1,
     "category": "tipsspine",
-    "version": 3,
+    "version": 5,
     "stationCount": 2,
     "sha256": {
-      "toacs-tipsspine.json": "8ab8adc73278dc3a06e555bfc2ecb2f0b166e873133937d8efb994e118b94ed3",
+      "toacs-tipsspine.json": "1c7288421b46050144fb269ec524a25de1b7803668da433bdf438ec174ee13bd",
       "tipsspine/film-01.jpg": "a0ed1f0d35da356f95a64356d5c3ad1d7666e6754a2cf9353968635ab5e4586e",
       "tipsspine/film-02.jpg": "8f8bbbc46cb230219607c35255568aaa6ab2c86e69ddac4a6420a9196d58e207",
+      "tipsspine/index.pdf": "874bff562a454e57b8d9fe81fbfd890ff4f5a6ff54b4cb91dc268ff1b2db74f4",
       "tipsspine/parts-01.jpg": "80d2a868c960bcee1cb0c9a6afc1f992cdefcdf6e60e645d9d34fe01c2f82eac",
       "tipsspine/parts-02.jpg": "026737ff569736a81a31b0b71405918f3cb3e4cad607eec7ef2eff5ab3ea1719",
-      "tipsspine/study-01.pdf": "c1cd4be31aa4cdf2ffd6dcf7037e8d19d987edc0e3010c552a29422bc2fbf25c",
-      "tipsspine/study-02.pdf": "233d0fb8d2d5a1b2f668558adf36a18d1b2056e37326fc8a61cef2f87f4ab990"
+      "tipsspine/station-01.pdf": "30e6692441ba555839e2d1e670eee983afc834115618027085c05ae7dde57635",
+      "tipsspine/station-02.pdf": "d3df07a0bc36e4b429ce294fe162784f8a78d8a88e938579990b9e0394dcb43a"
     }
   }
 }

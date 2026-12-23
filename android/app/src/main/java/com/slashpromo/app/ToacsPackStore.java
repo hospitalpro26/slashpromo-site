@@ -168,10 +168,10 @@ final class ToacsPackStore {
     // Saved shortcuts and revision links can open a pack without visiting its download card.
     private void requireReadable(ToacsCategory category) throws IOException {
         requireSection(context, category);
-        if (category == ToacsCategory.TIPS_INSTRUMENTS) {
+        if (category.hasBookDiagram()) {
             org.json.JSONObject manifest = readManifestFile(category);
             if (manifest == null || !category.acceptsRevision(manifest.optLong("version")))
-                throw new IOException("Download the current Instruments edition.");
+                throw new IOException("Download the current " + category.tipsTitle() + " edition.");
         }
     }
 

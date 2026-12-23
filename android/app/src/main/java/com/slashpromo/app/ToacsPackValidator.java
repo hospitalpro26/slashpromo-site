@@ -70,13 +70,13 @@ final class ToacsPackValidator {
                 TipsProtectedPack pack = TipsProtectedPack.forCategory(category);
                 boolean illustrated = TipsProtectedPack.illustrated(category)
                         && !pack.updateAvailable(trustedManifest.getLong("version"));
-                if (category == ToacsCategory.TIPS_INSTRUMENTS) {
+                if (category.hasBookDiagram()) {
                     String suffix = String.format(java.util.Locale.ROOT, "%02d", i + 1);
                     if (!id.equals(category.id + "-" + suffix) || !category.tipsTitle().equals(station.getString("system"))
                             || !station.getString("originalPdf").equals(category.id + "/station-" + suffix + ".pdf")
                             || station.has("studyPdf") || station.has("studyPageCount")
                             || (i == 0 && !station.getString("originalIndexPdf").equals(category.id + "/index.pdf")))
-                        throw new IOException("Invalid instrument book pages");
+                        throw new IOException("Invalid illustrated book pages");
                     validateDiagram(directory, category, station, suffix, hashes, required);
                 } else if (illustrated) {
                     validateIllustratedStation(directory, category, station, i, hashes, required);
@@ -220,7 +220,7 @@ final class ToacsPackValidator {
                 || !diagram.equals(category.id + "/parts-" + suffix + ".jpg")
                 || !(station.opt("answerImageCaption") instanceof String)
                 || station.getString("answerImageCaption").trim().isEmpty()
-                || !Integer.valueOf(2).equals(question)
+                || !Integer.valueOf(category.isImagingBook() ? 1 : 2).equals(question)
                 || station.getJSONArray("questions").length() < 2)
             throw new IOException("Invalid station diagram");
         validateTipsImage(verifiedFile(directory, diagram, hashes));
