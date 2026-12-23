@@ -27,7 +27,7 @@ final class TipsProtectedPack {
     private static final TipsProtectedPack SCAN = new TipsProtectedPack(
             ToacsCategory.TIPS_SCAN, R.raw.tipsscan_metadata, "android-scan-1", 1);
     private static final TipsProtectedPack INSTRUMENTS = new TipsProtectedPack(
-            ToacsCategory.TIPS_INSTRUMENTS, R.raw.tipsinstruments_metadata, "android-instruments-1", 1);
+            ToacsCategory.TIPS_INSTRUMENTS, R.raw.tipsinstruments_metadata, "android-instruments-2", 2);
 
     final ToacsCategory category;
     private final int resource;

@@ -78,6 +78,17 @@ final class ToacsPackValidator {
                         throw new IOException("Invalid instrument diagram");
                     validateTipsImage(verifiedFile(directory, diagram, hashes), category);
                     required.add(diagram);
+                    // A previously installed revision may only have the photographed original.
+                    if (trustedManifest.getLong("version") >= 2 || station.has("studyPdf")) {
+                        String study = station.getString("studyPdf");
+                        String suffix = String.format(java.util.Locale.ROOT, "%02d.pdf", i + 1);
+                        int pageCount = station.getInt("studyPageCount");
+                        if (!study.equals("tipsinstruments/study-" + suffix)
+                                || !category.acceptsOriginalPdf(study) || pageCount < 1 || pageCount > 20)
+                            throw new IOException("Invalid station study pages");
+                        validateOriginalPdf(verifiedFile(directory, study, hashes), pageCount);
+                        required.add(study);
+                    }
                 } else if (station.has("answerImage") || station.has("answerImageCaption")
                         || station.has("answerImageQuestion")) {
                     throw new IOException("Unexpected answer image");

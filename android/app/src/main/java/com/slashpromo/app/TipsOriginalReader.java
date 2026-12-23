@@ -24,6 +24,7 @@ import java.util.concurrent.TimeUnit;
 /** Offline original-page viewer with bounded rendering and independent page zoom. */
 final class TipsOriginalReader extends Dialog {
     private final Activity activity;
+    private final String pageLabel;
     private final File source;
     private final int[] sourcePages;
     private final ThreadPoolExecutor worker = new ThreadPoolExecutor(1, 1, 0L, TimeUnit.SECONDS,
@@ -41,7 +42,12 @@ final class TipsOriginalReader extends Dialog {
     }
 
     TipsOriginalReader(Activity activity, File source, int[] sourcePages, int initialPage) {
+        this(activity, source, sourcePages, initialPage, false);
+    }
+
+    TipsOriginalReader(Activity activity, File source, int[] sourcePages, int initialPage, boolean study) {
         super(activity, android.R.style.Theme_Material_Light_NoActionBar_Fullscreen);
+        pageLabel = study ? "Study page" : "Original page";
         this.activity = activity; this.source = source; this.sourcePages = sourcePages.clone();
         int startPage = Math.max(0, Math.min(initialPage, sourcePages.length - 1));
         LinearLayout root = new LinearLayout(activity);
@@ -58,11 +64,11 @@ final class TipsOriginalReader extends Dialog {
         root.addView(pageArea, new LinearLayout.LayoutParams(-1, 0, 1));
         LinearLayout pages = new LinearLayout(activity);
         root.addView(pages, new LinearLayout.LayoutParams(-1, -2));
-        previous = control(pages, "Previous", "Previous original page", () -> load(page - 1));
+        previous = control(pages, "Previous", study ? "Previous study page" : "Previous original page", () -> load(page - 1));
         control(pages, "−", "Zoom out", () -> { if (pageView != null) pageView.change(1f / 1.4f); });
-        control(pages, "Fit", "Fit original page", () -> { if (pageView != null) pageView.fitPage(); });
+        control(pages, "Fit", study ? "Fit study page" : "Fit original page", () -> { if (pageView != null) pageView.fitPage(); });
         control(pages, "+", "Zoom in", () -> { if (pageView != null) pageView.change(1.4f); });
-        next = control(pages, "Next", "Next original page", () -> load(page + 1));
+        next = control(pages, "Next", study ? "Next study page" : "Next original page", () -> load(page + 1));
         Button close = new Button(activity); close.setText("Back to station"); close.setAllCaps(false);
         close.setMinHeight(dp(48)); close.setOnClickListener(v -> dismiss());
         root.addView(close, new LinearLayout.LayoutParams(-1, -2));
@@ -91,13 +97,18 @@ final class TipsOriginalReader extends Dialog {
         if (displayed != null) { displayed.recycle(); displayed = null; }
     }
 
+    private String pageCaption(int index) {
+        if (pageLabel.equals("Study page")) return pageLabel + " " + (index + 1);
+        return pageLabel + " " + sourcePages[index] + " · " + (index + 1);
+    }
+
     private void load(int requested) {
         if (closed || requested < 0 || requested >= sourcePages.length) return;
         page = requested;
         int current = ++ticket;
         clearPage(); worker.getQueue().clear();
         previous.setEnabled(page > 0); next.setEnabled(page + 1 < sourcePages.length);
-        caption.setText("Original page " + sourcePages[page] + " · " + (page + 1) + " of "
+        caption.setText(pageCaption(page) + " of "
                 + sourcePages.length + " · Loading…");
         int physical = page;
         worker.execute(() -> {
@@ -118,14 +129,14 @@ final class TipsOriginalReader extends Dialog {
                     displayed = result;
                     pageView = new PageView(activity, result);
                     pageArea.addView(pageView, new FrameLayout.LayoutParams(-1, -1));
-                    caption.setText("Original page " + sourcePages[physical] + " · " + (physical + 1)
+                    caption.setText(pageCaption(physical)
                             + " of " + sourcePages.length + " · Pinch to zoom");
                 });
             } catch (Exception error) {
                 if (bitmap != null) bitmap.recycle();
                 activity.runOnUiThread(() -> {
                     if (!closed && ticket == current && isShowing())
-                        caption.setText("Original page unavailable. Close and repair this system’s download.");
+                        caption.setText(pageLabel + " unavailable. Close and repair this system’s download.");
                 });
             }
         });
@@ -141,7 +152,7 @@ final class TipsOriginalReader extends Dialog {
         PageView(Activity activity, Bitmap image) {
             super(activity); this.image = image;
             setBackgroundColor(0xffe4e9e9);
-            setContentDescription("Original PDF page. Pinch to zoom and drag to read.");
+            setContentDescription("PDF page. Pinch to zoom and drag to read.");
             pinch = new ScaleGestureDetector(activity, new ScaleGestureDetector.SimpleOnScaleGestureListener() {
                 @Override public boolean onScale(ScaleGestureDetector detector) {
                     scale(zoom * detector.getScaleFactor(), detector.getFocusX(), detector.getFocusY()); return true;
