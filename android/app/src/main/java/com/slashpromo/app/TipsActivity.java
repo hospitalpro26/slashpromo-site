@@ -147,7 +147,7 @@ public final class TipsActivity extends BookApprovalActivity {
             OwnerUi.button(card, installed ? "Open " + item.tipsTitle() : "Download " + item.tipsTitle(), true, () -> {
                 category = item; stationId = ""; if (installed) system(); else downloads();
             });
-            if (update) OwnerUi.button(card, "Update to " + item.bundledStationCount + " stations", false, () -> {
+            if (update) OwnerUi.button(card, pack.updateLabel(count), false, () -> {
                 category = item; stationId = ""; downloads();
             });
         }
@@ -184,7 +184,7 @@ public final class TipsActivity extends BookApprovalActivity {
         if (set!=null && ExamPolicy.allowed(this,"tips-mcqs")) OwnerUi.button(body, "MCQs · " + category.tipsTitle(), true, () -> quiz.select(set));
         TipsProtectedPack pack = TipsProtectedPack.forCategory(category);
         boolean update = pack != null && pack.updateAvailable(store.installedRevision(category));
-        OwnerUi.button(body, update ? "Update to " + category.bundledStationCount + " stations"
+        OwnerUi.button(body, update ? pack.updateLabel(store.installedStationCount(category))
                 : "Manage this system’s download", update, this::downloads);
         try {
             JSONArray items = stations();
@@ -297,7 +297,7 @@ public final class TipsActivity extends BookApprovalActivity {
             message("Download information unavailable. Please check for an app update.");
             return;
         }
-        if (update) OwnerUi.text(body, "Update to see the latest stations. Your current pack remains available until the new download is verified.",
+        if (update) OwnerUi.text(body, "Your current stations stay available offline until the update is verified.",
                 15, OwnerUi.INK, false);
         TextView state = OwnerUi.text(body, update ? "Update size · " + size
                 : installed ? "Available offline" : "Download size · " + size,

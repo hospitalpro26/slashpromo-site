@@ -83,6 +83,7 @@ public class TipsLibraryNavigationTest {
             String[] ids={"tipschest","tipsskull","tipsspine","tipshand"};
             String[] labels={"Chest X-rays","Skull X-rays","Spine X-rays","Hand X-rays"};
             int[] counts={10,5,2,4};
+            int[] revisions={3,2,1,2};
             for (int i=0;i<films.length;i++) {
                 var film=films[i];
                 system.invoke(activity,film);
@@ -101,12 +102,16 @@ public class TipsLibraryNavigationTest {
                 var manifest=download.metadata(activity).getJSONObject("manifest");
                 assertEquals(ids[i],manifest.getString("category"));
                 assertEquals(counts[i],manifest.getInt("stationCount"));
-                assertEquals(i==0 ? 2 : 1,manifest.getInt("version"));
+                assertEquals(revisions[i],manifest.getInt("version"));
                 assertTrue(manifest.getJSONObject("sha256").has(film.stationFileName()));
                 assertFalse(download.updateAvailable(0));
-                assertEquals(i==0,download.updateAvailable(1));
-                assertFalse(download.updateAvailable(2));
+                assertEquals(revisions[i]>1,download.updateAvailable(1));
+                assertEquals("Update station content",download.updateLabel(counts[i]));
+                if (film==ToacsCategory.TIPS_CHEST)
+                    assertEquals("Update to 10 stations",download.updateLabel(8));
+                assertEquals(revisions[i]>2,download.updateAvailable(2));
                 assertFalse(download.updateAvailable(3));
+                assertFalse(download.updateAvailable(4));
             }
             assertFalse(TipsProtectedPack.isXraySystem("ECG"));
             assertEquals("7,12",preferences.getString("study.legacy.bookmarks",""));
