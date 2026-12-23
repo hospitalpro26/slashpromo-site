@@ -51,7 +51,7 @@ public class TipsLibraryNavigationTest {
                         .put("references",new org.json.JSONArray().put("https://example.org/clinical")));
         for (var category : ToacsCategory.values()) {
             boolean supported = java.util.Arrays.asList("tipsneurology","tipsinfectious",
-                    "tipsnephrology","tipsemergencies").contains(category.id);
+                    "tipsnephrology","tipsemergencies","tipsinstruments").contains(category.id);
             assertEquals(supported, TipsStationView.supportsFullStation(category));
             if (!supported) continue;
             var item = new org.json.JSONObject().put("system",category.tipsTitle())
@@ -112,6 +112,42 @@ public class TipsLibraryNavigationTest {
             find(page,"Previous station").performClick();
             find(page,"Next station").performClick();
             assertArrayEquals(new int[]{1,1,1},events);
+        }
+    }
+
+    @Test public void instrumentsUseOriginalPrintAndRevealTheDiagramOnlyWithItsAnswer() throws Exception {
+        var context = org.robolectric.RuntimeEnvironment.getApplication();
+        var questions = new org.json.JSONArray();
+        for (int i=1; i<=3; i++)
+            questions.put(new org.json.JSONObject().put("question","Q"+i).put("answer","A"+i));
+        var item = new org.json.JSONObject().put("id","tipsinstruments-01").put("system","Instruments")
+                .put("originalPdf","tipsinstruments/station-01.pdf").put("questions",questions)
+                .put("scenario","Examine the picture.").put("scenarioImageCaption","Study image")
+                .put("answerImage","tipsinstruments/parts-01.jpg")
+                .put("answerImageQuestion",2).put("answerImageCaption","Parts diagram");
+        var stations = new org.json.JSONArray().put(item);
+        assertNull(RecallReview.find(stations,"tipsinstruments-01.1"));
+        assertArrayEquals(new int[]{0,1},RecallReview.find(stations,RecallReview.prompt(item,1)));
+        var image = android.graphics.Bitmap.createBitmap(32,40,android.graphics.Bitmap.Config.ARGB_8888);
+        for (boolean full : new boolean[]{true,false}) {
+            int[] calls={0,0};
+            Runnable original = ()->calls[0]++;
+            var reader = full ? TipsStationView.fullStation(context,item,image,original,null,null)
+                    : new TipsStationView(context,item,0,n->{},original,()->{},null,null,image);
+            reader.setAnswerImageLoader(()->{ calls[1]++; return image; });
+            assertNotNull(find(reader,"Study image"));
+            find(reader,"Original print · includes answers").performClick();
+            find(reader,full ? "Reveal answer for question 1" : "Reveal answer").performClick();
+            if (!full) find(reader,"Next question").performClick();
+            assertArrayEquals(new int[]{1,0},calls);
+            assertNull(find(reader,"Parts diagram"));
+            find(reader,full ? "Reveal answer for question 2" : "Reveal answer").performClick();
+            assertNotNull(find(reader,"Parts diagram"));
+            assertNull(find(reader,"A3",true));
+            find(reader,full ? "Hide answer for question 2" : "Hide answer").performClick();
+            assertNull(find(reader,"Parts diagram"));
+            find(reader,full ? "Reveal answer for question 2" : "Reveal answer").performClick();
+            assertArrayEquals(new int[]{1,1},calls);
         }
     }
 
@@ -195,12 +231,12 @@ public class TipsLibraryNavigationTest {
         }
     }
 
-    @Test public void tipsCatalogRestoresThePreImagingList() {
+    @Test public void tipsCatalogAddsOnlyTheIllustratedInstrumentsBook() {
         var ids = new java.util.ArrayList<String>();
         for (var item : ToacsCategory.values()) if (item.isTips()) ids.add(item.id);
         assertEquals(java.util.Arrays.asList("tipsneurology","tipsinfectious","tipsnephrology",
-                "tipsemergencies","tipsmiscellaneous","tipsecg"), ids);
-        for (String removed : new String[]{"tipschest","tipsskull","tipsspine","tipshand","tipsscan","tipsinstruments"}) {
+                "tipsemergencies","tipsmiscellaneous","tipsecg","tipsinstruments"), ids);
+        for (String removed : new String[]{"tipschest","tipsskull","tipsspine","tipshand","tipsscan"}) {
             try { ToacsCategory.fromId(removed); fail(removed); }
             catch (IllegalArgumentException expected) { /* Stale saved IDs cannot open retired stations. */ }
         }
@@ -291,6 +327,30 @@ public class TipsLibraryNavigationTest {
             assertEquals("Update station content",download.updateLabel(5));
             assertFalse(download.updateAvailable(2));
             assertNull(TipsProtectedPack.forCategory(ToacsCategory.INSTRUMENTS));
+            var instruments=ToacsCategory.TIPS_INSTRUMENTS;
+            system.invoke(activity,instruments);
+            opened=Shadows.shadowOf(activity).getNextStartedActivity();
+            assertEquals(TipsActivity.class.getName(),opened.getComponent().getClassName());
+            assertEquals(instruments.id,opened.getStringExtra("tips.section"));
+            assertEquals("toacs-tips",instruments.examSection());
+            assertNull(new ToacsCatalog(activity).entry(instruments));
+            assertFalse(instruments.acceptsRevision(1));
+            assertFalse(instruments.acceptsRevision(2));
+            assertFalse(instruments.acceptsRevision(3));
+            assertTrue(instruments.acceptsRevision(4));
+            var book=TipsProtectedPack.forCategory(instruments).metadata(activity).getJSONObject("manifest");
+            assertEquals(12,book.getInt("stationCount"));
+            assertEquals(4,book.getInt("version"));
+            var files=book.getJSONObject("sha256");
+            assertEquals(38,files.length());
+            assertTrue(files.has(instruments.stationFileName()));
+            assertTrue(files.has("tipsinstruments/index.pdf"));
+            for (int number=1; number<=12; number++) {
+                String suffix=String.format(java.util.Locale.ROOT,"%02d",number);
+                assertTrue(files.has("tipsinstruments/film-"+suffix+".jpg"));
+                assertTrue(files.has("tipsinstruments/parts-"+suffix+".jpg"));
+                assertTrue(files.has("tipsinstruments/station-"+suffix+".pdf"));
+            }
             assertEquals("7,12",preferences.getString("study.legacy.bookmarks",""));
         } finally {controller.pause().stop().destroy();}
     }

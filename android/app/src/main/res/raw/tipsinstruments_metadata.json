@@ -1,13 +1,13 @@
 {
-  "archiveBytes": 5269585,
-  "archiveSha256": "4c2f9cee1010851219255901b94353bd2923a6bc6d44e3c6c42e92118d5248df",
+  "archiveBytes": 5603650,
+  "archiveSha256": "25ccc83153bbefb71db350547bec95f68fa01c8fcd8771bdace616665d0f04be",
   "manifest": {
     "schemaVersion": 1,
     "category": "tipsinstruments",
-    "version": 3,
+    "version": 4,
     "stationCount": 12,
     "sha256": {
-      "toacs-tipsinstruments.json": "5a0bde9badd351e4345f23db8ddcef6a56b977725ca8029a71cc2febdacff75d",
+      "toacs-tipsinstruments.json": "7bd9cbab0a15b96e17a3a877f916f57186db32816a131830ad770587ed5ddbd2",
       "tipsinstruments/film-01.jpg": "b00099c12d824b132f4e9cf24dcc4e176ab8014c881201622bd743aedcd1e683",
       "tipsinstruments/film-02.jpg": "91ac5e3b57f5bf28a436f64f9c8b45857b012508317b6d1f52f2ba98c573ad0f",
       "tipsinstruments/film-03.jpg": "10afbe3c0b0bf8c66ade08851019898597230ffebbc391f8f05aafa53fce9771",
@@ -20,6 +20,7 @@
       "tipsinstruments/film-10.jpg": "e1320d69451ea8cbbd3a0a2e1e4388f22abb81388127b69b0837810841663c45",
       "tipsinstruments/film-11.jpg": "f9d50295a2aaf576a9acc7213507f50784f5f02a80f036b282c5df932c499288",
       "tipsinstruments/film-12.jpg": "e0e055221ef90f9f74d85477d9bfa3496131af4f22c1f2f840a78d7ee33debbb",
+      "tipsinstruments/index.pdf": "8c9bced66a68cc36f5b6985d4ea8421b0956d2c43a232016284a4277b4752024",
       "tipsinstruments/parts-01.jpg": "4ca9033484751d44ab57981dfaa864a1757a7d9d3ed242d1a18e3024ce3ed7ea",
       "tipsinstruments/parts-02.jpg": "c871978cb09cbbf2e07ff24546d74d11d67b63a0361b5ec894629d3194144ff7",
       "tipsinstruments/parts-03.jpg": "9ebaedf861ed81ef77db3cce3715a8293c743751a257d4c8595f8242ef18c26b",
@@ -32,18 +33,18 @@
       "tipsinstruments/parts-10.jpg": "e7ae7a6547581aae62ea5dde5abbb432a7b702393d26b64a8de0bfe0503fcf1a",
       "tipsinstruments/parts-11.jpg": "f630a8c193b17209361968ca296d1202c6c6cccfc80cf9d39b38dac4aba1634b",
       "tipsinstruments/parts-12.jpg": "89c0cc5228192245de35ccc430b5f8319d96e3e1c8cf3c44b33a3b518ab867e7",
-      "tipsinstruments/study-01.pdf": "86cdfae442aecb2b1ffe0e8b6f90f92f3b6eede64e555394bef1f97aaee5da14",
-      "tipsinstruments/study-02.pdf": "fc363da510319517435331e35f4f0d7232775df13e0495decde284338180f43d",
-      "tipsinstruments/study-03.pdf": "a4e9b7d17ff3e6bec801ecded8970ddddbfe71ec4a187f06171e171288bd0e29",
-      "tipsinstruments/study-04.pdf": "98573ed9195262198ddf6b94a88b5f917a8df2fcc345ca9dbeacba05cc6200ab",
-      "tipsinstruments/study-05.pdf": "7353b7efba12ea495b8aca5776980747371fb997168f25a98edb828c1d079861",
-      "tipsinstruments/study-06.pdf": "45d2a8f69c498014ad0043533faa053979baad3f3ca29e69b2b463b4cd2b6e2c",
-      "tipsinstruments/study-07.pdf": "4f35f171377b78f2dc6d725f90e9c055286c5b1969846beb1188b0734cf48c24",
-      "tipsinstruments/study-08.pdf": "d65825507f2b4e6c91972132e6f45b587e13a093cfbccdd071af8de12349df9d",
-      "tipsinstruments/study-09.pdf": "70a32310074caf64459c33f5d7b3e70ded4c0cad9310e3468c0632f17fcd35ce",
-      "tipsinstruments/study-10.pdf": "4d53f19992d8e980f2717991913047ba0b859d8585cd611625d22e472c48c61e",
-      "tipsinstruments/study-11.pdf": "79e82a81e1cd07c4490af884cc6b642e21d32a6488e38d6003cfcf508d85e6f9",
-      "tipsinstruments/study-12.pdf": "4c2425f9302ffe0bfa5e3d99aefd8bee719d8887a4ab3a946020a4f9f9bfc93f"
+      "tipsinstruments/station-01.pdf": "d7752c7ed13d0e471bbe0ed8646cddb4005c143ce5fe2bb2167acc9b962fd5af",
+      "tipsinstruments/station-02.pdf": "70f2ad81e507cd1caae9dcaeba23982185c6684f521347433de8c290faf1ca87",
+      "tipsinstruments/station-03.pdf": "ba711fa89d48b6f73e11b7a6a911aee6028c34aca5c7cb05cc52e3423f3bb556",
+      "tipsinstruments/station-04.pdf": "c5cf1da5ff26fde05b012b6df1c8800f9ed858ac2c8f62342928d980d73d1343",
+      "tipsinstruments/station-05.pdf": "c65b234b63b625bf6fd1a7db5cb8e310d660e96f79b473da35980933036ec250",
+      "tipsinstruments/station-06.pdf": "a5ea550ef9951f04b2394803317504a34a787ea7659b2a00313950782149da73",
+      "tipsinstruments/station-07.pdf": "93a9207111099b2c3296918d98132266c1ec723c646a27a6e2e71e52391bbaf0",
+      "tipsinstruments/station-08.pdf": "e273730c07cf94c2ecf5642eacdedde652f311ea637366da7f07214ca1d4096b",
+      "tipsinstruments/station-09.pdf": "88917d0f041f465b4498b18f9b9823090cd90df12ea8ed725674dedb73023c71",
+      "tipsinstruments/station-10.pdf": "78e108a044570fee7db3da87db5c403c5e5d008d472cedafb6e825e363633af6",
+      "tipsinstruments/station-11.pdf": "d5913e9f8b05ffbfadf01874179f442fca785bf1e6d766f5d4f8ab225d301710",
+      "tipsinstruments/station-12.pdf": "5953c6041b08919f9e54931cede164cd4c9c0ba319cbf6843f54becafdf614c3"
     }
   }
 }
