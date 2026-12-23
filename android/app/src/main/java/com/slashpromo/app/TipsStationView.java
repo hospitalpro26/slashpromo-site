@@ -15,11 +15,12 @@ import org.json.JSONObject;
 import java.util.function.IntConsumer;
 import java.util.function.Supplier;
 
-/** One prompt at a time. Source answers and clinical updates stay hidden until requested. */
+/** Exam practice reveals one prompt at a time. Full reading never calls progress or recall callbacks. */
 final class TipsStationView extends LinearLayout {
+    static final String FULL_STATION = "Full station · questions and answers";
     private static final int INK = 0xff0a2637, RED = 0xffb42318, BLUE = 0xff144ba1;
     private final JSONObject station;
-    private final boolean illustrated;
+    private final boolean illustrated, full;
     private final JSONArray questions;
     private final LinearLayout scenarioArea;
     private final IntConsumer savePosition;
@@ -51,7 +52,28 @@ final class TipsStationView extends LinearLayout {
                     Runnable previousStation, Runnable nextStation, android.graphics.Bitmap scenarioImage,
                     RecallReview review, RecallReview.Focus focus,
                     java.util.function.Consumer<RecallReview.Focus> open, Runnable exit) {
+        this(context, station, initial, savePosition, original, finish, previousStation, nextStation,
+                scenarioImage, review, focus, open, exit, false);
+    }
+
+    static boolean supportsFullStation(ToacsCategory category) {
+        return category == ToacsCategory.TIPS_NEUROLOGY || category == ToacsCategory.TIPS_INFECTIOUS
+                || category == ToacsCategory.TIPS_NEPHROLOGY || category == ToacsCategory.TIPS_EMERGENCIES;
+    }
+
+    static TipsStationView fullStation(Context context, JSONObject station, Bitmap image,
+                                       Runnable original, Runnable previous, Runnable next) {
+        return new TipsStationView(context, station, 0, null, original, null, previous, next,
+                image, null, null, null, null, true);
+    }
+
+    private TipsStationView(Context context, JSONObject station, int initial,
+                    IntConsumer savePosition, Runnable original, Runnable finish,
+                    Runnable previousStation, Runnable nextStation, Bitmap scenarioImage,
+                    RecallReview review, RecallReview.Focus focus,
+                    java.util.function.Consumer<RecallReview.Focus> open, Runnable exit, boolean full) {
         super(context);
+        this.full = full;
         this.review=review;this.focus=focus;this.open=open;this.exit=exit;
         this.previousStation = previousStation; this.nextStation = nextStation;
         this.scenarioImage = scenarioImage;
@@ -63,8 +85,13 @@ final class TipsStationView extends LinearLayout {
         this.savePosition = savePosition;
         this.finish = finish;
         setOrientation(VERTICAL);
-        text(this, "EXAM PRACTICE", 13, 0xff104c4d, true);
-        text(this, "Read the scenario, give your answer, then tap Reveal answer.", 15, INK, false);
+        if (full) {
+            text(this, FULL_STATION, 19, 0xff104c4d, true);
+            if (original != null) action(this, "Original print · includes answers", original);
+        } else {
+            text(this, "EXAM PRACTICE", 13, 0xff104c4d, true);
+            text(this, "Read the scenario, give your answer, then tap Reveal answer.", 15, INK, false);
+        }
         scenarioArea = new LinearLayout(context);
         scenarioArea.setOrientation(VERTICAL);
         scenarioArea.setPadding(dp(14), dp(12), dp(14), dp(12));
@@ -73,13 +100,53 @@ final class TipsStationView extends LinearLayout {
         paper.setColor(illustrated ? 0xfff7f3ff : 0xfff8f1e6); paper.setCornerRadius(dp(12));
         scenarioArea.setBackground(paper);
         addView(scenarioArea, new LayoutParams(-1, -2));
-        stationNavigation(this);
-        if (original != null && !illustrated)
-            action(this, "Original print · includes answers", original);
+        if (!full) {
+            stationNavigation(this);
+            if (original != null && !illustrated)
+                action(this, "Original print · includes answers", original);
+        }
         questionArea = new LinearLayout(context);
         questionArea.setOrientation(VERTICAL);
         addView(questionArea, new LayoutParams(-1, -2));
-        show(initial);
+        if (full) showFullStation();
+        else show(initial);
+    }
+
+    private void showFullStation() {
+        text(scenarioArea, "Clinical scenario", 17, INK, true);
+        String scenario = station.optString("scenario");
+        text(scenarioArea, scenario, 18, INK, false);
+        if (scenarioImage != null) {
+            String caption = station.optString("scenarioImageCaption", "Clinical image from the original PDF");
+            zoomImage(scenarioArea, scenarioImage, caption, "Tap the picture to enlarge.");
+            text(scenarioArea, caption, 14, INK, false);
+        }
+        JSONArray findings = station.optJSONArray("findings");
+        if (findings != null && findings.length() > 0) {
+            text(scenarioArea, "Findings", 17, INK, true);
+            for (int i = 0; i < findings.length(); i++)
+                text(scenarioArea, findings.optString(i), 17, INK, false);
+        }
+        if (questions == null || questions.length() == 0) {
+            text(questionArea, "This station has no questions. Please repair its download.", 17, INK, false);
+            return;
+        }
+        for (int i = 0; i < questions.length(); i++) {
+            JSONObject prompt = questions.optJSONObject(i);
+            text(questionArea, "Question " + (i + 1) + " of " + questions.length(), 14, 0xff52656c, true);
+            String additional = prompt.optString("scenario");
+            if (!additional.trim().isEmpty() && !additional.equals(scenario))
+                text(questionArea, additional, 18, INK, false);
+            text(questionArea, prompt.optString("question"), 20, RED, true);
+            text(questionArea, "Answer from the PDF", 14, BLUE, true);
+            text(questionArea, prompt.optString("answer"), 18, BLUE, false);
+            questionUpdate(questionArea, prompt);
+        }
+        sourceNotes(questionArea);
+        String source = station.optString("sourceNote").trim();
+        if (!source.isEmpty()) text(questionArea, source, 14, 0xff52656c, false);
+        learningNotes(questionArea);
+        stationNavigation(this);
     }
 
     void addStudyPages(Runnable showStudy) {
@@ -155,19 +222,7 @@ final class TipsStationView extends LinearLayout {
                         && Integer.valueOf(position + 1).equals(station.opt("answerImageQuestion"))) {
                     showAnswerImage(answer);
                 }
-                String update = question.optString("clinicalUpdate").trim();
-                if (!update.isEmpty()) {
-                    LinearLayout note = new LinearLayout(getContext());
-                    note.setOrientation(VERTICAL);
-                    note.setPadding(dp(12), dp(10), dp(12), dp(10));
-                    GradientDrawable fill = new GradientDrawable();
-                    fill.setColor(0xfffff4dd); fill.setCornerRadius(dp(10));
-                    note.setBackground(fill);
-                    text(note, "Clinical update · separate from the PDF", 15, 0xff6c4600, true);
-                    text(note, update, 16, INK, false);
-                    references(note, question.optJSONArray("references"));
-                    answer.addView(note, new LayoutParams(-1, -2));
-                }
+                questionUpdate(answer, question);
                 sourceNotes(answer);
                 learningNotes(answer);
             }
@@ -180,6 +235,16 @@ final class TipsStationView extends LinearLayout {
         if (position > 0) action(questionArea, "Previous question", () -> show(position - 1));
         action(questionArea, "Restart station", () -> show(0));
         stationNavigation(questionArea);
+    }
+
+    private void questionUpdate(LinearLayout answer, JSONObject question) {
+        String update = question.optString("clinicalUpdate").trim();
+        if (update.isEmpty()) return;
+        LinearLayout note = card(0xfffff4dd);
+        text(note, "Clinical update · separate from the PDF", 15, 0xff6c4600, true);
+        text(note, update, 16, INK, false);
+        references(note, question.optJSONArray("references"));
+        answer.addView(note, new LayoutParams(-1, -2));
     }
 
     // Zoom in the protected activity, without creating a separate window or exporting a file.
@@ -239,7 +304,8 @@ final class TipsStationView extends LinearLayout {
         LinearLayout content = card(0xffedf3fb);
         text(content, illustrated ? "Source notes" : "Additional notes from the PDF", 15, BLUE, true);
         text(content, notes, 17, BLUE, false);
-        expandable(answer, illustrated ? "Show source notes" : "More from the original PDF",
+        if (full) answer.addView(content, new LayoutParams(-1, -2));
+        else expandable(answer, illustrated ? "Show source notes" : "More from the original PDF",
                 illustrated ? "Hide source notes" : "Hide original notes", content);
     }
 
@@ -247,8 +313,10 @@ final class TipsStationView extends LinearLayout {
         String update = station.optString("clinicalUpdate").trim();
         String mnemonic = station.optString("mnemonic").trim();
         JSONArray tips = station.optJSONArray("examTips");
-        if (update.isEmpty() && mnemonic.isEmpty() && (tips == null || tips.length() == 0)) return;
-        if (!update.isEmpty()) {
+        JSONArray references = station.optJSONArray("references");
+        if (update.isEmpty() && mnemonic.isEmpty() && (tips == null || tips.length() == 0)
+                && (!full || references == null || references.length() == 0)) return;
+        if (!full && !update.isEmpty()) {
             TextView notice = text(answer,
                     "Clinical guidance has been updated. Review Clinical updates & exam tips before applying treatment.",
                     15, 0xff6c4600, true);
@@ -275,12 +343,12 @@ final class TipsStationView extends LinearLayout {
             text(content, mnemonic, 17, INK, false);
             text(content, "A recall aid; use the full clinical assessment and criteria.", 13, 0xff52656c, false);
         }
-        JSONArray references = station.optJSONArray("references");
         if (references != null && references.length() > 0) {
             text(content, "Sources for the learning notes", 14, BLUE, true);
             references(content, references);
         }
-        expandable(answer, "Clinical updates & exam tips", "Hide clinical updates & exam tips", content);
+        if (full) answer.addView(content, new LayoutParams(-1, -2));
+        else expandable(answer, "Clinical updates & exam tips", "Hide clinical updates & exam tips", content);
     }
 
     private LinearLayout card(int color) {
@@ -314,6 +382,7 @@ final class TipsStationView extends LinearLayout {
     private TextView text(LinearLayout parent, String value, int sp, int color, boolean bold) {
         TextView text = new TextView(getContext());
         text.setText(value); text.setTextSize(sp); text.setTextColor(color);
+        if (full) text.setLineSpacing(dp(3), 1);
         text.setPadding(0, dp(8), 0, dp(8));
         if (bold) text.setTypeface(null, Typeface.BOLD);
         text.setTextIsSelectable(true);
@@ -324,6 +393,7 @@ final class TipsStationView extends LinearLayout {
     private Button action(LinearLayout parent, String title, Runnable run) {
         Button button = new Button(getContext());
         button.setText(title); button.setAllCaps(false); button.setMinHeight(dp(48));
+        if (full) button.setSingleLine(false);
         button.setOnClickListener(view -> run.run());
         parent.addView(button, new LayoutParams(-1, -2));
         return button;
