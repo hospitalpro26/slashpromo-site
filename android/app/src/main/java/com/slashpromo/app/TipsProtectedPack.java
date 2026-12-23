@@ -17,21 +17,45 @@ import org.json.JSONObject;
 final class TipsProtectedPack {
     private static final String ROOT = "https://app.slashview.workers.dev/material/stations/";
     private static final TipsProtectedPack CHEST = new TipsProtectedPack(
-            ToacsCategory.TIPS_CHEST, R.raw.tipschest_metadata, "android-chest-1");
+            ToacsCategory.TIPS_CHEST, R.raw.tipschest_metadata, "android-chest-2", 2);
+    private static final TipsProtectedPack SKULL = new TipsProtectedPack(
+            ToacsCategory.TIPS_SKULL, R.raw.tipsskull_metadata, "android-skull-1");
+    private static final TipsProtectedPack SPINE = new TipsProtectedPack(
+            ToacsCategory.TIPS_SPINE, R.raw.tipsspine_metadata, "android-spine-1");
+    private static final TipsProtectedPack HAND = new TipsProtectedPack(
+            ToacsCategory.TIPS_HAND, R.raw.tipshand_metadata, "android-hand-1");
 
     final ToacsCategory category;
     private final int resource;
     private final String clientHeader;
+    private final int revision;
 
     TipsProtectedPack(ToacsCategory category, int resource, String clientHeader) {
+        this(category, resource, clientHeader, 1);
+    }
+
+    private TipsProtectedPack(ToacsCategory category, int resource, String clientHeader, int revision) {
         this.category = category;
         this.resource = resource;
         this.clientHeader = clientHeader;
+        this.revision = revision;
+    }
+
+    boolean updateAvailable(long installedRevision) {
+        return installedRevision > 0 && installedRevision < revision;
+    }
+
+    static boolean isXraySystem(String title) {
+        return CHEST.category.tipsTitle().equals(title) || SKULL.category.tipsTitle().equals(title)
+                || SPINE.category.tipsTitle().equals(title) || HAND.category.tipsTitle().equals(title);
     }
 
     static TipsProtectedPack forCategory(ToacsCategory category) {
         if (category == ToacsCategory.TIPS_ECG) return TipsEcgPack.DOWNLOAD;
         if (category == ToacsCategory.TIPS_CHEST) return CHEST;
+        if (category == ToacsCategory.TIPS_SKULL) return SKULL;
+        if (category == ToacsCategory.TIPS_SPINE) return SPINE;
+        if (category == ToacsCategory.TIPS_HAND) return HAND;
         return null;
     }
 
@@ -47,6 +71,7 @@ final class TipsProtectedPack {
             if (size <= 0 || size > 256L * 1024 * 1024
                     || !metadata.getString("archiveSha256").matches("[a-f0-9]{64}")
                     || !category.id.equals(manifest.getString("category"))
+                    || revision != manifest.getInt("version")
                     || category.bundledStationCount != manifest.getInt("stationCount"))
                 throw new IOException("Invalid exam download metadata");
             return metadata;
