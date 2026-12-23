@@ -42,7 +42,7 @@ public final class TipsActivity extends BookApprovalActivity {
         message("Download the original station pack to view this page.");
     }
     private TipsOriginalReader original;
-    private Bitmap scenarioBitmap;
+    private Bitmap scenarioBitmap, answerBitmap;
     private final Handler progress = new Handler(Looper.getMainLooper());
 
     @Override BookEdition book() { return BookEdition.TIPS; }
@@ -123,6 +123,10 @@ public final class TipsActivity extends BookApprovalActivity {
         refresh(); return false;
     }
 
+    private static String stationCount(int count) {
+        return count == 1 ? "1 station" : count + " stations";
+    }
+
     private void systems() {
         if (!allowed()) return;
         mode = "menu"; category = null; stationId = "";
@@ -143,7 +147,7 @@ public final class TipsActivity extends BookApprovalActivity {
                     : installed ? "Downloaded · available offline" : "Not downloaded";
             android.widget.LinearLayout card = OwnerUi.card(body);
             OwnerUi.text(card, item.tipsTitle(), 21, OwnerUi.INK, true);
-            OwnerUi.text(card, count + " stations · " + status, 15, OwnerUi.MUTED, false);
+            OwnerUi.text(card, stationCount(count) + " · " + status, 15, OwnerUi.MUTED, false);
             OwnerUi.button(card, installed ? "Open " + item.tipsTitle() : "Download " + item.tipsTitle(), true, () -> {
                 category = item; stationId = ""; if (installed) system(); else downloads();
             });
@@ -188,7 +192,7 @@ public final class TipsActivity extends BookApprovalActivity {
                 : "Manage this system’s download", update, this::downloads);
         try {
             JSONArray items = stations();
-            OwnerUi.text(body, items.length() + " stations · Answers stay hidden until revealed", 16, OwnerUi.INK, false);
+            OwnerUi.text(body, stationCount(items.length()) + " · Answers stay hidden until revealed", 16, OwnerUi.INK, false);
             review().menu(body,id->RecallReview.describe(items,id),focus->reviewStation(items,focus),this::showDialog);
             JSONObject first = items.getJSONObject(0);
             if (first.has("originalIndexPdf")) {
@@ -245,7 +249,7 @@ public final class TipsActivity extends BookApprovalActivity {
             RecallReview review=review();
             if(focus!=null && (item.optJSONArray("questions").optJSONObject(start)==null
                     || !focus.id().equals(RecallReview.prompt(item,start)))){system();return;}
-            body.addView(new TipsStationView(this, item, start, position -> {
+            TipsStationView reader = new TipsStationView(this, item, start, position -> {
                 question = position;
                 if(focus!=null)return;
                 JSONObject prompt = item.optJSONArray("questions").optJSONObject(position);
@@ -257,7 +261,21 @@ public final class TipsActivity extends BookApprovalActivity {
             },
                     number > 0 ? () -> station(number - 1, 0) : null,
                     number + 1 < items.length() ? () -> station(number + 1, 0) : null,
-                    scenarioBitmap,review,focus,next->reviewStation(items,next),this::system));
+                    scenarioBitmap,review,focus,next->reviewStation(items,next),this::system);
+            if (category == ToacsCategory.TIPS_INSTRUMENTS) {
+                int view = generation;
+                reader.setAnswerImageLoader(() -> {
+                    if (!canRead(view) || !ExamPolicy.allowed(this, "toacs-tips")) return null;
+                    if (answerBitmap == null) {
+                        try (InputStream in = new ToacsPackStore(this).openScenarioImage(
+                                ToacsCategory.TIPS_INSTRUMENTS, item.getString("answerImage"))) {
+                            answerBitmap = BitmapFactory.decodeStream(in);
+                        } catch (Exception unavailable) { return null; }
+                    }
+                    return answerBitmap;
+                });
+            }
+            body.addView(reader);
         } catch (Exception corrupt) {
             mode = "system"; screen(category.tipsTitle());
             message("This station could not be opened. Your saved progress is kept.");
@@ -285,7 +303,7 @@ public final class TipsActivity extends BookApprovalActivity {
         boolean update = installed && pack.updateAvailable(store.installedRevision(pack.category));
         OwnerUi.text(body, pack.category == ToacsCategory.TIPS_ECG
                 ? "28 ECG cases with original pages · Station 28 awaits a clearer tracing."
-                : pack.category.bundledStationCount + " stations with original pages and model answers.",
+                : stationCount(pack.category.bundledStationCount) + " with original pages and model answers.",
                 16, OwnerUi.INK, false);
         OwnerUi.text(body, "Keep this screen open while downloading. Exam approval is required to read offline.",
                 15, OwnerUi.MUTED, false);
@@ -425,5 +443,6 @@ public final class TipsActivity extends BookApprovalActivity {
         if (original != null) { original.dismiss(); original = null; }
         super.clearContent();
         if (scenarioBitmap != null) { scenarioBitmap.recycle(); scenarioBitmap = null; }
+        if (answerBitmap != null) { answerBitmap.recycle(); answerBitmap = null; }
     }
 }

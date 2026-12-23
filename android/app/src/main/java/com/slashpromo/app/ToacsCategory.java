@@ -30,6 +30,7 @@ enum ToacsCategory {
     TIPS_SPINE("tipsspine", "TOACS at Your Tips · Spine X-rays", 2),
     TIPS_HAND("tipshand", "TOACS at Your Tips · Hand X-rays", 4),
     TIPS_SCAN("tipsscan", "TOACS at Your Tips · CT Scan", 13),
+    TIPS_INSTRUMENTS("tipsinstruments", "TOACS at Your Tips · Instruments", 12),
     NEPHRO("nephrology", "Nephrology", 6),
     TOX("toxicology", "Toxicology", 13),
     INFECTIOUS("infectious", "Infectious Diseases", 6),

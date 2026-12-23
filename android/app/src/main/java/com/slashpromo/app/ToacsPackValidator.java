@@ -60,18 +60,28 @@ final class ToacsPackValidator {
                 if (station.has("scenarioImage")) {
                     String image = station.getString("scenarioImage");
                     if (!category.acceptsScenarioImage(image)) throw new IOException("Invalid scenario image");
-                    File imageFile = verifiedFile(directory, image, hashes);
-                    android.graphics.BitmapFactory.Options dimensions = new android.graphics.BitmapFactory.Options();
-                    dimensions.inJustDecodeBounds = true;
-                    android.graphics.BitmapFactory.decodeFile(imageFile.getPath(), dimensions);
-                    if (dimensions.outWidth <= 0 || dimensions.outHeight <= 0
-                            || (long) dimensions.outWidth * dimensions.outHeight > 16_000_000L)
-                        throw new IOException("Invalid or oversized scenario image");
+                    validateTipsImage(verifiedFile(directory, image, hashes), category);
                     required.add(image);
                     if (station.optString("scenarioImageCaption").trim().isEmpty())
                         throw new IOException("Missing scenario image caption");
                 }
                 JSONArray questions = station.getJSONArray("questions");
+                if (category == ToacsCategory.TIPS_INSTRUMENTS) {
+                    String diagram = station.getString("answerImage");
+                    if (!category.acceptsScenarioImage(diagram)
+                            || !diagram.matches("tipsinstruments/parts-[0-9]+[.]jpg")
+                            || diagram.equals(station.getString("scenarioImage"))
+                            || !(station.opt("answerImageCaption") instanceof String)
+                            || station.getString("answerImageCaption").trim().isEmpty()
+                            || !Integer.valueOf(2).equals(station.opt("answerImageQuestion"))
+                            || questions.length() < 2)
+                        throw new IOException("Invalid instrument diagram");
+                    validateTipsImage(verifiedFile(directory, diagram, hashes), category);
+                    required.add(diagram);
+                } else if (station.has("answerImage") || station.has("answerImageCaption")
+                        || station.has("answerImageQuestion")) {
+                    throw new IOException("Unexpected answer image");
+                }
                 for (int q = 0; q < questions.length(); q++) {
                     JSONObject question = questions.getJSONObject(q);
                     if (question.getString("question").trim().isEmpty()
@@ -215,6 +225,17 @@ final class ToacsPackValidator {
             }
         }
         if (hashes.length() != required.size()) throw new IOException("Unexpected manifest entries");
+    }
+
+    private static void validateTipsImage(File file, ToacsCategory category) throws IOException {
+        BitmapFactory.Options options = new BitmapFactory.Options();
+        options.inJustDecodeBounds = true;
+        BitmapFactory.decodeFile(file.getPath(), options);
+        if (options.outWidth <= 0 || options.outHeight <= 0
+                || (long) options.outWidth * options.outHeight > 16_000_000L
+                || (category == ToacsCategory.TIPS_INSTRUMENTS
+                    && (options.outWidth > 1600 || options.outHeight > 1900)))
+            throw new IOException("Invalid or oversized station image");
     }
 
     private static void validateTipsEnrichment(JSONObject station) throws Exception {
