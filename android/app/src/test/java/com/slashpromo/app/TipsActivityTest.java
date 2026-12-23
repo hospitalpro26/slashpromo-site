@@ -99,9 +99,30 @@ public class TipsActivityTest {
             ToacsCategory.TIPS_NEPHROLOGY,new ToacsCatalog(activity).entry(ToacsCategory.TIPS_NEPHROLOGY),false));
         assertTrue(new ToacsPackStore(activity).hasInstalledFiles(ToacsCategory.TIPS_NEPHROLOGY));
     }
+    @Test public void fullBookNavigationIsOfflineAndIndependentOfExamPractice() throws Exception {
+        grant();open(null);fixture(6);system();
+        text(root(), TipsStationView.FULL_STATION).performClick();
+        for (int n=1; n<=3; n++) {
+            assertNotNull(text(root(), "Synthetic question " + n + "?"));
+            assertNotNull(text(root(), "Synthetic answer " + n));
+        }
+        assertNull(text(root(), "Reveal answer"));
+        text(root(), "Next station").performClick();
+        assertNotNull(text(root(), "Nephrology · Station 2 of 6"));
+        assertNotNull(text(root(), "Synthetic answer 3"));
+        text(root(), "Exam practice").performClick();
+        assertNull(text(root(), "Synthetic answer 1"));
+        text(root(), "Reveal answer").performClick();
+        text(root(), TipsStationView.FULL_STATION).performClick();
+        assertNotNull(text(root(), "Synthetic answer 3"));
+        text(root(), "Return to exam practice").performClick();
+        assertNotNull(text(root(), "Synthetic answer 1"));
+        assertNull(text(root(), "Synthetic answer 3"));
+        assertEquals(0,Transport.requests);
+    }
     @Test public void approvedOfflineNavigationHidesAnswersAndRestoresQuestionWithoutAnotherCode() throws Exception {
         grant();open(null);fixture(6);system();
-        assertNotNull(text(root(),"6 stations · Answers stay hidden until revealed"));
+        assertNotNull(text(root(),"6 stations · Open a station to read all questions and answers. Exam practice hides answers."));
         text(root(),"Exam practice").performClick();
         assertFalse(text(root(),"Previous station").isEnabled());
         text(root(),"Reveal answer").performClick();text(root(),"Next question").performClick();
@@ -157,7 +178,7 @@ public class TipsActivityTest {
         assertThrows(java.io.IOException.class, () -> new ToacsDownloadController(activity)
                 .enqueueSelected(activity, selected, new ToacsCatalog(activity).entry(selected), false));
         grant(); activity.refresh();
-        assertNotNull(text(root(), "12 stations · Answers stay hidden until revealed"));
+        assertNotNull(text(root(), "12 stations · Open a station to read all questions and answers. Exam practice hides answers."));
         text(root(), "Exam practice").performClick();
         ToacsPackStore store = new ToacsPackStore(activity);
         int totalPages = 0;
