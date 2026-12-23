@@ -78,23 +78,37 @@ public class TipsLibraryNavigationTest {
             assertSame(TipsEcgPack.DOWNLOAD,TipsProtectedPack.forCategory(ToacsCategory.TIPS_ECG));
             assertNull(TipsProtectedPack.forCategory(ToacsCategory.XRAY));
             assertNull(TipsProtectedPack.forCategory(ToacsCategory.TIPS_NEPHROLOGY));
-            var chest=ToacsCategory.TIPS_CHEST;
-            system.invoke(activity,chest);
-            opened=Shadows.shadowOf(activity).getNextStartedActivity();
-            assertEquals(TipsActivity.class.getName(),opened.getComponent().getClassName());
-            assertEquals("tipschest",opened.getStringExtra("tips.section"));
-            assertEquals("toacs-tips",chest.examSection());
-            assertEquals("Chest X-rays",chest.tipsTitle());
-            assertEquals(8,chest.bundledStationCount);
-            assertNull(new ToacsCatalog(activity).entry(chest));
-            assertFalse(chest.acceptsScenarioImage("tipsecg/trace-01.jpg"));
-            assertFalse(chest.acceptsOriginalPdf("tipschest/../station-01.pdf"));
-            var download=TipsProtectedPack.forCategory(chest);
-            assertSame(chest,download.category);
-            var chestManifest=download.metadata(activity).getJSONObject("manifest");
-            assertEquals("tipschest",chestManifest.getString("category"));
-            assertEquals(8,chestManifest.getInt("stationCount"));
-            assertTrue(chestManifest.getJSONObject("sha256").has(chest.stationFileName()));
+            var films=new ToacsCategory[]{ToacsCategory.TIPS_CHEST,ToacsCategory.TIPS_SKULL,
+                    ToacsCategory.TIPS_SPINE,ToacsCategory.TIPS_HAND};
+            String[] ids={"tipschest","tipsskull","tipsspine","tipshand"};
+            String[] labels={"Chest X-rays","Skull X-rays","Spine X-rays","Hand X-rays"};
+            int[] counts={10,5,2,4};
+            for (int i=0;i<films.length;i++) {
+                var film=films[i];
+                system.invoke(activity,film);
+                opened=Shadows.shadowOf(activity).getNextStartedActivity();
+                assertEquals(TipsActivity.class.getName(),opened.getComponent().getClassName());
+                assertEquals(ids[i],opened.getStringExtra("tips.section"));
+                assertEquals("toacs-tips",film.examSection());
+                assertEquals(labels[i],film.tipsTitle());
+                assertTrue(TipsProtectedPack.isXraySystem(labels[i]));
+                assertEquals(counts[i],film.bundledStationCount);
+                assertNull(new ToacsCatalog(activity).entry(film));
+                assertFalse(film.acceptsScenarioImage("tipsecg/trace-01.jpg"));
+                assertFalse(film.acceptsOriginalPdf(ids[i]+"/../station-01.pdf"));
+                var download=TipsProtectedPack.forCategory(film);
+                assertSame(film,download.category);
+                var manifest=download.metadata(activity).getJSONObject("manifest");
+                assertEquals(ids[i],manifest.getString("category"));
+                assertEquals(counts[i],manifest.getInt("stationCount"));
+                assertEquals(i==0 ? 2 : 1,manifest.getInt("version"));
+                assertTrue(manifest.getJSONObject("sha256").has(film.stationFileName()));
+                assertFalse(download.updateAvailable(0));
+                assertEquals(i==0,download.updateAvailable(1));
+                assertFalse(download.updateAvailable(2));
+                assertFalse(download.updateAvailable(3));
+            }
+            assertFalse(TipsProtectedPack.isXraySystem("ECG"));
             assertEquals("7,12",preferences.getString("study.legacy.bookmarks",""));
         } finally {controller.pause().stop().destroy();}
     }

@@ -137,12 +137,18 @@ public final class TipsActivity extends BookApprovalActivity {
             ToacsCatalog.Entry entry = catalog.entry(item);
             boolean installed = store.hasInstalledFiles(item);
             int count = installed ? store.installedStationCount(item) : entry == null ? item.bundledStationCount : entry.manifest.optInt("stationCount");
-            String status = installed ? "Downloaded · available offline" : "Not downloaded";
+            TipsProtectedPack pack = TipsProtectedPack.forCategory(item);
+            boolean update = installed && pack != null && pack.updateAvailable(store.installedRevision(item));
+            String status = update ? "Offline · update available"
+                    : installed ? "Downloaded · available offline" : "Not downloaded";
             android.widget.LinearLayout card = OwnerUi.card(body);
             OwnerUi.text(card, item.tipsTitle(), 21, OwnerUi.INK, true);
             OwnerUi.text(card, count + " stations · " + status, 15, OwnerUi.MUTED, false);
             OwnerUi.button(card, installed ? "Open " + item.tipsTitle() : "Download " + item.tipsTitle(), true, () -> {
                 category = item; stationId = ""; if (installed) system(); else downloads();
+            });
+            if (update) OwnerUi.button(card, "Update to " + item.bundledStationCount + " stations", false, () -> {
+                category = item; stationId = ""; downloads();
             });
         }
     }
@@ -170,12 +176,16 @@ public final class TipsActivity extends BookApprovalActivity {
 
     private void system() {
         if (!allowed()) return;
-        if (!new ToacsPackStore(this).hasInstalledFiles(category)) { downloads(); return; }
+        ToacsPackStore store = new ToacsPackStore(this);
+        if (!store.hasInstalledFiles(category)) { downloads(); return; }
         mode = "system"; stationId = "";
         screen(category.tipsTitle() + " · TOACS at Your Tips");
         TipsQuizBank.Set set=TipsQuizBank.Set.forCategory(category);
         if (set!=null && ExamPolicy.allowed(this,"tips-mcqs")) OwnerUi.button(body, "MCQs · " + category.tipsTitle(), true, () -> quiz.select(set));
-        OwnerUi.button(body, "Manage this system’s download", false, this::downloads);
+        TipsProtectedPack pack = TipsProtectedPack.forCategory(category);
+        boolean update = pack != null && pack.updateAvailable(store.installedRevision(category));
+        OwnerUi.button(body, update ? "Update to " + category.bundledStationCount + " stations"
+                : "Manage this system’s download", update, this::downloads);
         try {
             JSONArray items = stations();
             OwnerUi.text(body, items.length() + " stations · Answers stay hidden until revealed", 16, OwnerUi.INK, false);
@@ -270,10 +280,12 @@ public final class TipsActivity extends BookApprovalActivity {
     }
 
     private void protectedDownload(int view, TipsProtectedPack pack) {
-        boolean installed = new ToacsPackStore(this).hasInstalledFiles(pack.category);
+        ToacsPackStore store = new ToacsPackStore(this);
+        boolean installed = store.hasInstalledFiles(pack.category);
+        boolean update = installed && pack.updateAvailable(store.installedRevision(pack.category));
         OwnerUi.text(body, pack.category == ToacsCategory.TIPS_ECG
                 ? "28 ECG cases with original pages · Station 28 awaits a clearer tracing."
-                : "8 chest X-ray cases with original pages · Station 3 has a blurred source image.",
+                : pack.category.bundledStationCount + " stations with original pages and model answers.",
                 16, OwnerUi.INK, false);
         OwnerUi.text(body, "Keep this screen open while downloading. Exam approval is required to read offline.",
                 15, OwnerUi.MUTED, false);
@@ -285,14 +297,18 @@ public final class TipsActivity extends BookApprovalActivity {
             message("Download information unavailable. Please check for an app update.");
             return;
         }
-        TextView state = OwnerUi.text(body, installed ? "Available offline" : "Download size · " + size,
+        if (update) OwnerUi.text(body, "Update to see the latest stations. Your current pack remains available until the new download is verified.",
+                15, OwnerUi.INK, false);
+        TextView state = OwnerUi.text(body, update ? "Update size · " + size
+                : installed ? "Available offline" : "Download size · " + size,
                 16, OwnerUi.TEAL, true);
         ProgressBar bar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
         bar.setMax(100);
         bar.setVisibility(View.GONE);
         body.addView(bar);
         if (installed) OwnerUi.button(body, "Open stations", true, this::system);
-        Button action = OwnerUi.button(body, installed ? "Repair download" : "Download and install", true, () -> {});
+        Button action = OwnerUi.button(body, update ? "Download update"
+                : installed ? "Repair download" : "Download and install", true, () -> {});
         action.setOnClickListener(v -> {
             if (!canRead(view) || !TipsAccess.approved(this)) { refresh(); return; }
             final String token = approvedSession, account = approvedAccount;

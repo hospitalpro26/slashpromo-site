@@ -1,0 +1,21 @@
+{
+  "archiveBytes": 1484044,
+  "archiveSha256": "fe2850a6ab869d0152508db019a1c50e409e5243b74d4ecd2de4fc7ae7e133d8",
+  "manifest": {
+    "schemaVersion": 1,
+    "category": "tipshand",
+    "version": 1,
+    "stationCount": 4,
+    "sha256": {
+      "toacs-tipshand.json": "e5d7daef4119edacde0aa7516f838ed14aee5c814c176f28b66f9537725362cc",
+      "tipshand/film-01.jpg": "371d1a282689823c4270323a31adc44be7e52573a82da752ea74b6a6a590a05c",
+      "tipshand/film-02.jpg": "45f05138b7a7627475966fc2c86a9d8d2cfb79d93b10f10d9ce7a83d3665d86d",
+      "tipshand/film-03.jpg": "f06c0d2f493db194d3b087514924d4c8d39aeeaee36e4b7536940c224eb1f559",
+      "tipshand/film-04.jpg": "2d0c688ba811bd156e26d07c736626cb2575636a7e693a84a4dee8e513380b2e",
+      "tipshand/station-01.pdf": "461515de07688c12266f41f72cd123ba1fc8786e328017c48c742c9e19102168",
+      "tipshand/station-02.pdf": "939b4640b216f643b18bae0fae6430aa4c49a34a5c0c22c43f4d94c0757d16b0",
+      "tipshand/station-03.pdf": "1a661bed5f650ed5307a21326567696ae6f3a8ac388f1783369a1233b12d1c30",
+      "tipshand/station-04.pdf": "ebc58357a5203793b16d7e1bb4f15e3113ca53e394be108989a508e00d7956b3"
+    }
+  }
+}
