@@ -17,7 +17,7 @@ import java.util.function.Supplier;
 
 /** Exam practice reveals one prompt at a time. Full reading never calls progress or recall callbacks. */
 final class TipsStationView extends LinearLayout {
-    static final String FULL_STATION = "Full station · questions and answers";
+    static final String FULL_STATION = "Full station · reveal each answer";
     private static final int INK = 0xff0a2637, RED = 0xffb42318, BLUE = 0xff144ba1;
     private final JSONObject station;
     private final boolean illustrated, full;
@@ -121,12 +121,6 @@ final class TipsStationView extends LinearLayout {
             zoomImage(scenarioArea, scenarioImage, caption, "Tap the picture to enlarge.");
             text(scenarioArea, caption, 14, INK, false);
         }
-        JSONArray findings = station.optJSONArray("findings");
-        if (findings != null && findings.length() > 0) {
-            text(scenarioArea, "Findings", 17, INK, true);
-            for (int i = 0; i < findings.length(); i++)
-                text(scenarioArea, findings.optString(i), 17, INK, false);
-        }
         if (questions == null || questions.length() == 0) {
             text(questionArea, "This station has no questions. Please repair its download.", 17, INK, false);
             return;
@@ -138,15 +132,44 @@ final class TipsStationView extends LinearLayout {
             if (!additional.trim().isEmpty() && !additional.equals(scenario))
                 text(questionArea, additional, 18, INK, false);
             text(questionArea, prompt.optString("question"), 20, RED, true);
-            text(questionArea, "Answer from the PDF", 14, BLUE, true);
-            text(questionArea, prompt.optString("answer"), 18, BLUE, false);
-            questionUpdate(questionArea, prompt);
+            answerToggle(prompt, i + 1);
         }
-        sourceNotes(questionArea);
+        // Supplementary findings, notes and updates can give away the diagnosis.
+        LinearLayout notes = new LinearLayout(getContext());
+        notes.setOrientation(VERTICAL);
+        JSONArray findings = station.optJSONArray("findings");
+        if (findings != null && findings.length() > 0) {
+            text(notes, "Findings", 17, INK, true);
+            for (int i = 0; i < findings.length(); i++) text(notes, findings.optString(i), 17, INK, false);
+        }
+        sourceNotes(notes);
         String source = station.optString("sourceNote").trim();
-        if (!source.isEmpty()) text(questionArea, source, 14, 0xff52656c, false);
-        learningNotes(questionArea);
+        if (!source.isEmpty()) text(notes, source, 14, 0xff52656c, false);
+        learningNotes(notes);
+        if (notes.getChildCount() > 0)
+            expandable(questionArea, "Show notes and tips · may reveal answers", "Hide notes and tips", notes);
         stationNavigation(this);
+    }
+
+    private void answerToggle(JSONObject prompt, int number) {
+        LinearLayout answer = new LinearLayout(getContext());
+        answer.setOrientation(VERTICAL);
+        answer.setVisibility(GONE);
+        Button toggle = action(questionArea, "Reveal answer", () -> {});
+        toggle.setContentDescription("Reveal answer for question " + number);
+        questionArea.addView(answer, new LayoutParams(-1, -2));
+        toggle.setOnClickListener(v -> {
+            if (answer.getChildCount() == 0) {
+                text(answer, "Answer from the PDF", 14, BLUE, true);
+                text(answer, prompt.optString("answer"), 18, BLUE, false);
+                questionUpdate(answer, prompt);
+            }
+            boolean reveal = answer.getVisibility() != VISIBLE;
+            answer.setVisibility(reveal ? VISIBLE : GONE);
+            String label = reveal ? "Hide answer" : "Reveal answer";
+            toggle.setText(label);
+            toggle.setContentDescription(label + " for question " + number);
+        });
     }
 
     void addStudyPages(Runnable showStudy) {

@@ -165,9 +165,17 @@ public final class TipsActivity extends BookApprovalActivity {
             android.widget.LinearLayout card = OwnerUi.card(body);
             OwnerUi.text(card, item.tipsTitle(), 21, OwnerUi.INK, true);
             OwnerUi.text(card, stationCount(count) + " · " + status, 15, OwnerUi.MUTED, false);
-            OwnerUi.button(card, installed ? "Open " + item.tipsTitle() : "Download " + item.tipsTitle(), true, () -> {
+            boolean full = TipsStationView.supportsFullStation(item);
+            if (full) OwnerUi.text(card, "All stations, answers and original pages in one offline download.",
+                    14, OwnerUi.MUTED, false);
+            Button open = OwnerUi.button(card, installed ? "Open " + item.tipsTitle()
+                    : full ? "Download entire system for offline use" : "Download " + item.tipsTitle(), true, () -> {
                 category = item; stationId = ""; if (installed) system(); else downloads();
             });
+            if (full && !installed) {
+                open.setSingleLine(false);
+                open.setContentDescription("Download all " + item.tipsTitle() + " stations for offline use");
+            }
             if (update) OwnerUi.button(card, pack.updateLabel(count), false, () -> {
                 category = item; stationId = ""; downloads();
             });
@@ -211,7 +219,7 @@ public final class TipsActivity extends BookApprovalActivity {
             JSONArray items = stations();
             boolean full = TipsStationView.supportsFullStation(category);
             OwnerUi.text(body, stationCount(items.length()) + (full
-                    ? " · Open a station to read all questions and answers. Exam practice hides answers."
+                    ? " · Available offline. Tap Reveal answer under each question."
                     : " · Answers stay hidden until revealed"), 16, OwnerUi.INK, false);
             review().menu(body,id->RecallReview.describe(items,id),focus->reviewStation(items,focus),this::showDialog);
             JSONObject first = items.getJSONObject(0);
@@ -475,7 +483,10 @@ public final class TipsActivity extends BookApprovalActivity {
         ToacsCatalog.Entry entry = catalog.entry(selected);
         ToacsPackStore store = new ToacsPackStore(this);
         ToacsDownloadController transfers = new ToacsDownloadController(this);
-        OwnerUi.text(body, "Download this system separately. Exam practice and original print are included. Existing downloads and bookmarks are kept during an update.", 16, OwnerUi.INK, false);
+        boolean full = TipsStationView.supportsFullStation(selected);
+        OwnerUi.text(body, full
+                ? "One download saves every station, question, answer, image and original page in this system. You can study offline while your exam approval is valid."
+                : "Download this system separately. Exam practice and original print are included. Existing downloads and bookmarks are kept during an update.", 16, OwnerUi.INK, false);
         Button check = OwnerUi.button(body, "Check for new stations", false, () -> {
             checkCatalog(view);
         });
@@ -486,12 +497,14 @@ public final class TipsActivity extends BookApprovalActivity {
         ProgressBar bar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
         bar.setMax(100); body.addView(bar);
         Button read = OwnerUi.button(body, "Open stations", true, this::system);
-        Button start = OwnerUi.button(body, store.hasInstalledFiles(selected) ? "Update or repair download" : "Download and install", true, () -> {
+        String downloadLabel = full ? "Download entire system for offline use" : "Download and install";
+        Button start = OwnerUi.button(body, store.hasInstalledFiles(selected) ? "Update or repair download" : downloadLabel, true, () -> {
             if (!allowed()) return;
             if (!TipsAccess.approved(this)) { message("Offline approval could not be saved. Reconnect and check approval before downloading."); return; }
             if (BulkStudyService.start(this, Collections.singletonMap(selected, entry), true)) downloads();
             else message("Android could not queue this download. Please retry.");
         });
+        if (full) start.setSingleLine(false);
         Button stop = OwnerUi.button(body, "Stop download", false, () -> {
             if (!allowed()) return;
             BulkStudyService.forget(this, selected, null);
@@ -514,9 +527,9 @@ public final class TipsActivity extends BookApprovalActivity {
                 bar.setIndeterminate(false); bar.setProgress(percent);
                 state.setText(percent == 100 ? "Verifying and installing…" : "Downloading · " + percent + "%");
             } else if (active) { bar.setIndeterminate(true); state.setText("Queued · Download continues in the background"); }
-            else if (p.status == DownloadManager.STATUS_FAILED) state.setText("Download interrupted. Tap Update or repair download to retry.");
+            else if (p.status == DownloadManager.STATUS_FAILED) state.setText("Download interrupted. Tap " + start.getText() + " to retry.");
             else state.setText(current ? "Downloaded · 100% · Available offline" : installed
-                    ? "An update is available · Existing stations remain available offline" : "Not downloaded · Tap Download and install");
+                    ? "An update is available · Existing stations remain available offline" : "Not downloaded · Tap " + downloadLabel);
             if (active) progress.postDelayed(this, 600);
         }});
     }

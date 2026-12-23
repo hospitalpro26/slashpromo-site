@@ -100,21 +100,35 @@ public class TipsActivityTest {
         assertTrue(new ToacsPackStore(activity).hasInstalledFiles(ToacsCategory.TIPS_NEPHROLOGY));
     }
     @Test public void fullBookNavigationIsOfflineAndIndependentOfExamPractice() throws Exception {
-        grant();open(null);fixture(6);system();
+        grant();open(null);
+        assertNotNull(text(root(), "Download entire system for offline use"));
+        fixture(6);system();
         text(root(), TipsStationView.FULL_STATION).performClick();
         for (int n=1; n<=3; n++) {
             assertNotNull(text(root(), "Synthetic question " + n + "?"));
-            assertNotNull(text(root(), "Synthetic answer " + n));
+            assertNull(text(root(), "Synthetic answer " + n));
         }
-        assertNull(text(root(), "Reveal answer"));
+        text(root(), "Reveal answer").performClick();
+        assertNotNull(text(root(), "Synthetic answer 1"));
+        assertNull(text(root(), "Synthetic answer 2"));
+        text(root(), "Reveal answer").performClick();
+        assertNotNull(text(root(), "Synthetic answer 2"));
+        text(root(), "Hide answer").performClick();
+        assertNull(text(root(), "Synthetic answer 1"));
+        assertNotNull(text(root(), "Synthetic answer 2"));
         text(root(), "Next station").performClick();
         assertNotNull(text(root(), "Nephrology · Station 2 of 6"));
-        assertNotNull(text(root(), "Synthetic answer 3"));
+        assertNull(text(root(), "Synthetic answer 2"));
+        text(root(), "Previous station").performClick();
+        assertNull(text(root(), "Synthetic answer 2"));
+        assertFalse(activity.getSharedPreferences("LibraryActivity",0).contains(TipsActivity.RESUME+"id"));
         text(root(), "Exam practice").performClick();
         assertNull(text(root(), "Synthetic answer 1"));
         text(root(), "Reveal answer").performClick();
         text(root(), TipsStationView.FULL_STATION).performClick();
-        assertNotNull(text(root(), "Synthetic answer 3"));
+        assertNull(text(root(), "Synthetic answer 1"));
+        assertNotNull(text(root(), "Synthetic question 3?"));
+        assertNull(text(root(), "Synthetic answer 3"));
         text(root(), "Return to exam practice").performClick();
         assertNotNull(text(root(), "Synthetic answer 1"));
         assertNull(text(root(), "Synthetic answer 3"));
@@ -122,7 +136,7 @@ public class TipsActivityTest {
     }
     @Test public void approvedOfflineNavigationHidesAnswersAndRestoresQuestionWithoutAnotherCode() throws Exception {
         grant();open(null);fixture(6);system();
-        assertNotNull(text(root(),"6 stations · Open a station to read all questions and answers. Exam practice hides answers."));
+        assertNotNull(text(root(),"6 stations · Available offline. Tap Reveal answer under each question."));
         text(root(),"Exam practice").performClick();
         assertFalse(text(root(),"Previous station").isEnabled());
         text(root(),"Reveal answer").performClick();text(root(),"Next question").performClick();
@@ -178,7 +192,7 @@ public class TipsActivityTest {
         assertThrows(java.io.IOException.class, () -> new ToacsDownloadController(activity)
                 .enqueueSelected(activity, selected, new ToacsCatalog(activity).entry(selected), false));
         grant(); activity.refresh();
-        assertNotNull(text(root(), "12 stations · Open a station to read all questions and answers. Exam practice hides answers."));
+        assertNotNull(text(root(), "12 stations · Available offline. Tap Reveal answer under each question."));
         text(root(), "Exam practice").performClick();
         ToacsPackStore store = new ToacsPackStore(activity);
         int totalPages = 0;

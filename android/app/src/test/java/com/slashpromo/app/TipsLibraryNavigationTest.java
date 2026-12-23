@@ -28,7 +28,8 @@ public class TipsLibraryNavigationTest {
         if ((includeText || v instanceof android.widget.Button)
                 && v instanceof android.widget.TextView && value.contentEquals(((android.widget.TextView)v).getText()))
             return v;
-        if (v instanceof android.widget.ImageView && value.equals(v.getContentDescription())) return v;
+        if ((v instanceof android.widget.ImageView || v instanceof android.widget.Button)
+                && value.equals(v.getContentDescription())) return v;
         if (v instanceof ViewGroup group) {
             for (int i=0; i<group.getChildCount(); i++) {
                 View found = find(group.getChildAt(i), value, includeText);
@@ -38,7 +39,7 @@ public class TipsLibraryNavigationTest {
         return null;
     }
 
-    @Test public void fullStationShowsEveryAnswerAndContinuationWithoutRevealingOrAdvancing() throws Exception {
+    @Test public void fullStationRevealsEachEntireAnswerIndependentlyAndGatesNotes() throws Exception {
         var context = org.robolectric.RuntimeEnvironment.getApplication();
         String treatment = "Management\n" + "Follow-up instructions on the first page.\n".repeat(45)
                 + "Pharmacological treatment\nContinuation from the second page.\nLast treatment line.";
@@ -55,6 +56,8 @@ public class TipsLibraryNavigationTest {
             if (!supported) continue;
             var item = new org.json.JSONObject().put("system",category.tipsTitle())
                     .put("scenario","Full patient history").put("questions",questions)
+                    .put("findings",new org.json.JSONArray().put("Finding from the solution"))
+                    .put("sourceNote","Original source note")
                     .put("sourceNotes","Additional notes from page two")
                     .put("scenarioImageCaption","Case illustration")
                     .put("clinicalUpdate","Separate station update")
@@ -68,15 +71,41 @@ public class TipsLibraryNavigationTest {
             page.measure(View.MeasureSpec.makeMeasureSpec(320,View.MeasureSpec.EXACTLY),
                     View.MeasureSpec.makeMeasureSpec(0,View.MeasureSpec.UNSPECIFIED));
             for (String expected : new String[]{"Full patient history","Case illustration","Diagnosis?",
-                    "Diagnostic answer","Investigations?","All investigations","Treatment?",treatment,
-                    "Additional notes from page two","Separate treatment update","Separate station update",
-                    "• Learning point","Memory prompt","https://example.org/clinical","https://example.org/source"})
+                    "Investigations?","Treatment?"})
                 assertNotNull(category.id + " missing " + expected,find(page,expected,true));
             assertNotNull(find(page,"Case illustration"));
+            String[] notes = {"Original source note","Finding from the solution","Additional notes from page two",
+                    "Separate station update","• Learning point","Memory prompt","https://example.org/source"};
+            for (String hidden : notes) assertNull(find(page,hidden,true));
+            for (String hidden : new String[]{"Diagnostic answer","All investigations",treatment,
+                    "Separate treatment update","https://example.org/clinical"})
+                assertNull(find(page,hidden,true));
+            find(page,"Reveal answer for question 3").performClick();
+            assertNull(find(page,"Diagnostic answer",true));
+            assertNull(find(page,"All investigations",true));
+            assertNotNull(find(page,"Separate treatment update",true));
+            assertNotNull(find(page,"https://example.org/clinical",true));
+            for (String hidden : notes) assertNull(find(page,hidden,true));
             var answer = (android.widget.TextView)find(page,treatment,true);
             assertNull(answer.getEllipsize());
             assertTrue(answer.getMaxLines() < 0 || answer.getMaxLines() == Integer.MAX_VALUE);
+            find(page,"Reveal answer for question 1").performClick();
+            find(page,"Reveal answer for question 2").performClick();
+            assertNotNull(find(page,"Diagnostic answer",true));
+            assertNotNull(find(page,"All investigations",true));
+            assertNotNull(find(page,treatment,true));
             assertNull(find(page,"Reveal answer"));
+            find(page,"Hide answer for question 3").performClick();
+            assertNull(find(page,treatment,true));
+            assertNull(find(page,"Separate treatment update",true));
+            assertNotNull(find(page,"All investigations",true));
+            find(page,"Show notes and tips · may reveal answers").performClick();
+            for (String shown : notes) assertNotNull(find(page,shown,true));
+            assertNull(find(page,treatment,true));
+            find(page,"Hide notes and tips").performClick();
+            for (String hidden : notes) assertNull(find(page,hidden,true));
+            find(page,"Reveal answer for question 3").performClick();
+            assertSame(answer,find(page,treatment,true));
             assertNull(find(page,"Finish station"));
             assertArrayEquals(new int[]{0,0,0}, events);
             find(page,"Original print · includes answers").performClick();
