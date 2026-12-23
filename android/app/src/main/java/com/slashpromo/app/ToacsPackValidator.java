@@ -23,6 +23,7 @@ final class ToacsPackValidator {
     static void validate(File directory, ToacsCategory category, JSONObject trustedManifest) throws Exception {
         if (!category.id.equals(trustedManifest.getString("category"))
                 || trustedManifest.getInt("schemaVersion") != 1
+                || !category.acceptsRevision(trustedManifest.getLong("version"))
                 || trustedManifest.getLong("version") < 1) throw new IOException("Invalid pack metadata");
         int expected = trustedManifest.getInt("stationCount");
         if (expected < 1 || expected > 1000) throw new IOException("Invalid station count");
@@ -69,7 +70,15 @@ final class ToacsPackValidator {
                 TipsProtectedPack pack = TipsProtectedPack.forCategory(category);
                 boolean illustrated = TipsProtectedPack.illustrated(category)
                         && !pack.updateAvailable(trustedManifest.getLong("version"));
-                if (illustrated) {
+                if (category == ToacsCategory.TIPS_INSTRUMENTS) {
+                    String suffix = String.format(java.util.Locale.ROOT, "%02d", i + 1);
+                    if (!id.equals(category.id + "-" + suffix) || !category.tipsTitle().equals(station.getString("system"))
+                            || !station.getString("originalPdf").equals(category.id + "/station-" + suffix + ".pdf")
+                            || station.has("studyPdf") || station.has("studyPageCount")
+                            || (i == 0 && !station.getString("originalIndexPdf").equals(category.id + "/index.pdf")))
+                        throw new IOException("Invalid instrument book pages");
+                    validateDiagram(directory, category, station, suffix, hashes, required);
+                } else if (illustrated) {
                     validateIllustratedStation(directory, category, station, i, hashes, required);
                 } else if (station.has("answerImage") || station.has("answerImageCaption")
                         || station.has("answerImageQuestion")) {
@@ -192,8 +201,20 @@ final class ToacsPackValidator {
     private static void validateIllustratedStation(File directory, ToacsCategory category,
             JSONObject station, int index, JSONObject hashes, Set<String> required) throws Exception {
         String suffix = String.format(java.util.Locale.ROOT, "%02d", index + 1);
-        String diagram = station.getString("answerImage");
+        validateDiagram(directory, category, station, suffix, hashes, required);
         String study = station.getString("studyPdf");
+        int count = station.getInt("studyPageCount");
+        if (!study.equals(category.id + "/study-" + suffix + ".pdf") || count < 1 || count > 20
+                || station.has("originalPdf") || station.has("originalPages")
+                || station.has("originalIndexPdf") || station.has("originalIndexPages"))
+            throw new IOException("Invalid illustrated study pages");
+        validateOriginalPdf(verifiedFile(directory, study, hashes), count);
+        required.add(study);
+    }
+
+    private static void validateDiagram(File directory, ToacsCategory category, JSONObject station,
+            String suffix, JSONObject hashes, Set<String> required) throws Exception {
+        String diagram = station.getString("answerImage");
         Object question = station.opt("answerImageQuestion");
         if (!station.getString("scenarioImage").equals(category.id + "/film-" + suffix + ".jpg")
                 || !diagram.equals(category.id + "/parts-" + suffix + ".jpg")
@@ -202,15 +223,8 @@ final class ToacsPackValidator {
                 || !Integer.valueOf(2).equals(question)
                 || station.getJSONArray("questions").length() < 2)
             throw new IOException("Invalid station diagram");
-        int count = station.getInt("studyPageCount");
-        if (!study.equals(category.id + "/study-" + suffix + ".pdf") || count < 1 || count > 20
-                || station.has("originalPdf") || station.has("originalPages")
-                || station.has("originalIndexPdf") || station.has("originalIndexPages"))
-            throw new IOException("Invalid illustrated study pages");
         validateTipsImage(verifiedFile(directory, diagram, hashes));
-        validateOriginalPdf(verifiedFile(directory, study, hashes), count);
         required.add(diagram);
-        required.add(study);
     }
 
     private static void validateSourcePages(File directory, ToacsCategory category,

@@ -25,6 +25,7 @@ enum ToacsCategory {
     TIPS_EMERGENCIES("tipsemergencies", "TOACS at Your Tips · Clinical Emergencies & Poisoning", 12),
     TIPS_MISCELLANEOUS("tipsmiscellaneous", "TOACS at Your Tips · Miscellaneous", 5),
     TIPS_ECG("tipsecg", "TOACS at Your Tips · ECG", 29),
+    TIPS_INSTRUMENTS("tipsinstruments", "TOACS at Your Tips · Instruments", 12),
     NEPHRO("nephrology", "Nephrology", 6),
     TOX("toxicology", "Toxicology", 13),
     INFECTIOUS("infectious", "Infectious Diseases", 6),
@@ -83,6 +84,13 @@ enum ToacsCategory {
     boolean isHepatology() { return name().startsWith("HEP") && this != HEPATOBILIARYCT; }
 
     boolean isTuberculosis() { return id.startsWith("tb"); }
+
+    // Earlier Instrument editions used a different question order and source photographs.
+    static final int INSTRUMENTS_BOOK_REVISION = 4;
+
+    boolean acceptsRevision(long version) {
+        return this != TIPS_INSTRUMENTS || version >= INSTRUMENTS_BOOK_REVISION;
+    }
 
     boolean isTips() { return name().startsWith("TIPS_"); }
 

@@ -94,7 +94,7 @@ final class ToacsPackStore {
         if (!category.isTips()) return true;
         org.json.JSONObject manifest = readManifestFile(category);
         org.json.JSONObject hashes = manifest == null ? null : manifest.optJSONObject("sha256");
-        if (hashes == null) return false;
+        if (hashes == null || !category.acceptsRevision(manifest.optLong("version"))) return false;
         boolean original = false;
         java.util.Iterator<String> paths = hashes.keys();
         while (paths.hasNext()) {
@@ -155,14 +155,24 @@ final class ToacsPackStore {
     }
 
     File originalPdfFile(ToacsCategory category, String relativePath) throws IOException {
-        requireSection(context, category);
+        requireReadable(category);
         if (!category.acceptsOriginalPdf(relativePath)) throw new IOException("Invalid original PDF path");
         return installedFile(category, relativePath);
     }
 
     private InputStream openInstalledFile(ToacsCategory category, String relativePath) throws IOException {
-        requireSection(context, category);
+        requireReadable(category);
         return new FileInputStream(installedFile(category, relativePath));
+    }
+
+    // Saved shortcuts and revision links can open a pack without visiting its download card.
+    private void requireReadable(ToacsCategory category) throws IOException {
+        requireSection(context, category);
+        if (category == ToacsCategory.TIPS_INSTRUMENTS) {
+            org.json.JSONObject manifest = readManifestFile(category);
+            if (manifest == null || !category.acceptsRevision(manifest.optLong("version")))
+                throw new IOException("Download the current Instruments edition.");
+        }
     }
 
     private File installedFile(ToacsCategory category, String relativePath) throws IOException {

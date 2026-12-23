@@ -204,7 +204,9 @@ final class RecallReview {
     }
 
     static String prompt(JSONObject station,int index) {
-        return station.optString("id")+"."+index;
+        String id=station.optString("id");
+        // Preserve retired Instrument flags without attaching them to reordered questions.
+        return id+(id.startsWith("tipsinstruments-")?".book4.":".")+index;
     }
 
     static int[] find(JSONArray stations,String id) {
