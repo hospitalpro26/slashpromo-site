@@ -149,6 +149,10 @@ final class TipsOriginalReader extends Dialog {
         private final Paint paint = new Paint(Paint.FILTER_BITMAP_FLAG);
         private final ScaleGestureDetector pinch;
         private float zoom = 1, x, y, lastX, lastY;
+        PageView(Activity activity, Bitmap image) {
+            this(activity, image, "Original page");
+        }
+
         PageView(Activity activity, Bitmap image, String label) {
             super(activity); this.image = image;
             setBackgroundColor(0xffe4e9e9);
