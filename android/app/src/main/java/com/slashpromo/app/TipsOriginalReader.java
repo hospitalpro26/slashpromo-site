@@ -127,7 +127,7 @@ final class TipsOriginalReader extends Dialog {
                 activity.runOnUiThread(() -> {
                     if (closed || ticket != current || !isShowing() || activity.isDestroyed()) { result.recycle(); return; }
                     displayed = result;
-                    pageView = new PageView(activity, result);
+                    pageView = new PageView(activity, result, pageLabel);
                     pageArea.addView(pageView, new FrameLayout.LayoutParams(-1, -1));
                     caption.setText(pageCaption(physical)
                             + " of " + sourcePages.length + " · Pinch to zoom");
@@ -149,10 +149,11 @@ final class TipsOriginalReader extends Dialog {
         private final Paint paint = new Paint(Paint.FILTER_BITMAP_FLAG);
         private final ScaleGestureDetector pinch;
         private float zoom = 1, x, y, lastX, lastY;
-        PageView(Activity activity, Bitmap image) {
+        PageView(Activity activity, Bitmap image, String label) {
             super(activity); this.image = image;
             setBackgroundColor(0xffe4e9e9);
-            setContentDescription("PDF page. Pinch to zoom and drag to read.");
+            setContentDescription(label.equals("Study page") ? "Study page. Pinch to zoom and drag to read."
+                    : "Original PDF page. Pinch to zoom and drag to read.");
             pinch = new ScaleGestureDetector(activity, new ScaleGestureDetector.SimpleOnScaleGestureListener() {
                 @Override public boolean onScale(ScaleGestureDetector detector) {
                     scale(zoom * detector.getScaleFactor(), detector.getFocusX(), detector.getFocusY()); return true;

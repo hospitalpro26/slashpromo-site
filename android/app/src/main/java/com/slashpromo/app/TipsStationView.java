@@ -19,6 +19,7 @@ import java.util.function.Supplier;
 final class TipsStationView extends LinearLayout {
     private static final int INK = 0xff0a2637, RED = 0xffb42318, BLUE = 0xff144ba1;
     private final JSONObject station;
+    private final boolean illustrated;
     private final JSONArray questions;
     private final LinearLayout scenarioArea;
     private final IntConsumer savePosition;
@@ -55,24 +56,25 @@ final class TipsStationView extends LinearLayout {
         this.previousStation = previousStation; this.nextStation = nextStation;
         this.scenarioImage = scenarioImage;
         this.station = station;
+        // Original systems keep their own print reader even if an optional field is present.
+        this.illustrated = ToacsCategory.TIPS_MISCELLANEOUS.tipsTitle().equals(station.optString("system"))
+                && station.has("studyPdf");
         this.questions = station.optJSONArray("questions");
         this.savePosition = savePosition;
         this.finish = finish;
         setOrientation(VERTICAL);
         text(this, "EXAM PRACTICE", 13, 0xff104c4d, true);
-        if (!"Instruments".equals(station.optString("system")))
-            text(this, "Read the scenario, give your answer, then tap Reveal answer.", 15, INK, false);
+        text(this, "Read the scenario, give your answer, then tap Reveal answer.", 15, INK, false);
         scenarioArea = new LinearLayout(context);
         scenarioArea.setOrientation(VERTICAL);
         scenarioArea.setPadding(dp(14), dp(12), dp(14), dp(12));
         GradientDrawable paper = new GradientDrawable();
-        boolean illustrated = station.has("studyPdf");
         if (illustrated) paper.setStroke(dp(1), 0xffc7b3e8);
         paper.setColor(illustrated ? 0xfff7f3ff : 0xfff8f1e6); paper.setCornerRadius(dp(12));
         scenarioArea.setBackground(paper);
         addView(scenarioArea, new LayoutParams(-1, -2));
         stationNavigation(this);
-        if (original != null && !illustrated && !TipsProtectedPack.usesModelAnswers(station.optString("system")))
+        if (original != null && !illustrated)
             action(this, "Original print · includes answers", original);
         questionArea = new LinearLayout(context);
         questionArea.setOrientation(VERTICAL);
@@ -81,6 +83,7 @@ final class TipsStationView extends LinearLayout {
     }
 
     void addStudyPages(Runnable showStudy) {
+        if (!illustrated) return;
         Button button = action(this, "Study pages · illustrated answers", showStudy);
         removeView(button);
         addView(button, indexOfChild(questionArea));
@@ -102,12 +105,10 @@ final class TipsStationView extends LinearLayout {
         savePosition.accept(position);
         JSONObject question = questions.optJSONObject(position);
         scenarioArea.removeAllViews();
-        boolean instrument = "Instruments".equals(station.optString("system"));
-        text(scenarioArea, instrument ? "Instrument station" : "Clinical scenario", 17,
-                station.has("studyPdf") ? 0xff511791 : INK, true);
+        text(scenarioArea, "Clinical scenario", 17, illustrated ? 0xff511791 : INK, true);
         String scenario = question.optString("scenario").trim();
         text(scenarioArea, scenario.isEmpty() ? station.optString("scenario") : scenario, 18, INK, false);
-        if (scenarioImage != null && (instrument || station.has("studyPdf"))) {
+        if (scenarioImage != null && illustrated) {
             String caption = station.optString("scenarioImageCaption");
             zoomImage(scenarioArea, scenarioImage, caption, "Tap the picture to enlarge.");
             if (!caption.isEmpty()) text(scenarioArea, caption, 13, INK, false);
@@ -119,7 +120,7 @@ final class TipsStationView extends LinearLayout {
             text(scenarioArea, station.optString("scenarioImageCaption"), 13, INK, false);
         }
         text(questionArea, "Question " + (position + 1) + " of " + questions.length(), 14, 0xff52656c, false);
-        TextView prompt = text(questionArea, question.optString("question"), 20, station.has("studyPdf") ? 0xff511791 : RED, true);
+        TextView prompt = text(questionArea, question.optString("question"), 20, illustrated ? 0xff511791 : RED, true);
         prompt.setContentDescription("Question " + (position + 1) + ". " + question.optString("question"));
         if (scrollToPrompt) prompt.post(() -> prompt.requestRectangleOnScreen(
                 new android.graphics.Rect(0, 0, prompt.getWidth(), prompt.getHeight()), true));
@@ -141,18 +142,16 @@ final class TipsStationView extends LinearLayout {
         reveal.setOnClickListener(view -> {
             if (!built[0]) {
                 built[0] = true;
-                String label = TipsProtectedPack.usesModelAnswers(station.optString("system"))
-                        ? "Model answer" : "Answer from the PDF";
-                if (station.has("studyPdf")) {
+                if (illustrated) {
                     LinearLayout solution = card(0xfff5f2ff);
-                    text(solution, label, 15, 0xff511791, true);
+                    text(solution, "Model answer", 15, 0xff511791, true);
                     text(solution, question.optString("answer"), 18, INK, false);
                     answer.addView(solution, new LayoutParams(-1, -2));
                 } else {
-                    text(answer, label, 14, BLUE, true);
+                    text(answer, "Answer from the PDF", 14, BLUE, true);
                     text(answer, question.optString("answer"), 18, BLUE, false);
                 }
-                if (answerImageLoader != null
+                if (illustrated && answerImageLoader != null
                         && Integer.valueOf(position + 1).equals(station.opt("answerImageQuestion"))) {
                     showAnswerImage(answer);
                 }
@@ -238,7 +237,6 @@ final class TipsStationView extends LinearLayout {
         String notes = station.optString("sourceNotes").trim();
         if (notes.isEmpty()) return;
         LinearLayout content = card(0xffedf3fb);
-        boolean illustrated = station.has("studyPdf");
         text(content, illustrated ? "Source notes" : "Additional notes from the PDF", 15, BLUE, true);
         text(content, notes, 17, BLUE, false);
         expandable(answer, illustrated ? "Show source notes" : "More from the original PDF",

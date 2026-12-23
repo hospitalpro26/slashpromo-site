@@ -33,12 +33,12 @@ public class TipsLibraryNavigationTest {
         return null;
     }
 
-    @Test public void diagramLoadsOnlyOnRevealingQuestionTwo() throws Exception {
+    @Test public void miscellaneousDiagramLoadsOnlyOnRevealingQuestionTwo() throws Exception {
         var questions = new org.json.JSONArray();
         for (int i=1; i<=3; i++)
             questions.put(new org.json.JSONObject().put("question","Q"+i).put("answer","A"+i));
-        var station = new org.json.JSONObject().put("system","Instruments").put("questions",questions)
-                .put("studyPdf","tipsinstruments/study-01.pdf")
+        var station = new org.json.JSONObject().put("system","Miscellaneous").put("questions",questions)
+                .put("studyPdf","tipsmiscellaneous/study-01.pdf")
                 .put("answerImageQuestion",2).put("answerImageCaption","Diagram");
         var reader = new TipsStationView(org.robolectric.RuntimeEnvironment.getApplication(),
                 station,0,n->{},()->{},()->{});
@@ -84,36 +84,43 @@ public class TipsLibraryNavigationTest {
         assertEquals(1,loads[0]);
     }
 
-    @Test public void scanOverlayFollowsRevealAndLegacyPhotosAreNotOffered() throws Exception {
+    @Test public void originalStationReaderPreservesPrintAndRevealNavigation() throws Exception {
         var context = org.robolectric.RuntimeEnvironment.getApplication();
-        for (String system : new String[]{"Chest X-rays", "Skull X-rays", "Spine X-rays", "Hand X-rays",
-                "CT Scan", "Miscellaneous", "Instruments"}) {
-            var station = new org.json.JSONObject().put("system", system)
-                    .put("questions", new org.json.JSONArray().put(new org.json.JSONObject()
-                            .put("question", "Q1").put("answer", "A1")))
-                    .put("originalPdf", "legacy.pdf");
-            var legacy = new TipsStationView(context, station, 0, n->{}, ()->{}, ()->{});
-            assertNull(find(legacy, "Original print · includes answers"));
-            if (system.equals("Instruments")) continue;
-            station.remove("originalPdf");
-            station.put("studyPdf", "study-01.pdf").put("answerImageQuestion", 1)
-                    .put("answerImageCaption", "Diagram").put("scenarioImageCaption", "Case image");
-            var image = android.graphics.Bitmap.createBitmap(32, 40, android.graphics.Bitmap.Config.ARGB_8888);
-            var reader = new TipsStationView(context, station, 0, n->{}, null, ()->{}, null, null, image);
-            assertNull(find(reader, "Original print · includes answers"));
-            View scenario = find(reader, "Case image");
-            assertNotNull(scenario);
-            scenario.performClick();
-            assertTrue(scenario.isSelected());
-            int[] loads = {0};
-            reader.setAnswerImageLoader(() -> {loads[0]++; return image;});
-            assertEquals(0, loads[0]);
-            assertNull(find(reader, "Diagram"));
+        for (var category : new ToacsCategory[]{ToacsCategory.TIPS_NEUROLOGY, ToacsCategory.TIPS_INFECTIOUS,
+                ToacsCategory.TIPS_NEPHROLOGY, ToacsCategory.TIPS_EMERGENCIES}) {
+            assertFalse(TipsProtectedPack.illustrated(category));
+            assertNull(TipsProtectedPack.forCategory(category));
+            var station = new org.json.JSONObject().put("system", category.tipsTitle())
+                    .put("scenario", "Scenario")
+                    .put("questions", new org.json.JSONArray()
+                            .put(new org.json.JSONObject().put("question", "Q1").put("answer", "A1"))
+                            .put(new org.json.JSONObject().put("question", "Q2").put("answer", "A2")))
+                    .put("originalPdf", category.id + "/station-01.pdf");
+            int[] events = {0,0,0,0};
+            var reader = new TipsStationView(context, station, 0, n->events[0]=n, ()->events[1]++, ()->{},
+                    ()->events[2]++, ()->events[3]++, null);
+            assertNull(find(reader, "Study pages · illustrated answers"));
+            find(reader, "Original print · includes answers").performClick();
+            assertFalse(find(reader, "Next question").isEnabled());
             find(reader, "Reveal answer").performClick();
-            assertEquals(1, loads[0]);
-            assertNotNull(find(reader, "Diagram"));
-            find(reader, "Hide answer").performClick();
-            assertNull(find(reader, "Diagram"));
+            assertNotNull(find(reader, "Hide answer"));
+            find(reader, "Next question").performClick();
+            assertEquals(1,events[0]);
+            find(reader, "Previous question").performClick();
+            find(reader, "Previous station").performClick();
+            find(reader, "Next station").performClick();
+            assertArrayEquals(new int[]{0,1,1,1}, events);
+        }
+    }
+
+    @Test public void tipsCatalogRestoresThePreImagingList() {
+        var ids = new java.util.ArrayList<String>();
+        for (var item : ToacsCategory.values()) if (item.isTips()) ids.add(item.id);
+        assertEquals(java.util.Arrays.asList("tipsneurology","tipsinfectious","tipsnephrology",
+                "tipsemergencies","tipsmiscellaneous","tipsecg"), ids);
+        for (String removed : new String[]{"tipschest","tipsskull","tipsspine","tipshand","tipsscan","tipsinstruments"}) {
+            try { ToacsCategory.fromId(removed); fail(removed); }
+            catch (IllegalArgumentException expected) { /* Stale saved IDs cannot open retired stations. */ }
         }
     }
 
@@ -176,65 +183,32 @@ public class TipsLibraryNavigationTest {
             assertSame(TipsEcgPack.DOWNLOAD,TipsProtectedPack.forCategory(ToacsCategory.TIPS_ECG));
             assertNull(TipsProtectedPack.forCategory(ToacsCategory.XRAY));
             assertNull(TipsProtectedPack.forCategory(ToacsCategory.TIPS_NEPHROLOGY));
-            var films=new ToacsCategory[]{ToacsCategory.TIPS_CHEST,ToacsCategory.TIPS_SKULL,
-                    ToacsCategory.TIPS_SPINE,ToacsCategory.TIPS_HAND,ToacsCategory.TIPS_SCAN,ToacsCategory.TIPS_INSTRUMENTS,
-                    ToacsCategory.TIPS_MISCELLANEOUS};
-            String[] ids={"tipschest","tipsskull","tipsspine","tipshand","tipsscan","tipsinstruments","tipsmiscellaneous"};
-            String[] labels={"Chest X-rays","Skull X-rays","Spine X-rays","Hand X-rays","CT Scan","Instruments","Miscellaneous"};
-            int[] counts={10,5,2,4,13,12,5};
-            int[] revisions={4,3,3,3,2,3,2};
-            for (int i=0;i<films.length;i++) {
-                var film=films[i];
-                system.invoke(activity,film);
-                opened=Shadows.shadowOf(activity).getNextStartedActivity();
-                assertEquals(TipsActivity.class.getName(),opened.getComponent().getClassName());
-                assertEquals(ids[i],opened.getStringExtra("tips.section"));
-                assertEquals("toacs-tips",film.examSection());
-                assertEquals(labels[i],film.tipsTitle());
-                assertTrue(TipsProtectedPack.usesModelAnswers(labels[i]));
-                assertEquals(counts[i],film.bundledStationCount);
-                assertNull(new ToacsCatalog(activity).entry(film));
-                assertFalse(film.acceptsScenarioImage("tipsecg/trace-01.jpg"));
-                assertFalse(film.acceptsOriginalPdf(ids[i]+"/../station-01.pdf"));
-                var download=TipsProtectedPack.forCategory(film);
-                assertSame(film,download.category);
-                var manifest=download.metadata(activity).getJSONObject("manifest");
-                assertEquals(ids[i],manifest.getString("category"));
-                assertEquals(counts[i],manifest.getInt("stationCount"));
-                assertEquals(revisions[i],manifest.getInt("version"));
-                assertTrue(manifest.getJSONObject("sha256").has(film.stationFileName()));
-                assertTrue(TipsProtectedPack.illustrated(film));
-                var hashes=manifest.getJSONObject("sha256");
-                assertEquals(1 + counts[i]*3, hashes.length());
-                for (int station = 1; station <= counts[i]; station++) {
-                    String suffix = String.format(java.util.Locale.ROOT, "%02d", station);
-                    assertTrue(hashes.has(film.id + "/study-" + suffix + ".pdf"));
-                    assertTrue(hashes.has(film.id + "/film-" + suffix + ".jpg"));
-                    assertTrue(hashes.has(film.id + "/parts-" + suffix + ".jpg"));
-                    assertFalse(hashes.has(film.id + "/station-" + suffix + ".pdf"));
-                }
-                assertFalse(download.updateAvailable(0));
-                assertEquals(revisions[i]>1,download.updateAvailable(1));
-                assertEquals("Update station content",download.updateLabel(counts[i]));
-                if (film==ToacsCategory.TIPS_CHEST)
-                    assertEquals("Update to 10 stations",download.updateLabel(8));
-                assertEquals(revisions[i]>2,download.updateAvailable(2));
-                assertEquals(revisions[i]>3,download.updateAvailable(3));
-                assertFalse(download.updateAvailable(4));
+            var misc=ToacsCategory.TIPS_MISCELLANEOUS;
+            assertNull(new ToacsCatalog(activity).entry(misc));
+            assertFalse(misc.acceptsScenarioImage("tipsecg/trace-01.jpg"));
+            assertFalse(misc.acceptsOriginalPdf("tipsmiscellaneous/../station-01.pdf"));
+            var download=TipsProtectedPack.forCategory(misc);
+            assertSame(misc,download.category);
+            var manifest=download.metadata(activity).getJSONObject("manifest");
+            assertEquals(misc.id,manifest.getString("category"));
+            assertEquals(5,manifest.getInt("stationCount"));
+            assertEquals(2,manifest.getInt("version"));
+            assertTrue(TipsProtectedPack.illustrated(misc));
+            var hashes=manifest.getJSONObject("sha256");
+            assertTrue(hashes.has(misc.stationFileName()));
+            assertEquals(16, hashes.length());
+            for (int station = 1; station <= 5; station++) {
+                String suffix = String.format(java.util.Locale.ROOT, "%02d", station);
+                assertTrue(hashes.has(misc.id + "/study-" + suffix + ".pdf"));
+                assertTrue(hashes.has(misc.id + "/film-" + suffix + ".jpg"));
+                assertTrue(hashes.has(misc.id + "/parts-" + suffix + ".jpg"));
+                assertFalse(hashes.has(misc.id + "/station-" + suffix + ".pdf"));
             }
+            assertFalse(download.updateAvailable(0));
+            assertTrue(download.updateAvailable(1));
+            assertEquals("Update station content",download.updateLabel(5));
+            assertFalse(download.updateAvailable(2));
             assertNull(TipsProtectedPack.forCategory(ToacsCategory.INSTRUMENTS));
-            assertEquals("toacs-tipsinstruments.json",ToacsCategory.TIPS_INSTRUMENTS.stationFileName());
-            assertFalse(ToacsCategory.TIPS_INSTRUMENTS.acceptsScenarioImage("instruments/parts-01.jpg"));
-            assertFalse(TipsProtectedPack.usesModelAnswers("ECG"));
-            assertEquals("toacs-tipsscan.json",ToacsCategory.TIPS_SCAN.stationFileName());
-            assertTrue(ToacsCategory.TIPS_SCAN.acceptsOriginalPdf("tipsscan/station-01.pdf"));
-            assertTrue(ToacsCategory.TIPS_SCAN.acceptsScenarioImage("tipsscan/film-01.jpg"));
-            resume.invoke(activity,ToacsCategory.TIPS_SCAN,"tipsscan-01");
-            opened=Shadows.shadowOf(activity).getNextStartedActivity();
-            assertEquals(TipsActivity.class.getName(),opened.getComponent().getClassName());
-            assertEquals("tipsscan",opened.getStringExtra("tips.section"));
-            assertEquals("tipsscan-01",opened.getStringExtra("tips.station"));
-            assertEquals(-1,opened.getIntExtra("tips.question",99));
             assertEquals("7,12",preferences.getString("study.legacy.bookmarks",""));
         } finally {controller.pause().stop().destroy();}
     }
