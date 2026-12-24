@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "CMDT": {
+    "size": 118112758,
+    "sha": "25a1b15d53a85b132d593339cf263142634c8945812583a4340fcfa08aeb20c0",
+    "pdf": "41ce37d14fc0f15d284c96d524020844d91d2c09c95211546ed52e1886e1a39c",
+    "db": "40e97924916ea823e436842163cb279d3bc05e0435cff976bcafc9f98f5b3180"
+  },
+  "DAVIDSON": {
+    "size": 65039055,
+    "sha": "732af5986f771b7f248439e2367204ad51ab11aff964c81766ecefb2abc565a8",
+    "pdf": "be9776b7ad7a2758e2a86d9dae905bd1d78e35865dee3dd530bad8b8e3a864f1",
+    "db": "e573eae9051bcdb05a9dc028c3ef2297ed96bfa0d56dff8babb13365586ee969"
+  },
+  "OXFORD_PRINT": {
+    "size": 57355156,
+    "sha": "a15f0ebd16d97fec53707f6b48f644e151f4ddb29bbfb21e1827bd005130f1ab"
+  },
+  "OXFORD_STUDY": {
+    "size": 45009358,
+    "sha": "99ac70093cc20c8e86372a3b65b419380dc93ead8815f3b6c0e464b10717cf88"
+  },
+  "DRUGS": {
+    "size": 557365,
+    "sha": "693a15f9e115b88b38b4bda08dc8e59a6d29cd172590b3166e76a3dbf4628f3a"
+  }
+}

@@ -452,8 +452,8 @@ public final class TipsActivity extends BookApprovalActivity {
         bar.setVisibility(View.GONE);
         body.addView(bar);
         if (installed) OwnerUi.button(body, "Open stations", true, this::system);
-        Button action = OwnerUi.button(body, update ? "Download update"
-                : installed ? "Repair download" : pack.category.hasBookDiagram()
+        Button action = OwnerUi.button(body, installed ? "Refresh offline copy"
+                : pack.category.hasBookDiagram()
                 ? "Download entire system for offline use" : "Download and install", true, () -> {});
         if (pack.category.hasBookDiagram()) action.setSingleLine(false);
         action.setOnClickListener(v -> {
@@ -471,14 +471,19 @@ public final class TipsActivity extends BookApprovalActivity {
                             bar.setProgress(percent);
                             state.setText(percent == 100 ? "Verifying and installing…" : "Downloading · " + percent + "%");
                         }), () -> token.equals(client.session()) && ExamPolicy.allowed(this, "toacs-tips", account));
-                    runOnUiThread(() -> { if (canRead(view)) system(); });
+                    runOnUiThread(() -> {
+                        if (!canRead(view)) return;
+                        system();
+                        if (installed) android.widget.Toast.makeText(this, "Offline copy refreshed", android.widget.Toast.LENGTH_SHORT).show();
+                    });
                 } catch (Exception unavailable) {
                     runOnUiThread(() -> {
                         if (!canRead(view)) return;
                         if (unavailable instanceof SecurityException) { refresh(); return; }
                         action.setEnabled(true);
                         bar.setVisibility(View.GONE);
-                        state.setText("Could not install " + pack.category.tipsTitle() + ". Check your connection and retry.");
+                        state.setText(installed ? "Refresh failed. Your existing offline copy is kept."
+                                : "Could not install " + pack.category.tipsTitle() + ". Check your connection and retry.");
                     });
                 }
             });
@@ -511,9 +516,36 @@ public final class TipsActivity extends BookApprovalActivity {
         bar.setMax(100); body.addView(bar);
         Button read = OwnerUi.button(body, "Open stations", true, this::system);
         String downloadLabel = full ? "Download entire system for offline use" : "Download and install";
-        Button start = OwnerUi.button(body, store.hasInstalledFiles(selected) ? "Update or repair download" : downloadLabel, true, () -> {
+        Button start = OwnerUi.button(body, store.hasInstalledFiles(selected) ? "Refresh offline copy" : downloadLabel, true, () -> {});
+        start.setOnClickListener(v -> {
             if (!allowed()) return;
             if (!TipsAccess.approved(this)) { message("Offline approval could not be saved. Reconnect and check approval before downloading."); return; }
+            if (store.hasInstalledFiles(selected)) {
+                if (!check.isEnabled()) return;
+                start.setEnabled(false);
+                check.setEnabled(false);
+                state.setText("Checking for updated material…");
+                worker.execute(() -> {
+                    ToacsCatalog found = null;
+                    try { found = ToacsCatalog.forRefresh(this, selected); }
+                    catch (Exception ignored) { }
+                    ToacsCatalog verified = found;
+                    runOnUiThread(() -> {
+                        if (!canRead(view) || selected != category || !TipsAccess.approved(this)) return;
+                        check.setEnabled(true);
+                        start.setEnabled(true);
+                        if (verified == null) {
+                            state.setText("Refresh failed. Your existing offline copy is kept.");
+                            return;
+                        }
+                        catalog = verified;
+                        ToacsCatalog.Entry latest = catalog.entry(selected);
+                        if (BulkStudyService.start(this, Collections.singletonMap(selected, latest), true)) downloads();
+                        else state.setText("Could not queue refresh. Your existing offline copy is kept.");
+                    });
+                });
+                return;
+            }
             if (BulkStudyService.start(this, Collections.singletonMap(selected, entry), true)) downloads();
             else message("Android could not queue this download. Please retry.");
         });
@@ -531,6 +563,7 @@ public final class TipsActivity extends BookApprovalActivity {
             boolean installed = store.hasInstalledFiles(selected);
             boolean current = store.matchesInstalled(selected, entry);
             ToacsDownloadController.Progress p = transfers.progress(selected);
+            start.setText(installed ? "Refresh offline copy" : downloadLabel);
             read.setVisibility(installed ? View.VISIBLE : View.GONE);
             start.setEnabled(!active); stop.setVisibility(active ? View.VISIBLE : View.GONE);
             check.setEnabled(!active);

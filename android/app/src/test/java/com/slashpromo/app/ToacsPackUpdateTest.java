@@ -89,6 +89,18 @@ public class ToacsPackUpdateTest {
         assertEquals("Keep my notes", new String(Files.readAllBytes(userNotes.toPath()), StandardCharsets.UTF_8));
     }
 
+    @Test public void refreshChecksTheFilesEvenWhenTheManifestMatches() throws Exception {
+        ToacsPackStore store = installed(3, 12);
+        ToacsCatalog.Entry latest = entry(manifest(stations(3), 3, 12));
+        assertTrue(ToacsCatalog.verifiedOfflineCopy(store, category, latest));
+        File station = new File(store.installedDirectory(category), category.stationFileName());
+        Files.write(station.toPath(), "[]".getBytes(StandardCharsets.UTF_8));
+        assertTrue(store.matchesInstalled(category, latest));
+        assertFalse(ToacsCatalog.verifiedOfflineCopy(store, category, latest));
+        new ToacsPackInstaller(store).install(category, archive(stations(3)), latest.manifest);
+        assertTrue(ToacsCatalog.verifiedOfflineCopy(store, category, latest));
+    }
+
     @Test public void invalidUpdateKeepsOldPackReadable() throws Exception {
         ToacsPackStore store = installed(3, 12);
         JSONObject expected = manifest(stations(15), 15, 13);

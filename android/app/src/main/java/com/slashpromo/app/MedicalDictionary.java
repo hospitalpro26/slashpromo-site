@@ -7,8 +7,6 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.*;
-import java.net.HttpURLConnection;
-import java.net.URL;
 import java.security.MessageDigest;
 import java.text.Normalizer;
 import java.util.*;
@@ -17,11 +15,13 @@ import java.util.zip.GZIPInputStream;
 /** Read-only local lookup. Optional missing-term reporting is handled separately. */
 final class MedicalDictionary {
     static final String EDITION = "android-158";
+    static final String INTERNAL_EDITION = "3f1f5c59c5e3134027c83fa4d561d5ffbc57b0a6";
     static final String INTERNAL = "internal";
     static final String BASE = "https://raw.githubusercontent.com/hospitalpro26/slashpromo-site/";
     static final int PAGE = 30;
     static final class Pack {
-        final String key, title, file, digest, first, last;
+        final String key, title, file, digest, first, last, compressed, revision;
+        final JSONObject remote;
         final boolean common;
         final SortedMap<String,Integer> specialties=new TreeMap<>();
         final int count, bytes, size;
@@ -29,6 +29,13 @@ final class MedicalDictionary {
         final Pack previous;
 
         Pack(JSONObject meta, File dir) throws Exception {
+            this(meta,dir,null);
+        }
+        Pack(JSONObject meta, File dir, Pack fallback) throws Exception {
+            remote=fallback==null?null:meta;
+            revision=remote==null?"":remote.getString("revision");
+            if(remote!=null && !revision.matches("android-[1-9][0-9]{0,8}|[0-9a-f]{40}|main"))
+                throw new IOException("Invalid dictionary revision");
             key = meta.getString("key");
             title = meta.getString("title");
             first = meta.optString("start","");
@@ -36,6 +43,7 @@ final class MedicalDictionary {
             common = meta.optBoolean("common");
             file = meta.getString("file");
             digest = meta.getString("sha256");
+            compressed = meta.optString("compressed","");
             bytes = meta.getInt("bytes");
             size = meta.getInt("size");
             count = meta.getInt("count");
@@ -44,10 +52,11 @@ final class MedicalDictionary {
                 throw new IOException("Invalid dictionary metadata");
             if (internal()) {
                 JSONObject groups=meta.getJSONObject("specialties");
-                int n=0;
+                long n=0;
                 for(Iterator<String> it=groups.keys();it.hasNext();) {
                     String name=it.next();
                     int value=groups.getInt(name);
+                    if(name.isEmpty() || name.length()>160 || value<0)throw new IOException("Invalid specialty");
                     specialties.put(name,value);
                     n+=value;
                 }
@@ -55,19 +64,24 @@ final class MedicalDictionary {
             }
             target = new File(dir,file.substring(0,file.length()-3));
             // A previous edition stays readable until the entire new database verifies.
-            previous = internal() && meta.has("previous") ? new Pack(meta.getJSONObject("previous"),dir) : null;
+            previous = fallback!=null ? fallback : internal() && meta.has("previous") ? new Pack(meta.getJSONObject("previous"),dir) : null;
         }
 
         boolean internal(){return INTERNAL.equals(key);}
         String url(boolean english){
+            if(remote!=null)return BASE+revision+(english?"/android/lexicon/":"/android/dictionary/")+file;
             if(english)return BASE+"android-161/android/lexicon/"+file;
-            return BASE+(internal()?"android-196":EDITION)+"/android/dictionary/"+file;
+            return BASE+(internal()?INTERNAL_EDITION:EDITION)+"/android/dictionary/"+file;
         }
         boolean upgradeAvailable() { return !installed() && previous!=null && previous.available(); }
         boolean available() { return installed() || upgradeAvailable(); }
         Pack readable() { return upgradeAvailable() ? previous.readable() : this; }
         boolean removeFiles() {
             if(previous!=null && !previous.removeFiles())return false;
+            if(remote!=null){
+                File pointer=DictionaryRefresh.pointer(this);
+                if(pointer.exists() && !pointer.delete())return false;
+            }
             return !target.exists() || target.delete();
         }
         boolean installed() { return target.isFile() && target.length()==size; }
@@ -87,7 +101,7 @@ final class MedicalDictionary {
             JSONArray items=new JSONArray(out.toString("UTF-8"));
             ArrayList<Pack> packs=new ArrayList<>();
             File dir=new File(context.getNoBackupFilesDir(),english?"english-dictionary":"medical-dictionary");
-            for(int i=0;i<items.length();i++) packs.add(new Pack(items.getJSONObject(i),dir));
+            for(int i=0;i<items.length();i++) packs.add(DictionaryRefresh.current(new Pack(items.getJSONObject(i),dir),english));
             return packs;
         } catch (Exception e) { throw new IllegalStateException("Missing dictionary catalog",e); }
     }
@@ -101,33 +115,18 @@ final class MedicalDictionary {
         download(c,selection,job,false);
     }
 
-    static void download(Context c,String selection,Transfer job,boolean english) throws Exception {
-        List<Pack> queue=new ArrayList<>();
-        long total=0, done=0;
-        for(Pack p:catalog(c,english)) {
-            if(!p.installed() && (selection.equals("all") || p.key.equals(selection) || (english && p.common && selection.equals("common")))) {
-                queue.add(p);
-                total+=p.bytes;
-            }
-        }
-        for(Pack p:queue) {
-            if(!job.active())throw new InterruptedIOException();
-            URL url=new URL(p.url(english));
-            HttpURLConnection connection=(HttpURLConnection)url.openConnection();
-            connection.setInstanceFollowRedirects(false);
-            connection.setRequestProperty("Accept-Encoding","identity");
-            connection.setConnectTimeout(15000);
-            connection.setReadTimeout(30000);
-            try {
-                if(connection.getResponseCode()!=200) throw new IOException("Dictionary unavailable");
-                try(InputStream stream=connection.getInputStream()) { install(p,stream,done,total,job); }
-            } finally { connection.disconnect(); }
-            done+=p.bytes;
-        }
+    static String download(Context c,String selection,Transfer job,boolean english) throws Exception {
+        return DictionaryRefresh.download(catalog(c,english),selection,job,english);
     }
 
-    // Read a bounded stream, then verify the uncompressed data against the signed APK
-    // before passing it to SQLite. A failed or stopped download cannot replace a working copy.
+    static String hex(MessageDigest digest) {
+        StringBuilder hex=new StringBuilder();
+        for(byte b:digest.digest())hex.append(String.format(Locale.US,"%02x",b&255));
+        return hex.toString();
+    }
+
+    // Validate both the bounded archive and the decoded data before opening it read-only.
+    // A failed download must never replace a working copy.
     static void install(Pack pack, InputStream stream, long start, long total, Transfer job) throws Exception {
         File dir=pack.target.getParentFile();
         if(!dir.isDirectory() && !dir.mkdirs() && !dir.isDirectory())throw new IOException("Storage unavailable");
@@ -135,11 +134,13 @@ final class MedicalDictionary {
         File tmp=File.createTempFile("pending-", ".part",dir);
         try {
             MessageDigest sha=MessageDigest.getInstance("SHA-256");
+            MessageDigest archive=MessageDigest.getInstance("SHA-256");
+            final long[] received={0};
             InputStream counted=new FilterInputStream(stream) {
-                long read, sent=-1;
+                long sent=-1;
                 void track(int n) throws IOException {
                     if(n<0)return;
-                    read+=n;
+                    long read=received[0]+=n;
                     if(read>pack.bytes || !job.active())throw new InterruptedIOException();
                     long percentage=100L*(start+read)/total;
                     if(percentage!=sent) {
@@ -148,10 +149,10 @@ final class MedicalDictionary {
                     }
                 }
                 @Override public int read() throws IOException {
-                    int value=in.read(); track(value<0?-1:1); return value;
+                    int value=in.read(); track(value<0?-1:1); if(value>=0)archive.update((byte)value); return value;
                 }
                 @Override public int read(byte[] b,int off,int len) throws IOException {
-                    int n=in.read(b,off,len); track(n); return n;
+                    int n=in.read(b,off,len); track(n); if(n>0)archive.update(b,off,n); return n;
                 }
             };
             try(GZIPInputStream in=new GZIPInputStream(new BufferedInputStream(counted,32768),32768);
@@ -168,13 +169,14 @@ final class MedicalDictionary {
             }
             job.update(new DownloadProgress(DownloadProgress.Stage.VERIFYING,start+pack.bytes,total,
                     "Verifying "+pack.title+"…"));
-            StringBuilder hex=new StringBuilder();
-            for(byte b:sha.digest())hex.append(String.format(Locale.US,"%02x",b&255));
-            if(tmp.length()!=pack.size || !pack.digest.contentEquals(hex))throw new IOException("Incomplete database");
+            if(received[0]!=pack.bytes || tmp.length()!=pack.size || !pack.digest.equals(hex(sha))
+                    || (!pack.compressed.isEmpty() && !pack.compressed.equals(hex(archive))))
+                throw new IOException("Incomplete database");
             try(SQLiteDatabase db=pack.open(tmp);
                 Cursor row=db.rawQuery("SELECT (SELECT count(*) FROM entries), (SELECT count(*) FROM lookup)",null)) {
                 if(db.getVersion()!=1 || !row.moveToFirst() || row.getInt(0)!=pack.count || row.getInt(1)!=pack.count)
                     throw new IOException("Missing entries");
+                if(pack.remote!=null)DictionaryRefresh.validateSchema(db,pack);
             }
             if(!job.active())throw new InterruptedIOException();
             if(!tmp.renameTo(pack.target))throw new IOException("Install failed");

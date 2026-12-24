@@ -8,6 +8,8 @@ import android.widget.TextView;
 import java.io.*;
 import java.nio.file.Files;
 import java.util.*;
+import org.json.JSONArray;
+import org.json.JSONObject;
 import org.junit.*;
 import org.junit.runner.RunWith;
 import org.robolectric.Robolectric;
@@ -93,7 +95,7 @@ public class MedicalDictionaryTest {
         Pack p=packs.stream().filter(Pack::internal).findFirst().get();
         assertTrue(p.count>13000);
         assertEquals(20,p.specialties.size());
-        assertTrue(p.url(false).contains("/android-196/android/dictionary/"));
+        assertEquals(BASE+INTERNAL_EDITION+"/android/dictionary/"+p.file,p.url(false));
         for(Pack original:packs)if(!original.internal()){
             assertTrue(original.url(false).contains("/android-158/android/dictionary/"));
             assertFalse(original.installed());
@@ -218,6 +220,82 @@ public class MedicalDictionaryTest {
         assertFalse(p.available());
     }
 
+    private JSONObject refreshCatalog() throws Exception {
+        JSONArray items;
+        try(InputStream in=context.getResources().openRawResource(R.raw.medical_dictionary)){
+            items=new JSONArray(new String(in.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8));
+        }
+        for(int i=0;i<items.length();i++){
+            JSONObject entry=items.getJSONObject(i);
+            entry.remove("previous");
+            entry.put("revision","main");
+        }
+        return new JSONObject().put("version",1).put("medical",items);
+    }
+    @Test public void refreshIsVisibleEvenWhenFullyDownloaded() throws Exception {
+        for(Pack p:packs)try(InputStream in=new FileInputStream(archive(p))){install(p,in,0,p.bytes,transfer);}
+        try(var controller=Robolectric.buildActivity(MedicalDictionaryActivity.class).setup()){
+            View root=controller.get().getWindow().getDecorView();
+            find(root,"Internal Medicine  ·  ").performClick();
+            assertNotNull(find(root,"Refresh offline copy"));
+            find(root,"Downloads").performClick();
+            assertNotNull(find(root,"Refresh all offline copies"));
+            assertNotNull(find(root,"Refresh offline copy"));
+            assertNotNull(find(root,"Remove offline copy"));
+            assertFalse(StudyTransfer.pending(context,StudyTransfer.Kind.DICTIONARY,""));
+        }
+    }
+    @Test public void refreshKeepsOldCopyUntilCommitAndRestoresNewEditionOffline() throws Exception {
+        List<Pack> local=new ArrayList<>(packs);
+        Pack old=packs.get(0).previous;
+        local.set(0,old);
+        List<Pack> latest=DictionaryRefresh.latest(local,refreshCatalog(),false);
+        Pack update=latest.get(0);
+        assertEquals(BASE+"main/android/dictionary/"+packs.get(0).file,update.url(false));
+        try{
+            assertTrue(DictionaryRefresh.queue(local,latest,"refresh:all",transfer).isEmpty());
+            try(InputStream in=new FileInputStream(archive(old))){install(old,in,0,old.bytes,transfer);}
+            assertEquals(Collections.singletonList(update),DictionaryRefresh.queue(local,latest,"refresh:all",transfer));
+            assertTrue(DictionaryRefresh.queue(local,latest,"refresh:signs",transfer).isEmpty());
+            String saved;
+            try(Index db=new Index(local)){saved=db.search("Asthma",INTERNAL,"",1).get(0).id;}
+            try(InputStream in=new FileInputStream(archive(update))){install(update,in,0,update.bytes,transfer);}
+            assertThrows(InterruptedIOException.class,()->DictionaryRefresh.activate(update,new Transfer(){
+                public boolean active(){return false;}
+                public void update(DownloadProgress p){fail("Cancelled");}
+            }));
+            assertSame(old,DictionaryRefresh.current(old,false));
+            assertEquals(Collections.singletonList(update),DictionaryRefresh.queue(local,latest,"refresh:all",transfer));
+            DictionaryRefresh.activate(update,transfer);
+            Pack active=DictionaryRefresh.current(old,false);
+            assertEquals(update.count,active.count);
+            assertTrue(old.installed());
+            local.set(0,active);
+            try(Index db=new Index(local)){
+                assertEquals("Asthma",db.resolve(Collections.singletonList(saved)).get(0).title);
+                assertTrue(db.search("Rockall score",INTERNAL,"",1).get(0).term.contains("rockall"));
+            }
+            assertTrue(DictionaryRefresh.queue(local,latest,"refresh:all",transfer).isEmpty());
+            try(RandomAccessFile db=new RandomAccessFile(active.target,"rw")){db.writeByte(0);}
+            assertEquals(1,DictionaryRefresh.queue(local,latest,"refresh:all",transfer).size());
+            assertTrue(active.target.delete());
+            assertSame(old,DictionaryRefresh.current(old,false));
+        } finally {update.removeFiles();}
+    }
+    @Test public void refreshRejectsOtherSourcesAndMetadataConflicts() throws Exception {
+        for(String revision:Arrays.asList("../evil","https://example.com","main%2f..","master","android-1/")){
+            JSONObject manifest=refreshCatalog();
+            manifest.getJSONArray("medical").getJSONObject(0).put("revision",revision);
+            assertThrows(IOException.class,()->DictionaryRefresh.latest(packs,manifest,false));
+        }
+        JSONObject manifest=refreshCatalog();
+        manifest.getJSONArray("medical").getJSONObject(0).put("sha256",packs.get(1).digest);
+        assertThrows(IOException.class,()->DictionaryRefresh.latest(packs,manifest,false));
+        JSONObject duplicate=refreshCatalog();
+        duplicate.getJSONArray("medical").getJSONObject(1).put("key",INTERNAL);
+        assertThrows(IOException.class,()->DictionaryRefresh.latest(packs,duplicate,false));
+        assertThrows(IOException.class,()->DictionaryRefresh.latest(packs,refreshCatalog().put("version",2),false));
+    }
     @Test public void damagedOrStoppedDownloadsAreNeverInstalled() throws Exception{
         Pack p=packs.get(0);
         byte[] bytes=Files.readAllBytes(archive(p).toPath());

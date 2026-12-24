@@ -136,6 +136,27 @@ public final class DrugsDosagesActivity extends Activity {
         scroll.post(() -> scroll.scrollTo(0, restorePosition));
     }
 
+    private boolean refreshing;
+    private void refreshOffline() {
+        if (refreshing) return;
+        refreshing = true;
+        render(0);
+        new Thread(() -> {
+            DrugReferenceCatalog next = null;
+            try { next = BookRefresh.refreshDrugs(getApplicationContext()); }
+            catch (Exception unavailable) { /* Keep using the last verified copy. */ }
+            DrugReferenceCatalog updated = next;
+            runOnUiThread(() -> {
+                if (isFinishing() || isDestroyed()) return;
+                refreshing = false;
+                if (updated != null) catalog = updated;
+                if ("home".equals(page)) render(0);
+                Toast.makeText(this, updated == null ? "Refresh failed. Your offline copy is still available."
+                        : "Offline reference is up to date", Toast.LENGTH_LONG).show();
+            });
+        }, "Refresh drug reference").start();
+    }
+
     private void home() {
         heading(body, "Find a treatment.\nKnow the medicine.", 30);
         paragraph(body, text(catalog.data, "audience") + " · Offline reference");
@@ -147,6 +168,7 @@ public final class DrugsDosagesActivity extends Activity {
         OwnerUi.button(routes, "Drugs A–Z · " + catalog.drugs.length(), false,
                 () -> navigate("drugs", "", ""));
         OwnerUi.button(routes, "Saved references", false, () -> navigate("favorites", "", ""));
+        OwnerUi.button(routes, refreshing ? "Checking offline copy…" : "Refresh offline copy", false, this::refreshOffline).setEnabled(!refreshing);
         LinearLayout scope = OwnerUi.card(body);
         heading(scope, "Included in this reference", 18);
         paragraph(scope, text(catalog.data, "scope"));

@@ -34,9 +34,9 @@ final class PrivateBookDownload {
     }
     interface Installer { void install(Part part, File verified) throws Exception; }
 
-    static InputStream open(AccountClient client, String token, Part part, int piece, int length) throws Exception {
+    static InputStream open(AccountClient client, String token, Part part, int piece, int length, long size) throws Exception {
         if (!token.equals(client.session())) throw new InterruptedIOException();
-        HttpsURLConnection c = client.bookConnection(part, piece, token);
+        HttpsURLConnection c = client.bookConnection(part, piece, token, size);
         try {
             int status = c.getResponseCode();
             if (status == 401 || status == 403) throw new AccessChanged();
@@ -94,15 +94,15 @@ final class PrivateBookDownload {
     }
 
     static void install(File cacheRoot, AccountClient client, String account, String token,
-                        Part part, Running running, Progress progress, Installer installer) throws Exception {
+                        Part part, BookRefresh latest, Running running, Progress progress, Installer installer) throws Exception {
         if (!account.matches("[a-f0-9]{32}")) throw new AccessChanged();
         File folder = new File(cacheRoot, account);
         if (!folder.isDirectory() && !folder.mkdirs() && !folder.isDirectory()) throw new IOException("Private storage unavailable.");
-        File file = new File(folder, part.hash + ".part");
-        try (RandomAccessFile guard = new RandomAccessFile(new File(folder, part.hash+".lock"), "rw");
+        File file = new File(folder, latest.sha + ".part");
+        try (RandomAccessFile guard = new RandomAccessFile(new File(folder, latest.sha+".lock"), "rw");
              FileLock lock = guard.getChannel().tryLock()) {
             if (lock == null) throw new IOException("This download is already open.");
-            receive(file, part.bytes, part.hash, (n, length) -> open(client, token, part, n, length), running, progress);
+            receive(file, latest.size, latest.sha, (n, length) -> open(client, token, part, n, length, latest.size), running, progress);
             if (!running.active() || !token.equals(client.session())) throw new InterruptedIOException();
             AccountClient.Result access = client.request(part.edition.access, null, token);
             if (access.status == 401 || access.status == 403 || (access.ok() &&

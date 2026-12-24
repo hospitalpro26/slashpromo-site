@@ -255,6 +255,7 @@ public final class OxfordClinicalActivity extends BookApprovalActivity {
             String label=!pdf&&!deck?"Download Oxford Handbook · 102 MB":!pdf?"Download original pages · 57 MB":"Download topic notes · 45 MB";
             OwnerUi.button(body,label,true,this::downloadEdition);
         }
+        if (pdf || deck) OwnerUi.button(body,"Refresh offline copy",false,this::downloadEdition);
         if (!deck) OwnerUi.button(body,"Import topic study file",false,()->pickFile(true));
         if (!pdf) OwnerUi.button(body,"Import Oxford Clinical Medicine PDF",false,this::pickSource);
         ShortCaseLibraryUi.searchAction(body,"Search topics or the entire book",this::search);

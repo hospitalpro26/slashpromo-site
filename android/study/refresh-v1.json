@@ -1,0 +1,397 @@
+{
+  "schema": 1,
+  "questions": {
+    "mrcp-haem-v1": {
+      "revision": 1,
+      "bytes": 183998,
+      "sha256": "dc100026410bd5bbf63c15de9ccf0e8a4217da0ce31cc3957bd64ef2459dbe52"
+    },
+    "mrcp-emerg-v1": {
+      "revision": 1,
+      "bytes": 181760,
+      "sha256": "489b0dd5c8cd50c740ba90a8d403068f7a361d377f99cb42be9171483e0a4462"
+    },
+    "mrcp-neph-v1": {
+      "revision": 1,
+      "bytes": 2057342,
+      "sha256": "4559057a05003c6a6a3ac967bb60de0c07704ef11fd1259b741ad0eab64e7f3e"
+    },
+    "mrcp-pulm-v1": {
+      "revision": 1,
+      "bytes": 2171626,
+      "sha256": "cc5fe610e336866e411e8f755617e0e716dede8383e80b5f39a59b019d76b8a9"
+    },
+    "mrcp-endo-v1": {
+      "revision": 1,
+      "bytes": 1351243,
+      "sha256": "5e91664d59107c57da23a303841cd29423b352ea893c1ecc1085ca578a6d9f9e"
+    },
+    "mrcp-gastro-v1": {
+      "revision": 1,
+      "bytes": 2284840,
+      "sha256": "29442298d59093aab0f21773416c21450666d71da5a19a81b43af6afebed5055"
+    },
+    "mrcp-hep-v1": {
+      "revision": 1,
+      "bytes": 2742724,
+      "sha256": "174a4105c3f48ae67b821a5569eedb5814e8c2aab78f1a3791cfad2214a86743"
+    },
+    "mrcp-neuro-v1": {
+      "revision": 1,
+      "bytes": 153613,
+      "sha256": "5c2e4ce80f5dba5e77450b7c573f67ec3e9c04b0ed0a6a5c252fe3176e197013"
+    },
+    "mrcp-cardio-v1": {
+      "revision": 1,
+      "bytes": 165903,
+      "sha256": "d1a00e32eee163db1ec56b0d34af90fd675ab4e0a34d91df8511cb07c2d73e5d"
+    },
+    "mrcp-rheum-v1": {
+      "revision": 1,
+      "bytes": 171608,
+      "sha256": "b6159ceb5658d0207e719f4a03940e6ca0767aa7eb672261261eabfd03960392"
+    },
+    "tips-neuro-v1": {
+      "revision": 1,
+      "bytes": 54961,
+      "sha256": "c614d3e676e7c7cd7fa630988cdb807b10e36e1399524a01f7571cec2046cfcf"
+    },
+    "tips-id-v1": {
+      "revision": 1,
+      "bytes": 54527,
+      "sha256": "171c62626c9e3f5302a834e7362aa97edd54b7dc022ab2ea01554c0c2d5bfbb5"
+    },
+    "tips-renal-v1": {
+      "revision": 1,
+      "bytes": 44671,
+      "sha256": "b9147f31590ae2e63bf862e5d60b5b03141d1c026b7cbd7bfadb7965b1a8a6df"
+    },
+    "tips-emergency-v1": {
+      "revision": 1,
+      "bytes": 55685,
+      "sha256": "fceb94df053d111e7bfdc5ab8598127e58a257724b99c7ce31963f739287eddb"
+    }
+  },
+  "stations": {
+    "tipschest": {
+      "archiveBytes": 4306068,
+      "archiveSha256": "f3d9c24ebf1b279a31cd203990d9135e2394d35ea176418f38214714690d20b0",
+      "manifest": {
+        "schemaVersion": 1,
+        "category": "tipschest",
+        "version": 5,
+        "stationCount": 10,
+        "sha256": {
+          "toacs-tipschest.json": "a8b4bb225577c7d85689003a1745312cfcf4488cdfdc7a1969d2052777aefe65",
+          "tipschest/film-01.jpg": "6f5509605570d8e4c1d9dbd18e47bd995eaaf357c7d5639b34de718ef92a16c9",
+          "tipschest/film-02.jpg": "e294d582ac78a74bc8770c2475802f22f02ff158e42cae27c740158fa01a45cb",
+          "tipschest/film-03.jpg": "abe29ba20a136997a8bd349950a3e1c0fd230fd5110f6bec1fe5816dfed77f5c",
+          "tipschest/film-04.jpg": "e96a0557753f7ca0d07378a882fd5b4487ff689a0f3129f8456d911f14245d8c",
+          "tipschest/film-05.jpg": "395ab2ee47aef7420a8cec08e0efa1fbd2deef2f8a3967908edc10a27cbfee0e",
+          "tipschest/film-06.jpg": "0b16f6a1e54e467d85522fe258fd49d7b0f59260451d58ecceaf434cda78cb14",
+          "tipschest/film-07.jpg": "4a8fc670008bf9b3253c59ba5a2eaa48f835c3b4fc293b05421229f5b2c02c18",
+          "tipschest/film-08.jpg": "bf2a83b1182effbd94f02570ec3839d13f3009428fc0479541e6c334ba326d28",
+          "tipschest/film-09.jpg": "a145643cbec0dc811ed3ea1543efccc4fbe1f5deb9dfa0fa5d3aa9dca9e0d3d8",
+          "tipschest/film-10.jpg": "ae827b7239e09a5464bb5a0cb8744be5d9bd51a32b2a937600c23ce2524b628b",
+          "tipschest/index.pdf": "df71f7490fdf49ce8f025860b8b8807ab4eccefcb48cd31a78be00c508d94738",
+          "tipschest/parts-01.jpg": "27735e3a517c1a04977f84516837ada1e52f0ddd161f08e92d539670b5e3b4a2",
+          "tipschest/parts-02.jpg": "725d8e37fa90ae67ebb651512114d0977b15f87fc242ab55f9490e2d52b4522a",
+          "tipschest/parts-03.jpg": "73d0bc93891c4797aaf21c388c417bd4ce86557985f056d140b66fef401c2c1e",
+          "tipschest/parts-04.jpg": "8445f431a863852724adae9d6d02d3e2fb9e86b07b4e993354ccc0c9f327a347",
+          "tipschest/parts-05.jpg": "9eb379494743af73abca542fb73189dd6fe017af23db7727e0669cdeec6e495c",
+          "tipschest/parts-06.jpg": "ccb23eb8ccbd58233043d7c1ee3c12fd8e59043a18e5205de67985af76f3cc7c",
+          "tipschest/parts-07.jpg": "0eaa356d08d03a5fa2e07388d3ac2a2b622b88e8a85be6a796edd4c898d6e508",
+          "tipschest/parts-08.jpg": "82cc0b12c87ad215a86d8064c4913694c509c1dfa1f7549540eb3fa7febffbb2",
+          "tipschest/parts-09.jpg": "51a73748fc163610c8811628a1a57ea12fd134fdb266beba9daf26dc859c63c6",
+          "tipschest/parts-10.jpg": "e7c65a1b70869892f4b442212e670cb1b298f09caae355d3f1e157212acc192b",
+          "tipschest/station-01.pdf": "e4ba5675536c2b77f4338d61a753713002a40660b9cd74ca6e1cef428e54055a",
+          "tipschest/station-02.pdf": "71faeda79d695729fb12d72ffb15bcaedaa55d3f0a416977da297962d6303097",
+          "tipschest/station-03.pdf": "1c42efba9c65a6550bee50489ed1b39189b10241c673789cc5f0c717b8805b19",
+          "tipschest/station-04.pdf": "4de0e67918a6ad528d105479455b4a60f62d348b49f0a54418572cf6f855e36f",
+          "tipschest/station-05.pdf": "3d15ee148327c5a99110200e27c64021a4a1f4d314a798c84144cd3bf09e6635",
+          "tipschest/station-06.pdf": "9e8ccb47e44d4f36d27362eca08cadf925a8bae3c67a64d2153df3250900ca30",
+          "tipschest/station-07.pdf": "9d5a2bb8847cc73c2bd8b8b7f56976a418e3be9f4f0365fb84a59cadef93d2ea",
+          "tipschest/station-08.pdf": "9ab9467e8a38b814e6bdb2f133c93212057210a41e6f09b359d2ad6c1501116e",
+          "tipschest/station-09.pdf": "2a2cf89deac976052adf92adba379d49670ff42c68a15c708634af7012ddaa92",
+          "tipschest/station-10.pdf": "dc2dd107d31afea59d7d667e29d08f231eb5ea7445119e218279ed96741819e3"
+        }
+      }
+    },
+    "tipsecg": {
+      "archiveBytes": 7804581,
+      "archiveSha256": "72bc9b32be385b3cecb9ab1afc308cbfb4fc20eb109d90e78d45c1707771f9f4",
+      "manifest": {
+        "schemaVersion": 1,
+        "category": "tipsecg",
+        "version": 1,
+        "stationCount": 29,
+        "sha256": {
+          "toacs-tipsecg.json": "fe799bd4673291993ab12453e8448604f91b94f9ad10ef0139331ca2a53e358e",
+          "tipsecg/station-01.pdf": "82da56790d060305e977a9579a881af5da0283aa5a13ec0064524395ad57fa3f",
+          "tipsecg/trace-01.jpg": "5d0bfc8b08b6d2055c3e11c20b6a7b1491572922036d4c5ef76144ea28dd1079",
+          "tipsecg/station-02.pdf": "6fdefe426ef54fccc865609283bc2792bcced107930984f02552b5d7e432fe8a",
+          "tipsecg/trace-02.jpg": "94640589f0eb88c93a62e90441f68fe2de8640d8d0a0397b663ffd86f320bd24",
+          "tipsecg/station-03.pdf": "e20e78ffa2aa1a4183c249851340017e831fb859d690858bc407f9bb74678fd0",
+          "tipsecg/trace-03.jpg": "a8826882bc70aa41006a7487f607b4cd5000ba6475a61ce81b05772e01659f5c",
+          "tipsecg/station-04.pdf": "6a08b419f02dc2b8cf3f682fd0f15aa2bda3745071082717837a3e04e86a5a8b",
+          "tipsecg/trace-04.jpg": "11ce269897fd4b9346a3e0b1cfd2bc407dd704f77ef41f5b82a5adb05acef460",
+          "tipsecg/station-05.pdf": "d451f28d48bc9ac897b083347ee2e9769b0ae3fe184d4e9eac5db5d210aafabf",
+          "tipsecg/trace-05.jpg": "407ee8564461aabcc80f040d1493d48c4f1805465ea98472f0de7b96202c4b29",
+          "tipsecg/station-06.pdf": "ba8cd5acde85caf2744349b8a648f40ca2c3323e83d857926d5df449433bcff4",
+          "tipsecg/trace-06.jpg": "7de58d83ee0877f83a1e41bc5c6cfcab24e7c6071c330f31a7c238727e117e5e",
+          "tipsecg/station-07.pdf": "2a7f6e238c7658f83d34a1e08b854bcec3e6545a99e36588c46fbb53cf626289",
+          "tipsecg/trace-07.jpg": "d7486239cb670d44da2eff6812f39f1cf48ebfa86efe04acd238a5b34c94e97c",
+          "tipsecg/station-08.pdf": "f976e5467754cc81a8aab4ff2024ad55c1b549bf9730450acb34cf20be75b2d6",
+          "tipsecg/trace-08.jpg": "2cb40563c23cac90d3aa714ab8c365b62180fa9076062a801a9e187cf27001f0",
+          "tipsecg/station-09.pdf": "c63d5f41693d0e840a163664d2f6162a789db9bb6656d75d5423f6245b24af3d",
+          "tipsecg/trace-09.jpg": "728af059a1415b92c8f7cd9199291a615cda17fc08b758815127ab9eb67d5dc0",
+          "tipsecg/station-10.pdf": "d61b28373b8747dc0c597aeb216907f5e05093c483f3041efb6013c38c743827",
+          "tipsecg/trace-10.jpg": "45a2ebdd89f28956d2dab6ed05a3e283adf88ee45bc6a82f492a6e4a35098aa0",
+          "tipsecg/station-11.pdf": "ecdd1ac0fee82e7631edb8c4f9610c36a4b7675913545512a2a090b30c09f4d3",
+          "tipsecg/trace-11.jpg": "8b1bc1370548a3033f6219ceaf6c88889443136e945430adaa00def8ba303d4f",
+          "tipsecg/station-12.pdf": "f2b956b7e96d005c722671d72a914af4332042b1f68121bf5e4957d96e5e4af2",
+          "tipsecg/trace-12.jpg": "034edb9d5762cfa652b908ef318cd6abe016287b345425a0c127867ed0bda2f8",
+          "tipsecg/station-13.pdf": "a0b0ed7c8e3f953e2491fa153d0b0c9d698afc430503b3c621511a4cca123c44",
+          "tipsecg/trace-13.jpg": "c278d44f4c6d2ff96cb84178fa3f88f94d2b5c0fbb13185d5c79e95e89bd3d03",
+          "tipsecg/station-14.pdf": "f0e25d4f78184b2a741af427caf35b7698835ee36500b3d30cd9b4cdb5555748",
+          "tipsecg/trace-14.jpg": "50796179b72458fcc4259b345f4cd9c78e3a3311363e0ba457a8b8b855d8bfd6",
+          "tipsecg/station-15.pdf": "9592fd0ba4ca39f3e5d8c8dcd11c5668e4fbd4676d4cde7f14f6583b8fbc20f3",
+          "tipsecg/trace-15.jpg": "f1065110e763a6e2195a592c935b1c1d60b49ecd624157cee97dbe956fa50af5",
+          "tipsecg/station-16.pdf": "1878579bbef82c330b60bb2a785752645041c6688a3d10401bc182de56244790",
+          "tipsecg/trace-16.jpg": "a337f35dd66016ab7e75f3eefcb983e51293becb9a5d705601c1f6d7844a144b",
+          "tipsecg/station-17.pdf": "0c7a32e58703bf381779a39901470798691d8e2832ca68f81111c709055b79c9",
+          "tipsecg/trace-17.jpg": "173450a71f0712735b58b375d742e64e64e1987242c2909f96e9c839978c0198",
+          "tipsecg/station-18.pdf": "1b7c890a2cb707eb9e42d35d8c96e5629af40f50ccf4044f626815f6cb6dc3ae",
+          "tipsecg/trace-18.jpg": "cf0999aef3575ab542b8be5c9b6be14be76053a01541f0ec89366e240c0e2c8c",
+          "tipsecg/station-19.pdf": "a18af2c5af18fa2d6c2d780d1c84316f0648853c26a9c88ecebbbfe7768fb205",
+          "tipsecg/trace-19.jpg": "d9b775fb82cec46fdc5e69a7137782880b97cd22b5233900f3b697a48d6e72ba",
+          "tipsecg/station-20.pdf": "1a6a0989dff5c83479f209b960238e549259e36766ab8e59516b8621bf3b962d",
+          "tipsecg/trace-20.jpg": "99592cc89967e17ff493d7a5f177cc5334fe8414704f79a713dcfb6a7799d077",
+          "tipsecg/station-21.pdf": "ba52fe820e3ac7aa4f86c6fe7e5400f9569e031f1942a10cdbbc4f1a3e9899ad",
+          "tipsecg/trace-21.jpg": "1fba353dbcbf24b22b4a924d925efeeb7e339ee5fe8616e846ff835f41e9cb45",
+          "tipsecg/station-22.pdf": "9b88ccc691222260d44ac33eaa675408343ea40e70efd312a4d871a8e3804fb0",
+          "tipsecg/trace-22.jpg": "da2664418a59d4481db024f531c05a3f53d87c4273aaf03599967e43f4dc8e03",
+          "tipsecg/station-23.pdf": "0ad4ae6a76d69eaebc73ca7b0ad5c40a0fd97f997f3eded7b87c8cafae82d316",
+          "tipsecg/trace-23.jpg": "1904e8c8ecc26d3a52c78cabd7ed8e64492caafb0795e800e502b7e5d9c76ac4",
+          "tipsecg/station-24.pdf": "7c161e0807c93dfdb64d728d8f99b7bec29a756c65c8210e12d5db6be09ac543",
+          "tipsecg/trace-24.jpg": "e3c725ca387611893bf55af9e65a634d202e693ce9b78eef35d8cc8d280e2b63",
+          "tipsecg/station-25.pdf": "27d2425d36e12a05bf6ae3214f1970328c169065cbb3b048785d61c8f7604ab5",
+          "tipsecg/trace-25.jpg": "38f19f194ec7e8e7c4b96bab6851608cff4c4b91ba3ccc0847cddc3f2325162b",
+          "tipsecg/station-26.pdf": "cbddb966dcc03b1cf473d4234424a6e22ca76e226e17be11911d6298bd522cc4",
+          "tipsecg/trace-26.jpg": "0fa396a2a6b5ca48b5287ffb5c8bf132b87a44c4ee0fab9c261c9c79bf202227",
+          "tipsecg/station-27.pdf": "43ce7b27b9cda7d1729bb3d94d6454fd4cfbed75844ca8d80b817b9b848d2f67",
+          "tipsecg/trace-27.jpg": "243e3bc45aae6355fa26ac4e689a05b9d0d46e8db7ae49b397168f138ebd8bf0",
+          "tipsecg/station-28.pdf": "201db025e40ff8c30c9ea2379b5b037cb2c5221708c1580b18d0b616e43af9eb",
+          "tipsecg/station-29.pdf": "5d7f7f8d2ad78a9dd3d9c79f7d8b643953c23fc7c9f3ee6bef82fe44a08fad9e",
+          "tipsecg/trace-29.jpg": "0483a3431d18c71904276b3a5c8fedd16bfa05185544e54ca8cbf2d7315b6216"
+        }
+      }
+    },
+    "tipshand": {
+      "archiveBytes": 1616851,
+      "archiveSha256": "a2ac877907cf01b1139f3ef1a2a5681be391d2628c335e04b8ec6b4028617688",
+      "manifest": {
+        "schemaVersion": 1,
+        "category": "tipshand",
+        "version": 5,
+        "stationCount": 4,
+        "sha256": {
+          "toacs-tipshand.json": "f2b5adc9228fc8cbf8bbdc654e6740e460603d9780f6b31eb1767cd15251674e",
+          "tipshand/film-01.jpg": "ec259a1c4e8ba7d8e5d715a4532c894676bb998f6cdc35d7fbfa556477c731a0",
+          "tipshand/film-02.jpg": "5f371f285c99c85d9c665ca7081f76903522102183df188470c20ce03f1bd7e1",
+          "tipshand/film-03.jpg": "e10f6b4bc28aab3725419e087c26540754250ee2c143461d91a7ac0eae1c3166",
+          "tipshand/film-04.jpg": "535ce2e70ded3e77106031b021fc7d1fcd89fcd8bdb3b22dc70bbc03326f180b",
+          "tipshand/index.pdf": "1a1efc824beeb9e07d7f93fb371da5fa4639791ebc9a07d414a3a6b7a4841142",
+          "tipshand/parts-01.jpg": "4b821d6f456d0ac361ed65c5916390dc00c0b702dcf949c5af5cdfe958db45d6",
+          "tipshand/parts-02.jpg": "301fc2d148a6611c8f8e61f8455223edc1f3eac03f39209465e2f6fd4acd744d",
+          "tipshand/parts-03.jpg": "82a2ef6a0a1822b9b57108135872c19619e0b481049cc0d25eb56bab6d2cf8d8",
+          "tipshand/parts-04.jpg": "0101c3fc3a441bc8918b18706dd2dad863e980a89d1a554d203352d3823876e2",
+          "tipshand/station-01.pdf": "da074659d96ff3e5466dbc833abf2c0ac8b9a4cb6a860aa859a2527bd4997bfa",
+          "tipshand/station-02.pdf": "6c86fce848000c37a7277bc2f1a9398b70f3de534e55b580e3788281f879a040",
+          "tipshand/station-03.pdf": "66fff73997ce443abfc28dde4b1107cecd79d6ff54397e5375d1bf85b7c1a2e2",
+          "tipshand/station-04.pdf": "e1e2a164dba8b5366782c3bfe332b0aaa73772cf0d5d3032bdf3834940978eaa"
+        }
+      }
+    },
+    "tipsinstruments": {
+      "archiveBytes": 5603650,
+      "archiveSha256": "25ccc83153bbefb71db350547bec95f68fa01c8fcd8771bdace616665d0f04be",
+      "manifest": {
+        "schemaVersion": 1,
+        "category": "tipsinstruments",
+        "version": 4,
+        "stationCount": 12,
+        "sha256": {
+          "toacs-tipsinstruments.json": "7bd9cbab0a15b96e17a3a877f916f57186db32816a131830ad770587ed5ddbd2",
+          "tipsinstruments/film-01.jpg": "b00099c12d824b132f4e9cf24dcc4e176ab8014c881201622bd743aedcd1e683",
+          "tipsinstruments/film-02.jpg": "91ac5e3b57f5bf28a436f64f9c8b45857b012508317b6d1f52f2ba98c573ad0f",
+          "tipsinstruments/film-03.jpg": "10afbe3c0b0bf8c66ade08851019898597230ffebbc391f8f05aafa53fce9771",
+          "tipsinstruments/film-04.jpg": "f4ef7556d82169f3138f09a1c5b84aa800d0fb506c544d37050c06d06cbf27fd",
+          "tipsinstruments/film-05.jpg": "0d7fe71272346c88b79e33c44e9feab2cc13da9e4f7dcd75d4de80715f501b3e",
+          "tipsinstruments/film-06.jpg": "cba963890f7a20578a3fd6672474354df82d739c89f3bf6336bc5c73d9496027",
+          "tipsinstruments/film-07.jpg": "48fea7402c6f6ab12675b1f2060e799515c3513c8ca347c17aa862d1b73d462a",
+          "tipsinstruments/film-08.jpg": "f731252fc5a6fd1c80446ce8910ae39124debdce834bb7395e69ecc1e021d3a5",
+          "tipsinstruments/film-09.jpg": "5594bd620e2502d44c00f445cc4a567d5a2e99837f932dbd922de2b239da17fa",
+          "tipsinstruments/film-10.jpg": "e1320d69451ea8cbbd3a0a2e1e4388f22abb81388127b69b0837810841663c45",
+          "tipsinstruments/film-11.jpg": "f9d50295a2aaf576a9acc7213507f50784f5f02a80f036b282c5df932c499288",
+          "tipsinstruments/film-12.jpg": "e0e055221ef90f9f74d85477d9bfa3496131af4f22c1f2f840a78d7ee33debbb",
+          "tipsinstruments/index.pdf": "8c9bced66a68cc36f5b6985d4ea8421b0956d2c43a232016284a4277b4752024",
+          "tipsinstruments/parts-01.jpg": "4ca9033484751d44ab57981dfaa864a1757a7d9d3ed242d1a18e3024ce3ed7ea",
+          "tipsinstruments/parts-02.jpg": "c871978cb09cbbf2e07ff24546d74d11d67b63a0361b5ec894629d3194144ff7",
+          "tipsinstruments/parts-03.jpg": "9ebaedf861ed81ef77db3cce3715a8293c743751a257d4c8595f8242ef18c26b",
+          "tipsinstruments/parts-04.jpg": "772a4f05d446d98405437abc5012f6839438350741bb62749812c5c63aea4427",
+          "tipsinstruments/parts-05.jpg": "accc02c73532fc1743ed65050e84521415610e9babf2367bc2b25fd6a0aa3220",
+          "tipsinstruments/parts-06.jpg": "de8e13373c26963713d7484d6baf89f421511816549e2254e46676124e8ffa9e",
+          "tipsinstruments/parts-07.jpg": "f516bc34e8655f01dea7d30a35c59c2b7634ff89c7bef0f41e31be5189781b19",
+          "tipsinstruments/parts-08.jpg": "a33ab2a91edd585180d63bf570233fc18cf7bc0ce158d8dd8478335795fab95e",
+          "tipsinstruments/parts-09.jpg": "f6e9b7f3d66bdaba2d05d0d27a7d86b8a691fc656ee792eb804883bf56e8a4c4",
+          "tipsinstruments/parts-10.jpg": "e7ae7a6547581aae62ea5dde5abbb432a7b702393d26b64a8de0bfe0503fcf1a",
+          "tipsinstruments/parts-11.jpg": "f630a8c193b17209361968ca296d1202c6c6cccfc80cf9d39b38dac4aba1634b",
+          "tipsinstruments/parts-12.jpg": "89c0cc5228192245de35ccc430b5f8319d96e3e1c8cf3c44b33a3b518ab867e7",
+          "tipsinstruments/station-01.pdf": "d7752c7ed13d0e471bbe0ed8646cddb4005c143ce5fe2bb2167acc9b962fd5af",
+          "tipsinstruments/station-02.pdf": "70f2ad81e507cd1caae9dcaeba23982185c6684f521347433de8c290faf1ca87",
+          "tipsinstruments/station-03.pdf": "ba711fa89d48b6f73e11b7a6a911aee6028c34aca5c7cb05cc52e3423f3bb556",
+          "tipsinstruments/station-04.pdf": "c5cf1da5ff26fde05b012b6df1c8800f9ed858ac2c8f62342928d980d73d1343",
+          "tipsinstruments/station-05.pdf": "c65b234b63b625bf6fd1a7db5cb8e310d660e96f79b473da35980933036ec250",
+          "tipsinstruments/station-06.pdf": "a5ea550ef9951f04b2394803317504a34a787ea7659b2a00313950782149da73",
+          "tipsinstruments/station-07.pdf": "93a9207111099b2c3296918d98132266c1ec723c646a27a6e2e71e52391bbaf0",
+          "tipsinstruments/station-08.pdf": "e273730c07cf94c2ecf5642eacdedde652f311ea637366da7f07214ca1d4096b",
+          "tipsinstruments/station-09.pdf": "88917d0f041f465b4498b18f9b9823090cd90df12ea8ed725674dedb73023c71",
+          "tipsinstruments/station-10.pdf": "78e108a044570fee7db3da87db5c403c5e5d008d472cedafb6e825e363633af6",
+          "tipsinstruments/station-11.pdf": "d5913e9f8b05ffbfadf01874179f442fca785bf1e6d766f5d4f8ab225d301710",
+          "tipsinstruments/station-12.pdf": "5953c6041b08919f9e54931cede164cd4c9c0ba319cbf6843f54becafdf614c3"
+        }
+      }
+    },
+    "tipsmiscellaneous": {
+      "archiveBytes": 1347619,
+      "archiveSha256": "907e8ef0179a6f874d55dda5c1ddf4c8b06f41089efe544cad4d2c4ade796212",
+      "manifest": {
+        "schemaVersion": 1,
+        "category": "tipsmiscellaneous",
+        "version": 2,
+        "stationCount": 5,
+        "sha256": {
+          "toacs-tipsmiscellaneous.json": "313d1d2bfcfdd9b140b6e05e9376cc122ab7aea9a4d7e20d70c64c040779250a",
+          "tipsmiscellaneous/film-01.jpg": "bd078c661790c3a0ddbd651b9fec8d39e8b158968664805ecd527f197a567081",
+          "tipsmiscellaneous/film-02.jpg": "f72d2aede4afed71d2da6dfa3271175032eb9aaf81e1f2a4576e44b3d2bfcae7",
+          "tipsmiscellaneous/film-03.jpg": "4c70eb11d24ef8736e0cbf437e6f0ddaba7c9b858e6aa2639b04de9f0aea8f08",
+          "tipsmiscellaneous/film-04.jpg": "9f0affae6875feef0224ae2ebed0951137528c68308abc7ec1b7ad006e0e83c9",
+          "tipsmiscellaneous/film-05.jpg": "3d9fdd406953a07bd9386cd34ea4391fc8686639590f9871893216944ad74bd6",
+          "tipsmiscellaneous/parts-01.jpg": "ca7b52698c0a39e41bce6c21ab5576f5da280a722971dd5e000fb90f904506b0",
+          "tipsmiscellaneous/parts-02.jpg": "399e7396c73094d64d177a4a6e2f972844f4b487c3f52231702c7465bae3b206",
+          "tipsmiscellaneous/parts-03.jpg": "113e6e2b9a9b522b1ab025482eb36edc66ddf5c1abbb559527e109fd9e84a06e",
+          "tipsmiscellaneous/parts-04.jpg": "b30f8c4ddd634f6f321bed694e982e72cfb3fb392407cd4e053b3d88a4451163",
+          "tipsmiscellaneous/parts-05.jpg": "8e3a03f2a5c918b9c561a09c16da8f7095d7018b1f27a7f8dfcb58b31d5c5976",
+          "tipsmiscellaneous/study-01.pdf": "f93e4708f1ab5cf66e66de98dd48e30f1f1c1f77d41c0c3d91d823ba1ae70d24",
+          "tipsmiscellaneous/study-02.pdf": "ac0d34d0322a73a42ec447270924ad4deda08f1654d18986267df788d4ad11df",
+          "tipsmiscellaneous/study-03.pdf": "486771e3ce4e26304699fed853ed4f0c75c16bf4401d78584aed1996e9015930",
+          "tipsmiscellaneous/study-04.pdf": "597ce4a61cd3c4a3b439abd5e1337a1e7197ad6cffb7716f04fade0037406888",
+          "tipsmiscellaneous/study-05.pdf": "84086e4c1947b4be63c3c4fba9224588b46f32e9ca9ac5b8c200ece814b13bde"
+        }
+      }
+    },
+    "tipsscan": {
+      "archiveBytes": 5737435,
+      "archiveSha256": "37fd87a947446de021fc341fd982c54550350fdee290627f41ce3a3f43c6f306",
+      "manifest": {
+        "schemaVersion": 1,
+        "category": "tipsscan",
+        "version": 5,
+        "stationCount": 13,
+        "sha256": {
+          "toacs-tipsscan.json": "386708224fe4923c1bd672411351ea9be20ed3124a440f00c49171c85736cd48",
+          "tipsscan/film-01.jpg": "efc801cd82a6e99b45d006c95077adec84f9eb2d7b503e426ed835a20869a5af",
+          "tipsscan/film-02.jpg": "714eff90b3f33600caac573ed16ffc261c8e596ccbbe5be6ff6bd5c1f0194eb8",
+          "tipsscan/film-03.jpg": "6aeed3b6a61d8045d7735e65f6db28fe6ed058a5333669e52641c1d60a3329dd",
+          "tipsscan/film-04.jpg": "479b35b97b7e0ea1a8cc3b728da41d5cd486849e57156066d30ed30e1b34c675",
+          "tipsscan/film-05.jpg": "a103a609abba3f893fca4b1c73ad864a67e9ad67e418ab4322eb39282e4af97a",
+          "tipsscan/film-06.jpg": "39906d48eca6064cda59b978638c2cb2f20bce248151a4bd70c3202ab9500120",
+          "tipsscan/film-07.jpg": "c26222390988d3f7edbb32920ef8ab6b1ab6155c0c4d217736437eeb41e086c9",
+          "tipsscan/film-08.jpg": "7827ca41526ce153be74869bf133e0ae8753411d3130938d6d3689e2c9228abc",
+          "tipsscan/film-09.jpg": "426bdb33f1648753740557747b1b13fc6853f20873c17bb1c1054e628df84a42",
+          "tipsscan/film-10.jpg": "11f9f4acbc47780fb661d9d0238b6ac06c55ede0f742150b55e4304ff9ae8afb",
+          "tipsscan/film-11.jpg": "4157a35e94362495fc97baa841b844f4fc60adf9958a8a7a93a25a32208f2ce9",
+          "tipsscan/film-12.jpg": "73c28775e41a55c7066b03e90e0d70883d5812e94599fa5a67a3b61cd2b3dfb8",
+          "tipsscan/film-13.jpg": "71490a8f5fecdbbc363348193a50c403069a954c6dcd0f1191090b229698099a",
+          "tipsscan/index.pdf": "72a2362759a53ff0de0a7d70256a5043b08211f4d1563bc1a14ea747ef869f76",
+          "tipsscan/parts-01.jpg": "39940943e5b3dd424d384302399c0aedb3b1e45a30ead5a109f6b9a8dc2df8e2",
+          "tipsscan/parts-02.jpg": "20a0c11911ae3fc5fbe79135e2f4f9db62032cdab44f2bba66f6a7854b33e20e",
+          "tipsscan/parts-03.jpg": "196193c2773409cabffa93bae36ceb68af905de3ff236111ab5c5e5f09a7c497",
+          "tipsscan/parts-04.jpg": "aee948c673f6b100cc3cec0f947bc57129cfb8ab7d99936cc1546ed418944165",
+          "tipsscan/parts-05.jpg": "45a5de6df47580e0d53732c58fde6c35026569e84710af9b3deccc32885565c3",
+          "tipsscan/parts-06.jpg": "a0b793879dc68dd03e8be6715679e14c69120d4836af7e09a6b22e67c44fe81f",
+          "tipsscan/parts-07.jpg": "925502c4e6af070a93cf27c6941cdac8ba6107b5a421b84c2bd187fd6b3de5c5",
+          "tipsscan/parts-08.jpg": "17868bea68e6c9b25e6131f889bc59a249afba772e48be02d91889219a9b51cf",
+          "tipsscan/parts-09.jpg": "77505fb61c5ee190994376e781d055a367155917a4b022b82f2e9ae0a354155b",
+          "tipsscan/parts-10.jpg": "318776aad9b1a4b756a2a22f4f94e82dbcaae3ddb36123128b4b5e6a7901bbbe",
+          "tipsscan/parts-11.jpg": "322e9f6523118b3cb65e41b69ed37f5af0fad58a235b342fcc48a5e70aabdfb2",
+          "tipsscan/parts-12.jpg": "8a9ba149aa1e2e27259acdc00f3485bf6b05e5740d9a53af6e9f278138cf2351",
+          "tipsscan/parts-13.jpg": "6ff4c9a02ad4980c9754463fd7a7b268072be550247018835dde4735310532df",
+          "tipsscan/station-01.pdf": "27ad71249b22e7a5a1aaad78ac0bf89f44395af57a336f499e0326345d7a0137",
+          "tipsscan/station-02.pdf": "9f31371c9e9f015c81a66a22bdb1c967f11c9c9b2f336cdefb0c95420e543320",
+          "tipsscan/station-03.pdf": "4328b4a6019727d8e4087da6e05ad7055d89b7bb35eb6ba787685c2f936c3d70",
+          "tipsscan/station-04.pdf": "fd820f51712017756c38cca84757bf684fe036675fe55a87b4b35dbb254def06",
+          "tipsscan/station-05.pdf": "8a1b8272a7fd8e40dafef49f1016523fd0847ea131e2db32a4a1ee341013a77d",
+          "tipsscan/station-06.pdf": "aedb6cd6e21d68454e18ea33b0b24c20037bc52255c168e395710de3f3e244d5",
+          "tipsscan/station-07.pdf": "c39ec0b29006474382a6da11c1a621f885ffaecafe19e1ad75aa54287a021fca",
+          "tipsscan/station-08.pdf": "14454ee05b9b30a03b4c7ab3fe2987852d695704167a8e2d76f555ae61274e70",
+          "tipsscan/station-09.pdf": "458ca89f0744975af4f0da51134ec09d95515b16bc37ac24058792b47f869b9c",
+          "tipsscan/station-10.pdf": "2823b1180b015336aefaba500999bc1823e80f0312fc2601fc4cb16d26a29ed7",
+          "tipsscan/station-11.pdf": "31cb4a2c11b8bb7c7d42057f1f713ee3b5a45bf5216c4851bbd6894c80c36d3a",
+          "tipsscan/station-12.pdf": "6d60afa196860e283d0ef036b2e33d831db92f7fe13bef7b233191bb3a3da4f0",
+          "tipsscan/station-13.pdf": "d40f0c30c9caa9ec09c1d5eadf33780469b1b1c78603267660d8e28a00cc2f0c"
+        }
+      }
+    },
+    "tipsskull": {
+      "archiveBytes": 2252699,
+      "archiveSha256": "4430d5628a78f4401ac0193741ad0a7375c63f7a16fe299473b071b67f7d034b",
+      "manifest": {
+        "schemaVersion": 1,
+        "category": "tipsskull",
+        "version": 5,
+        "stationCount": 5,
+        "sha256": {
+          "toacs-tipsskull.json": "c5074f3b23c4adf3e24cc7c12e2a69d95283ceda60e1c4a444411b1b849bc072",
+          "tipsskull/film-01.jpg": "2946dbba381d54053a1062c42678c9132546a21a983a8712704b209e266e5f86",
+          "tipsskull/film-02.jpg": "68aa7b6703f520ca3eb142ff30679cf268e8afdfb6af645ebb8bf860761bdbe6",
+          "tipsskull/film-03.jpg": "ef42344647156bf53f4ced615497539b0ccd3a08d94269069c392ff89734a3ee",
+          "tipsskull/film-04.jpg": "8d26ed3f7b829b236fc0f68c3584ad2326557cb95d35b2c870acc658d7d126a5",
+          "tipsskull/film-05.jpg": "083c03231476e83f13282f1c495b824065bc939ec390f6755feb3113f6668f09",
+          "tipsskull/index.pdf": "77618e09037e7739c3be5d5751537f2929ddaad6784db238940d152c43545888",
+          "tipsskull/parts-01.jpg": "6c6ef8dd28df84ad56f83268a1a46376aacba78196691f8876745d981bb100ae",
+          "tipsskull/parts-02.jpg": "cb977b3c3cd9c68989cde5db2bd849be72534ee14b92d92935186c4f1c9a6101",
+          "tipsskull/parts-03.jpg": "df6290ea0f31b31bc32df6d451747a66b15c290bcdc5bb172d15ba00467d56b0",
+          "tipsskull/parts-04.jpg": "75856ee3c65f5c5f9dc65becf7f3b9f8f97987a8f5ea818e010b0b97bba5bd24",
+          "tipsskull/parts-05.jpg": "df91e30a296ccb11f420697d8e027a7ae3dceded3ee585547570c163f84b3c79",
+          "tipsskull/station-01.pdf": "13d991cc9d44408d0ac03f63c8c3015c5644d9440a19639f8e084bfb5866c6c1",
+          "tipsskull/station-02.pdf": "5b3b4ce056f1c7906cb2587914d35b2bc3f38932fb024347c8a6e694a55210f2",
+          "tipsskull/station-03.pdf": "b9db38bba607cf74fb093f755ed7d4464965fa18824ed84aec6031cfffd292ce",
+          "tipsskull/station-04.pdf": "489815b58b0a783f653f1a37da0adde1ea84f8d3fd577f0790fdbc812a18104f",
+          "tipsskull/station-05.pdf": "1e4447d9d7b5340de4be8fb0f2430bc5a55534570e2152c6aa26026efa0e7f44"
+        }
+      }
+    },
+    "tipsspine": {
+      "archiveBytes": 866594,
+      "archiveSha256": "5e8cd9f8fe12770c717624de3a97fe00e7cbe15e35ddc20b796b488c1e1c251f",
+      "manifest": {
+        "schemaVersion": 1,
+        "category": "tipsspine",
+        "version": 5,
+        "stationCount": 2,
+        "sha256": {
+          "toacs-tipsspine.json": "1c7288421b46050144fb269ec524a25de1b7803668da433bdf438ec174ee13bd",
+          "tipsspine/film-01.jpg": "a0ed1f0d35da356f95a64356d5c3ad1d7666e6754a2cf9353968635ab5e4586e",
+          "tipsspine/film-02.jpg": "8f8bbbc46cb230219607c35255568aaa6ab2c86e69ddac4a6420a9196d58e207",
+          "tipsspine/index.pdf": "874bff562a454e57b8d9fe81fbfd890ff4f5a6ff54b4cb91dc268ff1b2db74f4",
+          "tipsspine/parts-01.jpg": "80d2a868c960bcee1cb0c9a6afc1f992cdefcdf6e60e645d9d34fe01c2f82eac",
+          "tipsspine/parts-02.jpg": "026737ff569736a81a31b0b71405918f3cb3e4cad607eec7ef2eff5ab3ea1719",
+          "tipsspine/station-01.pdf": "30e6692441ba555839e2d1e670eee983afc834115618027085c05ae7dde57635",
+          "tipsspine/station-02.pdf": "d3df07a0bc36e4b429ce294fe162784f8a78d8a88e938579990b9e0394dcb43a"
+        }
+      }
+    }
+  }
+}

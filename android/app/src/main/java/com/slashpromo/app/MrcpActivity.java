@@ -150,7 +150,8 @@ public final class MrcpActivity extends Activity {
     private void load(boolean save){
         if(working||!allowed())return;
         working=true;topPage();
-        String label=save?"Downloading":"Opening online";
+        boolean refreshing=save&&offline;
+        String label=refreshing?"Refreshing offline copy":save?"Downloading":"Opening online";
         TextView status=line(body,label+" · 0%",21,NAVY,true);
         ProgressBar bar=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);
         bar.setMax(100);body.addView(bar);
@@ -165,14 +166,14 @@ public final class MrcpActivity extends Activity {
                     working=false;if(!who.equals(account)||!allowed())return;
                     bank=new MrcpReview(prefs,loaded);offline=save;dashboard();
                     if(save) StudySharing.download(this, "mrcp-" + edition.id, true);
-                    if(save)Toast.makeText(this,"100% · Available offline",Toast.LENGTH_SHORT).show();
+                    if(save)Toast.makeText(this,refreshing?"Offline copy refreshed":"100% · Available offline",Toast.LENGTH_SHORT).show();
                 });
             }catch(SecurityException denied){
                 ui(()->{if(session.equals(client.session()))ticket.revoke();locked("Sign in again to verify access.");});
             }catch(Exception problem){
                 ui(()->{working=false;if(!allowed())return;dashboard();
                     if(save && session.equals(token) && who.equals(account)) StudySharing.download(this, "mrcp-" + edition.id, false);
-                    line(body,"Could not download a verified copy. Check the connection and retry. Progress is unchanged.",15,RED,true);});
+                    line(body,refreshing?"Refresh failed. Your existing questions and progress are still available.":"Could not download a verified copy. Check the connection and retry. Progress is unchanged.",15,RED,true);});
             }
         });
     }
@@ -240,7 +241,7 @@ public final class MrcpActivity extends Activity {
             line(body,"Choose one answer, then check the reasoning for all five options. Mark cases Important or revisit mistakes.",16,INK,false);
         }else{
             choices(hero,0);
-            if(!offline)action(body,"Download for offline practice",MINT,TEAL,()->load(true));
+            action(body,offline?"Refresh offline copy":"Download for offline practice",MINT,TEAL,()->load(true));
             action(body,"Choose a 10-question set",WHITE,BLUE,this::sets);
             action(body,"Go to question number",WHITE,BLUE,this::jump);
             int unseen=bank.select(MrcpReview.NEW,0,"").size();

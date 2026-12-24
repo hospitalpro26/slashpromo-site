@@ -10,8 +10,8 @@ import java.util.Locale;
 
 final class DavidsonBook {
     static final int PAGES=1428, INDEX=1388;
-    private static final String PDF_HASH="be9776b7ad7a2758e2a86d9dae905bd1d78e35865dee3dd530bad8b8e3a864f1";
-    private static final String DB_HASH="e573eae9051bcdb05a9dc028c3ef2297ed96bfa0d56dff8babb13365586ee969";
+    static final String PDF_HASH="be9776b7ad7a2758e2a86d9dae905bd1d78e35865dee3dd530bad8b8e3a864f1";
+    static final String DB_HASH="e573eae9051bcdb05a9dc028c3ef2297ed96bfa0d56dff8babb13365586ee969";
     static File directory(Context c,String account){
         if(!account.matches("[a-f0-9]{32}"))throw new IllegalStateException("Book approval required");
         return new File(new File(c.getNoBackupFilesDir(),BookEdition.DAVIDSON.folder),account+"-24");
@@ -22,6 +22,9 @@ final class DavidsonBook {
     /** Swap only a verified staged book; retain the previous download if the swap fails. */
     static synchronized void install(File stage,File dest)throws Exception{
         if(DavidsonOfflineState.isInstalled(dest)){CmdtBook.discard(stage);return;}
+        replace(stage,dest);
+    }
+    static synchronized void replace(File stage,File dest)throws Exception{
         File backup=new File(dest.getParentFile(),dest.getName()+"-repair-"+java.util.UUID.randomUUID());
         boolean previous=dest.exists();
         if(previous)android.system.Os.rename(dest.getPath(),backup.getPath());

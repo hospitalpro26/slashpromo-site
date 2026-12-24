@@ -58,8 +58,7 @@ public final class EnglishDictionaryActivity extends Activity {
         super.onCreate(state);
         ScreenshotPolicy.apply(this,getWindow());
         prefs=getSharedPreferences("english_dictionary_device",MODE_PRIVATE);
-        packs=MedicalDictionary.catalog(this,true);
-        index=new EnglishLexicon(packs);
+        reloadCatalog();
         game=new WordPractice(getResources().openRawResource(R.raw.english_study));
         languages=new DictionaryLanguages(this,prefs);
         try(BufferedReader input=new BufferedReader(new InputStreamReader(
@@ -155,6 +154,11 @@ public final class EnglishDictionaryActivity extends Activity {
     private void hideKeyboard(){
         getSystemService(InputMethodManager.class).hideSoftInputFromWindow(scroll.getWindowToken(),0);
     }
+    private void reloadCatalog(){
+        if(index!=null)io.execute(index::close);
+        packs=MedicalDictionary.catalog(this,true);
+        index=new EnglishLexicon(packs);
+    }
     private void count(){
         total=installed=0;common=bytes=size=0;
         for(Pack p:packs){
@@ -170,6 +174,7 @@ public final class EnglishDictionaryActivity extends Activity {
     private void render(){
         generation++;
         main.removeCallbacks(progress);main.removeCallbacks(suggest);
+        if(current.name.equals(DOWNLOAD)||current.name.equals(HOME))reloadCatalog();
         hideKeyboard();count();
         bar.removeAllViews();body.removeAllViews();scroll.scrollTo(0,0);
         bar.addView(iconButton(this,"back","Back",this::onBackPressed),d(48),d(48));
@@ -251,6 +256,7 @@ public final class EnglishDictionaryActivity extends Activity {
             else{
                 if(common>0)button(box,"Everyday English · "+mb(common),true,()->start("common"));
                 if(bytes>0)button(box,(installed==0?"Download all":"Download remaining")+" · "+mb(bytes),common==0,()->start("all"));
+                if(installed>0)button(box,"Refresh all offline copies",false,()->start(DictionaryRefresh.REFRESH+"all"));
                 action(box,"Urdu translator & offline packs  ›",this::downloads);
             }
             LinearLayout day=card(results);label(day,"WORD OF THE DAY");
@@ -309,20 +315,27 @@ public final class EnglishDictionaryActivity extends Activity {
         LinearLayout box=card(body);
         label(box,"OFFLINE ENGLISH");
         gap(box,7);text(box,n(installed)+" of "+n(total),23,NAVY,true);
-        note(box,"Entries ready on this device. Everyday English covers 5,534 common and study words. The A–Z packs add the rest.");
+        note(box,"Everyday English covers common and study words. The A–Z packs add the rest.");
         if(active){
             status=text(box,"Waiting for Android…",15,TEAL,true);
             meter=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);
             meter.setMax(100);box.addView(meter,new LinearLayout.LayoutParams(-1,d(16)));
             button(box,"Stop download",false,()->{StudyTransfer.cancel(this,JOB,"");render();});
             refresh();
-        }else if(bytes>0){
+        }else{
             DownloadProgress last=StudyTransfer.progress(this,JOB,"");
             if(last.stage==DownloadProgress.Stage.PAUSED||last.stage==DownloadProgress.Stage.ERROR)
-                note(box,"Download stopped. Completed packs are safe. Check storage and connectivity, then retry.");
-            if(common>0)button(box,"Everyday English · "+mb(common),true,()->start("common"));
-            button(box,(installed==0?"Download all":"Download remaining")+" · "+mb(bytes),common==0,()->start("all"));
-            note(box,"All remaining packs need "+mb(size)+" after installation.");
+                note(box,"Download stopped. Your existing copies are safe. Check storage and connection, then retry.");
+            else if(last.stage==DownloadProgress.Stage.READY && installed>0)note(box,last.detail());
+            if(installed>0){
+                button(box,"Refresh all offline copies",false,()->start(DictionaryRefresh.REFRESH+"all"));
+                note(box,"Only changed packs are downloaded. Saved words and game scores stay on this device.");
+            }
+            if(bytes>0){
+                if(common>0)button(box,"Everyday English · "+mb(common),true,()->start("common"));
+                button(box,(installed==0?"Download all":"Download remaining")+" · "+mb(bytes),common==0,()->start("all"));
+                note(box,"All remaining packs need "+mb(size)+" after installation.");
+            }
         }
         if(installed>0){
             boolean back=!trail.isEmpty()&&trail.peek().name.equals(WORD);
@@ -334,8 +347,10 @@ public final class EnglishDictionaryActivity extends Activity {
             LinearLayout item=card(body);text(item,p.title,18,NAVY,true);
             note(item,n(p.count)+" entries  ·  "+(p.installed()?mb(p.size)+" on device":mb(p.bytes)+" download"));
             if(!active){
-                if(p.installed())action(item,"Remove offline copy",()->remove(p));
-                else action(item,"Download pack",()->start(p.key));
+                if(p.installed()){
+                    action(item,"Refresh offline copy",()->start(DictionaryRefresh.REFRESH+p.key));
+                    action(item,"Remove offline copy",()->remove(p));
+                }else action(item,"Download pack",()->start(p.key));
             }
         }
         button(body,"Sources & usage notes",false,this::about);
@@ -370,7 +385,7 @@ public final class EnglishDictionaryActivity extends Activity {
                     if(pending())return;
                     io.execute(()->{
                         index.close();
-                        boolean ok=pack.target.delete();
+                        boolean ok=pack.removeFiles();
                         main.post(()->{
                             if(isDestroyed()||isFinishing())return;
                             if(!ok)toast("Could not remove this pack.");

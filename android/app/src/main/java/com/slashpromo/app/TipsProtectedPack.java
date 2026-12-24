@@ -106,7 +106,24 @@ final class TipsProtectedPack {
                 || !installation.matches("[a-f0-9]{64}") || !approved.getAsBoolean())
             throw new SecurityException();
         ToacsPackStore.requireSection(context, category);
+        ToacsPackStore store = new ToacsPackStore(context);
         JSONObject meta = metadata(context);
+        JSONObject feed = null;
+        try { feed = StudyRefresh.fetch(); }
+        catch (IOException unavailable) {
+            if (store.hasInstalledFiles(category) || Thread.currentThread().isInterrupted()) throw unavailable;
+        }
+        if (feed != null) {
+            meta = feed.getJSONObject("stations").getJSONObject(category.id);
+            JSONObject manifest = meta.getJSONObject("manifest");
+            long version = manifest.getLong("version");
+            if (version < Math.max(revision, store.installedRevision(category)) || !category.acceptsRevision(version)
+                    || manifest.getInt("schemaVersion") != 1 || !category.id.equals(manifest.getString("category"))
+                    || !meta.getString("archiveSha256").matches("[a-f0-9]{64}")
+                    || meta.getLong("archiveBytes") < 1 || meta.getLong("archiveBytes") > 256L * 1024 * 1024)
+                throw new IOException("Incompatible study pack");
+        }
+        if (!approved.getAsBoolean()) throw new SecurityException();
         long length = meta.getLong("archiveBytes");
         MessageDigest digest = MessageDigest.getInstance("SHA-256");
         HttpsURLConnection conn = (HttpsURLConnection) new URL(ROOT + category.id).openConnection();

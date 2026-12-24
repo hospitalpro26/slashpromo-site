@@ -21,7 +21,7 @@ abstract class BookApprovalActivity extends ShortCaseScreen {
         ProgressBar bar=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);
         bar.setMax(100);bar.setIndeterminate(true);
         body.addView(bar,new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT,OwnerUi.dp(this,12)));
-        Button read=OwnerUi.button(body,"Read downloaded book",true,()->approved(account,approvedSession));
+        Button read=OwnerUi.button(body,kind.subject==null?"Read downloaded book":"Open downloaded MCQs",true,()->approved(account,approvedSession));
         read.setVisibility(hasInstalledBook(account)?View.VISIBLE:View.GONE);
         Button pause=OwnerUi.button(body,"Pause download",false,()->{StudyTransfer.cancel(this,kind,account);refresh();});
         Button retry=OwnerUi.button(body,"Resume / retry download",true,()->startTransfer(kind));
@@ -34,7 +34,7 @@ abstract class BookApprovalActivity extends ShortCaseScreen {
             boolean pending=StudyTransfer.pending(BookApprovalActivity.this,kind,account);
             boolean installed=hasInstalledBook(account);
             boolean ready=value.stage==DownloadProgress.Stage.READY&&(kind!=StudyTransfer.Kind.DAVIDSON||installed);
-            progress.setText(ready?"Download complete · 100%":value.stage==DownloadProgress.Stage.READY
+            progress.setText(ready?(value.detail().startsWith("Offline copy")?value.detail()+" · 100%":"Download complete · 100%"):value.stage==DownloadProgress.Stage.READY
                     ?"Downloaded files are unavailable. Please download again.":value.detail());
             bar.setIndeterminate(!value.determinate());
             if(value.determinate())bar.setProgress(value.percent());

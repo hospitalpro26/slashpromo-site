@@ -25,10 +25,10 @@ final class AccountClient {
  static URL shortCaseChapterUrl(ShortCaseChapter chapter) throws java.net.MalformedURLException {
   return new URL(BASE + "/v1/short-cases/content/" + chapter.id + ".html");
  }
- HttpsURLConnection bookConnection(PrivateBookDownload.Part part,int piece,String token) throws Exception {
+ HttpsURLConnection bookConnection(PrivateBookDownload.Part part,int piece,String token,long bytes) throws Exception {
   if (part.edition == BookEdition.CMDT && (!token.equals(session()) || !ExamPolicy.originalPdf(context)))
    throw new SecurityException("Original CMDT permission required");
-  if (piece < 0 || (long)piece * PrivateBookDownload.PIECE >= part.bytes) throw new IllegalArgumentException("Unknown book segment");
+  if (bytes <= 0 || bytes > BookRefresh.BOOK_LIMIT || piece < 0 || (long)piece * PrivateBookDownload.PIECE >= bytes) throw new IllegalArgumentException("Unknown book segment");
   String path=part.edition.access.substring(0,part.edition.access.lastIndexOf('/'))+"/download/"+part.type+"/"+piece;
   HttpsURLConnection c=(HttpsURLConnection)new URL(BASE+path).openConnection();
   c.setInstanceFollowRedirects(false);c.setUseCaches(false);c.setConnectTimeout(15000);c.setReadTimeout(45000);

@@ -81,6 +81,9 @@ public final class DavidsonActivity extends BookApprovalActivity {
         if(db!=null){db.close();db=null;}
         account=picker="";pending=null;history.clear();view=route("home",0);
     }
+    @Override void transferReady(StudyTransfer.Kind kind){
+        if(kind==StudyTransfer.Kind.DAVIDSON && db!=null){db.close();db=null;}
+    }
     @Override void approved(String id,String token){
         if (!requireExamAccess()) return;
         if(!id.equals(account)){clearBook();account=id;}
@@ -172,6 +175,7 @@ public final class DavidsonActivity extends BookApprovalActivity {
     private void home(){
         heading(book().title);OwnerUi.text(body,book().subtitle,15,OwnerUi.MUTED,false);
         LinearLayout offlineCard=OwnerUi.card(body);offlineStatus(offlineCard);
+        OwnerUi.button(offlineCard,"Refresh offline copy",false,this::downloadDavidson);
         OwnerUi.button(offlineCard,"Downloads & offline",false,()->go(route("downloads",0)));
         String key=account+".page";int page=getPreferences(0).getInt(key,0);
         if(page>=1&&page<=DavidsonBook.PAGES){
@@ -258,6 +262,7 @@ public final class DavidsonActivity extends BookApprovalActivity {
             long saved=(DavidsonOfflineState.downloadedBytes(directory())+500000)/1000000;
             OwnerUi.text(card,"Stored on this device: "+saved+" MB",15,OwnerUi.MUTED,false);
             OwnerUi.button(card,"Read downloaded book",true,()->go(route("home",0)));
+            OwnerUi.button(card,"Refresh offline copy",false,this::downloadDavidson);
         }else{
             OwnerUi.button(card,"Download for offline · "+downloadMegabytes()+" MB",true,this::downloadDavidson);
             OwnerUi.button(card,"Import Davidson’s study ZIP",false,this::choose);
@@ -663,6 +668,7 @@ public final class DavidsonActivity extends BookApprovalActivity {
         String key=view.getString("topic","acute");heading(DavidsonPancreatitis.title(key));
         OwnerUi.text(body,"Davidson’s · 24th edition · Original book text",15,OwnerUi.TEAL,true);
         LinearLayout offlineCard=OwnerUi.card(body);offlineStatus(offlineCard);
+        OwnerUi.button(offlineCard,"Refresh offline copy",false,this::downloadDavidson);
         OwnerUi.button(offlineCard,"Downloads & offline",false,()->go(route("downloads",0)));
         LinearLayout tabs=OwnerUi.row(this);body.addView(tabs);boolean original=view.getBoolean("original");
         control(tabs,"Text form",!original,()->{view.putBoolean("original",false);render();});

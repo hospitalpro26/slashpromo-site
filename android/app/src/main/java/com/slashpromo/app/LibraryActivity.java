@@ -1262,6 +1262,60 @@ public final class LibraryActivity extends Activity {
         });
     }
 
+    private void refreshOfflinePack(ToacsCategory category, int screen, TextView status, LinearLayout actions) {
+        if (screen != generation || !examActionAllowed() || !category.examSection().equals(activeExamSection)) return;
+        for (int i = 0; i < actions.getChildCount(); i++) actions.getChildAt(i).setEnabled(false);
+        status.setText("Checking for updated material… Your offline copy is safe.");
+        worker.execute(() -> {
+            try {
+                ToacsCatalog verified = ToacsCatalog.forRefresh(this, category);
+                ToacsCatalog.Entry latest = verified.entry(category);
+                boolean unchanged = ToacsCatalog.verifiedOfflineCopy(new ToacsPackStore(this), category, latest);
+                runOnUiThread(() -> {
+                    if (isDestroyed() || generation != screen || !examActionAllowed()
+                            || !category.examSection().equals(activeExamSection)) return;
+                    toacsCatalog = verified;
+                    studyCatalogCheckedAt = android.os.SystemClock.elapsedRealtime();
+                    if (unchanged) {
+                        toacsCategory(category, false);
+                        Toast.makeText(this, "Offline copy is up to date", Toast.LENGTH_SHORT).show();
+                    } else if (BulkStudyService.start(this, java.util.Collections.singletonMap(category, latest), true)) {
+                        toacsCategory(category, false);
+                    } else {
+                        toacsCategory(category, false);
+                        Toast.makeText(this, "Could not queue refresh. Your offline copy is kept.", Toast.LENGTH_LONG).show();
+                    }
+                });
+            } catch (Exception unavailable) {
+                runOnUiThread(() -> {
+                    if (isDestroyed() || generation != screen || !examActionAllowed()) return;
+                    status.setText("Could not refresh. Your offline copy and bookmarks are still available.");
+                    for (int i = 0; i < actions.getChildCount(); i++) actions.getChildAt(i).setEnabled(true);
+                });
+            }
+        });
+    }
+
+    private void watchOfflinePack(ToacsCategory category, int screen, TextView status, ToacsCatalog.Entry expected) {
+        if (isDestroyed() || generation != screen || !examActionAllowed()) return;
+        if (BulkStudyService.selected(this, category)) {
+            status.setText("Refreshing offline copy… You can keep reading.");
+            toacsHandler.postDelayed(() -> watchOfflinePack(category, screen, status, expected), 1200);
+            return;
+        }
+        status.setText("Verifying offline copy…");
+        worker.execute(() -> {
+            boolean current = ToacsCatalog.verifiedOfflineCopy(new ToacsPackStore(this), category, expected);
+            runOnUiThread(() -> {
+                if (isDestroyed() || generation != screen || !examActionAllowed()) return;
+                stationPacks.remove(category.id);
+                toacsCategory(category, false);
+                Toast.makeText(this, current ? "Offline copy refreshed" : "Check the download. Your previous files are kept.",
+                        Toast.LENGTH_LONG).show();
+            });
+        });
+    }
+
     private void toacsCategory(ToacsCategory category, boolean checkLatest) {
         if (!requireExam(category.examSection(), () -> toacsCategory(category, checkLatest))) return;
         if (category.isTips()) { launchTips(category, null, 0, "download"); return; }
@@ -1271,8 +1325,11 @@ public final class LibraryActivity extends Activity {
         TextView catalogNotice = label(studyCatalogCheckedAt > 0
                 ? "Published material checked during this session." : "Check for new stations without removing your download.", 15);
         body.addView(catalogNotice);
-        button("Check for new stations", () -> checkCategoryUpdates(category, screen, catalogNotice));
-        if (checkLatest && (studyCatalogCheckedAt == 0
+        ToacsPackStore store = new ToacsPackStore(this);
+        boolean installed = store.hasInstalledFiles(category);
+        if (installed) catalogNotice.setText("Refresh to check for new material. Your bookmarks and progress are kept.");
+        else button("Check for new stations", () -> checkCategoryUpdates(category, screen, catalogNotice));
+        if (!installed && checkLatest && (studyCatalogCheckedAt == 0
                 || android.os.SystemClock.elapsedRealtime() - studyCatalogCheckedAt > 120000))
             checkCategoryUpdates(category, screen, catalogNotice);
         TextView status = label("", 16);
@@ -1283,8 +1340,6 @@ public final class LibraryActivity extends Activity {
         ToacsDownloadController downloads = new ToacsDownloadController(this);
         ToacsDownloadState state = new ToacsDownloadState(this);
         ToacsCatalog.Entry entry = toacsEntry(category);
-        ToacsPackStore store = new ToacsPackStore(this);
-        boolean installed = store.hasInstalledFiles(category);
         boolean update = store.updateAvailable(category, entry);
         long pendingId = state.jobId(category);
         if (installed) {
@@ -1295,6 +1350,22 @@ public final class LibraryActivity extends Activity {
             else if (category.isTuberculosis()) addCategoryAction(actions, "Open TB section", () -> tbSection(category));
             else if (criteria) addCategoryAction(actions, "Open diagnostic criteria", this::diagnosticCriteria);
             else addCategoryAction(actions, "Open stations", () -> examPractice(category.id));
+            if (BulkStudyService.selected(this, category)) {
+                addCategoryAction(actions, "Stop download", () -> runCategoryAction(category, screen, actions,
+                        status, "Stopping download…", "Could not stop the download.", () -> {
+                            synchronized (ToacsDownloadController.class) {
+                                BulkStudyService.forget(this, category, null);
+                                long job = state.jobId(category);
+                                if (job >= 0 && !downloads.discardJob(category, job))
+                                    throw new IOException("Cannot cancel download");
+                            }
+                        }));
+                ToacsCatalog.Entry active = state.selectedEntry(category);
+                watchOfflinePack(category, screen, status, active == null ? entry : active);
+                return;
+            }
+            if (pendingId < 0)
+                addCategoryAction(actions, "Refresh offline copy", () -> refreshOfflinePack(category, screen, status, actions));
             addCategoryAction(actions, "Remove download", () -> new ExamDialogBuilder()
                     .setTitle("Remove " + category.title + " download?")
                     .setMessage("Station bookmarks are kept.")

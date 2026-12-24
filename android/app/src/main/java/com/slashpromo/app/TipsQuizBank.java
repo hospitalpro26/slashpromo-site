@@ -5,7 +5,6 @@ import android.util.AtomicFile;
 import java.io.*;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
 import java.util.HashSet;
 import javax.net.ssl.HttpsURLConnection;
 import org.json.JSONArray;
@@ -57,8 +56,10 @@ final class TipsQuizBank {
     }
     final Item[] items;
     TipsQuizBank(byte[] bytes, Set set) throws Exception {
-        if (bytes.length!=set.bytes || !MlcCrypto.hex(MessageDigest.getInstance("SHA-256").digest(bytes)).equals(set.sha))
-            throw new IOException("Unexpected MCQ download");
+        this(bytes,set,new StudyRefresh.Pin(set.bytes,set.sha));
+    }
+    private TipsQuizBank(byte[] bytes, Set set, StudyRefresh.Pin pin) throws Exception {
+        pin.verify(bytes);
         JSONArray rows=new JSONArray(new String(bytes,StandardCharsets.UTF_8));
         if (rows.length()!=set.count || set.count<100) throw new IOException("Incomplete system");
         items=new Item[set.count];
@@ -72,7 +73,11 @@ final class TipsQuizBank {
             throw new SecurityException();
         AtomicFile file=set.file(context,account);
         byte[] plain;
+        StudyRefresh.Pin pin=new StudyRefresh.Pin(set.bytes,set.sha);
         if (download) {
+            pin=pin.latest("tips-"+set.slug+"-v1",StudyRefresh.QUIZ_LIMIT,file.getBaseFile().isFile());
+            if (!token.equals(client.session()) || !ExamPolicy.allowed(context,"tips-mcqs",account))
+                throw new SecurityException();
             String device=client.deviceId();
             if (!token.matches("[a-f0-9]{64}") || !device.matches("[a-f0-9]{64}")) throw new SecurityException();
             URL url=new URL("https://app.slashview.workers.dev/material/tips-mcqs/"+set.slug);
@@ -87,26 +92,43 @@ final class TipsQuizBank {
                 int status=c.getResponseCode();
                 if (status==401 || status==403) throw new SecurityException();
                 if (status!=200) throw new IOException("Unavailable");
-                try (InputStream in=c.getInputStream(); ByteArrayOutputStream out=new ByteArrayOutputStream(set.bytes)) {
+                try (InputStream in=c.getInputStream(); ByteArrayOutputStream out=new ByteArrayOutputStream(pin.bytes)) {
                     byte[] block=new byte[4096]; int n;
                     while ((n=in.read(block))!=-1) {
-                        if (out.size()+n>set.bytes || Thread.currentThread().isInterrupted()) throw new IOException();
-                        out.write(block,0,n); progress.percent(out.size()*100/set.bytes);
+                        if (out.size()+n>pin.bytes || Thread.currentThread().isInterrupted()) throw new IOException();
+                        out.write(block,0,n); progress.percent(out.size()*100/pin.bytes);
                     }
                     plain=out.toByteArray();
                 }
             } finally { c.disconnect(); }
         } else {
             byte[] ciphertext;
-            synchronized (LOCK) { ciphertext=MlcAuthorization.readBounded(file,set.bytes+1024); }
-            plain=access.protectTipsQuiz(ciphertext,account,token,false,set);
+            synchronized (LOCK) { ciphertext=MlcAuthorization.readBounded(file,StudyRefresh.QUIZ_LIMIT+1024); }
+            byte[] decrypted=access.protectTipsQuiz(ciphertext,account,token,false,set);
+            try {
+                pin=StudyRefresh.Pin.saved(decrypted,pin);
+                plain=pin.content(decrypted);
+            } finally { if (pin.revision!=1) MlcCrypto.wipe(decrypted); }
         }
         try {
             if (!token.equals(client.session()) || !ExamPolicy.allowed(context,"tips-mcqs",account)) throw new SecurityException();
-            TipsQuizBank bank=new TipsQuizBank(plain,set);
+            TipsQuizBank bank=new TipsQuizBank(plain,set,pin);
             if (download) {
-                byte[] protectedData=access.protectTipsQuiz(plain,account,token,true,set);
-                synchronized (LOCK) { MlcAuthorization.write(file,protectedData); }
+                synchronized (LOCK) {
+                    if (file.getBaseFile().isFile()) {
+                        byte[] previous=null;
+                        try {
+                            previous=access.protectTipsQuiz(MlcAuthorization.readBounded(file,StudyRefresh.QUIZ_LIMIT+1024),
+                                    account,token,false,set);
+                            pin.checkReplacement(previous);
+                        } catch (java.security.GeneralSecurityException damaged) {
+                            // A verified download can repair a damaged ciphertext. Session checks still apply.
+                        } finally { MlcCrypto.wipe(previous); }
+                    }
+                    byte[] record=pin.record(plain);
+                    try { MlcAuthorization.write(file,access.protectTipsQuiz(record,account,token,true,set)); }
+                    finally { MlcCrypto.wipe(record); }
+                }
             }
             return bank;
         } finally { MlcCrypto.wipe(plain); }
