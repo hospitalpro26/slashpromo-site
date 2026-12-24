@@ -21,6 +21,10 @@ final class DrugReferenceCatalog {
     final JSONArray systems, conditions, drugs, sources;
 
     static DrugReferenceCatalog load(Context context) throws IOException, JSONException {
+        synchronized (BookRefresh.class) {
+            try { return BookRefresh.parse(BookRefresh.drugFile(context).readFully()); }
+            catch (Exception absent) { /* The packaged reference is always available offline. */ }
+        }
         try (InputStream input = context.getResources().openRawResource(R.raw.drugs_dosages);
              ByteArrayOutputStream output = new ByteArrayOutputStream()) {
             byte[] buffer = new byte[8192];

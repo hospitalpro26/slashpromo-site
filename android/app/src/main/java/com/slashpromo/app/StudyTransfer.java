@@ -175,7 +175,7 @@ public final class StudyTransfer extends JobService {
                             n<0?"Verifying the update…":"Downloading · "+Math.min(99,n)+"%");
                 }))throw new IOException("Another update is being verified.");
             } else if(k==Kind.DICTIONARY || k==Kind.ENGLISH){
-                MedicalDictionary.download(this,info.getString("selection",""),new MedicalDictionary.Transfer(){
+                result=MedicalDictionary.download(this,info.getString("selection",""),new MedicalDictionary.Transfer(){
                     public boolean active(){return !self.isInterrupted() && valid(info);}
                     public void update(DownloadProgress progress){StudyTransfer.this.update(job,progress);}
                 },k==Kind.ENGLISH);
@@ -191,18 +191,24 @@ public final class StudyTransfer extends JobService {
                     if(self.isInterrupted()||!active(info))throw new InterruptedIOException();
                     CmdtMcqBank.install(this,account,bank,data.body);
                 }else{
+                    stage(job,DownloadProgress.Stage.CONNECTING,"Checking for new material…");
+                    org.json.JSONObject latest=BookRefresh.index();
+                    boolean changed=false;
                     for(PrivateBookDownload.Part part:PrivateBookDownload.Part.values()){
                         if(part.edition!=k.edition)continue;
                         File dest=k==Kind.DAVIDSON?DavidsonBook.directory(this,account):k==Kind.CMDT?CmdtBook.directory(this,account):new File(
                                 new File(getNoBackupFilesDir(),k.edition.folder),
                                 account+(part==PrivateBookDownload.Part.OXFORD_PRINT?"-eleventh-edition.pdf":"-topic-study.zip"));
-                        if(k==Kind.DAVIDSON?DavidsonOfflineState.isInstalled(dest):dest.exists())continue;
+                        BookRefresh wanted=new BookRefresh(latest,part);
+                        stage(job,DownloadProgress.Stage.VERIFYING,"Checking offline copy…");
+                        if(wanted.current(dest))continue;
+                        changed=true;
                         PrivateBookDownload.install(new File(getNoBackupFilesDir(),"private-book-downloads"),
-                            client,account,token,part,()->!self.isInterrupted()&&active(info),
+                            client,account,token,part,wanted,()->!self.isInterrupted()&&active(info),
                             new PrivateBookDownload.Progress(){
                                 public void update(long received){
-                                    DownloadProgress.Stage state=received>=part.bytes?DownloadProgress.Stage.VERIFYING:DownloadProgress.Stage.DOWNLOADING;
-                                    DownloadProgress value=new DownloadProgress(state,received,part.bytes,
+                                    DownloadProgress.Stage state=received>=wanted.size?DownloadProgress.Stage.VERIFYING:DownloadProgress.Stage.DOWNLOADING;
+                                    DownloadProgress value=new DownloadProgress(state,received,wanted.size,
                                             state==DownloadProgress.Stage.VERIFYING?"Verifying downloaded files…":"Downloading "+part.type);
                                     StudyTransfer.this.update(job,value);
                                 }
@@ -214,11 +220,17 @@ public final class StudyTransfer extends JobService {
                                 if(!active(info))throw new PrivateBookDownload.AccessChanged();
                                 if(k==Kind.CMDT||k==Kind.DAVIDSON){
                                     try(InputStream in=new FileInputStream(file)){
-                                        File stage=k==Kind.DAVIDSON?DavidsonBook.extract(in,dest):CmdtBook.extract(in,dest);
+                                        File stage=CmdtBook.extract(in,dest,wanted.pdf,wanted.db,k.title);
                                         try{approve(client,k,account,token);
                                             if(self.isInterrupted()||!active(info))throw new InterruptedIOException();
-                                            if(k==Kind.DAVIDSON)DavidsonBook.install(stage,dest);
-                                            else CmdtBook.install(stage,dest);
+                                            if(k==Kind.DAVIDSON){
+                                                if(!DavidsonOfflineState.isInstalled(stage))throw new IOException("Invalid study index");
+                                            }else try(android.database.sqlite.SQLiteDatabase db=CmdtBook.open(stage)){
+                                                if(CmdtBook.rows(db,"SELECT title FROM topics LIMIT 1").isEmpty())
+                                                    throw new IOException("Invalid study index");
+                                            }
+                                            if(!active(info)||!token.equals(client.session()))throw new InterruptedIOException();
+                                            DavidsonBook.replace(stage,dest);
                                         }finally{CmdtBook.discard(stage);}
                                     }
                                 }else{
@@ -228,6 +240,7 @@ public final class StudyTransfer extends JobService {
                                 }
                             });
                     }
+                    result=changed?"Offline copy updated":"Offline copy is up to date";
                 }
                 if(self.isInterrupted()||!active(info))throw new InterruptedIOException();
                 // Persist the fresh grant even if the reader was closed while Android downloaded.

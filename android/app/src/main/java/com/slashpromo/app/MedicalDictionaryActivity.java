@@ -44,9 +44,7 @@ public final class MedicalDictionaryActivity extends Activity {
         super.onCreate(state);
         ScreenshotPolicy.apply(this,getWindow());
         prefs=getSharedPreferences("medical_dictionary_device",MODE_PRIVATE);
-        packs=catalog(this);
-        for(Pack p:packs)if(p.internal())medicine=p;
-        index=new Index(packs);
+        reloadCatalog();
         requests=new DictionaryRequests(this);
         LinearLayout root=column(this);
         root.setBackgroundColor(BACKGROUND);
@@ -86,6 +84,7 @@ public final class MedicalDictionaryActivity extends Activity {
         super.onResume();
         resumed=true;
         if("downloads".equals(page))downloads();
+        else if("browse".equals(page) && monitoring)refreshTransfer();
     }
     @Override protected void onPause() {
         resumed=false;
@@ -159,7 +158,15 @@ public final class MedicalDictionaryActivity extends Activity {
             .setPositiveButton("Close",null).show();
     }
 
+    private void reloadCatalog(){
+        if(index!=null)io.execute(index::close);
+        packs=catalog(this);
+        for(Pack p:packs)if(p.internal())medicine=p;
+        if(!specialty.isEmpty()&&!medicine.readable().specialties.containsKey(specialty))specialty="";
+        index=new Index(packs);
+    }
     private void downloads() {
+        reloadCatalog();
         reset("downloads","Medical Dictionary");
         int total=0, installed=0;
         long bytes=0,size=0;
@@ -182,12 +189,19 @@ public final class MedicalDictionaryActivity extends Activity {
             progress.setMax(100);top.addView(progress,new LinearLayout.LayoutParams(-1,d(16)));
             button(top,"Stop download",false,()->{StudyTransfer.cancel(this,JOB,"");downloads();});
             refreshTransfer();
-        } else if(bytes>0) {
+        } else {
             DownloadProgress last=StudyTransfer.progress(this,JOB,"");
             if(last.stage==DownloadProgress.Stage.ERROR || last.stage==DownloadProgress.Stage.PAUSED)
-                caption(top,"Download stopped. Completed categories are safe. Check storage and connection, then try again.");
-            button(top,(installed==0?"Download all":"Download remaining")+" · "+mb(bytes),installed==0,()->start("all"));
-            caption(top,"Needs "+mb(size)+" of free space after installation.");
+                caption(top,"Download stopped. Your existing copies are safe. Check storage and connection, then retry.");
+            else if(last.stage==DownloadProgress.Stage.READY && installed>0)caption(top,last.detail());
+            if(installed>0){
+                button(top,"Refresh all offline copies",false,()->start(DictionaryRefresh.REFRESH+"all"));
+                caption(top,"Checks installed categories and downloads only changed copies. Saved terms stay on this device.");
+            }
+            if(bytes>0){
+                button(top,(installed==0?"Download all":"Download remaining")+" · "+mb(bytes),installed==0,()->start("all"));
+                caption(top,"Needs "+mb(size)+" of free space after installation.");
+            }
         }
         caption(top,"NLM MeSH 2026 · MedlinePlus · NCI Thesaurus™");
         sharingButton(top);
@@ -201,12 +215,14 @@ public final class MedicalDictionaryActivity extends Activity {
             if(p.available()) {
                 if(p.upgradeAvailable()) {
                     caption(box,count(p.readable().count)+" entries still available offline");
-                    if(!monitoring)button(box,"Update Internal Medicine",true,()->start(INTERNAL));
                 }
                 button(box,"Available offline  ·  Browse",false,()->{
                     resetFilters();filter=p.key;browse();
                 });
-                if(!monitoring)button(box,"Remove offline copy",false,()->remove(p));
+                if(!monitoring){
+                    button(box,"Refresh offline copy",p.upgradeAvailable(),()->start(DictionaryRefresh.REFRESH+p.key));
+                    button(box,"Remove offline copy",false,()->remove(p));
+                }
             } else if(!monitoring) button(box,p.internal()?"Download Internal Medicine":"Download",p.internal(),()->start(p.key));
         }
     }
@@ -219,7 +235,13 @@ public final class MedicalDictionaryActivity extends Activity {
         Toast.makeText(this,"Unable to queue the download. Reopen Slashview and try again.",Toast.LENGTH_LONG).show();
     }
     private void refreshTransfer() {
-        if(!resumed || !"downloads".equals(page) || !monitoring)return;
+        if(!resumed || !monitoring)return;
+        if("browse".equals(page)){
+            if(pending())main.postDelayed(refresh,750);
+            else{monitoring=false;reloadCatalog();browse();}
+            return;
+        }
+        if(!"downloads".equals(page))return;
         if(!pending()) {
             main.post(()->{if(resumed && "downloads".equals(page))downloads();});
             return;
@@ -273,6 +295,7 @@ public final class MedicalDictionaryActivity extends Activity {
             }).show();
     }
     private void browse() {
+        if(monitoring && !pending()){monitoring=false;reloadCatalog();}
         if(available()==0){downloads();return;}
         reset("browse","Medical Dictionary");
         history.clear();
@@ -291,8 +314,15 @@ public final class MedicalDictionaryActivity extends Activity {
                 filter=INTERNAL;specialty=letter="";offset=browseY=0;browse();
             });
         }
-        if(medicine.upgradeAvailable() && list.equals("All") && (profiles || filter.isEmpty()) && !pending())
-            button(body,"Update Internal Medicine  ·  "+mb(medicine.bytes),true,()->start(INTERNAL));
+        if(monitoring){
+            button(body,"View download progress",false,this::downloads);
+            main.postDelayed(refresh,750);
+        }else if(list.equals("All") && !filter.isEmpty()){
+            button(body,"Refresh offline copy",profiles && medicine.upgradeAvailable(),
+                    ()->start(DictionaryRefresh.REFRESH+filter));
+        }else if(medicine.upgradeAvailable() && list.equals("All")){
+            button(body,"Update Internal Medicine  ·  "+mb(medicine.bytes),true,()->start(DictionaryRefresh.REFRESH+INTERNAL));
+        }
         if(!profiles)text(body,count(available())+" entries offline",14,TEAL,true);
         EditText field=new EditText(this);
         styleField(field);

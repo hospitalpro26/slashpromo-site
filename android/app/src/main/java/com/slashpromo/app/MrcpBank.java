@@ -4,7 +4,6 @@ import android.content.Context;
 import android.util.AtomicFile;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
 import java.util.*;
 import javax.net.ssl.HttpsURLConnection;
 import org.json.*;
@@ -96,8 +95,10 @@ final class MrcpBank {
         }
     }
     MrcpBank(byte[] data, Edition edition) throws Exception {
-        if(data.length!=edition.size || !MlcCrypto.hex(MessageDigest.getInstance("SHA-256").digest(data)).equals(edition.sha))
-            throw new IOException("Incomplete or unexpected edition");
+        this(data,edition,new StudyRefresh.Pin(edition.size,edition.sha));
+    }
+    private MrcpBank(byte[] data, Edition edition, StudyRefresh.Pin pin) throws Exception {
+        pin.verify(data);
         JSONObject doc=new JSONObject(new String(data, StandardCharsets.UTF_8));
         if(!doc.getString("edition").equals(edition.id+"-v1"))throw new IOException("Unexpected edition");
         sources=doc.getJSONObject("sources");
@@ -123,20 +124,28 @@ final class MrcpBank {
     }
     static MrcpBank open(AtomicFile file,OxfordClinicalOffline access,String id,String token,Edition edition) throws Exception {
         synchronized(LOCK){
-            byte[] data=access.protectMrcp(MlcAuthorization.readBounded(file,edition.size+128),id,token,false,edition);
-            try{return new MrcpBank(data,edition);}finally{MlcCrypto.wipe(data);}
+            byte[] plain=access.protectMrcp(MlcAuthorization.readBounded(file,StudyRefresh.MRCP_LIMIT+1024),id,token,false,edition);
+            byte[] data=null;
+            try{
+                StudyRefresh.Pin pin=StudyRefresh.Pin.saved(plain,new StudyRefresh.Pin(edition.size,edition.sha));
+                data=pin.content(plain);
+                return new MrcpBank(data,edition,pin);
+            }finally{MlcCrypto.wipe(data);MlcCrypto.wipe(plain);}
         }
     }
     interface Progress {void update(int percent);}
     static byte[] read(InputStream input,Progress progress,Edition edition) throws IOException {
-        byte[] bytes=new byte[edition.size];
+        return read(input,progress,edition.size);
+    }
+    private static byte[] read(InputStream input,Progress progress,int length) throws IOException {
+        byte[] bytes=new byte[length];
         int pos=0,last=-1;
-        while(pos<edition.size){
+        while(pos<length){
             if(Thread.currentThread().isInterrupted())throw new InterruptedIOException();
-            int got=input.read(bytes,pos,Math.min(16384,edition.size-pos));
+            int got=input.read(bytes,pos,Math.min(16384,length-pos));
             if(got<=0)throw new EOFException();
             pos+=got;
-            int percent=99*pos/edition.size;
+            int percent=99*pos/length;
             if(percent>last){progress.update(percent);last=percent;}
         }
         if(input.read()!=-1)throw new IOException("Oversized content");
@@ -144,18 +153,31 @@ final class MrcpBank {
     }
     static MrcpBank fetch(AccountClient client,OxfordClinicalOffline access,String id,String token,
                           AtomicFile file,Progress progress,Edition edition) throws Exception {
+        StudyRefresh.Pin pin=new StudyRefresh.Pin(edition.size,edition.sha).latest("mrcp-"+edition.id+"-v1",
+                StudyRefresh.MRCP_LIMIT,file!=null&&file.getBaseFile().isFile());
         HttpsURLConnection connection=client.mrcpConnection(token,edition);
         try{
             int status=connection.getResponseCode();
             if(status==401 || status==403)throw new SecurityException();
             if(status!=200)throw new IOException("Download unavailable");
             try(InputStream input=connection.getInputStream()){
-                byte[] data=read(input,progress,edition);
+                byte[] data=read(input,progress,pin.bytes);
                 try{
-                    MrcpBank checked=new MrcpBank(data,edition);
+                    MrcpBank checked=new MrcpBank(data,edition,pin);
                     if(file!=null){
                         synchronized(LOCK){
-                            MlcAuthorization.write(file,access.protectMrcp(data,id,token,true,edition));
+                            if(file.getBaseFile().isFile()){
+                                byte[] previous=null;
+                                try{
+                                    previous=access.protectMrcp(MlcAuthorization.readBounded(file,StudyRefresh.MRCP_LIMIT+1024),id,token,false,edition);
+                                    pin.checkReplacement(previous);
+                                }catch(java.security.GeneralSecurityException damaged){
+                                    // A verified download can repair a damaged ciphertext. Session checks still apply.
+                                }finally{MlcCrypto.wipe(previous);}
+                            }
+                            byte[] record=pin.record(data);
+                            try{MlcAuthorization.write(file,access.protectMrcp(record,id,token,true,edition));}
+                            finally{MlcCrypto.wipe(record);}
                         }
                     }
                     return checked;

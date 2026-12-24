@@ -67,6 +67,8 @@ public final class CmdtActivity extends BookApprovalActivity {
                 && (!state.containsKey("treatmentSystem") || ExamPolicy.treatment(this,state.getString("treatmentSystem")));
     }
     @Override void transferReady(StudyTransfer.Kind kind){
+        if(kind.subject!=null){mcqs=null;quiz=null;loadedSubject=null;}
+        if(kind==StudyTransfer.Kind.CMDT)closeDb();
         if(kind==StudyTransfer.Kind.CMDT && (pendingLink||state.containsKey("treatmentSystem")))
             approved(approvedAccount,approvedSession);
     }
@@ -100,7 +102,7 @@ public final class CmdtActivity extends BookApprovalActivity {
         if(pending!=null && originalAllowed()){importBook(pending);return;}
         pending=null;
         if(directory().isDirectory()&&db==null){
-            try{db=CmdtBook.open(directory());}catch(Exception bad){screen("CMDT 2026");message("The private study database could not be opened.");return;}
+            try{db=CmdtBook.open(directory());}catch(Exception bad){screen("CMDT 2026");message("The private study database could not be opened.");if(originalAllowed())OwnerUi.button(body,"Refresh offline copy",false,this::downloadEdition);return;}
         }
         render();
     }
@@ -173,7 +175,7 @@ public final class CmdtActivity extends BookApprovalActivity {
         if(approvedSession.isEmpty()||!approvedSession.equals(client.session())){refresh();return;}
         String view=state.getString("view","home");
         if(view.startsWith("mcq")){
-            if(loadedSubject!=subject()||mcqs==null){
+            if(loadedSubject!=subject()||mcqs==null||"mcqs".equals(view)){
                 mcqs=CmdtMcqBank.load(this,approvedAccount,subject());
                 loadedSubject=subject();
             }
@@ -217,6 +219,7 @@ public final class CmdtActivity extends BookApprovalActivity {
     private void home(){
         heading("CMDT 2026","Exam");
         OwnerUi.text(body,"Current Medical Diagnosis & Treatment · 65th edition",16,OwnerUi.MUTED,false);
+        if(originalAllowed())OwnerUi.button(body,"Refresh offline copy",false,this::downloadEdition);
         int last=getPreferences(0).getInt(key("lastTopic"),0);
         if(last>0){
             String title=val("SELECT title FROM topics WHERE id=?",String.valueOf(last));

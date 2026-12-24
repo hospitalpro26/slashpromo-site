@@ -30,8 +30,16 @@ public final class BulkStudyService extends JobService {
         if(!edit.commit())return false;
         JobScheduler scheduler=c.getSystemService(JobScheduler.class);
         if(scheduler.getPendingJob(JOB)!=null)return true;
-        return scheduler.schedule(new JobInfo.Builder(JOB,new ComponentName(c,BulkStudyService.class))
-                .setPersisted(true).setMinimumLatency(0).build())==JobScheduler.RESULT_SUCCESS;
+        try {
+            if(scheduler.schedule(new JobInfo.Builder(JOB,new ComponentName(c,BulkStudyService.class))
+                    .setPersisted(true).setMinimumLatency(0).build())==JobScheduler.RESULT_SUCCESS)return true;
+        } catch (RuntimeException unavailable) {
+            android.util.Log.w("Slashview","Android could not schedule the requested study download",unavailable);
+        }
+        // A rejected request must not leave the section permanently stuck in a queued state.
+        for(Map.Entry<ToacsCategory,ToacsCatalog.Entry> item:plan.entrySet())
+            forget(c,item.getKey(),item.getValue().metadata.toString());
+        return false;
     }
     static synchronized void forget(Context c,ToacsCategory category,String expected){
         if(expected==null || expected.equals(records(c).getString(category.id,null)))

@@ -142,6 +142,7 @@ final class CmdtQuiz {
         else text(card,"No previous wrong answers in this selection.",14,MUTED,false);
         if(marks==0)text(card,"Tap Mark important on any question to save it for revision.",14,MUTED,false);
         if(group<0) {
+            action(card,"Refresh offline copy",false,view,()->host.startTransfer(StudyTransfer.Kind.forBank(subject)));
             gap(host.body,12);text(host.body,"Practise by set",20,INK,true);
             LinearLayout list=ShortCaseLibraryUi.rows(host.body);
             for(int n=0;n<bank.groupCount();n++) {

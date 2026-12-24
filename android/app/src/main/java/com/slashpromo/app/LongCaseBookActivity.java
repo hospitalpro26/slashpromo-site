@@ -662,7 +662,7 @@ public final class LongCaseBookActivity extends ShortCaseScreen {
             OwnerUi.text(card,group.display()+" · "+(saved?"Downloaded":"Available to download"),18,OwnerUi.INK,true);
             OwnerUi.text(card,group.count()+" cases · "+(group.count()*6)+" original practice questions · separate from your app update.",14,OwnerUi.MUTED,false);
             boolean queued=StudyTransfer.pending(this,StudyTransfer.Kind.LONG,approvedAccount,group.name());
-            OwnerUi.button(card,queued?"View "+group.label+" download":saved?"Refresh "+group.label+" collection":"Download "+group.label+" collection",true,
+            OwnerUi.button(card,queued?"View "+group.label+" download":saved?"Refresh offline copy":"Download "+group.label+" collection",true,
                     ()->downloadCase(StudyTransfer.Kind.LONG,group.name(),approvedAccount,this::downloads));
             if(saved)OwnerUi.button(card,"Open downloaded "+group.label,false,()->{system=group;showCases();});
         }

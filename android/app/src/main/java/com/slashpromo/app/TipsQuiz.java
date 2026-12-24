@@ -50,6 +50,7 @@ final class TipsQuiz {
             text(c,set.count+" MCQs · "+(saved?"Offline · "+attempted+" answered":((set.bytes+1023)/1024)+" KB"),14,MUTED,false);
             if (saved) bar(c,set.count,attempted);
             button(c,saved?"Open MCQs":"Download MCQs",true,()->load(set,!saved));
+            if(saved) button(c,"Refresh offline copy",false,()->load(set,true));
         }
     }
     private ProgressBar bar(LinearLayout parent,int max,int value) {
@@ -72,7 +73,8 @@ final class TipsQuiz {
         String account=host.approvedAccount,token=host.approvedSession;
         host.quizMode("quiz",set.category); host.screen(set.category.tipsTitle()+" · MCQs");
         int view=host.generation;
-        TextView state=text(host.body,download?"Downloading…":"Opening offline questions…",16,INK,true);
+        boolean refreshing=download&&set.file(host,account).getBaseFile().isFile();
+        TextView state=text(host.body,refreshing?"Refreshing offline copy…":download?"Downloading…":"Opening offline questions…",16,INK,true);
         ProgressBar bar=bar(host.body,100,0);
         host.worker.execute(()->{
             try {
@@ -92,6 +94,7 @@ final class TipsQuiz {
                         practice.draw(0);return;
                     }
                     practice.summary();
+                    if(refreshing)android.widget.Toast.makeText(host,"Offline copy refreshed",android.widget.Toast.LENGTH_SHORT).show();
                 });
             } catch (Exception failure) {
                 host.runOnUiThread(()->{
@@ -100,8 +103,10 @@ final class TipsQuiz {
                         state.setText("Reconnect to verify your exam and MCQ access.");
                         button(host.body,"Check access",true,host::refresh);
                     } else {
-                        state.setText(download?"Download interrupted. Your progress is safe.":"Reconnect to download or repair this question bank.");
-                        button(host.body,"Download MCQs",true,()->load(set,true));
+                        state.setText(refreshing?"Refresh failed. Your previous questions and progress are kept."
+                                :download?"Download interrupted. Your progress is safe.":"Reconnect to download or repair this question bank.");
+                        button(host.body,refreshing?"Refresh offline copy":"Download MCQs",true,()->load(set,true));
+                        if(refreshing)button(host.body,"Open MCQs",false,()->load(set,false));
                     }
                     button(host.body,"All MCQ systems",false,this::menu);
                 });
@@ -151,6 +156,8 @@ final class TipsQuiz {
             text(c,done+" of "+all.size()+" answered",21,INK,true);
             bar(c,all.size(),done);gap(c,8);
             text(c,right+" correct · "+(done-right)+" wrong · "+marks+" important",15,TEAL,true);
+            if(station==0 && set.file(host,account).getBaseFile().isFile())
+                action(c,"Refresh offline copy",false,view,()->load(set,true));
             text(c,"Choose what to practise",17,INK,true);
             TipsQuizReview.Session saved=review.restore();
             if(saved!=null && (station==0||saved.station==station)

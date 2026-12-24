@@ -374,7 +374,7 @@ public final class ShortCaseBookActivity extends ShortCaseScreen {
         }
         if (grant != null && !offlineMenu) {
             boolean queued=StudyTransfer.pending(this,StudyTransfer.Kind.SHORT,approvedAccount,unit.name());
-            labels.add(queued?"View download progress":saved?"Update download":"Download for offline");
+            labels.add(queued?"View download progress":saved?"Refresh offline copy":"Download for offline");
             actions.add(() -> download(unit));
         }
         if (saved) {

@@ -35,16 +35,20 @@ final class ToacsCatalog {
 
     static ToacsCatalog fetchLatest() throws Exception {
         String root = "https://api.github.com/repos/hospitalpro26/slashpromo-site/releases?per_page=30";
-        JSONArray releases = new JSONArray(new String(fetch(root, 2_000_000), StandardCharsets.UTF_8));
-        // GitHub's release list can place older study packs ahead of newer releases.
+        // Android builds also occupy release slots. Follow older pages when a page has no study release.
         java.util.List<JSONObject> studyReleases = new java.util.ArrayList<>();
-        for (int i = 0; i < releases.length(); i++) {
-            JSONObject release = releases.getJSONObject(i);
-            String tag = release.optString("tag_name");
-            if (tag.matches("study-packs-[a-f0-9]{24}") && !release.optBoolean("draft")
-                    && release.optBoolean("prerelease")) {
-                studyReleases.add(release);
+        for (int page = 1; page <= 5 && studyReleases.isEmpty(); page++) {
+            String address = page == 1 ? root : root + "&page=" + page;
+            JSONArray releases = new JSONArray(new String(fetch(address, 2_000_000), StandardCharsets.UTF_8));
+            for (int i = 0; i < releases.length(); i++) {
+                JSONObject release = releases.getJSONObject(i);
+                String tag = release.optString("tag_name");
+                if (tag.matches("study-packs-[a-f0-9]{24}") && !release.optBoolean("draft")
+                        && release.optBoolean("prerelease")) {
+                    studyReleases.add(release);
+                }
             }
+            if (releases.length() < 30) break;
         }
         studyReleases.sort(java.util.Comparator.comparing(
                 (JSONObject release) -> release.optString("published_at")).reversed());
@@ -80,6 +84,8 @@ final class ToacsCatalog {
                             "release-assets.githubusercontent.com", "objects.githubusercontent.com")
                             .contains(url.getHost())) throw new IOException("Unexpected study catalog host");
             HttpURLConnection connection = (HttpURLConnection) url.openConnection();
+            connection.setUseCaches(false);
+            connection.setRequestProperty("Cache-Control", "no-cache");
             connection.setConnectTimeout(10000);
             connection.setReadTimeout(15000);
             connection.setInstanceFollowRedirects(false);
@@ -107,6 +113,31 @@ final class ToacsCatalog {
             }
         }
         throw new IOException("Too many study catalog redirects");
+    }
+
+    /** A refresh never falls back to the APK or downgrades a newer installed pack. */
+    static ToacsCatalog forRefresh(Context context, ToacsCategory category) throws Exception {
+        ToacsPackStore.requireSection(context, category);
+        ToacsCatalog result = fetchLatest();
+        Entry latest = result.entry(category);
+        Entry bundled = new ToacsCatalog(context).entry(category);
+        long minimum = Math.max(new ToacsPackStore(context).installedRevision(category),
+                bundled == null ? 0 : bundled.manifest.getLong("version"));
+        if (latest == null || latest.manifest.getLong("version") < minimum)
+            throw new IOException("Compatible study update unavailable");
+        ToacsPackStore.requireSection(context, category);
+        return result;
+    }
+
+    // Run on the worker. An intact manifest can outlive a damaged station file or image.
+    static boolean verifiedOfflineCopy(ToacsPackStore store, ToacsCategory category, Entry expected) {
+        if (expected == null || !store.matchesInstalled(category, expected)) return false;
+        try {
+            ToacsPackValidator.validate(store.installedDirectory(category), category, expected.manifest);
+            return true;
+        } catch (Exception damaged) {
+            return false;
+        }
     }
 
     boolean hasUnsupportedPacks() {

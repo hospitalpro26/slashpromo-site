@@ -422,7 +422,7 @@ public class ExamAccessTest {
             TreatmentActivity reader=controller.get();
             awaitUi(()->text(reader.root).contains("Earlier download"));
             assertNull(button(reader.root,"Open Cardiology"));
-            assertNotNull(button(reader.root,"Update offline copy"));
+            assertNotNull(button(reader.root,"Refresh offline copy"));
             EditText query=reader.body.findViewWithTag("treatment-search");
             query.setText("synthetic");
             query.setText("testalias17");

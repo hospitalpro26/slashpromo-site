@@ -360,7 +360,7 @@ public final class TreatmentActivity extends BookApprovalActivity {
                 load(slug, false);
                 results();
             });
-            button(panel, saved ? "Update offline copy" : "Download for offline study", false, () -> {
+            button(panel, saved ? "Refresh offline copy" : "Download for offline study", false, () -> {
                 load(slug, true);
                 results();
             });

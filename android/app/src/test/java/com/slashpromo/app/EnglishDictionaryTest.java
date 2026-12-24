@@ -112,6 +112,18 @@ public class EnglishDictionaryTest {
         }
         throw new AssertionError("Missing "+value);
     }
+    @Test public void installedEnglishPacksOfferRefreshWithoutAutomaticDownload() throws Exception {
+        installCore();
+        try(var controller=Robolectric.buildActivity(EnglishDictionaryActivity.class).setup()){
+            View root=controller.get().getWindow().getDecorView();
+            assertNotNull(find(root,"Refresh all offline copies"));
+            find(root,"Offline").performClick();
+            assertNotNull(find(root,"Refresh offline copy"));
+            assertNotNull(find(root,"Refresh all offline copies"));
+            assertNotNull(find(root,"Remove offline copy"));
+            assertFalse(StudyTransfer.pending(app,StudyTransfer.Kind.ENGLISH,""));
+        }
+    }
     @Test public void noAutomaticDownloadAndPracticeAvailable(){
         try(var controller=Robolectric.buildActivity(EnglishDictionaryActivity.class).setup()){
             View root=controller.get().getWindow().getDecorView();
