@@ -200,7 +200,7 @@ public final class MedicalDictionaryActivity extends Activity {
             caption(box,count(p.count)+" entries"+"  ·  "+(p.installed()?mb(p.size)+" on device":mb(p.bytes)+" download"));
             if(p.available()) {
                 if(p.upgradeAvailable()) {
-                    caption(box,count(p.previous.count)+" entries still available offline");
+                    caption(box,count(p.readable().count)+" entries still available offline");
                     if(!monitoring)button(box,"Update Internal Medicine",true,()->start(INTERNAL));
                 }
                 button(box,"Available offline  ·  Browse",false,()->{

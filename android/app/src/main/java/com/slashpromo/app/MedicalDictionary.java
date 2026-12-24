@@ -61,13 +61,13 @@ final class MedicalDictionary {
         boolean internal(){return INTERNAL.equals(key);}
         String url(boolean english){
             if(english)return BASE+"android-161/android/lexicon/"+file;
-            return BASE+(internal()?"android-193":EDITION)+"/android/dictionary/"+file;
+            return BASE+(internal()?"android-196":EDITION)+"/android/dictionary/"+file;
         }
-        boolean upgradeAvailable() { return !installed() && previous!=null && previous.installed(); }
+        boolean upgradeAvailable() { return !installed() && previous!=null && previous.available(); }
         boolean available() { return installed() || upgradeAvailable(); }
-        Pack readable() { return upgradeAvailable() ? previous : this; }
+        Pack readable() { return upgradeAvailable() ? previous.readable() : this; }
         boolean removeFiles() {
-            if(previous!=null && previous.target.exists() && !previous.target.delete())return false;
+            if(previous!=null && !previous.removeFiles())return false;
             return !target.exists() || target.delete();
         }
         boolean installed() { return target.isFile() && target.length()==size; }
