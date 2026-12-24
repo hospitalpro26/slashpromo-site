@@ -428,7 +428,8 @@ import("/assets/cross-profile-links.js?v=20261109-patient3").catch(()=>{});
   "/doctors/sukkur/dr-bashir-ahmed-khoso/": "/videos/dr-bashir-ahmed-khoso/",
   "/doctors/sukkur/dr-aneel-ahmed-ghanghro/": "/videos/dr-aneel-ahmed-ghanghro/",
   "/doctors/sukkur/dr-sajjad-sarwar/": "/videos/dr-sajjad-sarwar-mahar/",
-  "/doctors/khairpur/dr-bakhtawar-bilal-soomro/": "/videos/dr-bakhtawar-bilal-soomro/"
+  "/doctors/khairpur/dr-bakhtawar-bilal-soomro/": "/videos/dr-bakhtawar-bilal-soomro/",
+  "/doctors/ghotki/dr-imran-ali-kalwar/": "/videos/dr-imran-ali-kalwar-418e1a81/"
 };
   const target = profiles[location.pathname];
   const title = document.querySelector('main h1');

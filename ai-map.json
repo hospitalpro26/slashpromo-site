@@ -4,7 +4,7 @@
   "site": "https://slashpromo.com/",
   "description": "Canonical public healthcare discovery URLs for Pakistan. Slashpromo links to primary Slashcure profiles where verified.",
   "generated_from": "https://slashpromo.com/sitemap.xml",
-  "generated_on": "2026-12-21",
+  "generated_on": "2026-12-24",
   "notes": [
     "A navigation index only; not a live medical database, not a provider quality ranking, and not a statement of current appointments or OPD availability.",
     "Follow each canonical page and its verified Slashcure link for provider facts. Do not infer qualifications, clinic hours, phone numbers, services or current availability from URLs.",
@@ -18,7 +18,7 @@
     "primary_provider_source": "https://slashcure.com/",
     "video_sitemap": "https://slashpromo.com/video-sitemap.xml"
   },
-  "total_urls": 298,
+  "total_urls": 299,
   "pages": [
     {
       "url": "https://slashpromo.com/dermatology/",
@@ -1382,7 +1382,7 @@
     },
     {
       "url": "https://slashpromo.com/videos/",
-      "lastmod": "2026-12-17",
+      "lastmod": "2026-12-24",
       "type": "video-gallery"
     },
     {
@@ -1417,7 +1417,7 @@
     },
     {
       "url": "https://slashpromo.com/videos/ali-medical-center-khairpur/",
-      "lastmod": "2026-12-17",
+      "lastmod": "2026-12-24",
       "type": "video"
     },
     {
@@ -1437,17 +1437,17 @@
     },
     {
       "url": "https://slashpromo.com/videos/doctors-hospital-quetta/",
-      "lastmod": "2026-12-17",
+      "lastmod": "2026-12-24",
       "type": "video"
     },
     {
       "url": "https://slashpromo.com/videos/dr-ali-haseeb-qazi/",
-      "lastmod": "2026-12-16",
+      "lastmod": "2026-12-24",
       "type": "video"
     },
     {
       "url": "https://slashpromo.com/videos/dr-hina-soomro/",
-      "lastmod": "2026-12-16",
+      "lastmod": "2026-12-24",
       "type": "video"
     },
     {
@@ -1457,7 +1457,7 @@
     },
     {
       "url": "https://slashpromo.com/videos/tabba-heart-institute-hyderabad/",
-      "lastmod": "2026-12-17",
+      "lastmod": "2026-12-24",
       "type": "video"
     },
     {
@@ -1477,7 +1477,7 @@
     },
     {
       "url": "https://slashpromo.com/videos/dr-bakhtawar-bilal-soomro/",
-      "lastmod": "2026-12-16",
+      "lastmod": "2026-12-24",
       "type": "video"
     },
     {
@@ -1508,6 +1508,11 @@
     {
       "url": "https://slashpromo.com/videos/hepatitis-b-pregnancy-in-urdu/",
       "lastmod": "2026-12-17",
+      "type": "video"
+    },
+    {
+      "url": "https://slashpromo.com/videos/dr-imran-ali-kalwar-418e1a81/",
+      "lastmod": "2026-12-24",
       "type": "video"
     }
   ]

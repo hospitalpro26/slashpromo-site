@@ -1,6 +1,16 @@
 <?xml version='1.0' encoding='utf-8'?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
+    <loc>https://slashpromo.com/videos/dr-imran-ali-kalwar-418e1a81/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://slashpromo.com/assets/videos/u44E0UD3jX4.jpg</video:thumbnail_loc>
+      <video:title>Dr. Imran Ali Kalwar, Pulmonologist in Ghotki</video:title>
+      <video:description>Meet Dr. Imran Ali Kalwar in Ghotki. See the pulmonologist profile on Slashcure for current consultation options.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/u44E0UD3jX4</video:player_loc>
+      <video:publication_date>2026-12-24</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://slashpromo.com/videos/heart-attack-signs-in-urdu/</loc>
     <video:video>
       <video:thumbnail_loc>https://slashpromo.com/assets/videos/gWZAutAIoFg.jpg</video:thumbnail_loc>
