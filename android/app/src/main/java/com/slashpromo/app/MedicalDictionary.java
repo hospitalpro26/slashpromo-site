@@ -26,6 +26,7 @@ final class MedicalDictionary {
         final SortedMap<String,Integer> specialties=new TreeMap<>();
         final int count, bytes, size;
         final File target;
+        final Pack previous;
 
         Pack(JSONObject meta, File dir) throws Exception {
             key = meta.getString("key");
@@ -53,12 +54,21 @@ final class MedicalDictionary {
                 if(n!=count)throw new IOException("Invalid specialty counts");
             }
             target = new File(dir,file.substring(0,file.length()-3));
+            // A previous edition stays readable until the entire new database verifies.
+            previous = internal() && meta.has("previous") ? new Pack(meta.getJSONObject("previous"),dir) : null;
         }
 
         boolean internal(){return INTERNAL.equals(key);}
         String url(boolean english){
             if(english)return BASE+"android-161/android/lexicon/"+file;
-            return BASE+(internal()?"android-163":EDITION)+"/android/dictionary/"+file;
+            return BASE+(internal()?"android-193":EDITION)+"/android/dictionary/"+file;
+        }
+        boolean upgradeAvailable() { return !installed() && previous!=null && previous.installed(); }
+        boolean available() { return installed() || upgradeAvailable(); }
+        Pack readable() { return upgradeAvailable() ? previous : this; }
+        boolean removeFiles() {
+            if(previous!=null && previous.target.exists() && !previous.target.delete())return false;
+            return !target.exists() || target.delete();
         }
         boolean installed() { return target.isFile() && target.length()==size; }
         SQLiteDatabase open(File db) {
@@ -210,8 +220,11 @@ final class MedicalDictionary {
         Index(List<Pack> packs) { this.packs=packs; }
         SQLiteDatabase db(Pack p) {
             SQLiteDatabase db=open.get(p.key);
-            if(db==null) {
-                db=p.open(p.target);
+            File file=p.readable().target;
+            if(db==null || !file.getPath().equals(db.getPath())) {
+                if(db!=null)db.close();
+                open.remove(p.key);
+                db=p.open(file);
                 open.put(p.key,db);
             }
             return db;
@@ -230,7 +243,7 @@ final class MedicalDictionary {
             List<Hit> hits=new ArrayList<>();
             if(!input.trim().isEmpty() && q.isEmpty()) return hits;
             for(Pack p:packs) {
-                if(!p.installed() || !filter.isEmpty() && !filter.equals(p.key))continue;
+                if(!p.available() || !filter.isEmpty() && !filter.equals(p.key))continue;
                 String extra=p.internal()?",specialty":"";
                 String sql;
                 ArrayList<String> args=new ArrayList<>();
@@ -282,8 +295,9 @@ final class MedicalDictionary {
                 List<String> part=ids.subList(first,Math.min(first+200,ids.size()));
                 String sql="SELECT id,title,'',0 FROM entries WHERE id IN ("+
                         android.text.TextUtils.join(",",Collections.nCopies(part.size(),"?"))+")";
-                for(Pack p:packs) if(p.installed()) {
-                    try(Cursor c=db(p).rawQuery(sql,part.toArray(new String[0]))) {
+                for(Pack p:packs) if(p.available()) {
+                    String lookup=p.internal()?sql.replace("'',0 FROM entries","term,0,specialty FROM lookup"):sql;
+                    try(Cursor c=db(p).rawQuery(lookup,part.toArray(new String[0]))) {
                         while(c.moveToNext())found.put(c.getString(0),new Hit(p,c));
                     }
                 }
@@ -300,7 +314,7 @@ final class MedicalDictionary {
                 List<Hit> related=new ArrayList<>();
                 // Link shared headwords both ways, including old bookmarks and recent items.
                 String term=normalize(item.title);
-                for(Pack p:packs)if(p.installed() && p.internal()!=item.pack.internal()){
+                for(Pack p:packs)if(p.available() && p.internal()!=item.pack.internal()){
                     try(Cursor other=db(p).rawQuery("SELECT id,title,term,0 FROM lookup WHERE term=? LIMIT 1",
                             new String[]{term})){
                         if(other.moveToFirst())related.add(new Hit(p,other));
