@@ -55,9 +55,9 @@ public final class DrsClinicalActivity extends ShortCaseScreen {
         OwnerUi.label(body, "FCPS-II  /  LONG CASES");
         OwnerUi.gap(body, 12);
         LinearLayout card = OwnerUi.card(body);
-        OwnerUi.text(card, "Respiratory Systems", 23, OwnerUi.NAVY, true);
+        OwnerUi.text(card, "Clinical long cases", 23, OwnerUi.NAVY, true);
         OwnerUi.gap(card, 6);
-        OwnerUi.text(card, "Heart failure", 18, OwnerUi.TEAL, true);
+        OwnerUi.text(card, "Respiratory medicine, cardiology, gastroenterology, hepatology and HIV", 18, OwnerUi.TEAL, true);
         OwnerUi.gap(card, 6);
         OwnerUi.text(card, "Browse the topic index, search headings and text, or practise the viva.",
                 15, OwnerUi.MUTED, false);
@@ -66,7 +66,7 @@ public final class DrsClinicalActivity extends ShortCaseScreen {
                 () -> load(account, token, saved, false));
         OwnerUi.button(card, saved ? "Refresh offline copy" : "Download for offline study", false,
                 () -> load(account, token, false, true));
-        if (saved) OwnerUi.text(body, "For the latest chapters and search tools, tap Refresh offline copy while online.",
+        if (saved) OwnerUi.text(body, "Tap Refresh offline copy while online to get the latest chapters and keep your bookmarks.",
                 14, OwnerUi.TEAL, false);
         OwnerUi.text(body, "Offline copies are encrypted on this device and require valid exam access.",
                 14, OwnerUi.MUTED, false);
