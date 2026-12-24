@@ -35,7 +35,7 @@ public class MedicalDictionaryTest {
         assertEquals(9,packs.size());
         cleanup();
     }
-    @After public void cleanup(){if(packs!=null)for(Pack p:packs)p.target.delete();}
+    @After public void cleanup(){if(packs!=null)for(Pack p:packs)p.removeFiles();}
     private static File archive(Pack p){
         for(String folder:new String[]{"../dictionary","dictionary","android/dictionary"}) {
             File f=new File(folder,p.file);
@@ -65,7 +65,7 @@ public class MedicalDictionaryTest {
             try(InputStream in=new FileInputStream(archive(p))){install(p,in,0,p.bytes,transfer);}
             assertTrue(p.installed());n+=p.count;
         }
-        assertEquals(68415,n);
+        assertEquals(67915+packs.get(0).count,n);
         String saved;
         try(Index db=new Index(packs)){
             Hit h=db.search("dyspnoea","signs","",10).get(0);
@@ -91,9 +91,9 @@ public class MedicalDictionaryTest {
     }
     private Pack installProfiles() throws Exception{
         Pack p=packs.stream().filter(Pack::internal).findFirst().get();
-        assertEquals(500,p.count);
-        assertEquals(13,p.specialties.size());
-        assertTrue(p.url(false).contains("/android-163/android/dictionary/"));
+        assertTrue(p.count>13000);
+        assertEquals(20,p.specialties.size());
+        assertTrue(p.url(false).contains("/android-193/android/dictionary/"));
         for(Pack original:packs)if(!original.internal()){
             assertTrue(original.url(false).contains("/android-158/android/dictionary/"));
             assertFalse(original.installed());
@@ -103,23 +103,35 @@ public class MedicalDictionaryTest {
     }
     @Test public void internalMedicineIsIndependentAndComplete() throws Exception{
         Pack medicine=installProfiles();
+        int profiles=0;
         Set<String> terms=new HashSet<>(),summaries=new HashSet<>(),details=new HashSet<>();
         try(Index index=new Index(packs)){
             for(Map.Entry<String,Integer> group:medicine.specialties.entrySet()){
-                List<Hit> items=index.search("",INTERNAL,"",501,group.getKey());
+                List<Hit> items=index.search("",INTERNAL,"",medicine.count,group.getKey());
                 assertEquals(group.getValue().intValue(),items.size());
                 for(Hit h:items){
+                    assertTrue(terms.add(h.term));
+                    if (!h.id.startsWith("IM")) continue;
+                    profiles++;
                     Definition d=index.read(h);
                     assertEquals(group.getKey(),h.specialty);
                     assertEquals(h.specialty,d.source);
-                    assertTrue(terms.add(h.term));
                     assertTrue(d.notes.length()>=60 && summaries.add(d.notes));
                     assertTrue(d.guide.length()>=140 && details.add(d.guide));
                     assertTrue(d.credit.contains("https://medlineplus.gov/") || d.credit.contains("https://meshb.nlm.nih.gov/"));
                     assertEquals(h.id,index.search(h.title,INTERNAL,"",1).get(0).id);
                 }
             }
-            assertEquals(500,terms.size());
+            assertEquals(500,profiles);
+            assertEquals(medicine.count,terms.size());
+            for (String term:Arrays.asList("Metformin","Dyspnoea","Paracetamol","Apixaban","HFrEF","JVP","Clubbing","Spirometry")){
+                Hit h=index.search(term,INTERNAL,"",1).get(0);
+                assertTrue(term,h.rank<=1);
+                Definition entry=index.read(h);
+                assertFalse(entry.notes.trim().isEmpty());
+                assertFalse(entry.credit.trim().isEmpty());
+            }
+            assertTrue(index.search("apixaban",INTERNAL,"",1,"Drugs & substances").get(0).id.startsWith("SV"));
             assertEquals("Diabetic ketoacidosis",index.search("DKA","","",1).get(0).title);
             assertEquals("Coeliac disease",index.search("celiac disease",INTERNAL,"",1).get(0).title);
             assertEquals("Iron deficiency anaemia",index.search("iron deficiency anemia",INTERNAL,"",1).get(0).title);
@@ -149,9 +161,16 @@ public class MedicalDictionaryTest {
         try(var controller=Robolectric.buildActivity(MedicalDictionaryActivity.class).setup()){
             MedicalDictionaryActivity a=controller.get();
             View root=a.getWindow().getDecorView();
-            find(root,"Internal Medicine  ·  500").performClick();
+            find(root,"Internal Medicine  ·  "+packs.get(0).count).performClick();
             finishLookup(a);
-            assertTrue(has(root,"All specialties  ·  500"));
+            assertTrue(has(root,"All categories & specialties  ·  "+packs.get(0).count));
+            java.lang.reflect.Field q=a.getClass().getDeclaredField("query");
+            q.setAccessible(true);
+            q.set(a,"acromegaly");
+            java.lang.reflect.Method submit=a.getClass().getDeclaredMethod("results");
+            submit.setAccessible(true);
+            submit.invoke(a);
+            finishLookup(a);
             ((View)find(root,"Acromegaly").getParent()).performClick();
             finishLookup(a);
             assertTrue(has(root,"COMMON SYMPTOMS & SIGNS"));
@@ -169,6 +188,28 @@ public class MedicalDictionaryTest {
             assertFalse(StudyTransfer.pending(context,StudyTransfer.Kind.DICTIONARY,""));
         }
     }
+    @Test public void previousEditionStaysAvailableAcrossInterruptedUpdate() throws Exception {
+        Pack p=packs.get(0), old=p.previous;
+        assertEquals(500,old.count);
+        try(InputStream in=new FileInputStream(archive(old))){install(old,in,0,old.bytes,transfer);}
+        try(Index index=new Index(packs)){
+            assertTrue(p.available() && p.upgradeAvailable());
+            String saved=index.search("Asthma",INTERNAL,"",1).get(0).id;
+            try(InputStream in=new FileInputStream(archive(p))){
+                assertThrows(IOException.class,()->install(p,new ByteArrayInputStream(in.readNBytes(700)),0,p.bytes,transfer));
+            }
+            assertTrue(p.upgradeAvailable());
+            assertEquals("Asthma",index.resolve(Collections.singletonList(saved)).get(0).title);
+            try(InputStream in=new FileInputStream(archive(p))){install(p,in,0,p.bytes,transfer);}
+            assertFalse(p.upgradeAvailable());
+            assertEquals(saved,index.search("Asthma",INTERNAL,"",1).get(0).id);
+            assertEquals("Apixaban",index.search("apixaban",INTERNAL,"",1).get(0).title);
+            assertEquals("Asthma",index.resolve(Collections.singletonList(saved)).get(0).title);
+        }
+        assertTrue(p.removeFiles());
+        assertFalse(p.available());
+    }
+
     @Test public void damagedOrStoppedDownloadsAreNeverInstalled() throws Exception{
         Pack p=packs.get(0);
         byte[] bytes=Files.readAllBytes(archive(p).toPath());

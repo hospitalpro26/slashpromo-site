@@ -1,0 +1,581 @@
+[
+  {
+    "key": "jvp",
+    "title": "Jugular venous pressure",
+    "meaning": "The height of the venous pulsation in the neck gives a bedside estimate of right atrial pressure. The right internal jugular vein is usually used.",
+    "aliases": [
+      "JVP"
+    ],
+    "credit": "Slashview study definition · Clinical Methods, The Jugular Venous Pressure and Pulse Contour\nhttps://www.ncbi.nlm.nih.gov/sites/books/NBK300/",
+    "group": "signs",
+    "refs": "CDLMOPRST"
+  },
+  {
+    "key": "sbp",
+    "title": "Spontaneous bacterial peritonitis",
+    "meaning": "Bacterial infection of ascitic fluid without an identifiable abdominal source such as a perforated bowel. It most often occurs in people with cirrhosis.",
+    "aliases": [
+      "SBP"
+    ],
+    "credit": "Slashview study definition · University of Washington, Hepatitis C Online\nhttps://www.hepatitisc.uw.edu/go/management-cirrhosis-related-complications/spontaneous-bacterial-peritonitis-recognition-management/core-concept/2",
+    "group": "clinical",
+    "refs": "CDLMOST"
+  },
+  {
+    "key": "myasthenic-crisis",
+    "title": "Myasthenic crisis",
+    "meaning": "Severe worsening of myasthenia gravis in which weakness of breathing or throat muscles makes ventilatory support necessary.",
+    "aliases": [
+      "Myasthenia gravis crisis"
+    ],
+    "credit": "Slashview study definition · International consensus guidance for management of myasthenia gravis\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC4977114/",
+    "group": "clinical",
+    "refs": "CDLMOP"
+  },
+  {
+    "key": "copd-exacerbation",
+    "title": "Acute exacerbation of COPD",
+    "meaning": "A flare of chronic obstructive pulmonary disease with worsening breathlessness or increased cough and sputum over several days, usually less than two weeks.",
+    "aliases": [
+      "AECOPD",
+      "COPD exacerbation",
+      "Acute exacerbation of chronic obstructive pulmonary disease",
+      "COPD flare"
+    ],
+    "credit": "Slashview study definition · GOLD 2024, Chapter 4, Management of Exacerbations\nhttps://goldcopd.org/wp-content/uploads/2023/11/GOLD-2024_v1.0-30Oct23_WMV.pdf#page=110",
+    "group": "clinical",
+    "refs": "CDLMORST"
+  },
+  {
+    "key": "hfref",
+    "title": "Heart failure with reduced ejection fraction",
+    "meaning": "Heart failure in which the left ventricle ejects 40% or less of its end-diastolic blood volume with each contraction.",
+    "aliases": [
+      "HFrEF",
+      "HF with reduced EF"
+    ],
+    "credit": "Slashview study definition · American Heart Association, 2022 AHA/ACC/HFSA heart failure guideline\nhttps://newsroom.heart.org/news/acc-aha-hfsa-issue-heart-failure-guideline",
+    "group": "clinical",
+    "refs": "CMO"
+  },
+  {
+    "key": "hfpef",
+    "title": "Heart failure with preserved ejection fraction",
+    "meaning": "Heart failure with a left ventricular ejection fraction of at least 50% and evidence that pressure rises abnormally as the ventricle fills, at rest or during exertion.",
+    "aliases": [
+      "HFpEF",
+      "HF with preserved EF"
+    ],
+    "credit": "Slashview study definition · American Heart Association, 2022 AHA/ACC/HFSA heart failure guideline\nhttps://newsroom.heart.org/news/acc-aha-hfsa-issue-heart-failure-guideline",
+    "group": "clinical",
+    "refs": "COT"
+  },
+  {
+    "key": "hrs-aki",
+    "title": "Hepatorenal syndrome with acute kidney injury",
+    "meaning": "An acute decline in kidney function in a person with cirrhosis and ascites, driven by circulatory dysfunction. Kidney function fails to improve after appropriate volume correction when indicated, and no stronger primary explanation is evident.",
+    "aliases": [
+      "HRS-AKI",
+      "Hepatorenal syndrome–acute kidney injury"
+    ],
+    "credit": "Slashview study definition · ADQI and International Club of Ascites, 2024 consensus\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC11193657/",
+    "group": "clinical",
+    "refs": "DMT"
+  },
+  {
+    "key": "refractory-ascites",
+    "title": "Refractory ascites",
+    "meaning": "Ascites that persists or promptly returns despite medical therapy, including cases in which adverse effects prevent effective diuretic treatment.",
+    "aliases": [],
+    "credit": "Slashview study definition · Treatment of refractory ascites\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC6448608/",
+    "group": "clinical",
+    "refs": "CDLPST"
+  },
+  {
+    "key": "hepatic-hydrothorax",
+    "title": "Hepatic hydrothorax",
+    "meaning": "A pleural effusion caused by portal hypertension, typically when fluid passes through small diaphragmatic defects. Other primary causes of the effusion are excluded.",
+    "aliases": [],
+    "credit": "Slashview study definition · AASLD, Diagnosis and Management of Hepatic Hydrothorax\nhttps://www.aasld.org/liver-fellow-network/core-series/back-basics/diagnosis-and-management-hepatic-hydrothorax",
+    "group": "clinical",
+    "refs": "CDMT"
+  },
+  {
+    "key": "portopulmonary-hypertension",
+    "title": "Portopulmonary hypertension",
+    "meaning": "Pulmonary arterial hypertension associated with portal hypertension. It involves elevated resistance in the pulmonary circulation without another cause of precapillary pulmonary hypertension.",
+    "aliases": [
+      "PoPH"
+    ],
+    "credit": "Slashview study definition · International Liver Transplantation Society, Portopulmonary hypertension guideline update\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC12799263/",
+    "group": "clinical",
+    "refs": "CDLS"
+  },
+  {
+    "key": "portal-hypertensive-gastropathy",
+    "title": "Portal hypertensive gastropathy",
+    "meaning": "Congestion and vascular changes in the stomach lining caused by portal hypertension. Endoscopy may show a mosaic pattern, sometimes with red spots or bleeding.",
+    "aliases": [
+      "PHG"
+    ],
+    "credit": "Slashview study definition · Portal hypertensive gastropathy, systematic review\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC4733466/",
+    "group": "clinical",
+    "refs": "CDO"
+  },
+  {
+    "key": "mixed-mitral",
+    "title": "Mixed mitral valve disease",
+    "meaning": "The mitral valve both obstructs blood flow into the left ventricle during diastole and leaks blood back into the left atrium during systole.",
+    "aliases": [
+      "Mixed mitral stenosis and regurgitation",
+      "Mitral stenosis with mitral regurgitation",
+      "MS with MR"
+    ],
+    "credit": "Slashview study definition · European Heart Journal, Mixed valvular heart disease\nhttps://academic.oup.com/eurheartj/article/46/24/2261/8046420",
+    "group": "clinical",
+    "refs": "DLMST"
+  },
+  {
+    "key": "mixed-aortic",
+    "title": "Mixed aortic valve disease",
+    "meaning": "A narrowed aortic valve limits forward blood flow during systole and also allows blood to leak back into the left ventricle during diastole.",
+    "aliases": [
+      "Mixed aortic stenosis and regurgitation",
+      "Aortic stenosis with aortic regurgitation",
+      "AS with AR"
+    ],
+    "credit": "Slashview study definition · European Heart Journal, Mixed valvular heart disease\nhttps://academic.oup.com/eurheartj/article/46/24/2261/8046420",
+    "group": "clinical",
+    "refs": "LMST"
+  },
+  {
+    "key": "austin-flint",
+    "title": "Austin Flint murmur",
+    "meaning": "A low-pitched diastolic rumble at the cardiac apex in severe aortic regurgitation. The returning jet interferes with flow through the mitral valve and can mimic mitral stenosis.",
+    "aliases": [],
+    "credit": "Slashview study definition · StatPearls, Aortic Insufficiency\nhttps://www.ncbi.nlm.nih.gov/books/NBK557428/",
+    "group": "signs",
+    "refs": "CDLOS"
+  },
+  {
+    "key": "graham-steell",
+    "title": "Graham Steell murmur",
+    "meaning": "A high-pitched early diastolic murmur caused by pulmonary regurgitation in pulmonary hypertension. It is usually heard near the upper left sternal border.",
+    "aliases": [],
+    "credit": "Slashview study definition · StatPearls, Pulmonic Regurgitation\nhttps://www.ncbi.nlm.nih.gov/books/NBK553136/",
+    "group": "signs",
+    "refs": "CDOS"
+  },
+  {
+    "key": "pulsus-alternans",
+    "title": "Pulsus alternans",
+    "meaning": "The arterial pulse alternates between strong and weak beats despite a regular rhythm. It can accompany severe left ventricular dysfunction.",
+    "aliases": [
+      "Alternating pulse"
+    ],
+    "credit": "Slashview study definition · StatPearls, Pulsus Alternans\nhttps://www.ncbi.nlm.nih.gov/sites/books/NBK557642/",
+    "group": "signs",
+    "refs": "CLOST"
+  },
+  {
+    "key": "pulsus-bisferiens",
+    "title": "Pulsus bisferiens",
+    "meaning": "An arterial pulse with two distinct peaks during a single systole. Both peaks occur before the aortic valve closes.",
+    "aliases": [
+      "Bisferiens pulse"
+    ],
+    "credit": "Slashview study definition · StatPearls, Pulsus Bisferiens\nhttps://www.ncbi.nlm.nih.gov/books/NBK563208/",
+    "group": "signs",
+    "refs": "LS"
+  },
+  {
+    "key": "osborn-wave",
+    "title": "Osborn wave",
+    "meaning": "An extra deflection where the QRS complex meets the ST segment on the ECG. It is classically associated with hypothermia but can occur in other settings.",
+    "aliases": [
+      "J wave",
+      "Osborn waves"
+    ],
+    "credit": "Slashview study definition · ECG Diagnosis, Hypothermia\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC2937849/",
+    "group": "signs",
+    "refs": "CMOP"
+  },
+  {
+    "key": "peaked-t",
+    "title": "Peaked T waves",
+    "meaning": "Tall, sharply pointed T waves on an ECG. A narrow, symmetrical appearance across several leads can accompany hyperkalaemia.",
+    "aliases": [
+      "Tented T waves",
+      "Peaked T wave"
+    ],
+    "credit": "Slashview study definition · MSD Manual Professional, Hyperkalemia\nhttps://www.msdmanuals.com/professional/nephrology/electrolyte-disorders/hyperkalemia",
+    "group": "signs",
+    "refs": "CPT"
+  },
+  {
+    "key": "hyperacute-t",
+    "title": "Hyperacute T waves",
+    "meaning": "Large, broad-based T waves that are unusually prominent for the surrounding QRS complexes. A new regional pattern can be an early ECG sign of acute myocardial ischaemia.",
+    "aliases": [
+      "Hyperacute T wave"
+    ],
+    "credit": "Slashview study definition · ECG Diagnosis, Hyperacute T Waves\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC4500486/",
+    "group": "signs",
+    "refs": "C"
+  },
+  {
+    "key": "s1q3t3",
+    "title": "S1Q3T3 pattern",
+    "meaning": "An S wave in lead I with a Q wave and an inverted T wave in lead III. It can reflect acute right heart strain and is not specific for pulmonary embolism.",
+    "aliases": [
+      "S1Q3T3"
+    ],
+    "credit": "Slashview study definition · ECG Diagnosis, Pulmonary Embolism\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC3267566/",
+    "group": "signs",
+    "refs": "DOPT"
+  },
+  {
+    "key": "brugada-type-one",
+    "title": "Type 1 Brugada pattern",
+    "meaning": "An ECG pattern with coved ST elevation of at least 2 mm in V1 or V2 followed by an inverted T wave. Its causes include Brugada syndrome and conditions that mimic it.",
+    "aliases": [
+      "Type 1 Brugada ECG pattern",
+      "Coved Brugada pattern"
+    ],
+    "credit": "Slashview study definition · BJA Education, Brugada syndrome\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC7807910/",
+    "group": "signs",
+    "refs": "OPT"
+  },
+  {
+    "key": "narrow-qrs",
+    "title": "Narrow-complex tachycardia",
+    "meaning": "A fast rhythm with brief QRS complexes, reflecting rapid ventricular activation through the usual conduction system. Most such rhythms begin above the ventricles.",
+    "aliases": [
+      "Narrow QRS tachycardia"
+    ],
+    "credit": "Slashview study definition · Differential Diagnosis of Wide QRS Tachycardias\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC7675136/",
+    "group": "signs",
+    "refs": "DOP"
+  },
+  {
+    "key": "wide-qrs",
+    "title": "Broad-complex tachycardia",
+    "meaning": "A fast heart rhythm with prolonged QRS complexes. Possible mechanisms include ventricular tachycardia and a supraventricular rhythm with abnormal ventricular conduction.",
+    "aliases": [
+      "Wide-complex tachycardia",
+      "Broad QRS tachycardia"
+    ],
+    "credit": "Slashview study definition · Differential Diagnosis of Wide QRS Tachycardias\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC7675136/",
+    "group": "signs",
+    "refs": "DMOPT"
+  },
+  {
+    "key": "rv-infarct",
+    "title": "Right ventricular infarction",
+    "meaning": "Ischaemic death of right ventricular muscle, often accompanying an inferior myocardial infarction. ST elevation in right-sided ECG leads, especially V4R, supports the diagnosis.",
+    "aliases": [
+      "Right ventricular myocardial infarction",
+      "RV infarction"
+    ],
+    "credit": "Slashview study definition · BMJ, Acute myocardial infarction, part I\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC1122768/",
+    "group": "clinical",
+    "refs": "CDPS"
+  },
+  {
+    "key": "inferior-stemi",
+    "title": "Inferior STEMI",
+    "meaning": "An acute myocardial infarction involving the inferior wall of the heart, typically with ST elevation in contiguous inferior leads II, III and aVF.",
+    "aliases": [
+      "Inferior ST-elevation myocardial infarction",
+      "Inferior wall STEMI"
+    ],
+    "credit": "Slashview study definition · ST Segment Elevation, New Electrocardiographic Insights\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC5063911/",
+    "group": "clinical",
+    "refs": "PT"
+  },
+  {
+    "key": "ice-pack-test",
+    "title": "Ice pack test",
+    "meaning": "A bedside test that compares eyelid position before and after cooling. Temporary improvement of ptosis supports a possible diagnosis of ocular myasthenia gravis.",
+    "aliases": [
+      "Ice test for ptosis"
+    ],
+    "credit": "Slashview study definition · American Academy of Ophthalmology, Ice Test and Fatigability Testing\nhttps://www.aao.org/education/basic-skills/ice-test-fatigability-testing-in-ocular-myasthenia",
+    "group": "tests",
+    "refs": "T"
+  },
+  {
+    "key": "k-f-ring",
+    "title": "Kayser–Fleischer ring",
+    "meaning": "A coloured ring near the edge of the cornea caused by copper deposition in Descemet’s membrane. It is a characteristic ocular finding in Wilson disease.",
+    "aliases": [
+      "KF ring",
+      "Kayser–Fleischer rings"
+    ],
+    "credit": "Slashview study definition · Clinical presentations of Wilson disease\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC6531646/",
+    "group": "signs",
+    "refs": "CDST"
+  },
+  {
+    "key": "caput-medusae",
+    "title": "Caput medusae",
+    "meaning": "Prominent superficial veins radiating from the umbilicus as portal blood is diverted through collateral vessels in the abdominal wall.",
+    "aliases": [],
+    "credit": "Slashview study definition · BMJ Case Reports, Caput medusae\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC4510739/",
+    "group": "signs",
+    "refs": "DLOS"
+  },
+  {
+    "key": "palmar-erythema",
+    "title": "Palmar erythema",
+    "meaning": "Reddening of the palms, often most visible over the fleshy areas near the thumb and little finger. It can accompany chronic liver disease and also occurs in other settings.",
+    "aliases": [
+      "Liver palms"
+    ],
+    "credit": "Slashview study definition · Cutaneous Manifestations of Liver Disease, narrative review\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC11513553/",
+    "group": "signs",
+    "refs": "CDLORS"
+  },
+  {
+    "key": "shifting-dullness",
+    "title": "Shifting dullness",
+    "meaning": "A change in the boundary between dull and resonant percussion notes when a person turns onto one side. It suggests freely mobile fluid in the peritoneal cavity.",
+    "aliases": [],
+    "credit": "Slashview study definition · Clinical Methods, Examination of the Abdomen\nhttps://www.ncbi.nlm.nih.gov/books/NBK420/",
+    "group": "signs",
+    "refs": "DLOST"
+  },
+  {
+    "key": "fluid-thrill",
+    "title": "Fluid thrill",
+    "meaning": "An impulse felt at one flank after tapping the other, transmitted through abdominal fluid. Movement of the abdominal wall can sometimes mimic this sign.",
+    "aliases": [
+      "Fluid wave",
+      "Abdominal fluid wave"
+    ],
+    "credit": "Slashview study definition · Clinical Methods, Examination of the Abdomen\nhttps://www.ncbi.nlm.nih.gov/books/NBK420/",
+    "group": "signs",
+    "refs": "LOS"
+  },
+  {
+    "key": "bronchial-breathing",
+    "title": "Bronchial breathing",
+    "meaning": "A loud, tubular breath sound with a distinct expiratory component. Normal over the trachea, it may indicate consolidation when heard over a peripheral lung field.",
+    "aliases": [
+      "Bronchial breath sounds"
+    ],
+    "credit": "Slashview study definition · Clinical Methods, An Overview of the Pulmonary System\nhttps://www.ncbi.nlm.nih.gov/books/NBK356/",
+    "group": "signs",
+    "refs": "DLOPT"
+  },
+  {
+    "key": "egophony",
+    "title": "Egophony",
+    "meaning": "A change in transmitted voice quality in which a spoken “ee” sounds like “ay” through the stethoscope. It can occur over consolidation or just above a pleural effusion.",
+    "aliases": [
+      "Aegophony",
+      "E-to-A change"
+    ],
+    "credit": "Slashview study definition · StatPearls, Egophony\nhttps://www.ncbi.nlm.nih.gov/books/NBK518991/",
+    "group": "signs",
+    "refs": "CS"
+  },
+  {
+    "key": "pectoriloquy",
+    "title": "Whispering pectoriloquy",
+    "meaning": "Whispered words are unusually clear through a stethoscope over the chest. This reflects increased sound transmission, often through consolidated lung.",
+    "aliases": [
+      "Whispered pectoriloquy"
+    ],
+    "credit": "Slashview study definition · StatPearls, Vocal Fremitus\nhttps://www.ncbi.nlm.nih.gov/sites/books/NBK499838/",
+    "group": "signs",
+    "refs": "DLOST"
+  },
+  {
+    "key": "tactile-fremitus",
+    "title": "Tactile vocal fremitus",
+    "meaning": "Vibration felt through the chest wall during speech. It may be more prominent over consolidated lung and reduced where pleural fluid separates lung from chest wall.",
+    "aliases": [
+      "Tactile fremitus"
+    ],
+    "credit": "Slashview study definition · StatPearls, Vocal Fremitus\nhttps://www.ncbi.nlm.nih.gov/sites/books/NBK499838/",
+    "group": "signs",
+    "refs": "C"
+  },
+  {
+    "key": "vocal-resonance",
+    "title": "Vocal resonance",
+    "meaning": "The sound of a person’s voice transmitted through the lung and heard over the chest with a stethoscope. Its loudness and clarity vary with lung and pleural changes.",
+    "aliases": [],
+    "credit": "Slashview study definition · Clinical Methods, An Overview of the Pulmonary System\nhttps://www.ncbi.nlm.nih.gov/books/NBK356/",
+    "group": "signs",
+    "refs": "DLORST"
+  },
+  {
+    "key": "janeway-lesions",
+    "title": "Janeway lesions",
+    "meaning": "Small, usually painless red or haemorrhagic spots on the palms or soles. They are a peripheral sign associated with infective endocarditis.",
+    "aliases": [
+      "Janeway lesion"
+    ],
+    "credit": "Slashview study definition · DermNet, Osler nodes and Janeway lesions\nhttps://dermnetnz.org/topics/osler-nodes-and-janeway-lesions",
+    "group": "signs",
+    "refs": "CDOPT"
+  },
+  {
+    "key": "osler-nodes",
+    "title": "Osler nodes",
+    "meaning": "Tender, raised red or purple lesions, usually on the pads of fingers or toes. They may occur in infective endocarditis.",
+    "aliases": [
+      "Osler’s nodes",
+      "Osler node"
+    ],
+    "credit": "Slashview study definition · DermNet, Osler nodes and Janeway lesions\nhttps://dermnetnz.org/topics/osler-nodes-and-janeway-lesions",
+    "group": "signs",
+    "refs": "CDOST"
+  },
+  {
+    "key": "roth-spots",
+    "title": "Roth spots",
+    "meaning": "Retinal haemorrhages with pale centres. They are associated with infective endocarditis and can also occur in other systemic illnesses.",
+    "aliases": [
+      "Roth spot",
+      "White-centred retinal haemorrhages"
+    ],
+    "credit": "Slashview study definition · MSD Manual Professional, Infective Endocarditis\nhttps://www.msdmanuals.com/professional/cardiovascular-disorders/endocarditis/infective-endocarditis",
+    "group": "signs",
+    "refs": "CDO"
+  },
+  {
+    "key": "splinter-haemorrhages",
+    "title": "Splinter haemorrhages",
+    "meaning": "Thin streaks of blood beneath a nail running in the direction of nail growth. Trauma is common, although systemic conditions such as infective endocarditis can also cause them.",
+    "aliases": [
+      "Splinter haemorrhage"
+    ],
+    "credit": "Slashview study definition · DermNet, Splinter haemorrhage\nhttps://dermnetnz.org/topics/splinter-haemorrhage",
+    "group": "signs",
+    "refs": "CDLOP"
+  },
+  {
+    "key": "spoon-nails",
+    "title": "Koilonychia",
+    "meaning": "A spoon-shaped nail in which the centre curves inward and the edges turn up. Iron deficiency is one possible cause.",
+    "aliases": [
+      "Spoon nails",
+      "Spoon-shaped nails"
+    ],
+    "credit": "Slashview study definition · StatPearls, Spoon Nails\nhttps://www.ncbi.nlm.nih.gov/books/NBK559311/",
+    "group": "signs",
+    "refs": "CDLOPST"
+  },
+  {
+    "key": "white-nails",
+    "title": "Leukonychia",
+    "meaning": "White discolouration affecting part or all of a nail. The visible change may arise in the nail plate itself or in the underlying nail bed.",
+    "aliases": [
+      "White nails",
+      "Leuconychia"
+    ],
+    "credit": "Slashview study definition · DermNet, White nail\nhttps://dermnetnz.org/topics/white-nail",
+    "group": "signs",
+    "refs": "DLST"
+  },
+  {
+    "key": "terry-nails",
+    "title": "Terry’s nails",
+    "meaning": "Most of the nail bed appears opaque white, with a narrow pink or brown band remaining at the tip. The pattern can accompany cirrhosis or occur with ageing.",
+    "aliases": [
+      "Terry nails"
+    ],
+    "credit": "Slashview study definition · Clinical Medicine, Nails in systemic disease\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC8140692/",
+    "group": "signs",
+    "refs": "CO"
+  },
+  {
+    "key": "gottron-papules",
+    "title": "Gottron papules",
+    "meaning": "Raised red to violet lesions over the extensor surfaces of finger joints, particularly the knuckles. They are a characteristic skin finding in dermatomyositis.",
+    "aliases": [
+      "Gottron’s papules"
+    ],
+    "credit": "Slashview study definition · DermNet, Adult-onset dermatomyositis\nhttps://dermnetnz.org/topics/adult-onset-dermatomyositis",
+    "group": "signs",
+    "refs": "CDOT"
+  },
+  {
+    "key": "heliotrope-rash",
+    "title": "Heliotrope rash",
+    "meaning": "A violet or dusky rash around the eyes, often involving swollen upper eyelids. It is a characteristic finding in dermatomyositis.",
+    "aliases": [
+      "Heliotrope eruption"
+    ],
+    "credit": "Slashview study definition · DermNet, Adult-onset dermatomyositis\nhttps://dermnetnz.org/topics/adult-onset-dermatomyositis",
+    "group": "signs",
+    "refs": "CDLOS"
+  },
+  {
+    "key": "shawl-sign",
+    "title": "Shawl sign",
+    "meaning": "A persistent red or violaceous eruption across the shoulders, upper back and neck in a shawl-like distribution. It can be seen in dermatomyositis.",
+    "aliases": [],
+    "credit": "Slashview study definition · DermNet, Adult-onset dermatomyositis\nhttps://dermnetnz.org/topics/adult-onset-dermatomyositis",
+    "group": "signs",
+    "refs": "CDLS"
+  },
+  {
+    "key": "swan-neck-deformity",
+    "title": "Swan-neck deformity",
+    "meaning": "The middle joint of a finger bends backwards beyond its usual range while the joint nearest the fingertip remains flexed. Rheumatoid arthritis is one cause.",
+    "aliases": [
+      "Swan-neck finger deformity"
+    ],
+    "credit": "Slashview study definition · MSD Manual Professional, Swan-Neck Deformity\nhttps://www.msdmanuals.com/professional/musculoskeletal-and-connective-tissue-disorders/hand-disorders/swan-neck-deformity",
+    "group": "signs",
+    "refs": "CDLOPS"
+  },
+  {
+    "key": "boutonniere-deformity",
+    "title": "Boutonnière deformity",
+    "meaning": "The middle joint of a finger remains flexed while the joint nearest the fingertip is hyperextended. This can follow tendon injury or occur in inflammatory arthritis.",
+    "aliases": [
+      "Buttonhole deformity"
+    ],
+    "credit": "Slashview study definition · MSD Manual Professional, Boutonnière Deformity\nhttps://www.msdmanuals.com/professional/musculoskeletal-and-connective-tissue-disorders/hand-disorders/boutonni%C3%A8re-deformity",
+    "group": "signs",
+    "refs": "CLS"
+  },
+  {
+    "key": "lid-lag",
+    "title": "Lid lag",
+    "meaning": "The upper eyelid descends more slowly than the eye as the person looks down, briefly exposing a strip of sclera above the cornea.",
+    "aliases": [
+      "Upper lid lag",
+      "Lid lag on downgaze"
+    ],
+    "credit": "Slashview study definition · NCBI MedGen, Lid lag on downgaze\nhttps://www.ncbi.nlm.nih.gov/medgen/115966",
+    "group": "signs",
+    "refs": "CDLOS"
+  },
+  {
+    "key": "pretibial-myxoedema",
+    "title": "Pretibial myxoedema",
+    "meaning": "A form of thyroid-related skin thickening, usually on the shins, caused by accumulation of glycosaminoglycans in the skin. It is strongly associated with Graves disease.",
+    "aliases": [
+      "Thyroid dermopathy",
+      "Pretibial myxedema"
+    ],
+    "credit": "Slashview study definition · DermNet, Pretibial myxoedema\nhttps://dermnetnz.org/topics/pretibial-myxoedema",
+    "group": "signs",
+    "refs": "CDLOS"
+  },
+  {
+    "key": "thyroid-acropachy",
+    "title": "Thyroid acropachy",
+    "meaning": "A rare manifestation of autoimmune thyroid disease in which swelling and clubbing of the digits can occur with new bone formation along the shafts of small bones.",
+    "aliases": [],
+    "credit": "Slashview study definition · Thyroid acropachy, a rare skeletal manifestation of autoimmune thyroid disease\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC6536614/",
+    "group": "signs",
+    "refs": "CDLOS"
+  }
+]

@@ -1,0 +1,2998 @@
+[
+  {
+    "id": "D017311",
+    "key": "amlodipine",
+    "title": "Amlodipine",
+    "aliases": [],
+    "meaning": "A dihydropyridine calcium channel blocker that lowers blood pressure.",
+    "credit": "Slashview Drugs & Dosages · DailyMed: amlodipine prescribing information\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=61cb7f91-d1f6-40bd-98a3-c461098a20d9"
+  },
+  {
+    "id": "D019808",
+    "key": "losartan",
+    "title": "Losartan",
+    "aliases": [],
+    "meaning": "An angiotensin receptor blocker used for high blood pressure and some forms of diabetic kidney disease.",
+    "credit": "Slashview Drugs & Dosages · DailyMed: losartan prescribing information\nhttps://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9501dfaa-c8cf-46d6-8bec-936c4fd8fe03"
+  },
+  {
+    "id": "D017298",
+    "key": "bisoprolol",
+    "title": "Bisoprolol",
+    "aliases": [],
+    "meaning": "A selective beta-1 blocker used in stable chronic heart failure with reduced pumping function.",
+    "credit": "Slashview Drugs & Dosages · Bisoprolol: UK Summary of Product Characteristics\nhttps://www.medicines.org.uk/emc/product/13281/smpc"
+  },
+  {
+    "id": "D000069059",
+    "key": "atorvastatin",
+    "title": "Atorvastatin",
+    "aliases": [],
+    "meaning": "A statin that lowers LDL cholesterol and reduces cardiovascular risk.",
+    "credit": "Slashview Drugs & Dosages · DailyMed: atorvastatin prescribing information\nhttps://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e78ba844-97a6-4602-92b6-8190028b826d"
+  },
+  {
+    "id": "D008687",
+    "key": "metformin-ir",
+    "title": "Metformin (immediate release)",
+    "aliases": [
+      "Metformin",
+      "Metformin IR"
+    ],
+    "meaning": "An immediate-release biguanide that helps control blood glucose.",
+    "credit": "Slashview Drugs & Dosages · DailyMed: metformin immediate-release prescribing information\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=23aa50c5-28fe-4322-b5c6-1f1c48409b16"
+  },
+  {
+    "id": null,
+    "key": "empagliflozin",
+    "title": "Empagliflozin",
+    "aliases": [],
+    "meaning": "An SGLT2 inhibitor used in type 2 diabetes and heart failure.",
+    "credit": "Slashview Drugs & Dosages · DailyMed: Jardiance prescribing information\nhttps://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=942a82a4-cbbd-4e44-9965-8d03f767912b"
+  },
+  {
+    "id": "D013974",
+    "key": "levothyroxine",
+    "title": "Levothyroxine",
+    "aliases": [
+      "L-thyroxine",
+      "Thyroxine"
+    ],
+    "meaning": "A synthetic form of the thyroid hormone thyroxine used to replace deficient thyroid hormone.",
+    "credit": "Slashview Drugs & Dosages · DailyMed: levothyroxine prescribing information\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c9f4923e-5625-1d4f-e053-2a95a90aabc9"
+  },
+  {
+    "id": "D009853",
+    "key": "omeprazole",
+    "title": "Omeprazole",
+    "aliases": [],
+    "meaning": "A proton pump inhibitor that reduces stomach acid production.",
+    "credit": "Slashview Drugs & Dosages · DailyMed: omeprazole delayed-release capsules, prescribing information\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=96104ea6-c08f-40b5-83f5-d840b317f1fd"
+  },
+  {
+    "id": null,
+    "key": "polyethylene-glycol",
+    "title": "Polyethylene glycol 3350",
+    "aliases": [
+      "PEG 3350",
+      "Macrogol 3350"
+    ],
+    "meaning": "An osmotic laxative that draws water into the bowel to relieve occasional constipation.",
+    "credit": "Slashview Drugs & Dosages · DailyMed: polyethylene glycol 3350 powder, Drug Facts\nhttps://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ddc9d2b1-87d8-44fa-bac6-0a7261f33564"
+  },
+  {
+    "id": "D018170",
+    "key": "sumatriptan",
+    "title": "Sumatriptan",
+    "aliases": [],
+    "meaning": "A triptan that activates serotonin receptors to relieve migraine attacks.",
+    "credit": "Slashview Drugs & Dosages · DailyMed: sumatriptan tablets, prescribing information\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1d2cd01c-05e7-44cf-a71d-0f474e826b7e"
+  },
+  {
+    "id": "D009288",
+    "key": "naproxen",
+    "title": "Naproxen (immediate release)",
+    "aliases": [
+      "Naproxen",
+      "Naproxen IR"
+    ],
+    "meaning": "A nonsteroidal anti-inflammatory drug that reduces pain and inflammation.",
+    "credit": "Slashview Drugs & Dosages · DailyMed: immediate-release naproxen tablets, prescribing information\nhttps://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1a2b9a82-5b79-45ee-94ed-7a6f8c8b5170"
+  },
+  {
+    "id": "D017332",
+    "key": "cetirizine",
+    "title": "Cetirizine",
+    "aliases": [],
+    "meaning": "An H1 antihistamine that relieves allergic symptoms affecting the nose and eyes.",
+    "credit": "Slashview Drugs & Dosages · DailyMed: cetirizine tablets, Drug Facts\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5b88db38-86ff-9317-e063-6394a90aae8b"
+  },
+  {
+    "id": "D003022",
+    "key": "clotrimazole-cream",
+    "title": "Clotrimazole 1% cream",
+    "aliases": [
+      "Clotrimazole",
+      "Clotrimazole cream"
+    ],
+    "meaning": "A topical imidazole antifungal used for susceptible fungal skin infections.",
+    "credit": "Slashview Drugs & Dosages · Manufacturer SmPC: clotrimazole cream\nhttps://www.medicines.org.uk/emc/product/102509/smpc"
+  },
+  {
+    "id": "D006854",
+    "key": "hydrocortisone-cream",
+    "title": "Hydrocortisone 1% cream",
+    "aliases": [
+      "Hydrocortisone cream",
+      "Topical hydrocortisone"
+    ],
+    "meaning": "A mild topical corticosteroid that reduces skin inflammation in dermatitis.",
+    "credit": "Slashview Drugs & Dosages · Manufacturer SmPC: hydrocortisone cream, PL 13606/0191\nhttps://www.medicines.org.uk/emc/product/14397/smpc"
+  },
+  {
+    "id": "D000420",
+    "key": "salbutamol",
+    "title": "Salbutamol (albuterol)",
+    "aliases": [
+      "Salbutamol",
+      "Albuterol"
+    ],
+    "meaning": "A short-acting beta-2 agonist that rapidly relaxes airway muscles and relieves bronchospasm.",
+    "credit": "Slashview Drugs & Dosages · DailyMed — Albuterol sulfate inhalation aerosol prescribing information\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=081b7bbb-6692-4512-b135-863b73bf30a5"
+  },
+  {
+    "id": "D011239",
+    "key": "prednisolone",
+    "title": "Prednisolone",
+    "aliases": [],
+    "meaning": "A systemic corticosteroid that can reduce inflammation during flare-ups of chronic obstructive pulmonary disease.",
+    "credit": "Slashview Drugs & Dosages · Strides Prednisolone tablets — UK SmPC\nhttps://www.medicines.org.uk/emc/product/14313/smpc"
+  },
+  {
+    "id": "D000658",
+    "key": "amoxicillin",
+    "title": "Amoxicillin",
+    "aliases": [
+      "Amoxycillin"
+    ],
+    "meaning": "An aminopenicillin antibiotic used against susceptible bacteria.",
+    "credit": "Slashview Drugs & Dosages · DailyMed — Amoxicillin prescribing information\nhttps://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7f40b439-d826-4a19-b184-702e9bd5a883"
+  },
+  {
+    "id": "D004318",
+    "key": "doxycycline",
+    "title": "Doxycycline",
+    "aliases": [],
+    "meaning": "A tetracycline antibiotic used against susceptible bacteria.",
+    "credit": "Slashview Drugs & Dosages · Doxycycline capsules — UK SmPC, updated March 2026\nhttps://www.medicines.org.uk/emc/medicine/103815/spc"
+  },
+  {
+    "id": "D009582",
+    "key": "nitrofurantoin",
+    "title": "Nitrofurantoin",
+    "aliases": [],
+    "meaning": "An antibacterial medicine used for lower urinary tract infections. It does not adequately treat kidney infections.",
+    "credit": "Slashview Drugs & Dosages · NICE NG109 — Lower UTI antimicrobial prescribing\nhttps://www.nice.org.uk/guidance/ng109/resources/urinary-tract-infection-lower-antimicrobial-prescribing-pdf-66141546350533"
+  },
+  {
+    "id": "D000077483",
+    "key": "valaciclovir",
+    "title": "Valaciclovir (valacyclovir)",
+    "aliases": [
+      "Valaciclovir",
+      "Valacyclovir"
+    ],
+    "meaning": "An oral antiviral that the body converts into aciclovir.",
+    "credit": "Slashview Drugs & Dosages · DailyMed — VALTREX prescribing information\nhttps://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f8e0d8f8-cb73-4206-a484-88f5c4fbd719"
+  },
+  {
+    "id": null,
+    "key": "apixaban",
+    "title": "Apixaban",
+    "aliases": [],
+    "meaning": "An anticoagulant that reduces clot formation by inhibiting factor Xa.",
+    "credit": "Slashview Drugs & Dosages · Apixaban: UK prescribing information\nhttps://www.medicines.org.uk/emc/medicine/27220"
+  },
+  {
+    "id": null,
+    "key": "budesonide-formoterol",
+    "title": "Budesonide / formoterol",
+    "aliases": [
+      "Budesonide and formoterol"
+    ],
+    "meaning": "An inhaled corticosteroid combined with a long-acting beta-2 agonist to reduce airway inflammation and relax airway muscles.",
+    "credit": "Slashview Drugs & Dosages · Budesonide/formoterol Turbohaler: UK prescribing information\nhttps://www.medicines.org.uk/emc/medicine/4821"
+  },
+  {
+    "id": "D000069447",
+    "key": "tiotropium-handihaler",
+    "title": "Tiotropium (HandiHaler)",
+    "aliases": [
+      "Tiotropium",
+      "Tiotropium bromide"
+    ],
+    "meaning": "A long-acting muscarinic antagonist used to maintain open airways in chronic obstructive pulmonary disease.",
+    "credit": "Slashview Drugs & Dosages · Tiotropium HandiHaler: UK prescribing information\nhttps://www.medicines.org.uk/emc/product/1693/smpc"
+  },
+  {
+    "id": "D000077486",
+    "key": "ticagrelor",
+    "title": "Ticagrelor",
+    "aliases": [],
+    "meaning": "A P2Y12 receptor inhibitor that reduces platelet aggregation in acute coronary syndromes.",
+    "credit": "Slashview Drugs & Dosages · Ticagrelor: UK prescribing information\nhttps://www.medicines.org.uk/emc/product/5767/smpc"
+  },
+  {
+    "id": "D001241",
+    "key": "aspirin",
+    "title": "Aspirin",
+    "aliases": [
+      "Acetylsalicylic acid"
+    ],
+    "meaning": "A salicylate that reduces platelet aggregation and helps prevent certain cardiovascular events and strokes.",
+    "credit": "Slashview Drugs & Dosages · Aspirin SmPC\nhttps://www.medicines.org.uk/emc/product/102206/smpc"
+  },
+  {
+    "id": null,
+    "key": "nintedanib",
+    "title": "Nintedanib",
+    "aliases": [],
+    "meaning": "An antifibrotic kinase inhibitor used in some progressive fibrosing interstitial lung diseases.",
+    "credit": "Slashview Drugs & Dosages · Nintedanib: UK prescribing information\nhttps://www.medicines.org.uk/emc/product/7705/smpc"
+  },
+  {
+    "id": null,
+    "key": "dornase-alfa",
+    "title": "Dornase alfa",
+    "aliases": [
+      "Recombinant human DNase I"
+    ],
+    "meaning": "An inhaled recombinant enzyme that breaks down DNA in mucus, making it less thick in cystic fibrosis.",
+    "credit": "Slashview Drugs & Dosages · Dornase alfa: UK prescribing information\nhttps://www.medicines.org.uk/emc/product/1112/smpc"
+  },
+  {
+    "id": null,
+    "key": "ampicillin-sulbactam",
+    "title": "Ampicillin / sulbactam",
+    "aliases": [
+      "Ampicillin and sulbactam"
+    ],
+    "meaning": "An aminopenicillin combined with a beta-lactamase inhibitor to treat susceptible bacterial infections.",
+    "credit": "Slashview Drugs & Dosages · Pfizer: ampicillin/sulbactam prescribing information\nhttps://labeling.pfizer.com/ShowLabeling.aspx?id=16456"
+  },
+  {
+    "id": "D011342",
+    "key": "procainamide",
+    "title": "Procainamide",
+    "aliases": [],
+    "meaning": "A class Ia antiarrhythmic used for certain sustained fast heart rhythms.",
+    "credit": "Slashview Drugs & Dosages · DailyMed: procainamide injection\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=42405567-3d04-7aec-e063-6294a90aba0a"
+  },
+  {
+    "id": "D000638",
+    "key": "amiodarone",
+    "title": "Amiodarone",
+    "aliases": [],
+    "meaning": "A class III antiarrhythmic used to control certain serious disturbances of heart rhythm.",
+    "credit": "Slashview Drugs & Dosages · Amiodarone IV UK SmPC\nhttps://www.medicines.org.uk/emc/product/3940/smpc"
+  },
+  {
+    "id": "D008278",
+    "key": "magnesium-sulfate",
+    "title": "Magnesium sulfate",
+    "aliases": [
+      "Magnesium sulphate"
+    ],
+    "meaning": "A magnesium salt with an antiarrhythmic role in torsades de pointes, a type of ventricular tachycardia.",
+    "credit": "Slashview Drugs & Dosages · Magnesium sulfate UK SmPC\nhttps://www.medicines.org.uk/emc/product/13170/smpc"
+  },
+  {
+    "id": "D007052",
+    "key": "ibuprofen",
+    "title": "Ibuprofen",
+    "aliases": [],
+    "meaning": "A nonsteroidal anti-inflammatory drug used to relieve inflammation and pain.",
+    "credit": "Slashview Drugs & Dosages · Ibuprofen UK SmPC\nhttps://www.medicines.org.uk/emc/product/7021/smpc"
+  },
+  {
+    "id": "D003078",
+    "key": "colchicine",
+    "title": "Colchicine",
+    "aliases": [],
+    "meaning": "An anti-inflammatory medicine used as part of treatment for pericarditis. Its safety margin is narrow.",
+    "credit": "Slashview Drugs & Dosages · Colchicine UK SmPC\nhttps://www.medicines.org.uk/emc/product/6415/smpc"
+  },
+  {
+    "id": "D008790",
+    "key": "metoprolol-tartrate",
+    "title": "Metoprolol tartrate",
+    "aliases": [
+      "Metoprolol"
+    ],
+    "meaning": "A beta-1 blocker that slows the heart rate in certain supraventricular arrhythmias.",
+    "credit": "Slashview Drugs & Dosages · Metoprolol tartrate UK SmPC\nhttps://www.medicines.org.uk/emc/product/12971/smpc"
+  },
+  {
+    "id": "D000241",
+    "key": "adenosine",
+    "title": "Adenosine",
+    "aliases": [],
+    "meaning": "A drug that briefly slows conduction through the atrioventricular node and can interrupt certain supraventricular tachycardias.",
+    "credit": "Slashview Drugs & Dosages · Adenosine UK SmPC\nhttps://www.medicines.org.uk/emc/product/4766/smpc"
+  },
+  {
+    "id": "D002125",
+    "key": "calcium-gluconate",
+    "title": "Calcium gluconate 10%",
+    "aliases": [
+      "Calcium gluconate"
+    ],
+    "meaning": "A calcium salt used for calcium replacement and for stabilising cardiac cell membranes in certain emergencies.",
+    "credit": "Slashview Drugs & Dosages · Calcium gluconate UK SmPC\nhttps://www.medicines.org.uk/emc/product/6264/smpc"
+  },
+  {
+    "id": "D000077604",
+    "key": "fomepizole",
+    "title": "Fomepizole",
+    "aliases": [
+      "4-Methylpyrazole"
+    ],
+    "meaning": "An antidote that inhibits alcohol dehydrogenase in methanol or ethylene glycol poisoning.",
+    "credit": "Slashview Drugs & Dosages · DailyMed: fomepizole injection prescribing information\nhttps://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=6fed6052-f159-46d6-8be1-31e18a7ba918"
+  },
+  {
+    "id": "D000111",
+    "key": "acetylcysteine",
+    "title": "Acetylcysteine (NAC)",
+    "aliases": [
+      "Acetylcysteine",
+      "N-acetylcysteine",
+      "NAC"
+    ],
+    "meaning": "A glutathione precursor that helps protect the liver after paracetamol poisoning.",
+    "credit": "Slashview Drugs & Dosages · Acetylcysteine injection SmPC\nhttps://www.medicines.org.uk/emc/product/3447/smpc"
+  },
+  {
+    "id": "D006879",
+    "key": "hydroxocobalamin-cyanide",
+    "title": "Hydroxocobalamin (cyanide antidote)",
+    "aliases": [
+      "Hydroxocobalamin for cyanide poisoning"
+    ],
+    "meaning": "A cyanide-binding antidote used in emergency care. The antidote formulation differs from vitamin B12 replacement products.",
+    "credit": "Slashview Drugs & Dosages · DailyMed: Cyanokit hydroxocobalamin prescribing information\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d56fcc8d-bd64-46ab-b0c0-2124bd745a6b"
+  },
+  {
+    "id": "D010100",
+    "key": "oxygen",
+    "title": "Medical oxygen",
+    "aliases": [
+      "Oxygen"
+    ],
+    "meaning": "An inhaled medicinal gas used in the emergency treatment of carbon monoxide poisoning.",
+    "credit": "Slashview Drugs & Dosages · CDC: clinical guidance for carbon monoxide poisoning\nhttps://www.cdc.gov/carbon-monoxide/hcp/clinical-guidance/"
+  },
+  {
+    "id": "D001285",
+    "key": "atropine",
+    "title": "Atropine sulfate",
+    "aliases": [
+      "Atropine",
+      "Atropine sulphate"
+    ],
+    "meaning": "An antimuscarinic medicine used in organophosphate poisoning and some symptomatic slow heart rhythms.",
+    "credit": "Slashview Drugs & Dosages · Atropine sulfate injection: UK SmPC\nhttps://www.medicines.org.uk/emc/product/6282/smpc"
+  },
+  {
+    "id": null,
+    "key": "pralidoxime",
+    "title": "Pralidoxime chloride",
+    "aliases": [
+      "Pralidoxime",
+      "2-PAM chloride"
+    ],
+    "meaning": "A cholinesterase reactivator used alongside atropine in certain cases of organophosphate poisoning.",
+    "credit": "Slashview Drugs & Dosages · DailyMed: Protopam chloride prescribing information\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2741d8fd-51c2-46be-880b-99f2b20a6137"
+  },
+  {
+    "id": "D005442",
+    "key": "flumazenil",
+    "title": "Flumazenil",
+    "aliases": [],
+    "meaning": "A benzodiazepine receptor antagonist that can reverse sedation in selected cases of isolated benzodiazepine exposure.",
+    "credit": "Slashview Drugs & Dosages · DailyMed: flumazenil injection prescribing information\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=442ed32b-b508-40cc-9915-ff05674566da"
+  },
+  {
+    "id": "D017693",
+    "key": "sodium-bicarbonate",
+    "title": "Sodium bicarbonate",
+    "aliases": [
+      "Sodium hydrogen carbonate"
+    ],
+    "meaning": "An alkalinising agent that can increase the elimination of salicylates in monitored poisoning care.",
+    "credit": "Slashview Drugs & Dosages · Atlantic Canada Poison Centre: sodium bicarbonate adult protocol\nhttps://atlanticcanadapoisoncentre.ca/sodium-bicarbonate-adult.html"
+  },
+  {
+    "id": "D003533",
+    "key": "cyproheptadine",
+    "title": "Cyproheptadine",
+    "aliases": [],
+    "meaning": "A sedating antihistamine and serotonin antagonist sometimes used off label in serotonin toxicity.",
+    "credit": "Slashview Drugs & Dosages · Canadian Antidote Guide: cyproheptadine\nhttps://www.ciusss-capitalenationale.gouv.qc.ca/en/antidotes/cyproheptadine"
+  },
+  {
+    "id": "D008140",
+    "key": "lorazepam",
+    "title": "Lorazepam",
+    "aliases": [],
+    "meaning": "A benzodiazepine used for sedation and control of excessive muscle activity in some poisonings.",
+    "credit": "Slashview Drugs & Dosages · Canadian Antidote Guide: benzodiazepines\nhttps://www.ciusss-capitalenationale.gouv.qc.ca/en/antidotes/benzodiazepines"
+  },
+  {
+    "id": "D004113",
+    "key": "succimer",
+    "title": "Succimer (DMSA)",
+    "aliases": [
+      "Succimer",
+      "DMSA",
+      "Meso-2,3-dimercaptosuccinic acid"
+    ],
+    "meaning": "A chelating agent that binds certain heavy metals and helps remove them from the body.",
+    "credit": "Slashview Drugs & Dosages · DailyMed: Chemet succimer prescribing information\nhttps://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=62035612-9505-3a3f-1ac8-e2dbd711d24e&type=display"
+  },
+  {
+    "id": "D004112",
+    "key": "dimercaprol",
+    "title": "Dimercaprol (BAL in Oil)",
+    "aliases": [
+      "Dimercaprol",
+      "British anti-Lewisite"
+    ],
+    "meaning": "An injectable chelating agent used in certain severe cases of acute arsenic poisoning.",
+    "credit": "Slashview Drugs & Dosages · FDA: BAL in Oil prescribing information (2026)\nhttps://www.accessdata.fda.gov/drugsatfda_docs/label/2026/005939s018lbl.pdf"
+  },
+  {
+    "id": null,
+    "key": "snake-antivenom",
+    "title": "Snake antivenom (species-appropriate)",
+    "aliases": [
+      "Snake antivenom",
+      "Snake antivenin"
+    ],
+    "meaning": "An antibody preparation that neutralises venom from the snake species covered by the product.",
+    "credit": "Slashview Drugs & Dosages · WHO: snakebite envenoming treatment\nhttps://www.who.int/teams/control-of-neglected-tropical-diseases/snakebite-envenoming/treatment"
+  },
+  {
+    "id": "D008879",
+    "key": "midodrine",
+    "title": "Midodrine",
+    "aliases": [],
+    "meaning": "A peripheral alpha-1 agonist that increases blood pressure in symptomatic neurogenic orthostatic hypotension.",
+    "credit": "Slashview Drugs & Dosages · DailyMed: midodrine prescribing information\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=863f12bd-d4a9-4547-8667-5dfa9e2ce6d1"
+  },
+  {
+    "id": null,
+    "key": "carbidopa-levodopa",
+    "title": "Carbidopa / levodopa (immediate release)",
+    "aliases": [
+      "Carbidopa and levodopa",
+      "Levodopa and carbidopa",
+      "Co-careldopa"
+    ],
+    "meaning": "A dopamine precursor combined with a decarboxylase inhibitor to relieve symptoms of parkinsonism.",
+    "credit": "Slashview Drugs & Dosages · DailyMed: Sinemet carbidopa/levodopa prescribing information\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9b17b028-964a-473c-823d-81423535bd66"
+  },
+  {
+    "id": "D016756",
+    "key": "immunoglobulin-iv",
+    "title": "Immunoglobulin (IVIG)",
+    "aliases": [
+      "Intravenous immunoglobulin",
+      "IVIG",
+      "Intravenous immune globulin"
+    ],
+    "meaning": "A preparation of human antibodies given intravenously to modify immune activity in certain neurological illnesses.",
+    "credit": "Slashview Drugs & Dosages · Privigen IV immunoglobulin UK SmPC\nhttps://www.medicines.org.uk/emc/product/6428/smpc"
+  },
+  {
+    "id": "D061386",
+    "key": "insulin-regular",
+    "title": "Regular human insulin",
+    "aliases": [
+      "Human regular insulin",
+      "Soluble human insulin"
+    ],
+    "meaning": "A short-acting form of human insulin used under monitoring in severe hyperglycaemic emergencies.",
+    "credit": "Slashview Drugs & Dosages · ADA/EASD/JBDS/AACE/DTS 2024 hyperglycemic crises consensus\nhttps://diabetesjournals.org/care/article/47/8/1257/156858/Hyperglycemic-Crises-in-Adults-With-Diabetes-A"
+  },
+  {
+    "id": "D006854",
+    "key": "hydrocortisone",
+    "title": "Hydrocortisone (systemic)",
+    "aliases": [
+      "Hydrocortisone",
+      "Systemic hydrocortisone"
+    ],
+    "meaning": "A systemic glucocorticoid used to replace cortisol during an adrenal crisis.",
+    "credit": "Slashview Drugs & Dosages · Society for Endocrinology: adrenal crisis\nhttps://www.endocrinology.org/clinical-practice/clinical-guidance/adrenal-crisis/"
+  },
+  {
+    "id": "D003894",
+    "key": "desmopressin",
+    "title": "Desmopressin",
+    "aliases": [
+      "DDAVP"
+    ],
+    "meaning": "A vasopressin analogue that reduces excess urine production in central diabetes insipidus.",
+    "credit": "Slashview Drugs & Dosages · Desmopressin tablets SmPC\nhttps://www.medicines.org.uk/emc/product/11939/smpc"
+  },
+  {
+    "id": "D006427",
+    "key": "hemin",
+    "title": "Human hemin (Normosang)",
+    "aliases": [
+      "Human hemin",
+      "Human haemin",
+      "Hemin",
+      "Haemin"
+    ],
+    "meaning": "A haem replacement medicine used during acute attacks of hepatic porphyria.",
+    "credit": "Slashview Drugs & Dosages · Normosang hemin SmPC\nhttps://www.medicines.org.uk/emc/product/6235/smpc"
+  },
+  {
+    "id": "D010643",
+    "key": "phenoxybenzamine",
+    "title": "Phenoxybenzamine",
+    "aliases": [],
+    "meaning": "An irreversible alpha blocker used to control catecholamine-related high blood pressure before surgery.",
+    "credit": "Slashview Drugs & Dosages · Phenoxybenzamine SmPC\nhttps://www.medicines.org.uk/emc/product/6036/smpc"
+  },
+  {
+    "id": "D015282",
+    "key": "octreotide",
+    "title": "Octreotide",
+    "aliases": [],
+    "meaning": "A somatostatin analogue that suppresses hormone secretion. Short-acting and depot formulations have different uses.",
+    "credit": "Slashview Drugs & Dosages · Octreotide injection SmPC\nhttps://www.medicines.org.uk/emc/product/6404/smpc"
+  },
+  {
+    "id": "D000077465",
+    "key": "cabergoline",
+    "title": "Cabergoline",
+    "aliases": [],
+    "meaning": "A dopamine agonist that lowers high prolactin levels, including those caused by a prolactinoma.",
+    "credit": "Slashview Drugs & Dosages · Cabergoline SmPC\nhttps://www.medicines.org.uk/emc/product/101124/smpc"
+  },
+  {
+    "id": "D008713",
+    "key": "methimazole",
+    "title": "Methimazole (thiamazole)",
+    "aliases": [
+      "Methimazole",
+      "Thiamazole"
+    ],
+    "meaning": "A thionamide that reduces the production of new thyroid hormone.",
+    "credit": "Slashview Drugs & Dosages · 2026 joint consensus on thyroid storm\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC13506520/"
+  },
+  {
+    "id": "D011193",
+    "key": "potassium-iodide",
+    "title": "Potassium iodide",
+    "aliases": [],
+    "meaning": "An iodide that can temporarily inhibit thyroid hormone release during thyroid storm.",
+    "credit": "Slashview Drugs & Dosages · Endotext: treatment of thyroid storm\nhttps://www.ncbi.nlm.nih.gov/sites/books/NBK278927/table/thyroid-storm.T.treatment_of_thyroid_sto/"
+  },
+  {
+    "id": "D011433",
+    "key": "propranolol",
+    "title": "Propranolol",
+    "aliases": [],
+    "meaning": "A nonselective beta blocker that can reduce the effects of excess adrenergic stimulation in thyroid storm.",
+    "credit": "Slashview Drugs & Dosages · 2026 joint consensus on thyroid storm\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC13506520/"
+  },
+  {
+    "id": null,
+    "key": "anakinra",
+    "title": "Anakinra",
+    "aliases": [],
+    "meaning": "An interleukin-1 receptor antagonist used to control inflammation in adult-onset Still disease.",
+    "credit": "Slashview Drugs & Dosages · Kineret anakinra SmPC\nhttps://www.medicines.org.uk/emc/medicine/23104"
+  },
+  {
+    "id": "D008727",
+    "key": "methotrexate",
+    "title": "Methotrexate",
+    "aliases": [],
+    "meaning": "A conventional disease-modifying antirheumatic drug used in inflammatory arthritis.",
+    "credit": "Slashview Drugs & Dosages · Methotrexate Orion SmPC\nhttps://www.medicines.org.uk/emc/product/10988/smpc"
+  },
+  {
+    "id": "D006886",
+    "key": "hydroxychloroquine",
+    "title": "Hydroxychloroquine",
+    "aliases": [],
+    "meaning": "An antimalarial with disease-modifying effects in systemic lupus erythematosus.",
+    "credit": "Slashview Drugs & Dosages · EULAR recommendations for SLE: 2023 update\nhttps://ard.bmj.com/content/early/2023/10/11/ard-2023-224762.long"
+  },
+  {
+    "id": "D000069283",
+    "key": "rituximab",
+    "title": "Rituximab",
+    "aliases": [],
+    "meaning": "A biologic that targets CD20 on B cells and can help induce remission in ANCA-associated vasculitis.",
+    "credit": "Slashview Drugs & Dosages · MabThera IV SmPC\nhttps://www.medicines.org.uk/emc/product/793/smpc"
+  },
+  {
+    "id": "D000068736",
+    "key": "duloxetine",
+    "title": "Duloxetine",
+    "aliases": [],
+    "meaning": "A serotonin and noradrenaline reuptake inhibitor that can reduce persistent fibromyalgia pain.",
+    "credit": "Slashview Drugs & Dosages · DailyMed: duloxetine delayed-release prescribing information\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a105a648-6a97-4151-b9de-d7eac90a8f79"
+  },
+  {
+    "id": "D017984",
+    "key": "enoxaparin",
+    "title": "Enoxaparin",
+    "aliases": [],
+    "meaning": "A low-molecular-weight heparin used to prevent or treat blood clots.",
+    "credit": "Slashview Drugs & Dosages · Enoxaparin SmPC\nhttps://www.medicines.org.uk/emc/product/4498/smpc"
+  },
+  {
+    "id": "D014859",
+    "key": "warfarin",
+    "title": "Warfarin",
+    "aliases": [],
+    "meaning": "A vitamin K antagonist that can prevent recurrent blood clots in antiphospholipid syndrome.",
+    "credit": "Slashview Drugs & Dosages · EULAR recommendations for APS in adults\nhttps://ard.bmj.com/content/early/2019/05/14/annrheumdis-2019-215213.long"
+  },
+  {
+    "id": "D009543",
+    "key": "nifedipine-mr",
+    "title": "Nifedipine (modified release)",
+    "aliases": [
+      "Nifedipine",
+      "Nifedipine MR"
+    ],
+    "meaning": "A modified-release calcium channel blocker that dilates blood vessels and can reduce Raynaud symptoms in systemic sclerosis.",
+    "credit": "Slashview Drugs & Dosages · EULAR systemic sclerosis recommendations: 2023 update\nhttps://ard.bmj.com/content/annrheumdis/early/2024/10/10/ard-2024-226430.full.pdf"
+  },
+  {
+    "id": null,
+    "key": "rasburicase",
+    "title": "Rasburicase",
+    "aliases": [],
+    "meaning": "A recombinant urate oxidase that rapidly lowers uric acid in tumour lysis syndrome.",
+    "credit": "Slashview Drugs & Dosages · Fasturtec rasburicase SmPC\nhttps://www.medicines.org.uk/emc/medicine/4604"
+  },
+  {
+    "id": null,
+    "key": "zanubrutinib",
+    "title": "Zanubrutinib",
+    "aliases": [],
+    "meaning": "A Bruton tyrosine kinase inhibitor used in Waldenström macroglobulinaemia.",
+    "credit": "Slashview Drugs & Dosages · Brukinsa zanubrutinib SmPC\nhttps://www.medicines.org.uk/emc/product/102713/smpc"
+  },
+  {
+    "id": "D000077211",
+    "key": "zoledronic-acid",
+    "title": "Zoledronic acid",
+    "aliases": [
+      "Zoledronate"
+    ],
+    "meaning": "A bisphosphonate used in osteoporosis, Paget disease of bone and certain cancer-related bone disorders.",
+    "credit": "Slashview Drugs & Dosages · Zoledronic acid SmPC\nhttps://www.medicines.org.uk/emc/product/2597/smpc"
+  },
+  {
+    "id": "D002443",
+    "key": "ceftriaxone",
+    "title": "Ceftriaxone",
+    "aliases": [],
+    "meaning": "An injectable third-generation cephalosporin antibiotic used for susceptible bacterial infections, including some central nervous system infections.",
+    "credit": "Slashview Drugs & Dosages · Ceftriaxone SmPC\nhttps://www.medicines.org.uk/emc/product/15101/smpc"
+  },
+  {
+    "id": "D017963",
+    "key": "azithromycin",
+    "title": "Azithromycin",
+    "aliases": [],
+    "meaning": "A macrolide antibiotic used for susceptible bacterial infections, including some cases of enteric fever.",
+    "credit": "Slashview Drugs & Dosages · MSF: azithromycin\nhttps://medicalguidelines.msf.org/en/viewport/EssDr/english/azithromycin-oral-16685286.html"
+  },
+  {
+    "id": "D001379",
+    "key": "azathioprine",
+    "title": "Azathioprine",
+    "aliases": [],
+    "meaning": "A thiopurine immunosuppressant that can reduce the need for corticosteroids over time.",
+    "credit": "Slashview Drugs & Dosages · Azathioprine SmPC\nhttps://www.medicines.org.uk/emc/product/11143/smpc"
+  },
+  {
+    "id": "D014580",
+    "key": "ursodeoxycholic-acid",
+    "title": "Ursodeoxycholic acid (ursodiol)",
+    "aliases": [
+      "Ursodeoxycholic acid",
+      "Ursodiol",
+      "UDCA"
+    ],
+    "meaning": "A hydrophilic bile acid that can slow disease progression in primary biliary cholangitis.",
+    "credit": "Slashview Drugs & Dosages · Ursodiol US prescribing information\nhttps://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=1a3a8942-94d4-4292-bf74-0a67d92acb90&type=display"
+  },
+  {
+    "id": "D014266",
+    "key": "trientine",
+    "title": "Trientine (base-equivalent capsules)",
+    "aliases": [
+      "Trientine"
+    ],
+    "meaning": "A copper-binding medicine used in Wilson disease, including when penicillamine is poorly tolerated.",
+    "credit": "Slashview Drugs & Dosages · Trientine base capsules SmPC\nhttps://www.medicines.org.uk/emc/product/14617/smpc"
+  },
+  {
+    "id": "D003622",
+    "key": "dapsone",
+    "title": "Dapsone",
+    "aliases": [],
+    "meaning": "A sulfone medicine that controls the rash of dermatitis herpetiformis without correcting intestinal injury from gluten.",
+    "credit": "Slashview Drugs & Dosages · Dapsone SmPC\nhttps://www.medicines.org.uk/emc/product/13892/smpc"
+  },
+  {
+    "id": "D019819",
+    "key": "budesonide-ileal",
+    "title": "Budesonide (ileal-release capsules)",
+    "aliases": [
+      "Budesonide",
+      "Ileal-release budesonide"
+    ],
+    "meaning": "A glucocorticoid released in the lower small bowel to reduce inflammation in ileocaecal Crohn disease.",
+    "credit": "Slashview Drugs & Dosages · Budesonide CR capsules SmPC\nhttps://www.medicines.org.uk/emc/product/14947/smpc"
+  },
+  {
+    "id": "D019804",
+    "key": "mesalazine",
+    "title": "Mesalazine (MMX oral tablets)",
+    "aliases": [
+      "Mesalazine",
+      "Mesalamine",
+      "5-aminosalicylic acid",
+      "5-ASA"
+    ],
+    "meaning": "A 5-aminosalicylate used to induce and maintain remission in ulcerative colitis.",
+    "credit": "Slashview Drugs & Dosages · Mezavant XL SmPC\nhttps://www.medicines.org.uk/emc/product/6154/smpc"
+  },
+  {
+    "id": "D000069285",
+    "key": "infliximab",
+    "title": "Infliximab (intravenous)",
+    "aliases": [
+      "Infliximab",
+      "IV infliximab"
+    ],
+    "meaning": "A biologic that targets tumour necrosis factor to control inflammatory bowel disease.",
+    "credit": "Slashview Drugs & Dosages · Remicade IV SmPC\nhttps://www.medicines.org.uk/emc/product/3831/smpc"
+  },
+  {
+    "id": null,
+    "key": "tenofovir-disoproxil",
+    "title": "Tenofovir disoproxil",
+    "aliases": [],
+    "meaning": "A nucleotide antiviral used to suppress hepatitis B virus replication.",
+    "credit": "Slashview Drugs & Dosages · Tenofovir disoproxil SmPC\nhttps://www.medicines.org.uk/emc/product/8138/smpc"
+  },
+  {
+    "id": null,
+    "key": "entecavir",
+    "title": "Entecavir",
+    "aliases": [],
+    "meaning": "A nucleoside antiviral that suppresses replication of the hepatitis B virus.",
+    "credit": "Slashview Drugs & Dosages · Entecavir SmPC\nhttps://www.medicines.org.uk/emc/product/13539/smpc"
+  },
+  {
+    "id": null,
+    "key": "sofosbuvir-velpatasvir",
+    "title": "Sofosbuvir / velpatasvir",
+    "aliases": [
+      "Sofosbuvir and velpatasvir"
+    ],
+    "meaning": "Two direct-acting antiviral medicines combined to treat hepatitis C across multiple viral genotypes.",
+    "credit": "Slashview Drugs & Dosages · Sofosbuvir/velpatasvir SmPC\nhttps://www.medicines.org.uk/emc/product/7294/smpc"
+  },
+  {
+    "id": null,
+    "key": "bulevirtide",
+    "title": "Bulevirtide",
+    "aliases": [],
+    "meaning": "An antiviral that blocks hepatitis D virus entry into liver cells in chronic infection with compensated liver disease.",
+    "credit": "Slashview Drugs & Dosages · Hepcludex SmPC\nhttps://www.medicines.org.uk/emc/product/13482/smpc"
+  },
+  {
+    "id": "D013148",
+    "key": "spironolactone",
+    "title": "Spironolactone",
+    "aliases": [],
+    "meaning": "An aldosterone antagonist and potassium-sparing diuretic that helps reduce fluid accumulation in ascites.",
+    "credit": "Slashview Drugs & Dosages · Aldactone SmPC\nhttps://www.medicines.org.uk/emc/product/1619/smpc"
+  },
+  {
+    "id": "D005665",
+    "key": "furosemide",
+    "title": "Furosemide",
+    "aliases": [
+      "Frusemide"
+    ],
+    "meaning": "A loop diuretic that relieves fluid overload by increasing urine production.",
+    "credit": "Slashview Drugs & Dosages · Furosemide tablets SmPC\nhttps://www.medicines.org.uk/emc/product/100580/smpc"
+  },
+  {
+    "id": "D000075462",
+    "key": "albumin-human",
+    "title": "Human albumin 20%",
+    "aliases": [
+      "Human serum albumin",
+      "Human albumin"
+    ],
+    "meaning": "A human plasma protein used to expand circulating volume after certain drainage procedures for ascites and in some complications of cirrhosis.",
+    "credit": "Slashview Drugs & Dosages · Albumin human prescribing information\nhttps://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=18a9c174-f892-e45f-ca4b-bd5a180c1539&type=display"
+  },
+  {
+    "id": "D007792",
+    "key": "lactulose",
+    "title": "Lactulose 3.335 g/5 mL",
+    "aliases": [
+      "Lactulose"
+    ],
+    "meaning": "An osmotic laxative that acts in the bowel and can lower ammonia levels in hepatic encephalopathy.",
+    "credit": "Slashview Drugs & Dosages · Lactulose SmPC\nhttps://www.medicines.org.uk/emc/medicine/2504/spc"
+  },
+  {
+    "id": "D000078262",
+    "key": "rifaximin",
+    "title": "Rifaximin",
+    "aliases": [],
+    "meaning": "An intestinal rifamycin antibiotic that reduces recurrence of overt hepatic encephalopathy.",
+    "credit": "Slashview Drugs & Dosages · Rifaximin SmPC\nhttps://www.medicines.org.uk/emc/medicine/27427"
+  },
+  {
+    "id": "D000077261",
+    "key": "carvedilol",
+    "title": "Carvedilol",
+    "aliases": [],
+    "meaning": "A nonselective beta blocker with alpha-blocking activity that can reduce portal pressure.",
+    "credit": "Slashview Drugs & Dosages · AASLD portal hypertension practice question\nhttps://www.aasld.org/liver-fellow-network/core-series/practice-questions/hepatology-practice-questions-edition-2"
+  },
+  {
+    "id": "D000077585",
+    "key": "terlipressin",
+    "title": "Terlipressin",
+    "aliases": [],
+    "meaning": "A vasopressin analogue used in hospital for acute kidney injury associated with hepatorenal syndrome.",
+    "credit": "Slashview Drugs & Dosages · Terlivaz US prescribing information\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3a35b86c-f451-4fac-8499-43019e4da354"
+  },
+  {
+    "id": null,
+    "key": "piperacillin-tazobactam",
+    "title": "Piperacillin / tazobactam",
+    "aliases": [
+      "Piperacillin and tazobactam"
+    ],
+    "meaning": "An antipseudomonal penicillin combined with a beta-lactamase inhibitor for susceptible infections, including intra-abdominal infections.",
+    "credit": "Slashview Drugs & Dosages · Piperacillin/tazobactam SmPC\nhttps://www.medicines.org.uk/emc/product/6526/smpc"
+  },
+  {
+    "id": "D000077157",
+    "key": "sorafenib",
+    "title": "Sorafenib",
+    "aliases": [],
+    "meaning": "A multikinase inhibitor used in some cases of advanced hepatocellular carcinoma.",
+    "credit": "Slashview Drugs & Dosages · Sorafenib SmPC\nhttps://www.medicines.org.uk/emc/product/13098/smpc"
+  },
+  {
+    "id": "D016559",
+    "key": "tacrolimus-ir",
+    "title": "Tacrolimus (immediate release)",
+    "aliases": [
+      "Tacrolimus",
+      "Tacrolimus IR"
+    ],
+    "meaning": "An immediate-release calcineurin inhibitor used to suppress transplant rejection.",
+    "credit": "Slashview Drugs & Dosages · Prograf immediate-release capsules SmPC\nhttps://www.medicines.org.uk/emc/product/7488/smpc"
+  },
+  {
+    "id": "D008775",
+    "key": "methylprednisolone",
+    "title": "Methylprednisolone (systemic)",
+    "aliases": [
+      "Methylprednisolone"
+    ],
+    "meaning": "A systemic glucocorticoid that rapidly suppresses inflammatory and immune responses.",
+    "credit": "Slashview Drugs & Dosages · Methylprednisolone injection SmPC\nhttps://www.medicines.org.uk/emc/product/100414/smpc"
+  },
+  {
+    "id": null,
+    "key": "resmetirom",
+    "title": "Resmetirom",
+    "aliases": [],
+    "meaning": "A thyroid hormone receptor-beta agonist used in noncirrhotic metabolic dysfunction-associated steatohepatitis with moderate to advanced fibrosis.",
+    "credit": "Slashview Drugs & Dosages · Rezdiffra US prescribing information\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e67ea09f-a840-439c-86c8-f98585f978b2"
+  },
+  {
+    "id": "D010194",
+    "key": "pancreatin",
+    "title": "Pancreatin (pancreatic enzymes)",
+    "aliases": [
+      "Pancreatin"
+    ],
+    "meaning": "A mixture of digestive enzymes that replaces deficient pancreatic secretions in exocrine pancreatic insufficiency.",
+    "credit": "Slashview Drugs & Dosages · Creon 25000 SmPC\nhttps://www.medicines.org.uk/emc/product/1168/smpc"
+  },
+  {
+    "id": "D008795",
+    "key": "metronidazole",
+    "title": "Metronidazole",
+    "aliases": [],
+    "meaning": "A nitroimidazole antimicrobial active against susceptible anaerobic bacteria and some protozoa.",
+    "credit": "Slashview Drugs & Dosages · Metronidazole IV SmPC\nhttps://www.medicines.org.uk/emc/product/1842/smpc"
+  },
+  {
+    "id": "D015766",
+    "key": "albendazole",
+    "title": "Albendazole",
+    "aliases": [],
+    "meaning": "A benzimidazole antiparasitic drug used in selected stages of cystic echinococcosis.",
+    "credit": "Slashview Drugs & Dosages · WHO cystic echinococcosis guideline 2025\nhttps://iris.who.int/bitstream/handle/10665/381674/9789240110472-eng.pdf"
+  },
+  {
+    "id": "D010396",
+    "key": "penicillamine",
+    "title": "D-penicillamine",
+    "aliases": [
+      "Penicillamine"
+    ],
+    "meaning": "A chelating agent that binds excess copper in Wilson disease.",
+    "credit": "Slashview Drugs & Dosages · Penicillamine SmPC\nhttps://www.medicines.org.uk/emc/product/2713/smpc"
+  },
+  {
+    "id": "D019345",
+    "key": "zinc-acetate",
+    "title": "Zinc acetate (elemental zinc)",
+    "aliases": [
+      "Zinc acetate"
+    ],
+    "meaning": "A zinc salt that reduces intestinal copper absorption in Wilson disease.",
+    "credit": "Slashview Drugs & Dosages · Wilzin zinc acetate SmPC\nhttps://www.medicines.org.uk/emc/product/6244/smpc"
+  },
+  {
+    "id": "D002506",
+    "key": "cefalexin",
+    "title": "Cefalexin",
+    "aliases": [
+      "Cephalexin"
+    ],
+    "meaning": "An oral first-generation cephalosporin antibiotic used for susceptible bacterial infections.",
+    "credit": "Slashview Drugs & Dosages · Cefalexin capsules: UK product information\nhttps://www.medicines.org.uk/emc/product/554/smpc"
+  },
+  {
+    "id": "D002437",
+    "key": "cefazolin",
+    "title": "Cefazolin",
+    "aliases": [
+      "Cephazolin"
+    ],
+    "meaning": "A first-generation cephalosporin antibiotic used for susceptible infections, including some caused by staphylococci.",
+    "credit": "Slashview Drugs & Dosages · Cefazolin: UK product information\nhttps://www.medicines.org.uk/emc/product/102464/smpc"
+  },
+  {
+    "id": "D000077588",
+    "key": "deferasirox",
+    "title": "Deferasirox",
+    "aliases": [],
+    "meaning": "An oral iron chelator that binds iron and helps remove excess iron from the body.",
+    "credit": "Slashview Drugs & Dosages · Exjade film-coated tablets: UK product information\nhttps://www.medicines.org.uk/emc/product/7774/smpc"
+  },
+  {
+    "id": "D009553",
+    "key": "nimodipine",
+    "title": "Nimodipine",
+    "aliases": [],
+    "meaning": "A dihydropyridine calcium channel blocker used after aneurysmal subarachnoid haemorrhage.",
+    "credit": "Slashview Drugs & Dosages · Nimotop tablets: UK product information\nhttps://www.medicines.org.uk/emc/product/1565/smpc"
+  },
+  {
+    "id": null,
+    "key": "co-trimoxazole",
+    "title": "Co-trimoxazole (trimethoprim–sulfamethoxazole)",
+    "aliases": [
+      "Co-trimoxazole",
+      "Cotrimoxazole",
+      "Trimethoprim–sulfamethoxazole",
+      "TMP-SMX",
+      "Trimethoprim–sulphamethoxazole"
+    ],
+    "meaning": "A combination of two antimicrobials that inhibit successive steps in microbial folate metabolism.",
+    "credit": "Slashview Drugs & Dosages · Co-trimoxazole tablets: UK product information\nhttps://www.medicines.org.uk/emc/product/6999/smpc"
+  },
+  {
+    "id": null,
+    "key": "cinacalcet",
+    "title": "Cinacalcet",
+    "aliases": [],
+    "meaning": "A calcimimetic that can lower elevated blood calcium levels.",
+    "credit": "Slashview Drugs & Dosages · Cinacalcet tablets: UK product information\nhttps://www.medicines.org.uk/emc/product/11483/smpc"
+  },
+  {
+    "id": "D000493",
+    "key": "allopurinol",
+    "title": "Allopurinol",
+    "aliases": [],
+    "meaning": "A xanthine oxidase inhibitor that reduces uric acid production over time.",
+    "credit": "Slashview Drugs & Dosages · Allopurinol tablets: UK product information\nhttps://www.medicines.org.uk/emc/product/14283/smpc"
+  },
+  {
+    "id": "D000082",
+    "key": "paracetamol",
+    "title": "Paracetamol (acetaminophen)",
+    "aliases": [
+      "Paracetamol",
+      "Acetaminophen",
+      "APAP"
+    ],
+    "meaning": "An analgesic and antipyretic that relieves pain and reduces fever.",
+    "credit": "Slashview Drugs & Dosages · MSF: oral paracetamol\nhttps://medicalguidelines.msf.org/en/viewport/EssDr/english/paracetamol-acetaminophen-oral-16684400.html"
+  },
+  {
+    "id": null,
+    "key": "liposomal-amphotericin-b",
+    "title": "Liposomal amphotericin B",
+    "aliases": [
+      "Amphotericin B liposomal"
+    ],
+    "meaning": "A liposomal formulation of a polyene antifungal used for invasive fungal infections such as mucormycosis.",
+    "credit": "Slashview Drugs & Dosages · Liposomal amphotericin B: UK product information\nhttps://www.medicines.org.uk/emc/product/1022/smpc"
+  },
+  {
+    "id": null,
+    "key": "isavuconazole",
+    "title": "Isavuconazole",
+    "aliases": [],
+    "meaning": "A triazole antifungal used in specialist management of mucormycosis.",
+    "credit": "Slashview Drugs & Dosages · Isavuconazole: UK product information\nhttps://www.medicines.org.uk/emc/product/5069/smpc"
+  },
+  {
+    "id": null,
+    "key": "artemether-lumefantrine",
+    "title": "Artemether / lumefantrine",
+    "aliases": [
+      "Artemether and lumefantrine",
+      "Co-artemether"
+    ],
+    "meaning": "An oral artemisinin-based combination used in uncomplicated malaria.",
+    "credit": "Slashview Drugs & Dosages · MSF: artemether/lumefantrine, June 2026 revision\nhttps://medicalguidelines.msf.org/en/viewport/EssDr/english/artemether-lumefantrine-al-oral-16685143.html"
+  },
+  {
+    "id": "D000077332",
+    "key": "artesunate",
+    "title": "Artesunate (parenteral)",
+    "aliases": [
+      "Artesunate",
+      "Injectable artesunate"
+    ],
+    "meaning": "An injectable artemisinin derivative used in the emergency treatment of severe malaria.",
+    "credit": "Slashview Drugs & Dosages · CDC: severe malaria treatment\nhttps://www.cdc.gov/malaria/hcp/clinical-guidance/iv-artesunate-us.html"
+  },
+  {
+    "id": "D010401",
+    "key": "benzathine-benzylpenicillin",
+    "title": "Benzathine benzylpenicillin (penicillin G)",
+    "aliases": [
+      "Benzathine benzylpenicillin",
+      "Penicillin G benzathine",
+      "Benzathine penicillin G"
+    ],
+    "meaning": "A long-acting penicillin preparation used against susceptible streptococci and to prevent recurrent rheumatic fever.",
+    "credit": "Slashview Drugs & Dosages · MSF: benzathine benzylpenicillin injection\nhttps://medicalguidelines.msf.org/en/viewport/EssDr/english/benzathine-benzylpenicillin-injectable-16682488.html"
+  },
+  {
+    "id": "D007538",
+    "key": "isoniazid",
+    "title": "Isoniazid",
+    "aliases": [
+      "INH"
+    ],
+    "meaning": "An antituberculosis medicine used in combination for active disease and in some preventive regimens.",
+    "credit": "Slashview Drugs & Dosages · MSF: isoniazid standard dose\nhttps://medicalguidelines.msf.org/en/viewport/EssDr/english/isoniazid-h-oral-16683911.html"
+  },
+  {
+    "id": "D012293",
+    "key": "rifampicin",
+    "title": "Rifampicin (rifampin)",
+    "aliases": [
+      "Rifampicin",
+      "Rifampin"
+    ],
+    "meaning": "A rifamycin antibiotic used with other medicines to treat susceptible tuberculosis.",
+    "credit": "Slashview Drugs & Dosages · MSF: rifampicin\nhttps://medicalguidelines.msf.org/en/viewport/EssDr/english/rifampicin-r-oral-16684593.html"
+  },
+  {
+    "id": "D011718",
+    "key": "pyrazinamide",
+    "title": "Pyrazinamide",
+    "aliases": [],
+    "meaning": "An antituberculosis drug used in the initial phase of combination treatment for susceptible tuberculosis.",
+    "credit": "Slashview Drugs & Dosages · MSF: pyrazinamide\nhttps://medicalguidelines.msf.org/en/viewport/EssDr/english/pyrazinamide-z-oral-16684524.html"
+  },
+  {
+    "id": "D004977",
+    "key": "ethambutol",
+    "title": "Ethambutol",
+    "aliases": [],
+    "meaning": "An antituberculosis drug used in combination regimens to help protect against unrecognised drug resistance.",
+    "credit": "Slashview Drugs & Dosages · MSF: ethambutol\nhttps://medicalguidelines.msf.org/en/viewport/EssDr/english/ethambutol-e-oral-16683637.html"
+  },
+  {
+    "id": "D011736",
+    "key": "pyridoxine",
+    "title": "Pyridoxine (vitamin B6)",
+    "aliases": [
+      "Pyridoxine",
+      "Vitamin B6"
+    ],
+    "meaning": "A form of vitamin B6 used to help prevent isoniazid-related nerve injury in people at risk.",
+    "credit": "Slashview Drugs & Dosages · MSF: isoniazid standard dose\nhttps://medicalguidelines.msf.org/en/viewport/EssDr/english/isoniazid-h-oral-16683911.html"
+  },
+  {
+    "id": "D003907",
+    "key": "dexamethasone",
+    "title": "Dexamethasone",
+    "aliases": [],
+    "meaning": "A systemic glucocorticoid used to suppress inflammation in a range of medical conditions.",
+    "credit": "Slashview Drugs & Dosages · DailyMed: dexamethasone sodium phosphate\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d21f3055-8a8a-4797-93e2-c8f582cbdae1"
+  },
+  {
+    "id": "D000667",
+    "key": "ampicillin",
+    "title": "Ampicillin (injection)",
+    "aliases": [
+      "Ampicillin",
+      "Injectable ampicillin"
+    ],
+    "meaning": "An injectable aminopenicillin used in combination therapy for susceptible enterococcal endocarditis.",
+    "credit": "Slashview Drugs & Dosages · Ampicillin injection: UK product information\nhttps://www.medicines.org.uk/emc/product/12892/smpc"
+  },
+  {
+    "id": "D011319",
+    "key": "primaquine",
+    "title": "Primaquine",
+    "aliases": [],
+    "meaning": "An 8-aminoquinoline antimalarial that targets dormant liver stages of Plasmodium vivax and Plasmodium ovale to prevent relapse.",
+    "credit": "Slashview Drugs & Dosages · CDC: uncomplicated malaria and anti-relapse treatment\nhttps://www.cdc.gov/malaria/hcp/clinical-guidance/treatment-of-uncomplicated-malaria.html"
+  },
+  {
+    "id": "D000086",
+    "key": "acetazolamide",
+    "title": "Acetazolamide",
+    "aliases": [],
+    "meaning": "A carbonic anhydrase inhibitor that reduces cerebrospinal fluid production. Its use in idiopathic intracranial hypertension is off label in some settings.",
+    "credit": "Slashview Drugs & Dosages · IIH consensus management guideline (JNNP)\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC6166610/"
+  },
+  {
+    "id": "D011189",
+    "key": "potassium-chloride",
+    "title": "Potassium chloride",
+    "aliases": [],
+    "meaning": "An electrolyte replacement used to correct low blood potassium.",
+    "credit": "Slashview Drugs & Dosages · GeneReviews: hypokalemic periodic paralysis\nhttps://www.ncbi.nlm.nih.gov/books/NBK1338/"
+  },
+  {
+    "id": null,
+    "key": "alteplase",
+    "title": "Alteplase",
+    "aliases": [],
+    "meaning": "A fibrinolytic medicine that dissolves clots in certain cases of ischaemic stroke, myocardial infarction or pulmonary embolism.",
+    "credit": "Slashview Drugs & Dosages · Actilyse UK SmPC: indication-specific thrombolysis\nhttps://www.medicines.org.uk/emc/product/898/smpc"
+  },
+  {
+    "id": "D011729",
+    "key": "pyridostigmine",
+    "title": "Pyridostigmine",
+    "aliases": [],
+    "meaning": "An acetylcholinesterase inhibitor that improves muscle strength in myasthenia gravis.",
+    "credit": "Slashview Drugs & Dosages · Mestinon UK SmPC\nhttps://www.medicines.org.uk/emc/product/962/smpc"
+  },
+  {
+    "id": "D006879",
+    "key": "hydroxocobalamin",
+    "title": "Hydroxocobalamin",
+    "aliases": [
+      "Hydroxycobalamin"
+    ],
+    "meaning": "An injectable form of vitamin B12 used to correct deficiency, including deficiency affecting the nervous system.",
+    "credit": "Slashview Drugs & Dosages · Hydroxocobalamin UK SmPC\nhttps://www.medicines.org.uk/emc/product/100455/smpc"
+  },
+  {
+    "id": "D012462",
+    "key": "sodium-chloride-hypertonic",
+    "title": "Sodium chloride 3%",
+    "aliases": [
+      "Hypertonic sodium chloride",
+      "Hypertonic saline"
+    ],
+    "meaning": "A hypertonic saline solution used under close monitoring for severe symptomatic hypotonic hyponatraemia.",
+    "credit": "Slashview Drugs & Dosages · European endocrine/renal guideline: hyponatraemia\nhttps://academic.oup.com/ejendo/article/170/3/G1/6668028"
+  },
+  {
+    "id": "D000077602",
+    "key": "tolvaptan",
+    "title": "Tolvaptan",
+    "aliases": [],
+    "meaning": "A vasopressin V2 receptor antagonist that can slow progression of selected cases of autosomal dominant polycystic kidney disease.",
+    "credit": "Slashview Drugs & Dosages · Jinarc UK SmPC: ADPKD formulation and monitoring\nhttps://www.medicines.org.uk/emc/product/6847/smpc"
+  },
+  {
+    "id": "D009638",
+    "key": "norepinephrine",
+    "title": "Norepinephrine (noradrenaline)",
+    "aliases": [
+      "Norepinephrine",
+      "Noradrenaline"
+    ],
+    "meaning": "A catecholamine vasopressor that raises blood pressure in septic shock.",
+    "credit": "Slashview Drugs & Dosages · Surviving Sepsis Campaign: adult guidelines 2026\nhttps://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026"
+  },
+  {
+    "id": null,
+    "key": "tocilizumab",
+    "title": "Tocilizumab",
+    "aliases": [],
+    "meaning": "An interleukin-6 receptor inhibitor that can reduce the need for corticosteroids in giant cell arteritis.",
+    "credit": "Slashview Drugs & Dosages · Tocilizumab subcutaneous: UK product information\nhttps://www.medicines.org.uk/emc/product/5357/smpc"
+  },
+  {
+    "id": "D017964",
+    "key": "itraconazole-capsules",
+    "title": "Itraconazole (conventional capsules)",
+    "aliases": [
+      "Itraconazole",
+      "Itraconazole capsules"
+    ],
+    "meaning": "A triazole antifungal used in selected cases of allergic bronchopulmonary aspergillosis.",
+    "credit": "Slashview Drugs & Dosages · ISHAM ABPA guideline: treatment doses, Table 6\nhttps://publications.ersnet.org/ers-lookup/tab-link/TB6/606437"
+  },
+  {
+    "id": null,
+    "key": "abaloparatide",
+    "title": "Abaloparatide",
+    "aliases": [],
+    "meaning": "An analogue of parathyroid hormone-related peptide that stimulates bone formation.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Abaloparatide%5BTitle%2FAbstract%5D",
+    "refs": "CD"
+  },
+  {
+    "id": null,
+    "key": "acalabrutinib",
+    "title": "Acalabrutinib",
+    "aliases": [],
+    "meaning": "A Bruton tyrosine kinase inhibitor that interferes with survival signals in malignant B cells.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Acalabrutinib%5BTitle%2FAbstract%5D",
+    "refs": "CD"
+  },
+  {
+    "id": null,
+    "key": "adefovir",
+    "title": "Adefovir",
+    "aliases": [],
+    "meaning": "A nucleotide analogue that inhibits hepatitis B viral DNA synthesis.",
+    "credit": "Slashview study summary · CMDT 2026, ABM Abdullah Long Cases\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Adefovir%5BTitle%2FAbstract%5D",
+    "refs": "CLT"
+  },
+  {
+    "id": null,
+    "key": "aducanumab",
+    "title": "Aducanumab",
+    "aliases": [],
+    "meaning": "A monoclonal antibody developed to bind aggregated amyloid beta in Alzheimer disease.",
+    "credit": "Slashview study summary · CMDT 2026, Oxford Handbook of Clinical Medicine 11th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Aducanumab%5BTitle%2FAbstract%5D",
+    "refs": "CO"
+  },
+  {
+    "id": null,
+    "key": "tenofovir-alafenamide",
+    "title": "Tenofovir alafenamide",
+    "aliases": [
+      "TAF"
+    ],
+    "meaning": "A prodrug that delivers tenofovir into cells, where its active metabolite inhibits viral reverse transcriptase.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Tenofovir+alafenamide%5BTitle%2FAbstract%5D",
+    "refs": "CDM"
+  },
+  {
+    "id": null,
+    "key": "alirocumab",
+    "title": "Alirocumab",
+    "aliases": [],
+    "meaning": "A monoclonal antibody that blocks PCSK9 and increases clearance of LDL cholesterol from blood.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Alirocumab%5BTitle%2FAbstract%5D",
+    "refs": "CDO"
+  },
+  {
+    "id": null,
+    "key": "alogliptin",
+    "title": "Alogliptin",
+    "aliases": [],
+    "meaning": "A DPP-4 inhibitor that prolongs the action of incretin hormones in type 2 diabetes.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Alogliptin%5BTitle%2FAbstract%5D",
+    "refs": "CD"
+  },
+  {
+    "id": null,
+    "key": "apalutamide",
+    "title": "Apalutamide",
+    "aliases": [],
+    "meaning": "An androgen receptor inhibitor that reduces androgen signalling in prostate cancer cells.",
+    "credit": "Slashview study summary · CMDT 2026, Oxford Handbook of Clinical Medicine 11th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Apalutamide%5BTitle%2FAbstract%5D",
+    "refs": "CO"
+  },
+  {
+    "id": null,
+    "key": "asenapine",
+    "title": "Asenapine",
+    "aliases": [],
+    "meaning": "An atypical antipsychotic that acts on dopamine and serotonin receptors.",
+    "credit": "Slashview study summary · CMDT 2026\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Asenapine%5BTitle%2FAbstract%5D",
+    "refs": "C"
+  },
+  {
+    "id": null,
+    "key": "atezolizumab",
+    "title": "Atezolizumab",
+    "aliases": [],
+    "meaning": "A checkpoint antibody that blocks PD-L1, helping immune cells recognise and attack some cancers.",
+    "credit": "Slashview study summary · CMDT 2026, TOACS\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Atezolizumab%5BTitle%2FAbstract%5D",
+    "refs": "CRT"
+  },
+  {
+    "id": null,
+    "key": "baloxavir",
+    "title": "Baloxavir",
+    "aliases": [],
+    "meaning": "An influenza antiviral that blocks an enzyme needed to make viral messenger RNA.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Baloxavir%5BTitle%2FAbstract%5D",
+    "refs": "CD"
+  },
+  {
+    "id": null,
+    "key": "baricitinib",
+    "title": "Baricitinib",
+    "aliases": [],
+    "meaning": "A Janus kinase inhibitor that reduces inflammatory signals transmitted through JAK1 and JAK2.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Baricitinib%5BTitle%2FAbstract%5D",
+    "refs": "CDO"
+  },
+  {
+    "id": null,
+    "key": "bedaquiline",
+    "title": "Bedaquiline",
+    "aliases": [],
+    "meaning": "A diarylquinoline antibiotic that blocks ATP synthase, disrupting energy production in tuberculosis bacteria.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Bedaquiline%5BTitle%2FAbstract%5D",
+    "refs": "CDT"
+  },
+  {
+    "id": null,
+    "key": "belimumab",
+    "title": "Belimumab",
+    "aliases": [],
+    "meaning": "A monoclonal antibody that binds BAFF, a signal that supports B-cell survival.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Belimumab%5BTitle%2FAbstract%5D",
+    "refs": "CDO"
+  },
+  {
+    "id": null,
+    "key": "benralizumab",
+    "title": "Benralizumab",
+    "aliases": [],
+    "meaning": "An antibody that targets the interleukin-5 receptor on eosinophils and promotes their removal.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Benralizumab%5BTitle%2FAbstract%5D",
+    "refs": "CDOR"
+  },
+  {
+    "id": null,
+    "key": "benznidazole",
+    "title": "Benznidazole",
+    "aliases": [],
+    "meaning": "An antiparasitic drug active against Trypanosoma cruzi, the cause of Chagas disease.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Benznidazole%5BTitle%2FAbstract%5D",
+    "refs": "CDO"
+  },
+  {
+    "id": null,
+    "key": "bezlotoxumab",
+    "title": "Bezlotoxumab",
+    "aliases": [],
+    "meaning": "A monoclonal antibody that neutralises toxin B produced by Clostridioides difficile.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Bezlotoxumab%5BTitle%2FAbstract%5D",
+    "refs": "CD"
+  },
+  {
+    "id": null,
+    "key": "bicalutamide",
+    "title": "Bicalutamide",
+    "aliases": [],
+    "meaning": "An antiandrogen that blocks androgen receptors in prostate cancer cells.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Bicalutamide%5BTitle%2FAbstract%5D",
+    "refs": "CD"
+  },
+  {
+    "id": null,
+    "key": "bictegravir",
+    "title": "Bictegravir",
+    "aliases": [
+      "BIC"
+    ],
+    "meaning": "An HIV integrase inhibitor that interferes with insertion of viral DNA into the host genome.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Bictegravir%5BTitle%2FAbstract%5D",
+    "refs": "CD"
+  },
+  {
+    "id": null,
+    "key": "bimekizumab",
+    "title": "Bimekizumab",
+    "aliases": [],
+    "meaning": "An antibody that blocks the inflammatory signals interleukin-17A and interleukin-17F.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Bimekizumab%5BTitle%2FAbstract%5D",
+    "refs": "CD"
+  },
+  {
+    "id": null,
+    "key": "blinatumomab",
+    "title": "Blinatumomab",
+    "aliases": [],
+    "meaning": "A bispecific antibody that links CD3 on T cells to CD19 on B cells, directing immune attack against the B cells.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Blinatumomab%5BTitle%2FAbstract%5D",
+    "refs": "CDO"
+  },
+  {
+    "id": null,
+    "key": "bosutinib",
+    "title": "Bosutinib",
+    "aliases": [],
+    "meaning": "A tyrosine kinase inhibitor that targets BCR-ABL and Src family kinases in leukaemia.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Bosutinib%5BTitle%2FAbstract%5D",
+    "refs": "CDOS"
+  },
+  {
+    "id": null,
+    "key": "bremelanotide",
+    "title": "Bremelanotide",
+    "aliases": [],
+    "meaning": "A melanocortin receptor agonist used in selected cases of acquired hypoactive sexual desire disorder.",
+    "credit": "Slashview study summary · CMDT 2026\nhttps://www.accessdata.fda.gov/drugsatfda_docs/label/2026/210557s005lbl.pdf",
+    "refs": "C"
+  },
+  {
+    "id": "D000079963",
+    "key": "brentuximab-vedotin",
+    "title": "Brentuximab vedotin",
+    "aliases": [
+      "Brentuximab"
+    ],
+    "meaning": "An antibody–drug conjugate that delivers a cytotoxic agent to cells expressing CD30.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Brentuximab+vedotin%5BTitle%2FAbstract%5D",
+    "refs": "CDO"
+  },
+  {
+    "id": null,
+    "key": "brincidofovir",
+    "title": "Brincidofovir",
+    "aliases": [],
+    "meaning": "An antiviral prodrug of cidofovir that interferes with viral DNA synthesis.",
+    "credit": "Slashview study summary · CMDT 2026\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Brincidofovir%5BTitle%2FAbstract%5D",
+    "refs": "C"
+  },
+  {
+    "id": null,
+    "key": "brodalumab",
+    "title": "Brodalumab",
+    "aliases": [],
+    "meaning": "An antibody that blocks the interleukin-17 receptor A, reducing inflammatory signalling.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Brodalumab%5BTitle%2FAbstract%5D",
+    "refs": "CDS"
+  },
+  {
+    "id": null,
+    "key": "hyoscine-butylbromide",
+    "title": "Hyoscine butylbromide",
+    "aliases": [
+      "Scopolamine butylbromide"
+    ],
+    "meaning": "An antimuscarinic antispasmodic that relieves involuntary smooth muscle contractions in the gut.",
+    "credit": "Slashview study summary · Davidson’s 24th ed., Oxford Handbook of Clinical Medicine 11th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Hyoscine+butylbromide%5BTitle%2FAbstract%5D",
+    "refs": "DO"
+  },
+  {
+    "id": null,
+    "key": "cabotegravir",
+    "title": "Cabotegravir",
+    "aliases": [],
+    "meaning": "An antiretroviral that blocks HIV integrase and is available in a long-acting injectable formulation.",
+    "credit": "Slashview study summary · CMDT 2026\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Cabotegravir%5BTitle%2FAbstract%5D",
+    "refs": "C"
+  },
+  {
+    "id": null,
+    "key": "cabozantinib",
+    "title": "Cabozantinib",
+    "aliases": [],
+    "meaning": "A multikinase inhibitor that interferes with tumour growth and blood vessel formation.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Cabozantinib%5BTitle%2FAbstract%5D",
+    "refs": "CDS"
+  },
+  {
+    "id": null,
+    "key": "canakinumab",
+    "title": "Canakinumab",
+    "aliases": [],
+    "meaning": "An antibody that neutralises interleukin-1 beta, a mediator of inflammation.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Canakinumab%5BTitle%2FAbstract%5D",
+    "refs": "CDP"
+  },
+  {
+    "id": null,
+    "key": "candesartan",
+    "title": "Candesartan",
+    "aliases": [],
+    "meaning": "An angiotensin II receptor blocker that reduces blood vessel constriction and lowers blood pressure.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Candesartan%5BTitle%2FAbstract%5D",
+    "refs": "CDO"
+  },
+  {
+    "id": null,
+    "key": "caplacizumab",
+    "title": "Caplacizumab",
+    "aliases": [],
+    "meaning": "An antibody fragment that blocks binding between von Willebrand factor and platelets.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://www.ema.europa.eu/en/medicines/human/EPAR/cablivi",
+    "refs": "CD"
+  },
+  {
+    "id": null,
+    "key": "cariprazine",
+    "title": "Cariprazine",
+    "aliases": [],
+    "meaning": "An atypical antipsychotic with partial agonist activity at dopamine D2 and D3 receptors.",
+    "credit": "Slashview study summary · CMDT 2026\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Cariprazine%5BTitle%2FAbstract%5D",
+    "refs": "C"
+  },
+  {
+    "id": "D000068582",
+    "key": "certolizumab-pegol",
+    "title": "Certolizumab pegol",
+    "aliases": [
+      "Certolizumab"
+    ],
+    "meaning": "A modified antibody fragment that binds tumour necrosis factor alpha and reduces inflammation.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Certolizumab+pegol%5BTitle%2FAbstract%5D",
+    "refs": "CDPS"
+  },
+  {
+    "id": null,
+    "key": "clevidipine",
+    "title": "Clevidipine",
+    "aliases": [],
+    "meaning": "A rapidly acting calcium channel blocker that relaxes small arteries and lowers blood pressure.",
+    "credit": "Slashview study summary · CMDT 2026\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Clevidipine%5BTitle%2FAbstract%5D",
+    "refs": "C"
+  },
+  {
+    "id": null,
+    "key": "dabrafenib",
+    "title": "Dabrafenib",
+    "aliases": [],
+    "meaning": "A kinase inhibitor that suppresses growth signals from certain mutated forms of BRAF in tumour cells.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Dabrafenib%5BTitle%2FAbstract%5D",
+    "refs": "CDOR"
+  },
+  {
+    "id": null,
+    "key": "dapagliflozin",
+    "title": "Dapagliflozin",
+    "aliases": [],
+    "meaning": "An SGLT2 inhibitor that reduces glucose reabsorption in the kidneys and increases urinary glucose excretion.",
+    "credit": "Slashview study summary · CMDT 2026\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Dapagliflozin%5BTitle%2FAbstract%5D",
+    "refs": "C"
+  },
+  {
+    "id": null,
+    "key": "daratumumab",
+    "title": "Daratumumab",
+    "aliases": [],
+    "meaning": "A monoclonal antibody that targets CD38, a protein found on myeloma cells.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Daratumumab%5BTitle%2FAbstract%5D",
+    "refs": "CDOP"
+  },
+  {
+    "id": null,
+    "key": "defibrotide",
+    "title": "Defibrotide",
+    "aliases": [],
+    "meaning": "A mixture of short DNA strands with effects on blood vessel lining and fibrinolysis, used in hepatic sinusoidal obstruction syndrome.",
+    "credit": "Slashview study summary · CMDT 2026, TOACS\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Defibrotide%5BTitle%2FAbstract%5D",
+    "refs": "CT"
+  },
+  {
+    "id": null,
+    "key": "delafloxacin",
+    "title": "Delafloxacin",
+    "aliases": [],
+    "meaning": "A fluoroquinolone antibiotic that inhibits bacterial enzymes needed to copy DNA.",
+    "credit": "Slashview study summary · CMDT 2026\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Delafloxacin%5BTitle%2FAbstract%5D",
+    "refs": "C"
+  },
+  {
+    "id": null,
+    "key": "delamanid",
+    "title": "Delamanid",
+    "aliases": [],
+    "meaning": "An antituberculosis drug that interferes with production of mycolic acids in the bacterial cell wall.",
+    "credit": "Slashview study summary · Davidson’s 24th ed., TOACS\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Delamanid%5BTitle%2FAbstract%5D",
+    "refs": "DT"
+  },
+  {
+    "id": null,
+    "key": "dihydrocodeine",
+    "title": "Dihydrocodeine",
+    "aliases": [],
+    "meaning": "An opioid analgesic that reduces the perception of pain.",
+    "credit": "Slashview study summary · Davidson’s 24th ed., Oxford Handbook of Clinical Medicine 11th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Dihydrocodeine%5BTitle%2FAbstract%5D",
+    "refs": "DO"
+  },
+  {
+    "id": null,
+    "key": "donanemab",
+    "title": "Donanemab",
+    "aliases": [],
+    "meaning": "An antibody that targets amyloid beta deposits in the brain in Alzheimer disease.",
+    "credit": "Slashview study summary · CMDT 2026\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Donanemab%5BTitle%2FAbstract%5D",
+    "refs": "C"
+  },
+  {
+    "id": null,
+    "key": "doravirine",
+    "title": "Doravirine",
+    "aliases": [],
+    "meaning": "A non-nucleoside reverse transcriptase inhibitor that interferes with HIV replication.",
+    "credit": "Slashview study summary · CMDT 2026\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Doravirine%5BTitle%2FAbstract%5D",
+    "refs": "C"
+  },
+  {
+    "id": null,
+    "key": "dulaglutide",
+    "title": "Dulaglutide",
+    "aliases": [],
+    "meaning": "A GLP-1 receptor agonist that helps regulate glucose-dependent insulin secretion in type 2 diabetes.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Dulaglutide%5BTitle%2FAbstract%5D",
+    "refs": "CDO"
+  },
+  {
+    "id": null,
+    "key": "dupilumab",
+    "title": "Dupilumab",
+    "aliases": [],
+    "meaning": "An antibody that binds the interleukin-4 receptor alpha chain and blocks signalling from interleukins 4 and 13.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Dupilumab%5BTitle%2FAbstract%5D",
+    "refs": "CDOR"
+  },
+  {
+    "id": null,
+    "key": "durvalumab",
+    "title": "Durvalumab",
+    "aliases": [],
+    "meaning": "An antibody that targets PD-L1 to release an immune checkpoint exploited by some tumour cells.",
+    "credit": "Slashview study summary · CMDT 2026\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Durvalumab%5BTitle%2FAbstract%5D",
+    "refs": "CR"
+  },
+  {
+    "id": null,
+    "key": "eculizumab",
+    "title": "Eculizumab",
+    "aliases": [],
+    "meaning": "An antibody that blocks complement protein C5, preventing activation of the terminal complement pathway.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Eculizumab%5BTitle%2FAbstract%5D",
+    "refs": "CDOPT"
+  },
+  {
+    "id": null,
+    "key": "edoxaban",
+    "title": "Edoxaban",
+    "aliases": [],
+    "meaning": "An oral anticoagulant that directly inhibits factor Xa and reduces thrombin formation.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Edoxaban%5BTitle%2FAbstract%5D",
+    "refs": "CDOS"
+  },
+  {
+    "id": null,
+    "key": "efavirenz",
+    "title": "Efavirenz",
+    "aliases": [],
+    "meaning": "A non-nucleoside inhibitor of HIV reverse transcriptase that disrupts formation of viral DNA.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Efavirenz%5BTitle%2FAbstract%5D",
+    "refs": "CDLO"
+  },
+  {
+    "id": null,
+    "key": "elexacaftor",
+    "title": "Elexacaftor",
+    "aliases": [],
+    "meaning": "A CFTR corrector that helps certain abnormal chloride channel proteins reach the cell surface in cystic fibrosis.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Elexacaftor%5BTitle%2FAbstract%5D",
+    "refs": "CDO"
+  },
+  {
+    "id": null,
+    "key": "elvitegravir",
+    "title": "Elvitegravir",
+    "aliases": [],
+    "meaning": "An HIV integrase inhibitor that blocks incorporation of viral DNA into cellular DNA.",
+    "credit": "Slashview study summary · CMDT 2026, Oxford Handbook of Clinical Medicine 11th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Elvitegravir%5BTitle%2FAbstract%5D",
+    "refs": "CO"
+  },
+  {
+    "id": null,
+    "key": "emicizumab",
+    "title": "Emicizumab",
+    "aliases": [],
+    "meaning": "A bispecific antibody that brings activated factor IX and factor X together, mimicking a clotting function of factor VIII.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2483adba-fab6-4d1b-96c5-c195577ed071",
+    "refs": "CD"
+  },
+  {
+    "id": null,
+    "key": "enfortumab-vedotin",
+    "title": "Enfortumab vedotin",
+    "aliases": [
+      "Enfortumab"
+    ],
+    "meaning": "An antibody–drug conjugate that delivers a cytotoxic agent to cells bearing nectin-4.",
+    "credit": "Slashview study summary · CMDT 2026\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Enfortumab+vedotin%5BTitle%2FAbstract%5D",
+    "refs": "C"
+  },
+  {
+    "id": null,
+    "key": "entrectinib",
+    "title": "Entrectinib",
+    "aliases": [],
+    "meaning": "A kinase inhibitor that interferes with tumour growth signals driven by TRK or ROS1 fusion proteins.",
+    "credit": "Slashview study summary · CMDT 2026, Oxford Handbook of Clinical Medicine 11th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Entrectinib%5BTitle%2FAbstract%5D",
+    "refs": "COR"
+  },
+  {
+    "id": null,
+    "key": "enzalutamide",
+    "title": "Enzalutamide",
+    "aliases": [],
+    "meaning": "An androgen receptor inhibitor that disrupts growth signals in androgen-sensitive prostate cancer cells.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Enzalutamide%5BTitle%2FAbstract%5D",
+    "refs": "CDO"
+  },
+  {
+    "id": null,
+    "key": "eravacycline",
+    "title": "Eravacycline",
+    "aliases": [],
+    "meaning": "A fluorocycline antibiotic in the tetracycline family that inhibits bacterial protein production.",
+    "credit": "Slashview study summary · CMDT 2026\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Eravacycline%5BTitle%2FAbstract%5D",
+    "refs": "C"
+  },
+  {
+    "id": null,
+    "key": "ertugliflozin",
+    "title": "Ertugliflozin",
+    "aliases": [],
+    "meaning": "An SGLT2 inhibitor that lowers blood glucose by increasing glucose loss in urine.",
+    "credit": "Slashview study summary · CMDT 2026\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Ertugliflozin%5BTitle%2FAbstract%5D",
+    "refs": "C"
+  },
+  {
+    "id": null,
+    "key": "esketamine",
+    "title": "Esketamine",
+    "aliases": [],
+    "meaning": "The S-enantiomer of ketamine, an NMDA receptor antagonist with anaesthetic and antidepressant effects.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Esketamine%5BTitle%2FAbstract%5D",
+    "refs": "CD"
+  },
+  {
+    "id": null,
+    "key": "esmolol",
+    "title": "Esmolol",
+    "aliases": [],
+    "meaning": "A very short-acting beta-1 blocker that slows the heart rate.",
+    "credit": "Slashview study summary · CMDT 2026, Oxford Handbook of Clinical Medicine 11th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Esmolol%5BTitle%2FAbstract%5D",
+    "refs": "COT"
+  },
+  {
+    "id": null,
+    "key": "etravirine",
+    "title": "Etravirine",
+    "aliases": [],
+    "meaning": "An antiretroviral that binds a non-nucleoside site on HIV reverse transcriptase and inhibits the enzyme.",
+    "credit": "Slashview study summary · CMDT 2026, ABM Abdullah Long Cases\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Etravirine%5BTitle%2FAbstract%5D",
+    "refs": "CL"
+  },
+  {
+    "id": null,
+    "key": "evolocumab",
+    "title": "Evolocumab",
+    "aliases": [],
+    "meaning": "An antibody that inhibits PCSK9, enabling the liver to remove more LDL cholesterol from circulation.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Evolocumab%5BTitle%2FAbstract%5D",
+    "refs": "CD"
+  },
+  {
+    "id": null,
+    "key": "fexinidazole",
+    "title": "Fexinidazole",
+    "aliases": [],
+    "meaning": "A nitroimidazole antiparasitic medicine active against the organisms that cause African sleeping sickness.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Fexinidazole%5BTitle%2FAbstract%5D",
+    "refs": "CD"
+  },
+  {
+    "id": null,
+    "key": "fexofenadine",
+    "title": "Fexofenadine",
+    "aliases": [],
+    "meaning": "A second-generation H1 antihistamine that relieves allergic symptoms and usually causes little sedation.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Fexofenadine%5BTitle%2FAbstract%5D",
+    "refs": "CD"
+  },
+  {
+    "id": null,
+    "key": "fludarabine",
+    "title": "Fludarabine",
+    "aliases": [],
+    "meaning": "A purine analogue that interferes with DNA synthesis in lymphoid cancer cells.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Fludarabine%5BTitle%2FAbstract%5D",
+    "refs": "CDLPS"
+  },
+  {
+    "id": null,
+    "key": "fluoropyrimidine",
+    "title": "Fluoropyrimidine",
+    "aliases": [
+      "Fluoropyrimidines"
+    ],
+    "meaning": "A class of antimetabolite cancer drugs, including fluorouracil, that disrupt nucleic acid metabolism.",
+    "credit": "Slashview study summary · CMDT 2026, TOACS\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Fluoropyrimidine%5BTitle%2FAbstract%5D",
+    "refs": "CT"
+  },
+  {
+    "id": null,
+    "key": "fostemsavir",
+    "title": "Fostemsavir",
+    "aliases": [],
+    "meaning": "An HIV attachment inhibitor prodrug whose active form, temsavir, binds viral gp120 and interferes with cell entry.",
+    "credit": "Slashview study summary · CMDT 2026\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Fostemsavir%5BTitle%2FAbstract%5D",
+    "refs": "C"
+  },
+  {
+    "id": null,
+    "key": "glecaprevir",
+    "title": "Glecaprevir",
+    "aliases": [],
+    "meaning": "A hepatitis C antiviral that inhibits the viral NS3/4A protease required to process viral proteins.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Glecaprevir%5BTitle%2FAbstract%5D",
+    "refs": "CDT"
+  },
+  {
+    "id": null,
+    "key": "insulin-glulisine",
+    "title": "Insulin glulisine",
+    "aliases": [
+      "Glulisine"
+    ],
+    "meaning": "A rapid-acting insulin analogue that helps control rises in blood glucose around meals.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Insulin+glulisine%5BTitle%2FAbstract%5D",
+    "refs": "CD"
+  },
+  {
+    "id": null,
+    "key": "golimumab",
+    "title": "Golimumab",
+    "aliases": [],
+    "meaning": "A monoclonal antibody that blocks tumour necrosis factor alpha in inflammatory disorders.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Golimumab%5BTitle%2FAbstract%5D",
+    "refs": "CDOPS"
+  },
+  {
+    "id": null,
+    "key": "guselkumab",
+    "title": "Guselkumab",
+    "aliases": [],
+    "meaning": "A monoclonal antibody against the p19 component of interleukin-23 that reduces inflammatory activity.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Guselkumab%5BTitle%2FAbstract%5D",
+    "refs": "CDOPT"
+  },
+  {
+    "id": "D006918",
+    "key": "hydroxyurea",
+    "title": "Hydroxyurea",
+    "aliases": [
+      "Hydroxycarbamide"
+    ],
+    "meaning": "A medicine that inhibits ribonucleotide reductase and can increase fetal haemoglobin in sickle cell disease.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Hydroxyurea%5BTitle%2FAbstract%5D",
+    "refs": "CDLOPST"
+  },
+  {
+    "id": null,
+    "key": "ibrutinib",
+    "title": "Ibrutinib",
+    "aliases": [],
+    "meaning": "An inhibitor of Bruton tyrosine kinase that disrupts B-cell receptor signalling in some blood cancers.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Ibrutinib%5BTitle%2FAbstract%5D",
+    "refs": "CDOS"
+  },
+  {
+    "id": null,
+    "key": "idarucizumab",
+    "title": "Idarucizumab",
+    "aliases": [],
+    "meaning": "An antibody fragment that binds dabigatran and reverses its anticoagulant activity.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Idarucizumab%5BTitle%2FAbstract%5D",
+    "refs": "CDOP"
+  },
+  {
+    "id": "D000080045",
+    "key": "inotuzumab-ozogamicin",
+    "title": "Inotuzumab ozogamicin",
+    "aliases": [
+      "Inotuzumab"
+    ],
+    "meaning": "An antibody–drug conjugate that delivers a DNA-damaging agent to CD22-positive B cells.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Inotuzumab+ozogamicin%5BTitle%2FAbstract%5D",
+    "refs": "CDO"
+  },
+  {
+    "id": null,
+    "key": "ivosidenib",
+    "title": "Ivosidenib",
+    "aliases": [],
+    "meaning": "A drug that inhibits mutant IDH1, reducing production of the abnormal metabolite 2-hydroxyglutarate.",
+    "credit": "Slashview study summary · CMDT 2026\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Ivosidenib%5BTitle%2FAbstract%5D",
+    "refs": "C"
+  },
+  {
+    "id": null,
+    "key": "ixekizumab",
+    "title": "Ixekizumab",
+    "aliases": [],
+    "meaning": "A monoclonal antibody that neutralises interleukin-17A in inflammatory disorders such as psoriasis.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Ixekizumab%5BTitle%2FAbstract%5D",
+    "refs": "CDOPS"
+  },
+  {
+    "id": null,
+    "key": "lanreotide",
+    "title": "Lanreotide",
+    "aliases": [],
+    "meaning": "A long-acting somatostatin analogue that suppresses secretion of growth hormone and other hormones.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Lanreotide%5BTitle%2FAbstract%5D",
+    "refs": "CDLOST"
+  },
+  {
+    "id": null,
+    "key": "lecanemab",
+    "title": "Lecanemab",
+    "aliases": [],
+    "meaning": "A monoclonal antibody that binds aggregated forms of amyloid beta in Alzheimer disease.",
+    "credit": "Slashview study summary · CMDT 2026, Oxford Handbook of Clinical Medicine 11th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Lecanemab%5BTitle%2FAbstract%5D",
+    "refs": "CO"
+  },
+  {
+    "id": null,
+    "key": "ledipasvir",
+    "title": "Ledipasvir",
+    "aliases": [],
+    "meaning": "A hepatitis C medicine that targets NS5A, a protein essential to viral replication.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Ledipasvir%5BTitle%2FAbstract%5D",
+    "refs": "CDO"
+  },
+  {
+    "id": null,
+    "key": "lenacapavir",
+    "title": "Lenacapavir",
+    "aliases": [],
+    "meaning": "An HIV capsid inhibitor that interferes with multiple stages of the viral life cycle.",
+    "credit": "Slashview study summary · CMDT 2026\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Lenacapavir%5BTitle%2FAbstract%5D",
+    "refs": "C"
+  },
+  {
+    "id": null,
+    "key": "lenvatinib",
+    "title": "Lenvatinib",
+    "aliases": [],
+    "meaning": "A multikinase inhibitor that targets growth factor receptors involved in tumour growth and blood vessel formation.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Lenvatinib%5BTitle%2FAbstract%5D",
+    "refs": "CD"
+  },
+  {
+    "id": null,
+    "key": "letermovir",
+    "title": "Letermovir",
+    "aliases": [],
+    "meaning": "An antiviral that inhibits the cytomegalovirus terminase complex, disrupting viral DNA processing and packaging.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://www.accessdata.fda.gov/drugsatfda_docs/label/2024/209939s013s016%2C209940s012s016lbl.pdf",
+    "refs": "CD"
+  },
+  {
+    "id": null,
+    "key": "linaclotide",
+    "title": "Linaclotide",
+    "aliases": [],
+    "meaning": "A guanylate cyclase-C agonist that increases intestinal fluid secretion and helps bowel contents move forward.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Linaclotide%5BTitle%2FAbstract%5D",
+    "refs": "CDO"
+  },
+  {
+    "id": null,
+    "key": "lixisenatide",
+    "title": "Lixisenatide",
+    "aliases": [],
+    "meaning": "A GLP-1 receptor agonist that enhances glucose-dependent insulin release and slows gastric emptying.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Lixisenatide%5BTitle%2FAbstract%5D",
+    "refs": "CD"
+  },
+  {
+    "id": null,
+    "key": "luspatercept",
+    "title": "Luspatercept",
+    "aliases": [],
+    "meaning": "A fusion protein that binds selected signalling molecules and promotes maturation of red blood cells.",
+    "credit": "Slashview study summary · CMDT 2026, Oxford Handbook of Clinical Medicine 11th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Luspatercept%5BTitle%2FAbstract%5D",
+    "refs": "CO"
+  },
+  {
+    "id": null,
+    "key": "maribavir",
+    "title": "Maribavir",
+    "aliases": [],
+    "meaning": "An antiviral that inhibits cytomegalovirus UL97 kinase and disrupts viral replication.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Maribavir%5BTitle%2FAbstract%5D",
+    "refs": "CD"
+  },
+  {
+    "id": null,
+    "key": "mepolizumab",
+    "title": "Mepolizumab",
+    "aliases": [],
+    "meaning": "An antibody that binds interleukin-5, reducing the growth and survival of eosinophils.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Mepolizumab%5BTitle%2FAbstract%5D",
+    "refs": "CDOR"
+  },
+  {
+    "id": null,
+    "key": "miltefosine",
+    "title": "Miltefosine",
+    "aliases": [],
+    "meaning": "An oral antiparasitic drug active against certain Leishmania species.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Miltefosine%5BTitle%2FAbstract%5D",
+    "refs": "CDLOS"
+  },
+  {
+    "id": null,
+    "key": "mirikizumab",
+    "title": "Mirikizumab",
+    "aliases": [],
+    "meaning": "An antibody that binds the p19 subunit of interleukin-23 to reduce intestinal inflammation.",
+    "credit": "Slashview study summary · CMDT 2026, TOACS\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Mirikizumab%5BTitle%2FAbstract%5D",
+    "refs": "CT"
+  },
+  {
+    "id": null,
+    "key": "molnupiravir",
+    "title": "Molnupiravir",
+    "aliases": [],
+    "meaning": "An antiviral prodrug whose active form introduces copying errors during viral RNA replication.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Molnupiravir%5BTitle%2FAbstract%5D",
+    "refs": "CD"
+  },
+  {
+    "id": null,
+    "key": "nemolizumab",
+    "title": "Nemolizumab",
+    "aliases": [],
+    "meaning": "An antibody against the interleukin-31 receptor alpha chain that reduces signalling involved in itching.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://www.accessdata.fda.gov/drugsatfda_docs/label/2024/761391s000lbl.pdf",
+    "refs": "CD"
+  },
+  {
+    "id": null,
+    "key": "neratinib",
+    "title": "Neratinib",
+    "aliases": [],
+    "meaning": "A kinase inhibitor that blocks signalling from HER family receptors, including HER2.",
+    "credit": "Slashview study summary · CMDT 2026\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Neratinib%5BTitle%2FAbstract%5D",
+    "refs": "C"
+  },
+  {
+    "id": null,
+    "key": "nilotinib",
+    "title": "Nilotinib",
+    "aliases": [],
+    "meaning": "An inhibitor of BCR-ABL tyrosine kinase that suppresses abnormal cell growth in chronic myeloid leukaemia.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Nilotinib%5BTitle%2FAbstract%5D",
+    "refs": "CDLOS"
+  },
+  {
+    "id": null,
+    "key": "nirmatrelvir",
+    "title": "Nirmatrelvir",
+    "aliases": [],
+    "meaning": "An antiviral that blocks the main protease of SARS-CoV-2, interfering with the processing of viral proteins.",
+    "credit": "Slashview study summary · CMDT 2026\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Nirmatrelvir%5BTitle%2FAbstract%5D",
+    "refs": "C"
+  },
+  {
+    "id": null,
+    "key": "nirsevimab",
+    "title": "Nirsevimab",
+    "aliases": [],
+    "meaning": "A long-acting antibody that binds the fusion protein of respiratory syncytial virus and provides passive protection against RSV.",
+    "credit": "Slashview study summary · CMDT 2026\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Nirsevimab%5BTitle%2FAbstract%5D",
+    "refs": "C"
+  },
+  {
+    "id": null,
+    "key": "obinutuzumab",
+    "title": "Obinutuzumab",
+    "aliases": [],
+    "meaning": "A monoclonal antibody that targets the CD20 protein on B cells, including some malignant B cells.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Obinutuzumab%5BTitle%2FAbstract%5D",
+    "refs": "CDOS"
+  },
+  {
+    "id": null,
+    "key": "ocrelizumab",
+    "title": "Ocrelizumab",
+    "aliases": [],
+    "meaning": "An antibody that depletes CD20-positive B cells and modifies immune activity in multiple sclerosis.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Ocrelizumab%5BTitle%2FAbstract%5D",
+    "refs": "CDOP"
+  },
+  {
+    "id": null,
+    "key": "ofatumumab",
+    "title": "Ofatumumab",
+    "aliases": [],
+    "meaning": "A monoclonal antibody that binds CD20 and promotes destruction of B cells.",
+    "credit": "Slashview study summary · CMDT 2026, Oxford Handbook of Clinical Medicine 11th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Ofatumumab%5BTitle%2FAbstract%5D",
+    "refs": "COPS"
+  },
+  {
+    "id": null,
+    "key": "olmesartan",
+    "title": "Olmesartan",
+    "aliases": [],
+    "meaning": "An angiotensin II receptor blocker that lowers blood pressure. Olmesartan medoxomil is its oral prodrug.",
+    "credit": "Slashview study summary · CMDT 2026, TOACS\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Olmesartan%5BTitle%2FAbstract%5D",
+    "refs": "CT"
+  },
+  {
+    "id": null,
+    "key": "omadacycline",
+    "title": "Omadacycline",
+    "aliases": [],
+    "meaning": "An aminomethylcycline antibiotic in the tetracycline family that interferes with bacterial protein synthesis.",
+    "credit": "Slashview study summary · CMDT 2026\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Omadacycline%5BTitle%2FAbstract%5D",
+    "refs": "C"
+  },
+  {
+    "id": null,
+    "key": "ombitasvir",
+    "title": "Ombitasvir",
+    "aliases": [],
+    "meaning": "A direct-acting antiviral that inhibits the hepatitis C replication protein NS5A.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Ombitasvir%5BTitle%2FAbstract%5D",
+    "refs": "CD"
+  },
+  {
+    "id": null,
+    "key": "osimertinib",
+    "title": "Osimertinib",
+    "aliases": [],
+    "meaning": "A tyrosine kinase inhibitor that targets certain mutated forms of the epidermal growth factor receptor in lung cancer.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Osimertinib%5BTitle%2FAbstract%5D",
+    "refs": "CDR"
+  },
+  {
+    "id": null,
+    "key": "oteseconazole",
+    "title": "Oteseconazole",
+    "aliases": [],
+    "meaning": "An antifungal that inhibits fungal CYP51, disrupting production of a key cell membrane sterol.",
+    "credit": "Slashview study summary · CMDT 2026\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Oteseconazole%5BTitle%2FAbstract%5D",
+    "refs": "C"
+  },
+  {
+    "id": null,
+    "key": "paritaprevir",
+    "title": "Paritaprevir",
+    "aliases": [],
+    "meaning": "An antiviral that blocks the NS3/4A protease of hepatitis C virus.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Paritaprevir%5BTitle%2FAbstract%5D",
+    "refs": "CD"
+  },
+  {
+    "id": null,
+    "key": "pasireotide",
+    "title": "Pasireotide",
+    "aliases": [],
+    "meaning": "A somatostatin analogue that suppresses secretion of several pituitary hormones.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Pasireotide%5BTitle%2FAbstract%5D",
+    "refs": "CD"
+  },
+  {
+    "id": null,
+    "key": "pazopanib",
+    "title": "Pazopanib",
+    "aliases": [],
+    "meaning": "A multikinase inhibitor that reduces signalling involved in formation of blood vessels supplying tumours.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Pazopanib%5BTitle%2FAbstract%5D",
+    "refs": "CDOS"
+  },
+  {
+    "id": null,
+    "key": "peginterferon",
+    "title": "Peginterferon",
+    "aliases": [
+      "Pegylated interferon"
+    ],
+    "meaning": "An interferon linked to polyethylene glycol to slow its clearance and prolong its biological activity.",
+    "credit": "Slashview study summary · CMDT 2026, TOACS\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Peginterferon%5BTitle%2FAbstract%5D",
+    "refs": "CT"
+  },
+  {
+    "id": null,
+    "key": "pembrolizumab",
+    "title": "Pembrolizumab",
+    "aliases": [],
+    "meaning": "A monoclonal antibody that blocks PD-1, helping restore T-cell responses against some cancers.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Pembrolizumab%5BTitle%2FAbstract%5D",
+    "refs": "CDORST"
+  },
+  {
+    "id": null,
+    "key": "penciclovir",
+    "title": "Penciclovir",
+    "aliases": [],
+    "meaning": "A guanosine analogue that interferes with herpesvirus DNA replication.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Penciclovir%5BTitle%2FAbstract%5D",
+    "refs": "CD"
+  },
+  {
+    "id": null,
+    "key": "peramivir",
+    "title": "Peramivir",
+    "aliases": [],
+    "meaning": "An influenza antiviral that inhibits neuraminidase, reducing release of new virus particles from infected cells.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Peramivir%5BTitle%2FAbstract%5D",
+    "refs": "CDO"
+  },
+  {
+    "id": null,
+    "key": "pertuzumab",
+    "title": "Pertuzumab",
+    "aliases": [],
+    "meaning": "An antibody that binds HER2 and interferes with pairing of HER2 with other growth factor receptors.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Pertuzumab%5BTitle%2FAbstract%5D",
+    "refs": "CD"
+  },
+  {
+    "id": null,
+    "key": "pibrentasvir",
+    "title": "Pibrentasvir",
+    "aliases": [],
+    "meaning": "A hepatitis C antiviral that blocks NS5A, a protein involved in viral replication and assembly.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Pibrentasvir%5BTitle%2FAbstract%5D",
+    "refs": "CDT"
+  },
+  {
+    "id": null,
+    "key": "piperaquine",
+    "title": "Piperaquine",
+    "aliases": [],
+    "meaning": "A long-acting antimalarial used as a partner drug in some artemisinin-based combinations.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Piperaquine%5BTitle%2FAbstract%5D",
+    "refs": "CDOS"
+  },
+  {
+    "id": null,
+    "key": "pitavastatin",
+    "title": "Pitavastatin",
+    "aliases": [],
+    "meaning": "A statin that inhibits HMG-CoA reductase, reducing cholesterol synthesis and lowering LDL cholesterol.",
+    "credit": "Slashview study summary · CMDT 2026\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Pitavastatin%5BTitle%2FAbstract%5D",
+    "refs": "C"
+  },
+  {
+    "id": null,
+    "key": "plecanatide",
+    "title": "Plecanatide",
+    "aliases": [],
+    "meaning": "A guanylate cyclase-C agonist that increases fluid secretion into the intestine to ease constipation.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Plecanatide%5BTitle%2FAbstract%5D",
+    "refs": "CDO"
+  },
+  {
+    "id": null,
+    "key": "pomalidomide",
+    "title": "Pomalidomide",
+    "aliases": [],
+    "meaning": "An immunomodulatory medicine that alters immune signalling and inhibits growth of myeloma cells.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Pomalidomide%5BTitle%2FAbstract%5D",
+    "refs": "CDP"
+  },
+  {
+    "id": null,
+    "key": "ponatinib",
+    "title": "Ponatinib",
+    "aliases": [],
+    "meaning": "A kinase inhibitor active against BCR-ABL, including the T315I variant associated with drug resistance.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Ponatinib%5BTitle%2FAbstract%5D",
+    "refs": "CDOS"
+  },
+  {
+    "id": null,
+    "key": "posaconazole",
+    "title": "Posaconazole",
+    "aliases": [],
+    "meaning": "A triazole antifungal that impairs production of ergosterol, a component of fungal cell membranes.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Posaconazole%5BTitle%2FAbstract%5D",
+    "refs": "CDPRT"
+  },
+  {
+    "id": null,
+    "key": "pramlintide",
+    "title": "Pramlintide",
+    "aliases": [],
+    "meaning": "An amylin analogue that slows gastric emptying and reduces post-meal rises in blood glucose.",
+    "credit": "Slashview study summary · CMDT 2026\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Pramlintide%5BTitle%2FAbstract%5D",
+    "refs": "C"
+  },
+  {
+    "id": null,
+    "key": "pramoxine",
+    "title": "Pramoxine",
+    "aliases": [
+      "Pramocaine"
+    ],
+    "meaning": "A topical local anaesthetic that relieves itching by reducing sensory nerve activity.",
+    "credit": "Slashview study summary · CMDT 2026\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Pramoxine%5BTitle%2FAbstract%5D",
+    "refs": "C"
+  },
+  {
+    "id": null,
+    "key": "pretomanid",
+    "title": "Pretomanid",
+    "aliases": [],
+    "meaning": "A nitroimidazole antibiotic active against tuberculosis bacteria that disrupts cell wall synthesis and bacterial respiration.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Pretomanid%5BTitle%2FAbstract%5D",
+    "refs": "CDT"
+  },
+  {
+    "id": null,
+    "key": "pyronaridine",
+    "title": "Pyronaridine",
+    "aliases": [],
+    "meaning": "An antimalarial medicine used as a partner to artesunate in combination treatment.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Pyronaridine%5BTitle%2FAbstract%5D",
+    "refs": "CD"
+  },
+  {
+    "id": "D007457",
+    "key": "radioiodine",
+    "title": "Radioiodine",
+    "aliases": [
+      "Radioactive iodine"
+    ],
+    "meaning": "Radioactive forms of iodine taken up by thyroid tissue and used in thyroid imaging or treatment.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Radioiodine%5BTitle%2FAbstract%5D",
+    "refs": "CDLMOST"
+  },
+  {
+    "id": null,
+    "key": "rasagiline",
+    "title": "Rasagiline",
+    "aliases": [],
+    "meaning": "A selective monoamine oxidase B inhibitor that slows dopamine breakdown in Parkinson disease.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Rasagiline%5BTitle%2FAbstract%5D",
+    "refs": "CDLOS"
+  },
+  {
+    "id": null,
+    "key": "ravulizumab",
+    "title": "Ravulizumab",
+    "aliases": [],
+    "meaning": "A long-acting antibody to complement protein C5 that suppresses terminal complement activation.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Ravulizumab%5BTitle%2FAbstract%5D",
+    "refs": "CDO"
+  },
+  {
+    "id": null,
+    "key": "regorafenib",
+    "title": "Regorafenib",
+    "aliases": [],
+    "meaning": "A multikinase inhibitor that reduces signalling supporting tumour growth and blood vessel formation.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Regorafenib%5BTitle%2FAbstract%5D",
+    "refs": "CD"
+  },
+  {
+    "id": null,
+    "key": "remdesivir",
+    "title": "Remdesivir",
+    "aliases": [],
+    "meaning": "An antiviral prodrug whose active metabolite inhibits the RNA polymerase of SARS-CoV-2.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Remdesivir%5BTitle%2FAbstract%5D",
+    "refs": "CDOR"
+  },
+  {
+    "id": null,
+    "key": "reslizumab",
+    "title": "Reslizumab",
+    "aliases": [],
+    "meaning": "An antibody that neutralises interleukin-5 and reduces eosinophil survival in eosinophilic asthma.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Reslizumab%5BTitle%2FAbstract%5D",
+    "refs": "CDOR"
+  },
+  {
+    "id": null,
+    "key": "reteplase",
+    "title": "Reteplase",
+    "aliases": [],
+    "meaning": "A modified tissue plasminogen activator that promotes breakdown of fibrin in blood clots.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Reteplase%5BTitle%2FAbstract%5D",
+    "refs": "CDO"
+  },
+  {
+    "id": null,
+    "key": "rifapentine",
+    "title": "Rifapentine",
+    "aliases": [],
+    "meaning": "A long-acting rifamycin antibiotic that blocks bacterial RNA synthesis and is active against tuberculosis.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Rifapentine%5BTitle%2FAbstract%5D",
+    "refs": "CDMOT"
+  },
+  {
+    "id": null,
+    "key": "risankizumab",
+    "title": "Risankizumab",
+    "aliases": [],
+    "meaning": "An antibody that binds interleukin-23 through its p19 subunit, reducing immune-mediated inflammation.",
+    "credit": "Slashview study summary · CMDT 2026, Oxford Handbook of Clinical Medicine 11th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Risankizumab%5BTitle%2FAbstract%5D",
+    "refs": "COT"
+  },
+  {
+    "id": null,
+    "key": "romosozumab",
+    "title": "Romosozumab",
+    "aliases": [],
+    "meaning": "An antibody that inhibits sclerostin, increasing bone formation and reducing bone resorption.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Romosozumab%5BTitle%2FAbstract%5D",
+    "refs": "CDP"
+  },
+  {
+    "id": null,
+    "key": "rotigotine",
+    "title": "Rotigotine",
+    "aliases": [],
+    "meaning": "A dopamine receptor agonist delivered through a skin patch for disorders including Parkinson disease.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Rotigotine%5BTitle%2FAbstract%5D",
+    "refs": "CDLOP"
+  },
+  {
+    "id": null,
+    "key": "ruxolitinib",
+    "title": "Ruxolitinib",
+    "aliases": [],
+    "meaning": "A JAK1 and JAK2 inhibitor that modifies cytokine signalling in certain blood and inflammatory disorders.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Ruxolitinib%5BTitle%2FAbstract%5D",
+    "refs": "CDOST"
+  },
+  {
+    "id": null,
+    "key": "sarilumab",
+    "title": "Sarilumab",
+    "aliases": [],
+    "meaning": "A monoclonal antibody that blocks the interleukin-6 receptor and reduces inflammatory signalling.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Sarilumab%5BTitle%2FAbstract%5D",
+    "refs": "CDP"
+  },
+  {
+    "id": null,
+    "key": "secukinumab",
+    "title": "Secukinumab",
+    "aliases": [],
+    "meaning": "A monoclonal antibody that binds interleukin-17A, reducing inflammation in conditions including psoriasis.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Secukinumab%5BTitle%2FAbstract%5D",
+    "refs": "CDOPS"
+  },
+  {
+    "id": "D013449",
+    "key": "sulfonamides",
+    "title": "Sulfonamides",
+    "aliases": [
+      "Sulphonamides",
+      "Sulphonamide",
+      "Sulfonamide"
+    ],
+    "meaning": "A family of compounds containing a sulfonamide group. Antibacterial members interfere with folate synthesis in bacteria.",
+    "credit": "Slashview study summary · Davidson’s 24th ed., ABM Abdullah Long Cases\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Sulfonamides%5BTitle%2FAbstract%5D",
+    "refs": "DLS"
+  },
+  {
+    "id": null,
+    "key": "tafenoquine",
+    "title": "Tafenoquine",
+    "aliases": [],
+    "meaning": "An 8-aminoquinoline antimalarial active against dormant liver forms of Plasmodium vivax.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Tafenoquine%5BTitle%2FAbstract%5D",
+    "refs": "CDT"
+  },
+  {
+    "id": null,
+    "key": "teduglutide",
+    "title": "Teduglutide",
+    "aliases": [],
+    "meaning": "A GLP-2 analogue that promotes intestinal growth and absorption in short bowel syndrome.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Teduglutide%5BTitle%2FAbstract%5D",
+    "refs": "CD"
+  },
+  {
+    "id": null,
+    "key": "teplizumab",
+    "title": "Teplizumab",
+    "aliases": [],
+    "meaning": "An anti-CD3 antibody that modifies T-cell activity and can delay progression from stage 2 to stage 3 type 1 diabetes.",
+    "credit": "Slashview study summary · CMDT 2026\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Teplizumab%5BTitle%2FAbstract%5D",
+    "refs": "C"
+  },
+  {
+    "id": null,
+    "key": "teriflunomide",
+    "title": "Teriflunomide",
+    "aliases": [],
+    "meaning": "An immunomodulator that limits proliferation of activated lymphocytes by inhibiting pyrimidine synthesis.",
+    "credit": "Slashview study summary · CMDT 2026, ABM Abdullah Short Cases\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Teriflunomide%5BTitle%2FAbstract%5D",
+    "refs": "CS"
+  },
+  {
+    "id": null,
+    "key": "thionamide",
+    "title": "Thionamide",
+    "aliases": [
+      "Thionamides"
+    ],
+    "meaning": "A class of antithyroid medicines that reduce production of new thyroid hormones.",
+    "credit": "Slashview study summary · Davidson’s 24th ed., TOACS\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Thionamide%5BTitle%2FAbstract%5D",
+    "refs": "DMT"
+  },
+  {
+    "id": null,
+    "key": "thiopurine",
+    "title": "Thiopurine",
+    "aliases": [
+      "Thiopurines"
+    ],
+    "meaning": "A group of purine antimetabolites, including azathioprine and mercaptopurine, that can suppress immune cell proliferation.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Thiopurine%5BTitle%2FAbstract%5D",
+    "refs": "CDMOT"
+  },
+  {
+    "id": null,
+    "key": "tizanidine",
+    "title": "Tizanidine",
+    "aliases": [],
+    "meaning": "A centrally acting alpha-2 receptor agonist that reduces muscle spasticity.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Tizanidine%5BTitle%2FAbstract%5D",
+    "refs": "CDLOS"
+  },
+  {
+    "id": null,
+    "key": "tofacitinib",
+    "title": "Tofacitinib",
+    "aliases": [],
+    "meaning": "A Janus kinase inhibitor that interrupts signals from immune mediators in inflammatory disease.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Tofacitinib%5BTitle%2FAbstract%5D",
+    "refs": "CDOPS"
+  },
+  {
+    "id": null,
+    "key": "trametinib",
+    "title": "Trametinib",
+    "aliases": [],
+    "meaning": "An inhibitor of MEK1 and MEK2 that suppresses abnormal growth signalling in certain cancers.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Trametinib%5BTitle%2FAbstract%5D",
+    "refs": "CDORS"
+  },
+  {
+    "id": null,
+    "key": "upadacitinib",
+    "title": "Upadacitinib",
+    "aliases": [],
+    "meaning": "A Janus kinase inhibitor with preferential activity against JAK1 that reduces inflammatory signalling.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Upadacitinib%5BTitle%2FAbstract%5D",
+    "refs": "CDOT"
+  },
+  {
+    "id": null,
+    "key": "vandetanib",
+    "title": "Vandetanib",
+    "aliases": [],
+    "meaning": "A tyrosine kinase inhibitor targeting RET, VEGFR and EGFR signalling in certain cancers.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Vandetanib%5BTitle%2FAbstract%5D",
+    "refs": "CDS"
+  },
+  {
+    "id": null,
+    "key": "vedolizumab",
+    "title": "Vedolizumab",
+    "aliases": [],
+    "meaning": "An antibody that binds alpha-4 beta-7 integrin and limits movement of lymphocytes into the intestinal lining.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Vedolizumab%5BTitle%2FAbstract%5D",
+    "refs": "CDOT"
+  },
+  {
+    "id": null,
+    "key": "velpatasvir",
+    "title": "Velpatasvir",
+    "aliases": [],
+    "meaning": "A direct-acting hepatitis C antiviral that inhibits NS5A, a protein essential to viral replication.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Velpatasvir%5BTitle%2FAbstract%5D",
+    "refs": "CDMT"
+  },
+  {
+    "id": null,
+    "key": "vorasidenib",
+    "title": "Vorasidenib",
+    "aliases": [],
+    "meaning": "An inhibitor of mutant IDH1 and IDH2 enzymes in certain gliomas.",
+    "credit": "Slashview study summary · CMDT 2026\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Vorasidenib%5BTitle%2FAbstract%5D",
+    "refs": "C"
+  },
+  {
+    "id": null,
+    "key": "voxilaprevir",
+    "title": "Voxilaprevir",
+    "aliases": [],
+    "meaning": "An inhibitor of the hepatitis C virus NS3/4A protease that blocks processing of viral proteins.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Voxilaprevir%5BTitle%2FAbstract%5D",
+    "refs": "CD"
+  },
+  {
+    "id": null,
+    "key": "zolbetuximab",
+    "title": "Zolbetuximab",
+    "aliases": [],
+    "meaning": "An antibody that targets claudin 18.2 on the surface of some gastric and gastro-oesophageal junction cancer cells.",
+    "credit": "Slashview study summary · CMDT 2026\nhttps://www.accessdata.fda.gov/drugsatfda_docs/label/2025/761365s003lbl.pdf",
+    "refs": "C"
+  },
+  {
+    "id": null,
+    "key": "abemaciclib",
+    "title": "Abemaciclib",
+    "aliases": [],
+    "meaning": "An inhibitor of cyclin-dependent kinases 4 and 6 that slows division of certain breast cancer cells.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Abemaciclib%5BTitle%2FAbstract%5D",
+    "refs": "CD"
+  },
+  {
+    "id": null,
+    "key": "alfacalcidol",
+    "title": "Alfacalcidol",
+    "aliases": [],
+    "meaning": "A vitamin D analogue converted in the liver to calcitriol, which helps regulate calcium and phosphate.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Alfacalcidol%5BTitle%2FAbstract%5D",
+    "refs": "CDLO"
+  },
+  {
+    "id": null,
+    "key": "alfuzosin",
+    "title": "Alfuzosin",
+    "aliases": [],
+    "meaning": "An alpha-1 blocker that relaxes smooth muscle in the bladder outlet and prostate to ease urinary flow.",
+    "credit": "Slashview study summary · CMDT 2026, Oxford Handbook of Clinical Medicine 11th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Alfuzosin%5BTitle%2FAbstract%5D",
+    "refs": "CO"
+  },
+  {
+    "id": null,
+    "key": "apremilast",
+    "title": "Apremilast",
+    "aliases": [],
+    "meaning": "A phosphodiesterase-4 inhibitor that modulates inflammatory signalling in conditions such as psoriasis.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Apremilast%5BTitle%2FAbstract%5D",
+    "refs": "CDS"
+  },
+  {
+    "id": null,
+    "key": "avibactam",
+    "title": "Avibactam",
+    "aliases": [],
+    "meaning": "A beta-lactamase inhibitor that protects certain companion antibiotics from breakdown by bacterial enzymes.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Avibactam%5BTitle%2FAbstract%5D",
+    "refs": "CD"
+  },
+  {
+    "id": null,
+    "key": "balsalazide",
+    "title": "Balsalazide",
+    "aliases": [],
+    "meaning": "A prodrug that releases the anti-inflammatory medicine mesalazine in the colon.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Balsalazide%5BTitle%2FAbstract%5D",
+    "refs": "CDLOS"
+  },
+  {
+    "id": null,
+    "key": "berdazimer",
+    "title": "Berdazimer",
+    "aliases": [],
+    "meaning": "A topical nitric oxide-releasing medicine used for molluscum contagiosum.",
+    "credit": "Slashview study summary · CMDT 2026\nhttps://www.accessdata.fda.gov/drugsatfda_docs/label/2024/217424s000lbl.pdf",
+    "refs": "C"
+  },
+  {
+    "id": null,
+    "key": "carfilzomib",
+    "title": "Carfilzomib",
+    "aliases": [],
+    "meaning": "A proteasome inhibitor that disrupts protein disposal in myeloma cells.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Carfilzomib%5BTitle%2FAbstract%5D",
+    "refs": "CD"
+  },
+  {
+    "id": null,
+    "key": "co-codamol",
+    "title": "Co-codamol",
+    "aliases": [
+      "Codeine with paracetamol"
+    ],
+    "meaning": "A combination analgesic containing paracetamol and the opioid codeine.",
+    "credit": "Slashview study summary · Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Co-codamol%5BTitle%2FAbstract%5D",
+    "refs": "D"
+  },
+  {
+    "id": null,
+    "key": "trastuzumab-deruxtecan",
+    "title": "Trastuzumab deruxtecan",
+    "aliases": [
+      "T-DXd"
+    ],
+    "meaning": "An antibody–drug conjugate that delivers a topoisomerase I inhibitor to HER2-expressing tumour cells.",
+    "credit": "Slashview study summary · CMDT 2026\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Trastuzumab+deruxtecan%5BTitle%2FAbstract%5D",
+    "refs": "C"
+  },
+  {
+    "id": null,
+    "key": "diloxanide-furoate",
+    "title": "Diloxanide furoate",
+    "aliases": [
+      "Diloxanide"
+    ],
+    "meaning": "An intestinal amoebicide active against Entamoeba histolytica in the bowel lumen.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Diloxanide+furoate%5BTitle%2FAbstract%5D",
+    "refs": "CDLOS"
+  },
+  {
+    "id": null,
+    "key": "dofetilide",
+    "title": "Dofetilide",
+    "aliases": [],
+    "meaning": "A class III antiarrhythmic that blocks cardiac potassium channels and prolongs repolarisation.",
+    "credit": "Slashview study summary · CMDT 2026\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Dofetilide%5BTitle%2FAbstract%5D",
+    "refs": "C"
+  },
+  {
+    "id": null,
+    "key": "durlobactam",
+    "title": "Durlobactam",
+    "aliases": [],
+    "meaning": "A beta-lactamase inhibitor that protects sulbactam from degradation by certain bacterial enzymes.",
+    "credit": "Slashview study summary · CMDT 2026\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Durlobactam%5BTitle%2FAbstract%5D",
+    "refs": "C"
+  },
+  {
+    "id": null,
+    "key": "flibanserin",
+    "title": "Flibanserin",
+    "aliases": [],
+    "meaning": "A centrally acting medicine that modulates serotonin receptors in hypoactive sexual desire disorder.",
+    "credit": "Slashview study summary · CMDT 2026\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Flibanserin%5BTitle%2FAbstract%5D",
+    "refs": "C"
+  },
+  {
+    "id": "D005446",
+    "key": "fluocinolone-acetonide",
+    "title": "Fluocinolone acetonide",
+    "aliases": [
+      "Fluocinolone"
+    ],
+    "meaning": "A corticosteroid used in local formulations to reduce inflammation, including in skin disorders.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Fluocinolone+acetonide%5BTitle%2FAbstract%5D",
+    "refs": "CD"
+  },
+  {
+    "id": null,
+    "key": "fluorodeoxyglucose",
+    "title": "Fluorodeoxyglucose",
+    "aliases": [
+      "FDG",
+      "18F-FDG"
+    ],
+    "meaning": "A glucose analogue whose fluorine-18 labelled form is used in PET imaging to show tissue glucose uptake.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Fluorodeoxyglucose%5BTitle%2FAbstract%5D",
+    "refs": "CDO"
+  },
+  {
+    "id": null,
+    "key": "glimepiride",
+    "title": "Glimepiride",
+    "aliases": [],
+    "meaning": "A sulfonylurea that stimulates pancreatic insulin secretion and lowers glucose in type 2 diabetes.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Glimepiride%5BTitle%2FAbstract%5D",
+    "refs": "CD"
+  },
+  {
+    "id": null,
+    "key": "ibutilide",
+    "title": "Ibutilide",
+    "aliases": [],
+    "meaning": "A class III antiarrhythmic that prolongs cardiac repolarisation and can restore sinus rhythm in some atrial arrhythmias.",
+    "credit": "Slashview study summary · CMDT 2026, Oxford Handbook of Clinical Medicine 11th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Ibutilide%5BTitle%2FAbstract%5D",
+    "refs": "CO"
+  },
+  {
+    "id": null,
+    "key": "imetelstat",
+    "title": "Imetelstat",
+    "aliases": [],
+    "meaning": "A telomerase inhibitor that interferes with maintenance of chromosome ends in certain abnormal blood-forming cells.",
+    "credit": "Slashview study summary · CMDT 2026\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Imetelstat%5BTitle%2FAbstract%5D",
+    "refs": "C"
+  },
+  {
+    "id": null,
+    "key": "inclisiran",
+    "title": "Inclisiran",
+    "aliases": [],
+    "meaning": "A small interfering RNA that reduces hepatic production of PCSK9, helping lower LDL cholesterol.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Inclisiran%5BTitle%2FAbstract%5D",
+    "refs": "CDO"
+  },
+  {
+    "id": null,
+    "key": "macitentan",
+    "title": "Macitentan",
+    "aliases": [],
+    "meaning": "An endothelin receptor antagonist that reduces constriction of pulmonary blood vessels in pulmonary arterial hypertension.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Macitentan%5BTitle%2FAbstract%5D",
+    "refs": "CD"
+  },
+  {
+    "id": null,
+    "key": "nitazoxanide",
+    "title": "Nitazoxanide",
+    "aliases": [],
+    "meaning": "An antiparasitic medicine active against intestinal organisms including Giardia and Cryptosporidium.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Nitazoxanide%5BTitle%2FAbstract%5D",
+    "refs": "CDLOS"
+  },
+  {
+    "id": null,
+    "key": "olaparib",
+    "title": "Olaparib",
+    "aliases": [],
+    "meaning": "A PARP inhibitor that impairs DNA repair in susceptible cancer cells.",
+    "credit": "Slashview study summary · CMDT 2026\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Olaparib%5BTitle%2FAbstract%5D",
+    "refs": "C"
+  },
+  {
+    "id": null,
+    "key": "palbociclib",
+    "title": "Palbociclib",
+    "aliases": [],
+    "meaning": "A CDK4/6 inhibitor that slows cell-cycle progression in hormone receptor-positive breast cancer.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Palbociclib%5BTitle%2FAbstract%5D",
+    "refs": "CD"
+  },
+  {
+    "id": null,
+    "key": "patiromer",
+    "title": "Patiromer",
+    "aliases": [],
+    "meaning": "A non-absorbed polymer that binds potassium in the gut and increases its removal in stool.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Patiromer%5BTitle%2FAbstract%5D",
+    "refs": "CDO"
+  },
+  {
+    "id": null,
+    "key": "pimecrolimus",
+    "title": "Pimecrolimus",
+    "aliases": [],
+    "meaning": "A topical calcineurin inhibitor that reduces immune-mediated skin inflammation in eczema.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Pimecrolimus%5BTitle%2FAbstract%5D",
+    "refs": "CDLS"
+  },
+  {
+    "id": null,
+    "key": "prucalopride",
+    "title": "Prucalopride",
+    "aliases": [],
+    "meaning": "A serotonin 5-HT4 receptor agonist that stimulates movement of the colon in chronic constipation.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Prucalopride%5BTitle%2FAbstract%5D",
+    "refs": "CDO"
+  },
+  {
+    "id": null,
+    "key": "quinagolide",
+    "title": "Quinagolide",
+    "aliases": [],
+    "meaning": "A dopamine receptor agonist that suppresses pituitary prolactin secretion.",
+    "credit": "Slashview study summary · Davidson’s 24th ed., ABM Abdullah Long Cases\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Quinagolide%5BTitle%2FAbstract%5D",
+    "refs": "DLS"
+  },
+  {
+    "id": null,
+    "key": "repaglinide",
+    "title": "Repaglinide",
+    "aliases": [],
+    "meaning": "A short-acting meglitinide that stimulates insulin release from pancreatic beta cells in type 2 diabetes.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=e2a07020-a596-4282-bb7c-c9ebe6edcd61",
+    "refs": "CD"
+  },
+  {
+    "id": null,
+    "key": "ribociclib",
+    "title": "Ribociclib",
+    "aliases": [],
+    "meaning": "An inhibitor of cyclin-dependent kinases 4 and 6 that limits growth of certain breast cancers.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Ribociclib%5BTitle%2FAbstract%5D",
+    "refs": "CD"
+  },
+  {
+    "id": null,
+    "key": "roflumilast",
+    "title": "Roflumilast",
+    "aliases": [],
+    "meaning": "A phosphodiesterase-4 inhibitor that reduces inflammatory activity in the airways or skin depending on formulation.",
+    "credit": "Slashview study summary · CMDT 2026\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Roflumilast%5BTitle%2FAbstract%5D",
+    "refs": "C"
+  },
+  {
+    "id": null,
+    "key": "tedizolid",
+    "title": "Tedizolid",
+    "aliases": [],
+    "meaning": "An oxazolidinone antibiotic that suppresses protein synthesis in susceptible Gram-positive bacteria.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Tedizolid%5BTitle%2FAbstract%5D",
+    "refs": "CD"
+  },
+  {
+    "id": null,
+    "key": "terazosin",
+    "title": "Terazosin",
+    "aliases": [],
+    "meaning": "An alpha-1 receptor blocker that relaxes blood vessels and smooth muscle in the prostate and bladder outlet.",
+    "credit": "Slashview study summary · CMDT 2026, Oxford Handbook of Clinical Medicine 11th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Terazosin%5BTitle%2FAbstract%5D",
+    "refs": "CO"
+  },
+  {
+    "id": null,
+    "key": "vaborbactam",
+    "title": "Vaborbactam",
+    "aliases": [],
+    "meaning": "A beta-lactamase inhibitor that protects meropenem from certain bacterial enzymes, including KPC carbapenemases.",
+    "credit": "Slashview study summary · CMDT 2026, Davidson’s 24th ed.\nhttps://pubmed.ncbi.nlm.nih.gov/?term=Vaborbactam%5BTitle%2FAbstract%5D",
+    "refs": "CD"
+  }
+]
