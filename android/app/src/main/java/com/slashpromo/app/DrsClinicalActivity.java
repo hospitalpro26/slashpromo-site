@@ -57,15 +57,17 @@ public final class DrsClinicalActivity extends ShortCaseScreen {
         LinearLayout card = OwnerUi.card(body);
         OwnerUi.text(card, "Respiratory Systems", 23, OwnerUi.NAVY, true);
         OwnerUi.gap(card, 6);
-        OwnerUi.text(card, "Shortness of breath", 18, OwnerUi.TEAL, true);
+        OwnerUi.text(card, "Heart failure", 18, OwnerUi.TEAL, true);
         OwnerUi.gap(card, 6);
-        OwnerUi.text(card, "8 steps · Study, exam and original print · Pages 10–17",
+        OwnerUi.text(card, "Browse the topic index, search headings and text, or practise the viva.",
                 15, OwnerUi.MUTED, false);
         OwnerUi.gap(card, 12);
-        OwnerUi.button(card, saved ? "Open saved case" : "Open case", true,
+        OwnerUi.button(card, saved ? "Open saved book" : "Open book", true,
                 () -> load(account, token, saved, false));
         OwnerUi.button(card, saved ? "Refresh offline copy" : "Download for offline study", false,
                 () -> load(account, token, false, true));
+        if (saved) OwnerUi.text(body, "For the latest chapters and search tools, tap Refresh offline copy while online.",
+                14, OwnerUi.TEAL, false);
         OwnerUi.text(body, "Offline copies are encrypted on this device and require valid exam access.",
                 14, OwnerUi.MUTED, false);
     }
@@ -75,7 +77,7 @@ public final class DrsClinicalActivity extends ShortCaseScreen {
         if (!allowed(account, token)) { showExamLock(); return; }
         int version = generation;
         busy = true;
-        message(cached ? "Opening saved case…" : "Downloading case…");
+        message(cached ? "Opening saved book…" : "Downloading book…");
         worker.execute(() -> {
             byte[] bytes = null;
             try {
@@ -84,7 +86,7 @@ public final class DrsClinicalActivity extends ShortCaseScreen {
                         : DrsClinicalPack.fetch(token, client.deviceId(), progress ->
                             runOnUiThread(() -> {
                                 if (foreground && generation == version && busy)
-                                    message("Downloading case · " + progress + "%");
+                                    message("Downloading book · " + progress + "%");
                             }));
                 String html = DrsClinicalPack.validate(bytes);
                 String origin = DrsClinicalPack.origin(account);
@@ -107,7 +109,7 @@ public final class DrsClinicalActivity extends ShortCaseScreen {
                         return;
                     }
                     message(cached ? "This copy could not be opened. Refresh it online."
-                            : "Unable to load this case. Check your connection and try again.");
+                            : "Unable to load this book. Check your connection and try again.");
                 });
             } finally {
                 MlcCrypto.wipe(bytes);
@@ -116,7 +118,7 @@ public final class DrsClinicalActivity extends ShortCaseScreen {
     }
 
     private void open(String html, String origin) {
-        screen("DRs Clinical · Respiratory Systems");
+        screen("DRs Clinical");
         // Keep the native toolbar and insets. The document handles its own scrolling.
         root.removeView((ViewGroup) body.getParent());
         reader = new WebView(this);
