@@ -93,7 +93,7 @@ public class MedicalDictionaryTest {
         Pack p=packs.stream().filter(Pack::internal).findFirst().get();
         assertTrue(p.count>13000);
         assertEquals(20,p.specialties.size());
-        assertTrue(p.url(false).contains("/android-193/android/dictionary/"));
+        assertTrue(p.url(false).contains("/android-196/android/dictionary/"));
         for(Pack original:packs)if(!original.internal()){
             assertTrue(original.url(false).contains("/android-158/android/dictionary/"));
             assertFalse(original.installed());
@@ -190,8 +190,14 @@ public class MedicalDictionaryTest {
     }
     @Test public void previousEditionStaysAvailableAcrossInterruptedUpdate() throws Exception {
         Pack p=packs.get(0), old=p.previous;
-        assertEquals(500,old.count);
+        assertEquals(13774,old.count);
+        Pack classic=old.previous;
+        assertEquals(500,classic.count);
+        try(InputStream in=new FileInputStream(archive(classic))){install(classic,in,0,classic.bytes,transfer);}
+        assertEquals(500,p.readable().count);
+        assertTrue(p.upgradeAvailable());
         try(InputStream in=new FileInputStream(archive(old))){install(old,in,0,old.bytes,transfer);}
+        assertEquals(13774,p.readable().count);
         try(Index index=new Index(packs)){
             assertTrue(p.available() && p.upgradeAvailable());
             String saved=index.search("Asthma",INTERNAL,"",1).get(0).id;
@@ -202,6 +208,8 @@ public class MedicalDictionaryTest {
             assertEquals("Asthma",index.resolve(Collections.singletonList(saved)).get(0).title);
             try(InputStream in=new FileInputStream(archive(p))){install(p,in,0,p.bytes,transfer);}
             assertFalse(p.upgradeAvailable());
+            assertTrue(index.search("FUO",INTERNAL,"",1).get(0).term.contains("fever"));
+            assertTrue(index.search("Rockall score",INTERNAL,"",1).get(0).term.contains("rockall"));
             assertEquals(saved,index.search("Asthma",INTERNAL,"",1).get(0).id);
             assertEquals("Apixaban",index.search("apixaban",INTERNAL,"",1).get(0).title);
             assertEquals("Asthma",index.resolve(Collections.singletonList(saved)).get(0).title);

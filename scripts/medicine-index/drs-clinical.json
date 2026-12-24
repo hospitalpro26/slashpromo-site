@@ -1,0 +1,7006 @@
+[
+  {
+    "id": "IMD006501",
+    "title": "Hepatic encephalopathy",
+    "aliases": [
+      "Portosystemic encephalopathy",
+      "Hepatic encephalopathy in cirrhosis"
+    ],
+    "pages": [
+      158
+    ]
+  },
+  {
+    "id": "IMD006502",
+    "title": "Budd–Chiari syndrome",
+    "aliases": [
+      "Hepatic venous outflow obstruction",
+      "Budd Chiari",
+      "BCS in hepatology"
+    ],
+    "pages": [
+      169
+    ]
+  },
+  {
+    "id": "IMM1510",
+    "title": "Pneumocystis pneumonia",
+    "aliases": [
+      "Pneumocystis jirovecii pneumonia",
+      "Pneumocystis carinii pneumonia",
+      "Pneumocystis jiroveci pneumonia"
+    ],
+    "pages": [
+      206
+    ]
+  },
+  {
+    "id": "IMM1591",
+    "title": "Cryptosporidiosis",
+    "aliases": [
+      "Cryptosporidium infection",
+      "Cryptosporidial diarrhoea",
+      "Cryptosporidial enteritis"
+    ],
+    "pages": [
+      212
+    ]
+  },
+  {
+    "id": "IMM1691",
+    "title": "Wilson disease",
+    "aliases": [
+      "Wilson’s disease"
+    ],
+    "pages": [
+      150
+    ]
+  },
+  {
+    "id": "IMM1692",
+    "title": "Alpha-1 Antitrypsin Deficiency",
+    "aliases": [
+      "A1ATD",
+      "AATD",
+      "Alpha one antitrypsin deficiency"
+    ],
+    "pages": [
+      150
+    ]
+  },
+  {
+    "id": "IMM481",
+    "title": "Kaposi Sarcoma",
+    "aliases": [
+      "Kaposi’s sarcoma",
+      "Kaposi sarcomas"
+    ],
+    "pages": [
+      205
+    ]
+  },
+  {
+    "id": "IMM5147",
+    "title": "Herpes labialis",
+    "aliases": [
+      "Labial herpes",
+      "Perioral herpes"
+    ],
+    "pages": [
+      214
+    ]
+  },
+  {
+    "id": "IMM90",
+    "title": "Herpes zoster",
+    "aliases": [
+      "Zoster"
+    ],
+    "pages": [
+      214
+    ]
+  },
+  {
+    "id": "SVC101513",
+    "title": "Transarterial Chemoembolization",
+    "aliases": [
+      "Transarterial chemoembolisation",
+      "Transcatheter arterial chemoembolisation"
+    ],
+    "pages": [
+      173
+    ]
+  },
+  {
+    "id": "SVC110935",
+    "title": "Estimated Glomerular Filtration Rate",
+    "aliases": [
+      "eGFR",
+      "Estimated GFR"
+    ],
+    "pages": [
+      131
+    ]
+  },
+  {
+    "id": "SVC111785",
+    "title": "Ductopenia",
+    "aliases": [
+      "Bile duct loss",
+      "Paucity of bile ducts"
+    ],
+    "pages": [
+      168
+    ]
+  },
+  {
+    "id": "SVC111888",
+    "title": "Seborrheic Dermatitis",
+    "aliases": [
+      "Seborrhoeic dermatitis",
+      "Seborrhoeic eczema"
+    ],
+    "pages": [
+      213
+    ]
+  },
+  {
+    "id": "SVC113609",
+    "title": "Chronic Liver Disease",
+    "aliases": [
+      "CLD",
+      "Chronic hepatic disease"
+    ],
+    "pages": [
+      121,
+      152
+    ]
+  },
+  {
+    "id": "SVC113718",
+    "title": "Ground Glass Opacity",
+    "aliases": [
+      "Ground-glass opacities",
+      "Ground glass infiltrate"
+    ],
+    "pages": [
+      206
+    ]
+  },
+  {
+    "id": "SVC113756",
+    "title": "Pleocytosis",
+    "aliases": [
+      "CSF pleocytosis",
+      "Cerebrospinal fluid pleocytosis"
+    ],
+    "pages": [
+      209
+    ]
+  },
+  {
+    "id": "SVC115420",
+    "title": "Areflexia",
+    "aliases": [
+      "Absent reflexes",
+      "Loss of reflexes"
+    ],
+    "pages": [
+      210
+    ]
+  },
+  {
+    "id": "SVC116649",
+    "title": "Transarterial Radioembolization",
+    "aliases": [
+      "Transarterial radioembolisation"
+    ],
+    "pages": [
+      173
+    ]
+  },
+  {
+    "id": "SVC116926",
+    "title": "Acute Inflammatory Demyelinating Polyradiculoneuropathy",
+    "aliases": [
+      "Acute inflammatory demyelinating polyneuropathy"
+    ],
+    "pages": [
+      210
+    ]
+  },
+  {
+    "id": "SVC119027",
+    "title": "Easy Bruising",
+    "aliases": [
+      "Bruising easily",
+      "Bruises easily"
+    ],
+    "pages": [
+      120
+    ]
+  },
+  {
+    "id": "SVC120602",
+    "title": "Virologic Failure",
+    "aliases": [
+      "Virological failure",
+      "HIV virological failure",
+      "HIV virologic failure"
+    ],
+    "pages": [
+      222
+    ]
+  },
+  {
+    "id": "SVC122411",
+    "title": "Scleral Icterus",
+    "aliases": [
+      "Yellow sclerae",
+      "Yellowing of the whites of the eyes",
+      "Yellow sclera",
+      "Yellowing of the eyes",
+      "Scleral jaundice"
+    ],
+    "pages": [
+      150,
+      177
+    ]
+  },
+  {
+    "id": "SVC123050",
+    "title": "Cryoglobulinemic Glomerulonephritis",
+    "aliases": [
+      "Cryoglobulinaemic glomerulonephritis",
+      "Cryoglobulin-associated glomerulonephritis"
+    ],
+    "pages": [
+      136
+    ]
+  },
+  {
+    "id": "SVC126289",
+    "title": "Variceal Banding",
+    "aliases": [
+      "EVL",
+      "Endoscopic band ligation",
+      "Endoscopic variceal ligation",
+      "Variceal band ligation",
+      "Endoscopic variceal band ligation",
+      "Oesophageal variceal banding"
+    ],
+    "pages": [
+      123,
+      125
+    ]
+  },
+  {
+    "id": "SVC128333",
+    "title": "Migratory Arthritis",
+    "aliases": [
+      "Migratory polyarthritis",
+      "Flitting polyarthritis"
+    ],
+    "pages": [
+      116
+    ]
+  },
+  {
+    "id": "SVC128355",
+    "title": "Native Valve Endocarditis",
+    "aliases": [
+      "NVE"
+    ],
+    "pages": [
+      110
+    ]
+  },
+  {
+    "id": "SVC128356",
+    "title": "Prosthetic Valve Endocarditis",
+    "aliases": [
+      "PVE"
+    ],
+    "pages": [
+      110
+    ]
+  },
+  {
+    "id": "SVC128363",
+    "title": "Interferon Gamma Release Assay",
+    "aliases": [
+      "IGRA",
+      "IGRAs",
+      "TB interferon gamma release assay"
+    ],
+    "pages": [
+      207
+    ]
+  },
+  {
+    "id": "SVC128415",
+    "title": "Multidrug-Resistant Tuberculosis",
+    "aliases": [
+      "MDRTB"
+    ],
+    "pages": [
+      207
+    ]
+  },
+  {
+    "id": "SVC129777",
+    "title": "Serum-Ascites Albumin Gradient",
+    "aliases": [
+      "SAAG",
+      "Serum ascitic albumin gradient"
+    ],
+    "pages": [
+      155
+    ]
+  },
+  {
+    "id": "SVC138323",
+    "title": "Liver Ultrasonographic Elastography",
+    "aliases": [
+      "Vibration-controlled transient elastography"
+    ],
+    "pages": [
+      130
+    ]
+  },
+  {
+    "id": "SVC15356",
+    "title": "Whipple Procedure",
+    "aliases": [
+      "Whipple operation",
+      "Whipple surgery",
+      "Radical pancreaticoduodenal resection"
+    ],
+    "pages": [
+      175
+    ]
+  },
+  {
+    "id": "SVC15577",
+    "title": "Anti-Tumor Necrosis Factor Therapy",
+    "aliases": [
+      "Anti-TNF agents"
+    ],
+    "pages": [
+      179
+    ]
+  },
+  {
+    "id": "SVC156512",
+    "title": "Aspartate Aminotransferase to Platelet Ratio Index",
+    "aliases": [
+      "APRI",
+      "AST to platelet ratio index",
+      "AST platelet ratio index"
+    ],
+    "pages": [
+      131
+    ]
+  },
+  {
+    "id": "SVC157782",
+    "title": "Acute Hepatitis C Infection",
+    "aliases": [
+      "Recently acquired hepatitis C",
+      "Acute HCV infection"
+    ],
+    "pages": [
+      139
+    ]
+  },
+  {
+    "id": "SVC168023",
+    "title": "Opening Snap",
+    "aliases": [
+      "Mitral opening snap",
+      "Opening snap of the mitral valve"
+    ],
+    "pages": [
+      117
+    ]
+  },
+  {
+    "id": "SVC168271",
+    "title": "Infective Endocarditis Prophylaxis",
+    "aliases": [
+      "Endocarditis prophylaxis",
+      "IE prophylaxis"
+    ],
+    "pages": [
+      110
+    ]
+  },
+  {
+    "id": "SVC168379",
+    "title": "Pain in Epigastrium",
+    "aliases": [
+      "Upper central abdominal pain",
+      "Pain in the epigastrium"
+    ],
+    "pages": [
+      120
+    ]
+  },
+  {
+    "id": "SVC168445",
+    "title": "Sydenham Chorea",
+    "aliases": [
+      "Rheumatic chorea"
+    ],
+    "pages": [
+      116
+    ]
+  },
+  {
+    "id": "SVC176731",
+    "title": "Type 1 Autoimmune Hepatitis",
+    "aliases": [
+      "Type I autoimmune hepatitis",
+      "AIH type 1"
+    ],
+    "pages": [
+      165
+    ]
+  },
+  {
+    "id": "SVC176732",
+    "title": "Type 2 Autoimmune Hepatitis",
+    "aliases": [
+      "Type II autoimmune hepatitis",
+      "AIH type 2"
+    ],
+    "pages": [
+      165
+    ]
+  },
+  {
+    "id": "SVC18014",
+    "title": "Fecal Occult Blood Test",
+    "aliases": [
+      "FOBT",
+      "Faecal occult blood test",
+      "Guaiac FOBT",
+      "gFOBT"
+    ],
+    "pages": [
+      185
+    ]
+  },
+  {
+    "id": "SVC18315",
+    "title": "Transrectal Ultrasound",
+    "aliases": [
+      "Endorectal ultrasonography"
+    ],
+    "pages": [
+      185
+    ]
+  },
+  {
+    "id": "SVC188218",
+    "title": "Neuroendocrine Tumor",
+    "aliases": [
+      "NET",
+      "Neuroendocrine neoplasm"
+    ],
+    "pages": [
+      197
+    ]
+  },
+  {
+    "id": "SVC189281",
+    "title": "Aceruloplasminemia",
+    "aliases": [
+      "Congenital acaeruloplasminaemia",
+      "Acaeruloplasminaemia"
+    ],
+    "pages": [
+      162
+    ]
+  },
+  {
+    "id": "SVC191448",
+    "title": "Orthopnea",
+    "aliases": [
+      "Breathlessness when lying flat",
+      "Difficulty breathing when lying down"
+    ],
+    "pages": [
+      106
+    ]
+  },
+  {
+    "id": "SVC201095",
+    "title": "AIDS Defining Illness",
+    "aliases": [
+      "AIDS-defining event",
+      "AIDS-defining condition"
+    ],
+    "pages": [
+      202
+    ]
+  },
+  {
+    "id": "SVC212171",
+    "title": "Chronic Hepatitis B",
+    "aliases": [
+      "CHB",
+      "Chronic HBV infection"
+    ],
+    "pages": [
+      143
+    ]
+  },
+  {
+    "id": "SVC213082",
+    "title": "Gallium-68 DOTATATE Positron Emission Tomography",
+    "aliases": [
+      "Gallium-68 DOTATATE PET",
+      "68Ga-DOTATATE PET",
+      "Ga DOTATATE PET"
+    ],
+    "pages": [
+      198
+    ]
+  },
+  {
+    "id": "SVC220071",
+    "title": "Osmotic Diarrhea",
+    "aliases": [
+      "Osmotic watery diarrhoea"
+    ],
+    "pages": [
+      193
+    ]
+  },
+  {
+    "id": "SVC228893",
+    "title": "Hypergastrinemia",
+    "aliases": [
+      "Raised serum gastrin"
+    ],
+    "pages": [
+      198
+    ]
+  },
+  {
+    "id": "SVC26793",
+    "title": "Sinusoidal Obstruction Syndrome",
+    "aliases": [
+      "SOS",
+      "Hepatic sinusoidal obstruction syndrome",
+      "VOD of liver"
+    ],
+    "pages": [
+      170
+    ]
+  },
+  {
+    "id": "SVC28137",
+    "title": "Oral Candidiasis",
+    "aliases": [
+      "Oral thrush",
+      "Oral Candida infection"
+    ],
+    "pages": [
+      211
+    ]
+  },
+  {
+    "id": "SVC2980",
+    "title": "Dysphagia",
+    "aliases": [
+      "Difficulty in swallowing",
+      "Trouble swallowing"
+    ],
+    "pages": [
+      211
+    ]
+  },
+  {
+    "id": "SVC3279",
+    "title": "Night Sweats",
+    "aliases": [
+      "Sweating at night",
+      "Nocturnal sweating"
+    ],
+    "pages": [
+      105
+    ]
+  },
+  {
+    "id": "SVC3289",
+    "title": "Opportunistic Infection",
+    "aliases": [
+      "OI",
+      "OIs",
+      "Opportunistic disease"
+    ],
+    "pages": [
+      205
+    ]
+  },
+  {
+    "id": "SVC34561",
+    "title": "Paroxysmal Nocturnal Dyspnea",
+    "aliases": [
+      "Waking up breathless at night"
+    ],
+    "pages": [
+      106
+    ]
+  },
+  {
+    "id": "SVC34684",
+    "title": "Alcoholic Hepatitis",
+    "aliases": [
+      "Alcohol-associated hepatitis",
+      "Alcohol-induced hepatitis"
+    ],
+    "pages": [
+      150
+    ]
+  },
+  {
+    "id": "SVC3471",
+    "title": "AIDS-Related Lymphoma",
+    "aliases": [
+      "HIV-related lymphoma",
+      "HIV-associated non-Hodgkin lymphoma"
+    ],
+    "pages": [
+      215
+    ]
+  },
+  {
+    "id": "SVC34742",
+    "title": "Obstructive Jaundice",
+    "aliases": [
+      "Post-hepatic jaundice",
+      "Posthepatic jaundice",
+      "Obstructive icterus"
+    ],
+    "pages": [
+      151
+    ]
+  },
+  {
+    "id": "SVC34783",
+    "title": "Alcoholic Liver Disease",
+    "aliases": [
+      "Alcohol-related liver disease",
+      "ALD in hepatology"
+    ],
+    "pages": [
+      160
+    ]
+  },
+  {
+    "id": "SVC3481",
+    "title": "Nevus Araneus",
+    "aliases": [
+      "Spider naevi",
+      "Spider naevus",
+      "Spider angiomas"
+    ],
+    "pages": [
+      122,
+      165
+    ]
+  },
+  {
+    "id": "SVC35402",
+    "title": "Cytomegalovirus Colitis",
+    "aliases": [
+      "Cytomegaloviral colitis"
+    ],
+    "pages": [
+      212
+    ]
+  },
+  {
+    "id": "SVC35699",
+    "title": "Diffuse Infiltrative Lymphocytosis Syndrome",
+    "aliases": [
+      "DILS",
+      "Diffuse infiltrative lymphocytosis"
+    ],
+    "pages": [
+      211
+    ]
+  },
+  {
+    "id": "SVC37999",
+    "title": "Palpitation",
+    "aliases": [
+      "Heart pounding",
+      "Fluttering heartbeat",
+      "Awareness of heartbeat"
+    ],
+    "pages": [
+      113
+    ]
+  },
+  {
+    "id": "SVC4985",
+    "title": "Oropharyngeal Candidiasis",
+    "aliases": [
+      "Oropharyngeal thrush",
+      "Oropharyngeal Candida infection"
+    ],
+    "pages": [
+      211
+    ]
+  },
+  {
+    "id": "SVC50445",
+    "title": "Hypoesthesia",
+    "aliases": [
+      "Numbness",
+      "Diminished sensation",
+      "Reduced sensation"
+    ],
+    "pages": [
+      191
+    ]
+  },
+  {
+    "id": "SVC51683",
+    "title": "Biopsy of Duodenum",
+    "aliases": [
+      "Biopsy of the duodenum"
+    ],
+    "pages": [
+      193
+    ]
+  },
+  {
+    "id": "SVC60661",
+    "title": "Tenesmus",
+    "aliases": [
+      "Rectal tenesmus",
+      "Sensation of incomplete evacuation",
+      "Persistent urge to defecate"
+    ],
+    "pages": [
+      180
+    ]
+  },
+  {
+    "id": "SVC63341",
+    "title": "Anticoagulation Therapy",
+    "aliases": [
+      "Anticoagulation",
+      "Anticoagulant therapy"
+    ],
+    "pages": [
+      119
+    ]
+  },
+  {
+    "id": "SVC67444",
+    "title": "Ethanol Ablation Therapy",
+    "aliases": [
+      "PEI for hepatocellular carcinoma"
+    ],
+    "pages": [
+      173
+    ]
+  },
+  {
+    "id": "SVC70910",
+    "title": "Nasogastric Decompression",
+    "aliases": [
+      "NG decompression"
+    ],
+    "pages": [
+      126
+    ]
+  },
+  {
+    "id": "SVC74538",
+    "title": "Fecal Immunochemical Test",
+    "aliases": [
+      "FIT",
+      "Faecal immunochemical test",
+      "Immunochemical stool blood test"
+    ],
+    "pages": [
+      185
+    ]
+  },
+  {
+    "id": "SVC74716",
+    "title": "Rapid Plasma Reagin Measurement",
+    "aliases": [
+      "RPR",
+      "RPR test",
+      "Rapid plasma reagin",
+      "Rapid plasma reagin test"
+    ],
+    "pages": [
+      216
+    ]
+  },
+  {
+    "id": "SVC74718",
+    "title": "Total Iron Binding Capacity",
+    "aliases": [
+      "TIBC",
+      "Total serum iron binding capacity"
+    ],
+    "pages": [
+      162
+    ]
+  },
+  {
+    "id": "SVC74954",
+    "title": "Liver Function Test",
+    "aliases": [
+      "LFTs",
+      "LFT",
+      "Liver blood tests",
+      "Liver panel"
+    ],
+    "pages": [
+      130
+    ]
+  },
+  {
+    "id": "SVC78161",
+    "title": "Abdominal Distension",
+    "aliases": [
+      "Abdominal swelling",
+      "Bloating of the abdomen",
+      "Distended abdomen",
+      "Swollen abdomen"
+    ],
+    "pages": [
+      152,
+      190
+    ]
+  },
+  {
+    "id": "SVC78359",
+    "title": "Infectious Colitis",
+    "aliases": [
+      "Infective colitis"
+    ],
+    "pages": [
+      177
+    ]
+  },
+  {
+    "id": "SVC78438",
+    "title": "Lower Gastrointestinal Hemorrhage",
+    "aliases": [
+      "Lower gastrointestinal bleeding",
+      "LGIB",
+      "Lower GI bleed",
+      "Lower GI haemorrhage"
+    ],
+    "pages": [
+      176
+    ]
+  },
+  {
+    "id": "SVC78530",
+    "title": "Periorbital Edema",
+    "aliases": [
+      "Periorbital swelling",
+      "Puffy eyelids",
+      "Periorbital puffiness",
+      "Swelling around the eyes",
+      "Puffy eyes"
+    ],
+    "pages": [
+      106,
+      152,
+      192
+    ]
+  },
+  {
+    "id": "SVC78565",
+    "title": "Portal Vein Thrombosis",
+    "aliases": [
+      "PVT",
+      "Thrombosis of the portal vein",
+      "Portal vein clot"
+    ],
+    "pages": [
+      127
+    ]
+  },
+  {
+    "id": "SVC78660",
+    "title": "Upper Gastrointestinal Hemorrhage",
+    "aliases": [
+      "Upper gastrointestinal bleeding",
+      "Upper GI bleeding",
+      "UGIB",
+      "Upper GI bleed"
+    ],
+    "pages": [
+      120
+    ]
+  },
+  {
+    "id": "SVC80306",
+    "title": "Pedal Edema",
+    "aliases": [
+      "Swollen feet",
+      "Foot swelling"
+    ],
+    "pages": [
+      122
+    ]
+  },
+  {
+    "id": "SVC80522",
+    "title": "Urine Output Decreased",
+    "aliases": [
+      "Reduced urine output",
+      "Passing less urine"
+    ],
+    "pages": [
+      176
+    ]
+  },
+  {
+    "id": "SVC84316",
+    "title": "Pancreatic Insufficiency",
+    "aliases": [
+      "EPI",
+      "Pancreatic exocrine insufficiency"
+    ],
+    "pages": [
+      193
+    ]
+  },
+  {
+    "id": "SVC84481",
+    "title": "Hereditary Hemochromatosis",
+    "aliases": [
+      "HFE haemochromatosis"
+    ],
+    "pages": [
+      162
+    ]
+  },
+  {
+    "id": "SVC85997",
+    "title": "Mantoux Tuberculin Skin Test",
+    "aliases": [
+      "PPD skin test",
+      "Mantoux skin test",
+      "Tuberculin PPD test"
+    ],
+    "pages": [
+      207
+    ]
+  },
+  {
+    "id": "SVC86048",
+    "title": "Asterixis",
+    "aliases": [
+      "Negative myoclonus",
+      "Hepatic flap"
+    ],
+    "pages": [
+      158
+    ]
+  },
+  {
+    "id": "SVC9120",
+    "title": "Pancreatic Ductal Adenocarcinoma",
+    "aliases": [
+      "Pancreatic ductal cancer"
+    ],
+    "pages": [
+      174
+    ]
+  },
+  {
+    "id": "SVC9230",
+    "title": "Myelosuppression",
+    "aliases": [
+      "Marrow suppression"
+    ],
+    "pages": [
+      184
+    ]
+  },
+  {
+    "id": "SVC94475",
+    "title": "Retching",
+    "aliases": [
+      "Dry heaving",
+      "Dry heaves"
+    ],
+    "pages": [
+      120
+    ]
+  },
+  {
+    "id": "SVC94631",
+    "title": "Antiretroviral Therapy",
+    "aliases": [
+      "HIV treatment",
+      "Combination ART",
+      "Combination antiretroviral therapy",
+      "cART"
+    ],
+    "pages": [
+      221
+    ]
+  },
+  {
+    "id": "SVC98811",
+    "title": "Anasarca",
+    "aliases": [
+      "Generalised oedema",
+      "Generalized edema",
+      "Generalised swelling",
+      "Generalized swelling"
+    ],
+    "pages": [
+      191
+    ]
+  },
+  {
+    "id": "SVC98936",
+    "title": "Hematochezia",
+    "aliases": [
+      "Rectal bleeding",
+      "Blood per rectum",
+      "PR bleeding",
+      "Bleeding per rectum",
+      "Blood in the stool",
+      "Fresh blood in stool",
+      "BRBPR",
+      "Fresh blood per rectum",
+      "Passage of red blood per rectum"
+    ],
+    "pages": [
+      126,
+      176
+    ]
+  },
+  {
+    "id": "SVC98977",
+    "title": "Maternal Transmission",
+    "aliases": [
+      "Perinatal transmission",
+      "Mother-to-child transmission",
+      "MTCT",
+      "Vertical HIV transmission"
+    ],
+    "pages": [
+      203
+    ]
+  },
+  {
+    "id": "SVC99988",
+    "title": "Mitral Commissurotomy",
+    "aliases": [
+      "Mitral valvotomy",
+      "Mitral valve commissurotomy"
+    ],
+    "pages": [
+      117
+    ]
+  },
+  {
+    "id": "SVD000068679",
+    "title": "Emtricitabine",
+    "aliases": [
+      "FTC antiretroviral"
+    ],
+    "pages": [
+      221
+    ]
+  },
+  {
+    "id": "SVD000068696",
+    "title": "Rilpivirine",
+    "aliases": [
+      "RPV"
+    ],
+    "pages": [
+      221
+    ]
+  },
+  {
+    "id": "SVD000068898",
+    "title": "Raltegravir Potassium",
+    "aliases": [
+      "RAL"
+    ],
+    "pages": [
+      220
+    ]
+  },
+  {
+    "id": "SVD000069446",
+    "title": "Atazanavir Sulfate",
+    "aliases": [
+      "Atazanavir",
+      "ATV"
+    ],
+    "pages": [
+      220
+    ]
+  },
+  {
+    "id": "SVD000069454",
+    "title": "Darunavir",
+    "aliases": [
+      "DRV"
+    ],
+    "pages": [
+      222
+    ]
+  },
+  {
+    "id": "SVD000071297",
+    "title": "Acute Retroviral Syndrome",
+    "aliases": [
+      "Acute HIV infection",
+      "Primary HIV infection",
+      "Acute HIV syndrome"
+    ],
+    "pages": [
+      204
+    ]
+  },
+  {
+    "id": "SVD000072230",
+    "title": "Sustained Virologic Response",
+    "aliases": [
+      "Sustained virological response",
+      "Sustained viral response",
+      "SVR12",
+      "SVR24",
+      "HCV SVR"
+    ],
+    "pages": [
+      138
+    ]
+  },
+  {
+    "id": "SVD000077592",
+    "title": "Maraviroc",
+    "aliases": [
+      "MVC"
+    ],
+    "pages": [
+      224
+    ]
+  },
+  {
+    "id": "SVD000082922",
+    "title": "HIV Testing",
+    "aliases": [
+      "HIV test",
+      "HIV diagnostic testing"
+    ],
+    "pages": [
+      204
+    ]
+  },
+  {
+    "id": "SVD000092129",
+    "title": "Platypnea Orthodeoxia Syndrome",
+    "aliases": [
+      "Oxygen desaturation on standing"
+    ],
+    "pages": [
+      122
+    ]
+  },
+  {
+    "id": "SVD000099226",
+    "title": "Dolutegravir",
+    "aliases": [
+      "DTG"
+    ],
+    "pages": [
+      221
+    ]
+  },
+  {
+    "id": "SVD000099227",
+    "title": "Abacavir",
+    "aliases": [
+      "ABC antiretroviral"
+    ],
+    "pages": [
+      223
+    ]
+  },
+  {
+    "id": "SVD000410",
+    "title": "Alanine Transaminase",
+    "aliases": [
+      "ALT blood test",
+      "Serum glutamic pyruvic transaminase"
+    ],
+    "pages": [
+      142
+    ]
+  },
+  {
+    "id": "SVD000469",
+    "title": "Alkaline Phosphatase",
+    "aliases": [
+      "ALP",
+      "Serum alkaline phosphatase"
+    ],
+    "pages": [
+      142
+    ]
+  },
+  {
+    "id": "SVD000509",
+    "title": "alpha-Fetoproteins",
+    "aliases": [
+      "AFP"
+    ],
+    "pages": [
+      171
+    ]
+  },
+  {
+    "id": "SVD000785",
+    "title": "Aneurysm, Infected",
+    "aliases": [
+      "Mycotic aneurysm",
+      "Infectious aneurysm"
+    ],
+    "pages": [
+      108
+    ]
+  },
+  {
+    "id": "SVD000855",
+    "title": "Anorexia",
+    "aliases": [
+      "Loss of appetite",
+      "Decreased appetite",
+      "Poor appetite",
+      "Reduced appetite"
+    ],
+    "pages": [
+      205
+    ]
+  },
+  {
+    "id": "SVD000925",
+    "title": "Anticoagulants",
+    "aliases": [
+      "Anticoagulant"
+    ],
+    "pages": [
+      119
+    ]
+  },
+  {
+    "id": "SVD000974",
+    "title": "Antibodies, Antinuclear",
+    "aliases": [
+      "ANA",
+      "ANA test"
+    ],
+    "pages": [
+      164
+    ]
+  },
+  {
+    "id": "SVD000989",
+    "title": "Antistreptolysin",
+    "aliases": [
+      "ASO",
+      "ASOT",
+      "Antistreptolysin O titre",
+      "ASO titre"
+    ],
+    "pages": [
+      116
+    ]
+  },
+  {
+    "id": "SVD001201",
+    "title": "Ascites",
+    "aliases": [
+      "Ascitic fluid accumulation",
+      "Fluid in the abdomen"
+    ],
+    "pages": [
+      155
+    ]
+  },
+  {
+    "id": "SVD001219",
+    "title": "Aspartate Aminotransferases",
+    "aliases": [
+      "AST",
+      "SGOT"
+    ],
+    "pages": [
+      142
+    ]
+  },
+  {
+    "id": "SVD001788",
+    "title": "Blood Grouping and Crossmatching",
+    "aliases": [
+      "Crossmatching",
+      "Cross-matching",
+      "Blood group and crossmatch"
+    ],
+    "pages": [
+      123
+    ]
+  },
+  {
+    "id": "SVD001799",
+    "title": "Blood Sedimentation",
+    "aliases": [
+      "ESR",
+      "Sed rate"
+    ],
+    "pages": [
+      109
+    ]
+  },
+  {
+    "id": "SVD001992",
+    "title": "Bronchoalveolar Lavage Fluid",
+    "aliases": [
+      "BAL fluid",
+      "BALF"
+    ],
+    "pages": [
+      206
+    ]
+  },
+  {
+    "id": "SVD002097",
+    "title": "C-Reactive Protein",
+    "aliases": [
+      "CRP",
+      "C reactive protein test",
+      "C-reactive protein level",
+      "Serum CRP"
+    ],
+    "pages": [
+      109
+    ]
+  },
+  {
+    "id": "SVD002272",
+    "title": "Carcinoembryonic Antigen",
+    "aliases": [
+      "CEA"
+    ],
+    "pages": [
+      185
+    ]
+  },
+  {
+    "id": "SVD003453",
+    "title": "Cryptococcosis",
+    "aliases": [
+      "Cryptococcal disease",
+      "Cryptococcal infection"
+    ],
+    "pages": [
+      218
+    ]
+  },
+  {
+    "id": "SVD003967",
+    "title": "Diarrhea",
+    "aliases": [
+      "Loose motions",
+      "Loose stools",
+      "Watery stools"
+    ],
+    "pages": [
+      190
+    ]
+  },
+  {
+    "id": "SVD003969",
+    "title": "Vipoma",
+    "aliases": [
+      "VIP-secreting tumour",
+      "Vasoactive intestinal peptide-secreting tumour"
+    ],
+    "pages": [
+      199
+    ]
+  },
+  {
+    "id": "SVD004401",
+    "title": "Dysarthria",
+    "aliases": [
+      "Slurred speech"
+    ],
+    "pages": [
+      158
+    ]
+  },
+  {
+    "id": "SVD004417",
+    "title": "Dyspnea",
+    "aliases": [
+      "Feeling short of breath"
+    ],
+    "pages": [
+      206
+    ]
+  },
+  {
+    "id": "SVD004452",
+    "title": "Echocardiography",
+    "aliases": [
+      "TTE",
+      "Transthoracic echo"
+    ],
+    "pages": [
+      109
+    ]
+  },
+  {
+    "id": "SVD004854",
+    "title": "Herpesvirus 4, Human",
+    "aliases": [
+      "EBV",
+      "HHV-4"
+    ],
+    "pages": [
+      209
+    ]
+  },
+  {
+    "id": "SVD004932",
+    "title": "Esophageal and Gastric Varices",
+    "aliases": [
+      "Gastro-oesophageal varices",
+      "Gastroesophageal varices",
+      "Oesophagogastric varices"
+    ],
+    "pages": [
+      127
+    ]
+  },
+  {
+    "id": "SVD005189",
+    "title": "False Positive Reactions",
+    "aliases": [
+      "False positive",
+      "False-positive test",
+      "False-positive result"
+    ],
+    "pages": [
+      204
+    ]
+  },
+  {
+    "id": "SVD005335",
+    "title": "Fever of Unknown Origin",
+    "aliases": [
+      "FUO",
+      "PUO",
+      "Pyrexia of unknown origin",
+      "Unexplained persistent fever"
+    ],
+    "pages": [
+      105
+    ]
+  },
+  {
+    "id": "SVD005401",
+    "title": "Fissure in Ano",
+    "aliases": [
+      "Fissure of the anus"
+    ],
+    "pages": [
+      176
+    ]
+  },
+  {
+    "id": "SVD005414",
+    "title": "Flatulence",
+    "aliases": [
+      "Excessive flatulence",
+      "Passing gas"
+    ],
+    "pages": [
+      190
+    ]
+  },
+  {
+    "id": "SVD005483",
+    "title": "Flushing",
+    "aliases": [
+      "Facial flushing",
+      "Flushing of the face"
+    ],
+    "pages": [
+      190
+    ]
+  },
+  {
+    "id": "SVD005723",
+    "title": "gamma-Glutamyltransferase",
+    "aliases": [
+      "GGT",
+      "Gamma GT",
+      "Gamma glutamyl transferase"
+    ],
+    "pages": [
+      142
+    ]
+  },
+  {
+    "id": "SVD006396",
+    "title": "Hematemesis",
+    "aliases": [
+      "Vomiting blood",
+      "Blood in vomit",
+      "Bloody vomit"
+    ],
+    "pages": [
+      120,
+      126
+    ]
+  },
+  {
+    "id": "SVD006469",
+    "title": "Hemoptysis",
+    "aliases": [
+      "Blood in sputum"
+    ],
+    "pages": [
+      106
+    ]
+  },
+  {
+    "id": "SVD006512",
+    "title": "Hepatitis B Core Antigens",
+    "aliases": [
+      "HBV core antigen"
+    ],
+    "pages": [
+      142
+    ]
+  },
+  {
+    "id": "SVD006513",
+    "title": "Hepatitis B e Antigens",
+    "aliases": [
+      "HBV e antigen"
+    ],
+    "pages": [
+      142
+    ]
+  },
+  {
+    "id": "SVD006514",
+    "title": "Hepatitis B Surface Antigens",
+    "aliases": [
+      "HBV surface antigen"
+    ],
+    "pages": [
+      142
+    ]
+  },
+  {
+    "id": "SVD006530",
+    "title": "Hepatorenal Syndrome",
+    "aliases": [
+      "HRS",
+      "Hepatorenal failure"
+    ],
+    "pages": [
+      153
+    ]
+  },
+  {
+    "id": "SVD006563",
+    "title": "Herpes Zoster Ophthalmicus",
+    "aliases": [
+      "Ophthalmic zoster",
+      "Zoster ophthalmicus",
+      "HZO"
+    ],
+    "pages": [
+      214
+    ]
+  },
+  {
+    "id": "SVD008309",
+    "title": "Mallory-Weiss Syndrome",
+    "aliases": [
+      "Mallory–Weiss tear",
+      "Gastro-oesophageal mucosal tear"
+    ],
+    "pages": [
+      120
+    ]
+  },
+  {
+    "id": "SVD008551",
+    "title": "Melena",
+    "aliases": [
+      "Black tarry stools",
+      "Tarry stool",
+      "Tarry stools",
+      "Black tarry stool",
+      "Black stools"
+    ],
+    "pages": [
+      120,
+      126,
+      176
+    ]
+  },
+  {
+    "id": "SVD009133",
+    "title": "Muscular Atrophy",
+    "aliases": [
+      "Muscle wasting",
+      "Reduced muscle bulk",
+      "Loss of muscle bulk"
+    ],
+    "pages": [
+      191
+    ]
+  },
+  {
+    "id": "SVD009170",
+    "title": "Nontuberculous Mycobacteria",
+    "aliases": [
+      "NTM",
+      "MOTT",
+      "Mycobacteria other than tuberculosis"
+    ],
+    "pages": [
+      206
+    ]
+  },
+  {
+    "id": "SVD009755",
+    "title": "Night Blindness",
+    "aliases": [
+      "Difficulty seeing at night"
+    ],
+    "pages": [
+      191
+    ]
+  },
+  {
+    "id": "SVD010292",
+    "title": "Paresthesia",
+    "aliases": [
+      "Paraesthesia",
+      "Pins and needles",
+      "Paraesthesiae"
+    ],
+    "pages": [
+      191
+    ]
+  },
+  {
+    "id": "SVD010580",
+    "title": "Peutz-Jeghers Syndrome",
+    "aliases": [
+      "PJS",
+      "Peutz Jeghers"
+    ],
+    "pages": [
+      189
+    ]
+  },
+  {
+    "id": "SVD011517",
+    "title": "Prothrombin Time",
+    "aliases": [
+      "PT blood test"
+    ],
+    "pages": [
+      154
+    ]
+  },
+  {
+    "id": "SVD012166",
+    "title": "Retinal Hemorrhage",
+    "aliases": [
+      "Retinal bleeding",
+      "Retinal haemorrhages"
+    ],
+    "pages": [
+      210
+    ]
+  },
+  {
+    "id": "SVD012213",
+    "title": "Rheumatic Fever",
+    "aliases": [
+      "ARF (rheumatic fever)"
+    ],
+    "pages": [
+      116
+    ]
+  },
+  {
+    "id": "SVD012778",
+    "title": "Short Bowel Syndrome",
+    "aliases": [
+      "SBS",
+      "Short gut syndrome"
+    ],
+    "pages": [
+      200
+    ]
+  },
+  {
+    "id": "SVD013117",
+    "title": "Spinal Cord Compression",
+    "aliases": [
+      "Cord compression"
+    ],
+    "pages": [
+      210
+    ]
+  },
+  {
+    "id": "SVD013297",
+    "title": "Streptococcus pyogenes",
+    "aliases": [
+      "Group A Streptococcus",
+      "Group A streptococci",
+      "GAS bacteria"
+    ],
+    "pages": [
+      116
+    ]
+  },
+  {
+    "id": "SVD013684",
+    "title": "Telangiectasis",
+    "aliases": [
+      "Facial telangiectasia",
+      "Facial telangiectases"
+    ],
+    "pages": [
+      199
+    ]
+  },
+  {
+    "id": "SVD014009",
+    "title": "Onychomycosis",
+    "aliases": [
+      "Fungal nail infection",
+      "Fungal infection of the nails"
+    ],
+    "pages": [
+      214
+    ]
+  },
+  {
+    "id": "SVD014126",
+    "title": "Toxoplasmosis, Ocular",
+    "aliases": [
+      "Toxoplasma retinochoroiditis",
+      "Toxoplasmic retinochoroiditis"
+    ],
+    "pages": [
+      210
+    ]
+  },
+  {
+    "id": "SVD014373",
+    "title": "Tuberculin",
+    "aliases": [
+      "PPD",
+      "Purified protein derivative"
+    ],
+    "pages": [
+      207
+    ]
+  },
+  {
+    "id": "SVD014385",
+    "title": "Tuberculosis, Gastrointestinal",
+    "aliases": [
+      "Intestinal tuberculosis",
+      "Intestinal TB",
+      "Gastrointestinal TB",
+      "Bowel tuberculosis",
+      "Gut TB"
+    ],
+    "pages": [
+      200
+    ]
+  },
+  {
+    "id": "SVD014395",
+    "title": "Peritonitis, Tuberculous",
+    "aliases": [
+      "Peritoneal tuberculosis",
+      "Peritoneal TB",
+      "Tuberculous peritonitis"
+    ],
+    "pages": [
+      201
+    ]
+  },
+  {
+    "id": "SVD014399",
+    "title": "Tuberculosis, Spinal",
+    "aliases": [
+      "Tuberculous spondylitis",
+      "Vertebral tuberculosis",
+      "Pott’s disease of the spine"
+    ],
+    "pages": [
+      210
+    ]
+  },
+  {
+    "id": "SVD014645",
+    "title": "Herpesvirus 3, Human",
+    "aliases": [
+      "VZV",
+      "Varicella-zoster virus",
+      "Varicella zoster",
+      "HHV-3"
+    ],
+    "pages": [
+      214
+    ]
+  },
+  {
+    "id": "SVD014660",
+    "title": "Vasoactive Intestinal Peptide",
+    "aliases": [
+      "VIP"
+    ],
+    "pages": [
+      199
+    ]
+  },
+  {
+    "id": "SVD015043",
+    "title": "Zollinger-Ellison Syndrome",
+    "aliases": [
+      "ZES",
+      "Zollinger Ellison"
+    ],
+    "pages": [
+      197
+    ]
+  },
+  {
+    "id": "SVD015153",
+    "title": "Blotting, Western",
+    "aliases": [
+      "Western blot",
+      "Western immunoblot"
+    ],
+    "pages": [
+      204
+    ]
+  },
+  {
+    "id": "SVD015215",
+    "title": "Zidovudine",
+    "aliases": [
+      "AZT",
+      "ZDV"
+    ],
+    "pages": [
+      220
+    ]
+  },
+  {
+    "id": "SVD015269",
+    "title": "Mycobacterium avium Complex",
+    "aliases": [
+      "MAC",
+      "M avium complex",
+      "Mycobacterium avium complex MAC"
+    ],
+    "pages": [
+      206
+    ]
+  },
+  {
+    "id": "SVD015270",
+    "title": "Mycobacterium avium-intracellulare Infection",
+    "aliases": [
+      "MAC infection",
+      "Mycobacterium avium complex infection"
+    ],
+    "pages": [
+      206
+    ]
+  },
+  {
+    "id": "SVD015431",
+    "title": "Weight Loss",
+    "aliases": [
+      "Unintentional weight loss",
+      "Unexplained weight loss",
+      "Losing weight without trying"
+    ],
+    "pages": [
+      106
+    ]
+  },
+  {
+    "id": "SVD015526",
+    "title": "AIDS Dementia Complex",
+    "aliases": [
+      "HIV-associated dementia",
+      "AIDS dementia"
+    ],
+    "pages": [
+      205
+    ]
+  },
+  {
+    "id": "SVD015704",
+    "title": "CD4 Antigens",
+    "aliases": [
+      "CD4"
+    ],
+    "pages": [
+      202
+    ]
+  },
+  {
+    "id": "SVD016049",
+    "title": "Didanosine",
+    "aliases": [
+      "ddI"
+    ],
+    "pages": [
+      210
+    ]
+  },
+  {
+    "id": "SVD016516",
+    "title": "CD4-CD8 Ratio",
+    "aliases": [
+      "CD4 to CD8 ratio",
+      "CD4 CD8 lymphocyte ratio"
+    ],
+    "pages": [
+      202
+    ]
+  },
+  {
+    "id": "SVD016558",
+    "title": "Hemostasis, Endoscopic",
+    "aliases": [
+      "Endoscopic bleeding control"
+    ],
+    "pages": [
+      126
+    ]
+  },
+  {
+    "id": "SVD016602",
+    "title": "Needlestick Injuries",
+    "aliases": [
+      "Needle-stick injury"
+    ],
+    "pages": [
+      203
+    ]
+  },
+  {
+    "id": "SVD016655",
+    "title": "HIV Core Protein p24",
+    "aliases": [
+      "p24",
+      "p24 antigen",
+      "HIV-1 p24 antigen"
+    ],
+    "pages": [
+      204
+    ]
+  },
+  {
+    "id": "SVD016781",
+    "title": "Toxoplasmosis, Cerebral",
+    "aliases": [
+      "Toxoplasma encephalitis",
+      "Toxoplasmic encephalitis",
+      "CNS toxoplasmosis",
+      "Brain toxoplasmosis"
+    ],
+    "pages": [
+      208
+    ]
+  },
+  {
+    "id": "SVD016785",
+    "title": "Cryptosporidium parvum",
+    "aliases": [
+      "C. parvum"
+    ],
+    "pages": [
+      212
+    ]
+  },
+  {
+    "id": "SVD016827",
+    "title": "CD8 Antigens",
+    "aliases": [
+      "CD8",
+      "CD8 marker"
+    ],
+    "pages": [
+      202
+    ]
+  },
+  {
+    "id": "SVD016881",
+    "title": "Microsporidiosis",
+    "aliases": [
+      "Intestinal microsporidiosis",
+      "Microsporidial diarrhoea"
+    ],
+    "pages": [
+      212
+    ]
+  },
+  {
+    "id": "SVD017219",
+    "title": "Gastric Outlet Obstruction",
+    "aliases": [
+      "GOO",
+      "Gastric outflow obstruction"
+    ],
+    "pages": [
+      126
+    ]
+  },
+  {
+    "id": "SVD017320",
+    "title": "HIV Protease Inhibitors",
+    "aliases": [
+      "HIV PI",
+      "HIV PIs",
+      "Antiretroviral protease inhibitors"
+    ],
+    "pages": [
+      221
+    ]
+  },
+  {
+    "id": "SVD017325",
+    "title": "Hepatitis B Vaccines",
+    "aliases": [
+      "Engerix-B",
+      "Heplisav-B",
+      "HBV vaccine"
+    ],
+    "pages": [
+      148
+    ]
+  },
+  {
+    "id": "SVD017548",
+    "title": "Echocardiography, Transesophageal",
+    "aliases": [
+      "TOE",
+      "TEE",
+      "Transoesophageal echo"
+    ],
+    "pages": [
+      109
+    ]
+  },
+  {
+    "id": "SVD017726",
+    "title": "Cytomegalovirus Retinitis",
+    "aliases": [
+      "CMV retinitis",
+      "CMV retinal infection"
+    ],
+    "pages": [
+      210
+    ]
+  },
+  {
+    "id": "SVD018761",
+    "title": "Multiple Endocrine Neoplasia Type 1",
+    "aliases": [
+      "MEN1",
+      "MEN 1",
+      "MEN type 1"
+    ],
+    "pages": [
+      197
+    ]
+  },
+  {
+    "id": "SVD018791",
+    "title": "CD4 Lymphocyte Count",
+    "aliases": [
+      "Absolute CD4 count",
+      "CD4 T cell count",
+      "Absolute CD4 lymphocyte count"
+    ],
+    "pages": [
+      204
+    ]
+  },
+  {
+    "id": "SVD018879",
+    "title": "Ventricular Premature Complexes",
+    "aliases": [
+      "Ventricular ectopic beats",
+      "Premature ventricular contractions",
+      "PVCs",
+      "Ventricular premature beat"
+    ],
+    "pages": [
+      113
+    ]
+  },
+  {
+    "id": "SVD018893",
+    "title": "Bronchoalveolar Lavage",
+    "aliases": [
+      "BAL",
+      "Bronchoalveolar wash"
+    ],
+    "pages": [
+      206
+    ]
+  },
+  {
+    "id": "SVD018937",
+    "title": "Hepatitis C Antibodies",
+    "aliases": [
+      "Anti-HCV",
+      "HCV antibody",
+      "Hepatitis C antibody test"
+    ],
+    "pages": [
+      130
+    ]
+  },
+  {
+    "id": "SVD018962",
+    "title": "Phlebotomy",
+    "aliases": [
+      "Therapeutic venesection",
+      "Therapeutic phlebotomy"
+    ],
+    "pages": [
+      163
+    ]
+  },
+  {
+    "id": "SVD019152",
+    "title": "Paracentesis",
+    "aliases": [
+      "Ascitic tap",
+      "Abdominal tap",
+      "Ascitic fluid aspiration",
+      "Ascites tap"
+    ],
+    "pages": [
+      123,
+      154
+    ]
+  },
+  {
+    "id": "SVD019168",
+    "title": "Portasystemic Shunt, Transjugular Intrahepatic",
+    "aliases": [
+      "Transjugular intrahepatic portosystemic stent shunt"
+    ],
+    "pages": [
+      123
+    ]
+  },
+  {
+    "id": "SVD019247",
+    "title": "HIV Wasting Syndrome",
+    "aliases": [
+      "HIV-associated wasting",
+      "AIDS-related wasting"
+    ],
+    "pages": [
+      205
+    ]
+  },
+  {
+    "id": "SVD019259",
+    "title": "Lamivudine",
+    "aliases": [
+      "3TC"
+    ],
+    "pages": [
+      221
+    ]
+  },
+  {
+    "id": "SVD019288",
+    "title": "Herpesvirus 8, Human",
+    "aliases": [
+      "HHV8",
+      "KSHV"
+    ],
+    "pages": [
+      215
+    ]
+  },
+  {
+    "id": "SVD019380",
+    "title": "Anti-HIV Agents",
+    "aliases": [
+      "Antiretroviral drugs",
+      "HIV drugs",
+      "ARVs"
+    ],
+    "pages": [
+      221
+    ]
+  },
+  {
+    "id": "SVD019429",
+    "title": "Integrase Inhibitors",
+    "aliases": [
+      "INSTI",
+      "INSTIs",
+      "HIV integrase inhibitors",
+      "Integrase strand transfer inhibitors",
+      "Integrase strand transfer inhibitor"
+    ],
+    "pages": [
+      221
+    ]
+  },
+  {
+    "id": "SVD019438",
+    "title": "Ritonavir",
+    "aliases": [
+      "RTV"
+    ],
+    "pages": [
+      220
+    ]
+  },
+  {
+    "id": "SVD019469",
+    "title": "Indinavir",
+    "aliases": [
+      "IDV"
+    ],
+    "pages": [
+      223
+    ]
+  },
+  {
+    "id": "SVD019562",
+    "title": "Viral Load",
+    "aliases": [
+      "HIV viral load",
+      "Plasma viral load"
+    ],
+    "pages": [
+      204
+    ]
+  },
+  {
+    "id": "SVD019698",
+    "title": "Hepatitis C, Chronic",
+    "aliases": [
+      "Chronic HCV infection",
+      "Chronic HCV"
+    ],
+    "pages": [
+      134
+    ]
+  },
+  {
+    "id": "SVD019713",
+    "title": "Receptors, CCR5",
+    "aliases": [
+      "CCR5",
+      "CCR5 co-receptor"
+    ],
+    "pages": [
+      202
+    ]
+  },
+  {
+    "id": "SVD019718",
+    "title": "Receptors, CXCR4",
+    "aliases": [
+      "CXCR4",
+      "CXCR4 co-receptor"
+    ],
+    "pages": [
+      202
+    ]
+  },
+  {
+    "id": "SVD019829",
+    "title": "Nevirapine",
+    "aliases": [
+      "NVP"
+    ],
+    "pages": [
+      222
+    ]
+  },
+  {
+    "id": "SVD020065",
+    "title": "Hepatopulmonary Syndrome",
+    "aliases": [
+      "HPS in liver disease"
+    ],
+    "pages": [
+      153
+    ]
+  },
+  {
+    "id": "SVD020795",
+    "title": "Photophobia",
+    "aliases": [
+      "Sensitivity to light"
+    ],
+    "pages": [
+      105
+    ]
+  },
+  {
+    "id": "SVD021862",
+    "title": "Enterocytozoon",
+    "aliases": [
+      "E. bieneusi"
+    ],
+    "pages": [
+      212
+    ]
+  },
+  {
+    "id": "SVD021865",
+    "title": "Isosporiasis",
+    "aliases": [
+      "Cystoisospora infection",
+      "Cystoisospora belli infection"
+    ],
+    "pages": [
+      212
+    ]
+  },
+  {
+    "id": "SVD034141",
+    "title": "Hypoalbuminemia",
+    "aliases": [
+      "Low serum albumin",
+      "Low blood albumin"
+    ],
+    "pages": [
+      122
+    ]
+  },
+  {
+    "id": "SVD045602",
+    "title": "Steatorrhea",
+    "aliases": [
+      "Steatorrhoea",
+      "Fatty stools",
+      "Greasy stools",
+      "Oily stools"
+    ],
+    "pages": [
+      190
+    ]
+  },
+  {
+    "id": "SVD051517",
+    "title": "Digital Rectal Examination",
+    "aliases": [
+      "Per rectal examination",
+      "Digital examination of the rectum"
+    ],
+    "pages": [
+      177
+    ]
+  },
+  {
+    "id": "SVD053159",
+    "title": "Dysuria",
+    "aliases": [
+      "Painful micturition",
+      "Pain on urination",
+      "Burning urination"
+    ],
+    "pages": [
+      177
+    ]
+  },
+  {
+    "id": "SVD053379",
+    "title": "Chromogranin A",
+    "aliases": [
+      "CgA"
+    ],
+    "pages": [
+      199
+    ]
+  },
+  {
+    "id": "SVD054019",
+    "title": "Immune Reconstitution Inflammatory Syndrome",
+    "aliases": [
+      "IRIS",
+      "Immune restoration inflammatory syndrome"
+    ],
+    "pages": [
+      217
+    ]
+  },
+  {
+    "id": "SVD055985",
+    "title": "Latent Tuberculosis",
+    "aliases": [
+      "Latent TB",
+      "Latent TB infection",
+      "TB infection without active disease"
+    ],
+    "pages": [
+      218
+    ]
+  },
+  {
+    "id": "SVD056486",
+    "title": "Chemical and Drug Induced Liver Injury",
+    "aliases": [
+      "DILI",
+      "Drug-induced liver injury",
+      "Drug-induced hepatotoxicity",
+      "Drug-related liver toxicity"
+    ],
+    "pages": [
+      151,
+      213
+    ]
+  },
+  {
+    "id": "SVD061466",
+    "title": "Lopinavir",
+    "aliases": [
+      "LPV"
+    ],
+    "pages": [
+      220
+    ]
+  },
+  {
+    "id": "SVD065006",
+    "title": "Papanicolaou Test",
+    "aliases": [
+      "Cervical cytology"
+    ],
+    "pages": [
+      216
+    ]
+  },
+  {
+    "id": "SVD065290",
+    "title": "Acute-On-Chronic Liver Failure",
+    "aliases": [
+      "ACLF",
+      "Acute on chronic hepatic failure"
+    ],
+    "pages": [
+      151
+    ]
+  },
+  {
+    "id": "SVDX-abdominal-tuberculosis",
+    "title": "Abdominal tuberculosis",
+    "aliases": [
+      "Abdominal TB"
+    ],
+    "pages": [
+      201
+    ],
+    "group": "clinical",
+    "meaning": "Tuberculosis involving structures within the abdomen, including the bowel, peritoneum, lymph nodes or solid organs.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5583525/"
+  },
+  {
+    "id": "SVDX-acid-fast-bacilli",
+    "title": "Acid-fast bacilli",
+    "aliases": [
+      "AFB",
+      "Acid fast rods"
+    ],
+    "pages": [
+      201
+    ],
+    "group": "microbes",
+    "meaning": "Rod-shaped bacteria that retain a special stain after exposure to acid-alcohol. A positive smear can indicate mycobacteria without identifying the exact species.",
+    "url": "https://www.msdmanuals.com/professional/infectious-diseases/mycobacteria/tuberculosis-tb"
+  },
+  {
+    "id": "SVDX-acute-severe-ulcerative-colitis",
+    "title": "Acute severe ulcerative colitis",
+    "aliases": [
+      "ASUC",
+      "Acute severe colitis"
+    ],
+    "pages": [
+      180
+    ],
+    "group": "clinical",
+    "meaning": "A severe flare of ulcerative colitis with frequent bloody stools and systemic illness, such as fever, tachycardia, anaemia or raised inflammatory markers.",
+    "url": "https://gut.bmj.com/content/74/Suppl_2/s1"
+  },
+  {
+    "id": "SVDX-advanced-hiv-disease",
+    "title": "Advanced HIV disease",
+    "aliases": [
+      "Advanced HIV infection",
+      "Advanced HIV"
+    ],
+    "pages": [
+      205
+    ],
+    "group": "clinical",
+    "meaning": "In adults or adolescents, HIV infection with a CD4 count below 200 cells per cubic millimetre or a WHO stage 3 or 4 condition.",
+    "url": "https://www.who.int/teams/global-hiv-hepatitis-and-stis-programmes/hiv/treatment/advanced-hiv-disease/"
+  },
+  {
+    "id": "SVDX-african-iron-overload",
+    "title": "African iron overload",
+    "aliases": [
+      "Bantu siderosis",
+      "African dietary iron overload"
+    ],
+    "pages": [
+      162
+    ],
+    "group": "clinical",
+    "meaning": "Iron accumulation affecting the liver and other organs, historically associated with high dietary iron exposure and variable inherited susceptibility in some African populations.",
+    "url": "https://medlineplus.gov/genetics/condition/african-iron-overload/"
+  },
+  {
+    "id": "SVDX-altered-mental-status",
+    "title": "Altered mental status",
+    "aliases": [
+      "Altered sensorium",
+      "Change in mental status",
+      "Altered level of awareness"
+    ],
+    "pages": [
+      105,
+      208
+    ],
+    "group": "signs",
+    "meaning": "A change from usual alertness, attention, thinking or behaviour. It can range from new confusion to reduced responsiveness.",
+    "url": "https://my.clevelandclinic.org/health/diseases/23159-altered-mental-status-ams"
+  },
+  {
+    "id": "SVDX-alveolar-arterial-oxygen-gradient",
+    "title": "Alveolar–arterial oxygen gradient",
+    "aliases": [
+      "A-a gradient",
+      "A-a oxygen gradient",
+      "Alveolar arterial gradient",
+      "A-a O2 gradient"
+    ],
+    "pages": [
+      206
+    ],
+    "group": "tests",
+    "meaning": "The difference between estimated alveolar and measured arterial oxygen partial pressures. A widened difference suggests impaired gas exchange.",
+    "url": "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-opportunistic-infections/pneumocystis"
+  },
+  {
+    "id": "SVDX-ambrisentan",
+    "title": "Ambrisentan",
+    "aliases": [
+      "Letairis",
+      "Volibris"
+    ],
+    "pages": [
+      157
+    ],
+    "group": "medicines",
+    "meaning": "A selective endothelin type A receptor antagonist that reduces vasoconstriction in pulmonary arterial hypertension.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10110735/"
+  },
+  {
+    "id": "SVDX-amoeboma",
+    "title": "Amoeboma",
+    "aliases": [
+      "Ameboma",
+      "Amoebic granuloma",
+      "Amebic granuloma"
+    ],
+    "pages": [
+      201
+    ],
+    "group": "clinical",
+    "meaning": "A mass of inflamed tissue produced by invasive Entamoeba histolytica infection, often near the caecum. It can resemble colon cancer.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5846219/"
+  },
+  {
+    "id": "SVDX-amsterdam-criteria",
+    "title": "Amsterdam criteria",
+    "aliases": [
+      "Modified Amsterdam criteria",
+      "Amsterdam I criteria",
+      "Amsterdam II criteria"
+    ],
+    "pages": [
+      187
+    ],
+    "group": "tests",
+    "meaning": "Family history criteria used to identify families that may have Lynch syndrome. They consider the number and relationships of affected relatives, generations involved and age at diagnosis.",
+    "url": "https://www.cancer.gov/types/colorectal/hp/colorectal-genetics-pdq"
+  },
+  {
+    "id": "SVDX-anal-fistula",
+    "title": "Anal fistula",
+    "aliases": [
+      "Anorectal fistula",
+      "Fistula in ano",
+      "Perianal fistula"
+    ],
+    "pages": [
+      182
+    ],
+    "group": "clinical",
+    "meaning": "An abnormal channel usually connecting the anal canal to nearby skin. Persistent drainage or recurrent perianal abscesses may be clues.",
+    "url": "https://www.msdmanuals.com/professional/gastrointestinal-disorders/anorectal-disorders/anorectal-fistula"
+  },
+  {
+    "id": "SVDX-anti-dnase-b-test",
+    "title": "Anti-DNase B test",
+    "aliases": [
+      "Anti DNase B",
+      "Antideoxyribonuclease B titre"
+    ],
+    "pages": [
+      116
+    ],
+    "group": "tests",
+    "meaning": "A blood test for antibodies to a streptococcal enzyme. An elevated or rising titre can support evidence of a recent group A streptococcal infection.",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK606315/"
+  },
+  {
+    "id": "SVDX-anti-drug-antibodies",
+    "title": "Anti-drug antibodies",
+    "aliases": [
+      "Antidrug antibodies",
+      "Anti-biologic antibodies"
+    ],
+    "pages": [
+      179
+    ],
+    "group": "tests",
+    "meaning": "Antibodies directed against a medicine, particularly a biological agent. They may reduce its activity or speed its removal from the body.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5784568/"
+  },
+  {
+    "id": "SVDX-anti-liver-cytosol-type-1-antibody",
+    "title": "Anti-liver cytosol type 1 antibody",
+    "aliases": [
+      "Anti-LC1",
+      "LC1 antibody"
+    ],
+    "pages": [
+      165
+    ],
+    "group": "tests",
+    "meaning": "An autoantibody associated with type 2 autoimmune hepatitis. It can occur alongside anti-LKM1 or occasionally be the only detectable marker.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12421125/"
+  },
+  {
+    "id": "SVDX-anti-liver-kidney-microsomal-antibody-type-1",
+    "title": "Anti-liver kidney microsomal antibody type 1",
+    "aliases": [
+      "Anti-LKM1",
+      "Anti-LKM-1",
+      "LKM1 antibody",
+      "Liver kidney microsome type 1 antibody"
+    ],
+    "pages": [
+      164
+    ],
+    "group": "tests",
+    "meaning": "An autoantibody against the enzyme CYP2D6. It is characteristic of type 2 autoimmune hepatitis but can also appear in chronic hepatitis C.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12421125/"
+  },
+  {
+    "id": "SVDX-anti-saccharomyces-cerevisiae-antibodies",
+    "title": "Anti-Saccharomyces cerevisiae antibodies",
+    "aliases": [
+      "ASCA",
+      "Anti Saccharomyces antibodies"
+    ],
+    "pages": [
+      168
+    ],
+    "group": "tests",
+    "meaning": "Antibodies that recognise components of the yeast Saccharomyces cerevisiae. They may be detected in Crohn disease and in some other inflammatory conditions.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1808737/"
+  },
+  {
+    "id": "SVDX-anti-smooth-muscle-antibody",
+    "title": "Anti-smooth muscle antibody",
+    "aliases": [
+      "ASMA",
+      "Smooth muscle antibody",
+      "SMA antibody"
+    ],
+    "pages": [
+      164
+    ],
+    "group": "tests",
+    "meaning": "An autoantibody directed against components of smooth muscle. It can support a diagnosis of type 1 autoimmune hepatitis in an appropriate clinical setting.",
+    "url": "https://www.aasld.org/liver-fellow-network/core-series/back-basics/back-basics-ana-lyzing-autoimmune-hepatitis"
+  },
+  {
+    "id": "SVDX-anti-soluble-liver-antigen-antibody",
+    "title": "Anti-soluble liver antigen antibody",
+    "aliases": [
+      "Anti-SLA",
+      "Anti-SLA/LP",
+      "SLA LP antibody",
+      "Soluble liver antigen liver pancreas antibody"
+    ],
+    "pages": [
+      164
+    ],
+    "group": "tests",
+    "meaning": "A highly specific marker of autoimmune hepatitis that can be present when conventional antinuclear and smooth muscle antibody tests are negative.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12421125/"
+  },
+  {
+    "id": "SVDX-antimitochondrial-antibody",
+    "title": "Antimitochondrial antibody",
+    "aliases": [
+      "AMA",
+      "Anti-mitochondrial antibodies",
+      "Antimitochondrial antibodies"
+    ],
+    "pages": [
+      167
+    ],
+    "group": "tests",
+    "meaning": "An autoantibody directed against mitochondrial proteins. In someone with cholestatic liver tests it strongly supports primary biliary cholangitis.",
+    "url": "https://www.aasld.org/practice-guidelines/primary-biliary-cholangitis"
+  },
+  {
+    "id": "SVDX-aortoduodenal-fistula",
+    "title": "Aortoduodenal fistula",
+    "aliases": [
+      "Aorto-duodenal fistula"
+    ],
+    "pages": [
+      120
+    ],
+    "group": "clinical",
+    "meaning": "A type of aortoenteric fistula in which the aorta communicates directly with the duodenum.",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK567729/"
+  },
+  {
+    "id": "SVDX-aortoenteric-fistula",
+    "title": "Aortoenteric fistula",
+    "aliases": [
+      "Aorto-enteric fistula"
+    ],
+    "pages": [
+      120
+    ],
+    "group": "clinical",
+    "meaning": "An abnormal connection between the aorta and the gut, often involving the duodenum. A small initial gastrointestinal bleed can precede major haemorrhage.",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK567729/"
+  },
+  {
+    "id": "SVDX-apc-gene",
+    "title": "APC gene",
+    "aliases": [
+      "Adenomatous polyposis coli gene",
+      "APC tumour suppressor gene"
+    ],
+    "pages": [
+      187
+    ],
+    "group": "genetics",
+    "meaning": "A tumour suppressor gene involved in controlling cell growth. Inherited pathogenic variants cause familial adenomatous polyposis.",
+    "url": "https://www.cancer.gov/types/colorectal/hp/colorectal-genetics-pdq"
+  },
+  {
+    "id": "SVDX-arterial-phase-hyperenhancement",
+    "title": "Arterial phase hyperenhancement",
+    "aliases": [
+      "APHE",
+      "Arterial hyperenhancement"
+    ],
+    "pages": [
+      171
+    ],
+    "group": "signs",
+    "meaning": "A liver imaging finding in which a lesion enhances more than the surrounding liver during the arterial phase after intravenous contrast.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4263770/"
+  },
+  {
+    "id": "SVDX-asunaprevir",
+    "title": "Asunaprevir",
+    "aliases": [],
+    "pages": [
+      132
+    ],
+    "group": "medicines",
+    "meaning": "An antiviral that blocks the hepatitis C NS3/4A protease and disrupts processing of viral proteins.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6166104/"
+  },
+  {
+    "id": "SVDX-atp7b-gene",
+    "title": "ATP7B gene",
+    "aliases": [
+      "ATP7B",
+      "Wilson disease gene"
+    ],
+    "pages": [
+      163
+    ],
+    "group": "genetics",
+    "meaning": "A gene encoding a copper-transporting protein that helps hepatocytes excrete excess copper into bile. Pathogenic variants in both copies cause Wilson disease.",
+    "url": "https://medlineplus.gov/genetics/gene/atp7b/"
+  },
+  {
+    "id": "SVDX-barcelona-clinic-liver-cancer-staging",
+    "title": "Barcelona Clinic Liver Cancer staging",
+    "aliases": [
+      "BCLC",
+      "BCLC staging",
+      "Barcelona classification"
+    ],
+    "pages": [
+      171
+    ],
+    "group": "tests",
+    "meaning": "A system that classifies hepatocellular carcinoma using tumour burden, liver function and performance status to estimate prognosis and inform treatment planning.",
+    "url": "https://www.aasld.org/liver-fellow-network/core-series/why-series/why-does-treatment-hepatocellular-carcinoma-require"
+  },
+  {
+    "id": "SVDX-bile-acid-diarrhea",
+    "title": "Bile acid diarrhoea",
+    "aliases": [
+      "Bile salt diarrhoea",
+      "Bile acid malabsorption",
+      "Bile salt malabsorption",
+      "Bile acid-induced diarrhoea"
+    ],
+    "pages": [
+      200
+    ],
+    "group": "clinical",
+    "meaning": "Excess bile acids entering the colon stimulate water and electrolyte secretion, causing watery stools and urgency. Causes include impaired ileal reabsorption and excessive bile acid production.",
+    "url": "https://gut.bmj.com/content/67/8/1380"
+  },
+  {
+    "id": "SVDX-bile-acid-sequestrants",
+    "title": "Bile acid sequestrants",
+    "aliases": [
+      "Bile acid binders",
+      "Bile salt binders",
+      "Bile acid sequestrant"
+    ],
+    "pages": [
+      200
+    ],
+    "group": "medicines",
+    "meaning": "Medicines such as cholestyramine and colesevelam bind bile acids in the intestine and reduce their reabsorption.",
+    "url": "https://medlineplus.gov/ency/patientinstructions/000787.htm"
+  },
+  {
+    "id": "SVDX-biliary-papillary-stenosis",
+    "title": "Biliary papillary stenosis",
+    "aliases": [
+      "Papillary stenosis",
+      "Stenosis of the major duodenal papilla"
+    ],
+    "pages": [
+      211
+    ],
+    "group": "clinical",
+    "meaning": "Narrowing at the point where bile drains into the duodenum. It can obstruct bile flow and cause upper abdominal pain.",
+    "url": "https://www.msdmanuals.com/professional/hepatic-and-biliary-disorders/gallbladder-and-bile-duct-disorders/hiv-related-cholangiopathy"
+  },
+  {
+    "id": "SVDX-bleeding-gums",
+    "title": "Bleeding gums",
+    "aliases": [
+      "Gingival bleeding",
+      "Gingival haemorrhage",
+      "Gum bleeding"
+    ],
+    "pages": [
+      191
+    ],
+    "group": "signs",
+    "meaning": "Bleeding from the tissue around the teeth. Gum inflammation is common, but clotting problems and nutritional deficiencies can also cause it.",
+    "url": "https://medlineplus.gov/ency/article/003062.htm"
+  },
+  {
+    "id": "SVDX-blood-culture-negative-endocarditis",
+    "title": "Blood culture-negative endocarditis",
+    "aliases": [
+      "Culture-negative endocarditis",
+      "Culture-negative IE",
+      "BCNE"
+    ],
+    "pages": [
+      108
+    ],
+    "group": "clinical",
+    "meaning": "Infective endocarditis in which routine blood cultures fail to identify the cause. Previous antibiotics and organisms that grow poorly in routine cultures are possible explanations.",
+    "url": "https://www.msdmanuals.com/professional/cardiovascular-disorders/endocarditis/infective-endocarditis"
+  },
+  {
+    "id": "SVDX-bone-pain",
+    "title": "Bone pain",
+    "aliases": [
+      "Pain in the bones",
+      "Bone tenderness"
+    ],
+    "pages": [
+      191
+    ],
+    "group": "signs",
+    "meaning": "Pain or tenderness arising in a bone. Causes range from injury and metabolic bone disease to infection and malignancy.",
+    "url": "https://medlineplus.gov/ency/article/003180.htm"
+  },
+  {
+    "id": "SVDX-bowel-sounds",
+    "title": "Bowel sounds",
+    "aliases": [
+      "Abdominal sounds",
+      "Intestinal sounds"
+    ],
+    "pages": [
+      122
+    ],
+    "group": "signs",
+    "meaning": "Sounds produced by movement of gas and fluid through the gut, heard when listening over the abdomen.",
+    "url": "https://medlineplus.gov/ency/article/003137.htm"
+  },
+  {
+    "id": "SVDX-cabotegravir-and-rilpivirine",
+    "title": "Cabotegravir and rilpivirine",
+    "aliases": [
+      "Cabenuva",
+      "CAB RPV",
+      "Cabotegravir rilpivirine"
+    ],
+    "pages": [
+      221
+    ],
+    "group": "medicines",
+    "meaning": "A long-acting injectable HIV regimen pairing an integrase inhibitor and a non-nucleoside reverse transcriptase inhibitor.",
+    "url": "https://hivinfo.nih.gov/understanding-hiv/fact-sheets/fda-approved-hiv-medicines"
+  },
+  {
+    "id": "SVDX-carbohydrate-antigen-19-9",
+    "title": "Carbohydrate antigen 19-9",
+    "aliases": [
+      "CA 19-9",
+      "CA19-9",
+      "CA199",
+      "Cancer antigen 19-9"
+    ],
+    "pages": [
+      169
+    ],
+    "group": "tests",
+    "meaning": "A blood tumour marker used in assessment and follow-up of some pancreatic and biliary cancers. Benign biliary obstruction can also increase it.",
+    "url": "https://medlineplus.gov/lab-tests/ca-19-9-blood-test-pancreatic-cancer/"
+  },
+  {
+    "id": "SVDX-caseating-granuloma",
+    "title": "Caseating granuloma",
+    "aliases": [
+      "Caseous granuloma",
+      "Granuloma with caseous necrosis"
+    ],
+    "pages": [
+      201
+    ],
+    "group": "signs",
+    "meaning": "A collection of inflammatory cells surrounding a centre of cheese-like necrosis. This finding supports tuberculosis in the appropriate clinical setting.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10354965/"
+  },
+  {
+    "id": "SVDX-ccr5-antagonists",
+    "title": "CCR5 antagonists",
+    "aliases": [
+      "CCR5 antagonist",
+      "CCR5 co-receptor antagonists",
+      "CCR5 blockers"
+    ],
+    "pages": [
+      224
+    ],
+    "group": "medicines",
+    "meaning": "HIV entry inhibitors that block the CCR5 co-receptor on host cells. They act against viruses that use CCR5 for entry.",
+    "url": "https://hivinfo.nih.gov/understanding-hiv/fact-sheets/fda-approved-hiv-medicines"
+  },
+  {
+    "id": "SVDX-ccr5-delta-32-deletion",
+    "title": "CCR5 delta 32 deletion",
+    "aliases": [
+      "CCR5 delta 32",
+      "CCR5-delta32",
+      "CCR5 Δ32 mutation"
+    ],
+    "pages": [
+      202
+    ],
+    "group": "signs",
+    "meaning": "A deletion of 32 DNA bases in the CCR5 gene. Two copies greatly reduce susceptibility to HIV strains that depend on this receptor for entry.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1592103/"
+  },
+  {
+    "id": "SVDX-cd4-percentage",
+    "title": "CD4 percentage",
+    "aliases": [
+      "CD4 lymphocyte percentage",
+      "CD4 T cell percentage",
+      "CD4 percent"
+    ],
+    "pages": [
+      204
+    ],
+    "group": "tests",
+    "meaning": "The proportion of all lymphocytes in a blood sample that are CD4 T cells.",
+    "url": "https://clinicalinfo.hiv.gov/en/glossary/cd4-percentage"
+  },
+  {
+    "id": "SVDX-cd4-t-lymphocyte",
+    "title": "CD4 T lymphocyte",
+    "aliases": [
+      "CD4 cell",
+      "CD4 cells",
+      "CD4 T cell",
+      "Helper T cell",
+      "T helper lymphocyte"
+    ],
+    "pages": [
+      202
+    ],
+    "group": "signs",
+    "meaning": "A white blood cell that coordinates immune responses. HIV infects these cells, and their depletion impairs defence against infection.",
+    "url": "https://clinicalinfo.hiv.gov/en/glossary/cd4-t-lymphocyte"
+  },
+  {
+    "id": "SVDX-cd8-t-lymphocyte",
+    "title": "CD8 T lymphocyte",
+    "aliases": [
+      "CD8 cell",
+      "CD8 cells",
+      "CD8 T cell",
+      "Cytotoxic T lymphocyte",
+      "Killer T cell"
+    ],
+    "pages": [
+      202
+    ],
+    "group": "signs",
+    "meaning": "A T cell bearing CD8. Many recognise and kill infected cells displaying foreign antigens.",
+    "url": "https://clinicalinfo.hiv.gov/en/glossary/cd8-t-lymphocyte"
+  },
+  {
+    "id": "SVDX-cerebral-cryptococcoma",
+    "title": "Cerebral cryptococcoma",
+    "aliases": [
+      "Cryptococcoma",
+      "Brain cryptococcoma",
+      "Intracranial cryptococcoma"
+    ],
+    "pages": [
+      208
+    ],
+    "group": "clinical",
+    "meaning": "A localised mass in the brain caused by Cryptococcus infection. It may produce seizures or focal neurological deficits.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11526416/"
+  },
+  {
+    "id": "SVDX-cervical-cotesting",
+    "title": "Cervical cotesting",
+    "aliases": [
+      "HPV and Pap cotesting",
+      "Cervical co-testing",
+      "HPV cotesting",
+      "Pap smear and HPV test"
+    ],
+    "pages": [
+      216
+    ],
+    "group": "tests",
+    "meaning": "Cervical screening using high-risk human papillomavirus testing together with cytological examination of cervical cells.",
+    "url": "https://www.cancer.gov/types/cervical/screening"
+  },
+  {
+    "id": "SVDX-cervical-ectropion",
+    "title": "Cervical ectropion",
+    "aliases": [
+      "Cervical ectopy",
+      "Ectopy of the cervix"
+    ],
+    "pages": [
+      203
+    ],
+    "group": "clinical",
+    "meaning": "Exposure of glandular cells from the cervical canal on the outer cervix. This common benign finding may cause discharge or contact bleeding.",
+    "url": "https://my.clevelandclinic.org/health/diseases/23053-cervical-ectropion"
+  },
+  {
+    "id": "SVDX-child-pugh-score",
+    "title": "Child–Pugh score",
+    "aliases": [
+      "Child Turcotte Pugh classification",
+      "Child Pugh classification",
+      "Child Pugh class",
+      "CTP score"
+    ],
+    "pages": [
+      159
+    ],
+    "group": "tests",
+    "meaning": "A score of cirrhosis severity based on bilirubin, albumin, clotting time or INR, ascites and encephalopathy. It groups patients into classes A, B and C.",
+    "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK385216/?report=reader"
+  },
+  {
+    "id": "SVDX-choroidal-tubercles",
+    "title": "Choroidal tubercles",
+    "aliases": [
+      "Choroidal tubercle",
+      "Tuberculous choroidal nodules"
+    ],
+    "pages": [
+      192
+    ],
+    "group": "signs",
+    "meaning": "Small, pale collections of inflammatory cells in the choroid of the eye that can occur when tuberculosis spreads through the bloodstream.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5113911/"
+  },
+  {
+    "id": "SVDX-chronic-diarrhea",
+    "title": "Chronic diarrhoea",
+    "aliases": [
+      "Chronic loose stools",
+      "Chronic loose motions"
+    ],
+    "pages": [
+      190
+    ],
+    "group": "clinical",
+    "meaning": "Loose or watery stools persisting for more than four weeks. Causes include impaired absorption, inflammation, altered secretion and disorders of gut function.",
+    "url": "https://gut.bmj.com/content/67/8/1380"
+  },
+  {
+    "id": "SVDX-cirrhotic-cardiomyopathy",
+    "title": "Cirrhotic cardiomyopathy",
+    "aliases": [
+      "Cardiomyopathy of cirrhosis"
+    ],
+    "pages": [
+      154
+    ],
+    "group": "clinical",
+    "meaning": "Impaired cardiac contraction or relaxation associated with cirrhosis in the absence of another primary heart disease. Abnormal function may be most apparent during stress.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4631957/"
+  },
+  {
+    "id": "SVDX-clinically-significant-portal-hypertension",
+    "title": "Clinically significant portal hypertension",
+    "aliases": [
+      "CSPH"
+    ],
+    "pages": [
+      127
+    ],
+    "group": "clinical",
+    "meaning": "The degree of portal hypertension associated with a substantially increased risk of decompensation. In cirrhosis it is defined haemodynamically by an HVPG of at least 10 mmHg.",
+    "url": "https://www.aasld.org/liver-fellow-network/core-series/back-basics/back-basics-outpatient-management-cirrhosis"
+  },
+  {
+    "id": "SVDX-cmv-polyradiculopathy",
+    "title": "CMV polyradiculopathy",
+    "aliases": [
+      "CMV polyradiculitis",
+      "CMV polyradiculomyelopathy",
+      "Cytomegalovirus polyradiculopathy",
+      "CMV radiculitis"
+    ],
+    "pages": [
+      210
+    ],
+    "group": "clinical",
+    "meaning": "Injury to multiple spinal nerve roots from cytomegalovirus infection. Pain, rapidly progressive leg weakness and bladder or bowel dysfunction can occur.",
+    "url": "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-opportunistic-infections/cytomegalovirus"
+  },
+  {
+    "id": "SVDX-coffee-ground-emesis",
+    "title": "Coffee-ground emesis",
+    "aliases": [
+      "Coffee ground vomiting",
+      "Coffee ground vomitus"
+    ],
+    "pages": [
+      120,
+      126
+    ],
+    "group": "signs",
+    "meaning": "Vomited material that looks like dark brown granules because gastric acid has altered blood in the stomach.",
+    "url": "https://www.msdmanuals.com/professional/gastrointestinal-disorders/gastrointestinal-bleeding/overview-of-gastrointestinal-bleeding"
+  },
+  {
+    "id": "SVDX-colonic-thumbprinting",
+    "title": "Colonic thumbprinting",
+    "aliases": [
+      "Thumbprinting",
+      "Thumbprint sign of the colon"
+    ],
+    "pages": [
+      178
+    ],
+    "group": "signs",
+    "meaning": "Rounded impressions project into the bowel lumen on imaging because the bowel wall is swollen. This can occur with severe colitis.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4124269/"
+  },
+  {
+    "id": "SVDX-compensated-cirrhosis",
+    "title": "Compensated cirrhosis",
+    "aliases": [
+      "Compensated liver cirrhosis"
+    ],
+    "pages": [
+      154
+    ],
+    "group": "clinical",
+    "meaning": "Cirrhosis in which the patient has yet to develop a major complication such as ascites, variceal bleeding or overt hepatic encephalopathy.",
+    "url": "https://www.aasld.org/liver-fellow-network/core-series/back-basics/back-basics-outpatient-management-cirrhosis"
+  },
+  {
+    "id": "SVDX-congenital-atransferrinemia",
+    "title": "Congenital atransferrinaemia",
+    "aliases": [
+      "Atransferrinaemia",
+      "Hereditary atransferrinaemia"
+    ],
+    "pages": [
+      162
+    ],
+    "group": "clinical",
+    "meaning": "A rare inherited deficiency of transferrin that impairs iron delivery to red cell precursors while allowing iron accumulation in other tissues.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7063521/"
+  },
+  {
+    "id": "SVDX-conivaptan",
+    "title": "Conivaptan",
+    "aliases": [
+      "Vaprisol"
+    ],
+    "pages": [
+      155
+    ],
+    "group": "medicines",
+    "meaning": "An intravenous vasopressin receptor antagonist that increases the excretion of water relative to electrolytes.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2802125/"
+  },
+  {
+    "id": "SVDX-contrast-washout-in-liver-imaging",
+    "title": "Contrast washout in liver imaging",
+    "aliases": [
+      "Portal venous washout",
+      "Delayed phase washout"
+    ],
+    "pages": [
+      171
+    ],
+    "group": "signs",
+    "meaning": "A relative decrease in a lesion’s enhancement compared with surrounding liver on later contrast images. It helps characterise suspected hepatocellular carcinoma.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4263770/"
+  },
+  {
+    "id": "SVDX-cotton-wool-spots",
+    "title": "Cotton wool spots",
+    "aliases": [
+      "Cotton-wool spot",
+      "Retinal cotton wool spots",
+      "Soft retinal exudates"
+    ],
+    "pages": [
+      210
+    ],
+    "group": "signs",
+    "meaning": "Fluffy white patches in the retinal nerve fibre layer caused by interruption of axonal transport, often due to local ischaemia.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1378132/"
+  },
+  {
+    "id": "SVDX-courvoisiers-sign",
+    "title": "Courvoisier’s sign",
+    "aliases": [
+      "Courvoisier sign",
+      "Courvoisier’s law",
+      "Courvoisier law"
+    ],
+    "pages": [
+      174
+    ],
+    "group": "signs",
+    "meaning": "A palpable, usually painless enlarged gallbladder in a patient with jaundice. It raises suspicion of distal biliary obstruction from malignancy but has exceptions.",
+    "url": "https://ncbi.nlm.nih.gov/sites/books/NBK518996/"
+  },
+  {
+    "id": "SVDX-crohns-colitis",
+    "title": "Crohn’s colitis",
+    "aliases": [
+      "Crohn colitis",
+      "Colonic Crohn’s disease"
+    ],
+    "pages": [
+      183
+    ],
+    "group": "clinical",
+    "meaning": "Crohn’s disease affecting the colon. Patchy inflammation and perianal disease can help distinguish it from ulcerative colitis.",
+    "url": "https://gut.bmj.com/content/74/Suppl_2/s1"
+  },
+  {
+    "id": "SVDX-cruveilhier-baumgarten-syndrome",
+    "title": "Cruveilhier–Baumgarten syndrome",
+    "aliases": [
+      "Cruveilhier Baumgarten venous hum"
+    ],
+    "pages": [
+      128
+    ],
+    "group": "clinical",
+    "meaning": "An enlarged umbilical or paraumbilical collateral vein in portal hypertension that produces a continuous venous hum over the abdomen.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3068787/"
+  },
+  {
+    "id": "SVDX-crypt-hyperplasia",
+    "title": "Crypt hyperplasia",
+    "aliases": [
+      "Intestinal crypt hyperplasia",
+      "Elongated crypts"
+    ],
+    "pages": [
+      194
+    ],
+    "group": "signs",
+    "meaning": "The intestinal glands between villi become longer as cells proliferate. This can accompany villous injury in coeliac disease.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7931573/"
+  },
+  {
+    "id": "SVDX-cryptococcal-antigen-test",
+    "title": "Cryptococcal antigen test",
+    "aliases": [
+      "CrAg",
+      "CrAg test",
+      "Cryptococcal antigen",
+      "Serum cryptococcal antigen",
+      "CSF cryptococcal antigen"
+    ],
+    "pages": [
+      204
+    ],
+    "group": "tests",
+    "meaning": "An assay that detects material from the capsule of Cryptococcus in blood or cerebrospinal fluid. It helps identify cryptococcal infection.",
+    "url": "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-opportunistic-infections/cryptococcosis"
+  },
+  {
+    "id": "SVDX-cryptosporidium-hominis",
+    "title": "Cryptosporidium hominis",
+    "aliases": [
+      "C. hominis"
+    ],
+    "pages": [
+      212
+    ],
+    "group": "microbes",
+    "meaning": "A protozoan parasite that mainly infects humans and can cause waterborne outbreaks of watery diarrhoea.",
+    "url": "https://wwwnc.cdc.gov/eid/article/20/4/12-1415_article"
+  },
+  {
+    "id": "SVDX-ct-enterography",
+    "title": "CT enterography",
+    "aliases": [
+      "Computed tomography enterography"
+    ],
+    "pages": [
+      193
+    ],
+    "group": "tests",
+    "meaning": "A CT scan after drinking contrast that distends the small bowel, allowing assessment of its wall and surrounding tissues.",
+    "url": "https://www.radiologyinfo.org/en/info/ctenterography"
+  },
+  {
+    "id": "SVDX-cyanotic-congenital-heart-disease",
+    "title": "Cyanotic congenital heart disease",
+    "aliases": [
+      "Cyanotic heart defect",
+      "Cyanotic congenital cardiac disease"
+    ],
+    "pages": [
+      110
+    ],
+    "group": "clinical",
+    "meaning": "A structural heart defect present at birth that allows poorly oxygenated blood to reach the body, potentially producing blue discolouration of the lips or skin.",
+    "url": "https://www.msdmanuals.com/professional/pediatrics/congenital-cardiovascular-anomalies/overview-of-congenital-cardiovascular-anomalies?media=print"
+  },
+  {
+    "id": "SVDX-cystoisospora-belli",
+    "title": "Cystoisospora belli",
+    "aliases": [
+      "Isospora belli",
+      "C. belli"
+    ],
+    "pages": [
+      212
+    ],
+    "group": "microbes",
+    "meaning": "An intestinal protozoan that causes cystoisosporiasis. Infection can produce prolonged watery diarrhoea and malabsorption.",
+    "url": "https://www.cdc.gov/dpdx/cystoisosporiasis/index.html"
+  },
+  {
+    "id": "SVDX-daclatasvir",
+    "title": "Daclatasvir",
+    "aliases": [
+      "DCV for HCV",
+      "Daklinza",
+      "DCV"
+    ],
+    "pages": [
+      132,
+      213
+    ],
+    "group": "medicines",
+    "meaning": "An antiviral that interferes with the hepatitis C NS5A protein, disrupting viral RNA replication and particle assembly.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6166104/"
+  },
+  {
+    "id": "SVDX-dasabuvir",
+    "title": "Dasabuvir",
+    "aliases": [
+      "Exviera",
+      "DSV for hepatitis C"
+    ],
+    "pages": [
+      132
+    ],
+    "group": "medicines",
+    "meaning": "A non-nucleoside inhibitor of the NS5B RNA polymerase of hepatitis C virus.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5490957/"
+  },
+  {
+    "id": "SVDX-deamidated-gliadin-peptide-antibodies",
+    "title": "Deamidated gliadin peptide antibodies",
+    "aliases": [
+      "Anti-DGP",
+      "DGP-IgA",
+      "DGP-IgG",
+      "Anti-deamidated gliadin peptide antibodies"
+    ],
+    "pages": [
+      194
+    ],
+    "group": "tests",
+    "meaning": "Antibodies against modified fragments of gliadin, a gluten protein. IgG testing can support the assessment of coeliac disease when IgA is deficient.",
+    "url": "https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/digestive-diseases/celiac-disease-health-care-professionals"
+  },
+  {
+    "id": "SVDX-decompensated-cirrhosis",
+    "title": "Decompensated cirrhosis",
+    "aliases": [
+      "Decompensated liver cirrhosis",
+      "Hepatic decompensation"
+    ],
+    "pages": [
+      154
+    ],
+    "group": "clinical",
+    "meaning": "Cirrhosis that has led to clinical complications such as ascites, bleeding from varices or overt hepatic encephalopathy.",
+    "url": "https://www.aasld.org/liver-fellow-network/core-series/back-basics/back-basics-outpatient-management-cirrhosis"
+  },
+  {
+    "id": "SVDX-des-gamma-carboxy-prothrombin",
+    "title": "Des-gamma-carboxy prothrombin",
+    "aliases": [
+      "DCP tumour marker",
+      "PIVKA-II",
+      "PIVKA II test",
+      "Protein induced by vitamin K absence or antagonist II"
+    ],
+    "pages": [
+      171
+    ],
+    "group": "tests",
+    "meaning": "An abnormal, incompletely carboxylated form of prothrombin that can rise in hepatocellular carcinoma, vitamin K deficiency or exposure to vitamin K antagonists.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/10470180/"
+  },
+  {
+    "id": "SVDX-direct-acting-antiviral-for-hepatitis-c",
+    "title": "Direct-acting antiviral for hepatitis C",
+    "aliases": [
+      "DAAs",
+      "HCV DAA",
+      "Direct-acting antivirals",
+      "DAA for HCV"
+    ],
+    "pages": [
+      132
+    ],
+    "group": "medicines",
+    "meaning": "A medicine that blocks a hepatitis C viral protein needed for replication. Different classes target the NS3/4A protease, NS5A protein or NS5B polymerase.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5490957/"
+  },
+  {
+    "id": "SVDX-direct-intrahepatic-portocaval-shunt",
+    "title": "Direct intrahepatic portocaval shunt",
+    "aliases": [
+      "DIPS",
+      "Direct intrahepatic portosystemic shunt"
+    ],
+    "pages": [
+      170
+    ],
+    "group": "tests",
+    "meaning": "A channel created between a portal vein branch and the inferior vena cava through the liver. It can decompress the portal system when hepatic veins are inaccessible.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4139432/"
+  },
+  {
+    "id": "SVDX-disseminated-mycobacterium-avium-complex-infection",
+    "title": "Disseminated Mycobacterium avium complex infection",
+    "aliases": [
+      "Disseminated MAC",
+      "Disseminated MAC disease",
+      "Disseminated MAI infection"
+    ],
+    "pages": [
+      206
+    ],
+    "group": "clinical",
+    "meaning": "Widespread infection by organisms of the Mycobacterium avium complex. Advanced immune suppression predisposes to fever, weight loss, anaemia and diarrhoea.",
+    "url": "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-opportunistic-infections/disseminated"
+  },
+  {
+    "id": "SVDX-diuretic-intractable-ascites",
+    "title": "Diuretic-intractable ascites",
+    "aliases": [
+      "Intractable ascites"
+    ],
+    "pages": [
+      155
+    ],
+    "group": "clinical",
+    "meaning": "A form of refractory ascites in which complications of diuretics prevent use of an effective dose.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7788190/"
+  },
+  {
+    "id": "SVDX-diuretic-resistant-ascites",
+    "title": "Diuretic-resistant ascites",
+    "aliases": [
+      "Resistant ascites"
+    ],
+    "pages": [
+      155
+    ],
+    "group": "clinical",
+    "meaning": "A form of refractory ascites that persists despite appropriate sodium restriction and intensive diuretic therapy.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7788190/"
+  },
+  {
+    "id": "SVDX-dolutegravir-and-lamivudine",
+    "title": "Dolutegravir and lamivudine",
+    "aliases": [
+      "Dovato",
+      "DTG 3TC",
+      "Dolutegravir lamivudine"
+    ],
+    "pages": [
+      221
+    ],
+    "group": "medicines",
+    "meaning": "A two-drug HIV tablet combining an integrase inhibitor with a nucleoside reverse transcriptase inhibitor.",
+    "url": "https://hivinfo.nih.gov/understanding-hiv/fact-sheets/fda-approved-hiv-medicines"
+  },
+  {
+    "id": "SVDX-dolutegravir-and-rilpivirine",
+    "title": "Dolutegravir and rilpivirine",
+    "aliases": [
+      "Juluca",
+      "DTG RPV",
+      "Dolutegravir rilpivirine"
+    ],
+    "pages": [
+      221
+    ],
+    "group": "medicines",
+    "meaning": "A two-drug oral combination of an integrase inhibitor and a non-nucleoside reverse transcriptase inhibitor used for HIV maintenance therapy.",
+    "url": "https://hivinfo.nih.gov/understanding-hiv/fact-sheets/fda-approved-hiv-medicines"
+  },
+  {
+    "id": "SVDX-dorsocervical-fat-pad",
+    "title": "Dorsocervical fat pad",
+    "aliases": [
+      "Buffalo hump",
+      "Dorsocervical fat accumulation"
+    ],
+    "pages": [
+      223
+    ],
+    "group": "signs",
+    "meaning": "A collection of fat over the upper back at the base of the neck. It can accompany abnormal fat redistribution and has several possible causes.",
+    "url": "https://hivinfo.nih.gov/understanding-hiv/fact-sheets/hiv-and-lipodystrophy"
+  },
+  {
+    "id": "SVDX-drug-induced-diarrhea",
+    "title": "Drug-induced diarrhoea",
+    "aliases": [
+      "Medication-induced diarrhoea",
+      "Medicine-related diarrhoea"
+    ],
+    "pages": [
+      191
+    ],
+    "group": "clinical",
+    "meaning": "Loose stools caused by a medicine. Mechanisms include osmotic effects, changes in intestinal secretion, altered motility and disruption of gut microbes.",
+    "url": "https://www.msdmanuals.com/professional/gastrointestinal-disorders/symptoms-of-gastrointestinal-disorders/diarrhea"
+  },
+  {
+    "id": "SVDX-duke-criteria",
+    "title": "Duke criteria",
+    "aliases": [
+      "Modified Duke criteria",
+      "Duke–ISCVID criteria",
+      "Duke criteria for endocarditis"
+    ],
+    "pages": [
+      108
+    ],
+    "group": "tests",
+    "meaning": "A framework for classifying suspected infective endocarditis. It combines pathological evidence or clinical findings such as microbiology, cardiac imaging and vascular signs. The criteria have been revised over time.",
+    "url": "https://www.msdmanuals.com/professional/multimedia/table/clinical-criteria-for-infective-endocarditis-according-to-the-2023-duke-international-society-for-cardiovascular-infectious-disease"
+  },
+  {
+    "id": "SVDX-duodenal-intraepithelial-lymphocytosis",
+    "title": "Duodenal intraepithelial lymphocytosis",
+    "aliases": [
+      "Increased intraepithelial lymphocytes"
+    ],
+    "pages": [
+      194
+    ],
+    "group": "signs",
+    "meaning": "An excess of lymphocytes among the cells lining the duodenum. It can occur in coeliac disease and several other disorders, even with preserved villi.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7931573/"
+  },
+  {
+    "id": "SVDX-early-satiety",
+    "title": "Early satiety",
+    "aliases": [
+      "Early satiation",
+      "Feeling full quickly"
+    ],
+    "pages": [
+      152
+    ],
+    "group": "signs",
+    "meaning": "A sensation of fullness after eating much less food than usual, sometimes preventing completion of a normal meal.",
+    "url": "https://www.medlineplus.gov/ency/article/003127.htm"
+  },
+  {
+    "id": "SVDX-ecog-performance-status",
+    "title": "ECOG performance status",
+    "aliases": [
+      "ECOG score",
+      "Eastern Cooperative Oncology Group performance status"
+    ],
+    "pages": [
+      171
+    ],
+    "group": "tests",
+    "meaning": "A clinical scale describing how illness affects a person’s ability to work, move about and perform daily activities independently.",
+    "url": "https://training.seer.cancer.gov/followup/dataset/ecog-performance-status.html"
+  },
+  {
+    "id": "SVDX-elbasvir",
+    "title": "Elbasvir",
+    "aliases": [
+      "EBR",
+      "MK-8742"
+    ],
+    "pages": [
+      132
+    ],
+    "group": "medicines",
+    "meaning": "A hepatitis C NS5A inhibitor used in combination with grazoprevir.",
+    "url": "https://www.hepatitisc.uw.edu/page/treatment/drugs/elbasvir-grazoprevir/prescribing-information"
+  },
+  {
+    "id": "SVDX-elimination-half-life",
+    "title": "Elimination half-life",
+    "aliases": [
+      "Drug half life",
+      "Half-life"
+    ],
+    "pages": [
+      119
+    ],
+    "group": "medicines",
+    "meaning": "The time taken for the amount or plasma concentration of a drug to fall by half during elimination.",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK545280/"
+  },
+  {
+    "id": "SVDX-eltrombopag",
+    "title": "Eltrombopag",
+    "aliases": [
+      "Revolade",
+      "Promacta"
+    ],
+    "pages": [
+      127
+    ],
+    "group": "medicines",
+    "meaning": "A thrombopoietin receptor agonist that stimulates platelet production. It is used in selected disorders with low blood platelet counts.",
+    "url": "https://medlineplus.gov/druginfo/meds/a609011.html"
+  },
+  {
+    "id": "SVDX-emtricitabine-and-tenofovir-alafenamide",
+    "title": "Emtricitabine and tenofovir alafenamide",
+    "aliases": [
+      "Descovy",
+      "FTC TAF",
+      "TAF FTC",
+      "Emtricitabine TAF"
+    ],
+    "pages": [
+      219
+    ],
+    "group": "medicines",
+    "meaning": "A combination of emtricitabine and a prodrug of tenofovir used in HIV treatment regimens and for selected pre-exposure prophylaxis indications.",
+    "url": "https://hivinfo.nih.gov/understanding-hiv/fact-sheets/fda-approved-hiv-medicines"
+  },
+  {
+    "id": "SVDX-emtricitabine-and-tenofovir-disoproxil-fumarate",
+    "title": "Emtricitabine and tenofovir disoproxil fumarate",
+    "aliases": [
+      "Truvada",
+      "FTC TDF",
+      "TDF FTC",
+      "Emtricitabine TDF"
+    ],
+    "pages": [
+      219
+    ],
+    "group": "medicines",
+    "meaning": "A combination of two reverse transcriptase inhibitors used for HIV pre-exposure prophylaxis or as part of a complete treatment regimen.",
+    "url": "https://hivinfo.nih.gov/understanding-hiv/fact-sheets/fda-approved-hiv-medicines"
+  },
+  {
+    "id": "SVDX-encephalitozoon-intestinalis",
+    "title": "Encephalitozoon intestinalis",
+    "aliases": [
+      "E. intestinalis",
+      "Septata intestinalis"
+    ],
+    "pages": [
+      212
+    ],
+    "group": "microbes",
+    "meaning": "A species of microsporidia that can cause persistent diarrhoea and sometimes disseminated infection in people with advanced immune suppression.",
+    "url": "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-pediatric-opportunistic-infections/microsporidiosis"
+  },
+  {
+    "id": "SVDX-endomysial-antibodies",
+    "title": "Endomysial antibodies",
+    "aliases": [
+      "Anti-endomysial antibodies",
+      "Antiendomysial antibodies",
+      "EMA-IgA",
+      "IgA endomysial antibody"
+    ],
+    "pages": [
+      194
+    ],
+    "group": "tests",
+    "meaning": "Autoantibodies detected by a characteristic staining pattern around muscle fibres. An IgA endomysial antibody test can help confirm suspected coeliac disease.",
+    "url": "https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/digestive-diseases/celiac-disease-health-care-professionals"
+  },
+  {
+    "id": "SVDX-enteroscopy",
+    "title": "Enteroscopy",
+    "aliases": [
+      "Small bowel endoscopy",
+      "Small intestinal endoscopy"
+    ],
+    "pages": [
+      178
+    ],
+    "group": "tests",
+    "meaning": "Examination of the small bowel with an endoscope. Depending on the technique, the operator can collect tissue or treat bleeding.",
+    "url": "https://my.clevelandclinic.org/health/diagnostics/23060-enteroscopy"
+  },
+  {
+    "id": "SVDX-epidermal-growth-factor-receptor-1",
+    "title": "Epidermal growth factor receptor 1",
+    "aliases": [
+      "EGFR",
+      "ERBB1",
+      "HER1"
+    ],
+    "pages": [
+      187
+    ],
+    "group": "cancer",
+    "meaning": "A member of the ErbB receptor family that relays growth signals from the cell surface. Some cancer medicines, including cetuximab, target this receptor.",
+    "url": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/egfr"
+  },
+  {
+    "id": "SVDX-erythema-marginatum",
+    "title": "Erythema marginatum",
+    "aliases": [
+      "Rheumatic erythema marginatum"
+    ],
+    "pages": [
+      116
+    ],
+    "group": "signs",
+    "meaning": "A transient, usually non-itchy rash with spreading pink rings and pale centres, typically on the trunk or proximal limbs. It is a major feature of acute rheumatic fever.",
+    "url": "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/acute-rheumatic-fever.html"
+  },
+  {
+    "id": "SVDX-erythematous-candidiasis",
+    "title": "Erythematous candidiasis",
+    "aliases": [
+      "Erythematous oral candidiasis",
+      "Atrophic oral candidiasis"
+    ],
+    "pages": [
+      211
+    ],
+    "group": "clinical",
+    "meaning": "A form of oral Candida infection that produces red, sometimes sore, areas on the tongue or palate.",
+    "url": "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-opportunistic-infections/candidiasis"
+  },
+  {
+    "id": "SVDX-esophageal-candidiasis",
+    "title": "Oesophageal candidiasis",
+    "aliases": [
+      "Candidal oesophagitis",
+      "Candida oesophagitis",
+      "Oesophageal thrush",
+      "Oesophageal Candida infection"
+    ],
+    "pages": [
+      211
+    ],
+    "group": "clinical",
+    "meaning": "Candida infection of the oesophagus. Painful swallowing, difficulty swallowing or retrosternal pain may occur even in the absence of oral thrush.",
+    "url": "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-opportunistic-infections/candidiasis"
+  },
+  {
+    "id": "SVDX-extensive-ulcerative-colitis",
+    "title": "Extensive ulcerative colitis",
+    "aliases": [
+      "Extensive colitis"
+    ],
+    "pages": [
+      178
+    ],
+    "group": "clinical",
+    "meaning": "Ulcerative colitis extending beyond the splenic flexure. When the entire colon is involved the distribution is called pancolitis.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8002778/"
+  },
+  {
+    "id": "SVDX-extrahepatic-portal-vein-obstruction",
+    "title": "Extrahepatic portal vein obstruction",
+    "aliases": [
+      "EHPVO",
+      "Extra-hepatic portal venous obstruction"
+    ],
+    "pages": [
+      127
+    ],
+    "group": "clinical",
+    "meaning": "Blockage of the portal vein outside the liver. Collateral veins may develop and cause varices or enlargement of the spleen.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4651392/"
+  },
+  {
+    "id": "SVDX-faecal-calprotectin",
+    "title": "Faecal calprotectin",
+    "aliases": [
+      "Fecal calprotectin",
+      "Stool calprotectin",
+      "Calprotectin stool test",
+      "Faecal calprotectin test"
+    ],
+    "pages": [
+      178
+    ],
+    "group": "tests",
+    "meaning": "This stool test measures a protein released by neutrophils. A raised result suggests intestinal inflammation and can help monitor inflammatory bowel disease.",
+    "url": "https://medlineplus.gov/lab-tests/calprotectin-stool-test/"
+  },
+  {
+    "id": "SVDX-faecal-elastase-test",
+    "title": "Faecal elastase test",
+    "aliases": [
+      "Stool elastase",
+      "Fecal elastase",
+      "Stool elastase test",
+      "Faecal elastase",
+      "Faecal elastase-1",
+      "Pancreatic elastase-1",
+      "FE-1"
+    ],
+    "pages": [
+      193
+    ],
+    "group": "tests",
+    "meaning": "A stool test for a digestive enzyme made by the pancreas. A low value may suggest exocrine pancreatic insufficiency. Very watery stool can dilute the sample.",
+    "url": "https://medlineplus.gov/lab-tests/stool-elastase-test/"
+  },
+  {
+    "id": "SVDX-faecal-fat-test",
+    "title": "Faecal fat test",
+    "aliases": [
+      "Fecal fat test",
+      "Stool fat measurement",
+      "Stool fat quantification"
+    ],
+    "pages": [
+      193
+    ],
+    "group": "tests",
+    "meaning": "A test measuring the fat passed in stool. Excess faecal fat suggests impaired digestion or absorption of fat.",
+    "url": "https://medlineplus.gov/ency/article/003588.htm"
+  },
+  {
+    "id": "SVDX-faecal-lactoferrin",
+    "title": "Faecal lactoferrin",
+    "aliases": [
+      "Fecal lactoferrin",
+      "Stool lactoferrin"
+    ],
+    "pages": [
+      193
+    ],
+    "group": "tests",
+    "meaning": "This stool marker reflects neutrophil activity in the bowel. It may rise in inflammatory bowel disease or enteric infections.",
+    "url": "https://www.mayocliniclabs.com/test-catalog/Overview/623285"
+  },
+  {
+    "id": "SVDX-faecal-urgency",
+    "title": "Faecal urgency",
+    "aliases": [
+      "Fecal urgency",
+      "Bowel urgency",
+      "Stool urgency",
+      "Urgency of defecation"
+    ],
+    "pages": [
+      181
+    ],
+    "group": "signs",
+    "meaning": "A sudden need to pass stool that is difficult to postpone. It may accompany inflammation of the rectum.",
+    "url": "https://my.clevelandclinic.org/health/diseases/10351-ulcerative-colitis"
+  },
+  {
+    "id": "SVDX-fetor-hepaticus",
+    "title": "Fetor hepaticus",
+    "aliases": [
+      "Foetor hepaticus",
+      "Hepatic fetor",
+      "Hepatic foetor"
+    ],
+    "pages": [
+      128
+    ],
+    "group": "signs",
+    "meaning": "A distinctive sweet, musty breath odour associated with severe liver dysfunction or portosystemic shunting.",
+    "url": "https://my.clevelandclinic.org/health/symptoms/fetor-hepaticus"
+  },
+  {
+    "id": "SVDX-fibrosis-4-index",
+    "title": "Fibrosis-4 index",
+    "aliases": [
+      "Fibrosis 4",
+      "FIB-4 score",
+      "FIB4",
+      "FIB-4"
+    ],
+    "pages": [
+      131
+    ],
+    "group": "tests",
+    "meaning": "A non-invasive estimate of liver fibrosis risk calculated from age, AST, ALT and platelet count.",
+    "url": "https://www.hepatitisc.uw.edu/page/clinical-calculators/fib-4"
+  },
+  {
+    "id": "SVDX-fibrotest",
+    "title": "FibroTest",
+    "aliases": [
+      "FibroSure"
+    ],
+    "pages": [
+      149
+    ],
+    "group": "tests",
+    "meaning": "A proprietary blood panel that combines several markers with age and sex to estimate the degree of liver fibrosis.",
+    "url": "https://www.hepatitisc.uw.edu/go/evaluation-staging-monitoring/evaluation-staging/core-concept/all/"
+  },
+  {
+    "id": "SVDX-flaccid-paraparesis",
+    "title": "Flaccid paraparesis",
+    "aliases": [
+      "Flaccid weakness of both legs",
+      "Flaccid leg weakness"
+    ],
+    "pages": [
+      210
+    ],
+    "group": "signs",
+    "meaning": "Weakness of both legs with reduced muscle tone. Nerve root disease is one cause, often accompanied by diminished reflexes.",
+    "url": "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-opportunistic-infections/cytomegalovirus"
+  },
+  {
+    "id": "SVDX-flexible-sigmoidoscopy",
+    "title": "Flexible sigmoidoscopy",
+    "aliases": [
+      "Flexi sig",
+      "Flex sig"
+    ],
+    "pages": [
+      178
+    ],
+    "group": "tests",
+    "meaning": "An examination of the rectum and lower colon using a flexible endoscope that can also collect biopsy samples.",
+    "url": "https://www.niddk.nih.gov/health-information/diagnostic-tests/flexible-sigmoidoscopy/"
+  },
+  {
+    "id": "SVDX-foamy-urine",
+    "title": "Foamy urine",
+    "aliases": [
+      "Frothy urine",
+      "Bubbly urine"
+    ],
+    "pages": [
+      106,
+      152,
+      177
+    ],
+    "group": "signs",
+    "meaning": "Urine that produces a layer of bubbles. Persistent foam may accompany excess urinary protein, but appearance alone cannot establish proteinuria.",
+    "url": "https://my.clevelandclinic.org/health/symptoms/foamy-urine"
+  },
+  {
+    "id": "SVDX-focal-neurological-deficit",
+    "title": "Focal neurological deficit",
+    "aliases": [
+      "Focal neurologic deficit",
+      "Focal neurological signs",
+      "Focal neurological deficits",
+      "Focal neurological sign"
+    ],
+    "pages": [
+      107,
+      208
+    ],
+    "group": "signs",
+    "meaning": "A localised loss of function, such as weakness on one side or a visual field defect, that points to a specific area of the nervous system.",
+    "url": "https://medlineplus.gov/ency/article/003191.htm"
+  },
+  {
+    "id": "SVDX-folfiri",
+    "title": "FOLFIRI",
+    "aliases": [
+      "FOLFIRI regimen"
+    ],
+    "pages": [
+      186
+    ],
+    "group": "medicines",
+    "meaning": "A combination of folinic acid (leucovorin), fluorouracil and irinotecan used in colorectal cancer.",
+    "url": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/folfiri-regimen"
+  },
+  {
+    "id": "SVDX-folfirinox",
+    "title": "FOLFIRINOX",
+    "aliases": [
+      "Modified FOLFIRINOX",
+      "mFOLFIRINOX"
+    ],
+    "pages": [
+      175
+    ],
+    "group": "medicines",
+    "meaning": "A chemotherapy combination of folinic acid, fluorouracil, irinotecan and oxaliplatin used in pancreatic cancer. Modified regimens adjust components or doses to improve tolerability.",
+    "url": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/folfirinox-regimen"
+  },
+  {
+    "id": "SVDX-folfox",
+    "title": "FOLFOX",
+    "aliases": [
+      "FOLFOX regimen"
+    ],
+    "pages": [
+      186
+    ],
+    "group": "medicines",
+    "meaning": "A chemotherapy combination of folinic acid (leucovorin), fluorouracil and oxaliplatin used in colorectal cancer.",
+    "url": "https://www.cancer.gov/about-cancer/treatment/drugs/folfox"
+  },
+  {
+    "id": "SVDX-forrest-classification",
+    "title": "Forrest classification",
+    "aliases": [
+      "Forrest grading",
+      "Forrest ulcer classification",
+      "Forrest score"
+    ],
+    "pages": [
+      124,
+      125
+    ],
+    "group": "tests",
+    "meaning": "An endoscopic description of peptic ulcer bleeding based on active bleeding, recent bleeding signs or a clean ulcer base. It helps estimate rebleeding risk.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4381136/"
+  },
+  {
+    "id": "SVDX-fourth-generation-hiv-test",
+    "title": "Fourth-generation HIV test",
+    "aliases": [
+      "HIV antigen antibody test",
+      "HIV Ag Ab test",
+      "Fourth generation HIV antigen antibody immunoassay",
+      "4th generation HIV test",
+      "HIV combo test"
+    ],
+    "pages": [
+      204
+    ],
+    "group": "tests",
+    "meaning": "A screening assay that detects HIV-1 p24 antigen alongside antibodies to HIV-1 and HIV-2.",
+    "url": "https://stacks.cdc.gov/view/cdc/50872/cdc_50872_DS1.pdf"
+  },
+  {
+    "id": "SVDX-free-hepatic-venous-pressure",
+    "title": "Free hepatic venous pressure",
+    "aliases": [
+      "FHVP"
+    ],
+    "pages": [
+      128
+    ],
+    "group": "tests",
+    "meaning": "Pressure measured in a hepatic vein without occluding it. It provides the reference pressure for calculating the hepatic venous pressure gradient.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8764917/"
+  },
+  {
+    "id": "SVDX-generalised-lymphadenopathy",
+    "title": "Generalised lymphadenopathy",
+    "aliases": [
+      "Generalized lymphadenopathy",
+      "Widespread lymph node enlargement"
+    ],
+    "pages": [
+      205
+    ],
+    "group": "signs",
+    "meaning": "Enlarged lymph nodes in two or more separate body regions. It can accompany systemic infections, inflammatory disorders or malignancy.",
+    "url": "https://www.msdmanuals.com/professional/cardiovascular-disorders/lymphatic-disorders/lymphadenopathy"
+  },
+  {
+    "id": "SVDX-genital-ulcer",
+    "title": "Genital ulcer",
+    "aliases": [
+      "Genital ulcers",
+      "Genital ulceration",
+      "Genital sore",
+      "Genital sores"
+    ],
+    "pages": [
+      203
+    ],
+    "group": "signs",
+    "meaning": "A break in the surface of genital skin or mucosa. Infectious and noninfectious causes can look similar, and pain may be present or absent.",
+    "url": "https://www.cdc.gov/std/treatment-guidelines/genital-ulcers.htm"
+  },
+  {
+    "id": "SVDX-glecaprevir-and-pibrentasvir",
+    "title": "Glecaprevir and pibrentasvir",
+    "aliases": [
+      "Mavyret",
+      "Maviret",
+      "GLE PIB",
+      "Glecaprevir pibrentasvir"
+    ],
+    "pages": [
+      133
+    ],
+    "group": "medicines",
+    "meaning": "A combination of two hepatitis C antivirals that target the viral protease and NS5A protein respectively.",
+    "url": "https://www.hepatitisc.uw.edu/page/treatment/drugs/glecaprevir-pibrentasvir"
+  },
+  {
+    "id": "SVDX-grazoprevir",
+    "title": "Grazoprevir",
+    "aliases": [
+      "GZR",
+      "MK-5172"
+    ],
+    "pages": [
+      132
+    ],
+    "group": "medicines",
+    "meaning": "A hepatitis C NS3/4A protease inhibitor used in combination with elbasvir.",
+    "url": "https://www.hepatitisc.uw.edu/page/treatment/drugs/elbasvir-grazoprevir/prescribing-information"
+  },
+  {
+    "id": "SVDX-hacek-organisms",
+    "title": "HACEK organisms",
+    "aliases": [
+      "HACEK",
+      "HACEK group"
+    ],
+    "pages": [
+      108
+    ],
+    "group": "microbes",
+    "meaning": "A group of fastidious Gram-negative bacteria associated with endocarditis. The initials stand for Haemophilus, Aggregatibacter, Cardiobacterium, Eikenella and Kingella.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3623346/"
+  },
+  {
+    "id": "SVDX-hamartomatous-polyp",
+    "title": "Hamartomatous polyp",
+    "aliases": [
+      "Hamartoma of the gastrointestinal tract",
+      "Hamartomatous polyps"
+    ],
+    "pages": [
+      188
+    ],
+    "group": "signs",
+    "meaning": "A growth made of native tissue arranged abnormally. Multiple gastrointestinal hamartomatous polyps may occur in juvenile polyposis or Peutz–Jeghers syndrome.",
+    "url": "https://www.cancer.gov/types/colorectal/hp/colorectal-genetics-pdq"
+  },
+  {
+    "id": "SVDX-hbv-dna-test",
+    "title": "HBV DNA test",
+    "aliases": [
+      "HBV PCR",
+      "HBV DNA",
+      "Hepatitis B viral load",
+      "HBV viral load"
+    ],
+    "pages": [
+      141
+    ],
+    "group": "tests",
+    "meaning": "A blood test measuring hepatitis B viral DNA to assess viral replication and follow the response to antiviral therapy.",
+    "url": "https://www.hepatitisb.uw.edu/go/hbv/diagnosis-hbv/core-concept/all/"
+  },
+  {
+    "id": "SVDX-hcv-core-antigen",
+    "title": "HCV core antigen",
+    "aliases": [
+      "HCVcAg",
+      "Hepatitis C core antigen"
+    ],
+    "pages": [
+      130
+    ],
+    "group": "tests",
+    "meaning": "A protein of the hepatitis C virus that can be measured in blood as a marker of active infection.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/12629640/"
+  },
+  {
+    "id": "SVDX-hcv-resistance-associated-substitution",
+    "title": "HCV resistance-associated substitution",
+    "aliases": [
+      "HCV RAS",
+      "NS5A RAS",
+      "HCV resistance mutation"
+    ],
+    "pages": [
+      138
+    ],
+    "group": "tests",
+    "meaning": "A change in a viral protein that reduces the susceptibility of hepatitis C virus to a particular antiviral medicine.",
+    "url": "https://www.hcvguidelines.org/wp-content/uploads/2025/10/206-Resistance.pdf#page=6"
+  },
+  {
+    "id": "SVDX-hcv-rna-test",
+    "title": "HCV RNA test",
+    "aliases": [
+      "HCV PCR",
+      "Hepatitis C viral load",
+      "HCV RNA",
+      "HCV RNA PCR"
+    ],
+    "pages": [
+      130
+    ],
+    "group": "tests",
+    "meaning": "A blood test for hepatitis C viral RNA. Detection indicates current infection and quantitative assays measure the amount of virus in blood.",
+    "url": "https://www.hepatitisc.uw.edu/go/screening-diagnosis/diagnostic-testing/core-concept/all/cdc-testing-sequence"
+  },
+  {
+    "id": "SVDX-hepatic-arterioportal-fistula",
+    "title": "Hepatic arterioportal fistula",
+    "aliases": [
+      "Arterioportal fistula",
+      "Intrahepatic arterioportal fistula"
+    ],
+    "pages": [
+      127
+    ],
+    "group": "clinical",
+    "meaning": "An abnormal connection between the hepatic arterial and portal venous systems that can raise portal pressure.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3645392/"
+  },
+  {
+    "id": "SVDX-hepatic-iron-index",
+    "title": "Hepatic iron index",
+    "aliases": [
+      "HII",
+      "Liver iron index"
+    ],
+    "pages": [
+      162
+    ],
+    "group": "tests",
+    "meaning": "A historical measure of iron loading that divides hepatic iron concentration in micromoles per gram of dry liver by age in years.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3149125/"
+  },
+  {
+    "id": "SVDX-hepatic-venous-pressure-gradient",
+    "title": "Hepatic venous pressure gradient",
+    "aliases": [
+      "HVPG"
+    ],
+    "pages": [
+      127
+    ],
+    "group": "tests",
+    "meaning": "The difference between wedged and free hepatic venous pressures. It estimates the pressure gradient across the liver in sinusoidal portal hypertension.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8764917/"
+  },
+  {
+    "id": "SVDX-hepatitis-b-core-antibody",
+    "title": "Hepatitis B core antibody",
+    "aliases": [
+      "Anti-HBc",
+      "HBcAb",
+      "Total anti-HBc",
+      "Antibody to HBcAg"
+    ],
+    "pages": [
+      142
+    ],
+    "group": "tests",
+    "meaning": "An antibody indicating previous or ongoing infection with hepatitis B virus. Vaccination alone does not produce it.",
+    "url": "https://www.hepatitisb.uw.edu/go/hbv/diagnosis-hbv/core-concept/all/"
+  },
+  {
+    "id": "SVDX-hepatitis-b-e-antibody",
+    "title": "Hepatitis B e antibody",
+    "aliases": [
+      "Anti-HBe",
+      "HBeAb",
+      "Antibody to HBeAg"
+    ],
+    "pages": [
+      142
+    ],
+    "group": "tests",
+    "meaning": "An antibody against hepatitis B e antigen. Its appearance often accompanies lower viral replication, although some HBV variants can still replicate actively.",
+    "url": "https://www.hepatitisb.uw.edu/go/hbv/diagnosis-hbv/core-concept/all/"
+  },
+  {
+    "id": "SVDX-hepatitis-b-immune-globulin",
+    "title": "Hepatitis B immune globulin",
+    "aliases": [
+      "HBIG",
+      "Hepatitis B immunoglobulin"
+    ],
+    "pages": [
+      148
+    ],
+    "group": "medicines",
+    "meaning": "A preparation of antibodies against hepatitis B surface antigen that provides immediate, temporary protection after exposure to HBV.",
+    "url": "https://www.hepatitisb.uw.edu/go/hbv/preventing-perinatal-transmission-hbv/core-concept/all"
+  },
+  {
+    "id": "SVDX-hepatitis-b-reactivation",
+    "title": "Hepatitis B reactivation",
+    "aliases": [
+      "HBV reactivation",
+      "HBVr"
+    ],
+    "pages": [
+      137
+    ],
+    "group": "clinical",
+    "meaning": "Renewed or sharply increased replication of hepatitis B virus in a person with active or previous HBV infection. A flare of liver inflammation can follow.",
+    "url": "https://www.hepatitisb.uw.edu/go/hbv/hepatitis-b-reactivation-setting-immunosuppression/core-concept/all/"
+  },
+  {
+    "id": "SVDX-hepatitis-b-surface-antibody",
+    "title": "Hepatitis B surface antibody",
+    "aliases": [
+      "Anti-HBs",
+      "HBsAb",
+      "Antibody to HBsAg"
+    ],
+    "pages": [
+      142
+    ],
+    "group": "tests",
+    "meaning": "An antibody to the HBV surface antigen. It commonly appears after recovery from infection or successful vaccination.",
+    "url": "https://www.hepatitisb.uw.edu/go/hbv/diagnosis-hbv/core-concept/all/"
+  },
+  {
+    "id": "SVDX-hepatosplenomegaly",
+    "title": "Hepatosplenomegaly",
+    "aliases": [
+      "Hepato-splenomegaly",
+      "Enlarged liver and spleen"
+    ],
+    "pages": [
+      107
+    ],
+    "group": "signs",
+    "meaning": "Enlargement of both the liver and spleen. The finding can reflect portal hypertension, infection or a blood disorder.",
+    "url": "https://my.clevelandclinic.org/health/symptoms/17937-hepatomegaly-enlarged-liver"
+  },
+  {
+    "id": "SVDX-heyde-syndrome",
+    "title": "Heyde syndrome",
+    "aliases": [
+      "Heyde’s syndrome"
+    ],
+    "pages": [
+      176
+    ],
+    "group": "clinical",
+    "meaning": "Aortic stenosis, bleeding from gastrointestinal angiodysplasia and acquired loss of large von Willebrand factor multimers occur together in this syndrome.",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK551625/"
+  },
+  {
+    "id": "SVDX-hfe-gene",
+    "title": "HFE gene",
+    "aliases": [
+      "HFE mutations",
+      "HFE C282Y",
+      "HFE H63D",
+      "C282Y",
+      "H63D"
+    ],
+    "pages": [
+      162
+    ],
+    "group": "genetics",
+    "meaning": "A gene that helps regulate iron absorption. Some variants, especially two copies of C282Y, predispose to hereditary haemochromatosis.",
+    "url": "https://www.medlineplus.gov/genetics/gene/hfe/"
+  },
+  {
+    "id": "SVDX-hiv-and-hepatitis-b-coinfection",
+    "title": "HIV and hepatitis B coinfection",
+    "aliases": [
+      "HIV HBV coinfection",
+      "HIV HBV co-infection",
+      "Hepatitis B and HIV"
+    ],
+    "pages": [
+      213
+    ],
+    "group": "clinical",
+    "meaning": "The presence of both HIV and hepatitis B virus infection in one person. Some antiretroviral medicines act against both viruses.",
+    "url": "https://clinicalinfo.hiv.gov/en/glossary/coinfection"
+  },
+  {
+    "id": "SVDX-hiv-and-hepatitis-c-coinfection",
+    "title": "HIV and hepatitis C coinfection",
+    "aliases": [
+      "HIV HCV coinfection",
+      "HIV HCV co-infection",
+      "Hepatitis C and HIV"
+    ],
+    "pages": [
+      213
+    ],
+    "group": "clinical",
+    "meaning": "The presence of both HIV and hepatitis C virus infection in one person. The two infections share blood-borne transmission routes.",
+    "url": "https://clinicalinfo.hiv.gov/en/glossary/coinfection"
+  },
+  {
+    "id": "SVDX-hiv-antibody-differentiation-assay",
+    "title": "HIV antibody differentiation assay",
+    "aliases": [
+      "HIV-1 HIV-2 differentiation test",
+      "HIV-1 HIV-2 antibody differentiation immunoassay"
+    ],
+    "pages": [
+      204
+    ],
+    "group": "tests",
+    "meaning": "A supplemental test that distinguishes antibodies to HIV-1 from antibodies to HIV-2 after a reactive screening test.",
+    "url": "https://stacks.cdc.gov/view/cdc/50872/cdc_50872_DS1.pdf"
+  },
+  {
+    "id": "SVDX-hiv-antibody-test",
+    "title": "HIV antibody test",
+    "aliases": [
+      "HIV serology",
+      "Rapid HIV antibody test",
+      "HIV antibody screening"
+    ],
+    "pages": [
+      204
+    ],
+    "group": "tests",
+    "meaning": "An assay that detects the immune response to HIV. A recent infection may precede detectable antibody formation.",
+    "url": "https://www.cdc.gov/hiv/testing/index.html"
+  },
+  {
+    "id": "SVDX-hiv-associated-distal-sensory-polyneuropathy",
+    "title": "HIV-associated distal sensory polyneuropathy",
+    "aliases": [
+      "Distal sensory polyneuropathy",
+      "HIV distal symmetric polyneuropathy",
+      "HIV sensory neuropathy"
+    ],
+    "pages": [
+      210
+    ],
+    "group": "clinical",
+    "meaning": "A length-dependent neuropathy in people with HIV. Burning pain, tingling or numbness usually starts symmetrically in the feet.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5848240/"
+  },
+  {
+    "id": "SVDX-hiv-associated-neurocognitive-disorders",
+    "title": "HIV-associated neurocognitive disorders",
+    "aliases": [
+      "HAND",
+      "HIV-associated neurocognitive disorder",
+      "HIV-related cognitive impairment"
+    ],
+    "pages": [
+      208
+    ],
+    "group": "clinical",
+    "meaning": "A spectrum of cognitive impairment attributed to HIV after other causes have been assessed. It can affect concentration, processing speed and day-to-day function.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4952339/"
+  },
+  {
+    "id": "SVDX-hiv-associated-vacuolar-myelopathy",
+    "title": "HIV-associated vacuolar myelopathy",
+    "aliases": [
+      "HIV myelopathy",
+      "Vacuolar myelopathy",
+      "AIDS-associated myelopathy"
+    ],
+    "pages": [
+      210
+    ],
+    "group": "clinical",
+    "meaning": "A spinal cord disorder associated with HIV that can produce slowly progressive leg stiffness and weakness, impaired position sense and bladder symptoms.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4952339/"
+  },
+  {
+    "id": "SVDX-hiv-attachment-inhibitors",
+    "title": "HIV attachment inhibitors",
+    "aliases": [
+      "Attachment inhibitors",
+      "Attachment inhibitor",
+      "HIV attachment inhibitor"
+    ],
+    "pages": [
+      221
+    ],
+    "group": "medicines",
+    "meaning": "Medicines that bind viral gp120 and prevent HIV from attaching to CD4 receptors on target cells.",
+    "url": "https://clinicalinfo.hiv.gov/en/glossary/attachment-inhibitor"
+  },
+  {
+    "id": "SVDX-hiv-drug-resistance-testing",
+    "title": "HIV drug resistance testing",
+    "aliases": [
+      "Antiretroviral resistance testing",
+      "HIV resistance test",
+      "HIV genotyping",
+      "HIV resistance testing"
+    ],
+    "pages": [
+      221
+    ],
+    "group": "tests",
+    "meaning": "Laboratory assessment of HIV susceptibility to antiretrovirals. Genotyping looks for resistance-associated mutations and phenotyping measures susceptibility directly.",
+    "url": "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-arv/drug-resistance-testing"
+  },
+  {
+    "id": "SVDX-hiv-entry-inhibitors",
+    "title": "HIV entry inhibitors",
+    "aliases": [
+      "Entry inhibitors",
+      "HIV entry inhibitor",
+      "Entry inhibitor"
+    ],
+    "pages": [
+      221
+    ],
+    "group": "medicines",
+    "meaning": "Medicines that interfere with steps HIV uses to enter target cells, including attachment, co-receptor binding and membrane fusion.",
+    "url": "https://clinicalinfo.hiv.gov/en/glossary/entry-inhibitor"
+  },
+  {
+    "id": "SVDX-hiv-envelope-glycoprotein-gp120",
+    "title": "HIV envelope glycoprotein gp120",
+    "aliases": [
+      "gp120",
+      "HIV gp120"
+    ],
+    "pages": [
+      202
+    ],
+    "group": "microbes",
+    "meaning": "A surface protein on HIV that binds CD4 and a co-receptor on a target cell during viral entry.",
+    "url": "https://clinicalinfo.hiv.gov/en/glossary/gp120"
+  },
+  {
+    "id": "SVDX-hiv-fusion-inhibitors",
+    "title": "HIV fusion inhibitors",
+    "aliases": [
+      "Fusion inhibitors",
+      "Fusion inhibitor",
+      "HIV fusion inhibitor"
+    ],
+    "pages": [
+      221
+    ],
+    "group": "medicines",
+    "meaning": "Medicines that prevent the HIV envelope from fusing with the host cell membrane. Enfuvirtide is an example.",
+    "url": "https://clinicalinfo.hiv.gov/en/glossary/fusion-inhibitor"
+  },
+  {
+    "id": "SVDX-hiv-nucleic-acid-test",
+    "title": "HIV nucleic acid test",
+    "aliases": [
+      "HIV NAT",
+      "HIV nucleic acid testing",
+      "HIV RNA test",
+      "HIV PCR"
+    ],
+    "pages": [
+      204
+    ],
+    "group": "tests",
+    "meaning": "A test for viral genetic material. It can detect early infection before HIV antibodies become measurable.",
+    "url": "https://www.cdc.gov/hiv/testing/index.html"
+  },
+  {
+    "id": "SVDX-hiv-related-cholangiopathy",
+    "title": "HIV-related cholangiopathy",
+    "aliases": [
+      "AIDS cholangiopathy",
+      "HIV cholangiopathy",
+      "AIDS-related cholangiopathy"
+    ],
+    "pages": [
+      211
+    ],
+    "group": "clinical",
+    "meaning": "Bile duct injury associated with opportunistic infections in advanced HIV. It can cause upper abdominal pain, narrowing of the ducts or papillary stenosis.",
+    "url": "https://www.msdmanuals.com/professional/hepatic-and-biliary-disorders/gallbladder-and-bile-duct-disorders/hiv-related-cholangiopathy"
+  },
+  {
+    "id": "SVDX-hiv-retinopathy",
+    "title": "HIV retinopathy",
+    "aliases": [
+      "HIV-associated retinopathy",
+      "HIV retinal microangiopathy"
+    ],
+    "pages": [
+      210
+    ],
+    "group": "clinical",
+    "meaning": "Damage to small retinal vessels associated with HIV. Cotton wool spots and small haemorrhages may be seen on examination.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1378132/"
+  },
+  {
+    "id": "SVDX-hiv-viral-load-test",
+    "title": "HIV viral load test",
+    "aliases": [
+      "Viral load test",
+      "HIV RNA quantification",
+      "Quantitative HIV RNA"
+    ],
+    "pages": [
+      204
+    ],
+    "group": "tests",
+    "meaning": "Measurement of HIV RNA in plasma, commonly expressed as copies per millilitre, to assess viral replication and treatment response.",
+    "url": "https://clinicalinfo.hiv.gov/en/glossary/viral-load-test"
+  },
+  {
+    "id": "SVDX-hiv-viral-suppression",
+    "title": "HIV viral suppression",
+    "aliases": [
+      "Viral suppression",
+      "Virological suppression",
+      "Virologic suppression",
+      "Virally suppressed HIV"
+    ],
+    "pages": [
+      221
+    ],
+    "group": "signs",
+    "meaning": "Reduction of the amount of HIV in blood to a low level. A suppressed viral load can still be measurable by a sensitive assay.",
+    "url": "https://clinicalinfo.hiv.gov/en/glossary/viral-suppression"
+  },
+  {
+    "id": "SVDX-hla-dq2-and-hla-dq8-testing",
+    "title": "HLA-DQ2 and HLA-DQ8 testing",
+    "aliases": [
+      "HLA-DQ2",
+      "HLA-DQ8",
+      "Coeliac disease HLA testing"
+    ],
+    "pages": [
+      194
+    ],
+    "group": "tests",
+    "meaning": "Genetic testing for HLA variants associated with coeliac disease. Their absence makes coeliac disease unlikely, but their presence alone does not establish it.",
+    "url": "https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/digestive-diseases/celiac-disease-health-care-professionals"
+  },
+  {
+    "id": "SVDX-howell-jolly-bodies",
+    "title": "Howell–Jolly bodies",
+    "aliases": [
+      "Howell–Jolly body"
+    ],
+    "pages": [
+      195
+    ],
+    "group": "signs",
+    "meaning": "Small fragments of nuclear DNA retained in red blood cells. They can be visible on a blood film when the spleen is absent or functions poorly.",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK263/"
+  },
+  {
+    "id": "SVDX-hydrogen-breath-test",
+    "title": "Hydrogen breath test",
+    "aliases": [
+      "Hydrogen breath testing",
+      "H2 breath test",
+      "Lactose breath test",
+      "Glucose breath test",
+      "Lactulose breath test"
+    ],
+    "pages": [
+      196
+    ],
+    "group": "tests",
+    "meaning": "Breath hydrogen is measured after ingestion of a test sugar. The sugar used and timing of the rise help assess carbohydrate malabsorption or small intestinal bacterial overgrowth.",
+    "url": "https://my.clevelandclinic.org/health/diagnostics/12360-hydrogen-breath-test"
+  },
+  {
+    "id": "SVDX-hyposplenism",
+    "title": "Hyposplenism",
+    "aliases": [
+      "Splenic hypofunction",
+      "Hyposplenia"
+    ],
+    "pages": [
+      195
+    ],
+    "group": "clinical",
+    "meaning": "Reduced function of the spleen impairs removal of red cell inclusions and weakens protection against certain infections. It may complicate coeliac disease.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6681208/"
+  },
+  {
+    "id": "SVDX-hypoxemia",
+    "title": "Hypoxaemia",
+    "aliases": [
+      "Low blood oxygen",
+      "Low arterial oxygen",
+      "Arterial hypoxaemia"
+    ],
+    "pages": [
+      206
+    ],
+    "group": "signs",
+    "meaning": "An abnormally low oxygen level in arterial blood. Tissue oxygen delivery also depends on haemoglobin concentration and circulation.",
+    "url": "https://my.clevelandclinic.org/health/diseases/17727-hypoxemia"
+  },
+  {
+    "id": "SVDX-ibalizumab",
+    "title": "Ibalizumab",
+    "aliases": [
+      "Ibalizumab-uiyk",
+      "Trogarzo",
+      "IBA"
+    ],
+    "pages": [
+      222
+    ],
+    "group": "medicines",
+    "meaning": "A monoclonal antibody that binds CD4 and interferes with HIV entry after viral attachment. It is used in combination therapy for multidrug-resistant HIV.",
+    "url": "https://clinicalinfo.hiv.gov/en/guidelines/pediatric-arv/ibalizumab"
+  },
+  {
+    "id": "SVDX-igm-antibody-to-hepatitis-b-core-antigen",
+    "title": "IgM antibody to hepatitis B core antigen",
+    "aliases": [
+      "IgM anti-HBc",
+      "Anti-HBc IgM"
+    ],
+    "pages": [
+      142
+    ],
+    "group": "tests",
+    "meaning": "A marker that usually suggests recent hepatitis B infection. It may also appear during a severe flare of chronic hepatitis B.",
+    "url": "https://www.hepatitisb.uw.edu/go/hbv/diagnosis-hbv/core-concept/all/"
+  },
+  {
+    "id": "SVDX-ileal-pouch-anal-anastomosis",
+    "title": "Ileal pouch–anal anastomosis",
+    "aliases": [
+      "IPAA",
+      "Ileoanal pouch surgery",
+      "J-pouch surgery"
+    ],
+    "pages": [
+      181
+    ],
+    "group": "tests",
+    "meaning": "After removal of the colon and rectum, the surgeon forms a reservoir from the ileum and connects it to the anus to allow stool to pass by the usual route.",
+    "url": "https://www.mayoclinic.org/tests-procedures/j-pouch-surgery/about/pac-20385069"
+  },
+  {
+    "id": "SVDX-ileocaecal-tuberculosis",
+    "title": "Ileocaecal tuberculosis",
+    "aliases": [
+      "Ileocecal tuberculosis",
+      "Ileocaecal TB",
+      "Ileocecal TB"
+    ],
+    "pages": [
+      201
+    ],
+    "group": "clinical",
+    "meaning": "Intestinal tuberculosis affecting the terminal ileum and caecum. Ulceration, thickening or strictures can mimic Crohn’s disease or a tumour.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10354965/"
+  },
+  {
+    "id": "SVDX-ileocolonoscopy",
+    "title": "Ileocolonoscopy",
+    "aliases": [
+      "Ileo-colonoscopy",
+      "Colonoscopy with ileoscopy"
+    ],
+    "pages": [
+      178
+    ],
+    "group": "tests",
+    "meaning": "Endoscopic inspection of the colon and terminal ileum. Biopsies from several sites can help establish the extent and type of inflammatory bowel disease.",
+    "url": "https://gut.bmj.com/content/74/Suppl_2/s1"
+  },
+  {
+    "id": "SVDX-india-ink-preparation",
+    "title": "India ink preparation",
+    "aliases": [
+      "India ink stain",
+      "India ink",
+      "Indian ink stain",
+      "Negative stain for Cryptococcus"
+    ],
+    "pages": [
+      209
+    ],
+    "group": "tests",
+    "meaning": "A microscopy method that outlines the capsule of cryptococcal yeast against a dark background. A negative result cannot exclude cryptococcal meningitis.",
+    "url": "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-opportunistic-infections/cryptococcosis"
+  },
+  {
+    "id": "SVDX-induced-sputum",
+    "title": "Induced sputum",
+    "aliases": [
+      "Sputum induction"
+    ],
+    "pages": [
+      206
+    ],
+    "group": "tests",
+    "meaning": "A lower respiratory sample obtained by stimulating coughing, often with inhaled saline, for investigation of lung disease.",
+    "url": "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-opportunistic-infections/pneumocystis"
+  },
+  {
+    "id": "SVDX-interface-hepatitis",
+    "title": "Interface hepatitis",
+    "aliases": [
+      "Piecemeal necrosis"
+    ],
+    "pages": [
+      165
+    ],
+    "group": "signs",
+    "meaning": "A biopsy finding in which inflammatory cells extend from portal tracts into adjacent liver tissue and injure hepatocytes. It is characteristic of autoimmune hepatitis but is not specific to it.",
+    "url": "https://www.aasld.org/liver-fellow-network/core-series/pathology-pearls/pathology-pearls-post-6-autoimmune-hepatitis-aih"
+  },
+  {
+    "id": "SVDX-irregular-pulse",
+    "title": "Irregular pulse",
+    "aliases": [
+      "Uneven pulse",
+      "Irregular heartbeat on palpation"
+    ],
+    "pages": [
+      115
+    ],
+    "group": "signs",
+    "meaning": "A pulse with uneven intervals between beats. Premature beats and atrial fibrillation can both produce this finding.",
+    "url": "https://www.msdmanuals.com/professional/cardiovascular-disorders/symptoms-of-cardiovascular-disorders/palpitations"
+  },
+  {
+    "id": "SVDX-jones-criteria",
+    "title": "Jones criteria",
+    "aliases": [
+      "Revised Jones criteria",
+      "Modified Jones criteria"
+    ],
+    "pages": [
+      116
+    ],
+    "group": "tests",
+    "meaning": "A framework for diagnosing acute rheumatic fever using major and minor findings, population risk and evidence of preceding group A streptococcal infection.",
+    "url": "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/diagnosing-acute-rheumatic-fever.html"
+  },
+  {
+    "id": "SVDX-kings-college-criteria",
+    "title": "King’s College criteria",
+    "aliases": [
+      "Kings College Hospital criteria",
+      "King College criteria"
+    ],
+    "pages": [
+      159
+    ],
+    "group": "tests",
+    "meaning": "Prognostic criteria for acute liver failure that help identify patients unlikely to survive without transplantation. The variables differ by cause.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7539708/"
+  },
+  {
+    "id": "SVDX-kras-gene",
+    "title": "KRAS gene",
+    "aliases": [
+      "KRAS",
+      "K-RAS",
+      "KRAS mutation testing"
+    ],
+    "pages": [
+      187
+    ],
+    "group": "genetics",
+    "meaning": "A gene encoding a protein that relays growth signals. Mutations in KRAS can affect the response of colorectal cancers to medicines targeting EGFR.",
+    "url": "https://www.cancer.gov/types/colorectal/hp/colon-treatment-pdq"
+  },
+  {
+    "id": "SVDX-lactase-deficiency",
+    "title": "Lactase deficiency",
+    "aliases": [
+      "Hypolactasia",
+      "Primary lactase deficiency",
+      "Secondary lactase deficiency"
+    ],
+    "pages": [
+      197
+    ],
+    "group": "clinical",
+    "meaning": "Reduced activity of lactase on the small intestinal surface limits digestion of milk sugar. Some people with the deficiency have no symptoms.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6839734/"
+  },
+  {
+    "id": "SVDX-lactose-malabsorption",
+    "title": "Lactose malabsorption",
+    "aliases": [
+      "Lactose maldigestion"
+    ],
+    "pages": [
+      197
+    ],
+    "group": "clinical",
+    "meaning": "Undigested lactose reaches the colon, where bacteria ferment it. When this produces symptoms after lactose ingestion, the person has lactose intolerance.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6839734/"
+  },
+  {
+    "id": "SVDX-left-sided-ulcerative-colitis",
+    "title": "Left-sided ulcerative colitis",
+    "aliases": [
+      "Left-sided colitis",
+      "Distal ulcerative colitis"
+    ],
+    "pages": [
+      178
+    ],
+    "group": "clinical",
+    "meaning": "Ulcerative colitis confined to the colon distal to the splenic flexure, extending upwards from the rectum.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8002778/"
+  },
+  {
+    "id": "SVDX-leipzig-score",
+    "title": "Leipzig score",
+    "aliases": [
+      "Leipzig criteria",
+      "Wilson disease score"
+    ],
+    "pages": [
+      163
+    ],
+    "group": "tests",
+    "meaning": "A diagnostic score for Wilson disease combining clinical features, laboratory findings and, when available, liver copper measurements or genetic testing.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6531645/"
+  },
+  {
+    "id": "SVDX-lille-score",
+    "title": "Lille score",
+    "aliases": [
+      "Lille model",
+      "Lille prognostic score"
+    ],
+    "pages": [
+      161
+    ],
+    "group": "tests",
+    "meaning": "A model that estimates prognosis and response to corticosteroids in severe alcohol-associated hepatitis, using the early change in bilirubin alongside other baseline measures.",
+    "url": "https://www.aasld.org/liver-fellow-network/core-series/why-series/why-do-we-use-steroids-maddreys-discriminant-function"
+  },
+  {
+    "id": "SVDX-lipoatrophy",
+    "title": "Lipoatrophy",
+    "aliases": [
+      "Subcutaneous fat loss",
+      "Peripheral lipoatrophy"
+    ],
+    "pages": [
+      223
+    ],
+    "group": "signs",
+    "meaning": "Loss of fat under the skin, particularly in the face, limbs or buttocks. It may accompany HIV-associated lipodystrophy.",
+    "url": "https://hivinfo.nih.gov/understanding-hiv/fact-sheets/hiv-and-lipodystrophy"
+  },
+  {
+    "id": "SVDX-lopinavir-and-ritonavir",
+    "title": "Lopinavir and ritonavir",
+    "aliases": [
+      "Kaletra",
+      "LPV r",
+      "Ritonavir-boosted lopinavir",
+      "Lopinavir ritonavir"
+    ],
+    "pages": [
+      220
+    ],
+    "group": "medicines",
+    "meaning": "A combination in which ritonavir slows the breakdown of the HIV protease inhibitor lopinavir, increasing its concentration.",
+    "url": "https://hivinfo.nih.gov/understanding-hiv/fact-sheets/fda-approved-hiv-medicines"
+  },
+  {
+    "id": "SVDX-maddrey-discriminant-function",
+    "title": "Maddrey discriminant function",
+    "aliases": [
+      "Maddrey’s discriminant function",
+      "Modified Maddrey discriminant function",
+      "mDF score"
+    ],
+    "pages": [
+      161
+    ],
+    "group": "tests",
+    "meaning": "A severity score for alcohol-associated hepatitis based on bilirubin and the prolongation of prothrombin time relative to a control.",
+    "url": "https://www.aasld.org/liver-fellow-network/core-series/why-series/why-do-we-use-steroids-maddreys-discriminant-function"
+  },
+  {
+    "id": "SVDX-mallory-denk-bodies",
+    "title": "Mallory–Denk bodies",
+    "aliases": [
+      "Mallory bodies"
+    ],
+    "pages": [
+      161
+    ],
+    "group": "signs",
+    "meaning": "Aggregates of damaged cytoskeletal proteins in hepatocytes. They occur in alcohol-associated and metabolic steatohepatitis and other liver disorders.",
+    "url": "https://www.aasld.org/liver-fellow-network/core-series/pathology-pearls/liver-pathology-steatohepatitis"
+  },
+  {
+    "id": "SVDX-melanonychia",
+    "title": "Melanonychia",
+    "aliases": [
+      "Dark nail pigmentation",
+      "Brown or black nails",
+      "Nail melanonychia"
+    ],
+    "pages": [
+      214
+    ],
+    "group": "signs",
+    "meaning": "Brown or black pigmentation of the nail plate from melanin. Medicines such as zidovudine are among the possible causes.",
+    "url": "https://dermnetnz.org/topics/drug-induced-nail-disease"
+  },
+  {
+    "id": "SVDX-mesenteric-venous-thrombosis",
+    "title": "Mesenteric venous thrombosis",
+    "aliases": [
+      "Mesenteric vein thrombosis",
+      "MVT"
+    ],
+    "pages": [
+      181
+    ],
+    "group": "clinical",
+    "meaning": "A clot obstructs venous drainage from the bowel. Congestion and swelling can impair perfusion and lead to intestinal ischaemia.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4284291/"
+  },
+  {
+    "id": "SVDX-metavir-score",
+    "title": "METAVIR score",
+    "aliases": [
+      "METAVIR fibrosis stage",
+      "METAVIR scoring system"
+    ],
+    "pages": [
+      130
+    ],
+    "group": "tests",
+    "meaning": "A way to grade inflammatory activity and stage liver fibrosis on biopsy. Fibrosis stages run from F0, no fibrosis, to F4, cirrhosis.",
+    "url": "https://www.hepatitisc.uw.edu/go/evaluation-staging-monitoring/evaluation-staging/core-concept/all/"
+  },
+  {
+    "id": "SVDX-methane-breath-test",
+    "title": "Methane breath test",
+    "aliases": [
+      "Breath methane measurement",
+      "Methane breath testing"
+    ],
+    "pages": [
+      196
+    ],
+    "group": "tests",
+    "meaning": "Measurement of methane in exhaled air after a test carbohydrate. Elevated methane can reflect intestinal methanogen overgrowth.",
+    "url": "https://patient.gastro.org/intestinal-methanogen-overgrowth/"
+  },
+  {
+    "id": "SVDX-meticillin-susceptible-staphylococcus-aureus",
+    "title": "Meticillin-susceptible Staphylococcus aureus",
+    "aliases": [
+      "MSSA",
+      "Methicillin-sensitive Staphylococcus aureus",
+      "Methicillin-susceptible Staphylococcus aureus"
+    ],
+    "pages": [
+      111
+    ],
+    "group": "microbes",
+    "meaning": "Staphylococcus aureus susceptible to the anti-staphylococcal beta-lactams used to define meticillin susceptibility. Other resistance can still be present.",
+    "url": "https://www.cdc.gov/vitalsigns/staph/"
+  },
+  {
+    "id": "SVDX-microscopic-hematuria",
+    "title": "Microscopic haematuria",
+    "aliases": [
+      "Microhaematuria",
+      "Non-visible haematuria"
+    ],
+    "pages": [
+      109
+    ],
+    "group": "signs",
+    "meaning": "Red blood cells detected on urine microscopy even though the urine has no visible blood.",
+    "url": "https://medlineplus.gov/lab-tests/blood-in-urine/"
+  },
+  {
+    "id": "SVDX-milan-criteria",
+    "title": "Milan criteria",
+    "aliases": [
+      "Milan transplant criteria",
+      "Milan criteria for HCC"
+    ],
+    "pages": [
+      172
+    ],
+    "group": "tests",
+    "meaning": "Traditional liver transplant selection criteria for hepatocellular carcinoma. They allow one tumour up to 5 cm or up to three tumours each no larger than 3 cm, without macrovascular invasion or extrahepatic spread.",
+    "url": "https://www.aasld.org/sites/default/files/2022-06/AASLD_2018_HCC_Guidance_on_Diagnosis%2C_Staging_and_Management_hep_29913.pdf#page=12"
+  },
+  {
+    "id": "SVDX-mitral-facies",
+    "title": "Mitral facies",
+    "aliases": [
+      "Malar flush",
+      "Mitral flush"
+    ],
+    "pages": [
+      115
+    ],
+    "group": "signs",
+    "meaning": "A dusky pink or purple flush over the cheeks that can occur in severe mitral stenosis with low cardiac output and pulmonary hypertension.",
+    "url": "https://www.msdmanuals.com/professional/cardiovascular-disorders/valvular-disorders/mitral-stenosis"
+  },
+  {
+    "id": "SVDX-model-for-end-stage-liver-disease",
+    "title": "Model for End-Stage Liver Disease",
+    "aliases": [
+      "MELD",
+      "MELD score",
+      "MELD-Na",
+      "MELD sodium score"
+    ],
+    "pages": [
+      159
+    ],
+    "group": "tests",
+    "meaning": "A family of prognostic scores estimating short-term mortality in advanced liver disease. MELD-Na adds serum sodium to the original bilirubin, INR and creatinine variables.",
+    "url": "https://www.aasld.org/liver-fellow-network/core-series/back-basics/evolution-meld-scores"
+  },
+  {
+    "id": "SVDX-modified-acid-fast-stain",
+    "title": "Modified acid-fast stain",
+    "aliases": [
+      "Modified acid fast staining",
+      "Modified acid-fast stain of stool"
+    ],
+    "pages": [
+      212
+    ],
+    "group": "tests",
+    "meaning": "A staining technique used to help identify intestinal coccidian oocysts, including Cryptosporidium and Cystoisospora, in stool.",
+    "url": "https://www.cdc.gov/dpdx/cystoisosporiasis/index.html"
+  },
+  {
+    "id": "SVDX-molecular-adsorbent-recirculating-system",
+    "title": "Molecular Adsorbent Recirculating System",
+    "aliases": [
+      "MARS liver support",
+      "MARS therapy",
+      "Extracorporeal albumin dialysis"
+    ],
+    "pages": [
+      157
+    ],
+    "group": "tests",
+    "meaning": "An extracorporeal liver support system that uses albumin dialysis to remove protein-bound and water-soluble substances from blood.",
+    "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK555939/"
+  },
+  {
+    "id": "SVDX-moon-face",
+    "title": "Moon face",
+    "aliases": [
+      "Moon facies",
+      "Cushingoid face"
+    ],
+    "pages": [
+      152
+    ],
+    "group": "signs",
+    "meaning": "A rounded, full appearance of the face associated with redistribution of fat, often due to excess glucocorticoids.",
+    "url": "https://my.clevelandclinic.org/health/symptoms/moon-face"
+  },
+  {
+    "id": "SVDX-mr-enterography",
+    "title": "MR enterography",
+    "aliases": [
+      "Magnetic resonance enterography"
+    ],
+    "pages": [
+      178
+    ],
+    "group": "tests",
+    "meaning": "An MRI examination that uses oral contrast to distend the small bowel and show inflammation, narrowing and complications such as fistulas.",
+    "url": "https://www.radiologyinfo.org/en/info/mrenterography"
+  },
+  {
+    "id": "SVDX-multidrug-resistant-hiv",
+    "title": "Multidrug-resistant HIV",
+    "aliases": [
+      "MDR HIV",
+      "Multidrug resistance in HIV"
+    ],
+    "pages": [
+      222
+    ],
+    "group": "clinical",
+    "meaning": "HIV with reduced susceptibility to multiple antiretroviral medicines, which limits the number of effective treatment options.",
+    "url": "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-arv/virologic-failure"
+  },
+  {
+    "id": "SVDX-multitarget-stool-dna-test",
+    "title": "Multitarget stool DNA test",
+    "aliases": [
+      "Stool DNA-FIT",
+      "FIT-DNA",
+      "mt-sDNA",
+      "Multitarget stool DNA assay"
+    ],
+    "pages": [
+      185
+    ],
+    "group": "tests",
+    "meaning": "A colorectal cancer screening test that checks a stool sample for altered DNA markers and hidden blood.",
+    "url": "https://www.cancer.gov/types/colorectal/screening-fact-sheet"
+  },
+  {
+    "id": "SVDX-neck-stiffness",
+    "title": "Neck stiffness",
+    "aliases": [
+      "Stiff neck",
+      "Nuchal rigidity",
+      "Neck rigidity"
+    ],
+    "pages": [
+      209
+    ],
+    "group": "signs",
+    "meaning": "Resistance or discomfort when bending the neck forward. Meningeal irritation is one possible cause, but meningitis can occur without this finding.",
+    "url": "https://www.msdmanuals.com/professional/neurologic-disorders/meningitis/overview-of-meningitis"
+  },
+  {
+    "id": "SVDX-nocturnal-diarrhea",
+    "title": "Nocturnal diarrhoea",
+    "aliases": [
+      "Night-time diarrhoea",
+      "Diarrhoea at night"
+    ],
+    "pages": [
+      190
+    ],
+    "group": "signs",
+    "meaning": "Loose stools that wake someone from sleep. This pattern can suggest an underlying organic disorder but cannot identify the cause on its own.",
+    "url": "https://gut.bmj.com/content/67/8/1380"
+  },
+  {
+    "id": "SVDX-nodular-regenerative-hyperplasia",
+    "title": "Nodular regenerative hyperplasia",
+    "aliases": [
+      "NRH",
+      "Nodular regenerative hyperplasia of the liver"
+    ],
+    "pages": [
+      127
+    ],
+    "group": "clinical",
+    "meaning": "Diffuse small regenerative nodules in the liver with little or no surrounding fibrosis. The altered architecture can produce portal hypertension.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4459699/"
+  },
+  {
+    "id": "SVDX-non-caseating-granuloma",
+    "title": "Non-caseating granuloma",
+    "aliases": [
+      "Noncaseating granuloma",
+      "Non-necrotising granuloma",
+      "Nonnecrotizing granuloma"
+    ],
+    "pages": [
+      193
+    ],
+    "group": "signs",
+    "meaning": "A cluster of activated macrophages without central caseous necrosis. An intestinal biopsy with this finding can support Crohn’s disease, although other causes are possible.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10354965/"
+  },
+  {
+    "id": "SVDX-non-cirrhotic-portal-hypertension",
+    "title": "Non-cirrhotic portal hypertension",
+    "aliases": [
+      "NCPH",
+      "Noncirrhotic portal hypertension"
+    ],
+    "pages": [
+      127
+    ],
+    "group": "clinical",
+    "meaning": "Elevated pressure in the portal venous system without cirrhosis. Causes include portal vein obstruction and disease of small vessels within the liver.",
+    "url": "https://www.aasld.org/liver-fellow-network/core-series/why-series/why-it-important-think-about-non-cirrhotic-portal"
+  },
+  {
+    "id": "SVDX-non-nucleoside-reverse-transcriptase-inhibitors",
+    "title": "Non-nucleoside reverse transcriptase inhibitors",
+    "aliases": [
+      "NNRTI",
+      "NNRTIs",
+      "Non-nucleoside reverse transcriptase inhibitor",
+      "Nonnucleoside reverse transcriptase inhibitors"
+    ],
+    "pages": [
+      221
+    ],
+    "group": "medicines",
+    "meaning": "Antiretrovirals that bind directly to HIV-1 reverse transcriptase and alter its activity, disrupting the conversion of viral RNA to DNA.",
+    "url": "https://hivinfo.nih.gov/understanding-hiv/fact-sheets/fda-approved-hiv-medicines"
+  },
+  {
+    "id": "SVDX-nontreponemal-test",
+    "title": "Nontreponemal test",
+    "aliases": [
+      "Nontreponemal tests",
+      "Nontreponemal syphilis test"
+    ],
+    "pages": [
+      216
+    ],
+    "group": "tests",
+    "meaning": "A test for antibodies to lipoidal antigens that can arise during syphilis. Examples include RPR and VDRL. Titres can help track treatment response.",
+    "url": "https://www.cdc.gov/std/treatment-guidelines/syphilis.htm"
+  },
+  {
+    "id": "SVDX-nucleoside-reverse-transcriptase-inhibitors",
+    "title": "Nucleoside reverse transcriptase inhibitors",
+    "aliases": [
+      "NRTI",
+      "NRTIs",
+      "Nucleoside reverse transcriptase inhibitor",
+      "Nucleoside and nucleotide reverse transcriptase inhibitors"
+    ],
+    "pages": [
+      221
+    ],
+    "group": "medicines",
+    "meaning": "Antiretrovirals that mimic the building blocks of viral DNA. Incorporation during reverse transcription stops DNA chain extension.",
+    "url": "https://hivinfo.nih.gov/understanding-hiv/fact-sheets/fda-approved-hiv-medicines"
+  },
+  {
+    "id": "SVDX-obeticholic-acid",
+    "title": "Obeticholic acid",
+    "aliases": [
+      "Ocaliva"
+    ],
+    "pages": [
+      160
+    ],
+    "group": "medicines",
+    "meaning": "A bile acid derivative that activates the farnesoid X receptor and affects bile acid synthesis and transport.",
+    "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2016/207999Orig1s000Lbl.pdf#page=2"
+  },
+  {
+    "id": "SVDX-occupational-exposure-to-hiv",
+    "title": "Occupational exposure to HIV",
+    "aliases": [
+      "Occupational HIV exposure",
+      "Workplace HIV exposure"
+    ],
+    "pages": [
+      203
+    ],
+    "group": "clinical",
+    "meaning": "Contact at work with potentially infectious material through a puncture, a mucous membrane or damaged skin.",
+    "url": "https://clinicalinfo.hiv.gov/sites/clinicalinfo/files/glossary/Glossary-English_HIVinfo.pdf"
+  },
+  {
+    "id": "SVDX-odynophagia",
+    "title": "Odynophagia",
+    "aliases": [
+      "Pain on swallowing",
+      "Painful swallowing",
+      "Pain when swallowing"
+    ],
+    "pages": [
+      211
+    ],
+    "group": "signs",
+    "meaning": "Pain during swallowing. It can occur with inflammation or infection of the oesophagus and may coexist with difficulty swallowing.",
+    "url": "https://www.msdmanuals.com/professional/gastrointestinal-disorders/esophageal-and-swallowing-disorders/infectious-esophageal-disorders"
+  },
+  {
+    "id": "SVDX-onion-skin-fibrosis",
+    "title": "Onion-skin fibrosis",
+    "aliases": [
+      "Concentric periductal fibrosis",
+      "Onion skinning",
+      "Onion skin fibrosis of bile ducts"
+    ],
+    "pages": [
+      168
+    ],
+    "group": "signs",
+    "meaning": "Concentric layers of fibrous tissue around a bile duct. This pattern can occur in primary sclerosing cholangitis.",
+    "url": "https://www.aasld.org/liver-fellow-network/core-series/pathology-pearls/pathology-pearls-post-8-primary-sclerosing"
+  },
+  {
+    "id": "SVDX-oxygen-desaturation",
+    "title": "Oxygen desaturation",
+    "aliases": [
+      "Oxygen saturation drop",
+      "Falling oxygen saturation"
+    ],
+    "pages": [
+      122
+    ],
+    "group": "signs",
+    "meaning": "A fall in the proportion of haemoglobin carrying oxygen, often detected by pulse oximetry.",
+    "url": "https://medlineplus.gov/lab-tests/pulse-oximetry/"
+  },
+  {
+    "id": "SVDX-pancarditis",
+    "title": "Pancarditis",
+    "aliases": [
+      "Rheumatic pancarditis"
+    ],
+    "pages": [
+      116
+    ],
+    "group": "clinical",
+    "meaning": "Inflammation affecting the endocardium, myocardium and pericardium together. Rheumatic fever is one possible cause.",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK606315/"
+  },
+  {
+    "id": "SVDX-pancolitis",
+    "title": "Pancolitis",
+    "aliases": [
+      "Total colitis",
+      "Pan-colitis"
+    ],
+    "pages": [
+      178
+    ],
+    "group": "clinical",
+    "meaning": "Inflammation involving the whole colon. The term describes the extent of inflammation rather than its cause.",
+    "url": "https://my.clevelandclinic.org/health/diseases/10351-ulcerative-colitis"
+  },
+  {
+    "id": "SVDX-pangenotypic-hcv-regimen",
+    "title": "Pangenotypic HCV regimen",
+    "aliases": [
+      "Pangenotypic DAA",
+      "Pan-genotypic therapy for hepatitis C"
+    ],
+    "pages": [
+      133
+    ],
+    "group": "medicines",
+    "meaning": "A combination of direct-acting antiviral medicines that works against all major hepatitis C genotypes.",
+    "url": "https://www.hepatitisc.uw.edu/go/test-cure/hcv-simplified-treatment/core-concept/all"
+  },
+  {
+    "id": "SVDX-paradoxical-iris",
+    "title": "Paradoxical IRIS",
+    "aliases": [
+      "Paradoxical immune reconstitution inflammatory syndrome"
+    ],
+    "pages": [
+      217
+    ],
+    "group": "clinical",
+    "meaning": "An inflammatory worsening of a known condition during immune recovery despite an initial response to treatment of that condition.",
+    "url": "https://www.hivguidelines.org/guideline/hiv-iris/"
+  },
+  {
+    "id": "SVDX-paris-criteria-for-overlap-syndrome",
+    "title": "Paris criteria for overlap syndrome",
+    "aliases": [
+      "Paris criteria",
+      "AIH PBC overlap criteria"
+    ],
+    "pages": [
+      165
+    ],
+    "group": "tests",
+    "meaning": "Combined biochemical, immunological and histological criteria used to identify features of both autoimmune hepatitis and primary biliary cholangitis.",
+    "url": "https://www.aasld.org/liver-fellow-network/core-series/pathology-pearls/pathology-pearls-overlap-syndrome"
+  },
+  {
+    "id": "SVDX-parotid-enlargement",
+    "title": "Parotid enlargement",
+    "aliases": [
+      "Parotid swelling",
+      "Parotid gland enlargement",
+      "Bilateral parotid enlargement"
+    ],
+    "pages": [
+      211
+    ],
+    "group": "signs",
+    "meaning": "Swelling of one or both salivary glands in front of the ears. In HIV, bilateral swelling with dry mouth may accompany diffuse infiltrative lymphocytosis syndrome.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5483171/"
+  },
+  {
+    "id": "SVDX-perianal-skin-tag",
+    "title": "Perianal skin tag",
+    "aliases": [
+      "Anal skin tag"
+    ],
+    "pages": [
+      176
+    ],
+    "group": "signs",
+    "meaning": "A small fold of excess skin around the anus. A tag may remain after inflammation or develop at the outer edge of a chronic anal fissure.",
+    "url": "https://www.coventryrugbygpgateway.nhs.uk/pages/anal-skintags/"
+  },
+  {
+    "id": "SVDX-periodic-acid-schiff-stain",
+    "title": "Periodic acid–Schiff stain",
+    "aliases": [
+      "PAS stain",
+      "PAS staining",
+      "Periodic acid Schiff reaction"
+    ],
+    "pages": [
+      196
+    ],
+    "group": "tests",
+    "meaning": "A histological stain that highlights carbohydrate-rich material. In classic Whipple disease, macrophages in the small intestinal mucosa often contain PAS-positive granules.",
+    "url": "https://www.msdmanuals.com/professional/gastrointestinal-disorders/malabsorption-syndromes/whipple-disease"
+  },
+  {
+    "id": "SVDX-perivalvular-abscess",
+    "title": "Perivalvular abscess",
+    "aliases": [
+      "Paravalvular abscess",
+      "Annular abscess"
+    ],
+    "pages": [
+      111
+    ],
+    "group": "clinical",
+    "meaning": "A local collection of pus in tissue around a heart valve. Extension of endocarditis beyond a valve may injure adjacent conduction tissue.",
+    "url": "https://www.msdmanuals.com/professional/cardiovascular-disorders/endocarditis/infective-endocarditis"
+  },
+  {
+    "id": "SVDX-platypnea",
+    "title": "Platypnoea",
+    "aliases": [
+      "Breathlessness on standing",
+      "Upright dyspnoea"
+    ],
+    "pages": [
+      157
+    ],
+    "group": "signs",
+    "meaning": "Breathlessness that worsens when a person sits or stands and improves when they lie down.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8637683/"
+  },
+  {
+    "id": "SVDX-pneumatocele",
+    "title": "Pneumatocele",
+    "aliases": [
+      "Pulmonary pneumatocele",
+      "Pneumatoceles"
+    ],
+    "pages": [
+      206
+    ],
+    "group": "signs",
+    "meaning": "A thin-walled gas-filled cavity in lung tissue that may develop after infection or injury.",
+    "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK556146/"
+  },
+  {
+    "id": "SVDX-poor-wound-healing",
+    "title": "Poor wound healing",
+    "aliases": [
+      "Delayed wound healing",
+      "Impaired wound healing",
+      "Slow wound healing"
+    ],
+    "pages": [
+      191
+    ],
+    "group": "signs",
+    "meaning": "A wound repairs more slowly than expected. Poor circulation, infection, diabetes or nutritional deficiencies may contribute.",
+    "url": "https://medlineplus.gov/ency/patientinstructions/000741.htm"
+  },
+  {
+    "id": "SVDX-portal-cavernoma",
+    "title": "Portal cavernoma",
+    "aliases": [
+      "Cavernous transformation of the portal vein",
+      "Portal vein cavernoma",
+      "Portal cavernous transformation"
+    ],
+    "pages": [
+      127
+    ],
+    "group": "clinical",
+    "meaning": "A network of collateral veins that bypasses a blocked portal vein. It can develop after portal vein thrombosis.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4244824/"
+  },
+  {
+    "id": "SVDX-portal-cavernoma-cholangiopathy",
+    "title": "Portal cavernoma cholangiopathy",
+    "aliases": [
+      "Portal biliopathy",
+      "Portal hypertensive biliopathy"
+    ],
+    "pages": [
+      127
+    ],
+    "group": "clinical",
+    "meaning": "Changes in the bile ducts associated with a portal cavernoma, including narrowing from compression by collateral veins or injury to the duct blood supply.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4244824/"
+  },
+  {
+    "id": "SVDX-portosystemic-anastomoses",
+    "title": "Portosystemic anastomoses",
+    "aliases": [
+      "Portocaval anastomoses",
+      "Portosystemic anastomosis",
+      "Portosystemic collaterals"
+    ],
+    "pages": [
+      122
+    ],
+    "group": "clinical",
+    "meaning": "Connections between portal and systemic veins. They can enlarge in portal hypertension, allowing blood to bypass the liver and sometimes forming varices.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3940321/"
+  },
+  {
+    "id": "SVDX-postural-dizziness",
+    "title": "Postural dizziness",
+    "aliases": [
+      "Orthostatic dizziness",
+      "Dizziness on standing",
+      "Lightheadedness on standing"
+    ],
+    "pages": [
+      191
+    ],
+    "group": "signs",
+    "meaning": "Lightheadedness after sitting or standing up. A fall in blood pressure on standing is one possible cause.",
+    "url": "https://medlineplus.gov/genetics/condition/orthostatic-hypotension/"
+  },
+  {
+    "id": "SVDX-prehepatic-jaundice",
+    "title": "Prehepatic jaundice",
+    "aliases": [
+      "Haemolytic jaundice",
+      "Pre-hepatic jaundice"
+    ],
+    "pages": [
+      150
+    ],
+    "group": "clinical",
+    "meaning": "Yellow discolouration caused by bilirubin production that exceeds the liver’s ability to process it, often during accelerated red cell breakdown.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1119305/"
+  },
+  {
+    "id": "SVDX-prevention-of-perinatal-hiv-transmission",
+    "title": "Prevention of perinatal HIV transmission",
+    "aliases": [
+      "PMTCT",
+      "Prevention of mother-to-child transmission",
+      "Prevention of vertical HIV transmission"
+    ],
+    "pages": [
+      220
+    ],
+    "group": "tests",
+    "meaning": "Measures to lower the chance of HIV transmission during pregnancy, childbirth or breastfeeding, including maternal treatment and infant prophylaxis.",
+    "url": "https://clinicalinfo.hiv.gov/en/glossary/prevention-perinatal-transmission"
+  },
+  {
+    "id": "SVDX-primary-prophylaxis",
+    "title": "Primary prophylaxis",
+    "aliases": [
+      "Primary infection prophylaxis"
+    ],
+    "pages": [
+      217
+    ],
+    "group": "tests",
+    "meaning": "Preventive treatment given to someone at risk before a first episode of a particular disease.",
+    "url": "https://clinicalinfo.hiv.gov/en/glossary/primary-prophylaxis"
+  },
+  {
+    "id": "SVDX-progressive-outer-retinal-necrosis",
+    "title": "Progressive outer retinal necrosis",
+    "aliases": [
+      "PORN syndrome",
+      "VZV-associated outer retinal necrosis"
+    ],
+    "pages": [
+      210
+    ],
+    "group": "clinical",
+    "meaning": "A rapidly progressive infection of the outer retina, usually caused by varicella-zoster virus in severe immunosuppression. It can lead to profound visual loss.",
+    "url": "https://www.aao.org/education/current-insight/ocular-complications-of-hivaids"
+  },
+  {
+    "id": "SVDX-prolonged-pr-interval",
+    "title": "Prolonged PR interval",
+    "aliases": [
+      "PR prolongation",
+      "PR interval prolongation"
+    ],
+    "pages": [
+      116,
+      223
+    ],
+    "group": "signs",
+    "meaning": "An ECG finding in which the interval from the beginning of the P wave to the start of the QRS complex exceeds the expected range for age.",
+    "url": "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/diagnosing-acute-rheumatic-fever.html"
+  },
+  {
+    "id": "SVDX-prosthetic-valve-dehiscence",
+    "title": "Prosthetic valve dehiscence",
+    "aliases": [
+      "Valve dehiscence"
+    ],
+    "pages": [
+      108
+    ],
+    "group": "clinical",
+    "meaning": "Separation of a replacement valve from part or all of its attachment to the heart. New separation can indicate infection around the valve.",
+    "url": "https://www.msdmanuals.com/professional/multimedia/table/clinical-criteria-for-infective-endocarditis-according-to-the-2023-duke-international-society-for-cardiovascular-infectious-disease"
+  },
+  {
+    "id": "SVDX-proximal-myopathy",
+    "title": "Proximal myopathy",
+    "aliases": [
+      "Proximal muscle disease"
+    ],
+    "pages": [
+      191
+    ],
+    "group": "clinical",
+    "meaning": "A muscle disorder that weakens the shoulder or hip girdle. Rising from a chair, climbing stairs or lifting the arms may become difficult.",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK585737/"
+  },
+  {
+    "id": "SVDX-pseudomembranous-candidiasis",
+    "title": "Pseudomembranous candidiasis",
+    "aliases": [
+      "Oral pseudomembranous candidiasis",
+      "Pseudomembranous oral thrush"
+    ],
+    "pages": [
+      211
+    ],
+    "group": "clinical",
+    "meaning": "A form of oral candidiasis with soft white plaques that can often be wiped away, leaving an inflamed surface.",
+    "url": "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-opportunistic-infections/candidiasis"
+  },
+  {
+    "id": "SVDX-pulmonary-glue-embolism",
+    "title": "Pulmonary glue embolism",
+    "aliases": [
+      "Pulmonary cyanoacrylate embolisation"
+    ],
+    "pages": [
+      124
+    ],
+    "group": "clinical",
+    "meaning": "Obstruction of pulmonary vessels by tissue adhesive that has entered the circulation, a rare complication of glue injection for varices.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5404343/"
+  },
+  {
+    "id": "SVDX-pylephlebitis",
+    "title": "Pylephlebitis",
+    "aliases": [
+      "Portal pyaemia",
+      "Septic portal vein thrombosis"
+    ],
+    "pages": [
+      128,
+      181
+    ],
+    "group": "clinical",
+    "meaning": "An infected thrombus in the portal vein or its branches, usually following an infection within the abdomen.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41089552/"
+  },
+  {
+    "id": "SVDX-quantiferon-tb-gold-plus",
+    "title": "QuantiFERON-TB Gold Plus",
+    "aliases": [
+      "QuantiFERON",
+      "QFT Plus",
+      "QuantiFERON TB test"
+    ],
+    "pages": [
+      207
+    ],
+    "group": "tests",
+    "meaning": "A blood assay that measures interferon gamma released in response to tuberculosis antigens. A positive result alone cannot establish active disease.",
+    "url": "https://www.cdc.gov/tb/hcp/testing-diagnosis/interferon-gamma-release-assay.html"
+  },
+  {
+    "id": "SVDX-r-epoch-regimen",
+    "title": "R-EPOCH regimen",
+    "aliases": [
+      "R-EPOCH",
+      "Rituximab plus EPOCH",
+      "EPOCH-R"
+    ],
+    "pages": [
+      209
+    ],
+    "group": "medicines",
+    "meaning": "A lymphoma regimen combining rituximab with etoposide, prednisone, vincristine, cyclophosphamide and doxorubicin.",
+    "url": "https://www.cancer.gov/about-cancer/treatment/drugs/r-epoch"
+  },
+  {
+    "id": "SVDX-radiation-colitis",
+    "title": "Radiation colitis",
+    "aliases": [
+      "Radiation-induced colitis"
+    ],
+    "pages": [
+      176
+    ],
+    "group": "clinical",
+    "meaning": "Injury and inflammation of the colon following radiation exposure, usually during cancer treatment. Symptoms can include diarrhoea, pain and rectal bleeding.",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK526032/"
+  },
+  {
+    "id": "SVDX-radiation-proctitis",
+    "title": "Radiation proctitis",
+    "aliases": [
+      "Radiation proctopathy"
+    ],
+    "pages": [
+      176
+    ],
+    "group": "clinical",
+    "meaning": "Rectal damage from pelvic radiotherapy. Bleeding, mucus, pain and a frequent urge to pass stool may develop during treatment or months later.",
+    "url": "https://www.mayoclinic.org/diseases-conditions/proctitis/symptoms-causes/syc-20376933"
+  },
+  {
+    "id": "SVDX-rebleeding",
+    "title": "Rebleeding",
+    "aliases": [
+      "Recurrent gastrointestinal bleeding",
+      "Recurrent GI bleeding"
+    ],
+    "pages": [
+      124
+    ],
+    "group": "signs",
+    "meaning": "Return of bleeding after an initial episode has stopped. New haematemesis or circulatory deterioration can be clues after an upper gastrointestinal bleed.",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK552046/"
+  },
+  {
+    "id": "SVDX-recombinant-zoster-vaccine",
+    "title": "Recombinant zoster vaccine",
+    "aliases": [
+      "Shingrix",
+      "RZV",
+      "Recombinant shingles vaccine"
+    ],
+    "pages": [
+      214
+    ],
+    "group": "medicines",
+    "meaning": "A non-live vaccine containing a varicella-zoster virus protein and an adjuvant. It helps prevent shingles and related complications.",
+    "url": "https://www.cdc.gov/shingles/vaccines/"
+  },
+  {
+    "id": "SVDX-rectal-sparing",
+    "title": "Rectal sparing",
+    "aliases": [
+      "Rectal sparing in colitis"
+    ],
+    "pages": [
+      183
+    ],
+    "group": "signs",
+    "meaning": "A distribution in which the rectum remains relatively unaffected despite inflammation elsewhere in the colon. It may occur in Crohn’s disease and some cases of ulcerative colitis.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4071881/"
+  },
+  {
+    "id": "SVDX-right-iliac-fossa-mass",
+    "title": "Right iliac fossa mass",
+    "aliases": [
+      "RIF mass",
+      "Right lower quadrant mass",
+      "RLQ mass"
+    ],
+    "pages": [
+      201
+    ],
+    "group": "signs",
+    "meaning": "A lump detected in the lower right abdomen. A mass in this region can arise from bowel inflammation, intestinal tuberculosis, a tumour or a nearby organ.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6891021/"
+  },
+  {
+    "id": "SVDX-right-upper-quadrant-pain",
+    "title": "Right upper quadrant pain",
+    "aliases": [
+      "Right hypochondrial pain",
+      "RUQ pain",
+      "Pain under right ribs"
+    ],
+    "pages": [
+      150
+    ],
+    "group": "signs",
+    "meaning": "Discomfort in the upper right abdomen beneath the ribs. Possible sources include the liver, gallbladder, bile ducts and nearby structures.",
+    "url": "https://my.clevelandclinic.org/health/symptoms/right-side-abdominal-pain"
+  },
+  {
+    "id": "SVDX-riociguat",
+    "title": "Riociguat",
+    "aliases": [
+      "Adempas"
+    ],
+    "pages": [
+      157
+    ],
+    "group": "medicines",
+    "meaning": "A soluble guanylate cyclase stimulator that promotes vasodilation in selected forms of pulmonary hypertension.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10110735/"
+  },
+  {
+    "id": "SVDX-rockall-score",
+    "title": "Rockall score",
+    "aliases": [
+      "Rockall risk score",
+      "Full Rockall score"
+    ],
+    "pages": [
+      124
+    ],
+    "group": "tests",
+    "meaning": "An upper GI bleeding score that estimates risks of death and recurrent bleeding. The full score incorporates clinical features, endoscopic diagnosis and signs of recent haemorrhage.",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK552046/"
+  },
+  {
+    "id": "SVDX-runyons-criteria",
+    "title": "Runyon’s criteria",
+    "aliases": [
+      "Runyon criteria",
+      "Runyons criteria for secondary peritonitis"
+    ],
+    "pages": [
+      156
+    ],
+    "group": "tests",
+    "meaning": "Three ascitic fluid findings that can suggest a secondary source of peritonitis. They assess high protein, low glucose and elevated lactate dehydrogenase.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10000989/"
+  },
+  {
+    "id": "SVDX-saddle-anesthesia",
+    "title": "Saddle anaesthesia",
+    "aliases": [
+      "Saddle numbness",
+      "Saddle sensory loss",
+      "Perineal numbness"
+    ],
+    "pages": [
+      210
+    ],
+    "group": "signs",
+    "meaning": "Reduced or absent sensation around the perineum, buttocks and inner thighs. This can signal compression of the cauda equina.",
+    "url": "https://my.clevelandclinic.org/health/diseases/22132-cauda-equina-syndrome"
+  },
+  {
+    "id": "SVDX-secondary-bacterial-peritonitis",
+    "title": "Secondary bacterial peritonitis",
+    "aliases": [],
+    "pages": [
+      156
+    ],
+    "group": "clinical",
+    "meaning": "Infection of the peritoneal cavity arising from an abdominal source such as a perforated bowel or abscess.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10000989/"
+  },
+  {
+    "id": "SVDX-secondary-prophylaxis",
+    "title": "Secondary prophylaxis",
+    "aliases": [
+      "Secondary infection prophylaxis",
+      "Maintenance prophylaxis"
+    ],
+    "pages": [
+      217
+    ],
+    "group": "tests",
+    "meaning": "Preventive treatment after a previous episode of disease to lower the risk of recurrence.",
+    "url": "https://clinicalinfo.hiv.gov/en/glossary/maintenance-therapy"
+  },
+  {
+    "id": "SVDX-secretory-diarrhea",
+    "title": "Secretory diarrhoea",
+    "aliases": [
+      "Secretory watery diarrhoea"
+    ],
+    "pages": [
+      193
+    ],
+    "group": "clinical",
+    "meaning": "The intestine releases more fluid and electrolytes than it absorbs. Watery stools often continue during fasting and the stool osmotic gap is typically low.",
+    "url": "https://www.msdmanuals.com/professional/gastrointestinal-disorders/symptoms-of-gastrointestinal-disorders/diarrhea"
+  },
+  {
+    "id": "SVDX-sehcat-test",
+    "title": "SeHCAT test",
+    "aliases": [
+      "75SeHCAT",
+      "SeHCAT retention test",
+      "Selenium-75 homocholic acid taurine test",
+      "Bile acid retention scan",
+      "SeHCAT",
+      "Selenium-75 homocholic acid taurine"
+    ],
+    "pages": [
+      194
+    ],
+    "group": "tests",
+    "meaning": "A scan measures how much of a swallowed radiolabelled bile acid analogue remains after seven days. Low retention suggests excessive bile acid loss.",
+    "url": "https://gut.bmj.com/content/67/8/1380"
+  },
+  {
+    "id": "SVDX-selexipag",
+    "title": "Selexipag",
+    "aliases": [
+      "Uptravi"
+    ],
+    "pages": [
+      157
+    ],
+    "group": "medicines",
+    "meaning": "A selective prostacyclin receptor agonist that relaxes pulmonary arterial smooth muscle and is used in pulmonary arterial hypertension.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10110735/"
+  },
+  {
+    "id": "SVDX-sengstaken-blakemore-tube",
+    "title": "Sengstaken–Blakemore tube",
+    "aliases": [
+      "Sengstaken tube",
+      "Blakemore tube"
+    ],
+    "pages": [
+      123
+    ],
+    "group": "tests",
+    "meaning": "A tube with inflatable balloons used for temporary compression of bleeding varices while definitive haemostasis is arranged.",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK558924/"
+  },
+  {
+    "id": "SVDX-sensory-ataxia",
+    "title": "Sensory ataxia",
+    "aliases": [
+      "Proprioceptive ataxia",
+      "Sensory incoordination"
+    ],
+    "pages": [
+      210
+    ],
+    "group": "signs",
+    "meaning": "Unsteadiness from impaired awareness of limb position. Balance often deteriorates when vision cannot compensate, especially with the eyes closed.",
+    "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK563187/"
+  },
+  {
+    "id": "SVDX-septic-embolism",
+    "title": "Septic embolism",
+    "aliases": [
+      "Septic emboli",
+      "Septic embolus",
+      "Infected embolus"
+    ],
+    "pages": [
+      106
+    ],
+    "group": "clinical",
+    "meaning": "Infected material travels in the bloodstream, blocks a vessel and can seed infection at the site of obstruction.",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK549827/"
+  },
+  {
+    "id": "SVDX-serum-7-alpha-hydroxy-4-cholesten-3-one",
+    "title": "Serum 7-alpha-hydroxy-4-cholesten-3-one",
+    "aliases": [
+      "Serum C4 for bile acid diarrhoea",
+      "7-alpha-hydroxycholestenone",
+      "7αC4",
+      "7aC4",
+      "7-alpha-C4"
+    ],
+    "pages": [
+      200
+    ],
+    "group": "tests",
+    "meaning": "An intermediate in the production of bile acids. Raised levels can indicate increased bile acid synthesis and help identify bile acid diarrhoea.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2705747/"
+  },
+  {
+    "id": "SVDX-serum-beta-d-glucan-test",
+    "title": "Serum beta-D-glucan test",
+    "aliases": [
+      "Beta-D-glucan",
+      "Serum beta glucan",
+      "BDG test",
+      "1,3-beta-D-glucan assay"
+    ],
+    "pages": [
+      206
+    ],
+    "group": "tests",
+    "meaning": "A blood test for a fungal cell wall component. Elevation can support suspected Pneumocystis pneumonia but also occurs with other fungal infections.",
+    "url": "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-opportunistic-infections/pneumocystis"
+  },
+  {
+    "id": "SVDX-small-bowel-follow-through",
+    "title": "Small bowel follow-through",
+    "aliases": [
+      "Barium follow-through",
+      "SBFT"
+    ],
+    "pages": [
+      178
+    ],
+    "group": "tests",
+    "meaning": "A series of radiographs tracks swallowed contrast through the small intestine to show its shape, narrowing and transit.",
+    "url": "https://www.radiologyinfo.org/en/info/small-bowel-follow-thru"
+  },
+  {
+    "id": "SVDX-small-duct-primary-sclerosing-cholangitis",
+    "title": "Small-duct primary sclerosing cholangitis",
+    "aliases": [
+      "Small duct PSC",
+      "Small duct sclerosing cholangitis"
+    ],
+    "pages": [
+      168
+    ],
+    "group": "clinical",
+    "meaning": "A form of primary sclerosing cholangitis in which the small bile ducts are affected. Liver biopsy can show characteristic changes despite a normal cholangiogram.",
+    "url": "https://www.aasld.org/sites/default/files/2023-01/Hepatology%20-%202022%20-%20Bowlus%20-%20AASLD%20practice%20guidance%20on%20primary%20sclerosing%20cholangitis%20and%20cholangiocarcinoma.pdf#page=6"
+  },
+  {
+    "id": "SVDX-small-intestinal-bacterial-overgrowth",
+    "title": "Small intestinal bacterial overgrowth",
+    "aliases": [
+      "SIBO",
+      "Small bowel bacterial overgrowth",
+      "SBBO",
+      "Bacterial overgrowth of the small intestine"
+    ],
+    "pages": [
+      196
+    ],
+    "group": "clinical",
+    "meaning": "Excess bacteria in the small intestine can cause bloating, diarrhoea and malabsorption. A surgically created blind loop is one possible predisposing factor.",
+    "url": "https://www.msdmanuals.com/professional/gastrointestinal-disorders/malabsorption-syndromes/small-intestinal-bacterial-overgrowth-sibo"
+  },
+  {
+    "id": "SVDX-spherocytes",
+    "title": "Spherocytes",
+    "aliases": [
+      "Spherocyte"
+    ],
+    "pages": [
+      195
+    ],
+    "group": "signs",
+    "meaning": "Dense, round red blood cells lacking the usual central pallor on a blood film. They can occur with hereditary spherocytosis or immune haemolysis.",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK263/"
+  },
+  {
+    "id": "SVDX-splenic-vein-thrombosis",
+    "title": "Splenic vein thrombosis",
+    "aliases": [
+      "Thrombosis of the splenic vein"
+    ],
+    "pages": [
+      127
+    ],
+    "group": "clinical",
+    "meaning": "A clot obstructing the splenic vein. It can cause left-sided portal hypertension and isolated gastric varices, particularly after pancreatitis.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5472936/"
+  },
+  {
+    "id": "SVDX-stool-culture",
+    "title": "Stool culture",
+    "aliases": [
+      "Faecal culture",
+      "Fecal culture",
+      "Stool bacterial culture"
+    ],
+    "pages": [
+      178
+    ],
+    "group": "tests",
+    "meaning": "A laboratory test that grows bacteria from a stool sample to identify organisms that may be causing diarrhoea.",
+    "url": "https://medlineplus.gov/ency/article/003758.htm"
+  },
+  {
+    "id": "SVDX-stool-osmotic-gap",
+    "title": "Stool osmotic gap",
+    "aliases": [
+      "Faecal osmotic gap",
+      "Fecal osmotic gap"
+    ],
+    "pages": [
+      193
+    ],
+    "group": "tests",
+    "meaning": "An estimate of unmeasured particles in watery stool. Subtract twice the sum of stool sodium and potassium concentrations from 290. A high gap favours an osmotic contribution.",
+    "url": "https://www.msdmanuals.com/professional/gastrointestinal-disorders/symptoms-of-gastrointestinal-disorders/diarrhea"
+  },
+  {
+    "id": "SVDX-stool-ova-and-parasite-examination",
+    "title": "Stool ova and parasite examination",
+    "aliases": [
+      "Ova and parasites",
+      "Ova and cysts",
+      "Stool O&P",
+      "Ova and parasite test"
+    ],
+    "pages": [
+      178
+    ],
+    "group": "tests",
+    "meaning": "Microscopic examination of stool for intestinal parasites, their eggs or cysts.",
+    "url": "https://medlineplus.gov/lab-tests/ova-and-parasite-test/"
+  },
+  {
+    "id": "SVDX-subclinical-carditis",
+    "title": "Subclinical carditis",
+    "aliases": [
+      "Silent rheumatic carditis"
+    ],
+    "pages": [
+      116
+    ],
+    "group": "clinical",
+    "meaning": "Rheumatic valve inflammation detected by Doppler echocardiography without the characteristic murmur on examination.",
+    "url": "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/diagnosing-acute-rheumatic-fever.html"
+  },
+  {
+    "id": "SVDX-subcutaneous-nodule",
+    "title": "Subcutaneous nodule",
+    "aliases": [
+      "Subcutaneous nodules",
+      "Nodule under the skin"
+    ],
+    "pages": [
+      116
+    ],
+    "group": "signs",
+    "meaning": "A discrete lump beneath the skin. In acute rheumatic fever these are usually firm, painless nodules over bony prominences or near tendons.",
+    "url": "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/acute-rheumatic-fever.html"
+  },
+  {
+    "id": "SVDX-succussion-splash",
+    "title": "Succussion splash",
+    "aliases": [
+      "Epigastric succussion splash",
+      "Gastric splash"
+    ],
+    "pages": [
+      126
+    ],
+    "group": "signs",
+    "meaning": "A sloshing sound produced by movement of fluid and gas in the stomach. A persistent splash several hours after eating can suggest impaired gastric emptying.",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK557826/"
+  },
+  {
+    "id": "SVDX-sudan-stain-for-stool-fat",
+    "title": "Sudan stain for stool fat",
+    "aliases": [
+      "Sudan stain",
+      "Sudan III stain",
+      "Qualitative faecal fat stain"
+    ],
+    "pages": [
+      193
+    ],
+    "group": "tests",
+    "meaning": "A dye colours fat droplets in stool so they can be seen under a microscope. This is a screening method for excess stool fat.",
+    "url": "https://www.msdmanuals.com/professional/gastrointestinal-disorders/malabsorption-syndromes/overview-of-malabsorption"
+  },
+  {
+    "id": "SVDX-systemic-embolism",
+    "title": "Systemic embolism",
+    "aliases": [
+      "Systemic embolisation",
+      "Systemic arterial embolism"
+    ],
+    "pages": [
+      108
+    ],
+    "group": "clinical",
+    "meaning": "Material carried in the arterial circulation obstructs blood flow to an organ or limb. In left-sided endocarditis, fragments of an infected valve mass can travel to the brain or spleen.",
+    "url": "https://www.msdmanuals.com/professional/cardiovascular-disorders/endocarditis/infective-endocarditis"
+  },
+  {
+    "id": "SVDX-t-spot-tb",
+    "title": "T-SPOT.TB",
+    "aliases": [
+      "T-SPOT",
+      "T SPOT TB test"
+    ],
+    "pages": [
+      207
+    ],
+    "group": "tests",
+    "meaning": "A tuberculosis blood test that counts immune cells releasing interferon gamma after exposure to specific mycobacterial antigens.",
+    "url": "https://www.cdc.gov/tb/hcp/testing-diagnosis/interferon-gamma-release-assay.html"
+  },
+  {
+    "id": "SVDX-tapping-apex-beat",
+    "title": "Tapping apex beat",
+    "aliases": [
+      "Tapping cardiac apex",
+      "Tapping apical impulse"
+    ],
+    "pages": [
+      117
+    ],
+    "group": "signs",
+    "meaning": "A short, palpable impulse at the cardiac apex that coincides with a loud first heart sound. It is classically described in mitral stenosis.",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK2220/"
+  },
+  {
+    "id": "SVDX-target-cells",
+    "title": "Target cells",
+    "aliases": [
+      "Codocytes",
+      "Target cell erythrocytes"
+    ],
+    "pages": [
+      195
+    ],
+    "group": "signs",
+    "meaning": "Red cells with a central area of haemoglobin separated from the outer rim by a pale ring. They can appear in thalassaemia, liver disease or after splenectomy.",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK263/"
+  },
+  {
+    "id": "SVDX-telotristat-ethyl",
+    "title": "Telotristat ethyl",
+    "aliases": [
+      "Telotristat",
+      "Xermelo"
+    ],
+    "pages": [
+      199
+    ],
+    "group": "medicines",
+    "meaning": "A medicine that reduces serotonin production by inhibiting tryptophan hydroxylase. It can help control diarrhoea associated with carcinoid syndrome.",
+    "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/xermelo"
+  },
+  {
+    "id": "SVDX-tissue-transglutaminase-antibodies",
+    "title": "Tissue transglutaminase antibodies",
+    "aliases": [
+      "Anti-tTG",
+      "Anti-tissue transglutaminase antibodies",
+      "tTG-IgA",
+      "tTG-IgG",
+      "IgA tissue transglutaminase"
+    ],
+    "pages": [
+      194
+    ],
+    "group": "tests",
+    "meaning": "Antibodies against tissue transglutaminase, an enzyme involved in the immune response to gluten. The IgA test is commonly used to investigate coeliac disease.",
+    "url": "https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/digestive-diseases/celiac-disease-health-care-professionals"
+  },
+  {
+    "id": "SVDX-tld-regimen",
+    "title": "TLD regimen",
+    "aliases": [
+      "TLD",
+      "Tenofovir lamivudine dolutegravir",
+      "TDF 3TC DTG",
+      "Viropil"
+    ],
+    "pages": [
+      223
+    ],
+    "group": "medicines",
+    "meaning": "A three-drug HIV regimen combining tenofovir disoproxil fumarate, lamivudine and dolutegravir.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10332643/"
+  },
+  {
+    "id": "SVDX-tle-regimen",
+    "title": "TLE regimen",
+    "aliases": [
+      "Tenofovir lamivudine efavirenz",
+      "TDF 3TC EFV"
+    ],
+    "pages": [
+      223
+    ],
+    "group": "medicines",
+    "meaning": "A three-drug HIV regimen combining tenofovir disoproxil fumarate, lamivudine and efavirenz.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10332643/"
+  },
+  {
+    "id": "SVDX-transarterial-chemotherapy-infusion",
+    "title": "Transarterial chemotherapy infusion",
+    "aliases": [
+      "TACI",
+      "Transcatheter arterial chemoinfusion"
+    ],
+    "pages": [
+      173
+    ],
+    "group": "tests",
+    "meaning": "Delivery of chemotherapy into arteries supplying a tumour, such as a liver tumour. Arterial infusion alone does not involve intentional vessel occlusion.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4284218/"
+  },
+  {
+    "id": "SVDX-transferrin-saturation",
+    "title": "Transferrin saturation",
+    "aliases": [
+      "TSAT",
+      "Iron saturation"
+    ],
+    "pages": [
+      162
+    ],
+    "group": "tests",
+    "meaning": "The percentage of transferrin iron-binding sites occupied by iron. It is commonly calculated from serum iron divided by total iron-binding capacity.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3149125/"
+  },
+  {
+    "id": "SVDX-treatment-naive",
+    "title": "Treatment-naive",
+    "aliases": [
+      "ART-naive",
+      "Antiretroviral-naive"
+    ],
+    "pages": [
+      221
+    ],
+    "group": "clinical",
+    "meaning": "Describes someone who has never received treatment for the condition being discussed. In HIV care, ART-naive means no previous antiretroviral treatment.",
+    "url": "https://clinicalinfo.hiv.gov/en/glossary/treatment-naive"
+  },
+  {
+    "id": "SVDX-treponemal-test",
+    "title": "Treponemal test",
+    "aliases": [
+      "Treponemal antibody test",
+      "Treponemal tests",
+      "Treponemal syphilis test"
+    ],
+    "pages": [
+      216
+    ],
+    "group": "tests",
+    "meaning": "A test for antibodies directed against Treponema pallidum antigens. Results often remain reactive after successful treatment.",
+    "url": "https://www.cdc.gov/std/treatment-guidelines/syphilis.htm"
+  },
+  {
+    "id": "SVDX-treprostinil",
+    "title": "Treprostinil",
+    "aliases": [
+      "Remodulin",
+      "Tyvaso"
+    ],
+    "pages": [
+      157
+    ],
+    "group": "medicines",
+    "meaning": "A prostacyclin analogue that dilates pulmonary blood vessels and inhibits platelet aggregation.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9877237/"
+  },
+  {
+    "id": "SVDX-truelove-and-witts-criteria",
+    "title": "Truelove and Witts criteria",
+    "aliases": [
+      "Truelove–Witts criteria",
+      "Truelove and Witts severity index",
+      "Modified Truelove and Witts criteria"
+    ],
+    "pages": [
+      182
+    ],
+    "group": "tests",
+    "meaning": "A clinical assessment of ulcerative colitis severity that combines bloody stool frequency with signs of systemic illness and laboratory markers of inflammation.",
+    "url": "https://gut.bmj.com/content/74/Suppl_2/s1"
+  },
+  {
+    "id": "SVDX-ulcerative-jejunoileitis",
+    "title": "Ulcerative jejunoileitis",
+    "aliases": [
+      "Ulcerative jejuno-ileitis",
+      "Ulcerative jejunitis"
+    ],
+    "pages": [
+      195
+    ],
+    "group": "clinical",
+    "meaning": "A rare disorder with deep ulcers in the small intestine, associated with refractory coeliac disease. It may cause pain, bleeding or intestinal obstruction.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/16292096/"
+  },
+  {
+    "id": "SVDX-undetectable-viral-load",
+    "title": "Undetectable viral load",
+    "aliases": [
+      "Undetectable HIV viral load",
+      "Undetectable HIV RNA"
+    ],
+    "pages": [
+      222
+    ],
+    "group": "signs",
+    "meaning": "A result in which the amount of HIV RNA is below the detection limit of the assay. HIV may remain in the body.",
+    "url": "https://clinicalinfo.hiv.gov/en/glossary/undetectable-viral-load"
+  },
+  {
+    "id": "SVDX-unmasking-iris",
+    "title": "Unmasking IRIS",
+    "aliases": [
+      "Unmasking immune reconstitution inflammatory syndrome"
+    ],
+    "pages": [
+      217
+    ],
+    "group": "clinical",
+    "meaning": "Inflammatory symptoms reveal a previously unrecognised infection or disease as immune function recovers after starting antiretroviral therapy.",
+    "url": "https://www.hivguidelines.org/guideline/hiv-iris/"
+  },
+  {
+    "id": "SVDX-urinary-5-hydroxyindoleacetic-acid",
+    "title": "Urinary 5-hydroxyindoleacetic acid",
+    "aliases": [
+      "5-HIAA",
+      "5HIAA",
+      "24-hour urinary 5-HIAA",
+      "Urinary 5-HIAA",
+      "5-hydroxyindoleacetic acid"
+    ],
+    "pages": [
+      199
+    ],
+    "group": "tests",
+    "meaning": "5-HIAA is a breakdown product of serotonin. Its measurement in urine helps investigate serotonin-producing neuroendocrine tumours and carcinoid syndrome.",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK551684/"
+  },
+  {
+    "id": "SVDX-urinary-copper-excretion",
+    "title": "Urinary copper excretion",
+    "aliases": [
+      "24-hour urinary copper",
+      "24 hour urine copper test"
+    ],
+    "pages": [
+      163
+    ],
+    "group": "tests",
+    "meaning": "A measurement of the copper passed in urine over a day. It contributes to the assessment of Wilson disease and monitoring of copper-lowering treatment.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10187853/"
+  },
+  {
+    "id": "SVDX-valvular-vegetation",
+    "title": "Valvular vegetation",
+    "aliases": [
+      "Valve vegetation",
+      "Endocardial vegetation",
+      "Vegetation"
+    ],
+    "pages": [
+      108
+    ],
+    "group": "signs",
+    "meaning": "A mass attached to a valve or another endocardial surface. In infective endocarditis, it typically contains fibrin, platelets and microorganisms.",
+    "url": "https://www.msdmanuals.com/professional/cardiovascular-disorders/endocarditis/infective-endocarditis"
+  },
+  {
+    "id": "SVDX-variceal-bleeding",
+    "title": "Variceal bleeding",
+    "aliases": [
+      "Variceal haemorrhage",
+      "Bleeding varices",
+      "Variceal bleed"
+    ],
+    "pages": [
+      123,
+      129
+    ],
+    "group": "clinical",
+    "meaning": "Bleeding from ruptured dilated veins, commonly in the lower oesophagus or stomach in people with portal hypertension.",
+    "url": "https://www.msdmanuals.com/professional/gastrointestinal-disorders/gastrointestinal-bleeding/varices"
+  },
+  {
+    "id": "SVDX-vdrl-test",
+    "title": "VDRL test",
+    "aliases": [
+      "VDRL",
+      "Venereal Disease Research Laboratory assay",
+      "VDRL syphilis test",
+      "Venereal Disease Research Laboratory Test"
+    ],
+    "pages": [
+      216
+    ],
+    "group": "tests",
+    "meaning": "A nontreponemal serological test used in syphilis evaluation. Testing cerebrospinal fluid with VDRL can also help assess suspected neurosyphilis.",
+    "url": "https://www.cdc.gov/std/treatment-guidelines/syphilis.htm"
+  },
+  {
+    "id": "SVDX-verner-morrison-syndrome",
+    "title": "Verner–Morrison syndrome",
+    "aliases": [
+      "WDHA",
+      "WDHA syndrome",
+      "Watery diarrhoea, hypokalaemia and achlorhydria syndrome"
+    ],
+    "pages": [
+      199
+    ],
+    "group": "clinical",
+    "meaning": "A syndrome of profuse secretory diarrhoea, low potassium and reduced or absent gastric acid secretion, typically due to a tumour releasing vasoactive intestinal peptide.",
+    "url": "https://www.msdmanuals.com/professional/oncology/gastrointestinal-and-pancreatic-neuroendocrine-tumors-nets/vipoma"
+  },
+  {
+    "id": "SVDX-villous-atrophy",
+    "title": "Villous atrophy",
+    "aliases": [
+      "Villous blunting",
+      "Subtotal villous atrophy",
+      "Flattening of intestinal villi"
+    ],
+    "pages": [
+      194
+    ],
+    "group": "signs",
+    "meaning": "Shortening or loss of the finger-like projections of the small intestinal lining reduces the area available for absorption. Coeliac disease is one possible cause.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7931573/"
+  },
+  {
+    "id": "SVDX-vision-loss",
+    "title": "Vision loss",
+    "aliases": [
+      "Visual loss",
+      "Loss of vision",
+      "Loss of sight",
+      "Reduced vision"
+    ],
+    "pages": [
+      210
+    ],
+    "group": "signs",
+    "meaning": "A partial or complete decline in the ability to see with one or both eyes. The time course, pain and distribution of the loss help localise the cause.",
+    "url": "https://www.msdmanuals.com/professional/eye-disorders/symptoms-of-ophthalmologic-disorders/acute-vision-loss"
+  },
+  {
+    "id": "SVDX-vitamin-k-antagonist",
+    "title": "Vitamin K antagonist",
+    "aliases": [
+      "Vitamin K antagonists",
+      "VKA",
+      "VKAs"
+    ],
+    "pages": [
+      119
+    ],
+    "group": "medicines",
+    "meaning": "An anticoagulant such as warfarin that interferes with vitamin K recycling and reduces the production of functional vitamin K-dependent clotting factors.",
+    "url": "https://www.heart.org/en/health-topics/arrhythmia/prevention--treatment-of-arrhythmia/a-patients-guide-to-taking-warfarin"
+  },
+  {
+    "id": "SVDX-warthin-starry-stain",
+    "title": "Warthin–Starry stain",
+    "aliases": [
+      "Warthin-Starry silver stain",
+      "Warthin Starry"
+    ],
+    "pages": [
+      214
+    ],
+    "group": "tests",
+    "meaning": "A silver stain used on tissue specimens to highlight certain bacteria, including clusters of Bartonella in bacillary angiomatosis.",
+    "url": "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-opportunistic-infections/bartonellosis"
+  },
+  {
+    "id": "SVDX-wedged-hepatic-venous-pressure",
+    "title": "Wedged hepatic venous pressure",
+    "aliases": [
+      "WHVP",
+      "Hepatic vein wedge pressure"
+    ],
+    "pages": [
+      128
+    ],
+    "group": "tests",
+    "meaning": "Pressure measured beyond an occlusion in a hepatic vein. It reflects sinusoidal pressure and helps estimate portal pressure in cirrhosis.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8764917/"
+  },
+  {
+    "id": "SVDX-west-haven-criteria",
+    "title": "West Haven criteria",
+    "aliases": [
+      "West Haven grading",
+      "Hepatic encephalopathy grading"
+    ],
+    "pages": [
+      158
+    ],
+    "group": "tests",
+    "meaning": "A clinical grading system for hepatic encephalopathy based on changes in behaviour, cognition, consciousness and neurological signs.",
+    "url": "https://www.aasld.org/liver-fellow-network/core-series/back-basics/back-basics-decoding-hepatic-encephalopathy"
+  },
+  {
+    "id": "SVM7347",
+    "title": "HIV: PrEP and PEP",
+    "aliases": [
+      "PrEP",
+      "PEP",
+      "HIV PrEP",
+      "HIV PEP",
+      "HIV pre-exposure prophylaxis",
+      "HIV post-exposure prophylaxis",
+      "Preexposure prophylaxis",
+      "Postexposure prophylaxis"
+    ],
+    "pages": [
+      219
+    ]
+  },
+  {
+    "id": "SVX-adefovir",
+    "title": "Adefovir",
+    "aliases": [
+      "Adefovir dipivoxil"
+    ],
+    "pages": [
+      145
+    ]
+  },
+  {
+    "id": "SVX-cabotegravir",
+    "title": "Cabotegravir",
+    "aliases": [
+      "CAB antiretroviral"
+    ],
+    "pages": [
+      221
+    ]
+  },
+  {
+    "id": "SVX-caput-medusae",
+    "title": "Caput medusae",
+    "aliases": [
+      "Dilated periumbilical veins",
+      "Radiating umbilical veins"
+    ],
+    "pages": [
+      128
+    ]
+  },
+  {
+    "id": "SVX-co-trimoxazole",
+    "title": "Co-trimoxazole (trimethoprim–sulfamethoxazole)",
+    "aliases": [
+      "Septran",
+      "Septran DS",
+      "TMP SMZ"
+    ],
+    "pages": [
+      206
+    ]
+  },
+  {
+    "id": "SVX-efavirenz",
+    "title": "Efavirenz",
+    "aliases": [
+      "EFV"
+    ],
+    "pages": [
+      223
+    ]
+  },
+  {
+    "id": "SVX-fostemsavir",
+    "title": "Fostemsavir",
+    "aliases": [
+      "FTR",
+      "Rukobia"
+    ],
+    "pages": [
+      224
+    ]
+  },
+  {
+    "id": "SVX-k-f-ring",
+    "title": "Kayser–Fleischer ring",
+    "aliases": [
+      "KF rings",
+      "K F rings"
+    ],
+    "pages": [
+      163
+    ]
+  },
+  {
+    "id": "SVX-peginterferon",
+    "title": "Peginterferon",
+    "aliases": [
+      "Pegylated interferon alfa"
+    ],
+    "pages": [
+      146
+    ]
+  },
+  {
+    "id": "SVX-portal-hypertensive-gastropathy",
+    "title": "Portal hypertensive gastropathy",
+    "aliases": [
+      "Congestive gastropathy"
+    ],
+    "pages": [
+      129
+    ]
+  },
+  {
+    "id": "SVX-portopulmonary-hypertension",
+    "title": "Portopulmonary hypertension",
+    "aliases": [
+      "Porto-pulmonary hypertension"
+    ],
+    "pages": [
+      157
+    ]
+  },
+  {
+    "id": "SVX-roth-spots",
+    "title": "Roth spots",
+    "aliases": [
+      "White-centred retinal haemorrhage"
+    ],
+    "pages": [
+      107
+    ]
+  },
+  {
+    "id": "SVX-sofosbuvir-velpatasvir",
+    "title": "Sofosbuvir / velpatasvir",
+    "aliases": [
+      "SOF VEL",
+      "Epclusa"
+    ],
+    "pages": [
+      133
+    ]
+  },
+  {
+    "id": "SVX-splinter-haemorrhages",
+    "title": "Splinter haemorrhages",
+    "aliases": [
+      "Linear nail haemorrhages"
+    ],
+    "pages": [
+      107
+    ]
+  },
+  {
+    "id": "SVX-tenofovir-disoproxil",
+    "title": "Tenofovir disoproxil",
+    "aliases": [
+      "TDF",
+      "Tenofovir DF"
+    ],
+    "pages": [
+      221
+    ]
+  }
+]

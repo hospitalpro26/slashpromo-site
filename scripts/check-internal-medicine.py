@@ -28,9 +28,22 @@ pack=catalog[0]
 db=open_pack(pack)
 prior=open_pack(pack['previous'])
 before={r[0]:r[1:6] for r in prior.execute('SELECT * FROM entries')}
-assert len(before)==500
+classic=open_pack(pack['previous']['previous'])
+assert len(before)==13774 and classic.execute("SELECT count(*) FROM entries").fetchone()[0]==500
+classic.close()
 entries={r[0]:r[1:] for r in db.execute('SELECT * FROM entries')}
-assert all(entries[k][:5]==v for k,v in before.items())
+for k,v in before.items():
+    assert entries[k][0]==v[0] and entries[k][2:5]==v[2:5]
+    old={s for s in v[1].split(' · ') if s}
+    if k=="SVC74716":
+        old.discard("Venereal Disease Research Laboratory Test")
+    assert old.issubset(entries[k][1].split(' · '))
+new=json.loads((root/'scripts/medicine-index/drs-clinical.json').read_text())
+assert len(entries)==len(before)+sum('meaning' in e for e in new)
+for e in new:
+    record=entries[e['id']]
+    assert e['title']==record[0] and 'DRs Clinical' in record[5]
+    assert all(norm(a) in {norm(n) for n in record[1].split(' · ')} for a in e['aliases'])
 assert len(entries)==pack['count']
 assert len(set(norm(row[0]) for row in entries.values()))==len(entries)
 assert collections.Counter(r[3] for r in entries.values()) == pack['specialties']
@@ -56,4 +69,4 @@ for p in catalog[1:]:
     base=open_pack(p)
     assert not set(entries).intersection(x[0] for x in base.execute('SELECT id FROM entries'))
     base.close()
-print('PASS',len(entries),'entries,',len(names),'indexed names and spellings,',len(before),'unchanged profile IDs, all 8 companion packs')
+print('PASS',len(entries),'entries,',len(names),'indexed names and spellings,',len(before),'preserved existing IDs, all 8 companion packs')

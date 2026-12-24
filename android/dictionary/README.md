@@ -2,6 +2,12 @@
 
 These nine optional gzip files contain read-only SQLite reference databases. Only the catalog in the Android raw resources ships inside the app. The app retrieves files from the GitHub release tag pinned in MedicalDictionary.java, checks the decoded size and SHA-256 from the signed catalog, checks both tables and installs each category atomically. Completed categories work independently. The local list of bookmarks and recent terms is device-specific. Search stays local by default. Missing-term suggestions are a separate opt-in for the current sign-in on this device. A submitted unfiltered search across the eight original packs and any installed supplement can queue a short term only when there is no match. Typing, partial downloads, filtered lists, bookmarks, recent terms and successful searches are excluded. Members have 15 seconds to undo a suggestion. Switching off or signing out discards pending reports. Offline suggestions expire after seven days. The service authenticates requests and aggregates terms without sender identifiers. The owner can change the editorial status. This never creates an entry automatically.
 
+## DRs Clinical expansion (Android 196)
+
+The Internal Medicine download now contains 14,072 records. It adds 298 original definitions and expands the search names of 238 existing entries. Prior editions remain readable while a new download is verified. Saved entry identifiers are unchanged. The long name of the VDRL test now belongs to its own record, separate from the rapid plasma reagin test.
+
+The supplementary file `scripts/medicine-index/drs-clinical.json` contains the terms, search names and page references from the study review. New definitions have a source link. No chapter text or images are included. The same database supports Android and the iPhone web app. Use the build and verification commands below with all prior reference archives present. The resulting manifest retains both earlier offline editions.
+
 ## Internal Medicine study edition (Android 193)
 
 The optional Internal Medicine download includes the original 500 specialty profiles and a study vocabulary selected from the eight existing dictionary packs, alongside additional medicine and clinical entries. The single expanded database works independently. An existing 500-profile download remains readable if the user has not updated or an update fails. The updated app checks the database digest and row counts before changing editions. Saved IDs continue to work. Removing the category explicitly removes both local editions.

@@ -203,12 +203,43 @@ def make_rows(old, base):
     return sorted(output.values(),key=lambda r:r[8])
 
 
+def extend_clinical(rows):
+    """Keep stable saved IDs. Add original definitions and reviewed search names."""
+    index = {r[0]:r for r in rows}
+    # RPR and VDRL are distinct nontreponemal tests. Transfer the misplaced name.
+    rpr = index["SVC74716"]
+    name = "Venereal Disease Research Laboratory Test"
+    rpr[2] = " · ".join(s for s in rpr[2].split(" · ") if s != name)
+    rpr[9] = rpr[9].replace("|"+norm(name)+"|", "|")
+    for rec in json.loads((INDEX/"drs-clinical.json").read_text()):
+        uid, title = rec["id"], rec["title"]
+        pages = ", ".join(str(p) for p in rec["pages"])
+        source = "DRs Clinical · pp. "+pages
+        if uid in index:
+            row = index[uid]
+            assert title == row[1] and "meaning" not in rec
+            row[6] = "Study sources · "+source+"\n"+row[6]
+        else:
+            assert uid.startswith("SVDX-") and rec["meaning"] and rec["url"].startswith("https://")
+            term = norm(title)
+            credit = "Study sources · "+source+"\nSlashview study definition\n"+rec["url"]
+            row = [uid,title,"",rec["meaning"],GROUPS[rec["group"]],"",credit,"",
+                   term,"|"+term+"|"," "+norm(rec["meaning"])+" "]
+            index[uid] = row
+        add_names(row,rec["aliases"])
+    assert len(index) == len({r[8] for r in index.values()})
+    return sorted(index.values(),key=lambda r:r[8])
+
+
 def build():
     catalog = json.loads(META.read_text())
     internal, *base = catalog
-    old = internal.get("previous", internal)
+    prior = internal
+    while prior["file"] != "internal-a8ca20a44956.db.gz":
+        prior = prior["previous"]
+    old = prior["previous"]
     assert old["file"] == "internal-8a95dd1b3b95.db.gz"
-    rows = make_rows(old,base)
+    rows = extend_clinical(make_rows(old,base))
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "medicine.db"
         db = sqlite3.connect(path)
@@ -234,7 +265,7 @@ def build():
                 size=len(raw),sha256=sha(raw),compressed=sha(data),
                 specialties=dict(sorted(collections.Counter(r[4] for r in rows).items())))
     print(meta)
-    meta["previous"] = old
+    meta["previous"] = prior
     META.write_text(json.dumps([meta,*base],ensure_ascii=False,indent=2)+"\n")
 
 
