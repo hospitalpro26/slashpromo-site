@@ -98,6 +98,13 @@ public final class CmdtActivity extends BookApprovalActivity {
                 state.putString("treatmentSystem",system);
             }
         }
+        if(getIntent().hasExtra("phaseOneQuery")){
+            String term=getIntent().getStringExtra("phaseOneQuery");getIntent().removeExtra("phaseOneQuery");
+            if(originalAllowed()&&term!=null&&!term.trim().isEmpty()){
+                state=route("search",0);state.putInt("system",-1);state.putInt("chapter",-1);
+                state.putString("query",term.substring(0,Math.min(120,term.length())));
+            }
+        }
         if(!picker.equals(account)){pending=null;picker="";}
         if(pending!=null && originalAllowed()){importBook(pending);return;}
         pending=null;

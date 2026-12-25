@@ -92,6 +92,21 @@ final class ExamPolicy {
                 || ("poisoning".equals(system) && poisoning));
     }
 
+    /** Shared fail-closed visibility rule for the search and download shortcuts. */
+    boolean allowsDiscovery(String scope) {
+        if ("treatment".equals(scope)) return anyTreatment();
+        if ("cmdt-original".equals(scope)) return allows("cmdt-2026") && originalPdf;
+        if (scope != null && scope.startsWith("treatment-"))
+            return allowsTreatment(scope.substring("treatment-".length()));
+        return allows(scope);
+    }
+
+    boolean anyTreatment() {
+        return allowsTreatment("neurology") || allowsTreatment("cardiology")
+                || allowsTreatment("gastroenterology") || allowsTreatment("pulmonary")
+                || allowsTreatment("poisoning");
+    }
+
     static boolean treatment(Context context, String system) {
         ExamPolicy policy = current(context);
         return policy != null && policy.allowsTreatment(system);

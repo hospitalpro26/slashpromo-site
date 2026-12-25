@@ -170,7 +170,14 @@ public final class LibraryActivity extends Activity {
     private long readingSince=0;
     private String readingBook=null,readingDay=null;
     private int readingGeneration=-1;
-    private boolean readingForeground=false;
+    private volatile boolean readingForeground=false;
+    private ExamAccessMonitor phaseOneMonitor;
+    private LinearLayout phaseOnePanel;
+    private Runnable phaseOneRefresh;
+    private volatile long phaseOneRun;
+    private volatile boolean phaseOneBusy;
+    private volatile int phaseOneVerifiedRevision=-1;
+    private volatile String phaseOneVerifiedSession="";
     private void stopReadingClock(){
         if(readingSince!=0&&readingBook!=null){
             long elapsed=Math.max(0,android.os.SystemClock.elapsedRealtime()-readingSince);
@@ -251,6 +258,10 @@ public final class LibraryActivity extends Activity {
             examPolicyChanged();
             if (examVisible && examAccessMonitor != null) examAccessMonitor.start();
         }
+        if (phaseOneRefresh != null) {
+            phaseOneRefresh.run();
+            if (ExamPolicy.current(this) != null && phaseOneMonitor != null) phaseOneMonitor.start();
+        }
         startReadingClock();checkUpdateNotice();
     }
     @Override protected void onPause(){
@@ -260,6 +271,9 @@ public final class LibraryActivity extends Activity {
         }
         if (examAccessOpening) examGateDeparted = true;
         if (examAccessMonitor != null) examAccessMonitor.stop();
+        if (phaseOneMonitor != null) phaseOneMonitor.stop();
+        phaseOneRun++;phaseOneVerifiedRevision=-1;phaseOneVerifiedSession="";
+        if (phaseOnePanel != null) phaseOnePanel.removeAllViews();
         stopReadingClock();readingForeground=false;super.onPause();
     }
     private void endReading(){stopReadingClock();readingBook=null;readingGeneration=-1;}
@@ -2913,39 +2927,573 @@ public final class LibraryActivity extends Activity {
     }
 
     private void menuScreen(String title){endReading();generation++;layout();button("← Library menu",this::home);body.addView(label(title,24));}
-    private void searchDavidson(String term) {
-        if (!canOpenExam("davidson-24", () -> searchDavidson(term))) return;
-        startActivity(new Intent(this, DavidsonActivity.class).putExtra("query", term));
+    private boolean phaseOneConnected() {
+        android.net.ConnectivityManager manager=(android.net.ConnectivityManager)getSystemService(CONNECTIVITY_SERVICE);
+        android.net.NetworkCapabilities caps=manager==null?null:manager.getNetworkCapabilities(manager.getActiveNetwork());
+        return caps!=null&&caps.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_INTERNET)
+                &&caps.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_VALIDATED);
+    }
+
+    private ExamPolicy phaseOneTrustedPolicy(){
+        ExamPolicy policy=ExamPolicy.current(this);
+        if(policy==null)return null;
+        // Online discovery must wait for a successful server check. A valid
+        // account-bound offline grant remains usable without a connection.
+        if(phaseOneConnected()&&(policy.revision!=phaseOneVerifiedRevision
+                ||!phaseOneVerifiedSession.equals(new AccountClient(this).session())))return null;
+        return policy;
+    }
+
+    private boolean phaseOneAllowed(String scope) {
+        ExamPolicy policy=phaseOneTrustedPolicy();
+        return policy!=null&&policy.allowsDiscovery(scope);
+    }
+
+    private void resetPhaseOneProof(){
+        phaseOneVerifiedRevision=-1;phaseOneVerifiedSession="";
+    }
+
+    private void stopPhaseOne() {
+        phaseOneRun++;resetPhaseOneProof();
+        if (phaseOneMonitor != null) phaseOneMonitor.stop();
+        phaseOneMonitor = null;
+        phaseOnePanel = null;
+        phaseOneRefresh = null;
+    }
+
+    private void phaseOneHero(String title, String detail) {
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setPadding(dp(18), dp(16), dp(18), dp(16));
+        android.graphics.drawable.GradientDrawable background =
+                new android.graphics.drawable.GradientDrawable(
+                        android.graphics.drawable.GradientDrawable.Orientation.TL_BR,
+                        new int[]{0xff084c68, 0xff087f85});
+        background.setCornerRadius(dp(18));
+        card.setBackground(background);
+        TextView headline = label(title, 22);
+        headline.setTextColor(0xffffffff);
+        headline.setTypeface(null, android.graphics.Typeface.BOLD);
+        card.addView(headline);
+        TextView supporting = label(detail, 14);
+        supporting.setTextColor(0xffe3f5f6);
+        supporting.setPadding(0, dp(5), 0, 0);
+        card.addView(supporting);
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2);
+        params.bottomMargin = dp(12);
+        body.addView(card, params);
+    }
+
+    private void phaseOneAction(LinearLayout panel, ExamPolicy permission, String scope, String title, Runnable open) {
+        // Rendering is synchronous. One validated snapshot covers this batch of
+        // buttons, then the live grant is checked again on every tap.
+        if (permission == null || !permission.allowsDiscovery(scope)) return;
+        final long run = phaseOneRun;
+        Button entry = new Button(this);
+        entry.setAllCaps(false);
+        entry.setText(title);
+        entry.setOnClickListener(view -> {
+            if (!readingForeground || run != phaseOneRun || phaseOnePanel != panel) return;
+            if (phaseOneAllowed(scope)) open.run();
+            else if (phaseOneRefresh != null) phaseOneRefresh.run();
+        });
+        panel.addView(entry, new LinearLayout.LayoutParams(-1, -2));
+    }
+
+    private void watchPhaseOne(LinearLayout panel, java.util.function.Consumer<ExamPolicy> build) {
+        stopPhaseOne();
+        phaseOnePanel = panel;
+        phaseOneRefresh = () -> {
+            if (phaseOnePanel != panel || isFinishing() || isDestroyed()) return;
+            phaseOneRun++;
+            panel.removeAllViews();
+            if (readingForeground) build.accept(phaseOneTrustedPolicy());
+        };
+        Runnable rebuild=phaseOneRefresh;
+        phaseOneMonitor = new ExamAccessMonitor(this,
+                ()->{
+                    // A denial stops the monitor. Do not repopulate this screen
+                    // with another account's offline grant while unmonitored.
+                    resetPhaseOneProof();
+                    phaseOneRun++;
+                    panel.removeAllViews();
+                },
+                ()->{resetPhaseOneProof();rebuild.run();},
+                ()->{
+                    ExamPolicy policy=ExamPolicy.current(this);
+                    String token=new AccountClient(this).session();
+                    if(policy==null||token.isEmpty())return;
+                    if(phaseOneVerifiedRevision!=policy.revision||!phaseOneVerifiedSession.equals(token)){
+                        phaseOneVerifiedRevision=policy.revision;phaseOneVerifiedSession=token;rebuild.run();
+                    }
+                },
+                ()->{if(phaseOneVerifiedRevision>=0){resetPhaseOneProof();rebuild.run();}},
+                online->{resetPhaseOneProof();rebuild.run();});
+        phaseOneRefresh.run();
+        if (readingForeground && ExamPolicy.current(this) != null) phaseOneMonitor.start();
+    }
+
+    private boolean phaseOneLive(long run, int screen, AccountClient client, String session) {
+        return readingForeground && !isFinishing() && !isDestroyed() && phaseOneRun == run
+                && generation == screen && !session.isEmpty() && session.equals(client.session());
+    }
+
+    private static final class PhaseHit {
+        final ToacsCategory category;
+        final String scope, id, title;
+        final int page, rank;
+        PhaseHit(ToacsCategory category, String scope, String id, String title, int page, int rank) {
+            this.category=category;this.scope=scope;this.id=id;this.title=title;this.page=page;this.rank=rank;
+        }
+    }
+
+    private org.json.JSONArray phaseOneStations(ToacsCategory category) throws Exception {
+        if (!phaseOneAllowed(category.examSection())) throw new SecurityException();
+        try (InputStream in = new ToacsPackStore(this).openStations(category);
+             ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+            byte[] bytes = new byte[8192];int n;
+            while((n=in.read(bytes))!=-1){
+                if(out.size()+n>4*1024*1024)throw new IOException("Station file too large");
+                out.write(bytes,0,n);
+            }
+            if(!phaseOneAllowed(category.examSection()))throw new SecurityException();
+            return new org.json.JSONArray(out.toString("UTF-8"));
+        }
+    }
+
+    private void phaseOneSearchPacks(LinearLayout panel,String term) {
+        final AccountClient client=new AccountClient(this);
+        final String session=client.session();
+        final long run=phaseOneRun;final int screen=generation;
+        if(session.isEmpty())return;
+        TextView info=label("Searching permitted offline collections…",14);
+        panel.addView(info);
+        final java.util.function.BooleanSupplier live=()->phaseOneLive(run,screen,client,session);
+        worker.execute(()->{
+            final ArrayList<PhaseHit> hits=new ArrayList<>();
+            ToacsPackStore store=new ToacsPackStore(this);
+            for(ToacsCategory category:ToacsCategory.values()){
+                if(!live.getAsBoolean())return;
+                String scope=category.examSection();
+                if(!phaseOneAllowed(scope)||!store.hasInstalledFiles(category))continue;
+                ArrayList<PhaseHit> matches=new ArrayList<>();
+                try{
+                    org.json.JSONArray cards=phaseOneStations(category);
+                    for(int i=0;i<cards.length();i++){
+                        if(phaseOneRun!=run || !readingForeground)return;
+                        org.json.JSONObject card=cards.optJSONObject(i);
+                        if(card==null)continue;
+                        String id=card.optString("id");
+                        if(id.isEmpty())continue;
+                        String title=card.optString("title",card.optString("topic",""));
+                        if(title.trim().isEmpty())title=category.title+" · "+(i+1);
+                        int rank=PhaseOneSearch.rank(term,title,card.toString());
+                        if(rank>=0)matches.add(new PhaseHit(category,scope,id,title,0,rank));
+                    }
+                    matches.sort(java.util.Comparator.comparingInt(h->h.rank));
+                    if(live.getAsBoolean()&&phaseOneAllowed(scope))
+                        hits.addAll(matches.subList(0,Math.min(12,matches.size())));
+                }catch(Exception ignored){/* A damaged or revoked pack contributes no results. */}
+            }
+            // DRs Clinical has its own encrypted, account-bound offline cache.
+            // Parse its embedded JSON only; never execute the book in the search view.
+            if(live.getAsBoolean()&&phaseOneAllowed("long-cases")){
+                byte[] data=null;
+                try{
+                    LongCaseOffline offline=new LongCaseOffline(this,client);
+                    String account=offline.current(session);
+                    if(offline.hasDrs(account)&&live.getAsBoolean()){
+                        data=offline.readDrs(account,session);
+                        String html=DrsClinicalPack.validate(data);
+                        int library=html.indexOf("function createLibrary(){");
+                        int start=library<0?-1:html.indexOf("const data=",library);
+                        if(start>=0&&live.getAsBoolean()){
+                            org.json.JSONObject book=(org.json.JSONObject)new org.json.JSONTokener(html.substring(start+11)).nextValue();
+                            org.json.JSONArray pages=book.getJSONArray("pages");
+                            ArrayList<PhaseHit> matches=new ArrayList<>();
+                            for(int n=0;n<pages.length();n++){
+                                if(phaseOneRun!=run || !readingForeground)return;
+                                org.json.JSONObject p=pages.optJSONObject(n);
+                                if(p==null)continue;
+                                int page=p.optInt("source_page",-1);String title=p.optString("title");
+                                if(page<13||title.isEmpty())continue;
+                                int rank=PhaseOneSearch.rank(term,title,p.toString());
+                                if(rank>=0)matches.add(new PhaseHit(null,"long-cases","",title,page,rank));
+                            }
+                            matches.sort(java.util.Comparator.comparingInt(h->h.rank));
+                            if(live.getAsBoolean()&&phaseOneAllowed("long-cases"))
+                                hits.addAll(matches.subList(0,Math.min(12,matches.size())));
+                        }
+                    }
+                }catch(Exception ignored){}finally{MlcCrypto.wipe(data);}
+            }
+            if(live.getAsBoolean()){
+                try{
+                    org.json.JSONObject master=new OxfordClinicalOffline(this,client,BookEdition.EXAM).approval(session);
+                    String account=master.getString("account");
+                    for(String system:TreatmentSearch.SYSTEMS){
+                        if(!live.getAsBoolean())return;
+                        String scope="treatment-"+system;
+                        if(!phaseOneAllowed(scope))continue;
+                        TreatmentStore local=new TreatmentStore(this,account,session,system);
+                        if(!local.downloaded())continue;
+                        ArrayList<PhaseHit> matches=new ArrayList<>();
+                        try{
+                            for(org.json.JSONObject card:TreatmentStore.index(local.read(false),system).values()){
+                                if(phaseOneRun!=run || !readingForeground)return;
+                                String title=card.optString("name");
+                                int rank=PhaseOneSearch.rank(term,title,card.toString());
+                                if(rank>=0)matches.add(new PhaseHit(null,scope,system,title,0,rank));
+                            }
+                            matches.sort(java.util.Comparator.comparingInt(h->h.rank));
+                            if(live.getAsBoolean()&&phaseOneAllowed(scope))
+                                hits.addAll(matches.subList(0,Math.min(12,matches.size())));
+                        }catch(Exception ignored){}
+                    }
+                }catch(Exception ignored){}
+            }
+            hits.sort(java.util.Comparator.comparingInt(h->h.rank));
+            runOnUiThread(()->{
+                if(!live.getAsBoolean()||phaseOnePanel!=panel)return;
+                ExamPolicy permission=phaseOneTrustedPolicy();
+                if(permission==null||!live.getAsBoolean())return;
+                int visible=0;
+                for(PhaseHit hit:hits){
+                    if(visible>=100)break;
+                    if(!permission.allowsDiscovery(hit.scope))continue;
+                    String title=(hit.category!=null?hit.category.title:hit.scope.startsWith("treatment-")?"Treatment & Guidelines":"DRs Clinical")+" · "+hit.title
+                            +(hit.page>0?" · Page "+hit.page:"");
+                    phaseOneAction(panel,permission,hit.scope,title,()->{
+                        if(live.getAsBoolean())openPhaseOneHit(hit);
+                    });
+                    visible++;
+                }
+                info.setText(visible+" matching items in permitted downloaded collections");
+            });
+        });
+    }
+
+    private void openPhaseOneHit(PhaseHit hit){
+        if(!phaseOneAllowed(hit.scope))return;
+        if(hit.category==null){
+            if(hit.scope.startsWith("treatment-"))
+                startActivity(new Intent(this,TreatmentActivity.class).putExtra("query",hit.title));
+            else startActivity(new Intent(this,DrsClinicalActivity.class).putExtra("phaseOnePage",hit.page));
+            return;
+        }
+        ToacsCategory category=hit.category;
+        if(category.isTips()){launchTips(category,hit.id,0,"station");return;}
+        if(category.isHepatology()){hepatologyResume(category,hit.id);return;}
+        if(category.isTuberculosis()){tbResume(category,hit.id);return;}
+        try{
+            org.json.JSONArray cards=phaseOneStations(category);
+            for(int i=0;i<cards.length();i++){
+                org.json.JSONObject card=cards.getJSONObject(i);
+                if(!hit.id.equals(card.optString("id")))continue;
+                if(!phaseOneAllowed(hit.scope))return;
+                if(category==ToacsCategory.CRITERIA){
+                    String system=card.optString("system");ArrayList<org.json.JSONObject> same=new ArrayList<>();
+                    for(int j=0;j<cards.length();j++){
+                        org.json.JSONObject item=cards.getJSONObject(j);
+                        if(system.equals(item.optString("system")))same.add(item);
+                    }
+                    showCriteriaCard(system,same,card);
+                }else{
+                    stationPacks.put(category.id,cards);openStation(category.id,i,0);
+                }
+                return;
+            }
+            Toast.makeText(this,"The collection has changed. Search again.",Toast.LENGTH_SHORT).show();
+        }catch(Exception unavailable){Toast.makeText(this,"Refresh this saved collection to open it.",Toast.LENGTH_SHORT).show();}
+    }
+
+    private void phaseOneBulk(LinearLayout panel, TextView info, Button action){
+        if(phaseOneBusy||phaseOneTrustedPolicy()==null)return;
+        final AccountClient client=new AccountClient(this);
+        final String token=client.session();final int screen=generation;final long run=phaseOneRun;
+        final java.util.function.BooleanSupplier live=()->phaseOneLive(run,screen,client,token);
+        if(!live.getAsBoolean())return;
+        phaseOneBusy=true;action.setEnabled(false);info.setText("Checking saved packs…");
+        worker.execute(()->{
+            int updated=0,unchanged=0,failed=0,queued=0;
+            try{
+                ToacsPackStore store=new ToacsPackStore(this);
+                final java.util.Map<ToacsCategory,ToacsCatalog.Entry> plan=new java.util.LinkedHashMap<>();
+                ToacsCatalog published=null;
+                boolean catalogChecked=false;
+                for(ToacsCategory category:ToacsCategory.values()){
+                    if(!live.getAsBoolean())break;
+                    String scope=category.examSection();
+                    if(!phaseOneAllowed(scope)||!store.hasInstalledFiles(category))continue;
+                    TipsProtectedPack protectedPack=TipsProtectedPack.forCategory(category);
+                    if(protectedPack!=null){
+                        try{
+                            if(!TipsAccess.approved(this))throw new SecurityException();
+                            protectedPack.install(getApplicationContext(),token,client.deviceId(),percent->
+                                runOnUiThread(()->{if(live.getAsBoolean()&&phaseOneAllowed(scope))
+                                    info.setText("Refreshing protected collection · "+percent+"%");}),
+                                ()->live.getAsBoolean()&&phaseOneAllowed(scope)&&TipsAccess.approved(this));
+                            updated++;
+                        }catch(Exception interrupted){failed++;}
+                        continue;
+                    }
+                    // The background installer already verifies signed manifest,
+                    // access and checksums. Never fall back to an older catalog.
+                    if(!catalogChecked){
+                        catalogChecked=true;
+                        try{
+                            ToacsCatalog candidate=ToacsCatalog.fetchLatest();
+                            ToacsCatalog bundled=new ToacsCatalog(this);
+                            if(candidate.newestRevision()>=bundled.newestRevision()
+                                    &&candidate.includesSupportedPacksFrom(bundled))published=candidate;
+                        }catch(Exception ignored){}
+                    }
+                    if(published==null){failed++;continue;}
+                    ToacsCatalog.Entry entry=published.entry(category);
+                    if(entry==null){failed++;continue;}
+                    if(BulkStudyService.selected(this,category)){queued++;continue;}
+                    if(store.updateAvailable(category,entry))plan.put(category,entry);else unchanged++;
+                }
+                if(live.getAsBoolean()&&!plan.isEmpty()){
+                    plan.entrySet().removeIf(entry->!phaseOneAllowed(entry.getKey().examSection()));
+                    if(!plan.isEmpty()){
+                        if(BulkStudyService.start(this,plan))queued+=plan.size();else failed+=plan.size();
+                    }
+                }
+            }catch(Exception unavailable){failed++;}
+            finally{
+                final int complete=updated,current=unchanged,errors=failed,pending=queued;
+                runOnUiThread(()->{
+                    phaseOneBusy=false;
+                    if(!live.getAsBoolean()||phaseOnePanel!=panel){
+                        if(phaseOneRefresh!=null&&readingForeground)phaseOneRefresh.run();
+                        return;
+                    }
+                    info.setText(complete+" refreshed · "+current+" current · "+pending+" queued"+(errors>0?" · "+errors+" need attention; saved copies kept":""));
+                    action.setEnabled(true);
+                });
+            }
+        });
+    }
+
+    private boolean enqueuePhaseOne(StudyTransfer.Kind kind,String account,String unit,String selection){
+        try{
+            PersistableBundle job=new PersistableBundle();
+            if(unit!=null)job.putString("unit",unit);
+            if(selection!=null)job.putString("selection",selection);
+            return StudyTransfer.enqueue(this,kind,account,job);
+        }catch(RuntimeException unavailable){return false;}
+    }
+
+    private void phaseOneReferences(TextView info,boolean exam){
+        if(phaseOneBusy||exam&&phaseOneTrustedPolicy()==null)return;
+        final AccountClient client=new AccountClient(this);
+        final String token=client.session();final int screen=generation;final long run=phaseOneRun;
+        final java.util.function.BooleanSupplier live=()->readingForeground&&!isDestroyed()&&!isFinishing()
+                &&generation==screen&&(!exam||phaseOneRun==run)&&token.equals(client.session());
+        if(!live.getAsBoolean())return;
+        phaseOneBusy=true;info.setText("Checking permitted saved copies…");
+        worker.execute(()->{
+            int queued=0,refreshed=0,failed=0;
+            try{
+                if(!exam){
+                    // DictionaryRefresh already checks only installed packs and verifies
+                    // their latest checksums; it never downloads an uninstalled category.
+                    for(boolean english:new boolean[]{false,true}){
+                        if(!live.getAsBoolean())break;
+                        boolean saved=false;
+                        for(MedicalDictionary.Pack pack:MedicalDictionary.catalog(this,english))
+                            if(pack.available()){saved=true;break;}
+                        if(!saved)continue;
+                        if(enqueuePhaseOne(english?StudyTransfer.Kind.ENGLISH:StudyTransfer.Kind.DICTIONARY,
+                                "",null,DictionaryRefresh.REFRESH+"all"))queued++;else failed++;
+                    }
+                    if(live.getAsBoolean()){
+                        try{BookRefresh.refreshDrugs(getApplicationContext());refreshed++;}
+                        catch(Exception interrupted){failed++;}
+                    }
+                    if(live.getAsBoolean()&&!token.isEmpty()){
+                        try{
+                            OxfordClinicalOffline ticket=OxfordClinicalOffline.mrcp(this,client);
+                            AccountClient.Result me=client.request("/v1/me",null,token);
+                            if(me.ok()&&live.getAsBoolean()){
+                                String account=me.body.getJSONObject("account").getString("id");
+                                ticket.accept(account,1,token);
+                                for(MrcpBank.Edition edition:MrcpBank.Edition.values()){
+                                    if(!live.getAsBoolean())break;
+                                    android.util.AtomicFile file=MrcpBank.file(this,account,edition);
+                                    if(!file.getBaseFile().isFile())continue;
+                                    try{
+                                        MrcpBank.fetch(client,ticket,account,token,file,percent->{
+                                            if(!live.getAsBoolean())throw new SecurityException();
+                                            runOnUiThread(()->{if(live.getAsBoolean())info.setText("Refreshing saved MRCP bank · "+percent+"%");});
+                                        },edition);
+                                        refreshed++;
+                                    }catch(Exception unavailable){failed++;}
+                                }
+                            }
+                        }catch(Exception unavailable){failed++;}
+                    }
+                }else{
+                    org.json.JSONObject master=new OxfordClinicalOffline(this,client,BookEdition.EXAM).approval(token);
+                    String account=master.getString("account");
+                    if(!account.matches("[a-f0-9]{32}")||!live.getAsBoolean())return;
+                    if(phaseOneAllowed("oxford-clinical")){
+                        File dir=new File(getNoBackupFilesDir(),BookEdition.OXFORD.folder);
+                        if(new File(dir,account+"-eleventh-edition.pdf").isFile()||new File(dir,account+"-topic-study.zip").isFile()){
+                            if(enqueuePhaseOne(StudyTransfer.Kind.OXFORD,account,null,null))queued++;else failed++;
+                        }
+                    }
+                    if(live.getAsBoolean()&&phaseOneAllowed("cmdt-original")
+                            &&new File(CmdtBook.directory(this,account),"original.pdf").isFile()){
+                        if(enqueuePhaseOne(StudyTransfer.Kind.CMDT,account,null,null))queued++;else failed++;
+                    }
+                    if(live.getAsBoolean()&&phaseOneAllowed("davidson-24")
+                            &&DavidsonOfflineState.isInstalled(DavidsonBook.directory(this,account))){
+                        if(enqueuePhaseOne(StudyTransfer.Kind.DAVIDSON,account,null,null))queued++;else failed++;
+                    }
+                    for(CmdtMcqBank.Subject subject:CmdtMcqBank.Subject.values()){
+                        if(!live.getAsBoolean()||!phaseOneAllowed("cmdt-2026"))break;
+                        if(CmdtMcqBank.load(this,account,subject)==null)continue;
+                        if(enqueuePhaseOne(StudyTransfer.Kind.forBank(subject),account,null,null))queued++;else failed++;
+                    }
+                    if(live.getAsBoolean()&&phaseOneAllowed("short-cases")){
+                        try{
+                            ShortCaseOffline cache=new ShortCaseOffline(this,client);
+                            ShortCaseOffline.Grant grant=cache.current(token);
+                            for(ShortCaseChapter chapter:ShortCaseChapter.values()){
+                                if(!live.getAsBoolean()||!phaseOneAllowed("short-cases"))break;
+                                if(!cache.saved(grant,chapter))continue;
+                                if(enqueuePhaseOne(StudyTransfer.Kind.SHORT,account,chapter.name(),null))queued++;else failed++;
+                            }
+                        }catch(Exception unavailable){failed++;}
+                    }
+                    if(live.getAsBoolean()&&phaseOneAllowed("long-cases")){
+                        LongCaseOffline cache=new LongCaseOffline(this,client);
+                        for(LongCaseBookActivity.SystemGroup group:LongCaseBookActivity.SystemGroup.values()){
+                            if(!live.getAsBoolean()||!phaseOneAllowed("long-cases"))break;
+                            try{cache.readStudy(account,token,group.id);}catch(Exception notSaved){continue;}
+                            if(enqueuePhaseOne(StudyTransfer.Kind.LONG,account,group.name(),null))queued++;else failed++;
+                        }
+                        if(live.getAsBoolean()&&phaseOneAllowed("long-cases")&&cache.hasDrs(account)){
+                            byte[] data=null;
+                            try{
+                                data=DrsClinicalPack.fetch(token,client.deviceId(),percent->runOnUiThread(()->{
+                                    if(live.getAsBoolean()&&phaseOneAllowed("long-cases"))info.setText("Refreshing saved clinical book · "+percent+"%");
+                                }));
+                                if(!live.getAsBoolean()||!phaseOneAllowed("long-cases"))throw new SecurityException();
+                                DrsClinicalPack.validate(data);cache.saveDrs(account,token,data);refreshed++;
+                            }catch(Exception interrupted){failed++;}finally{MlcCrypto.wipe(data);}
+                        }
+                    }
+                    for(String system:TreatmentSearch.SYSTEMS){
+                        if(!live.getAsBoolean())break;
+                        String scope="treatment-"+system;
+                        if(!phaseOneAllowed(scope))continue;
+                        TreatmentStore local=new TreatmentStore(this,account,token,system);
+                        if(!local.downloaded())continue;
+                        try{
+                            AccountClient.Result result=client.request("/v1/exam-preparation/treatment/"+system,null,token);
+                            if(!result.ok())throw new IOException();
+                            TreatmentStore.index(result.body,system);
+                            if(!live.getAsBoolean()||!phaseOneAllowed(scope))throw new SecurityException();
+                            local.save(result.body,false);refreshed++;
+                        }catch(Exception unavailable){failed++;}
+                    }
+                }
+            }catch(Exception unavailable){failed++;}
+            finally{
+                int done=refreshed,pending=queued,errors=failed;
+                runOnUiThread(()->{
+                    phaseOneBusy=false;
+                    if(live.getAsBoolean())info.setText(done+" refreshed · "+pending+" queued"+(errors>0?" · "+errors+" need attention; old copies kept":""));
+                    else if(phaseOneRefresh!=null&&readingForeground)phaseOneRefresh.run();
+                });
+            }
+        });
+    }
+
+    private void phaseOneDownloads() {
+        studyScreen("Download Centre", "Library", this::home);
+        phaseOneHero("Offline library", "Open a collection to download or refresh its offline copy without reinstalling the app.");
+        button("Medical Dictionary", () -> startActivity(new Intent(this, MedicalDictionaryActivity.class)));
+        button("English Dictionary", () -> startActivity(new Intent(this, EnglishDictionaryActivity.class)));
+        button("Drugs & Dosages", () -> startActivity(new Intent(this, DrugsDosagesActivity.class)));
+        button("MRCP Part 2", () -> startActivity(new Intent(this, MrcpActivity.class)));
+        TextView referenceInfo=label("Refresh installed dictionaries, drug reference and MRCP banks",14);
+        body.addView(referenceInfo);
+        button("Refresh saved references",()->phaseOneReferences(referenceInfo,false));
+        LinearLayout panel = new LinearLayout(this);
+        panel.setOrientation(LinearLayout.VERTICAL);
+        body.addView(panel);
+        watchPhaseOne(panel, permission -> {
+            if(permission!=null){
+                TextView booksInfo=label("Refresh saved material available to your account",14);
+                panel.addView(booksInfo);
+                Button booksRefresh=new Button(this);booksRefresh.setAllCaps(false);booksRefresh.setText("Refresh saved exam books and cases");
+                booksRefresh.setOnClickListener(v->phaseOneReferences(booksInfo,true));panel.addView(booksRefresh);
+                ToacsPackStore store=new ToacsPackStore(this);
+                int saved=0;
+                for(ToacsCategory category:ToacsCategory.values())
+                    if(permission.allows(category.examSection())&&store.hasInstalledFiles(category))saved++;
+                if(saved>0){
+                    TextView info=label(saved+" permitted saved station collections",14);
+                    panel.addView(info);
+                    Button refresh=new Button(this);refresh.setAllCaps(false);refresh.setText("Refresh saved station collections");
+                    refresh.setOnClickListener(v->phaseOneBulk(panel,info,refresh));panel.addView(refresh);
+                }
+            }
+            phaseOneAction(panel,permission,"fcps-toacs","FCPS-II TOACS",this::toacsMenu);
+            phaseOneAction(panel,permission,"clinical-cases","FCPS-II Clinical",this::clinicalMenu);
+            phaseOneAction(panel,permission,"toacs-tips","TOACS at Your Tips",this::tipsMenu);
+            phaseOneAction(panel,permission,"short-cases","Short cases",() -> startActivity(new Intent(this,ShortCaseBookActivity.class)));
+            phaseOneAction(panel,permission,"long-cases","Long cases",() -> startActivity(new Intent(this,LongCaseBookActivity.class)));
+            phaseOneAction(panel,permission,"long-cases","DRs Clinical",() -> startActivity(new Intent(this,DrsClinicalActivity.class)));
+            phaseOneAction(panel,permission,"diagnostic-criteria","Diagnostic criteria",this::diagnosticCriteria);
+            phaseOneAction(panel,permission,"tuberculosis","Tuberculosis",this::tuberculosisMenu);
+            phaseOneAction(panel,permission,"hepatology","Hepatology",this::hepatologyMenu);
+            phaseOneAction(panel,permission,"oxford-clinical","Oxford Clinical Medicine",() -> startActivity(new Intent(this,OxfordClinicalActivity.class)));
+            phaseOneAction(panel,permission,"cmdt-2026","CMDT study material",() -> startActivity(new Intent(this,CmdtActivity.class)));
+            phaseOneAction(panel,permission,"davidson-24","Davidson’s Medicine",() -> startActivity(new Intent(this,DavidsonActivity.class)));
+            phaseOneAction(panel,permission,"treatment","Treatment & Guidelines",() -> startActivity(new Intent(this,TreatmentActivity.class)));
+        });
     }
 
     private void searchAllBooks(){searchAllBooks("");}
     private void searchAllBooks(String initial){
         studyScreen("Universal smart search","Library",this::home);
-        body.addView(label("Search downloaded books, saved notes, chapter references and the Drugs & Dosages reference. Your search stays on this device.",14));
+        phaseOneHero("Find a topic", "Search downloaded books and notes, or open matching reference searches. Only permitted exam sections appear.");
         EditText query=new EditText(this);
         query.setSingleLine(true);query.setHint("Search a medical topic");query.setText(initial);
         query.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(120)});
         body.addView(query);
-        button("Search everything",()->{
+        button("Search accessible material",()->{
             final String term=query.getText().toString().trim();
             final String clean=term.replaceAll("[^\\p{L}\\p{N}]+"," ").trim();
             if(clean.isEmpty()){query.setError("Enter a topic");return;}
-            recordRecent("search","",term,-1);
+            // A universal query can refer to protected content. The device-wide
+            // recent searches list is reserved for personal PDF searches.
             final java.util.ArrayList<String> ids=availableBooks();
             studyScreen("Search results","Search again",()->searchAllBooks(term));
             final int token=generation;
             body.addView(label("“"+term+"”",20));
-            ExamPolicy policy = ExamPolicy.current(this);
-            if (policy == null || policy.allows("davidson-24"))
-                button("Search Davidson’s Medicine", () -> searchDavidson(term));
-            if (policy != null && (policy.allowsTreatment("neurology") || policy.allowsTreatment("cardiology"))) {
-                button("Search treatment summaries", () -> {
-                    if (ExamPolicy.treatment(this, "neurology") || ExamPolicy.treatment(this, "cardiology"))
-                        startActivity(new Intent(this, TreatmentActivity.class).putExtra("query", term));
-                    else Toast.makeText(this, "Check your treatment permissions.", Toast.LENGTH_SHORT).show();
-                });
-            }
+            button("Search Medical Dictionary",()->startActivity(new Intent(this,MedicalDictionaryActivity.class).putExtra("query",term)));
             button("Search Drugs & Dosages",()->startActivity(new Intent(this,DrugsDosagesActivity.class).putExtra("query",term)));
+            LinearLayout panel = new LinearLayout(this);
+            panel.setOrientation(LinearLayout.VERTICAL);
+            body.addView(panel);
+            watchPhaseOne(panel, permission -> {
+                if(permission==null)return;
+                phaseOneAction(panel,permission,"davidson-24","Search Davidson’s Medicine",() ->
+                        startActivity(new Intent(this,DavidsonActivity.class).putExtra("query",term)));
+                phaseOneAction(panel,permission,"treatment","Search treatment summaries",() ->
+                        startActivity(new Intent(this,TreatmentActivity.class).putExtra("query",term)));
+                phaseOneAction(panel,permission,"oxford-clinical","Search Oxford Clinical Medicine",() ->
+                        startActivity(new Intent(this,OxfordClinicalActivity.class).putExtra("phaseOneQuery",term)));
+                phaseOneAction(panel,permission,"cmdt-original","Search original CMDT",() ->
+                        startActivity(new Intent(this,CmdtActivity.class).putExtra("phaseOneQuery",term)));
+                phaseOneSearchPacks(panel,term);
+            });
             TextView progress=label("Searching local library…",14);body.addView(progress);
             final LinearLayout results=new LinearLayout(this);results.setOrientation(1);body.addView(results);
             worker.execute(()->{
@@ -3133,6 +3681,7 @@ public final class LibraryActivity extends Activity {
         root.requestApplyInsets();
     }
     private void prepareLibraryLayout() {
+        stopPhaseOne();
         if (preparingExamScreen) dismissExamDialogs();
         else { StudySharing.section(this, ""); leaveExam(); }
         activeTipsSection = activeTipsStation = null;
@@ -3190,8 +3739,7 @@ public final class LibraryActivity extends Activity {
         View row = homeDashboard.root.findViewWithTag("home-treatment-row");
         if (row == null) return;
         ExamPolicy policy = ExamPolicy.current(this);
-        row.setVisibility(policy != null && (policy.allowsTreatment("neurology") ||
-                policy.allowsTreatment("cardiology")) ? View.VISIBLE : View.GONE);
+        row.setVisibility(policy != null && policy.anyTreatment() ? View.VISIBLE : View.GONE);
     }
 
     private void treatmentShortcut(HomeDashboard dashboard, LinearLayout group) {
@@ -3214,7 +3762,7 @@ public final class LibraryActivity extends Activity {
             String term = search.getText().toString().trim();
             if (term.isEmpty()) { search.setError("Enter a condition or medicine"); return; }
             ExamPolicy policy = ExamPolicy.current(this);
-            if (policy == null || !(policy.allowsTreatment("neurology") || policy.allowsTreatment("cardiology"))) {
+            if (policy == null || !policy.anyTreatment()) {
                 updateTreatmentShortcut();
                 return;
             }
@@ -3302,7 +3850,8 @@ public final class LibraryActivity extends Activity {
         dashboard.row("library", "My library", bookCount + (bookCount == 1 ? " book" : " books"),
                 this::smartLibrary);
         dashboard.row("search", "Read & search", null, ready ? this::readingMenu : null);
-        dashboard.row("search", "Universal smart search", "Books, notes and medicines", this::searchAllBooks);
+        dashboard.row("search", "Universal smart search", "Search accessible books, notes and medicines", this::searchAllBooks);
+        dashboard.row("updates", "Download Centre", "Manage offline study material", this::phaseOneDownloads);
         dashboard.shortcuts(new String[]{"import", "scan"}, new String[]{"Import PDF", "Scan book"},
                 this::pickBook, this::batchScanner);
 
@@ -3705,5 +4254,5 @@ public final class LibraryActivity extends Activity {
         }catch(Exception e){runOnUiThread(()->{if(!isDestroyed()&&generation==token)body.addView(label("Unable to open page",16));});}});
     }
     @Override public void onBackPressed(){if(fromRevision()){finish();return;}if(fullscreen){setFullscreen(false);page(currentPage);return;}if(studyBack!=null){studyBack.run();return;}if(!busy&&book!=null)home();else super.onBackPressed();}
-    @Override protected void onDestroy(){leaveExam();pendingExamNavigation=null;if(tipsOriginalReader!=null)tipsOriginalReader.dismiss();toacsHandler.removeCallbacksAndMessages(null);endReading();generation++;releaseBitmap();worker.shutdown();super.onDestroy();}
+    @Override protected void onDestroy(){stopPhaseOne();leaveExam();pendingExamNavigation=null;if(tipsOriginalReader!=null)tipsOriginalReader.dismiss();toacsHandler.removeCallbacksAndMessages(null);endReading();generation++;releaseBitmap();worker.shutdown();super.onDestroy();}
 }

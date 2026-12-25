@@ -81,6 +81,10 @@ public final class OxfordClinicalActivity extends BookApprovalActivity {
             reviewQuestion(focus);
             return;
         }
+        if(getIntent().hasExtra("phaseOneQuery")){
+            String term=getIntent().getStringExtra("phaseOneQuery");getIntent().removeExtra("phaseOneQuery");
+            if(term!=null&&!term.trim().isEmpty()){searchChapter(-1,term.substring(0,Math.min(120,term.length())));return;}
+        }
         if(!validChapter(chapter))chapter=0;
         switch(location){
             case CHAPTER:showChapter(chapter);return;
@@ -541,17 +545,19 @@ public final class OxfordClinicalActivity extends BookApprovalActivity {
             }));
     }
     private void search(){searchChapter(-1);}
-    private void searchChapter(int scope){
+    private void searchChapter(int scope){searchChapter(scope,"");}
+    private void searchChapter(int scope,String initial){
         if (!requireExamAccess()) return;
         location=Location.SEARCH;topic=-1;
         styledScreen(scope<0?"Search Oxford":"Search "+chapterName(scope),"Oxford");
         OwnerUi.text(body,"Find a topic instantly, or search the text of your imported book offline.",14,OwnerUi.MUTED,false);
         final LinearLayout[] results={null};
-        EditText query=ShortCaseLibraryUi.filter(body,"Search clinical topics","",value->{if(results[0]!=null)titleResults(results[0],scope,value);});
+        EditText query=ShortCaseLibraryUi.filter(body,"Search clinical topics",initial,value->{if(results[0]!=null)titleResults(results[0],scope,value);});
         query.setFilters(new InputFilter[]{new InputFilter.LengthFilter(160)});
         OwnerUi.button(body,scope<0?"Search entire PDF text":"Search chapter PDF text",true,()->fullText(scope,query.getText().toString()));
         OwnerUi.gap(body,10);results[0]=ShortCaseLibraryUi.rows(body);
-        OwnerUi.text(results[0],"Enter a topic, condition, abbreviation or keyword.",14,OwnerUi.MUTED,false);
+        if(initial.isEmpty())OwnerUi.text(results[0],"Enter a topic, condition, abbreviation or keyword.",14,OwnerUi.MUTED,false);
+        else titleResults(results[0],scope,initial);
     }
     private void titleResults(LinearLayout rows,int scope,String query){
         if (!requireExamAccess()) return;
