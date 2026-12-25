@@ -32,6 +32,15 @@ public final class RevisionActivity extends Activity {
     private List<String> pending=Collections.emptyList();
     private List<String> session;
     private int cursor;
+    private boolean firstSnapshot = true;
+
+    // Only select a view. The existing account and policy checks still supply every row.
+    static int studyMode(String requested, boolean hasAccess) {
+        if (!hasAccess) return 0;
+        if ("today".equals(requested)) return TODAY;
+        if ("weak".equals(requested)) return WEAK;
+        return 0;
+    }
 
     static final class Access {
         final String account,token;
@@ -144,6 +153,12 @@ public final class RevisionActivity extends Activity {
                 loading=false;
                 if(!current())return;
                 pending=unresolved;index=result;
+                if (firstSnapshot) {
+                    firstSnapshot=false;
+                    Intent requestIntent=getIntent();
+                    mode=studyMode(requestIntent==null?null:requestIntent.getStringExtra("study.mode"),
+                            !grant.account.isEmpty());
+                }
                 if(session!=null){
                     // A revoked, removed or no-longer-available entry must never be shown from the old snapshot.
                     String at=cursor<session.size()?session.get(cursor):null;

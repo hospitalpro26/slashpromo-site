@@ -13,10 +13,12 @@ import android.widget.LinearLayout;
 public final class DrsClinicalActivity extends ShortCaseScreen {
     private LongCaseOffline offline;
     private WebView reader;
+    private int incomingPage;
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
         offline = new LongCaseOffline(this, client);
+        incomingPage = saved == null ? getIntent().getIntExtra("phaseOnePage",0) : 0;
     }
 
     @Override void refresh() {
@@ -52,6 +54,7 @@ public final class DrsClinicalActivity extends ShortCaseScreen {
         screen("DRs Clinical");
         StudySharing.section(this, "long");
         boolean saved = offline.hasDrs(account);
+        if(saved&&incomingPage>=13&&!busy){load(account,token,true,false);return;}
         OwnerUi.label(body, "FCPS-II  /  LONG CASES");
         OwnerUi.gap(body, 12);
         LinearLayout card = OwnerUi.card(body);
@@ -98,7 +101,7 @@ public final class DrsClinicalActivity extends ShortCaseScreen {
                     if (save) {
                         index(account, token);
                         message("100% · Saved for offline study");
-                    } else open(html, origin);
+                    } else open(html, origin,account,token);
                 });
             } catch (Exception error) {
                 runOnUiThread(() -> {
@@ -117,7 +120,8 @@ public final class DrsClinicalActivity extends ShortCaseScreen {
         });
     }
 
-    private void open(String html, String origin) {
+    private void open(String html, String origin,String account,String token) {
+        int requested=incomingPage;incomingPage=0;
         screen("DRs Clinical");
         // Keep the native toolbar and insets. The document handles its own scrolling.
         root.removeView((ViewGroup) body.getParent());
@@ -139,6 +143,11 @@ public final class DrsClinicalActivity extends ShortCaseScreen {
         settings.setDomStorageEnabled(true);
         settings.setJavaScriptEnabled(true);
         reader.setWebViewClient(new WebViewClient() {
+            @Override public void onPageFinished(WebView view,String url){
+                if(requested<13||requested>99999||view!=reader||!allowed(account,token))return;
+                // Use the existing local search input, never inject result text or a remote URL.
+                view.evaluateJavascript("(function(){var q=document.getElementById('drsQuery');if(q){q.value='"+requested+"';q.dispatchEvent(new Event('input',{bubbles:true}));}})()",null);
+            }
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) { return true; }
             @Override public boolean shouldOverrideUrlLoading(WebView view, String url) { return true; }
         });
@@ -158,6 +167,7 @@ public final class DrsClinicalActivity extends ShortCaseScreen {
     }
 
     @Override public void onBackPressed() {
+        incomingPage=0;
         if (reader != null || busy) refresh();
         else super.onBackPressed();
     }

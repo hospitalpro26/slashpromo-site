@@ -69,6 +69,10 @@ public final class MedicalDictionaryActivity extends Activity {
             specialty=state.getString("specialty","");
             offset=state.getInt("offset");
         }
+        if(state==null) {
+            String incoming=getIntent().getStringExtra("query");
+            if(incoming!=null) query=incoming.trim().substring(0, Math.min(incoming.trim().length(),120));
+        }
         if(available()==0 || pending() || state!=null && state.getBoolean("downloads")) downloads();
         else browse();
     }

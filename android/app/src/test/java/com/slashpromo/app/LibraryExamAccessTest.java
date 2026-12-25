@@ -220,9 +220,17 @@ public class LibraryExamAccessTest {
         for (String name : new String[]{"clinicalMenu","diagnosticCriteria","tuberculosisMenu","hepatologyMenu"})
             call(name);
         call("bulkStudyMenu",new Class<?>[]{boolean.class,boolean.class,boolean.class},false,false,false);
-        call("searchDavidson",new Class<?>[]{String.class},"renal");
         assertNull(Shadows.shadowOf(activity).getNextStartedActivity());
         assertNull(text("Exam preparation · Locked"));
+        call("searchAllBooks",new Class<?>[]{String.class},"renal");
+        assertTrue(action("Search accessible material").performClick());
+        assertNotNull(text("Search Medical Dictionary"));
+        assertNull(text("Search Davidson’s Medicine"));
+        assertNull(text("Search Oxford Clinical Medicine"));
+        assertNull(text("Search original CMDT"));
+        assertNull(Shadows.shadowOf(activity).getNextStartedActivity());
+        call("examMenu");
+        assertNull(text("Davidson’s Medicine"));
         assertFalse(BulkStudyService.selected(activity, ToacsCategory.GASTRO));
         assertTrue(action("TOACS at Your Tips").performClick());
         assertEquals(TipsActivity.class.getName(),

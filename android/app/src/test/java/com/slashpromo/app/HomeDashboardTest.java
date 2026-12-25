@@ -91,14 +91,28 @@ public class HomeDashboardTest {
         assertEquals(MrcpActivity.class.getName(),intent.getComponent().getClassName());
     }
 
+    @Test public void studyCentreOpensOriginalCardsWithoutRewritingOrRevealingAnswers() {
+        String legacy="[{\"question\":\"Original question\",\"answer\":\"Private answer\"}]";
+        activity.getPreferences(Activity.MODE_PRIVATE).edit().putString("offlineStudy.flashcards",legacy).apply();
+        unlock();
+        assertTrue(action(label(descendants(screen()), "Smart Study Centre")).performClick());
+        label(descendants(screen()), "1 due now");
+        assertTrue(action(label(descendants(screen()), "Review due cards")).performClick());
+        label(descendants(screen()), "Original question");
+        assertNull(labelOrNull(descendants(screen()), "Private answer"));
+        assertTrue(action(label(descendants(screen()), "Reveal answer")).performClick());
+        label(descendants(screen()), "Private answer");
+        assertEquals(legacy,activity.getPreferences(Activity.MODE_PRIVATE).getString("offlineStudy.flashcards",""));
+    }
+
     @Test public void universalSearchIsAccessibleWithoutImportingOrDeletingBooks() {
         unlock();
         ViewGroup root = screen();
         assertTrue(action(label(descendants(root), "Universal smart search")).performClick());
         List<View> searchViews = descendants(screen());
         label(searchViews, "Universal smart search");
-        label(searchViews, "Search everything");
-        assertTrue(action(label(searchViews, "Search everything")).performClick());
+        label(searchViews, "Search accessible material");
+        assertTrue(action(label(searchViews, "Search accessible material")).performClick());
         label(descendants(screen()), "Universal smart search");
         assertEquals(0, activity.getPreferences(Activity.MODE_PRIVATE).getInt("study.legacy.lastPage", 0));
     }

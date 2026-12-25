@@ -10,7 +10,8 @@ import android.os.SystemClock;
 /** Revalidates a displayed exam without discarding downloaded material. */
 final class ExamAccessMonitor {
     private final Activity activity;
-    private final Runnable denied, policyChanged;
+    private final Runnable denied, policyChanged, verified, unavailable;
+    private final java.util.function.Consumer<Boolean> connectionChanged;
     private int policyRevision = -1;
     private String session = "";
     private final Handler handler = new Handler(Looper.getMainLooper());
@@ -22,9 +23,14 @@ final class ExamAccessMonitor {
     }
 
     ExamAccessMonitor(Activity activity, Runnable denied, Runnable policyChanged) {
-        this.activity = activity;
-        this.denied = denied;
-        this.policyChanged = policyChanged;
+        this(activity,denied,policyChanged,()->{},()->{},online->{});
+    }
+
+    ExamAccessMonitor(Activity activity, Runnable denied, Runnable policyChanged,
+                      Runnable verified, Runnable unavailable,
+                      java.util.function.Consumer<Boolean> connectionChanged) {
+        this.activity=activity;this.denied=denied;this.policyChanged=policyChanged;
+        this.verified=verified;this.unavailable=unavailable;this.connectionChanged=connectionChanged;
     }
 
     void start() {
@@ -69,6 +75,8 @@ final class ExamAccessMonitor {
             if (!running || activity.isFinishing() || activity.isDestroyed()) return;
             if (!checkPolicy()) return;
             boolean online = connected();
+            if(online!=wasConnected)connectionChanged.accept(online);
+            if(!running)return;
             long now = SystemClock.elapsedRealtime();
             if (online && !checking && (!wasConnected || checkedAt == 0 || now - checkedAt >= 60_000)) verify();
             wasConnected = online;
@@ -91,7 +99,7 @@ final class ExamAccessMonitor {
                 checking = false;
                 if (!token.equals(client.session())) { deny(); return; }
                 if (result == null || result.status == 429 || result.status >= 500) {
-                    if (!ExamAccess.approved(activity)) deny();
+                    if (!ExamAccess.approved(activity)) deny();else unavailable.run();
                     return;
                 }
                 if (result.ok() && "approved".equals(result.body.optString("status"))) {
@@ -102,7 +110,7 @@ final class ExamAccessMonitor {
                         deny();
                         return;
                     }
-                    checkPolicy();
+                    if(checkPolicy())verified.run();
                     return;
                 }
                 if (result.status == 401) client.clearSession();
