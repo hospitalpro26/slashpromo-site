@@ -3619,6 +3619,8 @@ public final class LibraryActivity extends Activity {
             LinearLayout results=new LinearLayout(this);
             results.setOrientation(LinearLayout.VERTICAL);
             panel.addView(label("Choose a source",18));
+            phaseOneAction(panel,permission,"davidson-24","Ask Davidson · Offline study",
+                    ()->askDavidson(question.getText().toString().trim()));
             if(permission!=null&&permission.allowsDiscovery("long-cases")){
                 phaseOneAction(panel,permission,"long-cases","Ask DRs Clinical",
                         ()->askSource(question,panel,results,null,"DRs Clinical"));
@@ -3650,6 +3652,28 @@ public final class LibraryActivity extends Activity {
                     if(last instanceof LinearLayout){last.setTag(null);((LinearLayout)last).removeAllViews();}
                 }
             }
+        });
+    }
+
+    private void askDavidson(String query){
+        if(!phaseOneAllowed("davidson-24"))return;
+        AccountClient client=new AccountClient(this);
+        String session=client.session();
+        studyScreen("Ask Davidson","Ask Slashview",this::askSlashview);
+        int screen=generation;
+        phaseOneHero("Davidson’s Medicine","Search your saved edition, open the cited page or practise recall. AI summaries are optional.");
+        LinearLayout panel=new LinearLayout(this);panel.setOrientation(LinearLayout.VERTICAL);
+        body.addView(panel);
+        final String[] initial={query};
+        watchPhaseOne(panel,permission->{
+            if(permission==null||!permission.allowsDiscovery("davidson-24")||!session.equals(client.session())){
+                panel.addView(label("Checking your book access…",15));return;
+            }
+            long run=phaseOneRun;
+            java.util.function.BooleanSupplier live=()->phaseOneLive(run,screen,client,session)&&phaseOneAllowed("davidson-24");
+            if(!live.getAsBoolean())return;
+            panel.addView(new DavidsonStudyPanel(this,session,live,initial[0]));
+            initial[0]="";
         });
     }
 

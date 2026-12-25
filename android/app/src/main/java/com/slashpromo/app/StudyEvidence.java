@@ -111,6 +111,12 @@ final class StudyEvidence {
         }
     }
 
+    static String subject(String question) {
+        StringBuilder topic=new StringBuilder();
+        for(String word:new Query(question).focus){if(topic.length()>0)topic.append(" ");topic.append(word);}
+        return topic.toString();
+    }
+
     /** Tokens only, never a raw FTS expression. Quote each token in the caller. */
     static List<String> terms(String question) {
         Query query=new Query(question);
