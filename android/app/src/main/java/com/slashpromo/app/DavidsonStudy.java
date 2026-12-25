@@ -8,10 +8,14 @@ import java.util.regex.Pattern;
 final class DavidsonStudy {
     private DavidsonStudy() {}
     static String prompt(String question,List<StudyEvidence.Answer> hits) {
+        return prompt(AskBooks.DAVIDSON,question,hits);
+    }
+    // Keep the selected book explicit, including in the two independent comparison summaries.
+    static String prompt(AskBooks source,String question,List<StudyEvidence.Answer> hits) {
+        if(source==null||!source.accepts(hits))return "";
         if(question==null||question.trim().isEmpty()||question.length()>320||hits==null||hits.isEmpty())return "";
         StringBuilder text=new StringBuilder();
         for(StudyEvidence.Answer hit:hits){
-            if(!"davidson-24".equals(hit.source.bookId)||hit.source.page<1)return "";
             if(text.length()+hit.quote.length()>1450)break;
             text.append(clean(hit.quote)).append('\n');
         }
@@ -26,9 +30,13 @@ final class DavidsonStudy {
     private static final Pattern NUMBER=Pattern.compile("\\d");
     private static final Pattern CLINICAL=Pattern.compile("(?i)\\b(?:dose|doses|dosage|dosing|prescribe|mg|mcg|kg|ml|units|infusion|intravenous|oral|regimen|contraindicat\\w*|emergency|pregnan\\w*|p[ae]+diatric\\w*|never|without|except|not|no|unlikely|avoid|cannot|negative)\\b");
     static boolean canSummarize(String question,List<StudyEvidence.Answer> hits){
-        if(hits==null||hits.isEmpty()||CLINICAL.matcher(question).find())return false;
+        return canSummarize(AskBooks.DAVIDSON,question,hits);
+    }
+    static boolean canSummarize(AskBooks source,String question,List<StudyEvidence.Answer> hits){
+        if(question==null||source==null||!source.accepts(hits)||hits.isEmpty()
+                ||CLINICAL.matcher(question).find()||NUMBER.matcher(question).find())return false;
         for(StudyEvidence.Answer hit:hits)if(CLINICAL.matcher(hit.quote).find()||NUMBER.matcher(hit.quote).find())return false;
-        return !prompt(question,hits).isEmpty();
+        return !prompt(source,question,hits).isEmpty();
     }
     private static Set<String> words(String text) {
         Matcher m=WORD.matcher(text.toLowerCase(Locale.ROOT)); Set<String> words=new HashSet<>();
@@ -38,7 +46,10 @@ final class DavidsonStudy {
     // Reject unsupported terms, dosing and numeric output. Lexical grounding
     // reduces hallucination risk but cannot prove a paraphrase is correct.
     static String checked(String draft,String question,List<StudyEvidence.Answer> hits) {
-        if(draft==null||!canSummarize(question,hits))return "";
+        return checked(AskBooks.DAVIDSON,draft,question,hits);
+    }
+    static String checked(AskBooks book,String draft,String question,List<StudyEvidence.Answer> hits) {
+        if(draft==null||!canSummarize(book,question,hits))return "";
         String s=draft.trim();
         if(s.length()<18||s.length()>520||!s.matches("(?s).*[.!?]$")||s.contains("<")||s.contains("://")
                 ||s.toLowerCase(Locale.ROOT).contains("unknown")||NUMBER.matcher(s).find()||CLINICAL.matcher(s).find())return "";
