@@ -67,4 +67,14 @@ public class StudyEvidenceTest {
             StudyEvidence.answer("Define anemia",Collections.singletonList(
                 page(20,"Anaemia","Definition: The example definition in this chapter."))).get(0).quote);
     }
+
+    @Test public void directSectionOutranksIncidentalMentionsAndKeepsAbbreviations(){
+        String body="A. Example and B. Example are included in the practice list.";
+        StudyEvidence.Page source=new StudyEvidence.Page("fixture","Practice reader",73,"Tuberculosis",body,"Risk factors",true);
+        StudyEvidence.Page other=new StudyEvidence.Page("fixture","Practice reader",71,"Tuberculosis",
+                "Other risks appear in an unrelated exercise.","Other examples",true);
+        List<StudyEvidence.Answer> results=StudyEvidence.answer("Which risk factors are associated with TB?",Arrays.asList(other,source));
+        assertEquals(1,results.size());assertSame(source,results.get(0).source);
+        assertEquals(body,results.get(0).quote);
+    }
 }

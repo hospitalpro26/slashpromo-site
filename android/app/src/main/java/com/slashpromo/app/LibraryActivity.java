@@ -3692,6 +3692,7 @@ public final class LibraryActivity extends Activity {
                 results.addView(label("Matching passages",19));
                 for(StudyEvidence.Answer answer:answers){
                     StudyEvidence.Page p=answer.source;
+                    if(p.section!=null&&!p.section.isEmpty())results.addView(label(p.section,17));
                     TextView excerpt=label(answer.quote,16);
                     excerpt.setPadding(0,dp(16),0,dp(6));
                     excerpt.setTextIsSelectable(false);
@@ -3734,13 +3735,18 @@ public final class LibraryActivity extends Activity {
                 int number=p.optInt("source_page",-1);
                 org.json.JSONArray blocks=p.optJSONArray("blocks");
                 if(number<13||blocks==null)continue;
-                StringBuilder text=new StringBuilder();
+                String heading="";
+                boolean first=false;
                 for(int j=0;j<blocks.length();j++){
                     org.json.JSONObject block=blocks.optJSONObject(j);
-                    if(block!=null)text.append(block.optString("text","")).append('\n');
+                    if(block==null)continue;
+                    String type=block.optString("type"),text=block.optString("text","");
+                    if("heading".equals(type)){heading=text;first=true;continue;}
+                    if(!"paragraph".equals(type)&&!"bullet".equals(type))continue;
+                    out.add(new StudyEvidence.Page("drs-clinical","DRs Clinical",number,
+                            p.optString("topic"),text,heading,first));
+                    first=false;
                 }
-                out.add(new StudyEvidence.Page("drs-clinical","DRs Clinical",number,
-                        p.optString("topic")+" "+p.optString("title"),text.toString()));
             }
             return out;
         }finally{MlcCrypto.wipe(bytes);}

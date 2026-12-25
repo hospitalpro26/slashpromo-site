@@ -14,7 +14,13 @@ final class StudyEvidence {
     static final class Page {
         final String bookId, bookTitle, title, text;
         final int page;
+        final String section;
+        final boolean first;
         Page(String bookId, String bookTitle, int page, String title, String text) {
+            this(bookId,bookTitle,page,title,text,null,false);
+        }
+        Page(String bookId, String bookTitle, int page, String title, String text, String section, boolean first) {
+            this.section=section;this.first=first;
             this.bookId=bookId; this.bookTitle=bookTitle; this.page=page;
             this.title=title==null?"":title; this.text=text;
         }
@@ -37,7 +43,7 @@ final class StudyEvidence {
             "how which when why what who where my me i you your tell give please explain list describe " +
             "show outline summarize summarise discuss about most common main typical commonly key important " +
             "clinical presentation medical exam exams patient patients signs of called define definition " +
-            "approach book page viva high yield briefly");
+            "associated regarding according approach book page viva high yield briefly");
     // Each group has a stable matching token, independent of display spelling.
     private static final String[][] INTENTS={
         {"treatment","management","therapy","treat","treated","treating","manage","managed","managing","therapies","treatments"},
@@ -94,7 +100,7 @@ final class StudyEvidence {
             for(String w:canonical(normalized(value)).split(" ")) {
                 if(NEGATIVE.contains(w)){negative=true;continue;}
                 if(INTENT.containsKey(w)){intent.add(INTENT.get(w));continue;}
-                if(w.isEmpty()||STOP.contains(w)||w.equals("factors")||w.equals("effects"))continue;
+                if(w.isEmpty()||STOP.contains(w)||w.equals("factor")||w.equals("factors")||w.equals("effects"))continue;
                 if(w.length()==1&&!Character.isDigit(w.charAt(0))&&!"abc".contains(w))continue;
                 focus.add(w);
             }
@@ -154,7 +160,7 @@ final class StudyEvidence {
             if(Thread.currentThread().isInterrupted())return Collections.emptyList();
             if(page==null||page.page<1||page.bookId==null||page.bookId.trim().isEmpty()||
                     page.bookTitle==null||page.bookTitle.trim().isEmpty()||page.text==null||page.text.trim().isEmpty())continue;
-            Match title=new Match(page.title,focus), body=new Match(page.text,focus);
+            Match title=new Match(page.section==null?page.title:page.title+" "+page.section,focus), body=new Match(page.text,focus);
             total++;
             boolean complete=true;
             for(int i=0;i<focus.size();i++) {
@@ -170,12 +176,13 @@ final class StudyEvidence {
             if(Thread.currentThread().isInterrupted())return Collections.emptyList();
             Page page=valid.get(p);
             Match heading=headings.get(p);
+            Match section=page.section==null?null:new Match(page.section,focus);
             String text=page.text;
             java.util.regex.Matcher breaks=SENTENCE.matcher(text);
             int start=0;
             Answer best=null;
             while(start<text.length()){
-                int end=breaks.find(start)?breaks.start():text.length();
+                int end=section==null&&breaks.find(start)?breaks.start():text.length();
                 int next=end==text.length()?end:breaks.end();
                 // Preserve a heading, list lead-in or short fragment with its first supporting sentence.
                 String fragment=text.substring(start,end).trim();
@@ -193,6 +200,17 @@ final class StudyEvidence {
                 for(String wanted:q.intent)
                     if(!heading.intent.contains(wanted)&&!passage.intent.contains(wanted))relevant=false;
                 if(!relevant)continue;
+                // For structured books, a chapter may mention multiple diseases.
+                // A topic inferred only from the chapter requires a local heading
+                // that explicitly names the requested information.
+                boolean explicit=section!=null&&!q.intent.isEmpty()&&section.intent.containsAll(q.intent);
+                if(section!=null){
+                    for(String wanted:q.intent)
+                        if(!section.intent.contains(wanted)&&!passage.intent.contains(wanted))relevant=false;
+                    for(int i=0;i<focus.size();i++)
+                        if(section.count[i]+passage.count[i]==0&&!explicit)relevant=false;
+                    if(!relevant)continue;
+                }
                 double score=0;
                 int present=0;
                 for(int i=0;i<idf.length;i++){
@@ -207,12 +225,13 @@ final class StudyEvidence {
                 if(present==0) {
                     // A subject in a page heading alone is not evidence. Require a
                     // definition, or the intent in the local passage or heading.
-                    if(q.intent.isEmpty()&&!DEFINITION.matcher(quote).find())continue;
+                    if(q.intent.isEmpty()&&!DEFINITION.matcher(quote).find()&&(section==null||!page.first))continue;
                     if(!q.intent.isEmpty()&&Collections.disjoint(passage.intent,q.intent)
                             &&!heading.intent.containsAll(q.intent))continue;
                 }
                 if(!q.intent.isEmpty()&&passage.intent.containsAll(q.intent))score+=1.5;
                 score+=present/(double)focus.size();
+                if(explicit&&page.first)score=score*1.8+3;
                 if(best==null||score>best.score)best=new Answer(page,quote,score);
             }
             if(best!=null)candidates.add(best);
@@ -221,6 +240,7 @@ final class StudyEvidence {
         List<Answer> answers=new ArrayList<>();
         Set<String> seen=new HashSet<>(),locations=new HashSet<>();
         for(Answer candidate:candidates){
+            if(candidate.score<candidates.get(0).score*.40)break;
             String id=candidate.source.bookId+"#"+candidate.source.page;
             if(locations.contains(id)||!seen.add(normalized(candidate.quote)))continue;
             locations.add(id);answers.add(candidate);
