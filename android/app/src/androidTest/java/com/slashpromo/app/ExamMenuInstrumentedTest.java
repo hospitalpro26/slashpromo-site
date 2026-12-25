@@ -2,6 +2,8 @@ package com.slashpromo.app;
 
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.graphics.drawable.ColorDrawable;
+import android.widget.ScrollView;
 import android.text.Layout;
 import android.util.TypedValue;
 import android.view.View;
@@ -55,6 +57,36 @@ public class ExamMenuInstrumentedTest {
                 render(menu, 320, 735, new File(output, "exam-menu-compact.png"));
             });
         }
+    }
+
+    @Test public void examSharesTheDashboardPaperWordmarkAndTextColors() {
+        try (ActivityScenario<SupportActivity> host = ActivityScenario.launch(SupportActivity.class)) {
+            host.onActivity(activity -> {
+                ExamMenuView menu = new ExamMenuView(activity, () -> { });
+                activity.setContentView(menu);
+                menu.sections(() -> { }, null, null, null, null, null, null, null, null, null);
+                assertTrue(menu.content.getParent() instanceof ScrollView);
+                ScrollView scroll = (ScrollView) menu.content.getParent();
+                assertEquals(HomeDashboard.PAPER, ((ColorDrawable) scroll.getBackground()).getColor());
+                assertNull(menu.content.getBackground());
+                assertEquals(HomeDashboard.BLUE, label(menu, "Slashview").getCurrentTextColor());
+                assertEquals(HomeDashboard.INK, label(menu, "Exam").getCurrentTextColor());
+                assertEquals(HomeDashboard.INK, label(menu, "FCPS II TOACS").getCurrentTextColor());
+                assertEquals(HomeDashboard.MUTED, label(menu, "Station practice").getCurrentTextColor());
+            });
+        }
+    }
+
+    private static TextView label(View view, String value) {
+        if (view instanceof TextView && value.contentEquals(((TextView) view).getText())) return (TextView) view;
+        if (view instanceof ViewGroup) {
+            ViewGroup parent = (ViewGroup) view;
+            for (int i = 0; i < parent.getChildCount(); ++i) {
+                TextView result = label(parent.getChildAt(i), value);
+                if (result != null) return result;
+            }
+        }
+        return null;
     }
 
     @Test public void allowedTipsCanOpenWhenOtherSectionsAreUnavailable() {
