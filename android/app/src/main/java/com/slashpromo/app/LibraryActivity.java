@@ -3265,10 +3265,7 @@ public final class LibraryActivity extends Activity {
                 final int complete=updated,current=unchanged,errors=failed,pending=queued;
                 runOnUiThread(()->{
                     phaseOneBusy=false;
-                    if(!live.getAsBoolean()||phaseOnePanel!=panel){
-                        if(phaseOneRefresh!=null&&readingForeground)phaseOneRefresh.run();
-                        return;
-                    }
+                    if(!live.getAsBoolean()||phaseOnePanel!=panel)return;
                     info.setText(complete+" refreshed · "+current+" current · "+pending+" queued"+(errors>0?" · "+errors+" need attention; saved copies kept":""));
                     action.setEnabled(true);
                 });
@@ -3407,7 +3404,6 @@ public final class LibraryActivity extends Activity {
                 runOnUiThread(()->{
                     phaseOneBusy=false;
                     if(live.getAsBoolean())info.setText(done+" refreshed · "+pending+" queued"+(errors>0?" · "+errors+" need attention; old copies kept":""));
-                    else if(phaseOneRefresh!=null&&readingForeground)phaseOneRefresh.run();
                 });
             }
         });
@@ -3428,20 +3424,46 @@ public final class LibraryActivity extends Activity {
         body.addView(panel);
         watchPhaseOne(panel, permission -> {
             if(permission!=null){
-                TextView booksInfo=label("Refresh saved material available to your account",14);
-                panel.addView(booksInfo);
-                Button booksRefresh=new Button(this);booksRefresh.setAllCaps(false);booksRefresh.setText("Refresh saved exam books and cases");
-                booksRefresh.setOnClickListener(v->phaseOneReferences(booksInfo,true));panel.addView(booksRefresh);
-                ToacsPackStore store=new ToacsPackStore(this);
-                int saved=0;
-                for(ToacsCategory category:ToacsCategory.values())
-                    if(permission.allows(category.examSection())&&store.hasInstalledFiles(category))saved++;
-                if(saved>0){
-                    TextView info=label(saved+" permitted saved station collections",14);
-                    panel.addView(info);
-                    Button refresh=new Button(this);refresh.setAllCaps(false);refresh.setText("Refresh saved station collections");
-                    refresh.setOnClickListener(v->phaseOneBulk(panel,info,refresh));panel.addView(refresh);
+                if(permission.allows("oxford-clinical") || permission.allows("cmdt-2026")
+                        || permission.allows("davidson-24") || permission.allows("short-cases")
+                        || permission.allows("long-cases") || permission.anyTreatment()){
+                    TextView booksInfo=label("Refresh saved material available to your account",14);
+                    panel.addView(booksInfo);
+                    Button booksRefresh=new Button(this);booksRefresh.setAllCaps(false);
+                    booksRefresh.setText("Refresh saved study material");
+                    booksRefresh.setOnClickListener(v->phaseOneReferences(booksInfo,true));
+                    panel.addView(booksRefresh);
                 }
+                // Checking every file in the protected pack manifests can be slow.
+                // Never put that work on the UI thread or publish a stale count.
+                final long run=phaseOneRun;
+                final int screen=generation;
+                final AccountClient client=new AccountClient(this);
+                final String token=client.session();
+                worker.execute(()->{
+                    ToacsPackStore store=new ToacsPackStore(this);
+                    ArrayList<String> saved=new ArrayList<>();
+                    for(ToacsCategory category:ToacsCategory.values()){
+                        if(run!=phaseOneRun || !readingForeground)return;
+                        if(permission.allows(category.examSection())&&store.hasInstalledFiles(category))
+                            saved.add(category.examSection());
+                    }
+                    if(saved.isEmpty())return;
+                    runOnUiThread(()->{
+                        if(phaseOnePanel!=panel||!phaseOneLive(run,screen,client,token))return;
+                        ExamPolicy current=phaseOneTrustedPolicy();
+                        if(current==null)return;
+                        int count=0;
+                        for(String scope:saved)if(current.allows(scope))count++;
+                        if(count==0)return;
+                        TextView info=label(count+" permitted saved station collections",14);
+                        panel.addView(info,0);
+                        Button refresh=new Button(this);refresh.setAllCaps(false);
+                        refresh.setText("Refresh saved station collections");
+                        refresh.setOnClickListener(v->phaseOneBulk(panel,info,refresh));
+                        panel.addView(refresh,1);
+                    });
+                });
             }
             phaseOneAction(panel,permission,"fcps-toacs","FCPS-II TOACS",this::toacsMenu);
             phaseOneAction(panel,permission,"clinical-cases","FCPS-II Clinical",this::clinicalMenu);

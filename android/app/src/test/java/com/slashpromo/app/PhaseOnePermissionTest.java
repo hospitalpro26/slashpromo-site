@@ -20,6 +20,13 @@ public class PhaseOnePermissionTest {
         assertFalse(p.allowsDiscovery(null));
         assertTrue(p.allowsDiscovery("short-cases"));
     }
+    @Test public void legacyTicketsDoNotEnableOptionalContent() throws Exception {
+        ExamPolicy p=new ExamPolicy(new JSONObject("{\"revision\":1,\"blocked\":[]}"));
+        assertFalse(p.allowsDiscovery("cmdt-original"));
+        assertFalse(p.allowsDiscovery("treatment"));
+        assertFalse(p.allowsDiscovery("treatment-cardiology"));
+        assertFalse(p.allowsDiscovery("treatment-unknown"));
+    }
     @Test public void treatmentAndOriginalAreIndependent() throws Exception {
         ExamPolicy p=policy("[]",false,true);
         assertTrue(p.allowsDiscovery("treatment"));

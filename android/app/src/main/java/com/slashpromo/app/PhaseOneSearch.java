@@ -19,6 +19,12 @@ final class PhaseOneSearch {
         String q=normalize(query), h=normalize(heading);
         if(q.isEmpty()) return -1;
         if(h.equals(q))return 0;
+        // Avoid matching short medical acronyms inside unrelated words.
+        if(q.length()<=2){
+            if(h.startsWith(q+" "))return 1;
+            if(all(h,q))return 2;
+            return all(normalize(body),q)?4:-1;
+        }
         if(h.startsWith(q))return 1;
         if(h.contains(q))return 2;
         if(all(h,q))return 3;
