@@ -105,6 +105,14 @@ public class HomeDashboardTest {
         assertEquals(legacy,activity.getPreferences(Activity.MODE_PRIVATE).getString("offlineStudy.flashcards",""));
     }
 
+    @Test public void askDoesNotOfferLockedBooksWithoutAGrant(){
+        unlock();
+        assertTrue(action(label(descendants(screen()),"Ask Slashview")).performClick());
+        label(descendants(screen()),"Choose a source");
+        assertNull(labelOrNull(descendants(screen()),"Ask DRs Clinical"));
+        assertEquals(0,activity.getPreferences(Activity.MODE_PRIVATE).getInt("study.legacy.lastPage",0));
+    }
+
     @Test public void universalSearchIsAccessibleWithoutImportingOrDeletingBooks() {
         unlock();
         ViewGroup root = screen();

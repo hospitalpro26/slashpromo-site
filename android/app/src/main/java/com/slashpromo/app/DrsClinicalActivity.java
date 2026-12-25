@@ -2,6 +2,7 @@ package com.slashpromo.app;
 
 import android.net.ConnectivityManager;
 import android.os.Bundle;
+import android.view.View;
 import android.view.ViewGroup;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
@@ -11,23 +12,49 @@ import android.widget.LinearLayout;
 
 /** DRs Clinical uses the same master exam monitor and Long Cases grant as the native case reader. */
 public final class DrsClinicalActivity extends ShortCaseScreen {
+    private static final String RESTORE_ORIGIN = "drs.readerOrigin";
     private LongCaseOffline offline;
     private WebView reader;
+    private String readerAccount, readerToken, readerOrigin, restoreOrigin;
+    private boolean paused, pageReady;
+    private String pendingNavigation;
     private int incomingPage;
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
         offline = new LongCaseOffline(this, client);
-        incomingPage = saved == null ? getIntent().getIntExtra("phaseOnePage",0) : 0;
+        if (saved == null) {
+            int page = getIntent().getIntExtra("phaseOnePage", 0);
+            if (page >= 13 && page <= 99999) incomingPage = page;
+        } else restoreOrigin = saved.getString(RESTORE_ORIGIN);
+    }
+
+    @Override protected void onSaveInstanceState(Bundle state) {
+        super.onSaveInstanceState(state);
+        // The member-scoped origin is only a hint. Never serialize the book, token or WebView.
+        if (reader != null) state.putString(RESTORE_ORIGIN, readerOrigin);
+        else if (restoreOrigin != null) state.putString(RESTORE_ORIGIN, restoreOrigin);
+    }
+
+    @Override boolean pauseReader() {
+        if (reader == null) return false;
+        reader.setVisibility(View.INVISIBLE);
+        if (!paused) reader.onPause();
+        paused = true;
+        return true;
+    }
+
+    private boolean canResume(String account, String token) {
+        return paused && reader != null && account.equals(readerAccount) && token.equals(readerToken);
     }
 
     @Override void refresh() {
         if (!requireExamAccess()) return;
-        screen("DRs Clinical");
         String token = client.session();
         String account;
         try { account = offline.current(token); }
         catch (Exception invalid) { showExamLock(); return; }
+        if (!canResume(account, token)) screen("DRs Clinical");
         ConnectivityManager network = (ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
         if (network != null && network.getActiveNetwork() == null) {
             index(account, token);
@@ -51,10 +78,22 @@ public final class DrsClinicalActivity extends ShortCaseScreen {
 
     private void index(String account, String token) {
         if (!allowed(account, token)) { showExamLock(); return; }
+        if (canResume(account, token)) {
+            message("");
+            paused = false;
+            reader.onResume();
+            reader.setVisibility(View.VISIBLE);
+            navigateWhenReady();
+            return;
+        }
         screen("DRs Clinical");
         StudySharing.section(this, "long");
         boolean saved = offline.hasDrs(account);
-        if(saved&&incomingPage>=13&&!busy){load(account,token,true,false);return;}
+        if (restoreOrigin != null) {
+            try {
+                if (!saved || !restoreOrigin.equals(DrsClinicalPack.origin(account))) restoreOrigin = null;
+            } catch (Exception invalid) { restoreOrigin = null; }
+        }
         OwnerUi.label(body, "FCPS-II  /  LONG CASES");
         OwnerUi.gap(body, 12);
         LinearLayout card = OwnerUi.card(body);
@@ -73,6 +112,7 @@ public final class DrsClinicalActivity extends ShortCaseScreen {
                 14, OwnerUi.TEAL, false);
         OwnerUi.text(body, "Offline copies are encrypted on this device and require valid exam access.",
                 14, OwnerUi.MUTED, false);
+        if (saved && (incomingPage != 0 || restoreOrigin != null)) load(account, token, true, false);
     }
 
     private void load(String account, String token, boolean cached, boolean save) {
@@ -120,9 +160,34 @@ public final class DrsClinicalActivity extends ShortCaseScreen {
         });
     }
 
-    private void open(String html, String origin,String account,String token) {
-        int requested=incomingPage;incomingPage=0;
+    static String navigation(int page, boolean restore) {
+        if (page >= 13 && page <= 99999) {
+            // The offline reader renders results synchronously. Older editions can keep the query.
+            return "(function(){var q=document.getElementById('drsQuery');if(!q)return;"
+                    + "q.value='" + page + "';q.dispatchEvent(new Event('input',{bubbles:true}));"
+                    + "var b=document.querySelector('#dlResults button[data-read=\"" + page + "\"]');"
+                    + "if(b)b.click();})()";
+        }
+        return restore ? "(function(){var b=document.querySelector('button.dl-resume[data-read]');"
+                + "if(b)b.click();})()" : null;
+    }
+
+    private void navigateWhenReady() {
+        if (pendingNavigation == null || !pageReady || paused || reader == null
+                || !allowed(readerAccount, readerToken)) return;
+        String script = pendingNavigation;
+        pendingNavigation = null;
+        reader.evaluateJavascript(script, null);
+    }
+
+    private void open(String html, String origin, String account, String token) {
         screen("DRs Clinical");
+        readerAccount = account;
+        readerToken = token;
+        readerOrigin = origin;
+        pendingNavigation = navigation(incomingPage, origin.equals(restoreOrigin));
+        incomingPage = 0;
+        restoreOrigin = null;
         // Keep the native toolbar and insets. The document handles its own scrolling.
         root.removeView((ViewGroup) body.getParent());
         reader = new WebView(this);
@@ -144,9 +209,9 @@ public final class DrsClinicalActivity extends ShortCaseScreen {
         settings.setJavaScriptEnabled(true);
         reader.setWebViewClient(new WebViewClient() {
             @Override public void onPageFinished(WebView view,String url){
-                if(requested<13||requested>99999||view!=reader||!allowed(account,token))return;
-                // Use the existing local search input, never inject result text or a remote URL.
-                view.evaluateJavascript("(function(){var q=document.getElementById('drsQuery');if(q){q.value='"+requested+"';q.dispatchEvent(new Event('input',{bubbles:true}));}})()",null);
+                if (view != reader) return;
+                pageReady = true;
+                navigateWhenReady();
             }
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) { return true; }
             @Override public boolean shouldOverrideUrlLoading(WebView view, String url) { return true; }
@@ -157,6 +222,8 @@ public final class DrsClinicalActivity extends ShortCaseScreen {
     }
 
     @Override void clearContent() {
+        readerAccount = readerToken = readerOrigin = pendingNavigation = null;
+        paused = pageReady = false;
         if (reader != null) {
             root.removeView(reader);
             reader.stopLoading();
@@ -166,9 +233,22 @@ public final class DrsClinicalActivity extends ShortCaseScreen {
         super.clearContent();
     }
 
+    @Override void clearExamState() {
+        incomingPage = 0;
+        restoreOrigin = null;
+    }
+
+    @Override protected void onDestroy() {
+        clearContent();
+        super.onDestroy();
+    }
+
     @Override public void onBackPressed() {
-        incomingPage=0;
-        if (reader != null || busy) refresh();
+        clearExamState();
+        if (reader != null || busy) {
+            clearContent();
+            refresh();
+        }
         else super.onBackPressed();
     }
 }
