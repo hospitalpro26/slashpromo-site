@@ -94,6 +94,18 @@ public final class DavidsonActivity extends BookApprovalActivity {
         }else if(db==null){
             try{db=CmdtBook.open(directory());}catch(Exception e){db=null;}
         }
+        // A page number is only a navigation request. Resolve it after the
+        // reader verifies both the current section and the same installed account.
+        Intent intent=getIntent();
+        if(intent!=null && intent.hasExtra(DavidsonEvidence.CITATION)){
+            int page=intent.getIntExtra(DavidsonEvidence.CITATION,0);
+            String owner=intent.getStringExtra(DavidsonEvidence.OWNER);
+            intent.removeExtra(DavidsonEvidence.CITATION);
+            intent.removeExtra(DavidsonEvidence.OWNER);
+            if(db!=null && id.equals(owner) && page>=1 && page<=DavidsonBook.PAGES){
+                openPage(page,0,0,"");return;
+            }
+        }
         if(db!=null && incomingQuery!=null && !incomingQuery.trim().isEmpty()){
             String q=incomingQuery;incomingQuery="";
             Bundle b=route("search",0);b.putString("q",q.substring(0,Math.min(120,q.length())));go(b);return;

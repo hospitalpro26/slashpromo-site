@@ -21,6 +21,7 @@
         android:icon="@drawable/ic_launcher"
         android:roundIcon="@drawable/ic_launcher"
         android:theme="@style/AppTheme">
+        <service android:name=".DavidsonInferenceService" android:exported="false" android:process=":local_study" android:stopWithTask="true"/>
         <provider android:name=".UpdateProvider" android:authorities="${applicationId}.updates" android:exported="false" android:grantUriPermissions="true"/>
         <activity android:name=".NearbyChatActivity" android:exported="false" android:windowSoftInputMode="adjustResize"/>
         <activity android:name=".SupportActivity" android:exported="false"/>
