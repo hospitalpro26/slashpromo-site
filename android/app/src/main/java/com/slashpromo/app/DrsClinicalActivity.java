@@ -45,7 +45,9 @@ public final class DrsClinicalActivity extends ShortCaseScreen {
     }
 
     private boolean canResume(String account, String token) {
-        return paused && reader != null && account.equals(readerAccount) && token.equals(readerToken);
+        // A second start or policy refresh can arrive after onResume. The
+        // pause flag describes WebView state, not ownership of the document.
+        return reader != null && account.equals(readerAccount) && token.equals(readerToken);
     }
 
     @Override void refresh() {
@@ -55,6 +57,7 @@ public final class DrsClinicalActivity extends ShortCaseScreen {
         try { account = offline.current(token); }
         catch (Exception invalid) { showExamLock(); return; }
         if (!canResume(account, token)) screen("DRs Clinical");
+        else if (!paused) pauseReader(); // Keep the document hidden throughout every recheck.
         ConnectivityManager network = (ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
         if (network != null && network.getActiveNetwork() == null) {
             index(account, token);
@@ -80,8 +83,8 @@ public final class DrsClinicalActivity extends ShortCaseScreen {
         if (!allowed(account, token)) { showExamLock(); return; }
         if (canResume(account, token)) {
             message("");
+            if (paused) reader.onResume();
             paused = false;
-            reader.onResume();
             reader.setVisibility(View.VISIBLE);
             navigateWhenReady();
             return;

@@ -86,6 +86,9 @@ public class DrsClinicalResumeTest {
             controller.restart().start().resume();
             assertSame(activity.root, reader.getParent());
             assertEquals(View.VISIBLE, reader.getVisibility());
+            activity.refresh();
+            assertSame(activity.root, reader.getParent());
+            assertEquals(View.VISIBLE, reader.getVisibility());
         }
         activity.onBackPressed();
         assertNull(reader.getParent());
