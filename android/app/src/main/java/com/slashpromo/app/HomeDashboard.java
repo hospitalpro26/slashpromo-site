@@ -10,6 +10,7 @@ import android.graphics.Typeface;
 import android.os.Build;
 import android.view.Gravity;
 import android.view.View;
+import android.view.Window;
 import android.text.TextUtils;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -44,6 +45,31 @@ final class HomeDashboard {
         this.context = context;
         root = OwnerUi.column(context);
         root.setBackgroundColor(WHITE);
+        // Both screens draw light surfaces under Android's edge-to-edge bars.
+        // Limit these changes to the dashboard and restore only our icon flags.
+        root.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+            private final Window window = context.getWindow();
+            private final int icons = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR |
+                    (Build.VERSION.SDK_INT >= 26 ? View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR : 0);
+            private int previous, statusColor, navigationColor;
+
+            @Override public void onViewAttachedToWindow(View v) {
+                View decor = window.getDecorView();
+                previous = decor.getSystemUiVisibility();
+                statusColor = window.getStatusBarColor();
+                navigationColor = window.getNavigationBarColor();
+                window.setStatusBarColor(WHITE);
+                window.setNavigationBarColor(Build.VERSION.SDK_INT >= 26 ? WHITE : NAVY);
+                decor.setSystemUiVisibility(previous | icons);
+            }
+
+            @Override public void onViewDetachedFromWindow(View v) {
+                View decor = window.getDecorView();
+                window.setStatusBarColor(statusColor);
+                window.setNavigationBarColor(navigationColor);
+                decor.setSystemUiVisibility((decor.getSystemUiVisibility() & ~icons) | (previous & icons));
+            }
+        });
         ScrollView scroll = new ScrollView(context);
         scroll.setBackgroundColor(PAPER);
         scroll.setFillViewport(true);
@@ -107,8 +133,7 @@ final class HomeDashboard {
         return toolbar;
     }
 
-    void header(Runnable account, Runnable availableUpdate) {
-        toolbar();
+    private void brand() {
         ImageView logo = new ImageView(context);
         logo.setImageResource(R.drawable.ic_launcher);
         logo.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
@@ -116,6 +141,20 @@ final class HomeDashboard {
         TextView wordmark = text("Slashview", 24, BLUE, true);
         wordmark.setTypeface(Typeface.DEFAULT_BOLD);
         toolbar.addView(wordmark, weighted());
+    }
+
+    void examHeader(Runnable goBack) {
+        toolbar();
+        View back = glyph("back", INK, 23);
+        action(back, "Library menu", WHITE, 24, 0, goBack);
+        back.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
+        toolbar.addView(back, dp(48), dp(48));
+        brand();
+    }
+
+    void header(Runnable account, Runnable availableUpdate) {
+        toolbar();
+        brand();
         View profile = glyph("account", INK, 25);
         action(profile, "Account options", WHITE, 24, 0, account);
         profile.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
