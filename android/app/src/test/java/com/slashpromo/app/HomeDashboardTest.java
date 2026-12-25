@@ -97,8 +97,8 @@ public class HomeDashboardTest {
         assertTrue(action(label(descendants(root), "Universal smart search")).performClick());
         List<View> searchViews = descendants(screen());
         label(searchViews, "Universal smart search");
-        label(searchViews, "Search everything");
-        assertTrue(action(label(searchViews, "Search everything")).performClick());
+        label(searchViews, "Search accessible material");
+        assertTrue(action(label(searchViews, "Search accessible material")).performClick());
         label(descendants(screen()), "Universal smart search");
         assertEquals(0, activity.getPreferences(Activity.MODE_PRIVATE).getInt("study.legacy.lastPage", 0));
     }
