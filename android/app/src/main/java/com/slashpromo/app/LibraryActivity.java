@@ -362,29 +362,15 @@ public final class LibraryActivity extends Activity {
         for(int i=0;i<7;i++){String date=format.format(day.getTime());long minutes=prefs().getLong("offlineStudy.minutes."+date,0);total+=minutes;rows.append(date).append("  •  ").append(minutes).append(" min\\n");day.add(java.util.Calendar.DATE,-1);}
         new AlertDialog.Builder(this).setTitle("Last 7 days • "+total+" minutes").setMessage(rows.toString()+"Only completed timer sessions are counted.").setPositiveButton("Close",null).show();
     }
-    private void offlineFlashcards(){
-        menuScreen("Offline flashcards");
-        final String storage="offlineStudy.flashcards";
-        org.json.JSONArray cards;
-        try{cards=new org.json.JSONArray(prefs().getString(storage,"[]"));}catch(org.json.JSONException e){body.addView(label("Saved cards could not be read. No data was changed.",15));return;}
-        final org.json.JSONArray deck=cards;
-        body.addView(label(deck.length()+" saved cards • private to this device",16));
-        button("Create flashcard",()->{
-            LinearLayout panel=new LinearLayout(this);panel.setOrientation(1);panel.setPadding(dp(16),dp(8),dp(16),dp(8));
-            EditText front=new EditText(this),back=new EditText(this);front.setHint("Question");back.setHint("Answer");front.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(2000)});back.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(8000)});panel.addView(front);panel.addView(back);
-            AlertDialog d=new AlertDialog.Builder(this).setTitle("New flashcard").setView(panel).setPositiveButton("Save",null).setNegativeButton("Cancel",null).create();
-            d.setOnShowListener(x->d.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->{
-                String q=front.getText().toString().trim(),answer=back.getText().toString().trim();
-                if(q.isEmpty()){front.setError("Enter a question");return;}if(answer.isEmpty()){back.setError("Enter an answer");return;}
-                try{org.json.JSONObject card=new org.json.JSONObject();card.put("question",q);card.put("answer",answer);deck.put(card);prefs().edit().putString(storage,deck.toString()).apply();d.dismiss();offlineFlashcards();}catch(org.json.JSONException e){Toast.makeText(this,"Unable to save card",Toast.LENGTH_SHORT).show();}
-            }));d.show();
-        });
-        for(int i=0;i<deck.length();i++){
-            org.json.JSONObject card=deck.optJSONObject(i);if(card==null)continue;
-            String q=card.optString("question"),answer=card.optString("answer");
-            menuCard(q,"Tap to reveal answer",()->new AlertDialog.Builder(this).setTitle(q).setMessage(answer).setPositiveButton("Close",null).show(),true);
-        }
+    private SmartStudyCentre studyCentre() { return new SmartStudyCentre(this, this::home); }
+    private void offlineFlashcards() { studyCentre().browse(); }
+
+    LinearLayout studyCentrePage(String title,String backLabel,Runnable back) {
+        studyScreen(title,backLabel,back);
+        body.setBackgroundColor(OwnerUi.BACKGROUND);
+        return body;
     }
+
     private void studyProgress() {
         menuScreen("Daily study progress");
         int count = todayPages().size();
@@ -477,7 +463,18 @@ public final class LibraryActivity extends Activity {
     }
     private void studyNote(int number){
         final String storageKey=pageKey("note",number);EditText input=new EditText(this);input.setGravity(Gravity.TOP);input.setMinLines(5);input.setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE);input.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(20000)});input.setText(prefs().getString(storageKey,""));
-        new AlertDialog.Builder(this).setTitle("Study notes • PDF page "+(number+1)).setView(input).setPositiveButton("Save",(d,w)->prefs().edit().putString(storageKey,input.getText().toString()).apply()).setNegativeButton("Cancel",null).show();
+        AlertDialog notes=new AlertDialog.Builder(this).setTitle("Study notes • PDF page "+(number+1))
+                .setView(input).setPositiveButton("Save",(d,w)->prefs().edit().putString(storageKey,input.getText().toString()).apply())
+                .setNegativeButton("Cancel",null).setNeutralButton("Make card",null).create();
+        // Applies only to notes in the personal PDF reader. Keep unsaved edits
+        // in the notes dialog until the reader explicitly saves or cancels.
+        notes.setOnShowListener(d->notes.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener(v->{
+            int a=input.getSelectionStart(),b=input.getSelectionEnd();
+            String note=input.getText().toString();
+            if(a>=0&&b>=0&&a!=b)note=note.substring(Math.min(a,b),Math.max(a,b));
+            studyCentre().fromNote(note);
+        }));
+        notes.show();
     }
     private void savedNotes(){
         String prefix=key("note.");java.util.TreeMap<Integer,String> notes=new java.util.TreeMap<>();
@@ -3493,10 +3490,21 @@ public final class LibraryActivity extends Activity {
             final String term=query.getText().toString().trim();
             final String clean=term.replaceAll("[^\\p{L}\\p{N}]+"," ").trim();
             if(clean.isEmpty()){query.setError("Enter a topic");return;}
+            showStudyMatches(term,clean,"Search again",()->searchAllBooks(term));
+        });
+    }
+
+    void searchStudyTopic(String term,Runnable back) {
+        final String clean=term.replaceAll("[^\\p{L}\\p{N}]+"," ").trim();
+        if (clean.isEmpty() || term.length()>120) return;
+        showStudyMatches(term,clean,"Study",back);
+    }
+
+    private void showStudyMatches(String term,String clean,String backLabel,Runnable back) {
             // A universal query can refer to protected content. The device-wide
             // recent searches list is reserved for personal PDF searches.
             final java.util.ArrayList<String> ids=availableBooks();
-            studyScreen("Search results","Search again",()->searchAllBooks(term));
+            studyScreen("Search results",backLabel,back);
             final int token=generation;
             body.addView(label("“"+term+"”",20));
             button("Search Medical Dictionary",()->startActivity(new Intent(this,MedicalDictionaryActivity.class).putExtra("query",term)));
@@ -3563,12 +3571,11 @@ public final class LibraryActivity extends Activity {
                         Button item=new Button(this);item.setAllCaps(false);
                         item.setText(displayBookTitle(id)+" • Page "+(pg+1)+"\n"+desc);
                         item.setContentDescription("Open "+displayBookTitle(id)+" page "+(pg+1));
-                        item.setOnClickListener(v->{selectBook(id);studyBack=()->searchAllBooks(term);page(pg);});
+                        item.setOnClickListener(v->{selectBook(id);studyBack=back;page(pg);});
                         results.addView(item);
                     }
                 });
             });
-        });
     }
     private void readerSearchChoices(int origin){
         new AlertDialog.Builder(this).setTitle("Where would you like to search?")
@@ -3862,6 +3869,8 @@ public final class LibraryActivity extends Activity {
                 new String[]{"Revision", "Flashcards", "Study timer"},
                 ready ? this::revisionMenu : null, this::offlineFlashcards, this::studyTimer);
         dashboard.group();
+        dashboard.row("flashcards", "Smart Study Centre", "Due cards · Revision · Related topics",
+                () -> studyCentre().open());
         dashboard.row("goal", "Daily goal",
                 todayPages().size() + " of " + prefs().getInt("offlineStudy.goal", 10) + " pages",
                 this::studyProgress);

@@ -91,6 +91,20 @@ public class HomeDashboardTest {
         assertEquals(MrcpActivity.class.getName(),intent.getComponent().getClassName());
     }
 
+    @Test public void studyCentreOpensOriginalCardsWithoutRewritingOrRevealingAnswers() {
+        String legacy="[{\"question\":\"Original question\",\"answer\":\"Private answer\"}]";
+        activity.getPreferences(Activity.MODE_PRIVATE).edit().putString("offlineStudy.flashcards",legacy).apply();
+        unlock();
+        assertTrue(action(label(descendants(screen()), "Smart Study Centre")).performClick());
+        label(descendants(screen()), "1 due now");
+        assertTrue(action(label(descendants(screen()), "Review due cards")).performClick());
+        label(descendants(screen()), "Original question");
+        assertNull(labelOrNull(descendants(screen()), "Private answer"));
+        assertTrue(action(label(descendants(screen()), "Reveal answer")).performClick());
+        label(descendants(screen()), "Private answer");
+        assertEquals(legacy,activity.getPreferences(Activity.MODE_PRIVATE).getString("offlineStudy.flashcards",""));
+    }
+
     @Test public void universalSearchIsAccessibleWithoutImportingOrDeletingBooks() {
         unlock();
         ViewGroup root = screen();
