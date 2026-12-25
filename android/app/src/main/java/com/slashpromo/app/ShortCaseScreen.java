@@ -109,9 +109,12 @@ abstract class ShortCaseScreen extends Activity {
         if (examMonitor != null) examMonitor.stop();
         generation++;
         busy = false;
-        clearContent();
+        if (isFinishing() || isChangingConfigurations() || !pauseReader()) clearContent();
         super.onStop();
     }
+
+    /** A reader may keep a hidden view if it revalidates access before showing it again. */
+    boolean pauseReader() { return false; }
 
     @Override protected void onDestroy() {
         worker.shutdownNow();

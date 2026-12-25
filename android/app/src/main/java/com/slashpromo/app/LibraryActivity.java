@@ -3599,6 +3599,180 @@ public final class LibraryActivity extends Activity {
         button("Revision centre",this::revisionHub);button("Bookmarks",this::bookmarkDialog);button("Saved study notes",this::savedNotes);button("Reading history",this::history);
         body.addView(label("Highlights are also available in the revision centre and PDF reader.",14));
     }
+    // No question history or persistent derived index. The protected panel is
+    // removed synchronously on pause, revocation, account change and navigation.
+    private void askSlashview(){
+        studyScreen("Ask Slashview","Library",this::home);
+        phaseOneHero("From your books","Ask a study question and choose a source. Read the exact passages and check the cited pages. On this device only.");
+        EditText question=new EditText(this);
+        question.setHint("What are the features of tuberculosis?");
+        question.setSaveEnabled(false);
+        question.setImeOptions(android.view.inputmethod.EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING);
+        question.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(320)});
+        question.setMaxLines(4);
+        body.addView(question);
+        body.addView(label("For study only. Check the full context and current guidance before clinical use. Leave out patient details.",14));
+        LinearLayout panel=new LinearLayout(this);
+        panel.setOrientation(LinearLayout.VERTICAL);
+        body.addView(panel);
+        watchPhaseOne(panel,permission->{
+            LinearLayout results=new LinearLayout(this);
+            results.setOrientation(LinearLayout.VERTICAL);
+            panel.addView(label("Choose a source",18));
+            if(permission!=null&&permission.allowsDiscovery("long-cases")){
+                phaseOneAction(panel,permission,"long-cases","Ask DRs Clinical",
+                        ()->askSource(question,panel,results,null,"DRs Clinical"));
+            }
+            ArrayList<String> books=availableBooks();
+            if(books.isEmpty())panel.addView(label("Import a searchable PDF to ask questions about your own books.",14));
+            else {
+                Button pick=new Button(this);pick.setAllCaps(false);
+                pick.setText(books.size()==1?"Ask "+displayBookTitle(books.get(0)):"Choose a personal PDF");
+                pick.setOnClickListener(v->{
+                    if(books.size()==1)askSource(question,panel,results,books.get(0),displayBookTitle(books.get(0)));
+                    else {
+                        String[] titles=new String[books.size()];
+                        for(int i=0;i<books.size();i++)titles[i]=displayBookTitle(books.get(i));
+                        new AlertDialog.Builder(this).setTitle("Choose a personal PDF").setItems(titles,(d,i)->
+                                askSource(question,panel,results,books.get(i),titles[i])).setNegativeButton("Cancel",null).show();
+                    }
+                });
+                panel.addView(pick);
+            }
+            panel.addView(results);
+        });
+        question.addTextChangedListener(new android.text.TextWatcher(){
+            public void beforeTextChanged(CharSequence s,int start,int count,int after){}
+            public void onTextChanged(CharSequence s,int start,int before,int count){}
+            public void afterTextChanged(android.text.Editable s){
+                if(phaseOnePanel==panel&&panel.getChildCount()>0){
+                    View last=panel.getChildAt(panel.getChildCount()-1);
+                    if(last instanceof LinearLayout){last.setTag(null);((LinearLayout)last).removeAllViews();}
+                }
+            }
+        });
+    }
+
+    private void askSource(EditText question,LinearLayout panel,LinearLayout results,String id,String name){
+        if(phaseOnePanel!=panel||results.getParent()!=panel||!readingForeground)return;
+        final boolean clinical=id==null;
+        final String query=question.getText().toString().trim();
+        final int screen=generation;
+        final long run=phaseOneRun;
+        final AccountClient client=new AccountClient(this);
+        final String session=client.session();
+        final Object request=new Object();
+        results.setTag(request);results.removeAllViews();
+        if(StudyEvidence.terms(query).isEmpty()){
+            results.addView(label("Include a condition or topic in your question.",16));return;
+        }
+        java.util.function.BooleanSupplier live=()->readingForeground&&!isDestroyed()&&!isFinishing()
+                &&generation==screen&&phaseOneRun==run&&(!clinical||phaseOneLive(run,screen,client,session));
+        if(!live.getAsBoolean()||(clinical&&!phaseOneAllowed("long-cases")))return;
+        results.addView(label("Checking "+name+"…",16));
+        worker.execute(()->{
+            java.util.List<StudyEvidence.Answer> found=null;
+            try{
+                if(!live.getAsBoolean())return;
+                java.util.List<StudyEvidence.Page> pages=clinical?clinicalEvidence(client,session,live):pdfEvidence(query,id,name,live);
+                if(!live.getAsBoolean())return;
+                found=StudyEvidence.answer(query,pages);
+            }catch(Exception unavailable){ /* Never log queries, grants or book text. */ }
+            final java.util.List<StudyEvidence.Answer> answers=found;
+            runOnUiThread(()->{
+                if(!live.getAsBoolean()||results.getTag()!=request||phaseOnePanel!=panel||results.getParent()!=panel)return;
+                results.removeAllViews();
+                if(clinical&&!phaseOneAllowed("long-cases"))return;
+                if(answers==null||(!clinical&&!availableBooks().contains(id))){
+                    results.addView(label(clinical?"Save or refresh DRs Clinical in Exam preparation, then try again.":"This PDF is unavailable. Check its offline copy.",16));return;
+                }
+                if(answers.isEmpty()){
+                    results.addView(label("No reliable passage found. Try a more specific topic or another book.",16));return;
+                }
+                results.addView(label("Matching passages",19));
+                for(StudyEvidence.Answer answer:answers){
+                    StudyEvidence.Page p=answer.source;
+                    if(p.section!=null&&!p.section.isEmpty())results.addView(label(p.section,17));
+                    TextView excerpt=label(answer.quote,16);
+                    excerpt.setPadding(0,dp(16),0,dp(6));
+                    excerpt.setTextIsSelectable(false);
+                    results.addView(excerpt);
+                    String link="Open "+p.bookTitle+" · Page "+p.page;
+                    Button entry=new Button(this);entry.setText(link);entry.setAllCaps(false);
+                    entry.setOnClickListener(v->{
+                        if(!live.getAsBoolean()||results.getTag()!=request)return;
+                        if(clinical){
+                            if(phaseOneAllowed("long-cases"))
+                                startActivity(new Intent(this,DrsClinicalActivity.class).putExtra("phaseOnePage",p.page));
+                            else if(phaseOneRefresh!=null)phaseOneRefresh.run();
+                        }else if(availableBooks().contains(id)){
+                            stopPhaseOne();selectBook(id);studyBack=this::askSlashview;page(p.page-1);
+                        }
+                    });
+                    results.addView(entry);
+                }
+            });
+        });
+    }
+
+    private java.util.List<StudyEvidence.Page> clinicalEvidence(AccountClient client,String session,
+            java.util.function.BooleanSupplier live)throws Exception{
+        if(!live.getAsBoolean()||!phaseOneAllowed("long-cases"))throw new SecurityException();
+        LongCaseOffline offline=new LongCaseOffline(this,client);
+        String account=offline.current(session);
+        if(!offline.hasDrs(account)||!live.getAsBoolean())throw new IOException();
+        byte[] bytes=offline.readDrs(account,session);
+        try{
+            String html=DrsClinicalPack.validate(bytes);
+            int library=html.indexOf("function createLibrary(){");
+            int start=library<0?-1:html.indexOf("const data=",library);
+            if(start<0||!live.getAsBoolean()||!phaseOneAllowed("long-cases"))throw new IOException();
+            org.json.JSONObject data=(org.json.JSONObject)new org.json.JSONTokener(html.substring(start+11)).nextValue();
+            org.json.JSONArray pages=data.getJSONArray("pages");
+            ArrayList<StudyEvidence.Page> out=new ArrayList<>();
+            for(int i=0;i<pages.length()&&live.getAsBoolean();i++){
+                org.json.JSONObject p=pages.getJSONObject(i);
+                int number=p.optInt("source_page",-1);
+                org.json.JSONArray blocks=p.optJSONArray("blocks");
+                if(number<13||blocks==null)continue;
+                String heading="";
+                boolean first=false;
+                for(int j=0;j<blocks.length();j++){
+                    org.json.JSONObject block=blocks.optJSONObject(j);
+                    if(block==null)continue;
+                    String type=block.optString("type"),text=block.optString("text","");
+                    if("heading".equals(type)){heading=text;first=true;continue;}
+                    if(!"paragraph".equals(type)&&!"bullet".equals(type))continue;
+                    out.add(new StudyEvidence.Page("drs-clinical","DRs Clinical",number,
+                            p.optString("topic"),text,heading,first));
+                    first=false;
+                }
+            }
+            return out;
+        }finally{MlcCrypto.wipe(bytes);}
+    }
+
+    private java.util.List<StudyEvidence.Page> pdfEvidence(String query,String id,String name,
+            java.util.function.BooleanSupplier live)throws IOException{
+        if(!availableBooks().contains(id))throw new IOException();
+        java.util.List<String> tokens=StudyEvidence.terms(query);
+        ArrayList<StudyEvidence.Page> pages=new ArrayList<>();
+        java.util.HashSet<Integer> seen=new java.util.HashSet<>();
+        try(SQLiteDatabase db=SQLiteDatabase.openDatabase(new File(bookDir(id),"book.sqlite").getPath(),null,SQLiteDatabase.OPEN_READONLY)){
+            // Prefer the topic over common query words in long textbooks.
+            for(String expression:new String[]{"\""+tokens.get(0)+"\"","\""+android.text.TextUtils.join("\" OR \"",tokens)+"\""}){
+                if(!live.getAsBoolean())break;
+                try(Cursor c=db.rawQuery("SELECT docid,substr(content,1,12000) FROM pages WHERE pages MATCH ? ORDER BY docid LIMIT 160",new String[]{expression})){
+                    while(live.getAsBoolean()&&c.moveToNext()&&pages.size()<240){
+                        int page=c.getInt(0);
+                        if(page>0&&seen.add(page))pages.add(new StudyEvidence.Page(id,name,page,"",c.getString(1)));
+                    }
+                }
+            }
+        }
+        return pages;
+    }
+
     private void aiStudyMenu(){
         menuScreen("AI Medical Study Assistant");
         body.addView(label("Selected book: "+displayBookTitle(bookId),17));
@@ -3881,6 +4055,7 @@ public final class LibraryActivity extends Activity {
         dashboard.row("library", "My library", bookCount + (bookCount == 1 ? " book" : " books"),
                 this::smartLibrary);
         dashboard.row("search", "Read & search", null, ready ? this::readingMenu : null);
+        dashboard.row("search", "Ask Slashview", "Study answers with book and page references", this::askSlashview);
         dashboard.row("search", "Universal smart search", "Search accessible books, notes and medicines", this::searchAllBooks);
         dashboard.row("updates", "Download Centre", "Manage offline study material", this::phaseOneDownloads);
         dashboard.shortcuts(new String[]{"import", "scan"}, new String[]{"Import PDF", "Scan book"},
