@@ -3619,8 +3619,22 @@ public final class LibraryActivity extends Activity {
             LinearLayout results=new LinearLayout(this);
             results.setOrientation(LinearLayout.VERTICAL);
             panel.addView(label("Choose a source",18));
-            phaseOneAction(panel,permission,"davidson-24","Ask Davidson · Offline study",
-                    ()->askDavidson(question.getText().toString().trim()));
+            final long sourcesRun=phaseOneRun;
+            for(AskBooks mode:AskBooks.values()){
+                if(!mode.permitted(permission))continue;
+                Button choice=new Button(this);choice.setAllCaps(false);
+                choice.setText(mode.menuLabel());
+                if(mode==AskBooks.BOTH){
+                    choice.setBackgroundTintList(android.content.res.ColorStateList.valueOf(0xffdef4ef));
+                    choice.setTextColor(0xff106b63);
+                }
+                choice.setOnClickListener(view->{
+                    if(!readingForeground||phaseOnePanel!=panel||sourcesRun!=phaseOneRun)return;
+                    if(mode.permitted(phaseOneTrustedPolicy()))askBooks(mode,question.getText().toString().trim());
+                    else if(phaseOneRefresh!=null)phaseOneRefresh.run();
+                });
+                panel.addView(choice,new LinearLayout.LayoutParams(-1,-2));
+            }
             if(permission!=null&&permission.allowsDiscovery("long-cases")){
                 phaseOneAction(panel,permission,"long-cases","Ask DRs Clinical",
                         ()->askSource(question,panel,results,null,"DRs Clinical"));
@@ -3655,24 +3669,23 @@ public final class LibraryActivity extends Activity {
         });
     }
 
-    private void askDavidson(String query){
-        if(!phaseOneAllowed("davidson-24"))return;
+    private void askBooks(AskBooks mode,String query){
+        if(!mode.permitted(phaseOneTrustedPolicy()))return;
         AccountClient client=new AccountClient(this);
         String session=client.session();
-        studyScreen("Ask Davidson","Ask Slashview",this::askSlashview);
+        studyScreen(mode.title,"Ask Slashview",this::askSlashview);
         int screen=generation;
-        phaseOneHero("Davidson’s Medicine","Search your saved edition, open the cited page or practise recall. AI summaries are optional.");
         LinearLayout panel=new LinearLayout(this);panel.setOrientation(LinearLayout.VERTICAL);
         body.addView(panel);
         final String[] initial={query};
         watchPhaseOne(panel,permission->{
-            if(permission==null||!permission.allowsDiscovery("davidson-24")||!session.equals(client.session())){
-                panel.addView(label("Checking your book access…",15));return;
+            if(!mode.permitted(permission)||!session.equals(client.session())){
+                panel.addView(label(permission==null?"Checking your book access…":"Book access has changed. Choose another source.",15));return;
             }
             long run=phaseOneRun;
-            java.util.function.BooleanSupplier live=()->phaseOneLive(run,screen,client,session)&&phaseOneAllowed("davidson-24");
+            java.util.function.BooleanSupplier live=()->phaseOneLive(run,screen,client,session)&&mode.permitted(phaseOneTrustedPolicy());
             if(!live.getAsBoolean())return;
-            panel.addView(new DavidsonStudyPanel(this,session,live,initial[0]));
+            panel.addView(new DavidsonStudyPanel(this,session,live,initial[0],mode));
             initial[0]="";
         });
     }

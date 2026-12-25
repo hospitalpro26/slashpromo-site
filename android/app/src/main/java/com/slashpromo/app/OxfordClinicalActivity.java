@@ -81,6 +81,19 @@ public final class OxfordClinicalActivity extends BookApprovalActivity {
             reviewQuestion(focus);
             return;
         }
+        // Resolve the caller's one-based PDF page only after this reader has
+        // rechecked the current Oxford grant and the account that owns the file.
+        if(getIntent().hasExtra(OxfordEvidence.CITATION)){
+            int pdfPage=getIntent().getIntExtra(OxfordEvidence.CITATION,0);
+            String owner=getIntent().getStringExtra(OxfordEvidence.OWNER);
+            getIntent().removeExtra(OxfordEvidence.CITATION);
+            getIntent().removeExtra(OxfordEvidence.OWNER);
+            if(account.equals(owner)&&account.equals(approvedAccount)&&pdfPage>=1
+                    &&pdfPage<=OxfordClinicalIndex.PDF_PAGES&&OxfordEvidence.available(this,token)){
+                openResult(OxfordEvidence.printedPage(pdfPage));return;
+            }
+            showCollections();return;
+        }
         if(getIntent().hasExtra("phaseOneQuery")){
             String term=getIntent().getStringExtra("phaseOneQuery");getIntent().removeExtra("phaseOneQuery");
             if(term!=null&&!term.trim().isEmpty()){searchChapter(-1,term.substring(0,Math.min(120,term.length())));return;}
