@@ -230,6 +230,10 @@ abstract class BookApprovalActivity extends ShortCaseScreen {
         approved(account,token);
     }
     boolean canRead(int version){return current(version)&&!approvedSession.isEmpty()&&approvedSession.equals(client.session());}
+    @Override protected void onPause(){
+        ReadAloud.stop(this);
+        super.onPause();
+    }
     @Override protected void onStop(){
         downloads.removeCallbacksAndMessages(null);approvedAccount=approvedSession="";super.onStop();
     }

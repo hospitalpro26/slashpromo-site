@@ -768,6 +768,8 @@ public final class DavidsonActivity extends BookApprovalActivity {
         control(nav,"Go to page",false,this::jump);
         if(n<DavidsonBook.PAGES)control(nav,"Next",false,()->changePage(n+1,col==0?0:1));
         File pdf=new File(directory(),"original.pdf");int screenId=generation;
+        OwnerUi.button(body,"Read aloud",false,()->ReadAloud.study(this,pdf,n-1,
+                DavidsonBook.PAGES,screenId,()->account.equals(approvedAccount),i->changePage(i+1,0)));
         Runnable enlarge=()->BookPageZoom.showPdf(this,pdf,n,1,DavidsonBook.PAGES,i->i-1,i->"Page "+label(i),i->{if(i!=n)changePage(i,col);});
         OwnerUi.button(body,"Enlarge page · Full screen",true,enlarge);
         ImageView paper=new ImageView(this);paper.setAdjustViewBounds(true);paper.setContentDescription(labels[col]+" · open full screen");
