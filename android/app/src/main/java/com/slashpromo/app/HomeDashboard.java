@@ -324,8 +324,7 @@ final class HomeDashboard {
 
     void explore(Runnable open) {
         String title = "Explore more";
-        String detail = "Community chat, study groups, marketplace, jobs and MedConnect"
-                + "\nOpens in your browser. You may need to sign in again.";
+        String detail = "Community chat, study groups, marketplace, jobs and MedConnect";
         LinearLayout card = item("compass", title, detail, TEAL);
         action(card, title + ". " + detail, MINT, 13, BORDER, open);
         addBlock(card, 16);

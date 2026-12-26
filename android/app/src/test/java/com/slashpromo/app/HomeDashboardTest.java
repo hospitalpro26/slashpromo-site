@@ -84,13 +84,15 @@ public class HomeDashboardTest {
         unlock();
         List<View> views = descendants(screen());
         View explore = action(label(views, "Explore more"));
-        assertTrue(explore.getContentDescription().toString().contains("browser"));
+        assertFalse(explore.getContentDescription().toString().contains("browser"));
         assertTrue(explore.performClick());
         Intent intent = Shadows.shadowOf(activity).getNextStartedActivity();
-        assertEquals(Intent.ACTION_VIEW, intent.getAction());
-        assertTrue(intent.hasCategory(Intent.CATEGORY_BROWSABLE));
-        assertEquals("https://app.slashview.workers.dev/#explore", intent.getDataString());
-        assertNull(intent.getExtras());
+        assertEquals(ExploreActivity.class.getName(), intent.getComponent().getClassName());
+        assertNull(intent.getData());
+        assertNull(intent.getAction());
+        assertFalse(intent.hasCategory(Intent.CATEGORY_BROWSABLE));
+        assertTrue(intent.getBooleanExtra("slashview.guarded",false));
+        assertEquals(1,intent.getExtras().size());
         assertNull(intent.getClipData());
         assertNotSame(explore, action(label(views, "Nearby Chat")));
     }
