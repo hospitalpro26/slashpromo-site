@@ -3968,6 +3968,18 @@ public final class LibraryActivity extends Activity {
         startActivity(new Intent(this, PersonalSpaceActivity.class).putExtra("section", section));
     }
 
+    private void openExplore() {
+        // Web sign-in is separate. Never pass a native session or private library data.
+        Intent explore = new Intent(Intent.ACTION_VIEW,
+                android.net.Uri.parse("https://app.slashview.workers.dev/#explore"))
+                .addCategory(Intent.CATEGORY_BROWSABLE);
+        try {
+            startActivity(explore);
+        } catch (ActivityNotFoundException | SecurityException failure) {
+            Toast.makeText(this, "Enable a web browser to open Explore more.", Toast.LENGTH_LONG).show();
+        }
+    }
+
     private void shareSlashview() {
         Intent share = new Intent(Intent.ACTION_SEND).setType("text/plain");
         share.putExtra(Intent.EXTRA_TEXT, "Slashview for Android\n"
@@ -4066,6 +4078,8 @@ public final class LibraryActivity extends Activity {
                 () -> startActivity(new Intent(this, MedicalDictionaryActivity.class)));
         dashboard.row("volume", "English Dictionary", "English–English · English–Urdu · Word games",
                 () -> startActivity(new Intent(this, EnglishDictionaryActivity.class)));
+
+        dashboard.explore(this::openExplore);
 
         dashboard.section("Clinical reference");
         LinearLayout clinical = dashboard.group();
