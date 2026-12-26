@@ -430,6 +430,8 @@ public final class CmdtActivity extends BookApprovalActivity {
         control(nav,"Go to page",this::jump);
         if(number<CmdtBook.PAGES)control(nav,"Next",()->{state.putInt("id",number+1);render();});
         File file=new File(directory(),"original.pdf");int version=generation;
+        OwnerUi.button(body,"Read aloud",false,()->ReadAloud.study(this,file,number-1,
+                CmdtBook.PAGES,version,this::originalAllowed,i->openPage(i+1)));
         Runnable enlarge=()->BookPageZoom.showPdf(this,file,number,1,CmdtBook.PAGES,n->n-1,
                 n->"Printed p. "+pageLabel(n),n->{state.putInt("id",n);render();});
         OwnerUi.button(body,"Enlarge page · Full screen",true,enlarge);

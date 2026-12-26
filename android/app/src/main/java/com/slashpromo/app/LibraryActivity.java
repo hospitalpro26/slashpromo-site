@@ -276,7 +276,7 @@ public final class LibraryActivity extends Activity {
         if (phaseOnePanel != null) phaseOnePanel.removeAllViews();
         stopReadingClock();readingForeground=false;super.onPause();
     }
-    private void endReading(){stopReadingClock();readingBook=null;readingGeneration=-1;}
+    private void endReading(){ReadAloud.stop(this);stopReadingClock();readingBook=null;readingGeneration=-1;}
     private void chapterAnalytics(String id,java.util.TreeSet<Integer> pages){
         final int token=generation;final File source=new File(bookDir(id),"book.pdf");
         worker.execute(()->{
@@ -4492,7 +4492,16 @@ public final class LibraryActivity extends Activity {
                 LinearLayout marks=new LinearLayout(this);body.addView(marks);Button mark=new Button(this);mark.setText(bookmarks().contains(number)?"★ Saved":"☆ Bookmark");mark.setOnClickListener(v->{toggleBookmark(number);mark.setText(bookmarks().contains(number)?"★ Saved":"☆ Bookmark");});marks.addView(mark,new LinearLayout.LayoutParams(0,-2,1));Button list=new Button(this);list.setText("Bookmarks");list.setOnClickListener(v->bookmarkDialog());marks.addView(list,new LinearLayout.LayoutParams(0,-2,1));
                 LinearLayout study=new LinearLayout(this);body.addView(study);Button highlight=new Button(this);highlight.setText("Highlight");highlight.setOnClickListener(v->img.toggleMarking(highlight));highlight.setOnLongClickListener(v->{img.annotationMenu(highlight);return true;});highlight.setContentDescription("Highlight; long press for underline, pen and reading mode");study.addView(highlight,new LinearLayout.LayoutParams(0,-2,1));Button undo=new Button(this);undo.setText("Undo mark");undo.setOnClickListener(v->img.undoHighlight());study.addView(undo,new LinearLayout.LayoutParams(0,-2,1));Button noteButton=new Button(this);noteButton.setText("Notes");noteButton.setOnClickListener(v->studyNote(number));study.addView(noteButton,new LinearLayout.LayoutParams(0,-2,1));Button revision=new Button(this);revision.setText("Revise");revision.setOnClickListener(v->revisionHub());study.addView(revision,new LinearLayout.LayoutParams(0,-2,1));
                 LinearLayout nav=new LinearLayout(this);body.addView(nav);Button prev=new Button(this);prev.setText("← Previous");prev.setEnabled(number>0);prev.setOnClickListener(v->page(number-1));nav.addView(prev,new LinearLayout.LayoutParams(0,dp(52),1));Button searchHere=new Button(this);searchHere.setText("Search");searchHere.setContentDescription("Search in this book");searchHere.setOnClickListener(v->readerSearchChoices(number));nav.addView(searchHere,new LinearLayout.LayoutParams(0,dp(52),1));Button next=new Button(this);next.setText("Next →");next.setEnabled(number+1<total);next.setOnClickListener(v->page(number+1));nav.addView(next,new LinearLayout.LayoutParams(0,dp(52),1));
-                Button focus=new Button(this);focus.setAllCaps(false);body.addView(focus);Runnable applyFocus=()->{int visibility=fullscreen?View.GONE:View.VISIBLE;for(View view:new View[]{bar,pageLabel,tools,marks,study,nav})view.setVisibility(visibility);focus.setText(fullscreen?"Exit full screen":"Full-screen reading");};focus.setOnClickListener(v->{setFullscreen(!fullscreen);applyFocus.run();});applyFocus.run();
+                LinearLayout listening = new LinearLayout(this);
+                body.addView(listening);
+                Button focus=new Button(this);focus.setAllCaps(false);
+                listening.addView(focus,new LinearLayout.LayoutParams(0,-2,1));
+                Button listen=new Button(this);
+                listen.setText("Read aloud");listen.setAllCaps(false);
+                listen.setOnClickListener(v->ReadAloud.library(this,source,index,bookId,number,total,
+                        ()->generation==token && source.equals(book), this::page));
+                listening.addView(listen,new LinearLayout.LayoutParams(0,-2,1));
+                Runnable applyFocus=()->{int visibility=fullscreen?View.GONE:View.VISIBLE;for(View view:new View[]{bar,pageLabel,tools,marks,study,nav})view.setVisibility(visibility);focus.setText(fullscreen?"Exit full screen":"Full-screen reading");};focus.setOnClickListener(v->{setFullscreen(!fullscreen);applyFocus.run();});applyFocus.run();
             });
         }catch(Exception e){runOnUiThread(()->{if(!isDestroyed()&&generation==token)body.addView(label("Unable to open page",16));});}});
     }

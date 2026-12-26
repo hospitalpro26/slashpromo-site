@@ -499,6 +499,9 @@ public final class OxfordClinicalActivity extends BookApprovalActivity {
             OwnerUi.text(body,"Extracted text may change the layout of tables or medical symbols. Verify against Original print.",13,OwnerUi.MUTED,false);
         }
         int version=generation;
+        OwnerUi.button(body,"Read aloud",false,()->ReadAloud.study(this,source,
+                OxfordClinicalIndex.physicalIndex(page), OxfordClinicalIndex.PDF_PAGES, version,
+                ()->source.equals(document()), i->readPage(i+1-OxfordClinicalIndex.PRINT_OFFSET,mode)));
         message(mode==Location.ORIGINAL?"Rendering the original page…":"Reading text from your local PDF…");
         worker.execute(()->{
             if(mode==Location.ORIGINAL){
