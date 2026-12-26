@@ -204,7 +204,7 @@ public final class LibraryActivity extends Activity {
         if(updateNoticeAttempt!=0&&now-updateNoticeAttempt<60000)return;
         updateNoticeAttempt=now;updateNoticeRunning=true;
         new Thread(()->{try{
-            org.json.JSONObject release=UpdateActivity.latest();
+            org.json.JSONObject release=UpdateActivity.latest(UpdateActivity.code(getPackageManager().getPackageInfo(getPackageName(),0)));
             long next=UpdateActivity.releaseCode(release);
             if(next<=UpdateActivity.code(getPackageManager().getPackageInfo(getPackageName(),0)))return;
             if(release.optBoolean("draft")||release.optBoolean("prerelease"))return;
@@ -3969,15 +3969,7 @@ public final class LibraryActivity extends Activity {
     }
 
     private void openExplore() {
-        // Web sign-in is separate. Never pass a native session or private library data.
-        Intent explore = new Intent(Intent.ACTION_VIEW,
-                android.net.Uri.parse("https://app.slashview.workers.dev/#explore"))
-                .addCategory(Intent.CATEGORY_BROWSABLE);
-        try {
-            startActivity(explore);
-        } catch (ActivityNotFoundException | SecurityException failure) {
-            Toast.makeText(this, "Enable a web browser to open Explore more.", Toast.LENGTH_LONG).show();
-        }
+        startActivity(AppLock.entry(new Intent(this, ExploreActivity.class)));
     }
 
     private void shareSlashview() {

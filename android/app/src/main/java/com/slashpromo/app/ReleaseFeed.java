@@ -21,13 +21,31 @@ final class ReleaseFeed {
     }
 
     static JSONObject latest(Source source) throws Exception {
-        // The stable public asset URL does not use the GitHub REST API.
-        // Only consult REST when the asset is unavailable or invalid (including old releases).
-        try { return validate(source.read(ASSET)); }
+        return latest(source, 0L);
+    }
+
+    static JSONObject latest(Source source, long installedVersion) throws Exception {
+        JSONObject asset;
+        try { asset = validate(source.read(ASSET)); }
         catch (Exception primary) {
             try { return validate(source.read(API)); }
             catch (Exception fallback) { throw new Unavailable(primary, fallback); }
         }
+        // The stable asset redirect can still point to the prior release after publication.
+        // Keep the single-request path whenever it already offers a verified upgrade.
+        long assetVersion = version(asset);
+        if (assetVersion > installedVersion) return asset;
+        try {
+            JSONObject direct = validate(source.read(API));
+            return version(direct) > assetVersion ? direct : asset;
+        } catch (Exception unavailable) {
+            // A rate limit or invalid secondary response must not displace a valid asset.
+            return asset;
+        }
+    }
+
+    private static long version(JSONObject verified) throws Exception {
+        return Long.parseLong(verified.getString("tag_name").substring("android-".length()));
     }
 
     static JSONObject validate(JSONObject release) throws Exception {

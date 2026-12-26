@@ -119,6 +119,9 @@ public final class UpdateActivity extends Activity {
     static JSONObject latest()throws Exception{
         return ReleaseFeed.latest(UpdateActivity::readRelease);
     }
+    static JSONObject latest(long installedVersion) throws Exception {
+        return installedVersion > 0 ? ReleaseFeed.latest(UpdateActivity::readRelease, installedVersion) : latest();
+    }
     private static JSONObject readRelease(String address)throws Exception{
         HttpURLConnection c=connect(address,ReleaseFeed.ASSET.equals(address));
         try(InputStream in=c.getInputStream();ByteArrayOutputStream out=new ByteArrayOutputStream()){
@@ -129,7 +132,7 @@ public final class UpdateActivity extends Activity {
     }
     static long releaseCode(JSONObject j)throws Exception{String tag=j.getString("tag_name");if(!tag.matches("android-[0-9]+"))throw new IOException("Unknown release tag");return Long.parseLong(tag.substring(8));}
     static boolean hasNewerVerifiedRelease(long currentVersion) throws Exception {
-        JSONObject release = latest();
+        JSONObject release = latest(currentVersion);
         if (release.optBoolean("draft") || release.optBoolean("prerelease")
                 || releaseCode(release) <= currentVersion) return false;
         JSONArray assets = release.getJSONArray("assets");
@@ -142,7 +145,7 @@ public final class UpdateActivity extends Activity {
         return false;
     }
 
-    @Override public void onCreate(Bundle b){super.onCreate(b);LinearLayout l=new LinearLayout(this);l.setOrientation(1);l.setPadding(32,32,32,32);setContentView(l);l.setOnApplyWindowInsetsListener((view,insets)->{view.setPadding(32+insets.getSystemWindowInsetLeft(),32+insets.getSystemWindowInsetTop(),32+insets.getSystemWindowInsetRight(),32+insets.getSystemWindowInsetBottom());return insets;});l.requestApplyInsets();TextView title=new TextView(this);title.setText("Slashview • App updates");title.setTextSize(25);l.addView(title);status=new TextView(this);status.setTextSize(17);l.addView(status);addAutomaticUpdateSwitch(l);Button check=new Button(this);check.setText("Check for updates");check.setOnClickListener(v->check());l.addView(check);download=new Button(this);download.setText("Download verified update");download.setEnabled(false);download.setOnClickListener(v->{if(pendingInstall!=null)install(pendingInstall);else fetch();});l.addView(download);Button browser=new Button(this);browser.setText("Open official download in browser");browser.setOnClickListener(v->{try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("https://github.com/hospitalpro26/slashpromo-site/releases/latest")));}catch(Exception e){status.setText("No browser available. Open the official GitHub release page in Chrome.");}});l.addView(browser);Button home=new Button(this);home.setText("Back");home.setOnClickListener(v->finish());l.addView(home);check();}
+    @Override public void onCreate(Bundle b){super.onCreate(b);LinearLayout l=new LinearLayout(this);l.setOrientation(1);l.setPadding(32,32,32,32);setContentView(l);l.setOnApplyWindowInsetsListener((view,insets)->{view.setPadding(32+insets.getSystemWindowInsetLeft(),32+insets.getSystemWindowInsetTop(),32+insets.getSystemWindowInsetRight(),32+insets.getSystemWindowInsetBottom());return insets;});l.requestApplyInsets();TextView title=new TextView(this);title.setText("Slashview • App updates");title.setTextSize(25);l.addView(title);status=new TextView(this);status.setTextSize(17);l.addView(status);addAutomaticUpdateSwitch(l);Button check=new Button(this);check.setText("Check for updates");check.setOnClickListener(v->check(true));l.addView(check);download=new Button(this);download.setText("Download verified update");download.setEnabled(false);download.setOnClickListener(v->{if(pendingInstall!=null)install(pendingInstall);else fetch();});l.addView(download);Button browser=new Button(this);browser.setText("Open official download in browser");browser.setOnClickListener(v->{try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("https://github.com/hospitalpro26/slashpromo-site/releases/latest")));}catch(Exception e){status.setText("No browser available. Open the official GitHub release page in Chrome.");}});l.addView(browser);Button home=new Button(this);home.setText("Back");home.setOnClickListener(v->finish());l.addView(home);check();}
     private void addAutomaticUpdateSwitch(LinearLayout layout) {
         Switch automatic = new Switch(this);
         automatic.setText("Automatically download app updates on Wi-Fi");
@@ -161,16 +164,45 @@ public final class UpdateActivity extends Activity {
         layout.addView(automatic);
     }
 
-    private void check(){if(transferExists()){watchDownload();return;}if(busy||awaitingPermission)return;pendingInstall=null;awaitingPermission=false;busy=true;download.setEnabled(false);status.setText("Checking official release…");new Thread(()->{try{
-        File retained=savedApk(this);if(retained.isFile()){
-            try{verify(this,retained,saved(this).getString("digest",""),saved(this).getLong("code",0));runOnUiThread(()->{if(!isDestroyed())ready(retained);});return;}
-            catch(Exception invalid){retained.delete();saved(this).edit().clear().commit();}
+    private void check(){check(false);}
+    private void check(boolean forceCheck){if(transferExists()){watchDownload();return;}if(busy||awaitingPermission)return;pendingInstall=null;awaitingPermission=false;busy=true;download.setEnabled(false);status.setText("Checking official release…");new Thread(()->{try{
+        File retained=savedApk(this);
+        long savedVersion=0;
+        if(retained.isFile()){
+            try{
+                long candidate=saved(this).getLong("code",0);
+                verify(this,retained,saved(this).getString("digest",""),candidate);
+                savedVersion=candidate;
+                if(!forceCheck){runOnUiThread(()->{if(!isDestroyed())ready(retained);});return;}
+            }catch(Exception invalid){retained.delete();saved(this).edit().clear().commit();}
         }
         runOnUiThread(()->download.setText("Download verified update"));
-        PackageInfo installed=getPackageManager().getPackageInfo(getPackageName(),flags());JSONObject j=latest();long version=releaseCode(j);String installedText="Installed: "+installed.versionName;url=null;digest=null;remoteCode=0;
+        PackageInfo installed=getPackageManager().getPackageInfo(getPackageName(),flags());
+        String installedText="Installed: "+installed.versionName+" (Build "+code(installed)+")";
+        url=null;digest=null;remoteCode=0;
+        JSONObject j;
+        try{
+            // A saved APK is still installable offline. An explicit check must also
+            // look for a newer release rather than repeatedly offering the saved one.
+            j=latest(Math.max(savedVersion,code(installed)));
+        }catch(Exception failure){
+            if(savedVersion==0)throw failure;
+            runOnUiThread(()->{
+                if(!isDestroyed()){
+                    ready(retained);
+                    status.append("\nCould not check for a newer release. Your verified download is available.");
+                }
+            });
+            return;
+        }
+        long version=releaseCode(j);
+        if(savedVersion>0&&version<=savedVersion){
+            runOnUiThread(()->{if(!isDestroyed())ready(retained);});
+            return;
+        }
         if(j.optBoolean("draft")||j.optBoolean("prerelease"))throw new IOException("No verified APK in release");
         if(!getPackageName().equals("com.slashpromo.app"))throw new IOException("Updates are for the signed production app only");
-        if(version<=code(installed)){show(installedText+"\nYou are up to date.",false);return;}
+        if(version<=code(installed)){show(installedText+(version<code(installed)?"\nThe published feed is older than this installation. Check again later.":"\nYou are up to date."),false);return;}
         JSONArray assets=j.getJSONArray("assets");for(int i=0;i<assets.length();i++){JSONObject a=assets.getJSONObject(i);if(!a.optString("name").equals("slashpromo-release.apk"))continue;
             String link=a.getString("browser_download_url"),hash=a.optString("digest");if(!link.equals(PREFIX+j.getString("tag_name")+"/slashpromo-release.apk")||!hash.matches("sha256:[a-fA-F0-9]{64}"))throw new IOException("Release integrity information unavailable");
             url=link;digest=hash.substring(7);remoteCode=version;
@@ -189,7 +221,8 @@ public final class UpdateActivity extends Activity {
         if (!downloading.compareAndSet(false, true)) return false;
         File part = partFile(context, version, digest);
         try {
-            if (savedApk(context).isFile() && (automatic || (version == saved(context).getLong("code", 0)
+            if (savedApk(context).isFile() && ((automatic && version <= saved(context).getLong("code", 0))
+                    || (version == saved(context).getLong("code", 0)
                     && digest.equalsIgnoreCase(saved(context).getString("digest", ""))))) {
                 try {
                     verify(context, savedApk(context), saved(context).getString("digest", ""),
@@ -269,7 +302,7 @@ public final class UpdateActivity extends Activity {
     static boolean downloadAutomatically(Context context) throws Exception {
         if (!"com.slashpromo.app".equals(context.getPackageName())||visibleRunning()||StudyTransfer.pending(context,StudyTransfer.Kind.UPDATE,"")) return false;
         PackageInfo installed = context.getPackageManager().getPackageInfo(context.getPackageName(), flags());
-        JSONObject release = latest();
+        JSONObject release = latest(code(installed));
         long version = releaseCode(release);
         if (release.optBoolean("draft") || release.optBoolean("prerelease") || version <= code(installed))
             return false;
