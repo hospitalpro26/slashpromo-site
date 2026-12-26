@@ -80,6 +80,21 @@ public class HomeDashboardTest {
         assertEquals(EnglishDictionaryActivity.class.getName(),Shadows.shadowOf(activity).getNextStartedActivity().getComponent().getClassName());
     }
 
+    @Test public void exploreOpensTheMemberHubWithoutSharingNativeData() {
+        unlock();
+        List<View> views = descendants(screen());
+        View explore = action(label(views, "Explore more"));
+        assertTrue(explore.getContentDescription().toString().contains("browser"));
+        assertTrue(explore.performClick());
+        Intent intent = Shadows.shadowOf(activity).getNextStartedActivity();
+        assertEquals(Intent.ACTION_VIEW, intent.getAction());
+        assertTrue(intent.hasCategory(Intent.CATEGORY_BROWSABLE));
+        assertEquals("https://app.slashview.workers.dev/#explore", intent.getDataString());
+        assertNull(intent.getExtras());
+        assertNull(intent.getClipData());
+        assertNotSame(explore, action(label(views, "Nearby Chat")));
+    }
+
     @Test public void mrcpIsAStandAloneHomeDestination() {
         unlock();
         List<View> views = descendants(screen());

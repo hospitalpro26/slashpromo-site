@@ -322,6 +322,15 @@ final class HomeDashboard {
         else rows.addView(strip);
     }
 
+    void explore(Runnable open) {
+        String title = "Explore more";
+        String detail = "Community chat, study groups, marketplace, jobs and MedConnect"
+                + "\nOpens in your browser. You may need to sign in again.";
+        LinearLayout card = item("compass", title, detail, TEAL);
+        action(card, title + ". " + detail, MINT, 13, BORDER, open);
+        addBlock(card, 16);
+    }
+
     void clinical(Runnable open) {
         LinearLayout card = item("lockedDocument", "MLC Certificates", "Approved hospital access", TEAL);
         action(card, "MLC Certificates. Approved hospital access", WHITE, 13, BORDER, open);
@@ -483,6 +492,9 @@ final class HomeDashboard {
                 case "lockedDocument":
                     path(c, 11,21, 4,21, 4,2, 14,2, 19,7, 19,10); path(c, 13,3, 13,8, 18,8); path(c, 7,11, 11,11);
                     c.drawRoundRect(13,15,22,22,1.5f,1.5f,pen); c.drawArc(15,10,20,18,180,180,false,pen); break;
+                case "compass":
+                    c.drawCircle(12,12,9.5f,pen);
+                    path(c, 16.5f,7.5f, 14,14, 7.5f,16.5f, 10,10, 16.5f,7.5f); break;
                 case "chat":
                     path(c, 3,4, 21,4, 21,17, 10,17, 4,21, 5,17, 3,17, 3,4); break;
                 case "help":
