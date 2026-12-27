@@ -167,7 +167,8 @@ public final class TipsActivity extends BookApprovalActivity {
             OwnerUi.text(card, item.tipsTitle(), 21, OwnerUi.INK, true);
             OwnerUi.text(card, stationCount(count) + " · " + status, 15, OwnerUi.MUTED, false);
             boolean full = TipsStationView.supportsFullStation(item);
-            if (full) OwnerUi.text(card, "All stations, answers and original pages in one offline download.",
+            if (full) OwnerUi.text(card, item.modifiedStudyBook() ? "All stations, answers and study pages in one offline download."
+                    : "All stations, answers and original pages in one offline download.",
                     14, OwnerUi.MUTED, false);
             Button open = OwnerUi.button(card, installed ? "Open " + item.tipsTitle()
                     : full ? "Download entire system for offline use" : "Download " + item.tipsTitle(), true, () -> {
@@ -228,12 +229,13 @@ public final class TipsActivity extends BookApprovalActivity {
                 JSONObject index = new JSONObject().put("originalPdf", first.getString("originalIndexPdf"))
                         .put("originalPages", first.getJSONArray("originalIndexPages"))
                         .put("originalStartPage", first.optInt("originalIndexStartPage", 0));
-                OwnerUi.button(body, "Original station index · includes topic names", false, () -> original(index));
+                OwnerUi.button(body, category.modifiedStudyBook() ? "Station index and quick revision · includes answers"
+                        : "Original station index · includes topic names", false, () -> original(index));
             }
             for (int i = 0; i < items.length(); i++) {
                 int number = i; JSONObject item = items.getJSONObject(i);
                 android.widget.LinearLayout card = OwnerUi.card(body);
-                OwnerUi.text(card, "Station " + (i + 1), 21, OwnerUi.INK, true);
+                OwnerUi.text(card, category.modifiedStudyBook() ? item.getString("title") : "Station " + (i + 1), 21, OwnerUi.INK, true);
                 OwnerUi.text(card, "image_pending".equals(item.optString("status")) ? "Pending clearer tracing" :
                         item.getJSONArray("questions").length() + " questions · Available offline", 14, OwnerUi.MUTED, false);
                 if (full) {
@@ -245,16 +247,25 @@ public final class TipsActivity extends BookApprovalActivity {
                         && item.optString("id").equals(study().getString(RESUME + "id", "")))
                     OwnerUi.button(card, "Resume exam practice", !full, () -> station(number, savedQuestion(item)));
                 OwnerUi.button(card, "Exam practice", !full, () -> station(number, 0));
+                stationQuiz(card, number);
                 if (TipsProtectedPack.illustrated(category)) {
                     if (item.has("studyPdf"))
                         OwnerUi.button(card, "Study pages · illustrated answers", false, () -> studyPages(item));
                 } else {
-                    OwnerUi.button(card, "Original print · includes answers", false, () -> original(item));
+                    OwnerUi.button(card, category.modifiedStudyBook() ? "Study pages · includes answers"
+                            : "Original print · includes answers", false, () -> original(item));
                 }
             }
         } catch (Exception corrupt) {
             message("This system could not be read. Use Manage this system’s download to repair it.");
         }
+    }
+
+    private void stationQuiz(LinearLayout parent, int number) {
+        if (!category.modifiedStudyBook() || !ExamPolicy.allowed(this, "tips-mcqs", approvedAccount)) return;
+        TipsQuizBank.Set bank = TipsQuizBank.Set.forCategory(category);
+        if (bank != null) OwnerUi.button(parent, "Practise MCQs for Station " + (number + 1),
+                false, () -> quiz.select(bank, number + 1));
     }
 
     private int savedQuestion(JSONObject item) {
@@ -313,6 +324,7 @@ public final class TipsActivity extends BookApprovalActivity {
                 number + 1 < items.length() ? () -> fullStation(items, number + 1, 0, null) : null);
         if (category.hasBookDiagram()) bindDiagram(reader, item);
         page.addView(reader, -1, -2);
+        if (exam == null) stationQuiz(page, number);
         OwnerUi.button(page, practiceLabel, false, practice);
         OwnerUi.button(page, "All stations", false, this::system);
         body.addView(page, -1, -2);
@@ -425,6 +437,9 @@ public final class TipsActivity extends BookApprovalActivity {
         boolean update = installed && pack.updateAvailable(store.installedRevision(pack.category));
         OwnerUi.text(body, pack.category == ToacsCategory.TIPS_ECG
                 ? "28 ECG cases with original pages · Station 28 awaits a clearer tracing."
+                : pack.category.modifiedStudyBook()
+                ? "One download saves all " + stationCount(pack.category.bundledStationCount)
+                        + ", model answers, viva questions and study pages. Download the 100 MCQs separately."
                 : pack.category.isImagingBook()
                 ? "One download saves all " + stationCount(pack.category.bundledStationCount)
                         + ", zoomable images, questions, answers and printable pages for offline use."

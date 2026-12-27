@@ -60,18 +60,22 @@ final class TipsQuiz {
         bar.setProgressTintList(android.content.res.ColorStateList.valueOf(TEAL));
         gap(parent,8); parent.addView(bar,-1,host.dp(9)); return bar;
     }
-    void select(Set set) {
+    void select(Set set) { select(set,0); }
+    void select(Set set,int station) {
         if (!allowed()) return;
-        if (set.file(host,host.approvedAccount).getBaseFile().isFile()) load(set,false);
+        if (station<0 || station>set.stations()) return;
+        if (set.file(host,host.approvedAccount).getBaseFile().isFile()) load(set,false,station);
         else {
             host.quizMode(set.mode(),set.category); host.screen(set.title()+" · MCQs");
             text(host.body,set==Set.FUNDUS
                     ? "100 questions in 5 groups · 52 photo questions with labelled answers"
                     : set.count+" questions with explanations and PDF references",18,INK,true);
-            button(host.body,"Download MCQs",true,()->load(set,true));
+            if (station>0) text(host.body,"Station "+station+" selected · one download covers all stations.",15,MUTED,false);
+            button(host.body,"Download MCQs",true,()->load(set,true,station));
         }
     }
-    void load(Set set,boolean download) {
+    void load(Set set,boolean download) { load(set,download,0); }
+    private void load(Set set,boolean download,int station) {
         if (!allowed()) return;
         String account=host.approvedAccount,token=host.approvedSession;
         host.quizMode(set.mode(),set.category); host.screen(set.title()+" · MCQs");
@@ -96,7 +100,7 @@ final class TipsQuiz {
                                 java.util.Collections.singletonList(id),true);
                         practice.draw(0);return;
                     }
-                    practice.summary();
+                    practice.choices(station);
                     if(refreshing)android.widget.Toast.makeText(host,"Offline copy refreshed",android.widget.Toast.LENGTH_SHORT).show();
                 });
             } catch (Exception failure) {
@@ -108,7 +112,7 @@ final class TipsQuiz {
                     } else {
                         state.setText(refreshing?"Refresh failed. Your previous questions and progress are kept."
                                 :download?"Download interrupted. Your progress is safe.":"Reconnect to download or repair this question bank.");
-                        button(host.body,refreshing?"Refresh offline copy":"Download MCQs",true,()->load(set,true));
+                        button(host.body,refreshing?"Refresh offline copy":"Download MCQs",true,()->load(set,true,station));
                         if(refreshing)button(host.body,"Open MCQs",false,()->load(set,false));
                     }
                     button(host.body,"All MCQ systems",false,this::menu);
@@ -283,7 +287,7 @@ final class TipsQuiz {
             }
             text(parent,item.topic+" · Station "+item.station+" · PDF p. "+item.page,14,MUTED,true);
             if(new ToacsPackStore(host).hasInstalledFiles(set.category))
-                action(parent,"Open original page "+item.page,false,view,()->host.openQuizSource(item.station,item.page));
+                action(parent,(set.category.modifiedStudyBook()?"Open study page ":"Open original page ")+item.page,false,view,()->host.openQuizSource(item.station,item.page));
         }
         private List<Integer> stationQuestions(int station) {
             List<Integer> ids=new ArrayList<>();

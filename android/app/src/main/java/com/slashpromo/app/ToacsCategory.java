@@ -32,6 +32,8 @@ enum ToacsCategory {
     TIPS_HAND("tipshand", "TOACS at Your Tips · Hand X-rays", 4),
     TIPS_SKULL("tipsskull", "TOACS at Your Tips · Skull X-rays", 5),
     TIPS_FUNDOSCOPY("tipsfundoscopy", "TOACS at Your Tips · Fundoscopy", 4),
+    TIPS_GASTRO("tipsgastroenterology", "TOACS at Your Tips · Gastroenterology", 13),
+    TIPS_RHEUM("tipsrheumatology", "TOACS at Your Tips · Rheumatology", 10),
     NEPHRO("nephrology", "Nephrology", 6),
     TOX("toxicology", "Toxicology", 13),
     INFECTIOUS("infectious", "Infectious Diseases", 6),
@@ -99,6 +101,8 @@ enum ToacsCategory {
         return this == TIPS_SCAN || this == TIPS_CHEST || this == TIPS_SPINE
                 || this == TIPS_HAND || this == TIPS_SKULL;
     }
+
+    boolean modifiedStudyBook() { return this == TIPS_GASTRO || this == TIPS_RHEUM; }
 
     boolean hasBookDiagram() {
         return this == TIPS_INSTRUMENTS || isImagingBook();

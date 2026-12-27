@@ -51,6 +51,16 @@
       "bytes": 171608,
       "sha256": "b6159ceb5658d0207e719f4a03940e6ca0767aa7eb672261261eabfd03960392"
     },
+    "tips-gastroenterology-v1": {
+      "revision": 1,
+      "bytes": 54736,
+      "sha256": "3a28bc3c2859b87e4bbf3ecb4421b7f93f3d77a106719f2379d4a25b440d5566"
+    },
+    "tips-rheumatology-v1": {
+      "revision": 1,
+      "bytes": 52198,
+      "sha256": "aa9577b2b9d94dcd870dbb50023165098c53123fd5b4d94dd8001aedb1349b3e"
+    },
     "tips-fundoscopy-v1": {
       "revision": 1,
       "bytes": 1559045,
@@ -189,6 +199,59 @@
           "tipsecg/station-28.pdf": "201db025e40ff8c30c9ea2379b5b037cb2c5221708c1580b18d0b616e43af9eb",
           "tipsecg/station-29.pdf": "5d7f7f8d2ad78a9dd3d9c79f7d8b643953c23fc7c9f3ee6bef82fe44a08fad9e",
           "tipsecg/trace-29.jpg": "0483a3431d18c71904276b3a5c8fedd16bfa05185544e54ca8cbf2d7315b6216"
+        }
+      }
+    },
+    "tipsgastroenterology": {
+      "archiveBytes": 1014154,
+      "archiveSha256": "24d9fbce1fa6cac74a91ecca4d3355845b87b0a55b8bc4a343949a4c1fe707a0",
+      "manifest": {
+        "schemaVersion": 1,
+        "category": "tipsgastroenterology",
+        "version": 1,
+        "stationCount": 13,
+        "sha256": {
+          "toacs-tipsgastroenterology.json": "5803d48d7b6dbf333eb22b7dacc47400d8a20d07a7147b2fb0b6f7f6f92e60aa",
+          "tipsgastroenterology/film-10.jpg": "3a6cd5ba378ab05a046420e2b09ce05f8c3ab181143b30706b8f9e81274a10fb",
+          "tipsgastroenterology/film-11.jpg": "abdb130a2e215bbb12f8e719a018d39616dbeda4fd97a30b53958745ef441a1c",
+          "tipsgastroenterology/index.pdf": "64143ac7da08075372d482ebd23fdfc957d6b68a495c67daa3d409fe50d12d0a",
+          "tipsgastroenterology/station-01.pdf": "d199155b24f32a74904ba2bc0327da3de9cacd7d59cc5ea5dc45d43345e2126b",
+          "tipsgastroenterology/station-02.pdf": "099fa983d7fefa3ea06892f76d8b5bb7edc48f956a34fb5c5b8546fee736e4ea",
+          "tipsgastroenterology/station-03.pdf": "e8a70e9f0f21a7a9aa3d2286f0acf0041c222a44d25567555afe63a2c4cc3f0e",
+          "tipsgastroenterology/station-04.pdf": "bb5748047fe8266eb047874963d52af1d36af15addf6d847c5f799292b92fd44",
+          "tipsgastroenterology/station-05.pdf": "04686ebf00fe0a5dcb7e16b1b869b536acff1ee02ac26ee97554277ec738bf9c",
+          "tipsgastroenterology/station-06.pdf": "1a5f89e83639209864da89a70019d335f47decab0c36292d0ac6afd2f075d15b",
+          "tipsgastroenterology/station-07.pdf": "1f40e9200be1faa424641e51e61dc35e7d3c8715e04af193ca7f84624dab5046",
+          "tipsgastroenterology/station-08.pdf": "777b5f170d333dc6610c7eb4d56bdd782ce49470269bc79a0f684464ddcd73c4",
+          "tipsgastroenterology/station-09.pdf": "869eb16a8331620144c0c4f78523c6dd6ef927140c8ae40eb59cf79c8bd89222",
+          "tipsgastroenterology/station-10.pdf": "5a54a91b775f7cdf1ad71aff49c5b17a3dd0fd5404ba469889ec7053c2e9ca31",
+          "tipsgastroenterology/station-11.pdf": "a56fca2597e31267a98972d61addd1f684d78f68b0bd9d209f040bd6027ffa3a",
+          "tipsgastroenterology/station-12.pdf": "2695d28d340ba96809c720e1de578f5b7fd4df48dab208bc92830218640a0a7e",
+          "tipsgastroenterology/station-13.pdf": "3c828a7613be0bdc42c401f995aaa1d2cfe86a29ed21463cb4ac6d8e0106a046"
+        }
+      }
+    },
+    "tipsrheumatology": {
+      "archiveBytes": 573669,
+      "archiveSha256": "ee643af01e1a6dfd3d312569987ad98631c135590445032e4ad57129280cdf5a",
+      "manifest": {
+        "schemaVersion": 1,
+        "category": "tipsrheumatology",
+        "version": 1,
+        "stationCount": 10,
+        "sha256": {
+          "toacs-tipsrheumatology.json": "197ce2cec987a910317ee48a7b99b52dc875d2cc07de6d86f38ebe7d9184faf8",
+          "tipsrheumatology/index.pdf": "9aea17db35bb0b8b20e8dd3ad604f4094888b4c7a539ddde89abfe4ec60cd1a8",
+          "tipsrheumatology/station-01.pdf": "1ff0eec0f39819cc168e6bbb50af5565cff62e98bd5957f82b57a1a4c53511dc",
+          "tipsrheumatology/station-02.pdf": "9ccee3592bc839d3fc4020795dcacecd66e0034f2ab345dd9c23a4fa4e608a1f",
+          "tipsrheumatology/station-03.pdf": "08713cf21482e36109a1291142950295bfab57cc5b709ccb1f98463ebf2fd9ee",
+          "tipsrheumatology/station-04.pdf": "f2154d6236e03099d1326737b69df224828622f5880017445e86dcc8488b1d5b",
+          "tipsrheumatology/station-05.pdf": "d14262994b1c6f30d27908924a990ddfd43d38149b7645f65b798133a10e26c4",
+          "tipsrheumatology/station-06.pdf": "a9dd4b8c9d76fd81c6224b4953d27388461735bfef31da8f8d2d76d5052616a5",
+          "tipsrheumatology/station-07.pdf": "1b6cc0d39c0ca863e3151121a9275210c8f4aad32daf2746375e0857b1a5ab69",
+          "tipsrheumatology/station-08.pdf": "b113854eed8e039573abc83021a55fe4f85c5b017cccdff61c66890ee785c928",
+          "tipsrheumatology/station-09.pdf": "3a76394e56cb0524a2b6e219435cae2f00d21abfbff2228a64eb8cab03f20726",
+          "tipsrheumatology/station-10.pdf": "eb671685dcc5f748da0496428719626b8143dbe9351e28601779215d4087a25f"
         }
       }
     },

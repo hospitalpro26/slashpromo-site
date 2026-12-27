@@ -131,7 +131,7 @@ public class TipsQuizReviewTest {
                 assertEquals(Arrays.asList(id+1),each.questions(n,TipsQuizReview.NEW));
             }
         }
-        assertEquals(38,total);
+        assertEquals(61,total);
     }
     @Test public void corruptSavedSessionCannotRemoveLegacyProgressOrEscapeTheBank() {
         prefs.edit().putInt("a0",0).putBoolean("m0",true).putString("review.session.v1",

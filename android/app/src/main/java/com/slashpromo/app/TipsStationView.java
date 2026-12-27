@@ -20,7 +20,7 @@ final class TipsStationView extends LinearLayout {
     static final String FULL_STATION = "Full station · reveal each answer";
     private static final int INK = 0xff0a2637, RED = 0xffb42318, BLUE = 0xff144ba1;
     private final JSONObject station;
-    private final boolean illustrated, instrument, bookDiagram, full;
+    private final boolean illustrated, instrument, bookDiagram, full, modified;
     private final JSONArray questions;
     private final LinearLayout scenarioArea;
     private final IntConsumer savePosition;
@@ -59,7 +59,7 @@ final class TipsStationView extends LinearLayout {
     static boolean supportsFullStation(ToacsCategory category) {
         return category == ToacsCategory.TIPS_NEUROLOGY || category == ToacsCategory.TIPS_INFECTIOUS
                 || category == ToacsCategory.TIPS_NEPHROLOGY || category == ToacsCategory.TIPS_EMERGENCIES
-                || (category != null && category.hasBookDiagram());
+                || (category != null && (category.hasBookDiagram() || category.modifiedStudyBook()));
     }
 
     static TipsStationView fullStation(Context context, JSONObject station, Bitmap image,
@@ -81,6 +81,8 @@ final class TipsStationView extends LinearLayout {
         this.station = station;
         // Original systems keep their own print reader even if an optional field is present.
         String system = station.optString("system");
+        this.modified = ToacsCategory.TIPS_GASTRO.tipsTitle().equals(system)
+                || ToacsCategory.TIPS_RHEUM.tipsTitle().equals(system);
         this.illustrated = station.has("studyPdf")
                 && (ToacsCategory.TIPS_MISCELLANEOUS.tipsTitle().equals(system)
                     || ToacsCategory.TIPS_FUNDOSCOPY.tipsTitle().equals(system));
@@ -92,7 +94,7 @@ final class TipsStationView extends LinearLayout {
         setOrientation(VERTICAL);
         if (full) {
             text(this, FULL_STATION, 19, 0xff104c4d, true);
-            if (original != null) action(this, "Original print · includes answers", original);
+            if (original != null) action(this, modified ? "Study pages · includes answers" : "Original print · includes answers", original);
         } else {
             text(this, "EXAM PRACTICE", 13, 0xff104c4d, true);
             text(this, "Read the scenario, give your answer, then tap Reveal answer.", 15, INK, false);
@@ -108,7 +110,7 @@ final class TipsStationView extends LinearLayout {
         if (!full) {
             stationNavigation(this);
             if (original != null && !illustrated)
-                action(this, "Original print · includes answers", original);
+                action(this, modified ? "Study pages · includes answers" : "Original print · includes answers", original);
         }
         questionArea = new LinearLayout(context);
         questionArea.setOrientation(VERTICAL);
@@ -206,7 +208,7 @@ final class TipsStationView extends LinearLayout {
         text(scenarioArea, instrument ? "Instrument" : "Clinical scenario", 17, illustrated ? 0xff511791 : INK, true);
         String scenario = question.optString("scenario").trim();
         text(scenarioArea, scenario.isEmpty() ? station.optString("scenario") : scenario, 18, INK, false);
-        if (scenarioImage != null && (illustrated || bookDiagram)) {
+        if (scenarioImage != null && (illustrated || bookDiagram || modified)) {
             String caption = station.optString("scenarioImageCaption");
             zoomImage(scenarioArea, scenarioImage, caption, "Tap the picture to enlarge.");
             if (!caption.isEmpty()) text(scenarioArea, caption, 13, INK, false);
