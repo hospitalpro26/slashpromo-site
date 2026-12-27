@@ -17,9 +17,13 @@ final class TipsQuizBank {
         ID(ToacsCategory.TIPS_INFECTIOUS, "id", 114, 54527, "171c62626c9e3f5302a834e7362aa97edd54b7dc022ab2ea01554c0c2d5bfbb5"),
         RENAL(ToacsCategory.TIPS_NEPHROLOGY, "renal", 100, 44671, "b9147f31590ae2e63bf862e5d60b5b03141d1c026b7cbd7bfadb7965b1a8a6df"),
         EMERGENCY(ToacsCategory.TIPS_EMERGENCIES, "emergency", 120, 55685, "fceb94df053d111e7bfdc5ab8598127e58a257724b99c7ce31963f739287eddb"),
-        // This bank has no separate TOACS book download.
-        FUNDUS(null, "fundoscopy", 100, 1559045, "d75387b5599494d4b5cdca19852cc2d631d327339a03e40b2702acbecef3e4e2");
-        String title() { return this==FUNDUS ? "Fundoscopy" : category.tipsTitle(); }
+        // The fifth quiz group adds landmarks and macular findings to the four clinical stations.
+        FUNDUS(ToacsCategory.TIPS_FUNDOSCOPY, "fundoscopy", 100, 1559045, "d75387b5599494d4b5cdca19852cc2d631d327339a03e40b2702acbecef3e4e2");
+        String title() { return category.tipsTitle(); }
+        String scopeLabel(int n) {
+            if (this == FUNDUS) return n == 0 ? "All groups" : "Group " + n;
+            return n == 0 ? "All stations" : "Station " + n;
+        }
         String mode() { return this==FUNDUS ? "fundus-quiz" : "quiz"; }
         int stations() { return this==FUNDUS ? 5 : category.bundledStationCount; }
         int maxBytes() { return this==FUNDUS ? 4*1024*1024 : StudyRefresh.QUIZ_LIMIT; }

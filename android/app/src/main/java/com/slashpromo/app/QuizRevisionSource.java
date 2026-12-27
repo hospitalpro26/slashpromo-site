@@ -93,9 +93,9 @@ final class QuizRevisionSource {
             if(answer<0&&!review.important(i))continue;
             TipsQuizBank.Item q=items[i];
             out.add(new RevisionItem(tips(set,i),"tips-mcqs","TOACS MCQs · "+set.title(),
-                "Station "+q.station,"Q"+(i+1)+" · "+q.stem,state(answer,q.answer),review.important(i),
+                set.scopeLabel(q.station),"Q"+(i+1)+" · "+q.stem,state(answer,q.answer),review.important(i),
                 ctx->new Intent(ctx,TipsActivity.class).putExtra("tips.mode",set.mode())
-                    .putExtra("tips.section",set.category==null?"":set.category.id).putExtra(INDEX,id)));
+                    .putExtra("tips.section",set.category.id).putExtra(INDEX,id)));
         }
     }
 

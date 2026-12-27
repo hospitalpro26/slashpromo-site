@@ -19,6 +19,8 @@ final class TipsProtectedPack {
     private static final TipsProtectedPack MISCELLANEOUS = new TipsProtectedPack(
             ToacsCategory.TIPS_MISCELLANEOUS, R.raw.tipsmiscellaneous_metadata, "android-miscellaneous-2", 2);
 
+    private static final TipsProtectedPack FUNDOSCOPY = new TipsProtectedPack(
+            ToacsCategory.TIPS_FUNDOSCOPY, R.raw.tipsfundoscopy_metadata, "android-fundoscopy-2", 2);
     private static final TipsProtectedPack INSTRUMENTS = new TipsProtectedPack(
             ToacsCategory.TIPS_INSTRUMENTS, R.raw.tipsinstruments_metadata, "android-instruments-4",
             ToacsCategory.INSTRUMENTS_BOOK_REVISION);
@@ -64,9 +66,9 @@ final class TipsProtectedPack {
                 : "Update station content";
     }
 
-    // Only Miscellaneous uses a separate study PDF in place of the original print.
+    // These systems use illustrated study pages in place of original print scans.
     static boolean illustrated(ToacsCategory category) {
-        return category == ToacsCategory.TIPS_MISCELLANEOUS;
+        return category == ToacsCategory.TIPS_MISCELLANEOUS || category == ToacsCategory.TIPS_FUNDOSCOPY;
     }
 
     static TipsProtectedPack forCategory(ToacsCategory category) {
@@ -78,6 +80,7 @@ final class TipsProtectedPack {
         if (category == ToacsCategory.TIPS_SKULL) return SKULL;
         if (category == ToacsCategory.TIPS_ECG) return TipsEcgPack.DOWNLOAD;
         if (category == ToacsCategory.TIPS_MISCELLANEOUS) return MISCELLANEOUS;
+        if (category == ToacsCategory.TIPS_FUNDOSCOPY) return FUNDOSCOPY;
         return null;
     }
 

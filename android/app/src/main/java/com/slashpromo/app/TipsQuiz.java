@@ -37,7 +37,7 @@ final class TipsQuiz {
         host.screen("TOACS at Your Tips · MCQs");
         text(host.body,"Choose a system",22,INK,true);
         gap(host.body,6);
-        text(host.body,"Answers and PDF references appear after your choice. For exam revision only. Check current guidance before prescribing.",14,MUTED,false);
+        text(host.body,"Answers and references appear after your choice. For exam revision only. Check current guidance before prescribing.",14,MUTED,false);
         gap(host.body,16);
         for (Set set : Set.values()) {
             boolean saved=set.file(host,host.approvedAccount).getBaseFile().isFile();
@@ -65,7 +65,9 @@ final class TipsQuiz {
         if (set.file(host,host.approvedAccount).getBaseFile().isFile()) load(set,false);
         else {
             host.quizMode(set.mode(),set.category); host.screen(set.title()+" · MCQs");
-            text(host.body,set.count+" questions with explanations and PDF references",18,INK,true);
+            text(host.body,set==Set.FUNDUS
+                    ? "100 questions in 5 groups · 52 photo questions with labelled answers"
+                    : set.count+" questions with explanations and PDF references",18,INK,true);
             button(host.body,"Download MCQs",true,()->load(set,true));
         }
     }
@@ -140,7 +142,7 @@ final class TipsQuiz {
         private void heading() {
             host.quizMode(set.mode(),set.category);host.screen(set.title()+" · MCQs");
         }
-        private String scopeLabel(int station) {return station==0?"All stations":"Station "+station;}
+        private String scopeLabel(int station) {return set.scopeLabel(station);}
         void summary() {choices(0);}
         void choices(int station) {
             if(!access()) return;
@@ -179,17 +181,17 @@ final class TipsQuiz {
             if(done==right) text(c,"No previous wrong answers in this selection.",14,MUTED,false);
             if(marks==0) text(c,"Tap Mark important on any question to save it for revision.",14,MUTED,false);
             if(station==0) {
-                gap(host.body,12);text(host.body,"Practise by station",18,INK,true);
+                gap(host.body,12);text(host.body,set==Set.FUNDUS?"Practise by group":"Practise by station",18,INK,true);
                 for(int n=1;n<=set.stations();n++) {
                     int number=n,total=0,completed=0,missed=0,stars=0;
                     for(int id:review.questions(number,TipsQuizReview.ALL)) {
                         total++;if(selected(id)>=0) completed++;
                         if(review.wrong(id)) missed++;if(marked(id)) stars++;
                     }
-                    if(total>0) action(host.body,"Station "+number+" · "+completed+"/"+total+" answered · "+missed+" wrong · "+stars+" important",
+                    if(total>0) action(host.body,scopeLabel(number)+" · "+completed+"/"+total+" answered · "+missed+" wrong · "+stars+" important",
                             false,view,()->choices(number));
                 }
-            } else action(host.body,"All stations",false,view,this::summary);
+            } else action(host.body,scopeLabel(0),false,view,this::summary);
             gap(host.body,12);
             text(host.body,"Exam revision only. Check current guidance before prescribing.",14,MUTED,false);
         }
@@ -212,7 +214,7 @@ final class TipsQuiz {
             Item item=items[id];int chosen=review.visibleAnswer(session,id);
             heading();int view=host.generation;
             LinearLayout c=card(host.body);
-            text(c,session.mode+" · Station "+item.station+" · "+(pos+1)+" / "+session.order.size(),14,TEAL,true);
+            text(c,session.mode+" · "+scopeLabel(item.station)+" · "+(pos+1)+" / "+session.order.size(),14,TEAL,true);
             bar(c,session.order.size(),pos+1);gap(c,14);
             text(c,item.stem,18,INK,true).setTextIsSelectable(false);gap(c,5);
             FundusFigure.add(c,item.image,item.points,chosen>=0);
@@ -252,14 +254,14 @@ final class TipsQuiz {
             controls.addView(new android.view.View(host),host.dp(8),1);
             boolean last=pos+1==session.order.size();
             boolean stationEnd=!last && items[session.order.get(pos+1)].station!=item.station;
-            Button next=action(controls,last?"Results":stationEnd?"Station results":"Next",true,view,()->{
+            Button next=action(controls,last?"Results":stationEnd?(set==Set.FUNDUS?"Group results":"Station results"):"Next",true,view,()->{
                 if(last) results(new ArrayList<>(session.order),session.station,-1,true);
                 else if(stationEnd) results(stationQuestions(item.station),item.station,pos+1,false);
                 else draw(pos+1);
             });
             next.setLayoutParams(new LinearLayout.LayoutParams(0,-2,1));
             action(host.body,"View session results",false,view,()->results(new ArrayList<>(session.order),session.station,-1,true));
-            action(host.body,"Score and stations",false,view,()->choices(session.station));
+            action(host.body,set==Set.FUNDUS?"Score and groups":"Score and stations",false,view,()->choices(session.station));
         }
         private void importantButton(LinearLayout parent,int id,int view,Runnable redraw) {
             Button mark=action(parent,marked(id)?"★ Important · tap to remove":"☆ Mark important",false,view,()->{
@@ -311,7 +313,7 @@ final class TipsQuiz {
                     for(int id:ids) if(review.visibleAnswer(session,id)<0) {draw(session.order.indexOf(id));return;}
                 });
             }
-            if(nextPosition>=0) action(c,"Continue next station",true,view,()->draw(nextPosition));
+            if(nextPosition>=0) action(c,set==Set.FUNDUS?"Continue next group":"Continue next station",true,view,()->draw(nextPosition));
             int wrongCount=review.questions(station,TipsQuizReview.WRONG).size();
             int importantCount=review.questions(station,TipsQuizReview.IMPORTANT).size();
             if(wrongCount>0) action(c,"Practise previous wrong questions · "+wrongCount,false,view,()->start(TipsQuizReview.WRONG,station));
@@ -337,7 +339,7 @@ final class TipsQuiz {
             for(int id:ids) if(review.wrong(id)) {
                 count++;Item item=items[id];
                 LinearLayout c=card(host.body);
-                text(c,"Station "+item.station+" · Question "+(id+1)+(marked(id)?" · ★ Important":""),14,TEAL,true);
+                text(c,scopeLabel(item.station)+" · Question "+(id+1)+(marked(id)?" · ★ Important":""),14,TEAL,true);
                 action(c,item.stem,false,view,()->reviewQuestion(id,back));
                 text(c,"Your answer: "+(char)('A'+selected(id))+" · Correct answer: "+(char)('A'+item.answer),14,MUTED,false);
             }
@@ -347,7 +349,7 @@ final class TipsQuiz {
             if(!access()||selected(id)<0) return;
             Item item=items[id];heading();int view=host.generation;
             LinearLayout c=card(host.body);
-            text(c,"Review · Station "+item.station+" · Question "+(id+1),15,TEAL,true);
+            text(c,"Review · "+scopeLabel(item.station)+" · Question "+(id+1),15,TEAL,true);
             text(c,item.stem,18,INK,true).setTextIsSelectable(false);gap(c,10);
             FundusFigure.add(c,item.image,item.points,true);
             text(c,"Your answer · "+(char)('A'+selected(id))+"  "+item.options[selected(id)],16,RED,true);

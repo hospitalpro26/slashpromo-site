@@ -192,6 +192,31 @@
         }
       }
     },
+    "tipsfundoscopy": {
+      "archiveBytes": 1774451,
+      "archiveSha256": "15270079df1493ffe2ff42172bbb997cf30e6b7a1ed568ccf18dea72c0b0b401",
+      "manifest": {
+        "schemaVersion": 1,
+        "category": "tipsfundoscopy",
+        "version": 2,
+        "stationCount": 4,
+        "sha256": {
+          "toacs-tipsfundoscopy.json": "12db64447adec5ddf2591886d1317da89a14b845c948e4706b2cfe57ec1b6d22",
+          "tipsfundoscopy/film-01.jpg": "9b6cb8ad3660d29a06456ea74ccbba3a5e76491f3cd2d32bfc02b3e5759be511",
+          "tipsfundoscopy/film-02.jpg": "11d15ab424a7479ae0a988c4bda38f5fadae0b34b20fa3d31c3be9dd6adcbe32",
+          "tipsfundoscopy/film-03.jpg": "2b8532803102a950349f71091845737f26eebcdcbd96d4cebe7770ca0e1fd530",
+          "tipsfundoscopy/film-04.jpg": "d2281f6e0233159af1fff55108741512600551bbb2f1613881a93725bd153ce7",
+          "tipsfundoscopy/parts-01.jpg": "38e3f4974384ab94f6ed46cc0dee2da2e725ff5384377665151136eae00f93d8",
+          "tipsfundoscopy/parts-02.jpg": "96dd772e7531dfc29270dfffefb46d12360e1508314d7f116e6146f640261780",
+          "tipsfundoscopy/parts-03.jpg": "78a333b73024b49591ec01155bb2d9b58425593d03c988b6d78cc64fde71f936",
+          "tipsfundoscopy/parts-04.jpg": "9ed48cfac24cc428171b16ada39d57b1cf3be0c47e8d269cd2b5a242bf15db69",
+          "tipsfundoscopy/study-01.pdf": "3b2708c9a864ecbb2cecf1d1e5a32b6d5fc8f60d37c50337a0e73e3ad7a25619",
+          "tipsfundoscopy/study-02.pdf": "60198bb02449b8593289d8fcde0c38b21ac06859cef624456150b0ea9c7fd0e5",
+          "tipsfundoscopy/study-03.pdf": "f9ce41496d4180be026c9d3abb19fb482b6c659875241d1829d7467f9c66f61d",
+          "tipsfundoscopy/study-04.pdf": "4f895030eae7da77462b49784ea1347f0f14e7cb3fd56db7687a62307edfefbd"
+        }
+      }
+    },
     "tipshand": {
       "archiveBytes": 1616851,
       "archiveSha256": "a2ac877907cf01b1139f3ef1a2a5681be391d2628c335e04b8ec6b4028617688",
