@@ -110,12 +110,13 @@ public final class TipsActivity extends BookApprovalActivity {
             message("Download or repair this system, then return to My Revision.");
             return;
         }
-        if (("mcqs".equals(mode) || "quiz".equals(mode)) && !ExamPolicy.allowed(this,"tips-mcqs")) {
+        if (("mcqs".equals(mode) || "quiz".equals(mode) || "fundus-quiz".equals(mode)) && !ExamPolicy.allowed(this,"tips-mcqs")) {
             systems();
             message("The owner has restricted MCQs for this account.");
             return;
         }
         if ("mcqs".equals(mode)) quiz.menu();
+        else if ("fundus-quiz".equals(mode)) quiz.load(TipsQuizBank.Set.FUNDUS,false);
         else if ("quiz".equals(mode) && TipsQuizBank.Set.forCategory(category)!=null)
             quiz.load(TipsQuizBank.Set.forCategory(category),false);
         else if (category == null || "menu".equals(mode)) systems();
@@ -602,7 +603,7 @@ public final class TipsActivity extends BookApprovalActivity {
         if(getIntent().hasExtra(QuizRevisionSource.INDEX)){finish();return;}
         if(ClinicalRevisionSource.launched(this)){finish();return;}
         if (approvedSession.isEmpty() || "menu".equals(mode)) { finish(); return; }
-        if ("quiz".equals(mode) && ExamPolicy.allowed(this,"tips-mcqs")) quiz.menu();
+        if (("quiz".equals(mode)||"fundus-quiz".equals(mode)) && ExamPolicy.allowed(this,"tips-mcqs")) quiz.menu();
         else if ("station".equals(mode) || "full".equals(mode)) system(); else systems();
     }
     @Override public void onBackPressed() { navigateUp(); }

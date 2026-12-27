@@ -92,9 +92,9 @@ final class QuizRevisionSource {
             int answer=review.selected(i);
             if(answer<0&&!review.important(i))continue;
             TipsQuizBank.Item q=items[i];
-            out.add(new RevisionItem(tips(set,i),"tips-mcqs","TOACS MCQs · "+set.category.tipsTitle(),
-                "Station "+q.station,"Q"+(i+1)+" · "+q.stem,state(answer,q.answer),review.important(i),
-                ctx->new Intent(ctx,TipsActivity.class).putExtra("tips.mode","quiz")
+            out.add(new RevisionItem(tips(set,i),"tips-mcqs","TOACS MCQs · "+set.title(),
+                set.scopeLabel(q.station),"Q"+(i+1)+" · "+q.stem,state(answer,q.answer),review.important(i),
+                ctx->new Intent(ctx,TipsActivity.class).putExtra("tips.mode",set.mode())
                     .putExtra("tips.section",set.category.id).putExtra(INDEX,id)));
         }
     }

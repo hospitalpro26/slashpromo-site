@@ -31,6 +31,7 @@ enum ToacsCategory {
     TIPS_SPINE("tipsspine", "TOACS at Your Tips · Spine X-rays", 2),
     TIPS_HAND("tipshand", "TOACS at Your Tips · Hand X-rays", 4),
     TIPS_SKULL("tipsskull", "TOACS at Your Tips · Skull X-rays", 5),
+    TIPS_FUNDOSCOPY("tipsfundoscopy", "TOACS at Your Tips · Fundoscopy", 4),
     NEPHRO("nephrology", "Nephrology", 6),
     TOX("toxicology", "Toxicology", 13),
     INFECTIOUS("infectious", "Infectious Diseases", 6),
@@ -105,6 +106,7 @@ enum ToacsCategory {
 
     boolean acceptsRevision(long version) {
         if (isImagingBook()) return version == IMAGING_BOOK_REVISION;
+        if (this == TIPS_FUNDOSCOPY) return version >= 2;
         return this != TIPS_INSTRUMENTS || version >= INSTRUMENTS_BOOK_REVISION;
     }
 

@@ -189,11 +189,45 @@ public class TipsLibraryNavigationTest {
     }
 
     @Test public void miscellaneousDiagramLoadsOnlyOnRevealingQuestionTwo() throws Exception {
+        checkIllustratedReader(ToacsCategory.TIPS_MISCELLANEOUS);
+    }
+
+    @Test public void fundoscopyKeepsFourProtectedStationsAndFiveQuizGroups() throws Exception {
+        var category = ToacsCategory.TIPS_FUNDOSCOPY;
+        var context = org.robolectric.RuntimeEnvironment.getApplication();
+        assertSame(category, ToacsCategory.fromId("tipsfundoscopy"));
+        assertEquals("toacs-tips", category.examSection());
+        assertTrue(TipsProtectedPack.illustrated(category));
+        assertFalse(category.acceptsRevision(1));
+        assertTrue(category.acceptsRevision(2));
+        assertNull(new ToacsCatalog(context).entry(category));
+        assertEquals(4, category.bundledStationCount);
+        var manifest = TipsProtectedPack.forCategory(category).metadata(context).getJSONObject("manifest");
+        assertEquals(2, manifest.getInt("version"));
+        assertEquals(4, manifest.getInt("stationCount"));
+        var files = manifest.getJSONObject("sha256");
+        assertEquals(13, files.length());
+        assertTrue(files.has(category.stationFileName()));
+        for (int n = 1; n <= 4; n++) {
+            String suffix = String.format(java.util.Locale.ROOT, "%02d", n);
+            assertTrue(files.has(category.id + "/film-" + suffix + ".jpg"));
+            assertTrue(files.has(category.id + "/parts-" + suffix + ".jpg"));
+            assertTrue(files.has(category.id + "/study-" + suffix + ".pdf"));
+        }
+        var quiz = TipsQuizBank.Set.forCategory(category);
+        assertSame(TipsQuizBank.Set.FUNDUS, quiz);
+        assertEquals(5, quiz.stations());
+        assertEquals(100, quiz.count);
+        assertEquals("Group 5", quiz.scopeLabel(5));
+        checkIllustratedReader(category);
+    }
+
+    private void checkIllustratedReader(ToacsCategory category) throws Exception {
         var questions = new org.json.JSONArray();
         for (int i=1; i<=3; i++)
             questions.put(new org.json.JSONObject().put("question","Q"+i).put("answer","A"+i));
-        var station = new org.json.JSONObject().put("system","Miscellaneous").put("questions",questions)
-                .put("studyPdf","tipsmiscellaneous/study-01.pdf")
+        var station = new org.json.JSONObject().put("system",category.tipsTitle()).put("questions",questions)
+                .put("studyPdf",category.id + "/study-01.pdf")
                 .put("answerImageQuestion",2).put("answerImageCaption","Diagram");
         var reader = new TipsStationView(org.robolectric.RuntimeEnvironment.getApplication(),
                 station,0,n->{},()->{},()->{});
@@ -273,7 +307,7 @@ public class TipsLibraryNavigationTest {
         for (var item : ToacsCategory.values()) if (item.isTips()) ids.add(item.id);
         assertEquals(java.util.Arrays.asList("tipsneurology","tipsinfectious","tipsnephrology",
                 "tipsemergencies","tipsmiscellaneous","tipsecg","tipsinstruments",
-                "tipsscan","tipschest","tipsspine","tipshand","tipsskull"), ids);
+                "tipsscan","tipschest","tipsspine","tipshand","tipsskull","tipsfundoscopy"), ids);
         var context = org.robolectric.RuntimeEnvironment.getApplication();
         int[] counts = {13,10,2,4,5};
         int index = 0;

@@ -80,8 +80,10 @@ final class TipsStationView extends LinearLayout {
         this.scenarioImage = scenarioImage;
         this.station = station;
         // Original systems keep their own print reader even if an optional field is present.
-        this.illustrated = ToacsCategory.TIPS_MISCELLANEOUS.tipsTitle().equals(station.optString("system"))
-                && station.has("studyPdf");
+        String system = station.optString("system");
+        this.illustrated = station.has("studyPdf")
+                && (ToacsCategory.TIPS_MISCELLANEOUS.tipsTitle().equals(system)
+                    || ToacsCategory.TIPS_FUNDOSCOPY.tipsTitle().equals(system));
         this.bookDiagram = !illustrated && station.has("originalPdf") && station.has("answerImage");
         this.instrument = bookDiagram && ToacsCategory.TIPS_INSTRUMENTS.tipsTitle().equals(station.optString("system"));
         this.questions = station.optJSONArray("questions");

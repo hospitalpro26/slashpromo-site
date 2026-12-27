@@ -83,15 +83,15 @@ final class TipsQuizExport {
     }
 
     static String format(Set set, Item item, boolean answered) {
-        StringBuilder text = new StringBuilder("TOACS at Your Tips · ").append(set.category.tipsTitle())
+        StringBuilder text = new StringBuilder("TOACS at Your Tips · ").append(set.title())
                 .append("\n\n").append(item.stem).append('\n');
         for (int i = 0; i < item.options.length; i++)
             text.append('\n').append((char) ('A' + i)).append(". ").append(item.options[i]);
         if (answered) {
             text.append("\n\nAnswer · ").append((char) ('A' + item.answer)).append(". ").append(item.options[item.answer])
                     .append("\n").append(item.explanation)
-                    .append("\n\n").append(item.topic).append(" · Station ").append(item.station)
-                    .append(" · PDF p. ").append(item.page);
+                    .append("\n\n").append(item.topic).append(" · ").append(set.scopeLabel(item.station))
+                    .append(set==Set.FUNDUS?"\n"+item.reference:" · PDF p. "+item.page);
         }
         return text.append("\n\nExam revision only. Check current guidance before prescribing.").toString();
     }

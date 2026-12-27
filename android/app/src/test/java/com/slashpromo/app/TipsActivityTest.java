@@ -232,11 +232,11 @@ public class TipsActivityTest {
         assertNotNull(text(root(),"MCQs"));
         text(root(),"MCQs").performClick();
         assertNotNull(text(root(),"Choose a system"));
-        assertEquals(4,TipsQuizBank.Set.values().length);
+        assertEquals(5,TipsQuizBank.Set.values().length);
         for (TipsQuizBank.Set set : TipsQuizBank.Set.values()) {
             assertTrue(set.count>=100);
             assertTrue(set.sha.matches("[a-f0-9]{64}"));
-            assertNotNull(text(root(),set.category.tipsTitle()));
+            assertNotNull(text(root(),set.title()));
             assertThrows(java.io.IOException.class,()->new TipsQuizBank(new byte[1],set));
         }
         assertNotNull(text(root(),"Download MCQs"));
@@ -244,6 +244,28 @@ public class TipsActivityTest {
         assertNull(text(root(),"Download MCQs"));
         assertNull(text(root(),"MCQs"));
     }
+    @Test public void fundusQuestionRequiresInFrameArrowsAndCheckedAccess() throws Exception {
+        JSONObject photo=new JSONObject().put("data","placeholder").put("width",200).put("height",300)
+                .put("visibleHeight",125).put("credit","Synthetic source");
+        JSONObject point=new JSONObject().put("x",35).put("y",42).put("label","Synthetic finding");
+        JSONObject row=new JSONObject().put("q","What is shown?").put("topic","Image").put("ref","Test")
+                .put("o",new JSONArray().put("A").put("B").put("C").put("D")).put("s",1).put("a",0)
+                .put("e","Reason").put("image","photo").put("points",new JSONArray().put(point));
+        JSONObject photos=new JSONObject().put("photo",photo);
+        assertEquals(1,new TipsQuizBank.Item(row,5,photos).points.length());
+        point.put("y",125);
+        assertThrows(java.io.IOException.class,()->new TipsQuizBank.Item(row,5,photos));
+        assertNull(TipsQuizBank.Set.forCategory(null));
+        ExamAccessTestSupport.restrict(RuntimeEnvironment.getApplication(),"tips-mcqs");
+        open(null);activity.quizMode("fundus-quiz",null);activity.refresh();
+        // Station access stays available even when the separate quiz is restricted.
+        assertNotNull(text(root(),"Fundoscopy"));
+        assertNotNull(text(root(),"MCQs are restricted for this account."));
+        assertNull(text(root(),"Fundoscopy · MCQs"));
+        assertNull(text(root(),"Download MCQs"));
+        assertNull(text(root(),"Open MCQs"));
+    }
+
     @Test public void quizChoicesRevealSourceOnlyAfterAnswerAndRememberMisses() throws Exception {
         grant();open(null);
         TipsQuizBank.Set set=TipsQuizBank.Set.RENAL;
