@@ -61,6 +61,16 @@
       "bytes": 52198,
       "sha256": "aa9577b2b9d94dcd870dbb50023165098c53123fd5b4d94dd8001aedb1349b3e"
     },
+    "tips-endocrinology-v1": {
+      "revision": 1,
+      "bytes": 58986,
+      "sha256": "6cd79e1958177f3994066e96cb5c51e8c2f03ef2c0ae17994c9249e87f199405"
+    },
+    "tips-hematology-v1": {
+      "revision": 1,
+      "bytes": 57644,
+      "sha256": "f5e0e66452832db8a1060cced8225bd96518a2460d96a1bf84bcf7e33bb1bfc6"
+    },
     "tips-fundoscopy-v1": {
       "revision": 1,
       "bytes": 1559045,
@@ -252,6 +262,52 @@
           "tipsrheumatology/station-08.pdf": "b113854eed8e039573abc83021a55fe4f85c5b017cccdff61c66890ee785c928",
           "tipsrheumatology/station-09.pdf": "3a76394e56cb0524a2b6e219435cae2f00d21abfbff2228a64eb8cab03f20726",
           "tipsrheumatology/station-10.pdf": "eb671685dcc5f748da0496428719626b8143dbe9351e28601779215d4087a25f"
+        }
+      }
+    },
+    "tipsendocrinology": {
+      "archiveBytes": 621783,
+      "archiveSha256": "1e91e63098240b61d53a41435b23a43bf0e23513f4263f77f631957ac9ebcccd",
+      "manifest": {
+        "schemaVersion": 1,
+        "category": "tipsendocrinology",
+        "version": 1,
+        "stationCount": 11,
+        "sha256": {
+          "toacs-tipsendocrinology.json": "b57930df0551a95b9f4212547eb0446c678437bc03d572b52d89f8cfd79906a0",
+          "tipsendocrinology/index.pdf": "d01f7035fc5ecf46f59322dc2763a2fbce77bf109851d4666ccf398464fa63ab",
+          "tipsendocrinology/station-01.pdf": "26babd1902256419d18eeb3b899bddb9c0b9517d372358db1daddd5f8d7bafba",
+          "tipsendocrinology/station-02.pdf": "d88343852d0dfd3f344d470d41f4045996ff24337ec50ce45ccebb20e87f1d24",
+          "tipsendocrinology/station-03.pdf": "43ed414663f486af4ab50b2f4928a8685003ccdd3615fd19b55b3921e09cb8ec",
+          "tipsendocrinology/station-04.pdf": "530127f3eeb3f9c404ffae4c0f8d2a1e2aca03388fbc9bfa3e920fda7f9c524b",
+          "tipsendocrinology/station-05.pdf": "6df8ee29fd95f9e4ae260f84b302b77b60c6ba0d7e3dff359d1f35a45be24ae8",
+          "tipsendocrinology/station-06.pdf": "4d521635ea47fde9242d5adfe69af01383beb48f7334eedfe6a56c08efcb43a9",
+          "tipsendocrinology/station-07.pdf": "39b15d399ecb68729a21aef4d3e2f40cd69240c2a5ffc8365d6bb8862cce808c",
+          "tipsendocrinology/station-08.pdf": "8839e4899dd92c114a9e12c6f6ef38d93f7f5ada314fa5f55a041c0fbb1d72e8",
+          "tipsendocrinology/station-09.pdf": "7f5edf34a81baa27abe82ad5f0cb18a7038f38cbf2b42f255a37190eefd4fd91",
+          "tipsendocrinology/station-10.pdf": "48aec755b94342a31ee539e9a47b893ae8741fa4c0171c2fc53dd5eeeb8335e0",
+          "tipsendocrinology/station-11.pdf": "230d1e3012f7c60e543a7b45da81be5d63e1bb2ed4cd6b8cf56c67ea61d886d5"
+        }
+      }
+    },
+    "tipshematology": {
+      "archiveBytes": 414700,
+      "archiveSha256": "509d7a5b9da409cc5b14e81c6c9188ee4b0bb6adaec9fc1adb5696df19f435b6",
+      "manifest": {
+        "schemaVersion": 1,
+        "category": "tipshematology",
+        "version": 1,
+        "stationCount": 7,
+        "sha256": {
+          "toacs-tipshematology.json": "4756fefd029abb474a3a7d1d1f0323eb07dd07f04af263c668e971661b87b29f",
+          "tipshematology/index.pdf": "62c2b867538012f1aea76f3b90480f4b77ea9af4ff510afd5c3926f1d6c73098",
+          "tipshematology/station-01.pdf": "2d8311f37cb9792419274dd09138d5cd476ea5751169102ee76d2c9bc4541a6c",
+          "tipshematology/station-02.pdf": "951b0de7080d75000e1cbf4a9141dc60253490b8e9979f3b86475407c23f2a8e",
+          "tipshematology/station-03.pdf": "cb3a1361343887cf12b06634c342d7c9ab3061f775e057071a2ffabe05c2a10d",
+          "tipshematology/station-04.pdf": "85c7905e69671e91fc6b0878b7a6e0250e820612405625e1db73be4b0c94a87d",
+          "tipshematology/station-05.pdf": "827fe2e753ef4a6f0c1a05e40a6d9d4dd46cad07144bedbbffdab66bbaeabef8",
+          "tipshematology/station-06.pdf": "5f114c5d6d8df3643165d6abd227ec616ace7e0054b9e43f4e387049a60c1a43",
+          "tipshematology/station-07.pdf": "9b41647d9e1a6f3f5150f68521e065d055a63f64f0122256aa5f5a8b9cb9ed49"
         }
       }
     },
