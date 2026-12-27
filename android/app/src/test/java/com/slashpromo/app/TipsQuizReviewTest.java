@@ -118,7 +118,7 @@ public class TipsQuizReviewTest {
     @Test public void everyExistingSystemAndStationUsesTheSameScopedReviewRules() throws Exception {
         int total=0;
         for(TipsQuizBank.Set set:TipsQuizBank.Set.values()) {
-            int stations=set.category.bundledStationCount;total+=stations;
+            int stations=set.stations();total+=stations;
             TipsQuizBank.Item[] bank=new TipsQuizBank.Item[stations*2];
             for(int n=0;n<stations;n++) {bank[n*2]=item(n+1,n*2);bank[n*2+1]=item(n+1,n*2+1);}
             SharedPreferences store=context.getSharedPreferences(set.key("c".repeat(32)),0);store.edit().clear().commit();
@@ -131,7 +131,7 @@ public class TipsQuizReviewTest {
                 assertEquals(Arrays.asList(id+1),each.questions(n,TipsQuizReview.NEW));
             }
         }
-        assertEquals(33,total);
+        assertEquals(38,total);
     }
     @Test public void corruptSavedSessionCannotRemoveLegacyProgressOrEscapeTheBank() {
         prefs.edit().putInt("a0",0).putBoolean("m0",true).putString("review.session.v1",
