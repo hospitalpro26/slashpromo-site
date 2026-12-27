@@ -232,7 +232,7 @@ public class TipsActivityTest {
         assertNotNull(text(root(),"MCQs"));
         text(root(),"MCQs").performClick();
         assertNotNull(text(root(),"Choose a system"));
-        assertEquals(7,TipsQuizBank.Set.values().length);
+        assertEquals(9,TipsQuizBank.Set.values().length);
         for (TipsQuizBank.Set set : TipsQuizBank.Set.values()) {
             assertTrue(set.count>=100);
             assertTrue(set.sha.matches("[a-f0-9]{64}"));

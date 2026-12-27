@@ -1,0 +1,21 @@
+{
+  "archiveBytes": 414700,
+  "archiveSha256": "509d7a5b9da409cc5b14e81c6c9188ee4b0bb6adaec9fc1adb5696df19f435b6",
+  "manifest": {
+    "schemaVersion": 1,
+    "category": "tipshematology",
+    "version": 1,
+    "stationCount": 7,
+    "sha256": {
+      "toacs-tipshematology.json": "4756fefd029abb474a3a7d1d1f0323eb07dd07f04af263c668e971661b87b29f",
+      "tipshematology/index.pdf": "62c2b867538012f1aea76f3b90480f4b77ea9af4ff510afd5c3926f1d6c73098",
+      "tipshematology/station-01.pdf": "2d8311f37cb9792419274dd09138d5cd476ea5751169102ee76d2c9bc4541a6c",
+      "tipshematology/station-02.pdf": "951b0de7080d75000e1cbf4a9141dc60253490b8e9979f3b86475407c23f2a8e",
+      "tipshematology/station-03.pdf": "cb3a1361343887cf12b06634c342d7c9ab3061f775e057071a2ffabe05c2a10d",
+      "tipshematology/station-04.pdf": "85c7905e69671e91fc6b0878b7a6e0250e820612405625e1db73be4b0c94a87d",
+      "tipshematology/station-05.pdf": "827fe2e753ef4a6f0c1a05e40a6d9d4dd46cad07144bedbbffdab66bbaeabef8",
+      "tipshematology/station-06.pdf": "5f114c5d6d8df3643165d6abd227ec616ace7e0054b9e43f4e387049a60c1a43",
+      "tipshematology/station-07.pdf": "9b41647d9e1a6f3f5150f68521e065d055a63f64f0122256aa5f5a8b9cb9ed49"
+    }
+  }
+}
