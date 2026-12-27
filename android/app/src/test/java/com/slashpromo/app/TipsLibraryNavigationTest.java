@@ -51,7 +51,7 @@ public class TipsLibraryNavigationTest {
                         .put("references",new org.json.JSONArray().put("https://example.org/clinical")));
         for (var category : ToacsCategory.values()) {
             boolean supported = java.util.Arrays.asList("tipsneurology","tipsinfectious",
-                    "tipsnephrology","tipsemergencies","tipsinstruments",
+                    "tipsnephrology","tipsemergencies","tipsinstruments","tipsgastroenterology","tipsrheumatology",
                     "tipsscan", "tipschest", "tipsspine", "tipshand", "tipsskull").contains(category.id);
             assertEquals(supported, TipsStationView.supportsFullStation(category));
             if (!supported) continue;
@@ -109,7 +109,7 @@ public class TipsLibraryNavigationTest {
             assertSame(answer,find(page,treatment,true));
             assertNull(find(page,"Finish station"));
             assertArrayEquals(new int[]{0,0,0}, events);
-            find(page,"Original print · includes answers").performClick();
+            find(page,category.modifiedStudyBook() ? "Study pages · includes answers" : "Original print · includes answers").performClick();
             find(page,"Previous station").performClick();
             find(page,"Next station").performClick();
             assertArrayEquals(new int[]{1,1,1},events);
@@ -302,12 +302,35 @@ public class TipsLibraryNavigationTest {
         }
     }
 
+    @Test public void revisedClinicalBooksUsePrivatePacksAndSeparateStationQuizzes() throws Exception {
+        var context = org.robolectric.RuntimeEnvironment.getApplication();
+        for (var category : new ToacsCategory[]{ToacsCategory.TIPS_GASTRO, ToacsCategory.TIPS_RHEUM}) {
+            assertEquals("toacs-tips", category.examSection());
+            assertTrue(TipsStationView.supportsFullStation(category));
+            assertNull(new ToacsCatalog(context).entry(category));
+            var quiz = TipsQuizBank.Set.forCategory(category);
+            assertEquals(100,quiz.count);
+            assertEquals(category.id, "tips" + quiz.slug);
+            assertEquals(category == ToacsCategory.TIPS_GASTRO ? 13 : 10, quiz.stations());
+            var manifest = TipsProtectedPack.forCategory(category).metadata(context).getJSONObject("manifest");
+            assertEquals(quiz.stations(),manifest.getInt("stationCount"));
+            var files = manifest.getJSONObject("sha256");
+            assertTrue(files.has(category.stationFileName()));
+            assertTrue(files.has(category.id+"/index.pdf"));
+            for(int n=1;n<=quiz.stations();n++)
+                assertTrue(files.has(category.id+String.format(java.util.Locale.ROOT,"/station-%02d.pdf",n)));
+        }
+        assertNull(TipsQuizBank.Set.forCategory(ToacsCategory.GASTRO));
+        assertNull(TipsQuizBank.Set.forCategory(ToacsCategory.RHEUM));
+    }
+
     @Test public void tipsCatalogKeepsOriginalSystemsAndAddsProtectedImagingBooks() throws Exception {
         var ids = new java.util.ArrayList<String>();
         for (var item : ToacsCategory.values()) if (item.isTips()) ids.add(item.id);
         assertEquals(java.util.Arrays.asList("tipsneurology","tipsinfectious","tipsnephrology",
                 "tipsemergencies","tipsmiscellaneous","tipsecg","tipsinstruments",
-                "tipsscan","tipschest","tipsspine","tipshand","tipsskull","tipsfundoscopy"), ids);
+                "tipsscan","tipschest","tipsspine","tipshand","tipsskull","tipsfundoscopy",
+                "tipsgastroenterology","tipsrheumatology"), ids);
         var context = org.robolectric.RuntimeEnvironment.getApplication();
         int[] counts = {13,10,2,4,5};
         int index = 0;

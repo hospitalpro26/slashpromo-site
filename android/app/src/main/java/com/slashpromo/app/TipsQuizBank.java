@@ -17,6 +17,8 @@ final class TipsQuizBank {
         ID(ToacsCategory.TIPS_INFECTIOUS, "id", 114, 54527, "171c62626c9e3f5302a834e7362aa97edd54b7dc022ab2ea01554c0c2d5bfbb5"),
         RENAL(ToacsCategory.TIPS_NEPHROLOGY, "renal", 100, 44671, "b9147f31590ae2e63bf862e5d60b5b03141d1c026b7cbd7bfadb7965b1a8a6df"),
         EMERGENCY(ToacsCategory.TIPS_EMERGENCIES, "emergency", 120, 55685, "fceb94df053d111e7bfdc5ab8598127e58a257724b99c7ce31963f739287eddb"),
+        GASTRO(ToacsCategory.TIPS_GASTRO, "gastroenterology", 100, 54736, "3a28bc3c2859b87e4bbf3ecb4421b7f93f3d77a106719f2379d4a25b440d5566"),
+        RHEUM(ToacsCategory.TIPS_RHEUM, "rheumatology", 100, 52198, "aa9577b2b9d94dcd870dbb50023165098c53123fd5b4d94dd8001aedb1349b3e"),
         // The fifth quiz group adds landmarks and macular findings to the four clinical stations.
         FUNDUS(ToacsCategory.TIPS_FUNDOSCOPY, "fundoscopy", 100, 1559045, "d75387b5599494d4b5cdca19852cc2d631d327339a03e40b2702acbecef3e4e2");
         String title() { return category.tipsTitle(); }

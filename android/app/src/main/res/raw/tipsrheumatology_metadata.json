@@ -1,0 +1,24 @@
+{
+  "archiveBytes": 573669,
+  "archiveSha256": "ee643af01e1a6dfd3d312569987ad98631c135590445032e4ad57129280cdf5a",
+  "manifest": {
+    "schemaVersion": 1,
+    "category": "tipsrheumatology",
+    "version": 1,
+    "stationCount": 10,
+    "sha256": {
+      "toacs-tipsrheumatology.json": "197ce2cec987a910317ee48a7b99b52dc875d2cc07de6d86f38ebe7d9184faf8",
+      "tipsrheumatology/index.pdf": "9aea17db35bb0b8b20e8dd3ad604f4094888b4c7a539ddde89abfe4ec60cd1a8",
+      "tipsrheumatology/station-01.pdf": "1ff0eec0f39819cc168e6bbb50af5565cff62e98bd5957f82b57a1a4c53511dc",
+      "tipsrheumatology/station-02.pdf": "9ccee3592bc839d3fc4020795dcacecd66e0034f2ab345dd9c23a4fa4e608a1f",
+      "tipsrheumatology/station-03.pdf": "08713cf21482e36109a1291142950295bfab57cc5b709ccb1f98463ebf2fd9ee",
+      "tipsrheumatology/station-04.pdf": "f2154d6236e03099d1326737b69df224828622f5880017445e86dcc8488b1d5b",
+      "tipsrheumatology/station-05.pdf": "d14262994b1c6f30d27908924a990ddfd43d38149b7645f65b798133a10e26c4",
+      "tipsrheumatology/station-06.pdf": "a9dd4b8c9d76fd81c6224b4953d27388461735bfef31da8f8d2d76d5052616a5",
+      "tipsrheumatology/station-07.pdf": "1b6cc0d39c0ca863e3151121a9275210c8f4aad32daf2746375e0857b1a5ab69",
+      "tipsrheumatology/station-08.pdf": "b113854eed8e039573abc83021a55fe4f85c5b017cccdff61c66890ee785c928",
+      "tipsrheumatology/station-09.pdf": "3a76394e56cb0524a2b6e219435cae2f00d21abfbff2228a64eb8cab03f20726",
+      "tipsrheumatology/station-10.pdf": "eb671685dcc5f748da0496428719626b8143dbe9351e28601779215d4087a25f"
+    }
+  }
+}
