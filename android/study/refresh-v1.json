@@ -51,6 +51,11 @@
       "bytes": 171608,
       "sha256": "b6159ceb5658d0207e719f4a03940e6ca0767aa7eb672261261eabfd03960392"
     },
+    "tips-fundoscopy-v1": {
+      "revision": 1,
+      "bytes": 1559045,
+      "sha256": "d75387b5599494d4b5cdca19852cc2d631d327339a03e40b2702acbecef3e4e2"
+    },
     "tips-neuro-v1": {
       "revision": 1,
       "bytes": 54961,
