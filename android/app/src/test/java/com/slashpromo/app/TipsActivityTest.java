@@ -258,7 +258,11 @@ public class TipsActivityTest {
         assertNull(TipsQuizBank.Set.forCategory(null));
         ExamAccessTestSupport.restrict(RuntimeEnvironment.getApplication(),"tips-mcqs");
         open(null);activity.quizMode("fundus-quiz",null);activity.refresh();
-        assertNull(text(root(),"Fundoscopy"));
+        // Station access stays available even when the separate quiz is restricted.
+        assertNotNull(text(root(),"Fundoscopy"));
+        assertNotNull(text(root(),"MCQs are restricted for this account."));
+        assertNull(text(root(),"Fundoscopy · MCQs"));
+        assertNull(text(root(),"Download MCQs"));
         assertNull(text(root(),"Open MCQs"));
     }
 

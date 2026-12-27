@@ -90,7 +90,7 @@ final class TipsQuizExport {
         if (answered) {
             text.append("\n\nAnswer · ").append((char) ('A' + item.answer)).append(". ").append(item.options[item.answer])
                     .append("\n").append(item.explanation)
-                    .append("\n\n").append(item.topic).append(" · Station ").append(item.station)
+                    .append("\n\n").append(item.topic).append(" · ").append(set.scopeLabel(item.station))
                     .append(set==Set.FUNDUS?"\n"+item.reference:" · PDF p. "+item.page);
         }
         return text.append("\n\nExam revision only. Check current guidance before prescribing.").toString();
