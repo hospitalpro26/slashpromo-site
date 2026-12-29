@@ -43,6 +43,66 @@
 <style>@media(min-width:761px) and (max-width:1150px){.home-20261118 .nav{gap:10px;font-size:12px;flex-wrap:wrap;justify-content:flex-end;padding-block:8px}}</style>
 <style>@media(min-width:931px){.recent-profiles .recent-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(min-width:531px) and (max-width:930px){.recent-profiles .recent-grid>a:first-child:nth-last-child(odd){grid-column:1/-1}}</style>
 <link rel="stylesheet" href="/assets/doctor-spotlight.css?v=20261216-2">
+<style>
+.bolan-banner {
+  display:grid;
+  grid-template-columns:auto auto 1fr auto;
+  align-items:center;
+  gap:clamp(18px,2.5vw,36px);
+  margin-top:24px;
+  padding:18px clamp(20px,3.5vw,48px);
+  color:var(--navy);
+  background:linear-gradient(105deg,#fff 25%,#f3f7fa);
+  border:1px solid #cfdce3;
+  border-left:5px solid #c51d2b;
+  border-radius:16px;
+}
+.bolan-banner img { width:clamp(94px,10vw,126px); height:auto }
+.bolan-name { border-left:1px solid #d5dfe5; padding-left:clamp(18px,2.5vw,36px) }
+.bolan-name small {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:#536472;
+  font-size:.6875rem;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+.bolan-name [lang="ur"] { font-size:.9375rem; letter-spacing:normal }
+.bolan-name strong { display:block; font:700 clamp(1.9rem,3vw,2.6rem)/1.15 Georgia,serif; letter-spacing:-.035em }
+.bolan-news { text-align:center; text-wrap:balance; font:600 clamp(1.2rem,1.7vw,1.5rem)/2 "Noto Naskh Arabic",serif }
+.bolan-link {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  background:var(--navy);
+  color:#fff;
+  border-radius:10px;
+  font-size:1rem;
+  font-weight:700;
+  padding:12px 20px;
+}
+.bolan-banner:is(:hover,:focus-visible) { color:var(--navy); border-color:#087078 }
+.bolan-banner:is(:hover,:focus-visible) .bolan-link { background:#08676d }
+@media (max-width:960px) {
+  .bolan-banner { grid-template-columns:auto 1fr auto; gap:2px 16px; padding-inline:20px }
+  .bolan-banner img,.bolan-link { grid-row:1 / 3 }
+  .bolan-link { grid-column:3 }
+  .bolan-name { border:0; padding:0 }
+  .bolan-news { text-align:left; font-size:clamp(1.0625rem,2.55vw,1.2rem) }
+}
+@media (max-width:670px) {
+  .bolan-banner { grid-template-columns:calc(50% - 44px) 1fr; gap:8px 16px; padding:16px }
+  .bolan-banner img { grid-row:auto; justify-self:end; width:clamp(70px,20vw,104px) }
+  .bolan-name small { flex-wrap:wrap; gap:0 7px; font-size:.625rem }
+  .bolan-name strong { font-size:clamp(1.5rem,7vw,2rem) }
+  .bolan-news,.bolan-link { grid-column:1 / -1; grid-row:auto; text-align:center }
+  .bolan-news { font-size:clamp(1.0625rem,5.3vw,1.2rem) }
+  .bolan-link { padding:10px 12px }
+}
+</style>
 </head>
 <body class="home-20261118">
 <a href="#main" style="position:absolute;left:-9999px" onfocus="this.style.left='8px'" onblur="this.style.left='-9999px'">Skip to content</a>
@@ -117,6 +177,17 @@
   <p style="margin:0;color:#345578;font-size:13px;line-height:1.7"><strong>Need more filters?</strong> <a id="advancedDoctorFinder" href="/doctors/" style="font-weight:800;color:#1452a3;text-decoration:underline">Hospital, area &amp; Urdu search <svg class="ui-arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
  </div>
  <div class="container citystrip"><strong>EXPLORE CITIES</strong><a href="/sukkur/">Sukkur</a><a href="/karachi/">Karachi</a><a href="/lahore/">Lahore</a><a href="/khairpur/">Khairpur</a><a href="/shikarpur/">Shikarpur</a><a href="/hyderabad/">Hyderabad</a><a href="/pano-aqil/">Pano Aqil</a><a href="/sheikhupura/">Sheikhupura</a><a href="/cities/">All cities <svg class="ui-arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+ <aside class="container" id="daily-bolan" aria-label="Advertisement" data-nosnippet>
+  <a class="bolan-banner" href="https://dailybolan.com/" target="_blank" rel="sponsored noopener noreferrer">
+   <img src="/assets/home/daily-bolan.png" width="314" height="244" loading="lazy" decoding="async" alt="">
+   <span class="bolan-name">
+    <small>Advertisement <span lang="ur" dir="rtl">اشتہار</span></small>
+    <strong>Daily Bolan</strong>
+   </span>
+   <span class="bolan-news" lang="ur" dir="rtl">بلوچستان اور ملک بھر کی تازہ خبریں</span>
+   <span class="bolan-link">DailyBolan.com <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M5 4h11v11"/></svg></span>
+  </a>
+ </aside>
 <section class="container sp-discovery" aria-labelledby="sp-discovery-title"><div class="sp-discovery-heading"><span class="overline">Start here</span><h2 id="sp-discovery-title">How can we help you today?</h2></div><div class="sp-discovery-grid"><a href="#doctorSearch"><span class="sp-discovery-number" aria-hidden="true">01</span><strong>Find a doctor</strong><small>Search by name, city or specialty.</small><span class="sp-discovery-arrow" aria-hidden="true">→</span></a><a href="/hospitals/"><span class="sp-discovery-number" aria-hidden="true">02</span><strong>Explore hospitals</strong><small>Discover local hospitals and clinics.</small><span class="sp-discovery-arrow" aria-hidden="true">→</span></a><a href="/specialties/"><span class="sp-discovery-number" aria-hidden="true">03</span><strong>Browse specialties</strong><small>Find the right type of healthcare professional.</small><span class="sp-discovery-arrow" aria-hidden="true">→</span></a><a href="#health-guides-packages"><span class="sp-discovery-number" aria-hidden="true">04</span><strong>Health guides</strong><small>Read practical local healthcare information.</small><span class="sp-discovery-arrow" aria-hidden="true">→</span></a></div></section>
  <section class="container recent-profiles" aria-labelledby="recent-title">
   <div class="hrow"><div><span class="overline">Directory update · 21 December 2026</span><h2 id="recent-title">New on SlashPromo</h2></div>
