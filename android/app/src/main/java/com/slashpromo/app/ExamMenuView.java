@@ -57,6 +57,10 @@ final class ExamMenuView extends LinearLayout {
         content.addView(card, content.indexOfChild(index), params);
     }
 
+    void viva(Runnable open) {
+        section(R.drawable.exam_clinical, "AI Viva Examiner", "Speak or type your answers and review each case", open);
+    }
+
     void sections(Runnable toacs, Runnable tips, Runnable book, Runnable longCases, Runnable criteria, Runnable tuberculosis,
                   Runnable hepatology, Runnable oxford, Runnable cmdt, Runnable davidson) {
         section(R.drawable.exam_toacs, "FCPS II TOACS", "Station practice", toacs);

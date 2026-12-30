@@ -929,6 +929,8 @@ public final class LibraryActivity extends Activity {
         setContentView(menu);
         applySafeArea(menu);
         addResumeStation(menu::resume);
+        menu.viva(examEntry(policy, VivaExaminerActivity.SECTION,
+                () -> startActivity(AppLock.entry(new Intent(this, VivaExaminerActivity.class)))));
         menu.sections(
                 examEntry(policy, "fcps-toacs", this::toacsMenu),
                 examEntry(policy, "toacs-tips", this::tipsMenu),

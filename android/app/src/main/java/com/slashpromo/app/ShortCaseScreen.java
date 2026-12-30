@@ -25,6 +25,7 @@ abstract class ShortCaseScreen extends Activity {
     private ExamAccessMonitor examMonitor;
 
     private String examSection() {
+        if (this instanceof VivaExaminerActivity) return VivaExaminerActivity.SECTION;
         if (this instanceof ShortCaseBookActivity) return "short-cases";
         if (this instanceof LongCaseBookActivity || this instanceof DrsClinicalActivity) return "long-cases";
         if (this instanceof BookApprovalActivity) {
