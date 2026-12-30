@@ -53,6 +53,14 @@ final class OxfordClinicalOffline {
         String purpose = binding(token) + ":viva-v1:" + account;
         return seal ? MlcCrypto.encrypt(bytes, deviceKey(), purpose) : MlcCrypto.decrypt(bytes, deviceKey(), purpose);
     }
+    byte[] protectVivaHistory(byte[] bytes, String account, String token, boolean seal) throws Exception {
+        if (!BookEdition.EXAM.alias.equals(alias) || !token.equals(client.session())
+                || !account.equals(current(token)) || !ExamPolicy.allowed(context, "clinical-cases", account))
+            throw new SecurityException("Clinical Cases access required");
+        // Verify this session on each use, while allowing the same member to resume after signing in again.
+        String purpose = alias + ":viva-history-v1:" + client.deviceId() + ":" + account;
+        return seal ? MlcCrypto.encrypt(bytes, deviceKey(), purpose) : MlcCrypto.decrypt(bytes, deviceKey(), purpose);
+    }
     byte[] protectTreatment(byte[] bytes, String account, String token, String system, boolean study, boolean seal) throws Exception {
         if (!BookEdition.EXAM.alias.equals(alias) || !account.equals(current(token))
                 || !ExamPolicy.treatment(context, system)) throw new SecurityException();

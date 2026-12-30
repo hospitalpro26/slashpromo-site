@@ -21,6 +21,8 @@ import java.util.ArrayList;
 /** Private practice bank. The exam monitor and section lock are inherited from ShortCaseScreen. */
 public final class VivaExaminerActivity extends ShortCaseScreen {
     static final String SECTION = "clinical-cases";
+    static final String REVIEW = "viva.review";
+    private VoiceBridge bridge;
     private static final String BRIDGE = "SlashviewViva";
     private static final int SPEECH = 7302;
     private WebView page;
@@ -47,25 +49,31 @@ public final class VivaExaminerActivity extends ShortCaseScreen {
         } catch (Exception unavailable) { showExamLock(); return; }
         if (!authorized()) { showExamLock(); return; }
         VivaCases cases = new VivaCases(this, client, account, session);
-        boolean saved = cases.saved();
+        boolean saved = cases.saved(), upgrade = cases.needsUpgrade();
         int version = generation;
         LinearLayout card = OwnerUi.card(body);
         OwnerUi.text(card, "AI Viva Examiner", 23, OwnerUi.NAVY, true);
         OwnerUi.gap(card, 8);
-        OwnerUi.text(card, "Practise eight internal medicine cases with spoken questions, follow-ups and feedback.",
+        OwnerUi.text(card, "Practise 100 internal medicine cases with spoken questions, follow-ups and feedback.",
                 16, OwnerUi.INK, false);
         OwnerUi.gap(card, 8);
-        OwnerUi.text(card, "Saving keeps the encrypted cases on this phone while your Clinical Cases access is valid. Answers stay in this round.",
+        OwnerUi.text(card, "Offline cases and revision scores are encrypted for your account on this phone. Your spoken and typed answers stay in this round.",
                 14, OwnerUi.MUTED, false);
-        if (saved) OwnerUi.button(card, "Open saved cases", true, () -> load(version, cases, true, false));
-        OwnerUi.button(card, saved ? "Refresh saved cases" : "Save offline and open",
-                !saved, () -> load(version, cases, false, true));
-        OwnerUi.button(card, "Open without saving", false, () -> load(version, cases, false, false));
+        if (upgrade) {
+            OwnerUi.gap(card, 8);
+            OwnerUi.text(card, "You can still practise your 8 saved cases offline. Connect to download all 100.",
+                    14, OwnerUi.TEAL, true);
+        }
+        if (saved) OwnerUi.button(card, upgrade ? "Open 8 saved cases" : "Open saved cases",
+                !upgrade, () -> load(version, cases, true, false));
+        OwnerUi.button(card, upgrade ? "Upgrade to 100 cases" : saved ? "Refresh saved cases" : "Save offline and open",
+                !saved || upgrade, () -> load(version, cases, false, true));
+        OwnerUi.button(card, "Open without saving cases", false, () -> load(version, cases, false, false));
         if (saved) OwnerUi.button(card, "Remove saved cases", false, () -> {
             if (generation != version || busy || !authorized()) return;
             showDialog(new AlertDialog.Builder(this)
                     .setTitle("Remove saved cases?")
-                    .setMessage("Only this phone’s saved viva cases for your account will be removed.")
+                    .setMessage("This removes your saved viva cases from this phone. Your revision scores will be kept.")
                     .setNegativeButton("Cancel", null)
                     .setPositiveButton("Remove", (dialog, which) -> {
                         if (generation != version || busy || !authorized()) return;
@@ -117,6 +125,10 @@ public final class VivaExaminerActivity extends ShortCaseScreen {
 
     private void open(String html) {
         if (!authorized()) { showExamLock(); return; }
+        if (!resumed || !AppLock.get(this).open()) {
+            message("Reopen the cases to continue.");
+            return;
+        }
         root.removeView((ViewGroup) body.getParent());
         page = new WebView(this);
         page.setVisibility(View.INVISIBLE);
@@ -153,7 +165,9 @@ public final class VivaExaminerActivity extends ShortCaseScreen {
             @Override public boolean shouldOverrideUrlLoading(WebView view, String url) { return true; }
         });
         page.setDownloadListener((url, agent, disposition, type, length) -> {});
-        page.addJavascriptInterface(new VoiceBridge(page), BRIDGE);
+        bridge = new VoiceBridge(page);
+        bridge.visible = true;
+        page.addJavascriptInterface(bridge, BRIDGE);
         root.addView(page, new LinearLayout.LayoutParams(-1, 0, 1));
         // The only document loaded is the local resource. No files, frames, form posts or network subresources.
         String csp = "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; "
@@ -183,7 +197,18 @@ public final class VivaExaminerActivity extends ShortCaseScreen {
     /** Only the local document receives this narrow bridge. No arbitrary intents, files or network API. */
     private final class VoiceBridge {
         private final WebView source;
-        VoiceBridge(WebView source) { this.source = source; }
+        // Android runs synchronous bridge calls on its bridge thread. No UI-thread waits.
+        private volatile boolean visible;
+        private final boolean review;
+        private final VivaHistory history;
+        VoiceBridge(WebView source) {
+            this.source = source;
+            review = getIntent() != null && getIntent().getBooleanExtra(REVIEW, false);
+            history = new VivaHistory(VivaExaminerActivity.this, client, account, session, () -> visible);
+        }
+        @JavascriptInterface public String readHistory() { return history.read(); }
+        @JavascriptInterface public boolean writeHistory(String value) { return history.write(value); }
+        @JavascriptInterface public boolean preferReview() { return visible && review; }
         private void dispatch(Runnable work) {
             runOnUiThread(() -> { if (page == source && active()) work.run(); });
         }
@@ -241,6 +266,7 @@ public final class VivaExaminerActivity extends ShortCaseScreen {
         if (page == null) return;
         if (!authorized()) { showExamLock(); return; }
         if (!active()) return;
+        bridge.visible = true;
         page.onResume();
         page.setVisibility(View.VISIBLE);
         deliverTranscript();
@@ -248,6 +274,7 @@ public final class VivaExaminerActivity extends ShortCaseScreen {
 
     @Override boolean pauseReader() {
         if (page == null) return false;
+        if (bridge != null) bridge.visible = false;
         page.setVisibility(View.INVISIBLE);
         page.onPause();
         return true;
@@ -262,6 +289,7 @@ public final class VivaExaminerActivity extends ShortCaseScreen {
     }
 
     @Override void clearContent() {
+        if (bridge != null) { bridge.visible = false; bridge = null; }
         assessment.cancel();
         speaker.release();
         listening = false;

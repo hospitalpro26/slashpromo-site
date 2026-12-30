@@ -15,15 +15,19 @@ import org.json.JSONArray;
 
 /** The APK contains only the examiner code and the reviewed bank's digest. */
 final class VivaCases {
-    static final int SIZE = 63854;
-    static final String DIGEST = "5ee3ead4d1a0b3eeaf3b64cdc19ae76d8a3c269d268c651537f4dfb6b7ce0c95";
+    static final int SIZE = 345487;
+    static final String DIGEST = "9ec50e6f7358ca102e5d25392f921baea6e825bbf9f59c45fd1f38761ccffcc9";
+    // Legacy data is accepted only from a previously encrypted local download.
+    private static final int LEGACY_SIZE = 63_854;
+    private static final String LEGACY_DIGEST = "5ee3ead4d1a0b3eeaf3b64cdc19ae76d"
+            + "8a3c269d268c651537f4dfb6b7ce0c95";
     static final String SLOT = "__SLASHVIEW_VIVA_BANK__";
-    private static final String ENDPOINT = "https://app.slashview.workers.dev/material/viva";
+    private static final String ENDPOINT = "https://app.slashview.workers.dev/material/viva-v2";
     private final Context context;
     private final AccountClient client;
     private final OxfordClinicalOffline ticket;
     private final String account, token;
-    private final AtomicFile file;
+    private final AtomicFile file, legacy;
 
     VivaCases(Context context, AccountClient client, String account, String token) {
         if (account == null || !account.matches("[a-f0-9]{32}")) throw new SecurityException();
@@ -32,7 +36,8 @@ final class VivaCases {
         this.token = token;
         this.account = account;
         ticket = new OxfordClinicalOffline(this.context, client, BookEdition.EXAM);
-        file = new AtomicFile(new File(this.context.getNoBackupFilesDir(), "viva-v1-" + account + ".enc"));
+        file = new AtomicFile(new File(this.context.getNoBackupFilesDir(), "viva-v2-" + account + ".enc"));
+        legacy = new AtomicFile(new File(this.context.getNoBackupFilesDir(), "viva-v1-" + account + ".enc"));
     }
 
     private void check() {
@@ -40,20 +45,22 @@ final class VivaCases {
                 || !ExamPolicy.allowed(context, VivaExaminerActivity.SECTION, account)) throw new SecurityException();
     }
 
-    boolean saved() { return file.getBaseFile().isFile(); }
+    boolean saved() { return file.getBaseFile().isFile() || legacy.getBaseFile().isFile(); }
+    boolean needsUpgrade() { return !file.getBaseFile().isFile() && legacy.getBaseFile().isFile(); }
 
     void remove() throws IOException {
         check();
         synchronized (VivaCases.class) {
             file.delete();
+            legacy.delete();
             if (saved()) throw new IOException("Unable to remove saved cases");
         }
     }
 
-    private byte[] read() throws Exception {
+    private byte[] read(boolean old) throws Exception {
         byte[] sealed;
         synchronized (VivaCases.class) {
-            sealed = MlcAuthorization.readBounded(file, SIZE + 128);
+            sealed = MlcAuthorization.readBounded(old ? legacy : file, (old ? LEGACY_SIZE : SIZE) + 128);
         }
         return ticket.protectViva(sealed, account, token, false);
     }
@@ -74,7 +81,7 @@ final class VivaCases {
             conn.setRequestProperty("X-Slashview-Installation", installation);
             conn.setRequestProperty("X-Slashview-Exam", "2");
             conn.setRequestProperty("X-Slashview-Treatment", "1");
-            conn.setRequestProperty("X-Slashview", "android-viva-1");
+            conn.setRequestProperty("X-Slashview", "android-viva-2");
             int status = conn.getResponseCode();
             if (status == 401 || status == 403) throw new SecurityException();
             String type = conn.getContentType();
@@ -99,11 +106,16 @@ final class VivaCases {
     }
 
     static String verify(byte[] bytes) throws Exception {
-        if (bytes == null || bytes.length != SIZE ||
-                !DIGEST.equals(MlcCrypto.hex(MessageDigest.getInstance("SHA-256").digest(bytes))))
+        return verify(bytes, false);
+    }
+
+    private static String verify(byte[] bytes, boolean old) throws Exception {
+        String expected = old ? LEGACY_DIGEST : DIGEST;
+        if (bytes == null || bytes.length != (old ? LEGACY_SIZE : SIZE) ||
+                !expected.equals(MlcCrypto.hex(MessageDigest.getInstance("SHA-256").digest(bytes))))
             throw new IOException("Case verification failed");
         String json = new String(bytes, StandardCharsets.UTF_8);
-        if (new JSONArray(json).length() != 8) throw new IOException("Incomplete case set");
+        if (new JSONArray(json).length() != (old ? 8 : 100)) throw new IOException("Incomplete case set");
         return json;
     }
 
@@ -116,10 +128,11 @@ final class VivaCases {
 
     String load(boolean cached, boolean save, IntConsumer progress) throws Exception {
         check();
-        byte[] bytes = cached ? read() : fetch(progress);
+        boolean old = cached && needsUpgrade();
+        byte[] bytes = cached ? read(old) : fetch(progress);
         try (InputStream input = context.getResources().openRawResource(R.raw.viva_examiner);
              ByteArrayOutputStream output = new ByteArrayOutputStream()) {
-            String json = verify(bytes);
+            String json = verify(bytes, old);
             byte[] buffer = new byte[8192];
             for (int n; (n = input.read(buffer)) != -1;) output.write(buffer, 0, n);
             String html = inject(output.toString(StandardCharsets.UTF_8.name()), json);

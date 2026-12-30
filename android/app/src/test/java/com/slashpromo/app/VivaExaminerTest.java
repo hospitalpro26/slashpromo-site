@@ -107,6 +107,53 @@ public class VivaExaminerTest {
         assertThrows(SecurityException.class, () -> ticket.protectViva(sealed, account, token, false));
     }
 
+    private static final String ROW = "{\"id\":\"example-1\",\"at\":1700000000000,\"asked\":4095,"
+            + "\"hits\":1024,\"first\":0,\"secs\":86400}";
+
+    @Test public void historyIsStrictAndCannotAcceptAnswers() throws Exception {
+        String valid = "[" + String.join(",", java.util.Collections.nCopies(200, ROW)) + "]";
+        assertEquals(200, new org.json.JSONArray(VivaHistory.validate(valid)).length());
+        for (String invalid : new String[]{
+                valid.replaceFirst("example-1", "two words"),
+                "[" + ROW + "," + valid.substring(1),
+                "[" + ROW.replace("4095", "4096") + "]",
+                "[" + ROW.replace("86400", "86401") + "]",
+                "[" + ROW.replace("1024", "\"1024\"") + "]",
+                "[" + ROW.replace("1024", "-1") + "]",
+                "[" + ROW.replace("4095", "0") + "]",
+                "[" + ROW.replace("}", ",\"answer\":\"text\"}") + "]",
+                "[" + ROW.replace("}", ",\"at\":1}") + "]",
+                "[{}]", "[] trailing", "[[]]"})
+            assertThrows(Exception.class, () -> VivaHistory.validate(invalid));
+    }
+
+    @Test public void protectedHistoryChecksPermissionSessionAndForeground() throws Exception {
+        ExamAccessTestSupport.grant(context);
+        var client = new AccountClient(context);
+        var live = new java.util.concurrent.atomic.AtomicBoolean(true);
+        String account = BookOfflineAccessTest.ACCOUNT, token = BookOfflineAccessTest.SESSION;
+        var history = new VivaHistory(context, client, account, token, live::get);
+        assertTrue(history.write("[" + ROW + "]"));
+        assertFalse(history.write("[{}]"));
+        assertEquals("example-1", new org.json.JSONArray(history.read()).getJSONObject(0).getString("id"));
+        live.set(false);
+        assertEquals("[]", history.read());
+        assertFalse(history.write("[]"));
+        live.set(true);
+        ExamAccessTestSupport.restrict(context, "clinical-cases");
+        assertEquals("[]", history.read());
+        assertFalse(history.write("[]"));
+        ExamAccessTestSupport.revoke(context);
+        String next = "e".repeat(64);
+        BookOfflineAccessTest.Transport.session = next;
+        ExamAccessTestSupport.grant(context, account, next);
+        assertFalse(history.write("[]"));
+        var reopened = new VivaHistory(context, client, account, next, live::get);
+        assertEquals(1, new org.json.JSONArray(reopened.read()).length());
+        assertTrue(reopened.write("[]"));
+        assertEquals("[]", reopened.read());
+    }
+
     @Test public void localModelCanOnlyReturnChecklistItemNumbers() {
         assertEquals("1 3", VivaAssessment.coverage(" 1 3 "));
         assertEquals("0", VivaAssessment.coverage("0"));

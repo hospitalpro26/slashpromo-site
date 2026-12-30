@@ -258,6 +258,26 @@ public class LibraryExamAccessTest {
         assertNotNull(text("Synthetic exam scenario"));
     }
 
+    @Test public void studyCentreVivaRevisionRechecksClinicalCases() throws Exception {
+        var centre = new SmartStudyCentre(activity, () -> {});
+        centre.open();
+        assertNull(text("Viva revision"));
+        grant();
+        centre.open();
+        View stale = action("Viva revision");
+        changePolicy(1, "clinical-cases");
+        stale.performClick();
+        assertNull(text("Viva revision"));
+        assertNull(Shadows.shadowOf(activity).getNextStartedActivity());
+        changePolicy(2);
+        centre.open();
+        assertTrue(action("Viva revision").performClick());
+        Intent intent = Shadows.shadowOf(activity).getNextStartedActivity();
+        assertNotNull(intent);
+        assertEquals(VivaExaminerActivity.class.getName(), intent.getComponent().getClassName());
+        assertTrue(intent.getBooleanExtra(VivaExaminerActivity.REVIEW, false));
+    }
+
     @Test public void vivaRequiresClinicalAccessEvenWhenTheTileIsAlreadyVisible() throws Exception {
         grant();
         call("examMenu");
