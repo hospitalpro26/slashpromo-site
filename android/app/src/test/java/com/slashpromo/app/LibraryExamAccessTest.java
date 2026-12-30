@@ -258,6 +258,21 @@ public class LibraryExamAccessTest {
         assertNotNull(text("Synthetic exam scenario"));
     }
 
+    @Test public void vivaRequiresClinicalAccessEvenWhenTheTileIsAlreadyVisible() throws Exception {
+        grant();
+        call("examMenu");
+        View stale = action("AI Viva Examiner");
+        changePolicy(1, "clinical-cases");
+        stale.performClick();
+        assertNull(text("AI Viva Examiner"));
+        assertNull(Shadows.shadowOf(activity).getNextStartedActivity());
+        changePolicy(2, "long-cases", "toacs-tips");
+        call("examMenu");
+        assertTrue(action("AI Viva Examiner").performClick());
+        Intent intent = Shadows.shadowOf(activity).getNextStartedActivity();
+        assertEquals(VivaExaminerActivity.class.getName(), intent.getComponent().getClassName());
+    }
+
     @Test public void staleMenuChecksBothBookAndTipsAtTapAndAllowsSiblingWithoutAnotherCode() throws Exception {
         grant(); call("examMenu");
         View cmdt = action("CMDT 2026");

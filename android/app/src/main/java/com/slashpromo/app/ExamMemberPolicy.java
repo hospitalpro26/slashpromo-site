@@ -102,6 +102,7 @@ final class ExamMemberPolicy {
         gap(sections, 10);
         text(sections, "Allowed sections", 19, INK, true);
         text(sections, "Turn a section off to block it for this member. Blocking TOACS at Your Tips also blocks its MCQs.", 14, MUTED, false);
+        text(sections, "Clinical Cases also controls AI Viva Examiner.", 14, MUTED, false);
         Set<String> blocked = new HashSet<>();
         for (String slug : ExamPolicy.SECTIONS) if (saved.blocked(slug)) blocked.add(slug);
         java.util.Map<String, Switch> controls = new java.util.LinkedHashMap<>();
