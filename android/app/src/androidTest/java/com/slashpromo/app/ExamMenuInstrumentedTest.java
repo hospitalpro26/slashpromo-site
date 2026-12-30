@@ -32,6 +32,14 @@ public class ExamMenuInstrumentedTest {
                 AtomicInteger opened = new AtomicInteger(-1);
                 ExamMenuView menu = new ExamMenuView(activity, () -> opened.set(10));
                 activity.setContentView(menu);
+                assertNull(control(menu, "AI Viva Examiner"));
+                menu.viva(null);
+                assertNull(control(menu, "AI Viva Examiner"));
+                menu.viva(() -> opened.set(12));
+                View viva = control(menu, "AI Viva Examiner");
+                assertNotNull(viva);
+                assertTrue(viva.performClick());
+                assertEquals(12, opened.get());
                 menu.sections(() -> opened.set(0), () -> opened.set(1), () -> opened.set(2),
                         () -> opened.set(3), () -> opened.set(4), () -> opened.set(5), () -> opened.set(6), () -> opened.set(7), () -> opened.set(8), () -> opened.set(9));
                 assertNull(control(menu, "Resume station"));
