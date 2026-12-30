@@ -130,6 +130,18 @@ final class SmartStudyCentre {
         gap(body,6); label(body,"SMART REVISION"); gap(body,8);
         link(body,"Today’s revision","Due questions and clinical prompts","refresh",()->revision("today"));
         link(body,"Weakest topics","Review topics with repeated mistakes","check",()->revision("weak"));
+        if (ExamPolicy.allowed(host, VivaExaminerActivity.SECTION)) {
+            link(body, "Viva revision", "Revisit missed points in your oral cases", "refresh", () -> {
+                if (host.isFinishing() || host.isDestroyed() || !AppLock.get(host).open()) return;
+                if (!ExamPolicy.allowed(host, VivaExaminerActivity.SECTION)) {
+                    notice("Clinical Cases access is required for viva revision.");
+                    open();
+                    return;
+                }
+                host.startActivity(AppLock.entry(new Intent(host, VivaExaminerActivity.class)
+                        .putExtra(VivaExaminerActivity.REVIEW, true)));
+            });
+        }
         gap(body,6); label(body,"CONNECTED MEDICAL TOPICS"); gap(body,8);
         LinearLayout explore=card(body);
         EditText topic=field(explore,"Topic or condition","",PersonalDeck.TOPIC,true);
