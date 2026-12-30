@@ -15,8 +15,8 @@ import org.json.JSONArray;
 
 /** The APK contains only the examiner code and the reviewed bank's digest. */
 final class VivaCases {
-    static final int SIZE = 345487;
-    static final String DIGEST = "9ec50e6f7358ca102e5d25392f921baea6e825bbf9f59c45fd1f38761ccffcc9";
+    static final int SIZE = 346059;
+    static final String DIGEST = "c6d51ecf12ca13936dfc592fdb5e5bd4a3a342035be4e5ede10ec8fe01f39615";
     // Legacy data is accepted only from a previously encrypted local download.
     private static final int LEGACY_SIZE = 63_854;
     private static final String LEGACY_DIGEST = "5ee3ead4d1a0b3eeaf3b64cdc19ae76d"
